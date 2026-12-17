@@ -1,8 +1,8 @@
 # Contract ownership
 
-Authoring owns the native schema and projections in apps/lecturer-plugin/docs. Publishing owns output/lifecycle contracts in apps/lecturer-app/contracts/drafts and packaged runtime copies in apps/lecturer-app/app/contracts. These existing paths remain authoritative during migration. No competing editable copy is introduced here.
+Authoring owns the native schema and projections in apps/lecturer-plugin/docs. Publishing owns output/lifecycle contracts in apps/lecturer-app/contracts/drafts and packaged runtime copies in apps/lecturer-app/app/contracts. These existing paths remain authoritative. No competing editable copy is introduced here.
 
-Run `npm run contracts:check` to verify the frozen baseline and imported producer projections. Changes require an explicit OpenSpec delta and new qualification. Runtime access uses packaged resources only.
+Run `npm run contracts:check` to verify the frozen baseline and published producer projections. Changes require an explicit OpenSpec delta and new qualification. Runtime access uses packaged resources only.
 
 Authoring owns the Theme, Title Slide style, document heading numbering,
 App Component, [Presentation contents](../apps/lecturer-app/app/contracts/presentation-contents-authoring-extension.json),
@@ -34,4 +34,4 @@ vectors.
 
 The suite foundation owns the shared vectors for the *Number Slides by outline position* requirement. They cover authored Slide positions, Chapter-start outcomes and first authored Slide identity. The Authoring and Publishing test suites each execute every case. [Requirement](../openspec/specs/suite-foundation/spec.md#requirement-number-slides-by-outline-position) · [Shared vectors](slide-reference-vectors.json)
 
-The suite foundation also owns the path registry used by the pull-request impact check. Its entries identify rule and implementation paths for review. The development guide describes the review workflow. [Path registry](../scripts/slide-reference-impact-paths.json) · [Development guide](../README.md#review-slide-reference-impact)
+The suite foundation also owns the path registry used by the pull-request impact check. Its entries identify rule and implementation paths for review. The development guide describes the review workflow. [Path registry](../scripts/slide-reference-impact-paths.json) · [Development guide](../DEVELOPMENT.md#review-slide-reference-impact)

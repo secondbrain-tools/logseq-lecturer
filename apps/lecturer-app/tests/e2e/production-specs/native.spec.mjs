@@ -35,7 +35,7 @@ test('M2 production: default HTTP gateway and native repository query the real D
   const obsolete=await fixtureUuid('m2.snapshot.storage');if(await call(ready.frame,'Editor','getBlock',obsolete))await call(ready.frame,'Editor','removeBlock',obsolete);
   expect((await startNativeHttp(context)).connected).toBe(true);
   async function probe(){return new Promise((resolve,reject)=>{
-   const child=spawn(path.join(root,'.venv/bin/python'),[path.join(root,'scripts/migration/production_host_probe.py')],{cwd:root,stdio:['pipe','pipe','pipe']});let output='',error='';
+   const child=spawn(path.join(root,'.venv/bin/python'),[path.join(root,'scripts/verification/production_host_probe.py')],{cwd:root,stdio:['pipe','pipe','pipe']});let output='',error='';
    const timeout=setTimeout(()=>{child.kill('SIGTERM');const force=setTimeout(()=>child.kill('SIGKILL'),3000);child.once('close',()=>clearTimeout(force));reject(Error('Production probe timed out'));},300_000);
    child.stdout.on('data',v=>output+=v);child.stderr.on('data',v=>error+=v);child.on('error',reject);child.on('close',code=>{clearTimeout(timeout);if(code!==0)reject(Error('Production probe failed: '+error));else{try{resolve(JSON.parse(output));}catch(e){reject(e);}}});
    child.stdin.end(JSON.stringify({api:context.config.api,graphUuid:ready.nativeGraphUuid,roles:graph.roles,publicationUuid}));

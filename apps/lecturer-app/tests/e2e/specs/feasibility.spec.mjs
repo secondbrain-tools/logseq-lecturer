@@ -8,7 +8,7 @@ const exec=promisify(execFile);
 test('M0-05: native sources and actual Typst 0.15 independent-cell/CSL proof',async()=>{
  test.setTimeout(300_000);let source;
  await withHost(async context=>{source=await captureTypstSources(context);},{name:'typst-native-sources',server:true});
- const r=await exec(path.join(root,'.cache/migration-proof-venv/bin/python'),[path.join(root,'scripts/migration/proof_typst.py'),source],{cwd:root,timeout:120_000,maxBuffer:100_000});
+ const r=await exec(path.join(root,'.cache/migration-proof-venv/bin/python'),[path.join(root,'scripts/verification/proof_typst.py'),source],{cwd:root,timeout:120_000,maxBuffer:100_000});
  console.log(r.stdout);expect(r.stderr).not.toContain('Traceback');
 });
 

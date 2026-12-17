@@ -1,5 +1,5 @@
 """Root orchestration. Check commands never regenerate maintained source files."""
-import argparse,hashlib,json,os,pathlib,re,shutil,subprocess,sys,tempfile,zipfile
+import argparse,json,os,pathlib,re,shutil,subprocess,sys,tempfile,zipfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 APP=ROOT/'apps/lecturer-app';PLUGIN=ROOT/'apps/lecturer-plugin';DIST=ROOT/'dist'
 # uv installs the Xft-enabled interpreter from this pinned list until a uv release lists it (ADR-suite-013).
@@ -7,7 +7,6 @@ os.environ.setdefault('UV_PYTHON_DOWNLOADS_JSON_URL',str(ROOT/'scripts/uv-python
 def run(*args,cwd=ROOT,env=None):
  subprocess.run([str(a) for a in args],cwd=cwd,env=env,check=True)
 def py(*args):run('uv','run','--frozen','--extra','dev','python',*args,cwd=APP)
-def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def version(sync=False):
  v=(ROOT/'VERSION').read_text().strip()
  if not re.fullmatch(r'\d+\.\d+\.\d+(?:-(?:rc|beta|alpha)\.\d+)?',v):raise ValueError('Invalid SemVer')
@@ -26,22 +25,7 @@ def version(sync=False):
 
 def contracts():
  run('node','scripts/contracts-check.mjs')
- py('scripts/migration/check_runtime_contracts.py');py('scripts/migration/sync_contracts.py')
- # The latest published additive revision approves exact active producer bytes.
- runtime=APP/'app/contracts'
- index=json.loads((runtime/'manifest.json').read_text())
- approved={}
- for extension in index.get('authoringExtensions', []):
-  approved.update(json.loads((runtime/extension).read_text()).get('producerProjections', {}))
- baseline=json.loads((ROOT/'docs/migration/import-manifest.json').read_text())
- renamed=json.loads((ROOT/'docs/migration/destination-changes.json').read_text()).get('renamedPrefixes',{})
- sys.path.insert(0,str(ROOT/'scripts'));from migration_check import current
- projections=('authoring-contract.json','source-record-contract.json','schema-manifest.json')
- for row in baseline['files']:
-  name=pathlib.Path(row['sourcePath']).name
-  if row['source']=='plugin' and row['sourcePath']==f'docs/{name}' and name in projections:
-   if digest(ROOT/current(row['target'],renamed))!=approved.get(name,row['sha256']):
-    raise ValueError(f'Unapproved producer projection revision: {name}')
+ py('scripts/verification/check_runtime_contracts.py');py('scripts/verification/sync_contracts.py')
 
 def docs():
  run('python3','openspec/schemas/ddd+arc42+user-doc/helpers/docs-check.py','--source-only')

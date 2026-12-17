@@ -9,7 +9,7 @@ class CheckNamesTests(unittest.TestCase):
  def test_domain_terms_history_and_kept_interfaces_are_allowed(self):
   self.assertEqual(self.names('apps/lecturer-app/app/x.py','publisher=GenerationPublisher(root)\n'),[])
   self.assertEqual(self.names('apps/lecturer-app/app/x.py',"source_publisher='Press'\n"),[])
-  self.assertEqual(self.names('apps/lecturer-app/docs/migration/evidence/M0-07/result.json','"logseq-publisher"\n'),[])
+  self.assertEqual(self.names('apps/lecturer-app/tests/verification-inputs/LR-01/result.json','"logseq-publisher"\n'),[])
  def test_former_transition_paths_and_lines_have_no_allowance(self):
   rel='apps/lecturer-plugin/src/transition/publisher-identity.js'
   self.assertEqual(self.names(rel,"export const PUBLISHER_IDENTITY=nativeIdentity({pluginId:'logseq-publisher'});\n"),['PUBLISHER_IDENTITY','logseq-publisher'])

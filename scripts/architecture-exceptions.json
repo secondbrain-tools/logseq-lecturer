@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "edges": [
+    {
+      "source": "app.artifacts.lifecycle",
+      "target": "app.artifacts.publisher",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.artifacts.models",
+      "target": "app.artifacts.publisher",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.artifacts.models",
+      "target": "app.config",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.artifacts.models",
+      "target": "app.contracts",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.boundary",
+      "target": "app.authoring.native_adapter",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.boundary",
+      "target": "app.contracts",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.citations",
+      "target": "app.compiler",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.citations",
+      "target": "app.compiler_process",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.citations",
+      "target": "app.contracts",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.citations",
+      "target": "app.performance",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.citations",
+      "target": "app.renderer.block_renderer",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.citations",
+      "target": "app.renderer.typst_renderer",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.content",
+      "target": "app.authoring.native_adapter",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.content",
+      "target": "app.contracts",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.content",
+      "target": "app.logseq.assets",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.models",
+      "target": "app.contracts",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.planner",
+      "target": "app.contracts",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.planner",
+      "target": "app.logseq.decoding",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.resolver",
+      "target": "app.authoring.boundary",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.resolver",
+      "target": "app.contracts",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.resolver",
+      "target": "app.contracts.semantics",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.sources",
+      "target": "app.contracts",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.sources",
+      "target": "app.logseq.decoding",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.structure",
+      "target": "app.authoring.native_adapter",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.structure",
+      "target": "app.contracts",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.styling",
+      "target": "app.contracts",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.authoring.styling",
+      "target": "app.contracts.semantics",
+      "rule": "core-outward",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.watcher.page_monitor",
+      "target": "app.logseq.assets",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.watcher.page_monitor",
+      "target": "app.logseq.selection",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.watcher.template_monitor",
+      "target": "app.artifacts.publisher",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "Existing imported edge retained for behavior-preserving migration; no directory-wide exemption.",
+      "removalTrigger": "Replace this edge with the owning application entry point/core-owned port when this source module next changes boundaries."
+    },
+    {
+      "source": "app.application.catalog",
+      "target": "app.template_architecture",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "Catalog queries read the existing TemplateCatalog value API; the desktop UiCalls used the same edge before the move. (add-command-line-automation)",
+      "removalTrigger": "Introduce an application-owned port for this dependency and bind the adapter in the CLI and desktop composition when this module next changes."
+    },
+    {
+      "source": "app.application.catalog",
+      "target": "app.template_architecture.builtin",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "Copy template needs the built-in catalog directory, as the desktop Settings action did before the move. (add-command-line-automation)",
+      "removalTrigger": "Introduce an application-owned port for this dependency and bind the adapter in the CLI and desktop composition when this module next changes."
+    },
+    {
+      "source": "app.application.catalog",
+      "target": "app.template_architecture.template_copy_filesystem",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "Copy template keeps its existing filesystem adapter binding, moved unchanged from the desktop Settings action. (add-command-line-automation)",
+      "removalTrigger": "Introduce an application-owned port for this dependency and bind the adapter in the CLI and desktop composition when this module next changes."
+    },
+    {
+      "source": "app.application.environment",
+      "target": "app.contracts",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "The version report reads the packaged authoring revision and qualified hosts from the contract loader. (add-command-line-automation)",
+      "removalTrigger": "Introduce an application-owned port for this dependency and bind the adapter in the CLI and desktop composition when this module next changes."
+    },
+    {
+      "source": "app.application.environment",
+      "target": "app.template_architecture.builtin",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "The paths report names the built-in catalog directory. (add-command-line-automation)",
+      "removalTrigger": "Introduce an application-owned port for this dependency and bind the adapter in the CLI and desktop composition when this module next changes."
+    },
+    {
+      "source": "app.application.generation",
+      "target": "app.template_architecture.models",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "Generation requests are built from the existing PageHeaderSelection value object, as the desktop UiCalls did before the move. (add-command-line-automation)",
+      "removalTrigger": "Introduce an application-owned port for this dependency and bind the adapter in the CLI and desktop composition when this module next changes."
+    },
+    {
+      "source": "app.application.outputs",
+      "target": "app.artifacts.status",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "Artifacts status texts keep one home in app.artifacts.status, shared by the desktop tab and the command line. (add-command-line-automation)",
+      "removalTrigger": "Introduce an application-owned port for this dependency and bind the adapter in the CLI and desktop composition when this module next changes."
+    },
+    {
+      "source": "app.application.settings",
+      "target": "app.config",
+      "rule": "application-concrete",
+      "owner": "Publishing maintainer",
+      "rationale": "Settings resolution reuses YamlConfig validation and defaults so the command line and the desktop app accept the same files. (add-command-line-automation)",
+      "removalTrigger": "Introduce an application-owned port for this dependency and bind the adapter in the CLI and desktop composition when this module next changes."
+    },
+    {
+      "source": "app.cli",
+      "target": "app.gui",
+      "rule": "toolkit-in-cli",
+      "owner": "Publishing maintainer",
+      "rationale": "The console entry point starts the desktop app when no command is given; the import is lazy and only on that path (add-command-line-automation).",
+      "removalTrigger": "Move the no-command desktop start into a separate launcher entry point when the console script changes."
+    }
+  ]
+}

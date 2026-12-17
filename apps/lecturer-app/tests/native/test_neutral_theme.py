@@ -124,7 +124,7 @@ def test_suite_default_renders_the_proof_fixture(tmp_path):
     import json
     import subprocess
     import sys
-    subprocess.run([sys.executable, 'scripts/migration/proof_templates.py', '--template', 'suite-default', '--output', str(tmp_path/'output'),
+    subprocess.run([sys.executable, 'scripts/verification/proof_templates.py', '--template', 'suite-default', '--output', str(tmp_path/'output'),
                     '--evidence-dir', str(tmp_path/'evidence')], cwd=ROOT, check=True, capture_output=True)
     report = json.loads((tmp_path/'evidence/templates.json').read_text())
     assert {name: record['status'] for name, record in report['templates'].items()} == {

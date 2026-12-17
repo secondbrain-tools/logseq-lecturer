@@ -2,7 +2,7 @@
 import importlib.util,json,os,pathlib,subprocess,tempfile,unittest
 from unittest.mock import patch
 APP=pathlib.Path(__file__).resolve().parents[2]/'apps/lecturer-app'
-spec=importlib.util.spec_from_file_location('proof_logs',APP/'scripts/migration/proof_logs.py');proof_logs=importlib.util.module_from_spec(spec);spec.loader.exec_module(proof_logs)
+spec=importlib.util.spec_from_file_location('proof_logs',APP/'scripts/verification/proof_logs.py');proof_logs=importlib.util.module_from_spec(spec);spec.loader.exec_module(proof_logs)
 
 class PythonProofLogTests(unittest.TestCase):
     def test_default_root_is_the_ignored_output_folder(self):

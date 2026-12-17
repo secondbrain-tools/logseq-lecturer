@@ -16,7 +16,7 @@ test('M8 actual native publication combines behavior, media and immutable runtim
  await withHost(async context=>{
   const {ready,roles}=await seedBehavior(context);
   expect((await startNativeHttp(context)).connected).toBe(true);
-  const child=spawn(path.join(root,'.venv/bin/python'),[path.join(root,'scripts/migration/production_behavior_probe.py')],{cwd:root,stdio:['pipe','pipe','pipe']});
+  const child=spawn(path.join(root,'.venv/bin/python'),[path.join(root,'scripts/verification/production_behavior_probe.py')],{cwd:root,stdio:['pipe','pipe','pipe']});
   let stderr='',pending=[],closed=false;child.stderr.on('data',b=>stderr+=b);const lines=createInterface({input:child.stdout});
   lines.on('line',line=>{try{const data=JSON.parse(line);const next=pending.shift();if(next)next.resolve(data);}catch(e){const next=pending.shift();if(next)next.reject(e);}});
   child.on('close',code=>{closed=true;for(const p of pending.splice(0))p.reject(Error('Native behavior probe exited '+code+': '+stderr));});

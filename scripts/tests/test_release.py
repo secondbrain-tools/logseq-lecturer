@@ -42,7 +42,7 @@ class ReleaseTests(unittest.TestCase):
    root=pathlib.Path(d)/'app';target=pathlib.Path(d)/'build/native-evidence'
    (root/'output/proof-logs/M10-09').mkdir(parents=True);(root/'output/proof-logs/M10-09/cli.json').write_text('{}')
    (root/'output/playwright').mkdir(parents=True);(root/'output/playwright/trace.zip').write_text('x')
-   (root/'docs/migration/evidence/LR-01').mkdir(parents=True);(root/'docs/migration/evidence/LR-01/result.json').write_text('{}')
+   (root/'tests/verification-inputs/LR-01').mkdir(parents=True);(root/'tests/verification-inputs/LR-01/result.json').write_text('{}')
    target.mkdir(parents=True);(target/'stale.json').write_text('{}')
    self.assertEqual(m.collect_proof_logs(root,target),['M10-09/cli.json'])
  def test_native_run_without_proof_logs_collects_nothing(self):

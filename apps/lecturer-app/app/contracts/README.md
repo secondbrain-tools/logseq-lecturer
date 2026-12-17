@@ -5,8 +5,8 @@ extension checkout are never consulted at runtime.
 To change them: update extension schema/semantics, export and build there, run
 its checks, preserve the new M0-01 input snapshot, and rerun affected native
 proofs. Close M0-07 on those exact inputs, then run
-`python3 scripts/migration/sync_contracts.py --sync` in the Lecturer checkout.
-`python3 scripts/migration/sync_contracts.py` is the development/CI drift check.
+`python3 scripts/verification/sync_contracts.py --sync` in the Lecturer checkout.
+`python3 scripts/verification/sync_contracts.py` is the development/CI drift check.
 The frozen integration matrix records implementation obligations; pending rows
 do not claim renderer support. The parts of
 `capability-materialization-contract.json` on claims, levels and qualification are

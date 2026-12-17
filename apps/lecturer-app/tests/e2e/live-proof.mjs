@@ -69,7 +69,7 @@ export async function proveLivePreview() {
     observations.otherGraphUuid=ready.nativeGraphUuid;assert.notEqual(ready.nativeGraphUuid,graphUuid);
    } finally {await switchGraph(context,primary);}
    await connect(context);configForEvidence=context.config;hostForEvidence=ready.host;
-   child=spawn(path.join(root,'.cache/migration-proof-venv/bin/python'),[path.join(root,'scripts/migration/live_preview_proof.py'),configFile,path.join(work,'publication')],{cwd:root,stdio:['ignore','pipe','pipe']});
+   child=spawn(path.join(root,'.cache/migration-proof-venv/bin/python'),[path.join(root,'scripts/verification/live_preview_proof.py'),configFile,path.join(work,'publication')],{cwd:root,stdio:['ignore','pipe','pipe']});
    let logs='';child.stderr.on('data',v=>{logs+=v.toString();});
    server=await new Promise((resolve,reject)=>{let output='';const timer=setTimeout(()=>reject(new Error('Preview server startup timeout: '+logs)),10_000);child.stdout.on('data',v=>{output+=v.toString();if(output.includes('\n')){clearTimeout(timer);try{resolve(JSON.parse(output.split('\n')[0]).url);}catch(e){reject(e);}}});child.once('exit',code=>{clearTimeout(timer);reject(new Error('Preview process exited '+code+': '+logs));});});
    browser=await chromium.launch({headless:true,executablePath:path.join(root,'.cache/playwright-browsers/chromium-1208/chrome-linux64/chrome'),args:['--no-sandbox']});
@@ -109,7 +109,7 @@ export async function proveLivePreview() {
    const tombstone=(await status()).current;await assert.rejects(fs.access(path.join(work,'publication/generations',tombstone.generationId,'index.html')),{code:'ENOENT'});
    await nativeValue(ready.frame,publicationUuid,fields.outputs,['presentation']);await textIs('After host restart');await imageIs(255,0,0);
    observations.final=await status();observations.browserVersion=browser.version();await preview.screenshot({path:path.join(evidence,'after-host-restart.png')});
-   const proofInputs={};for(const file of ['tests/e2e/live-proof.mjs','tests/e2e/specs/feasibility.spec.mjs','scripts/migration/live_preview_proof.py'])proofInputs[file]=sha256(await fs.readFile(path.join(root,file)));
+   const proofInputs={};for(const file of ['tests/e2e/live-proof.mjs','tests/e2e/specs/feasibility.spec.mjs','scripts/verification/live_preview_proof.py'])proofInputs[file]=sha256(await fs.readFile(path.join(root,file)));
    await writeEvidence('M0-06',context.config,{status:'DONE',host:ready.host,proofInputs,checks,observations,work:path.relative(root,work),commands:['LOGSEQ_E2E_PROFILE=feasibility-m006 npm run test:feasibility -- --grep M0-06'],limitations:['Minimal native HTTP/polling prototype with one real publication; production integration and complete dependency closures remain M2/M10 tasks. Failure/cancellation/delay are explicit renderer fault injection; source data and lifecycle changes use the real host.']});
   },{name:'native-live-second-session',server:true});
   return {checks,observations};

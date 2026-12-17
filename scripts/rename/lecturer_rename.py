@@ -6,7 +6,7 @@ fixtures. Historical records and evidence are never touched. Run from the repo
 root: python3 scripts/rename/lecturer_rename.py MAP.json [--apply]."""
 import json,pathlib,re,subprocess,sys
 R=pathlib.Path(__file__).resolve().parents[2]
-EXCLUDE=re.compile(r'^(openspec/changes/|openspec/specs/|openspec/catalog\.json|docs/migration/|.*/docs/migration/|openspec/README\.md$|.*/dist/|.*/schema-manifest-\d[^/]*\.json$|.*/STARTUP-FIX-DE\.md$|.*/docs/design-authoring-[^/]*$|.*/docs/performance/|.*/docs/verification/|.*-history\.md$|.*/FIX-[^/]*$|.*/UPGRADE-[^/]*$|package-lock\.json$|scripts/rename/|apps/lecturer-plugin/tests/fixtures/publisher-identity-0\.9\.json$|apps/lecturer-app/app/qualifications/|.*/src/transition/|.*/app/transition/)')
+EXCLUDE=re.compile(r'^(openspec/changes/|openspec/specs/|openspec/catalog\.json|apps/lecturer-app/tests/verification-inputs/|openspec/README\.md$|.*/dist/|.*/schema-manifest-\d[^/]*\.json$|.*/STARTUP-FIX-DE\.md$|.*/docs/design-authoring-[^/]*$|.*/docs/performance/|.*/docs/verification/|.*-history\.md$|.*/FIX-[^/]*$|.*/UPGRADE-[^/]*$|package-lock\.json$|scripts/rename/|apps/lecturer-plugin/tests/fixtures/publisher-identity-0\.9\.json$|apps/lecturer-app/app/qualifications/|.*/src/transition/|.*/app/transition/)')
 GENERAL=[
  (r'logseq-publisher-suite','logseq-lecturer'),
  (r'Logseq Publisher Suite','Logseq Lecturer'),

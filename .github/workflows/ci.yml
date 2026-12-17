@@ -41,7 +41,6 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: python3 scripts/license_inputs.py --base "$BASE"
       - run: npm run check
-      - run: npm run migration:check
       - run: npm test
       - run: npx --no-install openspec validate --all --strict
       - run: sh scripts/book.sh build

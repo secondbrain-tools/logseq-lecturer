@@ -231,3 +231,13 @@ class ArchitectureTests(unittest.TestCase):
   self.assertIsNone(m.forbidden('app.authoring.planner', 'app.logseq.native_identity'))
   self.assertIsNone(m.forbidden('app.watcher.page_monitor', 'app.logseq.native_identity'))
 
+
+class RegistryTests(unittest.TestCase):
+ def test_registry_rejects_new_and_removed_edges(self):
+  modules, edges = m.findings()
+  self.assertIn('app.authoring.models', modules)
+  extra = dict(source='app.authoring.models', target='app.gui', rule='core-outward')
+  for findings, message in [(edges + [extra], 'Forbidden dependencies'), (edges[1:], 'Obsolete exceptions')]:
+   with self.subTest(message=message), patch.object(m, 'findings', return_value=(modules, findings)):
+    with self.assertRaisesRegex(ValueError, message):
+     m.check()

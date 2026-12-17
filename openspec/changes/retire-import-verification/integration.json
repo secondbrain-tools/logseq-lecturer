@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "change": "retire-import-verification",
+  "evidence": "verification.md",
+  "inputs": [],
+  "requirements": {
+    "status": "pending",
+    "reason": "The suite-foundation delta awaits separate integration.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "The proposed inventory decision and implementation map changes await publication.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Review the decision index, catalog and remaining baseline references after integration.",
+    "files": [],
+    "references": []
+  }
+}

@@ -1,6 +1,6 @@
 # OpenSpec: Logseq Lecturer
 
-The project uses local schema ddd+arc42+user-doc with CLI 1.13.2. The implementation map is [docs/migration/implementation-map.md](../docs/migration/implementation-map.md). Authoring owns plugin schema installation/editing; Publishing owns acquisition, output planning and immutable generation publication.
+The project uses local schema ddd+arc42+user-doc with CLI 1.13.2. See the [implementation map](specs/suite-foundation/architecture/implementation-map.md). Authoring owns plugin schema installation/editing; Publishing owns acquisition, output planning and immutable generation publication.
 
 ## Maintained sources
 
@@ -13,6 +13,6 @@ The project uses local schema ddd+arc42+user-doc with CLI 1.13.2. The implementa
 
 Use proposal, impact, domain-model, specs, design, architectural-decisions and tasks. Apply records actual verification and prepares protected companions inside the selected change. Integration separately reconciles requirement deltas, companion publication, supporting documentation and catalog. No archive is allowed while required product qualification is pending.
 
-Run npm run check, npm run migration:check, npm test and npx --no-install openspec validate --all --strict. Build books with sh scripts/book.sh build and inspect links/rendered output using the selected schema docs-check.py. Run helpers/closure.py before a final archive move; native OpenSpec readiness alone is not a closure hook.
+Run npm run check, npm test and npx --no-install openspec validate --all --strict. Build books with sh scripts/book.sh build and inspect links/rendered output using the selected schema docs-check.py. Run helpers/closure.py before a final archive move; native OpenSpec readiness alone is not a closure hook.
 
 Release CI only produces verified downloadable artifacts. GitHub repository administration, draft creation and publication belong to the maintainer.

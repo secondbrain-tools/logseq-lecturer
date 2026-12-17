@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import {proofLogPath} from './proof-logs.mjs';
 const root=resolve('../..'),output=resolve(root,'output/migration-proofs/m1005-preview'),evidence=proofLogPath(root,'M10-05');
 await mkdir(output,{recursive:true});await mkdir(evidence,{recursive:true});
-const child=spawn(resolve(root,'.venv/bin/python'),[resolve(root,'scripts/migration/preview_fixture.py'),'--output',output],{cwd:root,stdio:['pipe','pipe','pipe']});
+const child=spawn(resolve(root,'.venv/bin/python'),[resolve(root,'scripts/verification/preview_fixture.py'),'--output',output],{cwd:root,stdio:['pipe','pipe','pipe']});
 let stderr='';child.stderr.on('data',d=>stderr+=d);const queue=[],waiters=[];createInterface({input:child.stdout}).on('line',line=>{const data=JSON.parse(line);if(waiters.length)waiters.shift()(data);else queue.push(data)});
 const receive=()=>Promise.race([queue.length?Promise.resolve(queue.shift()):new Promise(r=>waiters.push(r)),new Promise((_,r)=>setTimeout(()=>r(Error('IPC timeout '+stderr)),15000).unref())]);
 const rpc=async(data)=>{child.stdin.write(JSON.stringify(data)+'\n');return receive()};

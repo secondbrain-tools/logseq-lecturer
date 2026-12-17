@@ -1,0 +1,3662 @@
+{
+  "manifestVersion": 1,
+  "capturedDate": "2026-11-04",
+  "purpose": "Explicitly recaptured migration inputs; original reviewed baseline remains archived.",
+  "fingerprintAlgorithm": "SHA-256 of repositories serialized as UTF-8 JSON with sorted keys, compact separators, and ensure_ascii=false.",
+  "inputFingerprint": "fb51446e04f99de64587c4b053989bbb1556af618d7fd63f88a63f8475b0bbf0",
+  "repositories": {
+    "publisher": {
+      "baseCommit": "382d1c17d84693b51d669482ba0aafcdbc757b36",
+      "captureScope": [
+        "README.md",
+        "app",
+        "contracts/drafts",
+        "docs/native-config.example.yaml",
+        "pyproject.toml",
+        "requirements.txt",
+        "template-modules/apps/ann-demonstrator/app/include.js",
+        "template-modules/apps/ann-demonstrator/components/COMPONENTS.md",
+        "template-modules/apps/ann-demonstrator/components/nn-demonstrator.css",
+        "template-modules/apps/ann-demonstrator/components/nn-demonstrator.js",
+        "template-modules/apps/ann-demonstrator/components/nn-demonstrator.umd.cjs",
+        "template-modules/apps/ann-demonstrator/docs/remote-control-architecture.md",
+        "template-modules/apps/ann-demonstrator/manifest.yaml",
+        "template-modules/apps/ann-demonstrator/typst/spacer.svg",
+        "template-modules/apps/llm-explainer/app/app.js",
+        "template-modules/apps/llm-explainer/app/bootstrap.js",
+        "template-modules/apps/llm-explainer/app/components/embeddings_panel.js",
+        "template-modules/apps/llm-explainer/app/components/feed_forward.js",
+        "template-modules/apps/llm-explainer/app/components/index.js",
+        "template-modules/apps/llm-explainer/app/components/layer_progression.js",
+        "template-modules/apps/llm-explainer/app/components/logits_panel.js",
+        "template-modules/apps/llm-explainer/app/components/model_params.js",
+        "template-modules/apps/llm-explainer/app/components/model_tokenize.js",
+        "template-modules/apps/llm-explainer/app/components/nwp_panel.js",
+        "template-modules/apps/llm-explainer/app/components/plot_embeddings.js",
+        "template-modules/apps/llm-explainer/app/components/registry.js",
+        "template-modules/apps/llm-explainer/app/components/self_attention.js",
+        "template-modules/apps/llm-explainer/app/components/text_input.js",
+        "template-modules/apps/llm-explainer/app/components/tokens.js",
+        "template-modules/apps/llm-explainer/app/components/word_token_embedding.js",
+        "template-modules/apps/llm-explainer/app/config.js",
+        "template-modules/apps/llm-explainer/app/core/model_calculator.js",
+        "template-modules/apps/llm-explainer/app/core/models.js",
+        "template-modules/apps/llm-explainer/app/core/nwp.js",
+        "template-modules/apps/llm-explainer/app/core/onnx_embeddings.js",
+        "template-modules/apps/llm-explainer/app/core/onnx_runner.js",
+        "template-modules/apps/llm-explainer/app/core/params.js",
+        "template-modules/apps/llm-explainer/app/core/pipeline.js",
+        "template-modules/apps/llm-explainer/app/core/state.js",
+        "template-modules/apps/llm-explainer/app/core/token_processor.js",
+        "template-modules/apps/llm-explainer/app/demo_base.css",
+        "template-modules/apps/llm-explainer/app/demo_dark.css",
+        "template-modules/apps/llm-explainer/app/demo_light.css",
+        "template-modules/apps/llm-explainer/app/include.js",
+        "template-modules/apps/llm-explainer/app/mounts/index.js",
+        "template-modules/apps/llm-explainer/app/mounts/registry.js",
+        "template-modules/apps/llm-explainer/app/mounts/slides/architecture.css",
+        "template-modules/apps/llm-explainer/app/mounts/slides/architecture.js",
+        "template-modules/apps/llm-explainer/app/mounts/slides/embedding_mapping.css",
+        "template-modules/apps/llm-explainer/app/mounts/slides/embedding_mapping.js",
+        "template-modules/apps/llm-explainer/app/mounts/slides/embeddings.js",
+        "template-modules/apps/llm-explainer/app/mounts/slides/feed_forward.js",
+        "template-modules/apps/llm-explainer/app/mounts/slides/index.js",
+        "template-modules/apps/llm-explainer/app/mounts/slides/layer_progression.css",
+        "template-modules/apps/llm-explainer/app/mounts/slides/layer_progression.js",
+        "template-modules/apps/llm-explainer/app/mounts/slides/logits.css",
+        "template-modules/apps/llm-explainer/app/mounts/slides/logits.js",
+        "template-modules/apps/llm-explainer/app/mounts/slides/model_params.css",
+        "template-modules/apps/llm-explainer/app/mounts/slides/model_params.js",
+        "template-modules/apps/llm-explainer/app/mounts/slides/nwp.css",
+        "template-modules/apps/llm-explainer/app/mounts/slides/nwp.js",
+        "template-modules/apps/llm-explainer/app/mounts/slides/self_attention.js",
+        "template-modules/apps/llm-explainer/app/mounts/slides/tokenization.js",
+        "template-modules/apps/llm-explainer/app/reveal/initReveal.js",
+        "template-modules/apps/llm-explainer/app/state/signals.js",
+        "template-modules/apps/llm-explainer/app/styles/base.css",
+        "template-modules/apps/llm-explainer/app/sync.js",
+        "template-modules/apps/llm-explainer/app/ui/AppShell.js",
+        "template-modules/apps/llm-explainer/app/ui/attention.js",
+        "template-modules/apps/llm-explainer/app/ui/components/embeddings_calc.css",
+        "template-modules/apps/llm-explainer/app/ui/components/embeddings_calc.js",
+        "template-modules/apps/llm-explainer/app/ui/components/embeddings_calc_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/components/embeddings_calc_shell.js",
+        "template-modules/apps/llm-explainer/app/ui/components/embeddings_calc_summary.js",
+        "template-modules/apps/llm-explainer/app/ui/components/embeddings_panel.css",
+        "template-modules/apps/llm-explainer/app/ui/components/embeddings_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/components/embeddings_plot.css",
+        "template-modules/apps/llm-explainer/app/ui/components/embeddings_plot.js",
+        "template-modules/apps/llm-explainer/app/ui/components/embeddings_plot_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/components/feedForward.css",
+        "template-modules/apps/llm-explainer/app/ui/components/feedForward.js",
+        "template-modules/apps/llm-explainer/app/ui/components/feed_forward_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/components/layer_progression_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/components/logits_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/components/nwp_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/components/params_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/components/self_attention.css",
+        "template-modules/apps/llm-explainer/app/ui/components/self_attention.js",
+        "template-modules/apps/llm-explainer/app/ui/components/self_attention_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/components/sentence_input.js",
+        "template-modules/apps/llm-explainer/app/ui/components/status_banner.js",
+        "template-modules/apps/llm-explainer/app/ui/components/text_input_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/components/tokenization_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/components/tokens_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/components/word_token_embedding_panel.js",
+        "template-modules/apps/llm-explainer/app/ui/layerProgression.js",
+        "template-modules/apps/llm-explainer/app/ui/signal_helpers.js",
+        "template-modules/apps/llm-explainer/app/ui/tokens.css",
+        "template-modules/apps/llm-explainer/app/ui/tokens.js",
+        "template-modules/apps/llm-explainer/app/ui/ui_manager.js",
+        "template-modules/apps/llm-explainer/app/ui/visualization.js",
+        "template-modules/apps/llm-explainer/app/utils/htm.js",
+        "template-modules/apps/llm-explainer/app/utils/uhtml.js",
+        "template-modules/apps/llm-explainer/app/utils/utils.js",
+        "template-modules/apps/llm-explainer/app/vendor/preact-hooks.js",
+        "template-modules/apps/llm-explainer/app/vendor/preact-jsx-runtime.js",
+        "template-modules/apps/llm-explainer/app/vendor/preact-signals-core.js",
+        "template-modules/apps/llm-explainer/app/vendor/preact-signals.js",
+        "template-modules/apps/llm-explainer/app/vendor/preact.js",
+        "template-modules/apps/llm-explainer/assets/ASCI-Red-at-Sandia-National-Laboratories_1741087573237_0.png",
+        "template-modules/apps/llm-explainer/assets/D-word-embeddings-visualization_1741081721935_0.jpg",
+        "template-modules/apps/llm-explainer/assets/Gerke-Workspace-2040-x-1360-px-3-1024x683_1741094532933_0.jpg",
+        "template-modules/apps/llm-explainer/assets/Moore's_Law_Transistor_Count_1970-2020_1741087259724_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741075010337_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741078780757_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741078793566_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741080241055_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741082256224_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741084085961_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741084662690_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741089636658_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741090418721_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741090493274_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741092393633_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741092411082_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741092489544_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741092774824_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741092889249_0.png",
+        "template-modules/apps/llm-explainer/assets/image_1741094339333_0.png",
+        "template-modules/apps/llm-explainer/assets/images/readme.md",
+        "template-modules/apps/llm-explainer/assets/youtube/eMlx5fFNoYc.jpg",
+        "template-modules/apps/llm-explainer/manifest.yaml",
+        "template-modules/apps/llm-explainer/models/.gitignore",
+        "template-modules/apps/llm-explainer/models/index.json",
+        "template-modules/apps/llm-explainer/vendor/htm/htm.module.js",
+        "template-modules/apps/llm-explainer/vendor/ml-pca.mjs",
+        "template-modules/apps/llm-explainer/vendor/onnxruntime/ort-wasm-simd-threaded.jsep.mjs",
+        "template-modules/apps/llm-explainer/vendor/onnxruntime/ort-wasm-simd-threaded.jsep.wasm",
+        "template-modules/apps/llm-explainer/vendor/onnxruntime/ort-wasm-simd-threaded.mjs",
+        "template-modules/apps/llm-explainer/vendor/onnxruntime/ort-wasm-simd-threaded.wasm",
+        "template-modules/apps/llm-explainer/vendor/onnxruntime/ort.wasm.min.mjs",
+        "template-modules/apps/llm-explainer/vendor/plotly/plotly.min.js",
+        "template-modules/apps/llm-explainer/vendor/preact/hooks.module.js",
+        "template-modules/apps/llm-explainer/vendor/preact/jsx-runtime.module.js",
+        "template-modules/apps/llm-explainer/vendor/preact/jsxRuntime.module.js.map",
+        "template-modules/apps/llm-explainer/vendor/preact/preact.module.js",
+        "template-modules/apps/llm-explainer/vendor/preact/signals-core.module.js",
+        "template-modules/apps/llm-explainer/vendor/preact/signals.module.js",
+        "template-modules/apps/llm-explainer/vendor/three/OrbitControls.js",
+        "template-modules/apps/llm-explainer/vendor/three/three.module.js",
+        "template-modules/apps/llm-explainer/vendor/transformers/transformers.min.js",
+        "template-modules/plugins/browser-mounter/manifest.yaml",
+        "template-modules/plugins/browser-mounter/native-provider.json",
+        "template-modules/plugins/drawio-viewport/manifest.yaml",
+        "template-modules/plugins/drawio-viewport/native-provider.json",
+        "template-modules/plugins/fragment-autoplay/manifest.yaml",
+        "template-modules/plugins/fragment-autoplay/native-provider.json",
+        "template-modules/plugins/laserpointer/laserpointer.js",
+        "template-modules/plugins/laserpointer/manifest.yaml",
+        "template-modules/plugins/laserpointer/native-plugin.js",
+        "template-modules/plugins/notes-client/manifest.yaml",
+        "template-modules/plugins/notes-client/notes-client.js_",
+        "template-modules/plugins/notes-client/package.json",
+        "template-modules/plugins/notes-client/remote-notes-client.js",
+        "template-modules/plugins/rectdraw/manifest.yaml",
+        "template-modules/plugins/rectdraw/native-plugin.js",
+        "template-modules/plugins/rectdraw/rectdraw.js",
+        "template-modules/plugins/revealjs/manifest.yaml",
+        "template-modules/plugins/revealjs/native-provider.json",
+        "template-modules/plugins/scalemenu/manifest.yaml",
+        "template-modules/plugins/scalemenu/native-plugin.js",
+        "template-modules/plugins/scalemenu/scalemenu.js",
+        "template-modules/plugins/slot-mounter/README.md",
+        "template-modules/plugins/slot-mounter/manifest.yaml",
+        "template-modules/plugins/slot-mounter/slot-mounter.js",
+        "template-modules/presets/hs-esslingen-llm/manifest.yaml",
+        "template-modules/presets/hs-esslingen/manifest.yaml",
+        "template-modules/presets/standard-ann/manifest.yaml",
+        "template-modules/presets/standard/manifest.yaml",
+        "template-modules/runtimes/code-server/manifest.yaml",
+        "template-modules/runtimes/code-server/serve.sh",
+        "template-modules/runtimes/marimo/manifest.yaml",
+        "template-modules/runtimes/marimo/serve.sh",
+        "template-modules/runtimes/remote-notes-client/MANIFEST.md",
+        "template-modules/runtimes/remote-notes-client/base__remote-notes-client.js",
+        "template-modules/runtimes/remote-notes-client/manifest.yaml",
+        "template-modules/runtimes/remote-notes-client/package.json",
+        "template-modules/runtimes/remote-notes-client/presentation-libs/socket.io.js",
+        "template-modules/runtimes/remote-notes-client/remote-notes-client.js",
+        "template-modules/runtimes/remote-notes-client/upload-presentation",
+        "template-modules/runtimes/remote-notes-server/Makefile",
+        "template-modules/runtimes/remote-notes-server/README.md",
+        "template-modules/runtimes/remote-notes-server/go.mod",
+        "template-modules/runtimes/remote-notes-server/go.sum",
+        "template-modules/runtimes/remote-notes-server/internal/notes/auth.go",
+        "template-modules/runtimes/remote-notes-server/internal/notes/auth_test.go",
+        "template-modules/runtimes/remote-notes-server/internal/notes/handlers.go",
+        "template-modules/runtimes/remote-notes-server/internal/notes/index.html",
+        "template-modules/runtimes/remote-notes-server/internal/notes/presentations.go",
+        "template-modules/runtimes/remote-notes-server/internal/notes/presentations_test.go",
+        "template-modules/runtimes/remote-notes-server/internal/notes/server.go",
+        "template-modules/runtimes/remote-notes-server/internal/notes/server_test.go",
+        "template-modules/runtimes/remote-notes-server/internal/notes/sessions.go",
+        "template-modules/runtimes/remote-notes-server/internal/notes/sessions_test.go",
+        "template-modules/runtimes/remote-notes-server/internal/notes/socket.io.min.js",
+        "template-modules/runtimes/remote-notes-server/internal/notes/socketio_asset.go",
+        "template-modules/runtimes/remote-notes-server/internal/notes/templates.go",
+        "template-modules/runtimes/remote-notes-server/main.go",
+        "template-modules/runtimes/remote-notes-server/manifest.yaml",
+        "template-modules/runtimes/remote-notes-server/notes-server",
+        "template-modules/runtimes/remote-notes-server/notes-server.js",
+        "template-modules/templates/hs-esslingen/manifest.yaml",
+        "template-modules/templates/hs-esslingen/presentation.typ",
+        "template-modules/templates/standard-vscode/manifest.yaml",
+        "template-modules/templates/standard-vscode/native.html",
+        "template-modules/templates/standard-vscode/presentation.typ",
+        "template-modules/templates/standard/manifest.yaml",
+        "template-modules/templates/standard/presentation.typ",
+        "template-modules/templates/zukunftsspender/manifest.yaml",
+        "template-modules/templates/zukunftsspender/presentation.typ",
+        "uv.lock"
+      ],
+      "workingTreeChangesWithinScope": [
+        "AM README.md",
+        "A  app/__main__.py",
+        "A  app/artifacts/__init__.py",
+        "A  app/artifacts/current_build.py",
+        "A  app/artifacts/direct.py",
+        "A  app/artifacts/filesystem.py",
+        "A  app/artifacts/leases.py",
+        "A  app/artifacts/lifecycle.py",
+        "AM app/artifacts/locations.py",
+        "A  app/artifacts/models.py",
+        "A  app/artifacts/published.py",
+        "A  app/artifacts/publisher.py",
+        "AM app/artifacts/retention.py",
+        "A  app/artifacts/ui.py",
+        "A  app/artifacts/validation.py",
+        "A  app/assets/icon16.png",
+        "A  app/assets/icon50.png",
+        "A  app/assets/icon64.png",
+        "A  app/assets/icon_large.png",
+        "A  app/authoring/__init__.py",
+        "A  app/authoring/backgrounds.py",
+        "A  app/authoring/behavior.py",
+        "AM app/authoring/boundary.py",
+        "A  app/authoring/chapter_start_reference.py",
+        "AM app/authoring/citations.py",
+        "A  app/authoring/content.py",
+        "A  app/authoring/contents.py",
+        "AM app/authoring/diagnostic_text.py",
+        "A  app/authoring/diagnostics.py",
+        "A  app/authoring/figures.py",
+        "A  app/authoring/generated.py",
+        "A  app/authoring/lexing.py",
+        "A  app/authoring/media.py",
+        "AM app/authoring/models.py",
+        "AM app/authoring/native_adapter.py",
+        "AM app/authoring/planner.py",
+        "A  app/authoring/presentation_lists.py",
+        "AM app/authoring/resolver.py",
+        "A  app/authoring/serialization.py",
+        "A  app/authoring/slide_reference.py",
+        "A  app/authoring/source_location.py",
+        "A  app/authoring/sources.py",
+        "A  app/authoring/structure.py",
+        "A  app/authoring/styling.py",
+        "A  app/authoring/tables.py",
+        "A  app/authoring/visibility.py",
+        "AM app/builtin_artifacts/lecturer-builtin-manifest.json",
+        "A  app/builtin_artifacts/plugins/browser-mounter/manifest.yaml",
+        "AM app/builtin_artifacts/plugins/browser-mounter/native-provider.json",
+        "A  app/builtin_artifacts/plugins/drawio-viewport/manifest.yaml",
+        "AM app/builtin_artifacts/plugins/drawio-viewport/native-provider.json",
+        "A  app/builtin_artifacts/plugins/fragment-autoplay/manifest.yaml",
+        "AM app/builtin_artifacts/plugins/fragment-autoplay/native-provider.json",
+        "A  app/builtin_artifacts/plugins/laserpointer/laserpointer.js",
+        "A  app/builtin_artifacts/plugins/laserpointer/manifest.yaml",
+        "AM app/builtin_artifacts/plugins/laserpointer/native-plugin.js",
+        "A  app/builtin_artifacts/plugins/rectdraw/manifest.yaml",
+        "AM app/builtin_artifacts/plugins/rectdraw/native-plugin.js",
+        "A  app/builtin_artifacts/plugins/rectdraw/rectdraw.js",
+        "A  app/builtin_artifacts/plugins/revealjs/manifest.yaml",
+        "AM app/builtin_artifacts/plugins/revealjs/native-provider.json",
+        "A  app/builtin_artifacts/plugins/scalemenu/manifest.yaml",
+        "AM app/builtin_artifacts/plugins/scalemenu/native-plugin.js",
+        "A  app/builtin_artifacts/plugins/scalemenu/scalemenu.js",
+        "A  app/builtin_artifacts/runtimes/code-server/manifest.yaml",
+        "A  app/builtin_artifacts/runtimes/code-server/serve.sh",
+        "A  app/builtin_artifacts/templates/suite-default/README.md",
+        "A  app/builtin_artifacts/templates/suite-default/manifest.yaml",
+        "AM app/builtin_artifacts/templates/suite-default/presentation.html",
+        "A  app/builtin_artifacts/templates/suite-default/presentation.typ",
+        "A  app/builtin_artifacts/templates/suite-default/template/headings_lists.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/layout-spacing-system.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/layout.css",
+        "AM app/builtin_artifacts/templates/suite-default/template/layout.js",
+        "A  app/builtin_artifacts/templates/suite-default/template/native-adapter.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/LICENSE",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.eot",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.ttf",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.woff",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.eot",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.ttf",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.woff",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.eot",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.ttf",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.woff",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.eot",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.ttf",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.woff",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/reveal-theme/white.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/semantic-blocks.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/table-designs/table-bullets.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/table-designs/topic-band-table.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/table-designs/topic-card-table.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/table-designs/topic-lane-table.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/table-designs/topic-outline-table.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/table-designs/topic-panel-table.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/table-designs/topic-showcase-table.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/table-designs/topic-step-table.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/table-designs/topic-tag-table.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/tabler-icons/alert-circle.svg",
+        "A  app/builtin_artifacts/templates/suite-default/template/tabler-icons/alert-triangle.svg",
+        "A  app/builtin_artifacts/templates/suite-default/template/tabler-icons/bulb.svg",
+        "A  app/builtin_artifacts/templates/suite-default/template/tabler-icons/circle-check.svg",
+        "A  app/builtin_artifacts/templates/suite-default/template/tabler-icons/circle-x.svg",
+        "A  app/builtin_artifacts/templates/suite-default/template/tabler-icons/circle.svg",
+        "A  app/builtin_artifacts/templates/suite-default/template/tabler-icons/exclamation-circle.svg",
+        "A  app/builtin_artifacts/templates/suite-default/template/tabler-icons/help-circle.svg",
+        "A  app/builtin_artifacts/templates/suite-default/template/tabler-icons/info-circle.svg",
+        "A  app/builtin_artifacts/templates/suite-default/template/tabler-icons/shield-exclamation.svg",
+        "A  app/builtin_artifacts/templates/suite-default/template/tables.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/theme.css",
+        "A  app/builtin_artifacts/templates/suite-default/template/variables.css",
+        "A  app/builtin_artifacts/templates/suite-default/theme.typ",
+        "A  app/builtin_artifacts/themes/default/manifest.yaml",
+        "AM app/cli.py",
+        "AM app/compiler.py",
+        "A  app/compiler_packages.py",
+        "A  app/compiler_process.py",
+        "A  app/compiler_worker.py",
+        "AM app/config.py",
+        "AM app/contracts/README.md",
+        "A  app/contracts/__init__.py",
+        "AM app/contracts/app-component-authoring-extension.json",
+        "A  app/contracts/artifact-lifecycle-vectors.json",
+        "AM app/contracts/artifact-manifest.schema.json",
+        "AM app/contracts/authoring-contract.json",
+        "AM app/contracts/capability-materialization-contract.json",
+        "AM app/contracts/current-pointer.schema.json",
+        "AM app/contracts/document-heading-numbering-authoring-extension.json",
+        "A  app/contracts/extensions.py",
+        "AM app/contracts/generation-job.schema.json",
+        "AM app/contracts/integration-matrix.json",
+        "AM app/contracts/manifest.json",
+        "AM app/contracts/media-backgrounds-v1.json",
+        "AM app/contracts/media-sizing-authoring-extension.json",
+        "AM app/contracts/presentation-contents-authoring-extension.json",
+        "A  app/contracts/qualification.json",
+        "AM app/contracts/reference-occurrence-contract.json",
+        "AM app/contracts/semantics.py",
+        "AM app/contracts/slide-media-autoscale-authoring-extension.json",
+        "AM app/contracts/source-record-contract.json",
+        "AM app/contracts/theme-authoring-extension.json",
+        "AM app/contracts/title-slide-style-authoring-extension.json",
+        "A  app/fonts/DEJAVU-LICENSE.txt",
+        "A  app/fonts/DejaVuSans-Bold.ttf",
+        "A  app/fonts/DejaVuSans-BoldOblique.ttf",
+        "A  app/fonts/DejaVuSans-Oblique.ttf",
+        "A  app/fonts/DejaVuSans.ttf",
+        "A  app/fonts/DejaVuSansMono-Bold.ttf",
+        "A  app/fonts/DejaVuSansMono-BoldOblique.ttf",
+        "A  app/fonts/DejaVuSansMono-Oblique.ttf",
+        "A  app/fonts/DejaVuSansMono.ttf",
+        "A  app/fonts/manifest.json",
+        "AM app/gui.py",
+        "A  app/logseq/__init__.py",
+        "AM app/logseq/assets.py",
+        "AM app/logseq/decoding.py",
+        "A  app/logseq/gateway.py",
+        "A  app/logseq/native.py",
+        "A  app/logseq/presentation_selection.py",
+        "AM app/logseq/repository.py",
+        "A  app/logseq/selection.py",
+        "AM app/logseq/snapshot.py",
+        "A  app/logseq/target_snapshot.py",
+        "A  app/media/__init__.py",
+        "AM app/media/converters.py",
+        "A  app/media/diagrams.py",
+        "AM app/media/math.py",
+        "A  app/media/svg_pdf.py",
+        "AM app/native_processor.py",
+        "A  app/performance.py",
+        "A  app/presentation/__init__.py",
+        "A  app/presentation/env_resolver.py",
+        "A  app/presentation/frontend_runtime.py",
+        "AM app/presentation/native_preview.py",
+        "A  app/presentation/opening.py",
+        "A  app/presentation/remote_upload.py",
+        "A  app/presentation/runtime_assets.py",
+        "A  app/presentation/runtime_manager.py",
+        "A  app/presentation/server_app.py",
+        "AM app/presentation/server_process.py",
+        "AM app/presentation/server_registry.py",
+        "A  app/presentation/session_specs.py",
+        "AM app/presentation/sessions.py",
+        "A  app/presentation/webview_process.py",
+        "A  app/processor.py",
+        "A  app/qualifications/__init__.py",
+        "A  app/qualifications/behavior-91c02be482bb4258.json",
+        "A  app/qualifications/chapter-start-references-e78ef7ae27d133d5.json",
+        "A  app/qualifications/curated-default-0013525f486810a0.json",
+        "A  app/qualifications/document-heading-numbering-7b6683d39742e2f8.json",
+        "A  app/qualifications/generated-e1d6ac22c9a40d03.json",
+        "A  app/qualifications/large-app-resources-0b88c6c6472c010c.json",
+        "A  app/qualifications/local-theme-compat-d7253d98142bc4cf.json",
+        "A  app/qualifications/manifest.json",
+        "A  app/qualifications/media-sizing-a9ff9ed830e76da4.json",
+        "A  app/qualifications/native-app-components-401ebf3ee77277a2.json",
+        "A  app/qualifications/neutral-theme-00286aba22d127a5.json",
+        "A  app/qualifications/neutral-theme-52a3210b981db8a0.json",
+        "A  app/qualifications/presentation-appearance-d59ccbcbb4d5cb2e.json",
+        "A  app/qualifications/presentation-contents-a6682ef913655091.json",
+        "A  app/qualifications/slide-media-autoscale-249eccf9e78c7ff7.json",
+        "A  app/qualifications/templates-0a142b19455d9321.json",
+        "A  app/qualifications/theme-title-fallback-894b3784f1d5b1d7.json",
+        "A  app/renderer/__init__.py",
+        "A  app/renderer/backgrounds.py",
+        "A  app/renderer/block_renderer.py",
+        "A  app/renderer/browser.py",
+        "AM app/renderer/composition_static.py",
+        "A  app/renderer/generated.py",
+        "A  app/renderer/layouts.py",
+        "AM app/renderer/presentation.py",
+        "A  app/renderer/resource_bundle.py",
+        "A  app/renderer/resources/compiler.json",
+        "A  app/renderer/resources/native.css",
+        "A  app/renderer/resources/native.typ",
+        "AM app/renderer/resources/presentation-base.html",
+        "A  app/renderer/resources/runtime/HIGHLIGHT-LICENSE.txt",
+        "A  app/renderer/resources/runtime/REVEAL-LICENSE.txt",
+        "AM app/renderer/resources/runtime/content-fit.js",
+        "A  app/renderer/resources/runtime/highlight.css",
+        "A  app/renderer/resources/runtime/highlight.js",
+        "A  app/renderer/resources/runtime/libraries.json",
+        "A  app/renderer/resources/runtime/native-runtime.css",
+        "AM app/renderer/resources/runtime/native-runtime.js",
+        "AM app/renderer/resources/runtime/native-session.js",
+        "A  app/renderer/resources/runtime/reveal.css",
+        "A  app/renderer/resources/runtime/reveal.js",
+        "A  app/renderer/resources/table-designs/table-bullets.css",
+        "A  app/renderer/resources/table-designs/topic-band-table.css",
+        "A  app/renderer/resources/table-designs/topic-card-table.css",
+        "A  app/renderer/resources/table-designs/topic-lane-table.css",
+        "A  app/renderer/resources/table-designs/topic-outline-table.css",
+        "A  app/renderer/resources/table-designs/topic-panel-table.css",
+        "A  app/renderer/resources/table-designs/topic-showcase-table.css",
+        "A  app/renderer/resources/table-designs/topic-step-table.css",
+        "A  app/renderer/resources/table-designs/topic-tag-table.css",
+        "A  app/renderer/resources/tables.css",
+        "AM app/renderer/runtime.py",
+        "A  app/renderer/tables.py",
+        "AM app/renderer/template_shell.py",
+        "AM app/renderer/typst_renderer.py",
+        "A  app/renderer/typst_tables.py",
+        "AM app/state.py",
+        "A  app/template_architecture/__init__.py",
+        "A  app/template_architecture/builtin.py",
+        "A  app/template_architecture/capabilities.py",
+        "A  app/template_architecture/catalog.py",
+        "A  app/template_architecture/copy_template.py",
+        "AM app/template_architecture/input_resources.py",
+        "AM app/template_architecture/materializer.py",
+        "A  app/template_architecture/models.py",
+        "AM app/template_architecture/native_resources.py",
+        "AM app/template_architecture/resolver.py",
+        "A  app/template_architecture/template_copy_filesystem.py",
+        "A  app/typst-packages/manifest.json",
+        "A  app/typst-packages/preview/jogs/0.2.4/LICENSE",
+        "A  app/typst-packages/preview/jogs/0.2.4/README.md",
+        "A  app/typst-packages/preview/jogs/0.2.4/jogs.wasm",
+        "A  app/typst-packages/preview/jogs/0.2.4/lib.typ",
+        "A  app/typst-packages/preview/jogs/0.2.4/license.html",
+        "A  app/typst-packages/preview/jogs/0.2.4/typst.toml",
+        "A  app/typst-packages/preview/m-jaxon/0.1.2/LICENSE",
+        "A  app/typst-packages/preview/m-jaxon/0.1.2/NOTICE",
+        "A  app/typst-packages/preview/m-jaxon/0.1.2/README.md",
+        "A  app/typst-packages/preview/m-jaxon/0.1.2/lib.typ",
+        "A  app/typst-packages/preview/m-jaxon/0.1.2/mj.js",
+        "A  app/typst-packages/preview/m-jaxon/0.1.2/mj.typ",
+        "A  app/typst-packages/preview/m-jaxon/0.1.2/typst.toml",
+        "A  app/typst-packages/preview/wrap-it/0.1.0/LICENSE",
+        "A  app/typst-packages/preview/wrap-it/0.1.0/README.md",
+        "A  app/typst-packages/preview/wrap-it/0.1.0/typst.toml",
+        "A  app/typst-packages/preview/wrap-it/0.1.0/wrap-it.typ",
+        "AM app/ui/auto_generate_ui.py",
+        "A  app/ui/background_loader.py",
+        "A  app/ui/config_ui.py",
+        "AM app/ui/fonts.py",
+        "A  app/ui/live_server_ui.py",
+        "AM app/ui/native_selection_list.py",
+        "A  app/ui/presentation_tree.py",
+        "AM app/ui/problem_list.py",
+        "A  app/ui/tool_console.py",
+        "A  app/ui/types.py",
+        "A  app/ui/ui_calls.py",
+        "A  app/watcher/__init__.py",
+        "A  app/watcher/auto_generator.py",
+        "AM app/watcher/page_monitor.py",
+        "A  app/watcher/template_monitor.py",
+        "AM contracts/drafts/README.md",
+        "AM contracts/drafts/artifact-lifecycle-contract.json",
+        "A  contracts/drafts/artifact-lifecycle-vectors.json",
+        "AM contracts/drafts/artifact-manifest.schema.json",
+        "AM contracts/drafts/authoring-contract.json",
+        "AM contracts/drafts/capability-materialization-contract.json",
+        "AM contracts/drafts/current-pointer.schema.json",
+        "AM contracts/drafts/generation-job.schema.json",
+        "AM contracts/drafts/integration-matrix.json",
+        "AM contracts/drafts/reference-occurrence-contract.json",
+        "AM contracts/drafts/source-record-contract.json",
+        "A  docs/native-config.example.yaml",
+        "AM pyproject.toml",
+        "A  requirements.txt",
+        "A  template-modules/apps/ann-demonstrator/app/include.js",
+        "A  template-modules/apps/ann-demonstrator/components/COMPONENTS.md",
+        "A  template-modules/apps/ann-demonstrator/components/nn-demonstrator.css",
+        "A  template-modules/apps/ann-demonstrator/components/nn-demonstrator.js",
+        "A  template-modules/apps/ann-demonstrator/components/nn-demonstrator.umd.cjs",
+        "A  template-modules/apps/ann-demonstrator/docs/remote-control-architecture.md",
+        "A  template-modules/apps/ann-demonstrator/manifest.yaml",
+        "A  template-modules/apps/ann-demonstrator/typst/spacer.svg",
+        "A  template-modules/apps/llm-explainer/app/app.js",
+        "A  template-modules/apps/llm-explainer/app/bootstrap.js",
+        "A  template-modules/apps/llm-explainer/app/components/embeddings_panel.js",
+        "A  template-modules/apps/llm-explainer/app/components/feed_forward.js",
+        "A  template-modules/apps/llm-explainer/app/components/index.js",
+        "A  template-modules/apps/llm-explainer/app/components/layer_progression.js",
+        "A  template-modules/apps/llm-explainer/app/components/logits_panel.js",
+        "A  template-modules/apps/llm-explainer/app/components/model_params.js",
+        "A  template-modules/apps/llm-explainer/app/components/model_tokenize.js",
+        "A  template-modules/apps/llm-explainer/app/components/nwp_panel.js",
+        "A  template-modules/apps/llm-explainer/app/components/plot_embeddings.js",
+        "A  template-modules/apps/llm-explainer/app/components/registry.js",
+        "A  template-modules/apps/llm-explainer/app/components/self_attention.js",
+        "A  template-modules/apps/llm-explainer/app/components/text_input.js",
+        "A  template-modules/apps/llm-explainer/app/components/tokens.js",
+        "A  template-modules/apps/llm-explainer/app/components/word_token_embedding.js",
+        "A  template-modules/apps/llm-explainer/app/config.js",
+        "A  template-modules/apps/llm-explainer/app/core/model_calculator.js",
+        "A  template-modules/apps/llm-explainer/app/core/models.js",
+        "A  template-modules/apps/llm-explainer/app/core/nwp.js",
+        "A  template-modules/apps/llm-explainer/app/core/onnx_embeddings.js",
+        "A  template-modules/apps/llm-explainer/app/core/onnx_runner.js",
+        "A  template-modules/apps/llm-explainer/app/core/params.js",
+        "A  template-modules/apps/llm-explainer/app/core/pipeline.js",
+        "A  template-modules/apps/llm-explainer/app/core/state.js",
+        "A  template-modules/apps/llm-explainer/app/core/token_processor.js",
+        "A  template-modules/apps/llm-explainer/app/demo_base.css",
+        "A  template-modules/apps/llm-explainer/app/demo_dark.css",
+        "A  template-modules/apps/llm-explainer/app/demo_light.css",
+        "A  template-modules/apps/llm-explainer/app/include.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/index.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/registry.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/architecture.css",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/architecture.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/embedding_mapping.css",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/embedding_mapping.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/embeddings.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/feed_forward.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/index.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/layer_progression.css",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/layer_progression.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/logits.css",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/logits.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/model_params.css",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/model_params.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/nwp.css",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/nwp.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/self_attention.js",
+        "A  template-modules/apps/llm-explainer/app/mounts/slides/tokenization.js",
+        "AM template-modules/apps/llm-explainer/app/reveal/initReveal.js",
+        "A  template-modules/apps/llm-explainer/app/state/signals.js",
+        "A  template-modules/apps/llm-explainer/app/styles/base.css",
+        "A  template-modules/apps/llm-explainer/app/sync.js",
+        "A  template-modules/apps/llm-explainer/app/ui/AppShell.js",
+        "A  template-modules/apps/llm-explainer/app/ui/attention.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/embeddings_calc.css",
+        "A  template-modules/apps/llm-explainer/app/ui/components/embeddings_calc.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/embeddings_calc_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/embeddings_calc_shell.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/embeddings_calc_summary.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/embeddings_panel.css",
+        "A  template-modules/apps/llm-explainer/app/ui/components/embeddings_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/embeddings_plot.css",
+        "A  template-modules/apps/llm-explainer/app/ui/components/embeddings_plot.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/embeddings_plot_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/feedForward.css",
+        "A  template-modules/apps/llm-explainer/app/ui/components/feedForward.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/feed_forward_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/layer_progression_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/logits_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/nwp_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/params_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/self_attention.css",
+        "A  template-modules/apps/llm-explainer/app/ui/components/self_attention.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/self_attention_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/sentence_input.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/status_banner.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/text_input_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/tokenization_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/tokens_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/components/word_token_embedding_panel.js",
+        "A  template-modules/apps/llm-explainer/app/ui/layerProgression.js",
+        "A  template-modules/apps/llm-explainer/app/ui/signal_helpers.js",
+        "A  template-modules/apps/llm-explainer/app/ui/tokens.css",
+        "A  template-modules/apps/llm-explainer/app/ui/tokens.js",
+        "A  template-modules/apps/llm-explainer/app/ui/ui_manager.js",
+        "A  template-modules/apps/llm-explainer/app/ui/visualization.js",
+        "A  template-modules/apps/llm-explainer/app/utils/htm.js",
+        "A  template-modules/apps/llm-explainer/app/utils/uhtml.js",
+        "A  template-modules/apps/llm-explainer/app/utils/utils.js",
+        "A  template-modules/apps/llm-explainer/app/vendor/preact-hooks.js",
+        "A  template-modules/apps/llm-explainer/app/vendor/preact-jsx-runtime.js",
+        "A  template-modules/apps/llm-explainer/app/vendor/preact-signals-core.js",
+        "A  template-modules/apps/llm-explainer/app/vendor/preact-signals.js",
+        "A  template-modules/apps/llm-explainer/app/vendor/preact.js",
+        "A  template-modules/apps/llm-explainer/assets/ASCI-Red-at-Sandia-National-Laboratories_1741087573237_0.png",
+        "A  template-modules/apps/llm-explainer/assets/D-word-embeddings-visualization_1741081721935_0.jpg",
+        "A  template-modules/apps/llm-explainer/assets/Gerke-Workspace-2040-x-1360-px-3-1024x683_1741094532933_0.jpg",
+        "A  template-modules/apps/llm-explainer/assets/Moore's_Law_Transistor_Count_1970-2020_1741087259724_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741075010337_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741078780757_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741078793566_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741080241055_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741082256224_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741084085961_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741084662690_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741089636658_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741090418721_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741090493274_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741092393633_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741092411082_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741092489544_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741092774824_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741092889249_0.png",
+        "A  template-modules/apps/llm-explainer/assets/image_1741094339333_0.png",
+        "A  template-modules/apps/llm-explainer/assets/images/readme.md",
+        "A  template-modules/apps/llm-explainer/assets/youtube/eMlx5fFNoYc.jpg",
+        "A  template-modules/apps/llm-explainer/manifest.yaml",
+        "A  template-modules/apps/llm-explainer/models/.gitignore",
+        "A  template-modules/apps/llm-explainer/models/index.json",
+        "A  template-modules/apps/llm-explainer/vendor/htm/htm.module.js",
+        "A  template-modules/apps/llm-explainer/vendor/ml-pca.mjs",
+        "A  template-modules/apps/llm-explainer/vendor/onnxruntime/ort-wasm-simd-threaded.jsep.mjs",
+        "A  template-modules/apps/llm-explainer/vendor/onnxruntime/ort-wasm-simd-threaded.jsep.wasm",
+        "A  template-modules/apps/llm-explainer/vendor/onnxruntime/ort-wasm-simd-threaded.mjs",
+        "A  template-modules/apps/llm-explainer/vendor/onnxruntime/ort-wasm-simd-threaded.wasm",
+        "A  template-modules/apps/llm-explainer/vendor/onnxruntime/ort.wasm.min.mjs",
+        "A  template-modules/apps/llm-explainer/vendor/plotly/plotly.min.js",
+        "A  template-modules/apps/llm-explainer/vendor/preact/hooks.module.js",
+        "A  template-modules/apps/llm-explainer/vendor/preact/jsx-runtime.module.js",
+        "A  template-modules/apps/llm-explainer/vendor/preact/jsxRuntime.module.js.map",
+        "A  template-modules/apps/llm-explainer/vendor/preact/preact.module.js",
+        "A  template-modules/apps/llm-explainer/vendor/preact/signals-core.module.js",
+        "A  template-modules/apps/llm-explainer/vendor/preact/signals.module.js",
+        "A  template-modules/apps/llm-explainer/vendor/three/OrbitControls.js",
+        "A  template-modules/apps/llm-explainer/vendor/three/three.module.js",
+        "A  template-modules/apps/llm-explainer/vendor/transformers/transformers.min.js",
+        "A  template-modules/plugins/notes-client/manifest.yaml",
+        "A  template-modules/plugins/notes-client/notes-client.js_",
+        "AM template-modules/plugins/notes-client/package.json",
+        "AM template-modules/plugins/notes-client/remote-notes-client.js",
+        "A  template-modules/plugins/slot-mounter/README.md",
+        "A  template-modules/plugins/slot-mounter/manifest.yaml",
+        "A  template-modules/plugins/slot-mounter/slot-mounter.js",
+        "A  template-modules/presets/hs-esslingen-llm/manifest.yaml",
+        "A  template-modules/presets/hs-esslingen/manifest.yaml",
+        "A  template-modules/presets/standard-ann/manifest.yaml",
+        "A  template-modules/presets/standard/manifest.yaml",
+        "A  template-modules/runtimes/marimo/manifest.yaml",
+        "A  template-modules/runtimes/marimo/serve.sh",
+        "AM template-modules/runtimes/remote-notes-client/MANIFEST.md",
+        "A  template-modules/runtimes/remote-notes-client/base__remote-notes-client.js",
+        "A  template-modules/runtimes/remote-notes-client/manifest.yaml",
+        "A  template-modules/runtimes/remote-notes-client/package.json",
+        "A  template-modules/runtimes/remote-notes-client/presentation-libs/socket.io.js",
+        "AM template-modules/runtimes/remote-notes-client/remote-notes-client.js",
+        "A  template-modules/runtimes/remote-notes-client/upload-presentation",
+        "A  template-modules/runtimes/remote-notes-server/Makefile",
+        "AM template-modules/runtimes/remote-notes-server/README.md",
+        "A  template-modules/runtimes/remote-notes-server/go.mod",
+        "A  template-modules/runtimes/remote-notes-server/go.sum",
+        "A  template-modules/runtimes/remote-notes-server/internal/notes/auth.go",
+        "A  template-modules/runtimes/remote-notes-server/internal/notes/auth_test.go",
+        "A  template-modules/runtimes/remote-notes-server/internal/notes/handlers.go",
+        "AM template-modules/runtimes/remote-notes-server/internal/notes/index.html",
+        "A  template-modules/runtimes/remote-notes-server/internal/notes/presentations.go",
+        "A  template-modules/runtimes/remote-notes-server/internal/notes/presentations_test.go",
+        "AM template-modules/runtimes/remote-notes-server/internal/notes/server.go",
+        "A  template-modules/runtimes/remote-notes-server/internal/notes/server_test.go",
+        "A  template-modules/runtimes/remote-notes-server/internal/notes/sessions.go",
+        "A  template-modules/runtimes/remote-notes-server/internal/notes/sessions_test.go",
+        "A  template-modules/runtimes/remote-notes-server/internal/notes/socket.io.min.js",
+        "A  template-modules/runtimes/remote-notes-server/internal/notes/socketio_asset.go",
+        "A  template-modules/runtimes/remote-notes-server/internal/notes/templates.go",
+        "A  template-modules/runtimes/remote-notes-server/main.go",
+        "A  template-modules/runtimes/remote-notes-server/manifest.yaml",
+        "A  template-modules/runtimes/remote-notes-server/notes-server",
+        "AM template-modules/runtimes/remote-notes-server/notes-server.js",
+        "AM uv.lock",
+        "?? app/logseq/native_identity.py",
+        "?? app/renderer/resources/runtime/publisher-aliases.js",
+        "?? app/transition/"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "a590bc03c21acd5cb38f5daa6c94565cb3d30d7d616f700fd8123fac65551872",
+          "bytes": 20923
+        },
+        {
+          "path": "app/__main__.py",
+          "sha256": "66d802020b5637e771edcfe3ae4a060499697c4ae341dad3831bd5be79bb3033",
+          "bytes": 71
+        },
+        {
+          "path": "app/artifacts/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "app/artifacts/current_build.py",
+          "sha256": "806d4c43f15bfd43e60f141a6ec330500caeb21c52be6f93204a2a4242dc4592",
+          "bytes": 32055
+        },
+        {
+          "path": "app/artifacts/direct.py",
+          "sha256": "25a37cc32975c3cd5ed4347d4f83e263cae07ea0901ba8b5ac731a677c086ae9",
+          "bytes": 2896
+        },
+        {
+          "path": "app/artifacts/filesystem.py",
+          "sha256": "b122d4253dac31aee23a6d81cfb7703abfebfde418c1a16de181d935487a4ddb",
+          "bytes": 3568
+        },
+        {
+          "path": "app/artifacts/leases.py",
+          "sha256": "1b94b8edb20b225e04ca8b1c31b9667c94a4852da510cf896a138323bec2ea70",
+          "bytes": 4093
+        },
+        {
+          "path": "app/artifacts/lifecycle.py",
+          "sha256": "b9940cf62f3c0da20339c98da5e0564c5b30e6fc67a37beea837e41459390365",
+          "bytes": 6748
+        },
+        {
+          "path": "app/artifacts/locations.py",
+          "sha256": "33c017166ee1635c099dfa3a2e44c692bc14e95f88c2e59eb3f6ff4fae4ad247",
+          "bytes": 9473
+        },
+        {
+          "path": "app/artifacts/models.py",
+          "sha256": "17345d72e328557c7c87d52fa1e80fd4f62ed97b33cb03f82dc59c49d6018a08",
+          "bytes": 7950
+        },
+        {
+          "path": "app/artifacts/published.py",
+          "sha256": "ea55709fd8a0cf84985e63fd3f51fcddcdeb1086702dfdf7cb733c881c9ca523",
+          "bytes": 2210
+        },
+        {
+          "path": "app/artifacts/publisher.py",
+          "sha256": "7f6334ef0b58a4fe4c41a29e781a210970787892dc095adc5ebfaffaaab8aba5",
+          "bytes": 33716
+        },
+        {
+          "path": "app/artifacts/retention.py",
+          "sha256": "c6bd37ee43aeee74330105fcaea9dfef65051b7bc1e765f29d5a987858d7b5a3",
+          "bytes": 13291
+        },
+        {
+          "path": "app/artifacts/ui.py",
+          "sha256": "a0658e2024a25bb753ce47f02b91406d4338aecc08044a18222c0859e52b0e1c",
+          "bytes": 17679
+        },
+        {
+          "path": "app/artifacts/validation.py",
+          "sha256": "3669814f1fd321cf4ef2373d6229803528f58405c97b2f4ce16ffeb16c55c69c",
+          "bytes": 2829
+        },
+        {
+          "path": "app/assets/icon16.png",
+          "sha256": "fd1d174bbdac6faf0ead24540539ef94ea8558c9754607f1258d59c6524be935",
+          "bytes": 2478
+        },
+        {
+          "path": "app/assets/icon50.png",
+          "sha256": "832d49c15bbf99702176109f6468657a8e971916cdc8cbcac42d80f101d9f157",
+          "bytes": 6165
+        },
+        {
+          "path": "app/assets/icon64.png",
+          "sha256": "cb0375f479198c714494f01d8b0dfd3b3e7f43d7d5b3babd40194992b941bbf3",
+          "bytes": 8879
+        },
+        {
+          "path": "app/assets/icon_large.png",
+          "sha256": "0dadaa635477441fd748ebff4fcd6ce12f2f522da0d0dcdd66bc89bb6ad04c51",
+          "bytes": 235681
+        },
+        {
+          "path": "app/authoring/__init__.py",
+          "sha256": "cb368e26e26f8d4e057c98bfe1c3c1c0d2deec64ba937aba39c5996002c4096d",
+          "bytes": 58
+        },
+        {
+          "path": "app/authoring/backgrounds.py",
+          "sha256": "c1898ada1f3535091c48ec0f288c72136d279974dd32d57147ce756ade365d04",
+          "bytes": 1942
+        },
+        {
+          "path": "app/authoring/behavior.py",
+          "sha256": "e8e6a1b63211a93ab1a07ed1f594a716ce7fbf047f8129dcd9c64cc4fb74bed4",
+          "bytes": 2716
+        },
+        {
+          "path": "app/authoring/boundary.py",
+          "sha256": "9381f7add68e72cc6154e0b0be1f30cf5fc040194df4171688849eacd2453b5d",
+          "bytes": 7503
+        },
+        {
+          "path": "app/authoring/chapter_start_reference.py",
+          "sha256": "81687de31560de9074de857801858ca7d64274678312083d2e644be56dcc0733",
+          "bytes": 5318
+        },
+        {
+          "path": "app/authoring/citations.py",
+          "sha256": "5e0edfca6dc645c0678de9759517475e3914c81f1aad2edfec2ba6b715203a08",
+          "bytes": 13070
+        },
+        {
+          "path": "app/authoring/content.py",
+          "sha256": "25eca487cfb86a762dceefef4e7714ce3ce7aa9037ed608ae8615c005d31f5bb",
+          "bytes": 7471
+        },
+        {
+          "path": "app/authoring/contents.py",
+          "sha256": "c04b02e33c0e6aa18e0ad01fb8e4cdad7fa9739f8933462869b34f9fc39ff0f2",
+          "bytes": 10059
+        },
+        {
+          "path": "app/authoring/diagnostic_text.py",
+          "sha256": "e6536a13d7eb481a8bfaec07b6e15491b4531ac577e9e6aba2cd6240a71baab1",
+          "bytes": 17065
+        },
+        {
+          "path": "app/authoring/diagnostics.py",
+          "sha256": "14130207e2a275a69b16b909fd5b4f08fe970a4cc93f4dc1f60854f27665b2c4",
+          "bytes": 1744
+        },
+        {
+          "path": "app/authoring/figures.py",
+          "sha256": "607b05d60dd5209e2b2bd6a1e710fe80260d9ec7e05566e41ffde5beef132351",
+          "bytes": 2485
+        },
+        {
+          "path": "app/authoring/generated.py",
+          "sha256": "892713f9ab9824bb5bb2e997c27f8aca8d65510e6b4d01019d59585fdaa56257",
+          "bytes": 367
+        },
+        {
+          "path": "app/authoring/lexing.py",
+          "sha256": "c27896844e2aa3e56c253c34625e455efb476aa7e26be5d59faee0ae962c8179",
+          "bytes": 4665
+        },
+        {
+          "path": "app/authoring/media.py",
+          "sha256": "eff097202729f484dc7aa66182a37e9ec3d24b7618d48429e491147188e792ac",
+          "bytes": 3342
+        },
+        {
+          "path": "app/authoring/models.py",
+          "sha256": "ce25dd47cd7203e4fb1af10b6e5262afff0dbab07ff664ac08b29f4b1386375e",
+          "bytes": 6735
+        },
+        {
+          "path": "app/authoring/native_adapter.py",
+          "sha256": "d1539e74681632241fb964bc787a87d89fd19f4a5f3de20d1486446d1567c52e",
+          "bytes": 3845
+        },
+        {
+          "path": "app/authoring/planner.py",
+          "sha256": "ddf5f85ab6a6ba5d5eec2551e16b942e224e2b85b0782ea68d1d719438a93acf",
+          "bytes": 18035
+        },
+        {
+          "path": "app/authoring/presentation_lists.py",
+          "sha256": "256ed0ec19e8dece9131afc5f5ef2b17a0756cf1067595b3e9c5d55c0dd59432",
+          "bytes": 242
+        },
+        {
+          "path": "app/authoring/resolver.py",
+          "sha256": "addd82036e79d6628150c4e7564bb9febe7131a57a0d38ad7bafb36b07348487",
+          "bytes": 14339
+        },
+        {
+          "path": "app/authoring/serialization.py",
+          "sha256": "0b9cdb7c7d8554da5478ceb7417936ff9e67966b22046b4f365333229e9ceb29",
+          "bytes": 826
+        },
+        {
+          "path": "app/authoring/slide_reference.py",
+          "sha256": "b8f4087ab97f20d68ced2e4a0919fd968e8e5d87aeb03713573711671c1f2a05",
+          "bytes": 1438
+        },
+        {
+          "path": "app/authoring/source_location.py",
+          "sha256": "b7925ab3a43ee34011a0ea6e522d9a70ecc546b23ca0799a2d7db121d4a12b53",
+          "bytes": 4210
+        },
+        {
+          "path": "app/authoring/sources.py",
+          "sha256": "d4ce20c84641496cefcfcd5fe1665424cec88fb9109bcf5d4d2a261604f2e523",
+          "bytes": 7157
+        },
+        {
+          "path": "app/authoring/structure.py",
+          "sha256": "e5e2c9e8a34f5893c31a6836fbb2e2558f65b8c49a7c0298f7e0f2b6f0fd92fa",
+          "bytes": 2584
+        },
+        {
+          "path": "app/authoring/styling.py",
+          "sha256": "0b65b08eeb29378d0c88e8be4b8da43f4e0fa7f66e59a146b4ea260eef0cb7ed",
+          "bytes": 9211
+        },
+        {
+          "path": "app/authoring/tables.py",
+          "sha256": "b23421302226363188feca3fdbb592b7602228fcfebe02e91601bd1366abfec4",
+          "bytes": 7903
+        },
+        {
+          "path": "app/authoring/visibility.py",
+          "sha256": "75dcb6a18b67c078c8639147c6b13b209c5f7232067412c638489c90d492215a",
+          "bytes": 389
+        },
+        {
+          "path": "app/builtin_artifacts/lecturer-builtin-manifest.json",
+          "sha256": "4856ab26c99cda605b5e851b4e8c22b5a5afbb8522263d12f81e856050e36f5e",
+          "bytes": 9795
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/browser-mounter/manifest.yaml",
+          "sha256": "446150d800ca9b26b60764e1c09323a5c1e1a5eaa9c4fa5b275a290cfcb94b70",
+          "bytes": 852
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/browser-mounter/native-provider.json",
+          "sha256": "5afc83ad13d6597c430f318232dd88cd30c129cd2d6243899ceeeeefc87da38a",
+          "bytes": 122
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/drawio-viewport/manifest.yaml",
+          "sha256": "b696d591c1389bb89610b663afd17c150bd0c69245f940531e42ef7b2642f642",
+          "bytes": 232
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/drawio-viewport/native-provider.json",
+          "sha256": "9eb752468c5f2204c2a00f467d672a48f7f4dda3c0980e5d34b1d4edd5caf936",
+          "bytes": 122
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/fragment-autoplay/manifest.yaml",
+          "sha256": "c2254e4151898798c56bf9ed6a747641cd4fffb53e7de2ad78afc22a6aa84aa4",
+          "bytes": 240
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/fragment-autoplay/native-provider.json",
+          "sha256": "4a0b79b61c19a72d91dde49cc10feda2f71fd7c154631b9eb1e76eb07a7131e4",
+          "bytes": 124
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/laserpointer/laserpointer.js",
+          "sha256": "926906b13d11d0836bc28c704689d144f27efd6e58f55c258a34820aaa1c58d5",
+          "bytes": 13763
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/laserpointer/manifest.yaml",
+          "sha256": "bed960985a19cb12e759e4e9f9b031b6d8341f32516ed3906e71b1f5000b1d02",
+          "bytes": 203
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/laserpointer/native-plugin.js",
+          "sha256": "99814f27c7163e89c3d496c8cf79ba8ee1af17ae9c159e7ce507ed22bb261e60",
+          "bytes": 191
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/rectdraw/manifest.yaml",
+          "sha256": "e304349cf5e6c040626597151f02e7f10f73d6ee06b86172c8678532b1e472e2",
+          "bytes": 187
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/rectdraw/native-plugin.js",
+          "sha256": "5dfb57e53816cf4c424d213d98e3db3795bb407c0f303d6a8525a43db99a1139",
+          "bytes": 183
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/rectdraw/rectdraw.js",
+          "sha256": "cd4a7da4f10dad0efdf699442dd0c8330465a939571e0b169b253588f6a0283d",
+          "bytes": 13174
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/revealjs/manifest.yaml",
+          "sha256": "3ace58fd5c27622e82d76cb79014b44ae94222ca9753892458820004ba5a24e7",
+          "bytes": 105
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/revealjs/native-provider.json",
+          "sha256": "ede9c7ecf1af97ac3ae89a1bf296918e0fe1aa00f2a648594039b05c367917fb",
+          "bytes": 115
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/scalemenu/manifest.yaml",
+          "sha256": "e07f886a0015857962c6a89884860e269648f517d940bf1a578a22d30a36aea2",
+          "bytes": 191
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/scalemenu/native-plugin.js",
+          "sha256": "0c82fe1cbba6bf96cd946c3fb1d592f01c243575f1bafe9487ec69b8741b6232",
+          "bytes": 185
+        },
+        {
+          "path": "app/builtin_artifacts/plugins/scalemenu/scalemenu.js",
+          "sha256": "fff3d446369dd586cfc1eeaf40ec0b75bd3a40feae62f4ea5a588ad49c47a693",
+          "bytes": 15886
+        },
+        {
+          "path": "app/builtin_artifacts/runtimes/code-server/manifest.yaml",
+          "sha256": "541ad495ab46c807176c1f2ab70bb43f31ecf696bd6ab8e843703617a536efbd",
+          "bytes": 258
+        },
+        {
+          "path": "app/builtin_artifacts/runtimes/code-server/serve.sh",
+          "sha256": "35f5e5dcbde8b89ce81afa96505028e186503e28c1f1484edeaf73923166b900",
+          "bytes": 1876
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/README.md",
+          "sha256": "31eb0dbc446209892a1841f732c82ecd54b03a7a25f217ecb12e55f69c8b10e2",
+          "bytes": 1666
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/manifest.yaml",
+          "sha256": "0ea9162ccf57c10c46e415c9282e124daa665d8fbb66941c6a4892fef6bf70b1",
+          "bytes": 3140
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/presentation.html",
+          "sha256": "7b7beb689e01644c7c4b11ac744eccf9ba4d5a21d3b35ef010baf098e7c36f8a",
+          "bytes": 2046
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/presentation.typ",
+          "sha256": "75d2a5207ca536f2031fb78dcec85f40dc2ceb535aaec8d4fe1cf6fcb06e7740",
+          "bytes": 609
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/headings_lists.css",
+          "sha256": "e6378bb086f3fb480b41663faa8fcaa0a0aa0c7deb6d8fa2faf64a5ea1954850",
+          "bytes": 2532
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/layout-spacing-system.css",
+          "sha256": "a1da28f59a60c3e49ffc6842ecfb088911b9b2212f1dd0996d3536d7450b2c5b",
+          "bytes": 4698
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/layout.css",
+          "sha256": "2c3a64d407c4926fc05ca5388b9ff1b924c01c74f484be7e31b0bb143bec60bf",
+          "bytes": 1186
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/layout.js",
+          "sha256": "daa64caff12a89a040f0c9ccc4e42587ce197482946147b69e0d8e847b079d1f",
+          "bytes": 1565
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/native-adapter.css",
+          "sha256": "c220c5f4d55ecd78758a2e013a525bee70c0ef8c483eb8aa8917deca35ecdb77",
+          "bytes": 6399
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/LICENSE",
+          "sha256": "bb5f5f9b59ff3ab358efed2c5436e8aa2e12444959c4bde82167b874d5db1b1c",
+          "bytes": 4632
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.eot",
+          "sha256": "ad4b0799608b5dc860cc3bd7ff4781f2d9e13144e48a2e3d9321ce57c5a12f2a",
+          "bytes": 75720
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.ttf",
+          "sha256": "d13268affb2204223a1b6b8483afd989a0e2b20bff853eae05fe5d0d32de8ed9",
+          "bytes": 238084
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.woff",
+          "sha256": "05d3615fdbe7d35c62d6a1308dc48e3985016b69e65926ed37b99fe7e6b297dc",
+          "bytes": 98556
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.eot",
+          "sha256": "dce8869d25c3abcecb33a3486a3c70bb76aed17c21a74069ee83949b1d209c9b",
+          "bytes": 88070
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.ttf",
+          "sha256": "c1865d89d798bc2119872b17774361c7406974b9568121a617007e02af344981",
+          "bytes": 288008
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.woff",
+          "sha256": "d4eaa48ba450f4dd2d024ab5b0e895c73c81475718e5453fd1890254c16b7a57",
+          "bytes": 114324
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.eot",
+          "sha256": "ebb8918da92bae172dfe322a3947929b3df2330dccc6f13c7d8e8ed3815e1696",
+          "bytes": 89897
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.ttf",
+          "sha256": "a53e27232eff5f0bc1ba1c0af7e0759f0aaaf5c0636370b4c54f83c4652ba924",
+          "bytes": 284640
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.woff",
+          "sha256": "b0abd2736335424f9fd3eb27974a36d03783b3db141e0801dca7d3a635218b46",
+          "bytes": 115648
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.eot",
+          "sha256": "dfe0b47abfa0fdb0504d7be14015fa3f1cf9647b97ffd8b3bfcceb25c60f4fa6",
+          "bytes": 75706
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.ttf",
+          "sha256": "e8ec22b619599ef4088c788ec410ea3e70481acc9ec43cc0a7fcd00da6441646",
+          "bytes": 240944
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.woff",
+          "sha256": "7225cacc06c2f360367c138daa4ce727c2a0d26e42875b1f9e802f181fdb81c5",
+          "bytes": 98816
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro.css",
+          "sha256": "5292b4fb38f4e609bf20cd98b3e5c039dbd7271d1c9174302305fbaaf42035cc",
+          "bytes": 1457
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/reveal-theme/white.css",
+          "sha256": "5aa3a4e430f08e158a2d4f98a7fc7184f5ef3655942bb53ba86863fc936a2cf0",
+          "bytes": 7112
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/semantic-blocks.css",
+          "sha256": "8eb818b440d0109a3e48388d6ae9bd5c9b4e9757ff8566feb59350e424d8b3af",
+          "bytes": 12834
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/table-designs/table-bullets.css",
+          "sha256": "1774c5c4268bc3239f3cd4ee09a6ec8e409804d662faa8ad1855a933b651cfda",
+          "bytes": 880
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/table-designs/topic-band-table.css",
+          "sha256": "70b7011b40ee225216f35d5f0c62945a210c9f89c8941d46e10d4db28e14cd20",
+          "bytes": 3077
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/table-designs/topic-card-table.css",
+          "sha256": "7f04e77e8fd3f2f3294f997f9434fd58fc9f2f3ae79d158645f0318ada305674",
+          "bytes": 2891
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/table-designs/topic-lane-table.css",
+          "sha256": "0f70eac72c8e429ed9697d0111acdeed5ca33ea219ce86b6a8a55fb9aa19d44d",
+          "bytes": 1632
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/table-designs/topic-outline-table.css",
+          "sha256": "14e9e077cba955adec18a354205ac62e14ef328e635833123c0c7266c8922352",
+          "bytes": 1750
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/table-designs/topic-panel-table.css",
+          "sha256": "b85873fce438474605e68aadc085b1772b6cd0dab4ead8d42d85b745d9fa54ad",
+          "bytes": 2494
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/table-designs/topic-showcase-table.css",
+          "sha256": "07eb72ba0e17dcd783ec576e94f8c54b24cbc7ea8e0cd606e93502bdc6428e6e",
+          "bytes": 6086
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/table-designs/topic-step-table.css",
+          "sha256": "c8b3be0361d68b6423bdfd7b0cad82e3421d53ed71aaf2910fe52fc05b1a2cb1",
+          "bytes": 2004
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/table-designs/topic-tag-table.css",
+          "sha256": "f114187dfe3ae675151eb17b758728b31c6007fdf9dcde879b049d5761fb1d02",
+          "bytes": 1589
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/tabler-icons/alert-circle.svg",
+          "sha256": "b6354407e0d1a6b2a37ec0239e1d5d915fc888c4ddd03c9993f64be3fd31df83",
+          "bytes": 457
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/tabler-icons/alert-triangle.svg",
+          "sha256": "fc82f02dc9702293cb8609a8aed3242c0fe5f5b3337d79d341aa9343b4526ad4",
+          "bytes": 563
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/tabler-icons/bulb.svg",
+          "sha256": "3617f3cd3f835b03b9d8d4feeaa180fa3d436a01de8e109ced052e419f9fa7e0",
+          "bytes": 518
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/tabler-icons/circle-check.svg",
+          "sha256": "60bb8534e78f5db10f1425170cfe03245ae369a1a3e788414319528f6d06cf76",
+          "bytes": 429
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/tabler-icons/circle-x.svg",
+          "sha256": "fa43bcb8692d0ee40ee973ba6251ec6ec9764038ed67eb480efaceff0ee294cf",
+          "bytes": 441
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/tabler-icons/circle.svg",
+          "sha256": "a32f1907d60b1b36bcb4b16d76356f31d0e28ad05293b57b9a7558b2cb5633ac",
+          "bytes": 402
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/tabler-icons/exclamation-circle.svg",
+          "sha256": "414f6a2e8430251a723c3393f03f8b54dcdbcfd840073b8ba37e245e15d2ad79",
+          "bytes": 463
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/tabler-icons/help-circle.svg",
+          "sha256": "0149afb36ec5442f4ab3fc4e37cd0639af9f794665bbce19a57de583bcb6bf24",
+          "bytes": 503
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/tabler-icons/info-circle.svg",
+          "sha256": "8bb2ea8aa6e56cab6137f44a0b1a1eabeab526b7f96ea8be36d583868a737562",
+          "bytes": 456
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/tabler-icons/shield-exclamation.svg",
+          "sha256": "411270bc22f6186bf69acece52245ca1323e864db1de9902ba8cdc079556a95b",
+          "bytes": 560
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/tables.css",
+          "sha256": "9460bf2bc62a28eb89484a48559d3aea13a32481dcf31f5300c0ac7226324de6",
+          "bytes": 9066
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/theme.css",
+          "sha256": "8ef200c51cfa6fc9b5d825caa86c6ab02c63a64df07b771488adb205b3f05739",
+          "bytes": 1479
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/template/variables.css",
+          "sha256": "9b4bdc8675ccd11c51c2e5fbcdfeb55aeca882b222283cc22c9929ab6acf2464",
+          "bytes": 31
+        },
+        {
+          "path": "app/builtin_artifacts/templates/suite-default/theme.typ",
+          "sha256": "1a4433b0dea48fdfd2715f079045b3bfe2a14336a2357f85afc7be1fa7bf0d2d",
+          "bytes": 170
+        },
+        {
+          "path": "app/builtin_artifacts/themes/default/manifest.yaml",
+          "sha256": "dd53e34a9658cc557289a8141343b0acc60e8e612b209eece471cc3f69240432",
+          "bytes": 180
+        },
+        {
+          "path": "app/cli.py",
+          "sha256": "d1faf33ab7a9c07d495f07164b3b65ad7a2beebaa7f57b8e8b590b24cd5e1e81",
+          "bytes": 7112
+        },
+        {
+          "path": "app/compiler.py",
+          "sha256": "ac313aecc1c300f3e78201f2d1bcfefd84512f2bbf0d09f19f27a7e452b97ee3",
+          "bytes": 3063
+        },
+        {
+          "path": "app/compiler_packages.py",
+          "sha256": "a8d0944d4a2a9081067a39ba33337d8aee11e229e1d90299cdf95153d71dfbdf",
+          "bytes": 643
+        },
+        {
+          "path": "app/compiler_process.py",
+          "sha256": "aa7daf1d534834148948985131fa3cca37cd32b2b5ef7c44fe896ed1d1e62057",
+          "bytes": 2723
+        },
+        {
+          "path": "app/compiler_worker.py",
+          "sha256": "12816d545e4c793e36846e448dcb9c8b5c7cd323de884f8ae6e5185ac800d43c",
+          "bytes": 1364
+        },
+        {
+          "path": "app/config.py",
+          "sha256": "327f7c19ebf3b5a50c508d9423713a44b53c4855da72ffbe8de04163c15d339e",
+          "bytes": 16077
+        },
+        {
+          "path": "app/contracts/README.md",
+          "sha256": "ba05d5cbf5493404d7980e18fbf6ce0eeb506c2d6c1da3e4db364768c5c5fb18",
+          "bytes": 1331
+        },
+        {
+          "path": "app/contracts/__init__.py",
+          "sha256": "7417816453430276de06c565ef262140abfb14e4a3289b4134bfe255a3fbbe5a",
+          "bytes": 1435
+        },
+        {
+          "path": "app/contracts/extensions.py",
+          "sha256": "8daf75a5fc5604c43c3b70636ac0d3f442492906f382043570c6282ada26ef4f",
+          "bytes": 3416
+        },
+        {
+          "path": "app/contracts/semantics.py",
+          "sha256": "6839885e07fb8f16c82f53885c24fbc924c5ad0c4578813290cf4dece8825778",
+          "bytes": 6137
+        },
+        {
+          "path": "app/fonts/DEJAVU-LICENSE.txt",
+          "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+          "bytes": 3859
+        },
+        {
+          "path": "app/fonts/DejaVuSans-Bold.ttf",
+          "sha256": "d1c3ff99f1e1ce1827a33efd4dad81f40babda06bff9e43bd7591c86662a287b",
+          "bytes": 705684
+        },
+        {
+          "path": "app/fonts/DejaVuSans-BoldOblique.ttf",
+          "sha256": "0c6513ec0ec9f1ab20911c1bc504d8147181b4a629617a554a4a1e5092217a98",
+          "bytes": 643288
+        },
+        {
+          "path": "app/fonts/DejaVuSans-Oblique.ttf",
+          "sha256": "407e832b067328af32a4941b1fc96be1affb88a2727cb8a95c752c310018217a",
+          "bytes": 635412
+        },
+        {
+          "path": "app/fonts/DejaVuSans.ttf",
+          "sha256": "690243adfefe0ce154b547db6205794bd30ac4277275179517a90994f4980648",
+          "bytes": 757076
+        },
+        {
+          "path": "app/fonts/DejaVuSansMono-Bold.ttf",
+          "sha256": "f8aa70b5d4210d77624f5b5b5cf094fadf9fd019caf5b528fa5af42fc4ac43a5",
+          "bytes": 331992
+        },
+        {
+          "path": "app/fonts/DejaVuSansMono-BoldOblique.ttf",
+          "sha256": "166f485cb39da15fb04de913e7572a76739ba9580a78ef876f97b593e42fd376",
+          "bytes": 253580
+        },
+        {
+          "path": "app/fonts/DejaVuSansMono-Oblique.ttf",
+          "sha256": "6df35684aa7ed7060354c946464d6e047a957d307c3aef4c7bc87aee9e33d729",
+          "bytes": 251932
+        },
+        {
+          "path": "app/fonts/DejaVuSansMono.ttf",
+          "sha256": "39c29931201f08dd89fdba4129c76288e6baeecf7c94fe4f6a757f2b50718b1b",
+          "bytes": 340712
+        },
+        {
+          "path": "app/fonts/manifest.json",
+          "sha256": "8f4caf3569533764bdcc3dd851dd9c097f25faf8c995937ef10b5cd88c7063ab",
+          "bytes": 992
+        },
+        {
+          "path": "app/gui.py",
+          "sha256": "ed912fa991f59e49e7f8c00e34732c682bf1153fcc1e851f2b2da1517d11c3d0",
+          "bytes": 72461
+        },
+        {
+          "path": "app/logseq/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "app/logseq/assets.py",
+          "sha256": "c893bb545ee5b0ffb3b272a1e9019b09315368ebb9687d2c56d583297f3189dc",
+          "bytes": 13516
+        },
+        {
+          "path": "app/logseq/decoding.py",
+          "sha256": "7cd8d55c84895016495e9879fffa8deac61fda781abc965e9bbcb163dea8d117",
+          "bytes": 4079
+        },
+        {
+          "path": "app/logseq/gateway.py",
+          "sha256": "8cfc3046dd0c9793bd830b3748f3d9ae0d14e67040ccc8be3c332cf69fe995b8",
+          "bytes": 10892
+        },
+        {
+          "path": "app/logseq/native.py",
+          "sha256": "2086103ef5e5819d5bf607c223bd68dd4d9068cf03b2ee204fd61e831d8ab35c",
+          "bytes": 1788
+        },
+        {
+          "path": "app/logseq/native_identity.py",
+          "sha256": "ea256a45c0787facee01480e7ddeae2722434d3c2f5a46628d3f05b2b4df4632",
+          "bytes": 1088
+        },
+        {
+          "path": "app/logseq/presentation_selection.py",
+          "sha256": "a1d1af7a504164f0826c8f516bfd6de4308b14e7453c2cececfd9c5fce3afc80",
+          "bytes": 1462
+        },
+        {
+          "path": "app/logseq/repository.py",
+          "sha256": "542af22d976abaa4c18ee25ec6c413cef7ef1de1c7942e3d21d2078f2644c435",
+          "bytes": 17138
+        },
+        {
+          "path": "app/logseq/selection.py",
+          "sha256": "a837c7b34c21ff623a46ed7f3d7308da284a25b625bb4e9d9b21eb8299371162",
+          "bytes": 4606
+        },
+        {
+          "path": "app/logseq/snapshot.py",
+          "sha256": "da854f8c494618af2fef39cc6324e52e2f5fdb9d3d1e77f37ca07c292948bc4c",
+          "bytes": 21768
+        },
+        {
+          "path": "app/logseq/target_snapshot.py",
+          "sha256": "d9eb7ba35cc6a02a2e05446aa01a3a0faf2ad68260d93e7f48724228abc0f774",
+          "bytes": 9068
+        },
+        {
+          "path": "app/media/__init__.py",
+          "sha256": "e483b46687d5199dda514dc0c84439acee3c1ad4ac531332522b2b462c7c79a3",
+          "bytes": 39
+        },
+        {
+          "path": "app/media/converters.py",
+          "sha256": "19415b15973219027afd805d006a470a0a19ad31b7928de7298b6b557573da55",
+          "bytes": 12094
+        },
+        {
+          "path": "app/media/diagrams.py",
+          "sha256": "8830ec24ab7fd1dfe97534c0b96567bbf164d03b62d6cbbb12c4ba7c4941bb90",
+          "bytes": 10464
+        },
+        {
+          "path": "app/media/math.py",
+          "sha256": "ff057a27869ad8f490cd83ce6c147b50a6ca60844a0d12e6cc3f5608cef7654f",
+          "bytes": 1632
+        },
+        {
+          "path": "app/media/svg_pdf.py",
+          "sha256": "6831affac806798aa458423b703ce2714c452bc0c0a6cf4921eedfb6d10fd992",
+          "bytes": 3228
+        },
+        {
+          "path": "app/native_processor.py",
+          "sha256": "1495a4eedf5b2d582b507029e4f6d81d7d328aca949547f643cf1fa24e6a9adc",
+          "bytes": 32476
+        },
+        {
+          "path": "app/performance.py",
+          "sha256": "125d2dad2d3da3cfdf3aa71cec4c8bcbecb3b1f7b016a804845f0a9ed32b4b6f",
+          "bytes": 3249
+        },
+        {
+          "path": "app/presentation/__init__.py",
+          "sha256": "a84a24aecc2bcbbbbd27f14d2e0596ad4d217e285ebb87a2c26ba71a219d4a20",
+          "bytes": 60
+        },
+        {
+          "path": "app/presentation/env_resolver.py",
+          "sha256": "373c4f3a89427ed603e9285160b6ab2224696b24f6f7da5158b3df82c92c3215",
+          "bytes": 3483
+        },
+        {
+          "path": "app/presentation/frontend_runtime.py",
+          "sha256": "9d4b6e17a66c9c9a5418ca1da53c62c18d48c7424a17f698e576ba7bf34054c5",
+          "bytes": 6974
+        },
+        {
+          "path": "app/presentation/native_preview.py",
+          "sha256": "843ab9b972b9eeb21d268d1275593c8474a523b16f5ce91a59faeb3533c9db95",
+          "bytes": 37250
+        },
+        {
+          "path": "app/presentation/opening.py",
+          "sha256": "04034cc82887ef28a3d4edde7facd8a6e1566276996187567e42a007054901b1",
+          "bytes": 3895
+        },
+        {
+          "path": "app/presentation/remote_upload.py",
+          "sha256": "91ab47ba6354272d35829dc8e7f542e619d000f3d8cf73ec667cb85eec61ad3f",
+          "bytes": 8544
+        },
+        {
+          "path": "app/presentation/runtime_assets.py",
+          "sha256": "6c4c766a7ea0dd78f579ed93eb4ea9f479ede0c8c86b081ef06d895ade7010a2",
+          "bytes": 238
+        },
+        {
+          "path": "app/presentation/runtime_manager.py",
+          "sha256": "44f6a70a845896b262e539939bd0795de7d5840de79cf1841b5dd5bc06b5130f",
+          "bytes": 815
+        },
+        {
+          "path": "app/presentation/server_app.py",
+          "sha256": "e59dc088103e4aaa86a2b11c7160760c5d7dbe416fb8c9155614efbfdd070566",
+          "bytes": 124
+        },
+        {
+          "path": "app/presentation/server_process.py",
+          "sha256": "8868283689ebcf0b3eaf6a44e984a552d078598399e1e11bde859858dccbe210",
+          "bytes": 1834
+        },
+        {
+          "path": "app/presentation/server_registry.py",
+          "sha256": "f66af0c633e8c44c1d920b3539b62e96e0b2fcf0600d2fdd126240ec5a2d319d",
+          "bytes": 4698
+        },
+        {
+          "path": "app/presentation/session_specs.py",
+          "sha256": "b0b86bd149bf03a364c08e7ce62fc54ed0998dc9ca5a9770c2407244ffce859e",
+          "bytes": 3585
+        },
+        {
+          "path": "app/presentation/sessions.py",
+          "sha256": "101d478c0af223e7768532420c3714427fd9c6c738a2883777535cd4966d29bd",
+          "bytes": 25716
+        },
+        {
+          "path": "app/presentation/webview_process.py",
+          "sha256": "9207b953938de5302e10a36b7f57684279afe4dd3ff160af2f9e956f41b018cd",
+          "bytes": 785
+        },
+        {
+          "path": "app/processor.py",
+          "sha256": "c4571514787d45917797c400ee38a7e9fb839791537ddcdfed833c3af0a2c69a",
+          "bytes": 183
+        },
+        {
+          "path": "app/qualifications/__init__.py",
+          "sha256": "9c2f8649c06f23e94835fc29f6f8a93f8caf3ca0ded05f1791a11915b900bd4f",
+          "bytes": 938
+        },
+        {
+          "path": "app/renderer/__init__.py",
+          "sha256": "5677ae7fa4365cc76c92a627c55369bfef39359b493bb90d157626eac5ba84aa",
+          "bytes": 90
+        },
+        {
+          "path": "app/renderer/backgrounds.py",
+          "sha256": "d64f9192e9dbb5371a7c578e000760a5ec7c4e9da75dc862cf7641a290408554",
+          "bytes": 1346
+        },
+        {
+          "path": "app/renderer/block_renderer.py",
+          "sha256": "27d34ed5a62761183af4c8c563c168df4f62857f9a0046e9ef46f33930a4f716",
+          "bytes": 19506
+        },
+        {
+          "path": "app/renderer/browser.py",
+          "sha256": "dee9f28d850da7c1c52f5557271c9c671385d126b095d5c4ea3d1c041a0404bd",
+          "bytes": 1876
+        },
+        {
+          "path": "app/renderer/composition_static.py",
+          "sha256": "d658b38c93a71011e4a2bde84c703d8a102d26994e84543680db651c823f5c8c",
+          "bytes": 6841
+        },
+        {
+          "path": "app/renderer/generated.py",
+          "sha256": "9e428b3d1721ae27405fc2a26ce21f3cc2b73a148feee72558fa1d8ef047e583",
+          "bytes": 11520
+        },
+        {
+          "path": "app/renderer/layouts.py",
+          "sha256": "3270a15bc085a932c35cf49a8c6d358fcdb939891bd9765bb806d640518bffd4",
+          "bytes": 5340
+        },
+        {
+          "path": "app/renderer/presentation.py",
+          "sha256": "ad41d06884e7e8aee5da66ceb649f5b9f2bf670e9531495a8e8b73a2d066542f",
+          "bytes": 17653
+        },
+        {
+          "path": "app/renderer/resource_bundle.py",
+          "sha256": "d27494872212dce936fa5de8ea643ab8253657eab2cd082c4c3c7eeaaab408ae",
+          "bytes": 1111
+        },
+        {
+          "path": "app/renderer/resources/compiler.json",
+          "sha256": "415e42c27723e638b4c25c19ebb5029e3d000062a373060be0823d2fdbea8cca",
+          "bytes": 182
+        },
+        {
+          "path": "app/renderer/resources/native.css",
+          "sha256": "4599ebd125f2f09b3ad0ff98584036798119d341cacdd57b36c9a6490dc32369",
+          "bytes": 6877
+        },
+        {
+          "path": "app/renderer/resources/native.typ",
+          "sha256": "9e8610ae519f339d5a75e9be330a6c00851811384dcdeb60b5ecb61b332f9efd",
+          "bytes": 5678
+        },
+        {
+          "path": "app/renderer/resources/presentation-base.html",
+          "sha256": "60c430eb82ec0304b943ca7295cc85b04ae580e460faa80740281a27e8f12ae4",
+          "bytes": 1552
+        },
+        {
+          "path": "app/renderer/resources/runtime/HIGHLIGHT-LICENSE.txt",
+          "sha256": "6c081431591d9df696c82dc598fe1423765b8a299b200ed00b281afd0f64c490",
+          "bytes": 1514
+        },
+        {
+          "path": "app/renderer/resources/runtime/REVEAL-LICENSE.txt",
+          "sha256": "34014800f4126ac2525e224166f099f26628612e95c41f76d70841b63138c989",
+          "bytes": 1108
+        },
+        {
+          "path": "app/renderer/resources/runtime/content-fit.js",
+          "sha256": "b3de892243359a9572ad0a2539c804f4509b89c59a5b6d41f54685de25e41c6b",
+          "bytes": 9257
+        },
+        {
+          "path": "app/renderer/resources/runtime/highlight.css",
+          "sha256": "f7dd521a579d8e92380787b98fc2dc49425b05b00ce7117697ef973f95e50300",
+          "bytes": 1487
+        },
+        {
+          "path": "app/renderer/resources/runtime/highlight.js",
+          "sha256": "3d58fbfb3fb64e4c2c1c0288347ab4174847b281538fe93f056e90b9b5a608ca",
+          "bytes": 940009
+        },
+        {
+          "path": "app/renderer/resources/runtime/libraries.json",
+          "sha256": "edbe542df97bcc8497b807cc34c4612b7a70f53e4622bdce381844e132c91c52",
+          "bytes": 726
+        },
+        {
+          "path": "app/renderer/resources/runtime/native-runtime.css",
+          "sha256": "13e1902a2449afadf7a90b1d1841824b32b9fe56ba19f2330137767d3fd66b25",
+          "bytes": 2868
+        },
+        {
+          "path": "app/renderer/resources/runtime/native-runtime.js",
+          "sha256": "3fab6934458e06498635ba3ab1c394c429fb3e9e7c52eea9a48e1b097c5b513a",
+          "bytes": 18344
+        },
+        {
+          "path": "app/renderer/resources/runtime/native-session.js",
+          "sha256": "1fb598d2c00b37df7c8f336d9ef2069354cb26876722cc168215cb246d53615e",
+          "bytes": 2397
+        },
+        {
+          "path": "app/renderer/resources/runtime/publisher-aliases.js",
+          "sha256": "e9e80485d609bf1a40d99e6047a901af5ede0c4a91a515b4a1b432c70dc92700",
+          "bytes": 1327
+        },
+        {
+          "path": "app/renderer/resources/runtime/reveal.css",
+          "sha256": "9cbc5082797d938f0ee780328790a131ae3d7bc5c09c176e77927c174f29e60a",
+          "bytes": 52279
+        },
+        {
+          "path": "app/renderer/resources/runtime/reveal.js",
+          "sha256": "bdc99754f36fb1c2da172679fe50ad255a069dfaa5f52efa69bc4dd22ed9a17f",
+          "bytes": 107685
+        },
+        {
+          "path": "app/renderer/resources/table-designs/table-bullets.css",
+          "sha256": "f4e15e2d4cbfc2e5fa182be36f21b334659d846de760d72dcaf19f9c80e37e28",
+          "bytes": 829
+        },
+        {
+          "path": "app/renderer/resources/table-designs/topic-band-table.css",
+          "sha256": "17349c31a25af48555c1e5f5ccba792748638bf4d20a0229f641165dcff75bfe",
+          "bytes": 2780
+        },
+        {
+          "path": "app/renderer/resources/table-designs/topic-card-table.css",
+          "sha256": "7e1f3d0f58fd25c07b0760bac66a05c90833821ebf039268a5b6200db49d390f",
+          "bytes": 2564
+        },
+        {
+          "path": "app/renderer/resources/table-designs/topic-lane-table.css",
+          "sha256": "4e5aa991577c52f03844c05b9d86bad3c6cb73e2a4e13cabbb6c6d0414efd8c0",
+          "bytes": 1483
+        },
+        {
+          "path": "app/renderer/resources/table-designs/topic-outline-table.css",
+          "sha256": "9521de6bc1244c71d7c8b8ebfaca024badff173b00694e6781b14a56bea81f60",
+          "bytes": 1572
+        },
+        {
+          "path": "app/renderer/resources/table-designs/topic-panel-table.css",
+          "sha256": "1db9ac0900b1ea80ea48ade9b6be419f32a3d053129b6b837738c25fc4c9dbdf",
+          "bytes": 2292
+        },
+        {
+          "path": "app/renderer/resources/table-designs/topic-showcase-table.css",
+          "sha256": "c791f6e009cb194458b52d32197a4795fe8d67390333222b56da406019ebc096",
+          "bytes": 5639
+        },
+        {
+          "path": "app/renderer/resources/table-designs/topic-step-table.css",
+          "sha256": "7baf6728b52d346a39a4106c915b428ec370e87e41dbd1843c2f4024d728f643",
+          "bytes": 1784
+        },
+        {
+          "path": "app/renderer/resources/table-designs/topic-tag-table.css",
+          "sha256": "4f61121c702cefbef011f21deddb9ed81a0ad25fb6cc81a45269027354401ba1",
+          "bytes": 1388
+        },
+        {
+          "path": "app/renderer/resources/tables.css",
+          "sha256": "8b374bc6f84901898a55187dc3463bb0e425075b8343032bcf83e8b9f56403b5",
+          "bytes": 11578
+        },
+        {
+          "path": "app/renderer/runtime.py",
+          "sha256": "93d295021ec52553f0e5963f910263e44de50bf1e54cb2fc549b235ee95259a3",
+          "bytes": 2358
+        },
+        {
+          "path": "app/renderer/tables.py",
+          "sha256": "5ff9c749fceac64c8d52dcbedbcf753c9d23f8f8651310664ad5b5dc171b82f2",
+          "bytes": 10305
+        },
+        {
+          "path": "app/renderer/template_shell.py",
+          "sha256": "201177aaac3376666d27b3642d04e5a99e6d8b240ce35f0f298e0a73243e20b2",
+          "bytes": 6752
+        },
+        {
+          "path": "app/renderer/typst_renderer.py",
+          "sha256": "7436e9d403d833a72efb4561fa36c489b57b0d5e3bec2144911ef34346c27335",
+          "bytes": 26420
+        },
+        {
+          "path": "app/renderer/typst_tables.py",
+          "sha256": "a3f9b88b46944b45a8c5ea8bc1d1bbd912c623c92ee8b450742dab831c1940cb",
+          "bytes": 4325
+        },
+        {
+          "path": "app/state.py",
+          "sha256": "4d9a4bb69b0405d34b21affce45fbd79b3c67784aa540aab27cf17e95a37dae8",
+          "bytes": 11349
+        },
+        {
+          "path": "app/template_architecture/__init__.py",
+          "sha256": "e9c9d63480ccc4b51579deb7e708aaabb224019f5be7e50bbed828d12e6867fa",
+          "bytes": 1019
+        },
+        {
+          "path": "app/template_architecture/builtin.py",
+          "sha256": "4cf83f4a84e05cb868f689228ce41293bd758452a76416dacb71d96baf22309c",
+          "bytes": 221
+        },
+        {
+          "path": "app/template_architecture/capabilities.py",
+          "sha256": "97b26f0aececcedcb13827fa5ac0a60e9cc15e6ef4dc4fd97f826acf6b0a8d2b",
+          "bytes": 13178
+        },
+        {
+          "path": "app/template_architecture/catalog.py",
+          "sha256": "a57509678ac383d133530533be36c5d7e0b5a4e046ab7d7778a1929e0da41059",
+          "bytes": 20019
+        },
+        {
+          "path": "app/template_architecture/copy_template.py",
+          "sha256": "fa51c6f43f380777ac73173f67e23a23ec0d0c5000b45220e46d5b7992a82371",
+          "bytes": 601
+        },
+        {
+          "path": "app/template_architecture/input_resources.py",
+          "sha256": "baa328ebc31487625db4177e82b0d2aa6e7b58d6a2ceb5c2b165ce57812c5a1f",
+          "bytes": 5825
+        },
+        {
+          "path": "app/template_architecture/materializer.py",
+          "sha256": "38ea3e21cd66d9ed2879c6f94234d76d8b5418dd5c35c992c2ea380935bc6c4a",
+          "bytes": 24846
+        },
+        {
+          "path": "app/template_architecture/models.py",
+          "sha256": "873f2a121d587393a86e041a626338895de069ca6e569260539fcf75bed11e50",
+          "bytes": 7515
+        },
+        {
+          "path": "app/template_architecture/native_resources.py",
+          "sha256": "2b51aa85ebf48ad70b67e60fa450bdf378d1c2dde4d0067249fef69f829421b7",
+          "bytes": 2343
+        },
+        {
+          "path": "app/template_architecture/resolver.py",
+          "sha256": "63ea0781a03ee584042d54c6cba8d66d966a456b34a1c6819732f9fb72d00d22",
+          "bytes": 11425
+        },
+        {
+          "path": "app/template_architecture/template_copy_filesystem.py",
+          "sha256": "732fac94d0ddb3e417b98f661bcd80215cfd39a58f91428804034bb4d4134937",
+          "bytes": 3105
+        },
+        {
+          "path": "app/transition/__init__.py",
+          "sha256": "2fce2b0904c6228743f5adfcc2e05411b8d1a4518381c74c08d30173e919195b",
+          "bytes": 225
+        },
+        {
+          "path": "app/transition/publisher_graph.py",
+          "sha256": "5169894c358af1786da1b03e488f787db4f9e306cbb628a7ec95f62cf4387fab",
+          "bytes": 798
+        },
+        {
+          "path": "app/transition/publisher_output.py",
+          "sha256": "4200e63d9275f9850254b12e98b886dece3c15234f7a26876a9d2e971a597859",
+          "bytes": 404
+        },
+        {
+          "path": "app/transition/publisher_settings.py",
+          "sha256": "98993120f99c0e48c69c51896ef946025cba0be5364c828d2bc110e1b770987f",
+          "bytes": 2184
+        },
+        {
+          "path": "app/transition/publisher_templates.py",
+          "sha256": "11681ed1fc0adc3227757fd265fb413cb77ad72f128bad0e05b993c12d4b3a3d",
+          "bytes": 194
+        },
+        {
+          "path": "app/typst-packages/manifest.json",
+          "sha256": "aef4be663d898f73f804d5660e0207de21219a99a686b89b788411e7d21ae666",
+          "bytes": 1902
+        },
+        {
+          "path": "app/typst-packages/preview/jogs/0.2.4/LICENSE",
+          "sha256": "eb8f1352ffa1cedb20fc9f84ebb470c3a1670684d2bb2e21b7b6cc5384cf754b",
+          "bytes": 1060
+        },
+        {
+          "path": "app/typst-packages/preview/jogs/0.2.4/README.md",
+          "sha256": "105469adaa40bb0bc412a4ff6d580ee3249a2920bc779410cf5d15168799b33d",
+          "bytes": 3936
+        },
+        {
+          "path": "app/typst-packages/preview/jogs/0.2.4/jogs.wasm",
+          "sha256": "9b31510244449a906e8a2f284fcf7a42d14d808e0acd9fdbdf6fb7e92befe1f4",
+          "bytes": 902290
+        },
+        {
+          "path": "app/typst-packages/preview/jogs/0.2.4/lib.typ",
+          "sha256": "b26557086dfe230d3a791283b6efc3aabc0ea5580980e0e355eb89440ab5c8c9",
+          "bytes": 860
+        },
+        {
+          "path": "app/typst-packages/preview/jogs/0.2.4/license.html",
+          "sha256": "2ed30acaf1fa9138c59287b59bdddf91c2a2638cd55305790e124f7a660935de",
+          "bytes": 233863
+        },
+        {
+          "path": "app/typst-packages/preview/jogs/0.2.4/typst.toml",
+          "sha256": "5319eabf9595b3f3ceb648762d1541f98db72e0278fdef20344e7a1b4706e9cf",
+          "bytes": 387
+        },
+        {
+          "path": "app/typst-packages/preview/m-jaxon/0.1.2/LICENSE",
+          "sha256": "eb8f1352ffa1cedb20fc9f84ebb470c3a1670684d2bb2e21b7b6cc5384cf754b",
+          "bytes": 1060
+        },
+        {
+          "path": "app/typst-packages/preview/m-jaxon/0.1.2/NOTICE",
+          "sha256": "8936297ba2339f156060c198a2c38d445f77d60272bb9e9d1d62bdb4e10a11cd",
+          "bytes": 23487
+        },
+        {
+          "path": "app/typst-packages/preview/m-jaxon/0.1.2/README.md",
+          "sha256": "2cd6d67382e1cd10ce08d2b036db953856a16b8bfd8b51d41dabf60e410961b9",
+          "bytes": 1180
+        },
+        {
+          "path": "app/typst-packages/preview/m-jaxon/0.1.2/lib.typ",
+          "sha256": "1852383d0bdf901a7e39c37de55d7475013ac5b6dd166e327b4666a131f604c8",
+          "bytes": 27
+        },
+        {
+          "path": "app/typst-packages/preview/m-jaxon/0.1.2/mj.js",
+          "sha256": "025e53b5be9a1f6e5be1a5d8e1044b5583fdb8692a29d43ad884430fe9ac59b9",
+          "bytes": 1802266
+        },
+        {
+          "path": "app/typst-packages/preview/m-jaxon/0.1.2/mj.typ",
+          "sha256": "2f7a02a67e8a386c996d4250957190984703b4d7dbd7e2ec2c69bd23bb645584",
+          "bytes": 926
+        },
+        {
+          "path": "app/typst-packages/preview/m-jaxon/0.1.2/typst.toml",
+          "sha256": "7012519dc3d3cf4a45e7256ee932cba5efc0c117ee919b9c27f19723ac904679",
+          "bytes": 366
+        },
+        {
+          "path": "app/typst-packages/preview/wrap-it/0.1.0/LICENSE",
+          "sha256": "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83",
+          "bytes": 1210
+        },
+        {
+          "path": "app/typst-packages/preview/wrap-it/0.1.0/README.md",
+          "sha256": "6abad6ad67597bb461296264fa03b07d3bf342a86b3742cd55f74527b6122c27",
+          "bytes": 1739
+        },
+        {
+          "path": "app/typst-packages/preview/wrap-it/0.1.0/typst.toml",
+          "sha256": "6d0e2d76b2390492c3507993d6551e6b65b1d4716aae15f98ef872e3d34f5a64",
+          "bytes": 434
+        },
+        {
+          "path": "app/typst-packages/preview/wrap-it/0.1.0/wrap-it.typ",
+          "sha256": "3d80f8ea140849dcbd45c397840ffd7c6cf1187031338c1b24d7f1b90f26b168",
+          "bytes": 9997
+        },
+        {
+          "path": "app/ui/auto_generate_ui.py",
+          "sha256": "574c80426aa3c5f371e7e8e776f3ec9c59d62ac1d87aa11d1c33daf99fe6bdc6",
+          "bytes": 4512
+        },
+        {
+          "path": "app/ui/background_loader.py",
+          "sha256": "7313fcea04e6b816e96e125705f63e2a3c7d0086ce47ec4244ac7614c5289eaf",
+          "bytes": 1354
+        },
+        {
+          "path": "app/ui/config_ui.py",
+          "sha256": "8ac98dc9b03d60e18a4aa4892ed3894bce760739eae5e390201718c9d80f9c41",
+          "bytes": 34996
+        },
+        {
+          "path": "app/ui/fonts.py",
+          "sha256": "f661a73287feb764e14ee2feac22faaead648a5aa81ded219cee60fa635831c0",
+          "bytes": 4266
+        },
+        {
+          "path": "app/ui/live_server_ui.py",
+          "sha256": "4ac75c98d30fd501cd4e6740cec7fe7cd8266286db017ceac2cef1b4e9466197",
+          "bytes": 3386
+        },
+        {
+          "path": "app/ui/native_selection_list.py",
+          "sha256": "fed317fc27468a4aab6ae0b5158ce50761098d5aa20eeb18391b6d375a64fa32",
+          "bytes": 719
+        },
+        {
+          "path": "app/ui/presentation_tree.py",
+          "sha256": "12e447e4a258e9067fd5239a68f0ae5bf793459d2b89d54615516790edc9e7e6",
+          "bytes": 2450
+        },
+        {
+          "path": "app/ui/problem_list.py",
+          "sha256": "185ffdc647a07e0beff24985424342ea0b6632c8c7667c437c14664fc11efdd7",
+          "bytes": 7202
+        },
+        {
+          "path": "app/ui/tool_console.py",
+          "sha256": "4707c6cfe8a45086b610e8df1ced30e0eaefedce4cfcf7257467f42341a840fb",
+          "bytes": 8207
+        },
+        {
+          "path": "app/ui/types.py",
+          "sha256": "233bc05c701763e2f7985a9053f7a54e2439dc9dddcefe00f8a90242b9a244c7",
+          "bytes": 150
+        },
+        {
+          "path": "app/ui/ui_calls.py",
+          "sha256": "473ba54434f8b24f1b547f27c173e5d0d84b32188b70988fccabb4b3305b9e74",
+          "bytes": 11402
+        },
+        {
+          "path": "app/watcher/__init__.py",
+          "sha256": "c1e05dfcc206091f5e6228e36ef3194483ef2fef9fa9f1fb1d48366a754e8507",
+          "bytes": 240
+        },
+        {
+          "path": "app/watcher/auto_generator.py",
+          "sha256": "304a52fe49c5bddd5b50f08e73add1750ce31e9c478a4009e6ad7ffd603427f9",
+          "bytes": 4329
+        },
+        {
+          "path": "app/watcher/page_monitor.py",
+          "sha256": "abd11ae1ccf7827638cd141e997f3e01e22527050e4c64a8313f3c0e29ddfdf4",
+          "bytes": 6862
+        },
+        {
+          "path": "app/watcher/template_monitor.py",
+          "sha256": "ac214d45d49c8406f86497ad0376246e4cd07fe19f68884a516b0735282552f3",
+          "bytes": 3137
+        },
+        {
+          "path": "contracts/drafts/README.md",
+          "sha256": "4886c5c75325ef6b59a7dc40c2b79a54e661ccffce1863c283b3bbdabca2efc2",
+          "bytes": 1829
+        },
+        {
+          "path": "contracts/drafts/artifact-lifecycle-contract.json",
+          "sha256": "8a285d0e21174a9941b54789cd6f900e0257ccc0da2fbf277ba4272d9f5d28a8",
+          "bytes": 10488
+        },
+        {
+          "path": "contracts/drafts/artifact-lifecycle-vectors.json",
+          "sha256": "aa2564abbc0eed2de5539e0c25bbbf2b2401df2ca2640aa79d269f03d727473a",
+          "bytes": 6959
+        },
+        {
+          "path": "contracts/drafts/artifact-manifest.schema.json",
+          "sha256": "f5540232f94abed3b4c370d3a9a28e84d70f8585071aa691ff499481a86202a4",
+          "bytes": 15917
+        },
+        {
+          "path": "contracts/drafts/authoring-contract.json",
+          "sha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+          "bytes": 598423
+        },
+        {
+          "path": "contracts/drafts/capability-materialization-contract.json",
+          "sha256": "3509c056e3030ec00b19ad785ece257cb2c2fc9ff65469e18e13df228c5d24dd",
+          "bytes": 8444
+        },
+        {
+          "path": "contracts/drafts/current-pointer.schema.json",
+          "sha256": "1114ec8f1d1831f31d300f66dce3065b2d46d983c59b96740dbd54c134749db4",
+          "bytes": 902
+        },
+        {
+          "path": "contracts/drafts/generation-job.schema.json",
+          "sha256": "cc5d22282997de982e3a56bd1e2fa004f9416bb39e36bf2765e5b15650c2879c",
+          "bytes": 2488
+        },
+        {
+          "path": "contracts/drafts/integration-matrix.json",
+          "sha256": "2dd337315be578dd06b9e2c8809e64c87d38833c34f43ce548a47db7b44d997a",
+          "bytes": 2908239
+        },
+        {
+          "path": "contracts/drafts/reference-occurrence-contract.json",
+          "sha256": "600fc618faeb17725ffb00b64a9c7091e435e0da48ce70bcb2776a47919f9dea",
+          "bytes": 6349
+        },
+        {
+          "path": "contracts/drafts/source-record-contract.json",
+          "sha256": "24df60e1d7bb2c9858e3b1bd1b3757063ba9b1d8ee78e88dbb4e487e09e86f1f",
+          "bytes": 14577
+        },
+        {
+          "path": "docs/native-config.example.yaml",
+          "sha256": "ffa2a853eade595b9a601f9bb82b7e5de86bca389838ecab98280d504f3353de",
+          "bytes": 1695
+        },
+        {
+          "path": "pyproject.toml",
+          "sha256": "d97a9aea31e7cd9a827137fddbe7a864c16cb3fa7256d4027f9b70aad41bf3fd",
+          "bytes": 1178
+        },
+        {
+          "path": "requirements.txt",
+          "sha256": "7ddbf9c2af57ae57f1ad8fad8e18dfe8dc3cebeb859d7bbe979ead691394728f",
+          "bytes": 106
+        },
+        {
+          "path": "template-modules/apps/ann-demonstrator/app/include.js",
+          "sha256": "5add039ed84ff101ec60c3b623f8374f518264e9c1fd1ca6be5b4b089c8e3194",
+          "bytes": 794
+        },
+        {
+          "path": "template-modules/apps/ann-demonstrator/components/COMPONENTS.md",
+          "sha256": "de5bc55101f2bc94c330ae66f64511e328f8742a038469ee9f9bd86ffbc52a9f",
+          "bytes": 1850
+        },
+        {
+          "path": "template-modules/apps/ann-demonstrator/components/nn-demonstrator.css",
+          "sha256": "6f04d72e7bdc3fcf9a39779da9e8419f6355f70526a2bec21fffa4b0236b8102",
+          "bytes": 2145
+        },
+        {
+          "path": "template-modules/apps/ann-demonstrator/components/nn-demonstrator.js",
+          "sha256": "4a8363abe944cf2c1d9351f7c2b27e62122c9e3aca88703a6405cab1a5ef3ddd",
+          "bytes": 147346
+        },
+        {
+          "path": "template-modules/apps/ann-demonstrator/components/nn-demonstrator.umd.cjs",
+          "sha256": "2a87ad29e106ad8498c49aca0e0e71c3724e98f81f6eec1c47c47b4e41241681",
+          "bytes": 94739
+        },
+        {
+          "path": "template-modules/apps/ann-demonstrator/docs/remote-control-architecture.md",
+          "sha256": "04a34e22020fa2079e022ecf0ba5bfa1486fad55ece4fe4e5ee53ed01f80f17a",
+          "bytes": 17396
+        },
+        {
+          "path": "template-modules/apps/ann-demonstrator/manifest.yaml",
+          "sha256": "16d53347ce3f16ed196ab1d7c559cb35de1d76e3790c2af45c9ac5e82ad5c954",
+          "bytes": 387
+        },
+        {
+          "path": "template-modules/apps/ann-demonstrator/typst/spacer.svg",
+          "sha256": "45f75b7bc1179d85c46d6829914214f476245d5056408c1b33feca76b2d70373",
+          "bytes": 1469
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/app.js",
+          "sha256": "2ff2e4095fc418bfac59994e0ff9153eac5b85c9e815a67c58d803165cd4b027",
+          "bytes": 39049
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/bootstrap.js",
+          "sha256": "2639f114a0c30f1f91f1d03d8a1c5b91eb3433cab308d4be80017dcb52e3bc16",
+          "bytes": 27273
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/embeddings_panel.js",
+          "sha256": "5b44645f66e45009661b29f71f7c467ef06fc7708c574c3b0c43fb3acdf0dcba",
+          "bytes": 224
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/feed_forward.js",
+          "sha256": "e321bac4d23fc5e20024cb2e5e4c5603a0384ceae6ffa32e3bf4092d41905183",
+          "bytes": 251
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/index.js",
+          "sha256": "c4953ec768b3e22893484d2b6280c5df73652d64fb27bf73908d1d03436bf92c",
+          "bytes": 518
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/layer_progression.js",
+          "sha256": "50c1bc6a81ba63184e689312ab2c7aab2021c04d85b9de55a7a616a649c04379",
+          "bytes": 266
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/logits_panel.js",
+          "sha256": "d5b893a86054a6efc89a403644c2285376de7b372c22186b03baa1671a1a9165",
+          "bytes": 1145
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/model_params.js",
+          "sha256": "bb51129782d09f3b711a4f5f2c2bc48c2a385ddff9b7a05b8ac22ebdbea49edf",
+          "bytes": 251
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/model_tokenize.js",
+          "sha256": "f3618f4ea58248bf8c41ea10a77839e44f983f798ab6c3b05459918ad580a9ce",
+          "bytes": 644
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/nwp_panel.js",
+          "sha256": "dd3aace96b4ded8b417bc032c48fe0848195ad4693b4f9d3579acf6c7cfe36e8",
+          "bytes": 1006
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/plot_embeddings.js",
+          "sha256": "d6a20a6a3e2fb1c92531e86bf14dd835192e8b2a5e4a542541ad896fc7c8f76a",
+          "bytes": 260
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/registry.js",
+          "sha256": "e83a36a32758b290c5ddd9fee7127cd263bbe5a0da26712a67a84331a6ba36d4",
+          "bytes": 3772
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/self_attention.js",
+          "sha256": "bc537fc0ce33f171c18140ff7833bf60e0601704786141bb171c8dc8f4c6fa18",
+          "bytes": 257
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/text_input.js",
+          "sha256": "51c42d1beac31a26705da524fd5a0b5b5214fe8425d5cbd9796c8044b7a1286c",
+          "bytes": 245
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/tokens.js",
+          "sha256": "c6476a9851036fafd78e57d09a61fe2faa6672a284118eb7dbcad15d293a3a19",
+          "bytes": 407
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/components/word_token_embedding.js",
+          "sha256": "44ff98015fe35840908a6af4d8f0861bdd8eb950489c58bedcb29fdb98b85647",
+          "bytes": 275
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/config.js",
+          "sha256": "662b4d0286b46a3ef0b4f45b1996a146d6edb1bb4bf2b943ff2b06b721b064bc",
+          "bytes": 2794
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/core/model_calculator.js",
+          "sha256": "d31ffcb6a4b315c7b7afa848db64c7483739aadda944c9436a5f132eef504597",
+          "bytes": 11595
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/core/models.js",
+          "sha256": "0cef27392149e717ca87063aa0e1340f363a62769c43c202b1bfb18a8fe1459e",
+          "bytes": 6474
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/core/nwp.js",
+          "sha256": "a3fe86fb99f1edab3e4e6cf6c955364fb016681e060b487ff7d48a28f199c491",
+          "bytes": 5079
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/core/onnx_embeddings.js",
+          "sha256": "40d1fcf740d00ca7e5da18035edf974e4464249f2fbf029ceb6d7b66bf8aab43",
+          "bytes": 15156
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/core/onnx_runner.js",
+          "sha256": "f63ef630268011f3ee8e71db57728ce802c2549f2e8ab2d794315ad4347631c8",
+          "bytes": 2389
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/core/params.js",
+          "sha256": "de68821394b05d6735ee802f69c67b0112875ec0edd1e8e7633cac5b12c0675e",
+          "bytes": 11149
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/core/pipeline.js",
+          "sha256": "b49d9089517ce13d4ea173ba210fab092ac285d2d5210f8b74a0783b771319b9",
+          "bytes": 11398
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/core/state.js",
+          "sha256": "6c1b2e1ca4f36f43ec4bee7cece75903751a83fe23ebbaf6e2b5d99f3ebfe922",
+          "bytes": 2391
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/core/token_processor.js",
+          "sha256": "f353cde9ca94da73a7fde627555b4a5928c3a9a46d3b1d51447e92de47ed0c3b",
+          "bytes": 5080
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/demo_base.css",
+          "sha256": "07a78bc78f74811e51dc72e22a592bf5f45ef8fe9cfed0447ac26840065ac57c",
+          "bytes": 752
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/demo_dark.css",
+          "sha256": "fda38c8aaeb08da7dc0e41443ae9d71b2f8e965a35412384df1f63f61d9b6768",
+          "bytes": 1350
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/demo_light.css",
+          "sha256": "6833749d42bb3d1d0b7f92539843cf9164d7c9754c06982100c16fd7653b6f2b",
+          "bytes": 1362
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/include.js",
+          "sha256": "4858260194ed1863fd86ea0fc23bd65de2d7e4864a2d070736f07c5314d69302",
+          "bytes": 2601
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/index.js",
+          "sha256": "5f546dd2b3177a2f8a4f396be91f4c142dc7b45e2eabb83d76c5682cbaacf2cf",
+          "bytes": 87
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/registry.js",
+          "sha256": "8b9d2fc6f3966135691bc91118cd0854435040d7006b257036ef18e25215380e",
+          "bytes": 844
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/architecture.css",
+          "sha256": "9aee3aa3d0ae215e223e3a64a3a27fc32cc082da17e8b4e7c953c0e9b55cce90",
+          "bytes": 6489
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/architecture.js",
+          "sha256": "c29e919506ddd27396f56f46a70c83f5ac093c364340fcde8e199a8be02ba58a",
+          "bytes": 13347
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/embedding_mapping.css",
+          "sha256": "06be2e6e082681a82084a7442d6d59cf96810447be59beb3bcb3fbfacce5d622",
+          "bytes": 2354
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/embedding_mapping.js",
+          "sha256": "08511e789e315dfd1b7336b2cf0f3d6fe1125aaadd3c4fb55f03f2de1d873e25",
+          "bytes": 5758
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/embeddings.js",
+          "sha256": "ae75b220fa1ce58d2c2ba29ec0e3dc8a1a8462982da0589bfcb575add4c3461c",
+          "bytes": 5774
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/feed_forward.js",
+          "sha256": "0734dcd1e0c2fde60f76a5e37ae659abb1be1c0e5c75d23347dd6420b8bc2a53",
+          "bytes": 5579
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/index.js",
+          "sha256": "93890bbf7b1485bdd3c42f68983e182ab8eb50f7470efd905bf8125b057c05fc",
+          "bytes": 275
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/layer_progression.css",
+          "sha256": "208d5dfb8cb7f13c8a55a5c74d34b3f47ada4b0189b72c55a50e4853272a72f0",
+          "bytes": 1474
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/layer_progression.js",
+          "sha256": "320d8620ee972e70ffc3a509a610606bc0744483329bd678b1287e8bc2457205",
+          "bytes": 11655
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/logits.css",
+          "sha256": "02d2a5623344fad09ba82bdea6991c32f3e30d0b451337f066c9640d75acc699",
+          "bytes": 2510
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/logits.js",
+          "sha256": "8b7bca51f6fbc20ae864daefbdbc4d203ece3f7ece3ad8a53ac34e2b70301e7a",
+          "bytes": 16552
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/model_params.css",
+          "sha256": "0ecb884be5844d07fa444878ec8a50dd82aeb1f00123f441ae12f95e69b1fc2c",
+          "bytes": 2332
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/model_params.js",
+          "sha256": "59cbd45fef4d1257fc377554f0924bd2cb7a23855ba5b6671ba9dad260678f86",
+          "bytes": 12490
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/nwp.css",
+          "sha256": "e84f4562856a9eb8b6cb18ce6b97df9563b7e406c026712f8ba0bc37633537b6",
+          "bytes": 860
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/nwp.js",
+          "sha256": "bc3027c5e6e98e88d612bb5c9b5ad4e48fc09f8d878043b3ed418f8a4e403d2a",
+          "bytes": 10496
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/self_attention.js",
+          "sha256": "48dd84d4fee96bd0119b17468aa72e56517867708a6149bf7f112166045e142b",
+          "bytes": 12999
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/mounts/slides/tokenization.js",
+          "sha256": "a4e0a4bf3b52726ae95b21226e6952a1bfbe0a912f5d8d4f38636c3e84c37972",
+          "bytes": 7901
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/reveal/initReveal.js",
+          "sha256": "1497b177f5c66923c90bdd87c7b3cac9d2f40bfca66248521803eca91524a5e9",
+          "bytes": 1019
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/state/signals.js",
+          "sha256": "c0b00a05c3b25f95917ae8c8da196f43061ceeda7a5ee79d3d5b8eb86fcdb396",
+          "bytes": 5184
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/styles/base.css",
+          "sha256": "093a99aed3daa511f6e0d6d77b925e475e89b1ba821b009833b9a8ec98dfd75c",
+          "bytes": 6001
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/sync.js",
+          "sha256": "f2cea3cf5a4007e7395d712a7f23b22d19e4da7eaf79e8a8211d55d544b3c57c",
+          "bytes": 1739
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/AppShell.js",
+          "sha256": "8ca0c6dd69b51b9f57ce1f3027e1f95bf27b9bd13d1fc8933c37b30925b858ca",
+          "bytes": 1168
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/attention.js",
+          "sha256": "137fe0d282e6bb28cc7d068004b38de03c7f09ad44211d2b5dd3016e373367f7",
+          "bytes": 197
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/embeddings_calc.css",
+          "sha256": "b75304474028f4975dc1e632424719e84cf9753e9ba7d2f486779f5c58a53c67",
+          "bytes": 8253
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/embeddings_calc.js",
+          "sha256": "c36b0990230d9ef7ff95b9fe0708cab3032fe29aafcf148f2683bd07977a3be6",
+          "bytes": 48982
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/embeddings_calc_panel.js",
+          "sha256": "648f4410db63978886bf227807bde063c2235b52d6a847e67c035a8ecf1dd17f",
+          "bytes": 2540
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/embeddings_calc_shell.js",
+          "sha256": "1dd1e14d53c170cfb2208e8cde182b16725ac98890d216c6333f95a61f609b13",
+          "bytes": 2470
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/embeddings_calc_summary.js",
+          "sha256": "0be96e5a082fd73012e674168c56b25002eec9d3981298d9c6575e802313188e",
+          "bytes": 1669
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/embeddings_panel.css",
+          "sha256": "aaa52d15f24e1f41615dc118ec792f17b6798be0a68994adb1af7b437083cd40",
+          "bytes": 1177
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/embeddings_panel.js",
+          "sha256": "4390938b19d0917feb2f0dcfe4398b301c69196f8637ab239ae0212047a426af",
+          "bytes": 1499
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/embeddings_plot.css",
+          "sha256": "da77e3d20b9e21e4c999e788e56ab6728c31c5cf9c241e14b10474f7578c52ff",
+          "bytes": 467
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/embeddings_plot.js",
+          "sha256": "56ac4445b8d0c6f6947739c3a37ebb752bd1147822bafe313e553a956acde6af",
+          "bytes": 11710
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/embeddings_plot_panel.js",
+          "sha256": "84947b85b129c3b0f203fafb5556ca49ac58697439715c0d0428785c14255e79",
+          "bytes": 1735
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/feedForward.css",
+          "sha256": "d1559977b58c0c26278a38367773cb4fe912f09a03e50655a3629178eac62ff3",
+          "bytes": 1936
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/feedForward.js",
+          "sha256": "de9d57c85ce96ee8d1e38ecc7e2b9392892b85cfa315eba25dc6757ed3cc5e2e",
+          "bytes": 38337
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/feed_forward_panel.js",
+          "sha256": "182e9a7c729e8eccad95afb8166ef96928f52d8722b3cd55493c51a261ebb241",
+          "bytes": 2424
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/layer_progression_panel.js",
+          "sha256": "f1a3332595f4a637c9fcba030bb53d627cbe970cd2e84c3f01e4c7d9e2ac9e1b",
+          "bytes": 4414
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/logits_panel.js",
+          "sha256": "21241cb1a653381a7ab2c9ba1600c8ef22fbdc9d0188dec2db4aa82e85a6b4bf",
+          "bytes": 15905
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/nwp_panel.js",
+          "sha256": "ead828acb6d05604b4ec009aeda3b78e3b8ea390fc2efd210cdd7ecad8b190cd",
+          "bytes": 8055
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/params_panel.js",
+          "sha256": "32e5ae6f6a7ec163ae7dd9b019df9e7fec2638bea360659958f1f652395a5338",
+          "bytes": 5478
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/self_attention.css",
+          "sha256": "524208f6e441555b1706e2ef44ec2c389d33a9550f0d5c7aebfe7324bca285f2",
+          "bytes": 6697
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/self_attention.js",
+          "sha256": "86025aadbc6700308e1b5aa6a3331ad26191708563d056597878d0b85709bd4e",
+          "bytes": 12962
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/self_attention_panel.js",
+          "sha256": "59a60b90f9f45c080b2b10427957d66acc24af0707050bf8a2142829c54ecc7b",
+          "bytes": 11999
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/sentence_input.js",
+          "sha256": "4b1c4af37ffea391f099afd4047e2e3661cf9bc1acb0069b7be106c0117a3d98",
+          "bytes": 1068
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/status_banner.js",
+          "sha256": "585cffcd5bee60006313ca5231516ae9afbc80d7b42fd642de7e14481f6379bf",
+          "bytes": 571
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/text_input_panel.js",
+          "sha256": "bf011b18bb061d0c88636477bd3aa9d7af1e7a07737e1a8f9943f02b0345e82e",
+          "bytes": 996
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/tokenization_panel.js",
+          "sha256": "b09e43a059bc4927bd63ef6f90b59202fba57392cdec1637090be11906e2b7c7",
+          "bytes": 3639
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/tokens_panel.js",
+          "sha256": "8f77cb56835661a3ca672349f4ae8862447aeeb863ac3ae98e04622bba3ccff8",
+          "bytes": 3781
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/components/word_token_embedding_panel.js",
+          "sha256": "20ede6ad4bd7d42de6228e1f9e1790a898cca41d008717c69751fbc257db14ba",
+          "bytes": 3663
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/layerProgression.js",
+          "sha256": "6af5d69b465cec78592c2bfb5374a6083896994d2f242a5c2fff3c7fa8c795d4",
+          "bytes": 12970
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/signal_helpers.js",
+          "sha256": "2229df6bd5feaf5135dda5fef880cd6002ecd1efe43a4bdc947f44b0d95e116c",
+          "bytes": 9406
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/tokens.css",
+          "sha256": "1a1807a951af5dc31a2a7dec7ec6cfc6a8837a4dc155f49ad1943a27b5864a1b",
+          "bytes": 67
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/tokens.js",
+          "sha256": "562649ed3ba4cdfe02ad99e426d3bf5e7383fa9550911f4edf0b88421b4a0ae7",
+          "bytes": 4009
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/ui_manager.js",
+          "sha256": "cec2cf49c4bc7db4d0efc120586a5f5e7fa7ca633f397f44760781f4c39a16fe",
+          "bytes": 17881
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/ui/visualization.js",
+          "sha256": "7015790890f98fa11d21ad637173e665b00db7d47d815c392d95560d3b9b8b27",
+          "bytes": 13769
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/utils/htm.js",
+          "sha256": "42daede12559c095d98a90ec5b09aedb1806a730922e8a44a96ecac24f7ee87f",
+          "bytes": 348
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/utils/uhtml.js",
+          "sha256": "0ba97c4f0a4761ef3cac17712b5300c4cdceee8b8a7e88b47b039a0cfc8d9722",
+          "bytes": 79
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/utils/utils.js",
+          "sha256": "b1dc2496eb6e22354dfadff105b19603da57f5baa66d8793b46417f0e03b1e4b",
+          "bytes": 1794
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/vendor/preact-hooks.js",
+          "sha256": "efdedda2e9aeb634d770896c6bd47d468c1575f33a6f6503e61f3e8f520dc855",
+          "bytes": 70
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/vendor/preact-jsx-runtime.js",
+          "sha256": "dfc66a9a98524c53016d2364fb145c26de9e302cffa1a690785ad2e7fee0a4e1",
+          "bytes": 81
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/vendor/preact-signals-core.js",
+          "sha256": "4fe55b9b5967da69b8d6a9b9a74579c6b98ff814f6a5e5ea2182588cb5859c10",
+          "bytes": 85
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/vendor/preact-signals.js",
+          "sha256": "903868e0f1f5220d512f193072df426ab735a588bc0bb106bdd27be3e29297b4",
+          "bytes": 75
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/app/vendor/preact.js",
+          "sha256": "a891fcee39d55f1b647a1fbe08918c14a45dde4c20853274729fe77e870219e6",
+          "bytes": 140
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/ASCI-Red-at-Sandia-National-Laboratories_1741087573237_0.png",
+          "sha256": "4ff1740fb1479ccefdc5e8165157039fca083bebb0a0cee60fe4ab9e096cd244",
+          "bytes": 1046229
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/D-word-embeddings-visualization_1741081721935_0.jpg",
+          "sha256": "3742e0f3961fce8996e33523ef52168aa601f1544cd9623144c0d599cedb8c77",
+          "bytes": 47492
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/Gerke-Workspace-2040-x-1360-px-3-1024x683_1741094532933_0.jpg",
+          "sha256": "09bb0707f773b660b6914fac8f7d9dc4ffb765033b0ae3549249b639d3188f10",
+          "bytes": 128784
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/Moore's_Law_Transistor_Count_1970-2020_1741087259724_0.png",
+          "sha256": "dbfa5c03162bef1f81002929d354318f9874bdd298de01bd2911c828c8b940dc",
+          "bytes": 914276
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741075010337_0.png",
+          "sha256": "9027f399bd2a827839ed511cece6907ef54c17ef15d056f32d171705c58ed72c",
+          "bytes": 1306244
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741078780757_0.png",
+          "sha256": "2646ef2e66372011ec4c44e999fbd68d01f75b8dfeb32255775e7814d19acce4",
+          "bytes": 20525
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741078793566_0.png",
+          "sha256": "29b9dbfadf7d01c2f09adfbb15a337b26a4298fc14ca7322607d111de33e865e",
+          "bytes": 20479
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741080241055_0.png",
+          "sha256": "2030d235f47d6a88c4046d1357baf8b4e9c7928b4225b6f4d7e97f0bf94b5644",
+          "bytes": 202179
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741082256224_0.png",
+          "sha256": "e2acb279ed7f9cc31b97efadd8ae868a187da6e135c0ccb217cb260b79c20460",
+          "bytes": 36413
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741084085961_0.png",
+          "sha256": "fee0ea3414cc91323b7872894eab47cf848bfe0bfe8a1e551859bd08af1aaef4",
+          "bytes": 320401
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741084662690_0.png",
+          "sha256": "33e49be9e1a970515ad31748e2203993b900ca2bfcee0821ac02a1716a98832e",
+          "bytes": 130555
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741089636658_0.png",
+          "sha256": "335babb34c16dc27edbe3890c191fd2b7d48ade8fed2d9e8be6f9d984f63b1b6",
+          "bytes": 150824
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741090418721_0.png",
+          "sha256": "22b2cdd1545f29700ae818d070d5a8d52e141b092815d468a3e824a0cce7a40b",
+          "bytes": 87676
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741090493274_0.png",
+          "sha256": "d1c0da3740d6352126e33b5ebbb9d0db524f7a9d520ec30338867ce847012271",
+          "bytes": 99086
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741092393633_0.png",
+          "sha256": "7d261f0ca1c7c9258b406b5147318a6bbc281e415fc226d1f9fc0319e8554465",
+          "bytes": 6140
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741092411082_0.png",
+          "sha256": "8366cbe926e62c4eb13f60969d49e536edd4b1560c36632dc54f37d81a833cec",
+          "bytes": 6144
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741092489544_0.png",
+          "sha256": "57e3075f4594196702e8a21a747a4d152914cf92de36d5c264e1e8b07849311e",
+          "bytes": 154115
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741092774824_0.png",
+          "sha256": "a373ee0d46b03547b45410e9e7fe2562b4353f33a7ba273d1cf5739b7908ed54",
+          "bytes": 64017
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741092889249_0.png",
+          "sha256": "5ee60ec857bd3260ff24a76428d638a01e889314bfe92728b24807266c4c126d",
+          "bytes": 19839
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/image_1741094339333_0.png",
+          "sha256": "56bdca10990600868ce2e054ece09dd49ad5bcda2d53f99ab84cec701bfa9120",
+          "bytes": 38050
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/images/readme.md",
+          "sha256": "785ae1ee53fdf8ef4603c7e68554b34ba7fa9f1f588732c340acb1da0679058c",
+          "bytes": 50
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/assets/youtube/eMlx5fFNoYc.jpg",
+          "sha256": "e1e092532ec69a05c81645e447c717d728159026c3c0ac167c04a3956cb964e7",
+          "bytes": 99872
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/manifest.yaml",
+          "sha256": "1fc63048e2bb299dfed6e7c3d03d8fd3f2dbcfae93ebca9ac3ebd652f812b92e",
+          "bytes": 1012
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/models/.gitignore",
+          "sha256": "265b8034173ef561283259b2c77801dfcc023a37ae6c5ab1f903bf479e1ed898",
+          "bytes": 27
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/models/index.json",
+          "sha256": "57b09cb9afd22a206f6322e04e71ec372955bda9a4295b0674661f44716d311c",
+          "bytes": 461
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/htm/htm.module.js",
+          "sha256": "ab33dd3f38059b9be4d5f5350128eefb2356639c4e0bbe9d9e8b3ba75847e9e4",
+          "bytes": 1207
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/ml-pca.mjs",
+          "sha256": "b5fda6742a0af171837b86184b5955a883e2e8a18a40172fb368085c6499b153",
+          "bytes": 171336
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/onnxruntime/ort-wasm-simd-threaded.jsep.mjs",
+          "sha256": "3014f077d2d51ffd2174d3bcb72df482b897b81828cb3082d63e9c0a601fa3d4",
+          "bytes": 46838
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/onnxruntime/ort-wasm-simd-threaded.jsep.wasm",
+          "sha256": "f125583adb98686fe44ac652a924657479b48495fecb19c6e67d4f6ea84277df",
+          "bytes": 21649119
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/onnxruntime/ort-wasm-simd-threaded.mjs",
+          "sha256": "b6f8289008fa3c75047998c6418167d21be92e3769715fe838b4517d2ca901d6",
+          "bytes": 24618
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/onnxruntime/ort-wasm-simd-threaded.wasm",
+          "sha256": "028326e80da1d587046f7e40c935aaf7ccb80570f612482772742e26f77f4715",
+          "bytes": 11236664
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/onnxruntime/ort.wasm.min.mjs",
+          "sha256": "cc1cdffb9d1ef8d11bfea196d17dd1105048e276babaa8d12d1a615beb8c1270",
+          "bytes": 48976
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/plotly/plotly.min.js",
+          "sha256": "fc84e3cfa55d23d3654c562ea5deb3c274eb6972a6adf66941d1a821e34825e4",
+          "bytes": 4558732
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/preact/hooks.module.js",
+          "sha256": "9295b344df14b5395a612fed63350619d029e91cc2e80e9a2a5f920e38b88972",
+          "bytes": 3753
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/preact/jsx-runtime.module.js",
+          "sha256": "43af8eff4027c4d275700d867a65943353e8003dae2681c1632c4a12012db3f3",
+          "bytes": 1826
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/preact/jsxRuntime.module.js.map",
+          "sha256": "86a7a1c8070ea37ef4677879efbcf1be8572f67865b903dd295fe7acba3442b2",
+          "bytes": 10275
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/preact/preact.module.js",
+          "sha256": "a1cefabf06ec626adcb92731537e1e04fd09a7908e22551bab50540106dc950d",
+          "bytes": 11581
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/preact/signals-core.module.js",
+          "sha256": "a2261b3791bb800e7b268783e459a362f5da84f9c038be9b9509f3a6c632ad34",
+          "bytes": 4733
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/preact/signals.module.js",
+          "sha256": "ba5f10f77f2f568e20c641709b1c00a552e71bec5244fea76d1efd24100233a0",
+          "bytes": 4362
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/three/OrbitControls.js",
+          "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064",
+          "bytes": 29868
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/three/three.module.js",
+          "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+          "bytes": 1272972
+        },
+        {
+          "path": "template-modules/apps/llm-explainer/vendor/transformers/transformers.min.js",
+          "sha256": "22266dbd81a41ed97699215a63a67e416662d70cc5f3e2d98215220d234c698d",
+          "bytes": 743652
+        },
+        {
+          "path": "template-modules/plugins/notes-client/manifest.yaml",
+          "sha256": "53e0b1f5de37c60e22a19133fc65a813b02e22c2e30763d4fe3fc81da770b95c",
+          "bytes": 82
+        },
+        {
+          "path": "template-modules/plugins/notes-client/notes-client.js_",
+          "sha256": "f01d66ccc0dcfbc42e08d224becc1575343e98b8e925051773c4bc8d6c8eaac2",
+          "bytes": 10033
+        },
+        {
+          "path": "template-modules/plugins/notes-client/package.json",
+          "sha256": "abe0d98a26d5a7f7f8feb51f30fb00726fafa3490af180f4043e76f2372a46d2",
+          "bytes": 200
+        },
+        {
+          "path": "template-modules/plugins/notes-client/remote-notes-client.js",
+          "sha256": "1850c05f8cd002b71f5571158cfeac07221b41307e782a7786f17806c5fc5818",
+          "bytes": 8291
+        },
+        {
+          "path": "template-modules/plugins/slot-mounter/README.md",
+          "sha256": "8aee9d3a441ebab250dc0fa7430750e15768158113ab7ddf26dd2548a71f92ca",
+          "bytes": 2536
+        },
+        {
+          "path": "template-modules/plugins/slot-mounter/manifest.yaml",
+          "sha256": "c7239b5384138e4f9bf609b03ab292a826ec17ce82f6046c478877eef192c6ef",
+          "bytes": 144
+        },
+        {
+          "path": "template-modules/plugins/slot-mounter/slot-mounter.js",
+          "sha256": "aaf24d578f2dcbfc205d8afbde8b31396f4dbf37ce0842e7f1e4f65d92c31cf5",
+          "bytes": 8362
+        },
+        {
+          "path": "template-modules/presets/hs-esslingen/manifest.yaml",
+          "sha256": "d054fd3b9ec31f3852cff19ddb5e3afc12c7a84efbe4c2c5a497f7edcd89aa9f",
+          "bytes": 81
+        },
+        {
+          "path": "template-modules/presets/hs-esslingen-llm/manifest.yaml",
+          "sha256": "9dd6f2fd5dd8b25e02fd90edd1317f84336aca3675e6c447318dc12c54fcacdf",
+          "bytes": 115
+        },
+        {
+          "path": "template-modules/presets/standard/manifest.yaml",
+          "sha256": "bc62e2bd9b922cb3ad413d79ec9ec8773a513053e08530441a5dcb1a26f3f895",
+          "bytes": 69
+        },
+        {
+          "path": "template-modules/presets/standard-ann/manifest.yaml",
+          "sha256": "b2ca3d152c9219ad047c17db2ad8b515e72eee9d567a734ee97c22b7f5879d45",
+          "bytes": 130
+        },
+        {
+          "path": "template-modules/runtimes/marimo/manifest.yaml",
+          "sha256": "1213b6db2e7a3e7c7afc1b24122d3fca2cae11fba7f4fb14b7663c43cce11624",
+          "bytes": 174
+        },
+        {
+          "path": "template-modules/runtimes/marimo/serve.sh",
+          "sha256": "1822ddee75d8d5b11670046e7af8d418c91c7b22933692e4140368ac44c6da61",
+          "bytes": 1916
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-client/MANIFEST.md",
+          "sha256": "99eb104137be9a26a5a3225908c60df9075f19e395f779da4ecb39b2ea9b1f29",
+          "bytes": 6833
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-client/base__remote-notes-client.js",
+          "sha256": "dd06e9d587dcf1fc5884f60bb0a26d5c8e9485554d282a47b584800befeb8add",
+          "bytes": 3015
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-client/manifest.yaml",
+          "sha256": "524b1be651c3b92ed1a0c1147d27a5be0f1bf3b0629404f0e457a4ac1a03f4c0",
+          "bytes": 1010
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-client/package.json",
+          "sha256": "948ecd638a07ea57a5b586640f49b5f58b3e8e07c31e18f874b30088febbdc6c",
+          "bytes": 301
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-client/presentation-libs/socket.io.js",
+          "sha256": "6d09ab65ee323e742b2d363ed6063295f34c06e19f9d3fc72ac0865fef57baaa",
+          "bytes": 68686
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-client/remote-notes-client.js",
+          "sha256": "1850c05f8cd002b71f5571158cfeac07221b41307e782a7786f17806c5fc5818",
+          "bytes": 8291
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-client/upload-presentation",
+          "sha256": "89badc2e0ef0e2dd3727034591b340abaed5b1cbc389125235822be99eedccf3",
+          "bytes": 8409250
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/Makefile",
+          "sha256": "eb8d9faf853123645aad1268380f600ff1706fce4b0dd52858ad58f785e3df65",
+          "bytes": 1167
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/README.md",
+          "sha256": "a78cf766001916240a792237d21d75ef50d05525183a0a0c168fc781c9d322e8",
+          "bytes": 10632
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/go.mod",
+          "sha256": "4f9a062d5119a78b29221fad9de9b18e7aa2c9a102ab412d32f26fdc182c841d",
+          "bytes": 768
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/go.sum",
+          "sha256": "c71f85d3d2fbcd84361f82e7fcab4e7707d6aed5801bc3d6812896bf15f0e8a1",
+          "bytes": 3673
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/auth.go",
+          "sha256": "2c7bd1e79aa1058a36f80fe0b1aae8223c721787ee140263c63060e29e0cab5c",
+          "bytes": 6482
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/auth_test.go",
+          "sha256": "0ce5fce1c2c2c22ac9f697f1282d6ab323723a00ea44b0ef0cd644085b376952",
+          "bytes": 9231
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/handlers.go",
+          "sha256": "88d117a6c68898169858bced635ec721e0fd3a5ef572bf4f3d6381c689b7f456",
+          "bytes": 12759
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/index.html",
+          "sha256": "dd6e22434d69f1aeb8df36a216680048f61e1cc6c092b73e2b6f0a1162843c3b",
+          "bytes": 21237
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/presentations.go",
+          "sha256": "1648940f6cbafda630c70319dd58204f2d6564f823b4f9af9a964c5ee79333e9",
+          "bytes": 10434
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/presentations_test.go",
+          "sha256": "44c73ece9c6bddae29570955c725813e5458a981092c9f091ab65d8e7382f534",
+          "bytes": 11412
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/server.go",
+          "sha256": "bf86942140fe77d6bad85e6480eeda6b52ceaee342efd725b99030321231a16d",
+          "bytes": 8779
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/server_test.go",
+          "sha256": "aff999492ca17617b47d8f7b05ea26dd2626f70fe55c261d04999518d5e6cc7d",
+          "bytes": 9600
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/sessions.go",
+          "sha256": "54f93cfea95fe844f2dd7bf178e568515fea6031fe5e72e11ba9a6b5cb50921b",
+          "bytes": 2575
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/sessions_test.go",
+          "sha256": "29a7146fab182782722c31742619226e13fc5d21dc1e04411581f9f828f8a48e",
+          "bytes": 6145
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/socket.io.min.js",
+          "sha256": "7bcff1b4f1442787ff11dfc510dedb8de16502ff5c987c4bbeb477605f76d9a0",
+          "bytes": 46822
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/socketio_asset.go",
+          "sha256": "8abbec1d6105de6ca03249c45d57ab56f808510626e376b9d006d3a2bfa6521c",
+          "bytes": 405
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/internal/notes/templates.go",
+          "sha256": "81a981a0a89e1abbbab419af695d81bed3d31bee1af31cff9ee5c4caef87ee77",
+          "bytes": 82
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/main.go",
+          "sha256": "9322c4b083f49052d1748cfdadd5951b39df3ad505f92341ddd87ef0856b3cb2",
+          "bytes": 2481
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/manifest.yaml",
+          "sha256": "5389b423588600d93cf6cc395bb7c38a3241d782e1a4396aa5c2116d864bc6fe",
+          "bytes": 575
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/notes-server",
+          "sha256": "01b059c574817814f00a4aad3dd1ba0c28515749ec528e1b91bc88a2bfaea0f8",
+          "bytes": 16755318
+        },
+        {
+          "path": "template-modules/runtimes/remote-notes-server/notes-server.js",
+          "sha256": "360ad0569a52aa0dc1f34c647b28a9a9263c1d356f34517310fae93cf7594ef8",
+          "bytes": 15265
+        },
+        {
+          "path": "uv.lock",
+          "sha256": "c6d8bc52ae3e5bc7fa0ccbad3c8d7fa3c99ac3ab18d1405d7c52813d409dc97f",
+          "bytes": 84759
+        }
+      ]
+    },
+    "extension": {
+      "baseCommit": "382d1c17d84693b51d669482ba0aafcdbc757b36",
+      "captureScope": [
+        "README.md",
+        "config",
+        "dist/BUILD.json",
+        "dist/index.js",
+        "docs/ARCHITECTURE.md",
+        "docs/AUTHORING-0.8.0.md",
+        "docs/EDITOR-0.8.1.md",
+        "docs/authoring-contract.json",
+        "docs/publisher-property-audit.json",
+        "docs/schema-manifest.json",
+        "docs/source-record-contract.json",
+        "index.html",
+        "integration",
+        "package-lock.json",
+        "package.json",
+        "scripts",
+        "src"
+      ],
+      "workingTreeChangesWithinScope": [
+        "AM README.md",
+        "A  config/appearance.js",
+        "AM config/authoring-scope.js",
+        "AM config/authoring-semantics.js",
+        "AM config/design-schema.js",
+        "AM config/editor-schema.js",
+        "A  config/glyphs.js",
+        "A  config/native-controls.js",
+        "AM config/property-help.js",
+        "A  config/ribbon.js",
+        "AM config/schema.js",
+        "A  config/source-schema.js",
+        "AM config/styles.js",
+        "AM dist/BUILD.json",
+        "AM dist/index.js",
+        "AM docs/ARCHITECTURE.md",
+        "A  docs/AUTHORING-0.8.0.md",
+        "A  docs/EDITOR-0.8.1.md",
+        "AM docs/authoring-contract.json",
+        "A  docs/publisher-property-audit.json",
+        "AM docs/schema-manifest.json",
+        "AM docs/source-record-contract.json",
+        "AM index.html",
+        "A  integration/README.md",
+        "AM integration/publication_metadata.py",
+        "AM package.json",
+        "A  scripts/audit-publisher-properties.py",
+        "AM scripts/build.mjs",
+        "A  scripts/check.mjs",
+        "A  scripts/export-schema.mjs",
+        "A  scripts/ribbon-smoke.mjs",
+        "A  scripts/serve.mjs",
+        "A  scripts/verify-build.mjs",
+        "A  src/additional-fields.js",
+        "AM src/api.js",
+        "AM src/app-component-display.js",
+        "AM src/artifact-list-control.js",
+        "A  src/artifact-list.js",
+        "A  src/async.js",
+        "A  src/authoring-changes.js",
+        "AM src/authoring-contract.js",
+        "AM src/authoring-controller.js",
+        "A  src/authoring-defaults.js",
+        "A  src/authoring-presets.js",
+        "A  src/authoring-scope.js",
+        "A  src/auto-editor.js",
+        "A  src/chapter-start-reference.js",
+        "AM src/choices.js",
+        "A  src/compact-values.js",
+        "A  src/conditions.js",
+        "A  src/content-context.js",
+        "A  src/contents-settings.js",
+        "A  src/default-settings.js",
+        "A  src/defaults-ui.js",
+        "A  src/errors.js",
+        "A  src/field-ui.js",
+        "A  src/formatting-context.js",
+        "A  src/formatting-presentation.js",
+        "AM src/installer.js",
+        "AM src/layout-guides.js",
+        "AM src/main.js",
+        "A  src/model.js",
+        "AM src/native-diagnostics.js",
+        "AM src/native-properties.js",
+        "A  src/native-structural-tags.js",
+        "AM src/native-type.js",
+        "AM src/outline-controls.js",
+        "AM src/outline-fields.js",
+        "A  src/outline-host.js",
+        "AM src/outline-menu.js",
+        "A  src/outline-snapshot.js",
+        "A  src/preview.js",
+        "A  src/property-display.js",
+        "AM src/property-glyph.js",
+        "AM src/property-help.js",
+        "AM src/property-picker.js",
+        "A  src/publication-metadata.js",
+        "AM src/report.js",
+        "AM src/ribbon-model.js",
+        "A  src/ribbon-saves.js",
+        "AM src/ribbon-text-input.js",
+        "AM src/ribbon-view.js",
+        "AM src/setup-status.js",
+        "A  src/sha1.js",
+        "A  src/slide-reference.js",
+        "A  src/source-record-contract.js",
+        "AM src/startup.js",
+        "AM src/store.js",
+        "AM src/structure-context.js",
+        "AM src/style-engine.js",
+        "A  src/tag-properties.js",
+        "AM src/tag-selector.js",
+        "AM src/theme.js",
+        "A  src/transition/publisher-identity.js",
+        "AM src/ui.css",
+        "A  src/visibility.js",
+        "?? src/transition/publisher-migration-plan.js",
+        "?? src/transition/publisher-migration-view.js",
+        "?? src/transition/publisher-migration.js"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "d57e2ea7f37240cda73b249e986d01900a482aabe35dcf1bfa11529ecf51703c",
+          "bytes": 2688
+        },
+        {
+          "path": "config/appearance.js",
+          "sha256": "3d1003f9af6dbc2e1e0e89df3f32eed5cd5549e0b3db49a0fd8716f7acc262a5",
+          "bytes": 1138
+        },
+        {
+          "path": "config/authoring-scope.js",
+          "sha256": "13c319bf59042b2919143bdd8109eff68ee6977e60bb5f3dfb1aea8ced0a730c",
+          "bytes": 2116
+        },
+        {
+          "path": "config/authoring-semantics.js",
+          "sha256": "a6b91bc1754de53829af880a56d9ca2cf012fd6341caff9634e41b6c544b896d",
+          "bytes": 12552
+        },
+        {
+          "path": "config/design-schema.js",
+          "sha256": "2ad9a8fe95dd441e75cec24a7ffd3fa48dfaf21d249315f68ee4076c4e84d8b4",
+          "bytes": 34477
+        },
+        {
+          "path": "config/editor-schema.js",
+          "sha256": "a1947efc36f5102a2ac32130a59cc355a19942c03e27d4f4306f019d106f1c85",
+          "bytes": 9360
+        },
+        {
+          "path": "config/glyphs.js",
+          "sha256": "267901ad4064c6d3801176a07ad0f70a211997ade1336ff59eb9077e9d54af25",
+          "bytes": 3568
+        },
+        {
+          "path": "config/native-controls.js",
+          "sha256": "8ac3d1643d0623a1905083f696689d941bf869636b8aab04981cd67fedb19c00",
+          "bytes": 523
+        },
+        {
+          "path": "config/property-help.js",
+          "sha256": "e11aba49b1cfbb8cc3205eb762c108a9c5a4222cde2b42a682d80f23aab22b5a",
+          "bytes": 12139
+        },
+        {
+          "path": "config/ribbon.js",
+          "sha256": "2a4b71d28ae134eeb2c3c6faf4064cbffed6e272a3dcdd9a8ee63658b3ea8388",
+          "bytes": 1515
+        },
+        {
+          "path": "config/schema.js",
+          "sha256": "bbb805ce04810398bc82c05cb08a96d7b17dc2908262d77f2891b951c10dd553",
+          "bytes": 16894
+        },
+        {
+          "path": "config/source-schema.js",
+          "sha256": "f06fa479fda0c3955941e47c02e8f2693992a44eb35633314d57ef6f8090a570",
+          "bytes": 2417
+        },
+        {
+          "path": "config/styles.js",
+          "sha256": "fe4d87464c562e2dece14eb952039aa6a418f44d7e678ab719cb1a1edb05fed1",
+          "bytes": 5725
+        },
+        {
+          "path": "dist/BUILD.json",
+          "sha256": "67155371a2c5e4bf116321026fcd0fd517b6ed47d3bc37bee19ba6b99451857e",
+          "bytes": 8085
+        },
+        {
+          "path": "dist/index.js",
+          "sha256": "e53b4c20b62992ed037953869bf9c4c7974aa52880d1c1025bebb74da77fc3f4",
+          "bytes": 826840
+        },
+        {
+          "path": "docs/ARCHITECTURE.md",
+          "sha256": "1186bf4bf13242523bb37d13635092678f34bc15d4136920c9aa0769fc65b74c",
+          "bytes": 28201
+        },
+        {
+          "path": "docs/AUTHORING-0.8.0.md",
+          "sha256": "df785d011f044697593f913ea2fa64cf8d51c313ab8a9e05d0c5eeb597b034a1",
+          "bytes": 7144
+        },
+        {
+          "path": "docs/EDITOR-0.8.1.md",
+          "sha256": "9f845f4831a6337685c15232336b6b2ffbb5c30001dc43d4ff02294cd37066cc",
+          "bytes": 5469
+        },
+        {
+          "path": "docs/authoring-contract.json",
+          "sha256": "104efadd1691954f747af440a4e729236b8c7794f0c055f2d8e76b07554aedae",
+          "bytes": 689513
+        },
+        {
+          "path": "docs/publisher-property-audit.json",
+          "sha256": "bca2c2a081108c4211e0aaf923d35b8c46ececcc7c4d5a11d3df7b50bee44f3c",
+          "bytes": 3777
+        },
+        {
+          "path": "docs/schema-manifest.json",
+          "sha256": "8511b54bd0ee19ffb6fe83cf9c6b2e051cc939c5f071f065f9196dbce358bf9b",
+          "bytes": 527320
+        },
+        {
+          "path": "docs/source-record-contract.json",
+          "sha256": "0ff50c9981301e0a7cab167e89b4659d2b999b18791f40c7754f3637f039571e",
+          "bytes": 14577
+        },
+        {
+          "path": "index.html",
+          "sha256": "71ab308563aea581cbf49aff4d9f50865abf160a4357d1bd9c2a467b42138101",
+          "bytes": 23602
+        },
+        {
+          "path": "integration/README.md",
+          "sha256": "b771bd655fd1fd8f74e511028a1d58629f7b6a8bdc2eabf7764b9c559a7762fe",
+          "bytes": 1691
+        },
+        {
+          "path": "integration/publication_metadata.py",
+          "sha256": "7f863d25bc43d2612add39e4f1542785d0b401f9a97781b0b6988630582a7177",
+          "bytes": 1949
+        },
+        {
+          "path": "package.json",
+          "sha256": "20fc6996fe66a20c3bdd4278404af93a978ca6d3f721c3389cfedf8ffb41044c",
+          "bytes": 917
+        },
+        {
+          "path": "scripts/audit-publisher-properties.py",
+          "sha256": "74dc7cb85c99a5fc138273292ade39153cef276ab94ed0dd115346ec8e707ebd",
+          "bytes": 2567
+        },
+        {
+          "path": "scripts/build.mjs",
+          "sha256": "3dbef3dddc7006af7d6d7a73976ab73e06b80d26fda3aa1c34938ff1071da46e",
+          "bytes": 6055
+        },
+        {
+          "path": "scripts/check.mjs",
+          "sha256": "38ec49f7eb13a575155b606c8f595718b0d8889ed4414224b693afc2d23765a1",
+          "bytes": 1194
+        },
+        {
+          "path": "scripts/export-schema.mjs",
+          "sha256": "9b0dc9973ff1d2ab73c86885c609b172ff7959ccc28c96c36f84363e9b35caad",
+          "bytes": 950
+        },
+        {
+          "path": "scripts/ribbon-smoke.mjs",
+          "sha256": "cce367fa9a1cb7d530eb77e065e4ee70c4dbc6eae9ef09b4b30a79bedcce5189",
+          "bytes": 547
+        },
+        {
+          "path": "scripts/serve.mjs",
+          "sha256": "904abe7e3653ecb0ee0feedfcb7b739e0f211983267a5e16e247c5404e1de6f6",
+          "bytes": 1149
+        },
+        {
+          "path": "scripts/verify-build.mjs",
+          "sha256": "6a95eac5624580eaf6e377c905dfd6e5406371da2c2c04abe23c9850a46612de",
+          "bytes": 1918
+        },
+        {
+          "path": "src/additional-fields.js",
+          "sha256": "561170ccd327b557aca49aa873541d5ffa9483f02365acbbbd06e8581a1e247d",
+          "bytes": 2169
+        },
+        {
+          "path": "src/api.js",
+          "sha256": "5f1d0e80cd6cc6947753a80839bbeb884f6eeeaf5e37f3b94329c2635d53053d",
+          "bytes": 21608
+        },
+        {
+          "path": "src/app-component-display.js",
+          "sha256": "a2b3ea296234e066748a8459e5b6afd82768e83ade4c4cd4630db663be7925a4",
+          "bytes": 2385
+        },
+        {
+          "path": "src/artifact-list-control.js",
+          "sha256": "b7f080e1ed2433d5e2b580ab6ff23803e51d055f13da4d5f40667fb2693d2f30",
+          "bytes": 4651
+        },
+        {
+          "path": "src/artifact-list.js",
+          "sha256": "e65ef94f8f1c9843c84245e9533ed6622af1de9240f29f6023a3652f7aa33a48",
+          "bytes": 403
+        },
+        {
+          "path": "src/async.js",
+          "sha256": "fbe12df86a059f0eaec8519198daa46faa3abbe3d4ca056a7505b8fdeaf492fd",
+          "bytes": 1584
+        },
+        {
+          "path": "src/authoring-changes.js",
+          "sha256": "b27d856bb182b1b181aec8c566f237b29bd6f2abb5ce53411e1d5cb4ab639828",
+          "bytes": 1418
+        },
+        {
+          "path": "src/authoring-contract.js",
+          "sha256": "1d48f6adcad8072aadbbc86002c6c23e9f9962734ddb2f4ed5ecc14854627005",
+          "bytes": 11085
+        },
+        {
+          "path": "src/authoring-controller.js",
+          "sha256": "26360e6d1ae01bc331d39ba66ada8eb9576f7c1af3b7c81f4ed49b25050ab897",
+          "bytes": 8584
+        },
+        {
+          "path": "src/authoring-defaults.js",
+          "sha256": "122ddc0c364512cee3ce3b5311add72c761e959026130d247610b58893a517f8",
+          "bytes": 5374
+        },
+        {
+          "path": "src/authoring-presets.js",
+          "sha256": "a727b9652fb4e809f95074e1172a5454f2b25a7f93cba12b967c8bbef1033fcd",
+          "bytes": 940
+        },
+        {
+          "path": "src/authoring-scope.js",
+          "sha256": "1e6f50e2294979c91ad8b946e79b24d01f0bb849a75db51e7ef2537e40c43ab2",
+          "bytes": 726
+        },
+        {
+          "path": "src/auto-editor.js",
+          "sha256": "c975812aa1c73dd43b976b6cafa85374b1a03f1a47f2c9caa8ac8f7337f46d3e",
+          "bytes": 580
+        },
+        {
+          "path": "src/chapter-start-reference.js",
+          "sha256": "2af2f72ae33edefe4d4d77d805ee0b6a42130a1a55412359cabec261c4c6f4cb",
+          "bytes": 4694
+        },
+        {
+          "path": "src/choices.js",
+          "sha256": "4b600f62aa407e13ac80126bcdeb7c63b3a91fca1ef67ed69382a2dde3c5920c",
+          "bytes": 8630
+        },
+        {
+          "path": "src/compact-values.js",
+          "sha256": "b0a91ac6d42d3725779d55e4f1111ab05a15cb0f03f63fbee6185f84e484e514",
+          "bytes": 1504
+        },
+        {
+          "path": "src/conditions.js",
+          "sha256": "cd2634d48f8cba2025dbe9ee2301c76c303d16bcbcc2858dc620c69643f4bc30",
+          "bytes": 2063
+        },
+        {
+          "path": "src/content-context.js",
+          "sha256": "87b9d91204e0ee949f842ac1a7e5bb2bc8720b52737ad2249f02515e613e0c22",
+          "bytes": 2739
+        },
+        {
+          "path": "src/contents-settings.js",
+          "sha256": "d4730c134dd2b8088adc66b42f361968ccf5f3644e58b3ffd1d9ddfec9f6fc4a",
+          "bytes": 2100
+        },
+        {
+          "path": "src/default-settings.js",
+          "sha256": "87ed10c070a69b394a2c7271ceed3925324c5f2e9bdf0ac6a7bcbd771ebfd447",
+          "bytes": 7253
+        },
+        {
+          "path": "src/defaults-ui.js",
+          "sha256": "5e004ffbf3c29617dd97957470824fa3de1a732558ca5a71b516c44033b72f9f",
+          "bytes": 7331
+        },
+        {
+          "path": "src/errors.js",
+          "sha256": "56cc77bf6f47422c52fa3b174425d22ef6c9e384628a637d9179ae28427a7934",
+          "bytes": 636
+        },
+        {
+          "path": "src/field-ui.js",
+          "sha256": "7b5696de611ea72fc6ec072299043ba798453ca33755340c9101eeef57de9b18",
+          "bytes": 3345
+        },
+        {
+          "path": "src/formatting-context.js",
+          "sha256": "493acedc736b672bf43fb41e7151564c61a32539f1987d09dbc012e9961a75cb",
+          "bytes": 3204
+        },
+        {
+          "path": "src/formatting-presentation.js",
+          "sha256": "26f3b0756e25e56215642e47ca74a077d09277a960fa1a8cb33fe0361ab2dffd",
+          "bytes": 765
+        },
+        {
+          "path": "src/installer.js",
+          "sha256": "a8b618c57b2fd9ed5bf8a0adf7d52f76e9783706a4634bf99b2731332c4bc463",
+          "bytes": 34683
+        },
+        {
+          "path": "src/layout-guides.js",
+          "sha256": "75c1c4a3ccfa166cafaf48d8db17974a6bc3e0ddd75cd1ec290b0419c2f87e9f",
+          "bytes": 2461
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "ef42286863ee2b2a354192dcb4eedd2d6c58a4a9870b4d3eeb80c8def0d06916",
+          "bytes": 86386
+        },
+        {
+          "path": "src/model.js",
+          "sha256": "b9aa3c30a1268797eff8fe6b787c5c11745d36836bb0751b244d6bd318dbb378",
+          "bytes": 11122
+        },
+        {
+          "path": "src/native-diagnostics.js",
+          "sha256": "8b57f37fc32e9dbb11a925791f6d2ea6f36536d166fac73d88a7ab1fa43ccd46",
+          "bytes": 10540
+        },
+        {
+          "path": "src/native-properties.js",
+          "sha256": "29bc663b5c90de0bb9223963cf12660cfe2bef50e92e977abfe1aafbf373bdc4",
+          "bytes": 7420
+        },
+        {
+          "path": "src/native-structural-tags.js",
+          "sha256": "ef452493aa7c2e155b929fcfea94a5f4269624b05eb82de509e384b6e77199e5",
+          "bytes": 3768
+        },
+        {
+          "path": "src/native-type.js",
+          "sha256": "e59e71d5941bff73df3df760766d9ce67ec6afda4e8d89697e20e3e642249c87",
+          "bytes": 2991
+        },
+        {
+          "path": "src/outline-controls.js",
+          "sha256": "7e94671211c8b09c6520275f17c0904791c9a9f600715637c2b085af41100676",
+          "bytes": 67639
+        },
+        {
+          "path": "src/outline-fields.js",
+          "sha256": "1bd224e50cb9f095f4e40eeff174508cdae150826605973e8cad102b98351938",
+          "bytes": 13784
+        },
+        {
+          "path": "src/outline-host.js",
+          "sha256": "79a28112a316d79c39e155bfe4564b03d8be0cf301ffde58f171f0ff0f4208d7",
+          "bytes": 717
+        },
+        {
+          "path": "src/outline-menu.js",
+          "sha256": "168f303861bc61461ae18aafcab3e5a533cb920536be20ca0f027275fdd42204",
+          "bytes": 4502
+        },
+        {
+          "path": "src/outline-snapshot.js",
+          "sha256": "fecc45daee960fcfb2b6212eef5df9e38c4a2bd9034774b7eea3797056659ab5",
+          "bytes": 1786
+        },
+        {
+          "path": "src/preview.js",
+          "sha256": "d320d3117030c9cac5466c9d9f05ddf2509abca3241d66587c9fb4fcb21cb512",
+          "bytes": 1068
+        },
+        {
+          "path": "src/property-display.js",
+          "sha256": "ce5ed4235b5711273c38c6434fada32a206858d7929e99f10c9bab708cab3420",
+          "bytes": 3283
+        },
+        {
+          "path": "src/property-glyph.js",
+          "sha256": "7ba68fc2efc1f66588eb575498c44060c75469d794f63cb4817d4b8ac5757d39",
+          "bytes": 1159
+        },
+        {
+          "path": "src/property-help.js",
+          "sha256": "c4b65782a72701c4cc7cea3f75d428e9c6014e26804264c8e6a79b91841b195e",
+          "bytes": 11138
+        },
+        {
+          "path": "src/property-picker.js",
+          "sha256": "1ee7852b3a72d5623cb4e6cffc6dc20e4a7f76a4476bb932b341f86afa4cc320",
+          "bytes": 3890
+        },
+        {
+          "path": "src/publication-metadata.js",
+          "sha256": "b733c2a2c662ff2be74699e112aeed76802c0872707da6b85a92ad530353e192",
+          "bytes": 1812
+        },
+        {
+          "path": "src/report.js",
+          "sha256": "33961e87bcc5e693b7760b9fdd5cb3360591cc39e83a8b022124f9059c79d0db",
+          "bytes": 3008
+        },
+        {
+          "path": "src/ribbon-model.js",
+          "sha256": "876fdf59eee5e0976d19cdf6d74df588733b995f2d7a24b5d98e4cda2da3ceb8",
+          "bytes": 19845
+        },
+        {
+          "path": "src/ribbon-saves.js",
+          "sha256": "41224e48d1c9c6c2d0a58dc4d4dabba520c9e43ca46daf23e131a5b35da21064",
+          "bytes": 1282
+        },
+        {
+          "path": "src/ribbon-text-input.js",
+          "sha256": "0c1491bd89b2447d80839375d68bf5dbac8e14c3b86de098a41a95c0a61e2ad4",
+          "bytes": 1659
+        },
+        {
+          "path": "src/ribbon-view.js",
+          "sha256": "25ebdd2f592352fa753a849fd77240e01b27a5961472d3e093f1214c78d971c9",
+          "bytes": 15889
+        },
+        {
+          "path": "src/setup-status.js",
+          "sha256": "bb67b42c1afc804852c7a4246b08422eda301633485738a90f2e5fe00ff13182",
+          "bytes": 7706
+        },
+        {
+          "path": "src/sha1.js",
+          "sha256": "b9969a8d61d22d155ac103e153a86d7df34b82291cbe2d27b3b593fc4b89ef36",
+          "bytes": 1670
+        },
+        {
+          "path": "src/slide-reference.js",
+          "sha256": "b9b996c4371e838656af235667b7a2502556b21753fe20134d6d296154df726d",
+          "bytes": 1457
+        },
+        {
+          "path": "src/source-record-contract.js",
+          "sha256": "024011787747f6dbd00e48225906ad67bf56981b0d8a28f3f77d087d892c5608",
+          "bytes": 8938
+        },
+        {
+          "path": "src/startup.js",
+          "sha256": "122e1ad5b8d7a1763f14c21e6529e934782795e085ac817a0c6fc28a02857d7b",
+          "bytes": 7281
+        },
+        {
+          "path": "src/store.js",
+          "sha256": "a21d1b0bb4987604451610192a8affaee42cae3f60f38d11bea3c177a4d11956",
+          "bytes": 457
+        },
+        {
+          "path": "src/structure-context.js",
+          "sha256": "9939f63efa8ef21cd1ca6733802bf354fd11fe27cf864bf0792e9e17a4a310de",
+          "bytes": 8806
+        },
+        {
+          "path": "src/style-engine.js",
+          "sha256": "26fe3a3bb491b8441e25a607b387eb947e5775965f94232cff1955b478d26c49",
+          "bytes": 12502
+        },
+        {
+          "path": "src/tag-properties.js",
+          "sha256": "7879c83970ec23f9d929150b40571d54b6eb58decf7a9cf73fb50fd72b8718b7",
+          "bytes": 6891
+        },
+        {
+          "path": "src/tag-selector.js",
+          "sha256": "f991de2d855bae934dcb7112c17950194c9123b6c466ee6eee45a326884d8e0c",
+          "bytes": 3892
+        },
+        {
+          "path": "src/theme.js",
+          "sha256": "14062ce8f9892f1e2383612247d8ec92f831552add27a9d7e5ed7dcc40eb9d78",
+          "bytes": 5921
+        },
+        {
+          "path": "src/transition/publisher-identity.js",
+          "sha256": "b819f6c29ac70a9c32e3dd572017f707c3e372546c0d1b60067553fc70bafcc8",
+          "bytes": 459
+        },
+        {
+          "path": "src/transition/publisher-migration-plan.js",
+          "sha256": "7b4f14bf7cec3d69fbc401925c8ea3a74eefae614bb4c28649a270636b44d04e",
+          "bytes": 17776
+        },
+        {
+          "path": "src/transition/publisher-migration-view.js",
+          "sha256": "70a0e860a65db8f92145459ff08f11c5843a2522ea48d6392fa37d168fabfc0c",
+          "bytes": 14414
+        },
+        {
+          "path": "src/transition/publisher-migration.js",
+          "sha256": "832d2872314bcbc889833394936f559989d4efe9ea00c10bbb521c2e5315eac2",
+          "bytes": 16124
+        },
+        {
+          "path": "src/ui.css",
+          "sha256": "521972e90534f607e2b90dda211fb1c9cfa34bfa0e6e4b19f3fe3fea48bdcdc0",
+          "bytes": 15501
+        },
+        {
+          "path": "src/visibility.js",
+          "sha256": "1954d8d7395fced814b8d0d1ff7f23addcbfc9858a9d254e80237482a22d9cc1",
+          "bytes": 7474
+        }
+      ]
+    }
+  },
+  "verification": {
+    "note": "See M0-01 baseline report for executable build and source verification."
+  },
+  "retentionRequirement": "Before recording feasibility results, preserve these exact source/bundle bytes in an approved revision or archived snapshot and cite this fingerprint. Recompute it after input changes.",
+  "previousInputFingerprint": "24ede3d9d44d603e0da31849fb746aef551fef3d428640eac21ff5cd751950a9"
+}

@@ -38,7 +38,7 @@ test('M6 native document: independent multi-page cells, captions, code, links an
   await block('rows','publication','Natural rows','group',{document_layout:'rows',document_layout_gap:'custom',document_layout_gap_custom:'4vw'});await block('rowA','rows','NATURAL-ROW-A');await block('rowB','rows','NATURAL-ROW-B');
   expect((await startNativeHttp(context)).connected).toBe(true);
   const result=await new Promise((resolve,reject)=>{
-   const child=spawn(path.join(root,'.venv/bin/python'),[path.join(root,'scripts/migration/production_document_probe.py')],{cwd:root,stdio:['pipe','pipe','pipe']});let output='',error='';
+   const child=spawn(path.join(root,'.venv/bin/python'),[path.join(root,'scripts/verification/production_document_probe.py')],{cwd:root,stdio:['pipe','pipe','pipe']});let output='',error='';
    const timeout=setTimeout(()=>{child.kill('SIGTERM');const force=setTimeout(()=>child.kill('SIGKILL'),3000);child.once('close',()=>clearTimeout(force));reject(Error('Native document probe timed out'));},240_000);
    child.stdout.on('data',v=>output+=v);child.stderr.on('data',v=>error+=v);child.on('error',reject);child.on('close',code=>{clearTimeout(timeout);if(code!==0)reject(Error(error));else{try{resolve(JSON.parse(output));}catch(e){reject(e);}}});
    child.stdin.end(JSON.stringify({api:context.config.api,graphUuid:ready.nativeGraphUuid,publicationUuid:roles.publication,roles,inputFingerprint:context.config.inputFingerprint}));

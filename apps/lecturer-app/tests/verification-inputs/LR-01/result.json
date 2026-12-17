@@ -1,0 +1,64 @@
+{
+  "task": "LR-01",
+  "status": "DONE",
+  "change": "openspec/changes/rename-to-logseq-lecturer",
+  "inputFingerprint": "fb51446e04f99de64587c4b053989bbb1556af618d7fd63f88a63f8475b0bbf0",
+  "previousInputFingerprint": "24ede3d9d44d603e0da31849fb746aef551fef3d428640eac21ff5cd751950a9",
+  "sourceSnapshot": {
+    "path": "docs/migration/evidence/M0-01/fb51446e04f99de6/input-snapshot.tar.gz",
+    "sha256": "2492df092b34cf31c014dbd162187308096c28f3cd8547b2e1646fe5d318798f",
+    "files": 738,
+    "allDeclaredFilesVerifiedFromArchive": true
+  },
+  "identityRewrite": {
+    "kind": "one-time product rename",
+    "wireSemanticsUnchanged": true,
+    "pluginId": {
+      "from": "logseq-publisher",
+      "to": "logseq-lecturer"
+    },
+    "apiKeyPrefix": {
+      "from": "logseq_publisher_",
+      "to": "logseq_lecturer_"
+    },
+    "tagKeyPrefix": {
+      "from": "lp",
+      "to": "ll"
+    },
+    "uuidNamespace": {
+      "from": "urn:logseq-publisher:schema",
+      "to": "urn:logseq-lecturer:schema"
+    },
+    "frozenDrafts": "publisher/contracts/drafts/ in the LR-01 input snapshot; the M1-07 wire contract with only identities and help texts renamed",
+    "note": "Field and choice keys, value types, cardinality and target rules are unchanged. The previous freeze stays archived under M0-01/24ede3d9d44d603e and is not rewritten."
+  },
+  "inheritedContractFreeze": {
+    "inputFingerprint": "0a9f8604962fa2d16220da65cee62c80a9961f89d30fef2510c8d73e9abede77",
+    "sourceSnapshot": {
+      "path": "docs/migration/evidence/M0-01/0a9f8604962fa2d1/input-snapshot.tar.gz",
+      "sha256": "fce3b876cf4ce80884e1b33c67ac0761d3e89a2485887fb46bda191ea833740a",
+      "files": 424,
+      "allDeclaredFilesVerifiedFromArchive": true
+    },
+    "wireSemanticsUnchanged": true,
+    "nativeAcceptanceRequired": true
+  },
+  "decisions": {
+    "transport": "Native authenticated HTTP /api; local graph-owned bytes acquired read-only. Remote asset access unqualified.",
+    "assets": "Native checksum-bound Asset entities plus mutable SDK-owned graph assets; stable double collection; bounded retries; content-keyed real image/video/Draw.io derivatives.",
+    "compiler": "Python typst==0.15.0, actual compiler 0.15.0. Four template candidates pass two-page regressions; global columns wrappers and legacy locate header must be updated in M6.",
+    "bibliography": "One Typst HTML CSL pass for the target publication registry; canonical rich entry/marker results reused in body, supplementary lists and publication union. No further bibliography/cite calls in final target render.",
+    "pagination": {
+      "qualified": "two independent 1:2 auto-sized breakable cells; natural unbounded document height; per-cell order and all glyph/page bounds checked",
+      "fallback": "explicit nonbreakable content or unsupported nested constraints must linearize the container in outline order with DOCUMENT_LAYOUT_LINEARIZED; do not shrink/clip",
+      "readingOrder": "native outline registration precedes layout; PDF StructTreeRoot/MCID traversal verifies all left-cell tokens precede all right-cell tokens across pages"
+    },
+    "live": "One poller/renderer; immutable generation URLs and atomic current pointer; graph/session validation; real lifecycle restarts. Prototype qualification does not replace M2/M10 production acceptance."
+  },
+  "proofSourceSnapshot": {
+    "path": "docs/migration/evidence/M0-07/proof-sources-5305197e4ff9765b.tar.gz",
+    "sha256": "5305197e4ff9765b6911a88f898ca59d3a35a15e96a2dd58ca27a1e4d6e5f3eb",
+    "files": 37
+  },
+  "productionGate": "Capability receipts are requalified against this input (task 2.6) before the runtime accepts them."
+}

@@ -73,7 +73,7 @@ export async function proveNativeAssets(context) {
    await writeJson(path.join(base,'snapshot.json'),snapshot);return {base,snapshot};
   }throw new Error('ASSET_ACQUISITION_UNSTABLE after '+max+' attempts');
  }
- async function convert(accepted){const result=await exec(path.join(root,'.cache/migration-proof-venv/bin/python'),[path.join(root,'scripts/migration/proof_assets.py'),path.join(accepted.base,'snapshot.json')],{cwd:root,timeout:120_000,maxBuffer:100_000});console.log(result.stdout.trim());return JSON.parse(await fs.readFile(path.join(accepted.base,'export.json'),'utf8'));}
+ async function convert(accepted){const result=await exec(path.join(root,'.cache/migration-proof-venv/bin/python'),[path.join(root,'scripts/verification/proof_assets.py'),path.join(accepted.base,'snapshot.json')],{cwd:root,timeout:120_000,maxBuffer:100_000});console.log(result.stdout.trim());return JSON.parse(await fs.readFile(path.join(accepted.base,'export.json'),'utf8'));}
  let original,changed,retry,exportOriginal,exportChanged;
  try {
   original=await acquire('original');exportOriginal=await convert(original);
@@ -89,7 +89,7 @@ export async function proveNativeAssets(context) {
   retry=await acquire('one-concurrent-edit',async attempt=>{if(attempt===1){version=0;await store('png',sourceOriginal.png);}});assert.equal(attempts.filter(a=>a.name==='one-concurrent-edit').length,2);
   await assert.rejects(acquire('continuous-edit',async()=>{version=1-version;await store('png',(version?sourceChanged:sourceOriginal).png);}),/ASSET_ACQUISITION_UNSTABLE/);
  } finally {for(const kind of ['png','mp4','drawio'])await store(kind,sourceOriginal[kind]);}
- const extraFiles=['tests/e2e/asset-proof.mjs','tests/e2e/specs/feasibility.spec.mjs','scripts/migration/proof_assets.py'];
+ const extraFiles=['tests/e2e/asset-proof.mjs','tests/e2e/specs/feasibility.spec.mjs','scripts/verification/proof_assets.py'];
  const proofInputs={};for(const file of extraFiles)proofInputs[file]=sha256(await fs.readFile(path.join(root,file)));
  return writeEvidence('M0-04',context.config,{status:'DONE',host:ready.host,proofInputs,
   commands:['LOGSEQ_E2E_PROFILE=feasibility-m004 npm run test:feasibility -- --grep M0-04'],

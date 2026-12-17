@@ -10,16 +10,19 @@ const runtimeRoot = new URL('../apps/lecturer-app/app/contracts/', import.meta.u
 const runtimeManifest = JSON.parse(await fs.readFile(new URL('manifest.json', runtimeRoot), 'utf8'));
 const revisions = await Promise.all((runtimeManifest.authoringExtensions ?? []).map(async name =>
  JSON.parse(await fs.readFile(new URL(name, runtimeRoot), 'utf8'))));
+const approved = Object.assign({}, ...revisions.map(revision => revision.producerProjections));
 const candidate = revisions.at(-1)?.candidateProducerProjections;
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 for(const [name,value] of Object.entries({'schema-manifest.json':schema,'authoring-contract.json':authoringContract(schema),'source-record-contract.json':sourceRecordContract(schema)})) {
  const bytes=JSON.stringify({pluginId:PLUGIN_ID,...value},null,2)+'\n';
+ const published = await fs.readFile(new URL('../apps/lecturer-plugin/docs/'+name,import.meta.url));
+ if (digest(published) !== approved[name]) throw Error('Unapproved producer projection revision: '+name);
  if (candidate) {
   if (digest(bytes) !== candidate[name]) throw Error('Candidate producer projection drift: '+name);
   continue;
  }
  const expected=JSON.parse(bytes);
- const actual=JSON.parse(await fs.readFile(new URL('../apps/lecturer-plugin/docs/'+name,import.meta.url),'utf8'));
+ const actual=JSON.parse(published);
  if(!isDeepStrictEqual(actual,expected))throw Error('Producer projection drift: '+name+'; explicitly export/review contracts before distribution');
 }
 const producer = authoringContract(schema);

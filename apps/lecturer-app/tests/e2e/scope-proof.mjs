@@ -54,7 +54,7 @@ export async function proveAuthoringScope(context) {
   assert.ok(availableChoices(fields.view.spec,{block_type:'block'},'support').some(c=>c.key==='support'));
   const evidence=proofLogPath(root,'M1-06');await fs.mkdir(evidence,{recursive:true});
   await context.page.screenshot({path:path.join(evidence,'preserved-native-inputs.png')});
-  return writeEvidence('M1-06',context.config,{status:'DONE',host:ready.host,commands:['npm test (extension)','npm test (isolated e2e)','python3 scripts/migration/generate_integration_matrix.py --check'],
+  return writeEvidence('M1-06',context.config,{status:'DONE',host:ready.host,commands:['npm test (extension)','npm test (isolated e2e)','python3 scripts/verification/check_integration_matrix.py'],
     native:{before,after,beforeDefinitions,afterDefinitions,pageRaw,pluginsValueNode,pluginsDecoded:decoded,diagnostics},
     checks:{openingRetainsHistoricalFieldsAndTag:true,definitionsRetainUuid:true,retiredChoicesNotOfferedForNewValues:true,storedRetiredChoicePreserved:true,explicitEmptyCompositionListRoundTrips:true},
     limitations:['Native preservation and contract scope only. Matrix pending entries are implementation obligations, not renderer qualification. Production retirement diagnostics and export behavior remain M3/M10 integration.']});

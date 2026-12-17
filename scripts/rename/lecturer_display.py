@@ -8,7 +8,7 @@ app.artifacts.publisher, bibliographic ``publisher`` (``source_publisher``,
 import json,pathlib,re,subprocess,sys
 R=pathlib.Path(__file__).resolve().parents[2]
 # Never rewritten: history, evidence and bibliographic data.
-EXCLUDE=re.compile(r'(^|/)(docs/migration/|dist/|node_modules/)|'
+EXCLUDE=re.compile(r'(^|/)(tests/verification-inputs/|dist/|node_modules/)|'
                    r'audit-publisher-properties\.py$|publisher-property-audit\.json$|-history\.md$|/(FIX|UPGRADE)-[^/]*$|'
                    r'/docs/(AUTHORING|EDITOR)-0\.\d+\.\d+\.md$|test-output-node\.txt$|'
                    r'app/qualifications/|lecturer-app/app/contracts/|/presentations/|tests/fixtures/|scripts/rename/|evidence/')

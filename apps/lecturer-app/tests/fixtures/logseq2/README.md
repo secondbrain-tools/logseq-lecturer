@@ -40,7 +40,7 @@ after an authoring-input change.
 Offline verification from the Lecturer app root:
 
 ```bash
-python3 scripts/migration/verify_fixtures.py
+python3 scripts/verification/verify_fixtures.py
 ```
 
 No API credentials are retained. The manifest records source/input fingerprints,

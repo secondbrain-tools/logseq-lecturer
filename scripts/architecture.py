@@ -74,7 +74,7 @@ def findings(root=ROOT):
  return modules,found
 
 def check(root=ROOT):
- modules,found=findings(root);p=root/'docs/migration/architecture-exceptions.json';exceptions=json.loads(p.read_text())['edges']
+ modules,found=findings(root);p=root/'scripts/architecture-exceptions.json';exceptions=json.loads(p.read_text())['edges']
  allowed={(e['source'],e['target'],e['rule']) for e in exceptions}
  for e in exceptions:
   if not all(e.get(k) for k in ['owner','rationale','removalTrigger']):raise ValueError('Incomplete architecture exception')

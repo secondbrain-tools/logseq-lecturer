@@ -59,7 +59,7 @@ test('M5 native recursive HTML preserves cells and measures independent browser 
   await block('title','publication','Authored title slide','slide',{slide_type:'title',hide_footer:true});await block('titleBody','title','Last authored child survives');
   expect((await startNativeHttp(context)).connected).toBe(true);
   const result=await new Promise((resolve,reject)=>{
-   const child=spawn(path.join(root,'.venv/bin/python'),[path.join(root,'scripts/migration/production_html_probe.py')],{cwd:root,stdio:['pipe','pipe','pipe']});let output='',error='';
+   const child=spawn(path.join(root,'.venv/bin/python'),[path.join(root,'scripts/verification/production_html_probe.py')],{cwd:root,stdio:['pipe','pipe','pipe']});let output='',error='';
    const timeout=setTimeout(()=>{child.kill('SIGTERM');const force=setTimeout(()=>child.kill('SIGKILL'),3000);child.once('close',()=>clearTimeout(force));reject(Error('HTML native probe timed out'));},180_000);
    child.stdout.on('data',v=>output+=v);child.stderr.on('data',v=>error+=v);child.on('error',reject);child.on('close',code=>{clearTimeout(timeout);if(code!==0)reject(Error(error));else{try{resolve(JSON.parse(output));}catch(e){reject(e);}}});
    child.stdin.end(JSON.stringify({api:context.config.api,graphUuid:ready.nativeGraphUuid,publicationUuid:roles.publication}));

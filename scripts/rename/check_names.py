@@ -11,7 +11,7 @@ R=pathlib.Path(__file__).resolve().parents[2]
 NAME=re.compile(r'\bPublisher\b(?!\s+for a bibliographic)|logseq[-_]publisher|Logseq-Publisher|\bpublisher[A-Z]\w*|\bPublisher[A-Z]\w*|'
                 r'\bPUBLISHER_\w+|(?<![\w.])\.?publisher-[a-z][\w-]*|\b_publisher_\w*|\blp\\?\.(?:[A-Z]\w*|\$\{)')
 # History, evidence, protected planning records and generated output.
-HISTORY=re.compile(r'^(openspec/|docs/migration/|apps/lecturer-app/docs/migration/|.*/evidence/)|'
+HISTORY=re.compile(r'^(openspec/|apps/lecturer-app/tests/verification-inputs/|.*/evidence/)|'
                    r'(^|/)(dist|node_modules|\.venv)/|-history\.md$|/(FIX|UPGRADE)-[^/]*$|/docs/[A-Z-]+-0\.\d+\.\d+\.md$|'
                    r'test-output-node\.txt$|schema-manifest-0\.[^/]*\.json$|STARTUP-FIX-DE\.md$|/docs/design-authoring-|'
                    r'apps/lecturer-app/docs/(performance|verification)/|audit-publisher-properties\.py$|publisher-property-audit\.json$|'

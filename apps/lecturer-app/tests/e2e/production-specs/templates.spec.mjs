@@ -5,7 +5,7 @@ import path from 'node:path';
 import {serveDirectory} from '../serve-directory.mjs';
 test('Suite Default loads its table styles and bundled presentation fonts',async()=>{
  const output=path.join(root,'output/migration-proofs/current-templates');
- execFileSync(path.join(root,'.venv/bin/python'),['scripts/migration/proof_templates.py',
+ execFileSync(path.join(root,'.venv/bin/python'),['scripts/verification/proof_templates.py',
   '--template','suite-default','--output',output,'--evidence-dir',path.join(output,'evidence')],{cwd:root});
  const directory=path.join(output,'suite-default-presentation');
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});

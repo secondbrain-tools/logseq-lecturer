@@ -6,7 +6,7 @@ Maintainers own the GitHub repository, tags, release draft, publication and Mark
 
 ## Build once, verify the same bytes
 
-1. Run `npm run setup`, `npm run check`, `npm run migration:check`, `npm test`, and `npx --no-install openspec validate --all --strict`.
+1. Run `npm run setup`, `npm run check`, `npm test`, and `npx --no-install openspec validate --all --strict`.
 2. Run `npm run build` and `npm run build:appimage`. Tool downloads are SHA-256 pinned in scripts/appimage-toolchain.json. Update pins explicitly; never silently accept replacement bytes from a continuous URL.
 3. Complete the [dependency review](#inspect-dependencies-and-sources). Run `npm run release:candidate` to validate the product files and generate the four companions. The candidate binds the source revision, plugin build, contract manifest, review and approval digests, and all eight file hashes.
 4. Run `SUITE_REQUIRE_MOUNT=1 SUITE_PLATFORM=ubuntu-22.04 npm run release:qualify` on Ubuntu 22.04 and the equivalent on Ubuntu 24.04. Each mounted run uses Docker to rebuild the launcher with a marked libfuse and tests the replacement with the same payload. Use `xvfb-run -a` on headless hosts. Receipts are emitted only after real installed wheel, relocated AppDir, compiler and GUI checks pass.
@@ -58,7 +58,7 @@ Apply and integration are separate. Requirement deltas, models, ADRs and catalog
 
 The repository-root `template-modules/` holds the public catalog sources. Review the file paths, redistribution rights and hashes in
 `apps/lecturer-app/builtin-public-inventory.json` before regenerating the packaged
-catalog with `apps/lecturer-app/scripts/migration/vendor_artifacts.py`. The Lecturer app
+catalog with `apps/lecturer-app/scripts/verification/vendor_artifacts.py`. The Lecturer app
 checks the release source archive, the wheel and the installed AppImage catalog
 against this inventory. The generated digest manifest records the packaged
 bytes. Changes to the public inventory require new release qualification.

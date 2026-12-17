@@ -28,7 +28,7 @@ jobs:
           version: '0.8.17'
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: npm run setup
-      - run: npm run check && npm run migration:check && npm test
+      - run: npm run check && npm test
       - run: npx --no-install openspec validate --all --strict
       - run: sh scripts/book.sh build
       - run: npm run build

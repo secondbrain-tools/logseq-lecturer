@@ -7,7 +7,7 @@ This is the native DB migration release candidate. It reads native entities, typ
 ## Requirements
 
 - Linux (the qualified desktop/package platform), Python 3.13 or newer and the dependencies pinned in `uv.lock`.
-- Logseq **2.0.2**, the latest official desktop release checked on 2026-11-05. GitHub labels this DB release “Beta Testing”. The AppImage hash and observed host/Electron versions are recorded in the migration evidence. Version 2.0.1 is not accepted.
+- Logseq **2.0.2**, the latest official desktop release checked on 2026-11-05. GitHub labels this DB release “Beta Testing”. The harness pins the AppImage hash in `tests/e2e/logseq-release.json`. Version 2.0.1 is not accepted.
 - The Lecturer extension matching the packaged contract/build fingerprint.
 - Logseq's HTTP API enabled, with a token and an open DB graph.
 
@@ -107,11 +107,8 @@ A plugin needs an explicit client declaration or a qualified native provider. Th
 
 ```sh
 uv run pytest
-uv run python scripts/migration/check_runtime_contracts.py
-uv run python scripts/migration/check_tasks.py
-uv run python scripts/migration/field_conformance.py
-uv run python scripts/migration/consumer_conformance.py
-uv run python scripts/migration/producer_conformance.py
+uv run python scripts/verification/check_runtime_contracts.py
+uv run python scripts/verification/check_integration_matrix.py
 ```
 
 The isolated Electron package is under `tests/e2e`:
@@ -127,7 +124,7 @@ LOGSEQ_E2E_EXTENSION=/absolute/path/to/logseq-lecturer-extension \
 
 Set `LOGSEQ_E2E_PROFILE` to a distinct test-profile label when running a separate suite. The harness owns its ignored AppImage cache, user profile, Electron data and SDK-created DB graph. It does not use the Doc-Agent's profiles or graphs. Playwright's `_electron` API is experimental; successful real-host launch/restart tests are part of acceptance.
 
-Proof, qualification and live-test runs write their reports as proof logs below `output/proof-logs/`, or below `$LECTURER_PROOF_LOG_DIR` when it is set. Review them while you develop a change; they are not committed (ADR-suite-012). The repository keeps the check inputs listed in [docs/migration/evidence/README.md](docs/migration/evidence/README.md). The [migration backlog](docs/design-authoring-tasks.md) records the completed migration tasks; the task reports it links to were removed from the tree and remain in Git history. The original reviewed inputs and retired code remain recoverable; no user changes were committed or discarded.
+Proof, qualification and live-test runs write their reports as proof logs below `output/proof-logs/`, or below `$LECTURER_PROOF_LOG_DIR` when it is set. Review them while you develop a change; they are not committed (ADR-suite-012). The repository keeps the check inputs listed in [tests/verification-inputs/README.md](tests/verification-inputs/README.md).
 
 Run `uv run python scripts/benchmark_publisher.py` for reproducible fixture request
 counts and timings. `--live-list` reads the configured Logseq lecture list;

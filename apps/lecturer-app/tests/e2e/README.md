@@ -12,14 +12,14 @@ never silently update the host or accept the older 2.0.1 image.
 Requirements: Node.js 20+, npm, Python 3, graphical Linux x64 (`DISPLAY`), and
 FFmpeg for the native media-byte probe. Download/install needs network access
 once. The extension checkout defaults to the sibling
-`../../logseq-lecturer-extension` relative to the Lecturer root; override it
+`../lecturer-plugin` relative to the Lecturer root; override it
 with `LOGSEQ_E2E_EXTENSION` if needed. Neither test framework nor Node is a
 production Lecturer dependency.
 
 From the Lecturer root, verify the activated input snapshot before the first run:
 
 ```bash
-python3 scripts/migration/baseline.py --extension /path/to/logseq-lecturer-extension --manifest docs/design-authoring-inputs.current.json --verify-only
+python3 scripts/verification/sync_contracts.py
 ```
 
 Then, from this directory:
@@ -72,7 +72,7 @@ outside that sandbox. CI can provide a virtual X display.
   `output/proof-logs/M0-ENV`, `M0-02` and `M0-03`; review them locally, they are not
   committed. Reports include the reviewed input fingerprint, actual host/compiler
   versions, harness hashes, identities, raw native responses and fixture hashes.
-  The M0-01 input baseline is a tracked check input under `docs/migration/evidence/`.
+  The M0-01 input baseline is a tracked check input under `tests/verification-inputs/`.
 
 ## Proven boundary and remaining gates
 
@@ -108,10 +108,8 @@ metadata on plugin property definitions. Both the original inputs and corrected
 source/bundle have recoverable M0-01 archives. No existing graph is repaired.
 The official native import positive control exercises full host validation.
 
-When authoring inputs intentionally change, use the baseline script's explicit
-`--capture-current` mode, review its new archive/report and the explicitly activated `input-baseline.json`
-selector. `LOGSEQ_INPUT_MANIFEST` can select another preserved manifest explicitly. Existing reviewed snapshots are never
-overwritten. Detached DB workers are identified by exact private binary/script/profile
+When authoring inputs change, review the new archive and update the selector in
+`input-baseline.json` explicitly. `LOGSEQ_INPUT_MANIFEST` selects a separate reviewed manifest for a test run. Detached DB workers are identified by exact private binary/script/profile
 arguments and stopped during cleanup; user and Doc-Agent workers are untouched. Re-run every affected proof against the new input fingerprint.
 
 The current schema-7 suite contains five tests: the four M0 cases plus M1-01
@@ -129,7 +127,7 @@ roundtrips the text `[]` composition encoding. Run
 
 Core `npm test` runs the seven Electron/SDK tests without the additional media,
 PDF or Chromium proof environment. From the Lecturer root, prepare the private
-Linux x64 toolchain with `python3 scripts/migration/prepare_proofs.py` (requires
+Linux x64 toolchain with `python3 scripts/verification/prepare_proofs.py` (requires
 uv, FFmpeg, Poppler, Node/npm and initial network access). It pins Python 3.13.7,
 Typst 0.15.0, Pillow 11.3.0, pypdf 6.1.3, PyYAML 6.0.1, Jinja 3.1.4 and
 MarkupSafe 3.0.4. Draw.io 32.6.1 is verified against the archived release hash;
@@ -147,8 +145,8 @@ owned processes and credentials are isolated; production Lecturer integration
 is a later acceptance boundary.
 
 From the Lecturer root, run the PDF review command
-`.cache/migration-proof-venv/bin/python scripts/migration/proof_template_regressions.py`
+`.cache/migration-proof-venv/bin/python scripts/verification/proof_template_regressions.py`
 and inspect all rendered contact sheets; compilation alone does not establish visual
 acceptance. The command also rewrites the pinned Typst input files under
-`docs/migration/evidence/M0-05/`; commit them only when the pinned packages change
+`tests/verification-inputs/M0-05/`; commit them only when the pinned packages change
 intentionally.
