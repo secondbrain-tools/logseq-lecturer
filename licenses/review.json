@@ -369,10 +369,10 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/Markdown against 3.6 package inputs.",
+    "evidence": "Checked licenses/texts/Markdown against 3.6 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
       "licenses/texts/Markdown": "7ba4eb6d10b32b2d11dce13821340351cdbbb30ba8ccc67841db2ffd86e79aca",
-      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "python/markdown": "1346fe000b9b27ab0d48eb8a8d160c7065e81a9f2cc5af1d581a2e805a5622be"
     },
     "license": "BSD-3-Clause",
@@ -392,11 +392,11 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/certifi, licenses/texts/MPL-2.0 against 2024.7.4 package inputs.",
+    "evidence": "Checked licenses/texts/certifi, licenses/texts/MPL-2.0 against 2024.7.4 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
       "licenses/texts/MPL-2.0": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
       "licenses/texts/certifi": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
-      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "python/certifi": "d7f9c01d7334bdede04496073f7c37f5139ab769b45bc714603f0c60fd6682b6"
     },
     "license": "MPL-2.0",
@@ -418,10 +418,10 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/charset-normalizer against 3.3.2 package inputs.",
+    "evidence": "Checked licenses/texts/charset-normalizer against 3.3.2 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
       "licenses/texts/charset-normalizer": "eb31a0c5a4fb09b8a4e32055d25c1e5f9c358a2752fef3cd720213d1ccfee241",
-      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "python/charset-normalizer": "02b24813a5215bcbeaadc4b332f769fb50a97c9ed0d72b9a9c9512af90d33994"
     },
     "license": "MIT",
@@ -442,10 +442,10 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/idna against 3.7 package inputs.",
+    "evidence": "Checked licenses/texts/idna against 3.7 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
       "licenses/texts/idna": "a59f0b0ef3635874109a4461ca44ff7a70d50696e814767bfaf721d4c9b0db0f",
-      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "python/idna": "0ffe9ddec22530374cf548b118a7430611ae9712c73acb29dc61eb62ef8fde22"
     },
     "license": "BSD-3-Clause",
@@ -466,10 +466,10 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/jeepney against 0.9.0 package inputs.",
+    "evidence": "Checked licenses/texts/jeepney against 0.9.0 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
       "licenses/texts/jeepney": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
-      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "python/jeepney": "61ff47b4758b83e5a5034e54507456bce3c6b1d6bde4bc8e48df70d388ad3c8e"
     },
     "license": "MIT",
@@ -492,10 +492,10 @@
     "dependencies": [
       "MarkupSafe"
     ],
-    "evidence": "Checked licenses/texts/Jinja2 against 3.1.4 package inputs.",
+    "evidence": "Checked licenses/texts/Jinja2 against 3.1.4 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
       "licenses/texts/Jinja2": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
-      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "python/jinja2": "78f20c7e88fb0c523de5b0bb82f2d2d7d601770372345d76868e12d7a830cd0a"
     },
     "license": "BSD-3-Clause",
@@ -513,12 +513,12 @@
     "version": "3.1.4"
   },
   {
-    "changes": "Distributed as supplied.",
+    "changes": "The AppImage omits the optional compiled _speedups extension and uses the supplied Python implementation.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/MarkupSafe against 2.1.5 package inputs.",
+    "evidence": "The installed 2.1.5 license matches licenses/texts/MarkupSafe byte for byte. The AppImage retains this notice and the original _native.py.",
     "inputs": {
       "licenses/texts/MarkupSafe": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea",
-      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "python/markupsafe": "4c8ae40afa541cf82970d24d321c639d492f9985c4bb182c26ba0e6b9cfa03ba"
     },
     "license": "BSD-3-Clause",
@@ -538,10 +538,10 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against 12.0.0 package inputs.",
+    "evidence": "Checked licenses/texts/pillow against 12.0.0 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052",
-      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "python/pillow": "f9504d372413b73f9f00af213260757307ef65b95e1e35b115438de184a6cb71"
     },
     "license": "MIT-CMU",
@@ -561,10 +561,10 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/PyYAML against 6.0.1 package inputs.",
+    "evidence": "Checked licenses/texts/PyYAML against 6.0.1 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
       "licenses/texts/PyYAML": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
-      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "python/pyyaml": "d4beda550e96b5d21d564788b8f42616700325231d9e83f529514feeaf90bd8c"
     },
     "license": "MIT",
@@ -584,9 +584,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/requests against 2.32.3 package inputs.",
+    "evidence": "Checked licenses/texts/requests against 2.32.3 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "licenses/texts/requests": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
       "python/requests": "3a271783092765539cd9e01885f04a31253717d97727dd087ca8489749d36f66"
     },
@@ -607,9 +607,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/typst against 0.15.0 package inputs.",
+    "evidence": "Checked licenses/texts/typst against 0.15.0 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "licenses/texts/rust.json": "5fedc78ec79826687f241c1f0b6e1685334ec4221c9440462622fd43b6ff2027",
       "licenses/texts/typst": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
       "python/typst": "38051533009144082b93655a9427872c0ae37a63fbba6ce8b3f7d508b0dad808"
@@ -631,9 +631,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/urllib3 against 2.2.2 package inputs.",
+    "evidence": "Checked licenses/texts/urllib3 against 2.2.2 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "licenses/texts/urllib3": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
       "python/urllib3": "d88703586bfe127dad6ab114acbdb3911a3254510dd6c55ad5d003afeb4d1fae"
     },
@@ -655,10 +655,10 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/CPython against 3.13.18 package inputs.",
+    "evidence": "Checked licenses/texts/CPython against 3.13.18 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
       "licenses/texts/CPython": "78b12c3a81360b357002334f0e70ea0e92eebf7a9b358805c03c48484945f3bb",
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66"
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854"
     },
     "license": "PSF-2.0",
     "name": "CPython",
@@ -676,9 +676,9 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/tcl against 9.0.5 package inputs.",
+    "evidence": "Checked licenses/texts/tcl against 9.0.5 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/tcl": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16"
     },
     "license": "TCL",
@@ -697,9 +697,9 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/tk against 9.0.5 package inputs.",
+    "evidence": "Checked licenses/texts/tk against 9.0.5 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/tk": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198"
     },
     "license": "TCL",
@@ -718,9 +718,9 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/thread against 3.0.7 package inputs.",
+    "evidence": "Checked licenses/texts/thread against 3.0.7 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/thread": "0a03981c40f7813ce6ddbdfce9882020bcfd696ea044b21ef07619ed9b86abae"
     },
     "license": "TCL",
@@ -739,10 +739,10 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/itcl against 4.3.9 package inputs.",
+    "evidence": "Checked licenses/texts/itcl against 4.3.9 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
       "licenses/texts/itcl": "b61edfaeead97546bc62b1f205b046f2e440b83bfc517bc0932b93bc3d505865",
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66"
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854"
     },
     "license": "BSD and inherited terms",
     "name": "Itcl",
@@ -760,9 +760,9 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/ncurses against ABI 6 package inputs.",
+    "evidence": "Checked licenses/texts/ncurses against ABI 6 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/ncurses": "0413b2f4ea863194c174673032f0fca84f1ea1ed4eed6476baea68c075a631ce"
     },
     "license": "MIT-style",
@@ -781,10 +781,10 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/Apache-2.0 against 3.5.10 package inputs.",
+    "evidence": "Checked licenses/texts/Apache-2.0 against 3.5.10 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
       "licenses/texts/Apache-2.0": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66"
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854"
     },
     "license": "Apache-2.0",
     "name": "OpenSSL (Python)",
@@ -803,10 +803,10 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/Apache-2.0 against 3.6.3 package inputs.",
+    "evidence": "Checked licenses/texts/Apache-2.0 against 3.6.3 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
       "licenses/texts/Apache-2.0": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66"
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854"
     },
     "license": "Apache-2.0",
     "name": "OpenSSL (Typst)",
@@ -978,9 +978,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "MIT-style",
@@ -1000,9 +1000,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "BSD-2-Clause",
@@ -1022,9 +1022,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "MIT",
@@ -1044,9 +1044,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "FTL",
@@ -1066,9 +1066,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "MIT-style",
@@ -1088,9 +1088,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "IJG, BSD and Zlib",
@@ -1110,9 +1110,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "MIT",
@@ -1132,9 +1132,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "XZ terms",
@@ -1154,9 +1154,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "BSD-2-Clause",
@@ -1176,9 +1176,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "libpng-2.0",
@@ -1198,9 +1198,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "libtiff",
@@ -1220,9 +1220,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "BSD-3-Clause",
@@ -1242,9 +1242,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "MIT-style",
@@ -1264,9 +1264,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
     "inputs": {
-      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "BSD-3-Clause",

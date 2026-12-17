@@ -84,6 +84,29 @@ class SlimAppDirTests(unittest.TestCase):
   self.assertEqual(remaining, sorted(kept))
   m.require_slim(self.app)
 
+ def test_removes_only_the_optional_markupsafe_binary_without_changing_the_cache(self):
+  from scripts.license_inputs import compare_files, installed_payload
+  package = self.site / 'markupsafe'
+  package.mkdir()
+  fallback = package / '_native.py'
+  fallback.write_text('# Python escape implementation')
+  cached = compile_library(self.root / 'cached.so')
+  original = digest(cached)
+  accelerator = package / '_speedups.cpython-313-x86_64-linux-gnu.so'
+  os.link(cached, accelerator)
+  with self.assertRaisesRegex(ValueError, 'unused part .*markupsafe/_speedups'):
+   m.require_slim(self.app)
+  m.slim_appdir(self.app)
+  m.require_slim(self.app)
+  self.assertFalse(accelerator.exists())
+  self.assertEqual(digest(cached), original)
+  expected = {'markupsafe/_native.py': digest(fallback)}
+  compare_files(installed_payload(self.site), expected, 'test')
+  compile_library(package / 'unexpected.so')
+  m.slim_appdir(self.app)
+  with self.assertRaisesRegex(ValueError, 'markupsafe/unexpected.so'):
+   compare_files(installed_payload(self.site), expected, 'test')
+
  def test_strips_native_files_and_keeps_tk_for_the_xft_check(self):
   extension = compile_library(self.stdlib / 'lib-dynload/_ssl.cpython-313-x86_64-linux-gnu.so')
   extension.chmod(0o755)

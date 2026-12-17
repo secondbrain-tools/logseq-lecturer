@@ -24,7 +24,10 @@ def require_xft_tk(lib):
 
 # Parts of the embedded CPython runtime that the installed app never uses (AppDir-relative globs).
 # The interpreter links CPython statically, so nothing loads the shared runtime library.
-UNUSED=('python/lib/libpython3*.so*','python/include','python/lib/pkgconfig','python/lib/python3.13/config-*','python/bin/python3*-config',
+# MarkupSafe 2.1.5 builds this optional accelerator with the host compiler.
+# Use its Python implementation so reviewed payloads are independent of that build.
+MARKUPSAFE_ACCELERATOR='python/lib/python3.13/site-packages/markupsafe/_speedups.cpython-313-x86_64-linux-gnu.so'
+UNUSED=(MARKUPSAFE_ACCELERATOR,'python/lib/libpython3*.so*','python/include','python/lib/pkgconfig','python/lib/python3.13/config-*','python/bin/python3*-config',
  'python/lib/python3.13/ensurepip','python/lib/python3.13/site-packages/pip','python/lib/python3.13/site-packages/pip-*.dist-info','python/bin/pip*',
  'python/lib/python3.13/idlelib','python/bin/idle*','python/bin/pydoc*',
  'python/lib/python3.13/lib-dynload/_test*.so','python/lib/python3.13/lib-dynload/_xxtestfuzz*.so','python/lib/python3.13/lib-dynload/xx*.so')
@@ -85,6 +88,12 @@ def main():
  run('uv','export','--project',R/'apps/lecturer-app','--frozen','--no-dev','--no-emit-project','--no-hashes','--output-file',requirements)
  run('uv','pip','install','--python',python,'--no-deps','-r',requirements,wheel[0])
  slim_appdir(app);require_slim(app);require_xft_tk(app/'python/lib')
+ run(python,'-I','-B','-c',"""
+from jinja2 import Environment
+from markupsafe import escape
+assert escape.__module__ == 'markupsafe._native'
+assert Environment(autoescape=True).from_string('{{ value }}').render(value='<a>&') == '&lt;a&gt;&amp;'
+""")
  catalog, = app.glob('python/lib/python*/site-packages/app/builtin_artifacts')
  run('python3',R/'scripts/builtin_inventory.py',catalog)
  from license_inputs import bundled,records

@@ -74,7 +74,6 @@
   "python/lib/python3.13/site-packages/PIL/_imagingmorph.cpython-313-x86_64-linux-gnu.so": "6ca8a5e620fb5cd15a94e62846c4da03a1158ecc8985c5ba19ba7202f9a9663c",
   "python/lib/python3.13/site-packages/PIL/_imagingtk.cpython-313-x86_64-linux-gnu.so": "153c5f1630e3a597e54d485d197c255294732837179d306061228990b4827309",
   "python/lib/python3.13/site-packages/PIL/_webp.cpython-313-x86_64-linux-gnu.so": "2726af8e29695a17f07e86aa366f70c057a8d6e52ff91b3ce18d175a8ab73bc4",
-  "python/lib/python3.13/site-packages/markupsafe/_speedups.cpython-313-x86_64-linux-gnu.so": "47bcd2d9a4144e10836a3c6f15742155af6ab10c59310484ea2c49755b80a90e",
   "python/lib/python3.13/site-packages/pillow.libs/libXau-154567c4.so.6.0.0": "5c553cdf8f9c39a00f1020b9b139ae3c3450e569674683beca74c0a58cf103f9",
   "python/lib/python3.13/site-packages/pillow.libs/libavif-01e67780.so.16.3.0": "2d6d186add009e17ad7dfdf717ee32e8e184cd53e3e97aa437ebea4211b3a978",
   "python/lib/python3.13/site-packages/pillow.libs/libbrotlicommon-c55a5f7a.so.1.1.0": "2a3dd48e64716618d52cd1a3a69c6ccb51e4d54defe539bf7a860183fdc3b49f",

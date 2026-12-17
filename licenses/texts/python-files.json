@@ -234,7 +234,6 @@
   "markupsafe/__init__.py": "afb54e4e352aec4310e2fde9e11d4ba15386260eb2b1f6119dc2ebdf895a441b",
   "markupsafe/_native.py": "191f3a42fa3f19c80a98aade0355a660df6e775ece170930c3c13e7e25bee7bb",
   "markupsafe/_speedups.c": "5f65ef415b4875c2b852ccfbd01be4ce839f8d30a64250e49236129feb301348",
-  "markupsafe/_speedups.cpython-313-x86_64-linux-gnu.so": "47bcd2d9a4144e10836a3c6f15742155af6ab10c59310484ea2c49755b80a90e",
   "markupsafe/_speedups.pyi": "bdf302b0e81b01744d2d45e4caeca89c6f2e1162985383c3a8db8c68310b018c",
   "markupsafe/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "pillow.libs/libXau-154567c4.so.6.0.0": "5c553cdf8f9c39a00f1020b9b139ae3c3450e569674683beca74c0a58cf103f9",

@@ -15,6 +15,12 @@ subset and Source Sans 3. It does not certify other platforms.
   Use the output after stripping. A local extension build can differ even with
   the same package version. Verify its sources, compiler and linkage before
   updating any fingerprint.
+- MarkupSafe 2.1.5 can build an optional CPython accelerator with the host
+  compiler. The AppImage removes that binary before packing. It keeps the
+  upstream Python implementation, C source and license notice. The build
+  checks Jinja autoescaping in the isolated embedded interpreter. Verify that
+  both inventories omit the accelerator and still pin all remaining files
+  in their respective scopes.
 - The [Tcl](https://github.com/tcltk/tcl/blob/core-9-0-5/license.terms),
   [Tk](https://github.com/tcltk/tk/blob/core-9-0-5/license.terms),
   [Itcl](https://github.com/tcltk/itcl/blob/itcl-4-3-9/license.terms)
