@@ -1,0 +1,5 @@
+# Preserve the exact bytes checked by the offline Typst package manifest.
+apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/license.html -text whitespace=cr-at-eol
+
+# The website verifies public example files against SHA-256 digests.
+website/examples/dice/** -text
