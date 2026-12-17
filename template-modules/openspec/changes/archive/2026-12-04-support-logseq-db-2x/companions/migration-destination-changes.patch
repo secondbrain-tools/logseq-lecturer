@@ -1,0 +1,20 @@
+--- a/docs/migration/destination-changes.json
++++ b/docs/migration/destination-changes.json
+@@ -63,6 +63,7 @@
+   "apps/publisher/app/contracts/manifest.json": "706acb111ff177f19ed7b38a25a402b14eca3f17ea72baef3af92cbccfbea0ac",
+   "apps/publisher/app/gui.py": "9f220b9e9ab00666d0dd2d7982fe84e8fec1b6ada791c54c33d6cefcfb113c90",
+   "apps/publisher/app/logseq/native.py": "2086103ef5e5819d5bf607c223bd68dd4d9068cf03b2ee204fd61e831d8ab35c",
++  "apps/publisher/app/logseq/gateway.py": "8cfc3046dd0c9793bd830b3748f3d9ae0d14e67040ccc8be3c332cf69fe995b8",
+   "apps/publisher/app/logseq/repository.py": "6f2068b08a3b4e5f597f12de05c7bd4bf8ef99ff72fa41a77635156035ad95b5",
+   "apps/publisher/app/logseq/selection.py": "a837c7b34c21ff623a46ed7f3d7308da284a25b625bb4e9d9b21eb8299371162",
+   "apps/publisher/app/native_processor.py": "13cdb4d16bcd4222b2865a882492f7bbd0843fee6d1db337dcc80692cf87483f",
+@@ -171,7 +172,8 @@
+   "openspec/system-architecture/runtime.md": "9be00968b29f8284667f8bc3be20965797f16bb00b3d7fcaacec34de4968e8d5",
+   "openspec/system-architecture/solution-strategy.md": "eb4d960b33cd4c22bae03a0dc3c90ca2ddac035c8dc86b08e386ef490a5954c2",
+   "openspec/system-architecture/system-context.md": "7ecd8ab85a3df16132d549b02447ad28fda88b002d59038b7c9fbc1120724e06",
+-  "user-doc/README.md": "40898f8d9c72fb122bae710ff6ddd319f1ae28d2559f610d86d9218a4e1a8772",
++  "apps/publisher/tests/native/test_gateway.py": "c56b46e6693f11edf96255857f71e6b650957b49a2bb0dce74e0c908c4a7f534",
++  "user-doc/README.md": "397d5b1f2fac381569cdd2b16f9061b0bfc06561748881a090227e56d2c46f79",
+   "user-doc/SUMMARY.md": "217da18236a9f87a9a1dc12b3645b637d343d2afe95bd141464b2dbaaf8a3cd5",
+   "apps/publisher/app/artifacts/ui.py": "7ea4731f7964b18284623ada67cc0e9fc04a358c41e1bad0947252d83e946bb1",
+   "apps/publisher/app/presentation/opening.py": "b815bdf8f34305d88dcc05bcd201d6a0fe44ccf314521ddc66123446da897673",

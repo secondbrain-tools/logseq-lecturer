@@ -1,0 +1,45 @@
+HEAD cd1c823eed25828fe2025bf2cda51b7328a8cf3d
+ M apps/logseq-plugin/config/authoring-semantics.js
+ M apps/logseq-plugin/config/design-schema.js
+ M apps/logseq-plugin/dist/BUILD.json
+ M apps/logseq-plugin/dist/index.js
+ M apps/logseq-plugin/docs/authoring-contract.json
+ M apps/logseq-plugin/docs/schema-manifest.json
+ M apps/logseq-plugin/docs/source-record-contract.json
+ M apps/logseq-plugin/index.html
+ M apps/logseq-plugin/src/api.js
+ M apps/logseq-plugin/src/async.js
+ M apps/logseq-plugin/src/main.js
+ M apps/logseq-plugin/src/ribbon-model.js
+ M apps/logseq-plugin/src/ui.css
+ M apps/logseq-plugin/tests/api.test.js
+ M apps/logseq-plugin/tests/design-authoring.test.js
+ M apps/logseq-plugin/tests/installer.test.js
+ M apps/logseq-plugin/tests/ribbon-organization.test.js
+ M apps/logseq-plugin/tests/slide-context-ui-smoke.mjs
+ M apps/logseq-plugin/tests/tag-properties.test.js
+ M apps/publisher/app/contracts/app-component-authoring-extension.json
+ M apps/publisher/app/contracts/manifest.json
+ M apps/publisher/app/presentation/native_preview.py
+ M apps/publisher/app/qualifications/manifest.json
+ M apps/publisher/app/renderer/block_renderer.py
+ M apps/publisher/app/renderer/resources/runtime/native-runtime.css
+ M apps/publisher/app/renderer/resources/runtime/native-runtime.js
+ M apps/publisher/app/renderer/runtime.py
+ M apps/publisher/tests/e2e/production-specs/preview-status.spec.mjs
+ M apps/publisher/tests/native/test_preview.py
+ M contracts/README.md
+ M docs/migration/destination-changes.json
+ M scripts/release.py
+ M user-doc/README.md
+?? apps/publisher/app/contracts/slide-media-autoscale-authoring-extension.json
+?? apps/publisher/app/qualifications/slide-media-autoscale-249eccf9e78c7ff7.json
+?? apps/publisher/app/renderer/resources/runtime/content-fit.js
+?? apps/publisher/scripts/proof_content_fit.py
+?? apps/publisher/tests/content_fit.test.cjs
+?? apps/publisher/tests/e2e/production-specs/content-fit.spec.mjs
+?? apps/publisher/tests/native/test_media_autoscale.py
+?? apps/publisher/tests/test_content_fit_js.py
+?? openspec/changes/add-slide-media-autoscale/
+?? openspec/changes/refresh-auto-preview-before-pdf/
+?? openspec/changes/unify-media-sizing/

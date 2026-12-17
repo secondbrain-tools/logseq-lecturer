@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "change": "add-date-format-setting",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "a67a9d7edc6e97b4d39056d698f4073e9345cba7df656b0dd315ea38213814dd"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "541b412b301f5b215de2bdd87645d0489ca807e8edec6bb972fed7995683adf5"
+    },
+    {
+      "path": "design.md",
+      "sha256": "1e400e18192c4561a10e33c13a83020e5881876029cfc187c8858a2e65a316f7"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "eec0dd5fee5a70dc0a2677c4c208c020bb5133257063445cbb9c300fa609d37f"
+    },
+    {
+      "path": "evidence/protected-snapshot-after.sha256",
+      "sha256": "09d3abd962d0d6166ff98d40f5e10874f6112db89b0fdef09a580535d7db4b8e"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "09d3abd962d0d6166ff98d40f5e10874f6112db89b0fdef09a580535d7db4b8e"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "0e976d2fb83977491b511b1737da03052bcc8ea67d5329ed224316fafb562a60"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "3ba059dda07c4ca845868e78834018ec43d863682f7b49b9296edeac4f7974a7"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "a50dcb6a347a85dbfc5afb70921bf7fb2ea6ca6f0d517716e181211ff9950fee"
+    },
+    {
+      "path": "specs/neutral-default-theme/spec.md",
+      "sha256": "9c169ca2e06eb1527416528af6f2328d7830c8dd507432e1517085c11901f477"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "768dd7980bbf74df8c1118584bac09f9d40b1c1a6c1645846796b678cc3b95d8"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "12b1dca988451dc516edeae1a73ae70eb1a84a589b3f077364adf2d582911f7b"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "1d59e18ae1fdc336b6367a8de29a589f14cd69e60fa3788ba9109dfe5a1a5062"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "da7ebe9eec7be39d6520eb7f4c7850c10a57a38d2eba2a73019afef2ed4c5a22"
+      },
+      {
+        "source": "specs/neutral-default-theme/spec.md",
+        "target": "openspec/specs/neutral-default-theme/spec.md",
+        "sha256": "70a0a48f610649d06fc96da182a089b21f7282194a461a94b33926b150827475"
+      },
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "9b76804dc000e9807088a64290d0dabb1e9b6d3e1858ddfc5b32eafb94a0190a"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The change has no separate protected companion publication in the approved mapping.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the mapped consumers, links, symbols and supporting sections against the current baseline.",
+    "files": [
+      {
+        "path": "apps/lecturer-app/MODULAR_TEMPLATES.md",
+        "sha256": "cb5c75a6e48b1e284f971af6b067d7109c659dbb58675da588802ba133cc0e4e"
+      },
+      {
+        "path": "contracts/README.md",
+        "sha256": "93db605aeee7fc70d68cf22299f3e67faaea0548bb6823bc0fc0abde99369419"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "e87df2acb3015ab43eb1892e285e3dcb534df9537007bb9b36ec686e1ae5d6c4"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/defaults.md",
+        "sha256": "d5948ad89b3f2a72460c33f6f71bb890a27f176a2ef770b2bfbf86ef1c1043d8"
+      }
+    ],
+    "references": []
+  }
+}

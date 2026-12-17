@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "change": "add-document-heading-numbering",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "194a2571d02c15314aad6643bf3de55eefc76db24147725da03dfaf3ae7fb041"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "f5ff8e974b43280434d4d64a8a6d8e215f9af94da6faf2c223f92ff695d7c581"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "9e299fef5560ea481c38e823fefbc2b56bd12efe4fc35114b81c3de5e6726b6a"
+    },
+    {
+      "path": "design.md",
+      "sha256": "c35048caa669d89ee19e3e1f24ab2fba9472339c09c7530813180badb62866cf"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "473e5478c638e4ba5504350d6019e31174ca482634d64b1d1cd3f7d772496d96"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "d9b4c3397fff40db76e306fa8952f8976b302cc59b713321a9e298479fcee164"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "fb425fe05287f557aedbceb3341237a3124f988de2fcc6f0dd7f6f168c82373b"
+    },
+    {
+      "path": "qualification/installed-smoke.json",
+      "sha256": "00805acb7133a1dd24351b4b6c05e94ff967dc24f04180f2bf3f4f1d8da482aa"
+    },
+    {
+      "path": "qualification/installed_smoke.py",
+      "sha256": "5e5caaccbbb6aac4ef18b231c3e392046e5c84c692b2864dda74bd6e112917b8"
+    },
+    {
+      "path": "qualification/templates.json",
+      "sha256": "23929f885cab1675159f1dd043451e023882560944abc70bf6c774ee690d0c8a"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "e7051d7faebc28e2abed16141e9be8be5c131f58de46ac65424c037b3aaa5331"
+    },
+    {
+      "path": "specs/document-heading-numbering/spec.md",
+      "sha256": "fb2f731e13c82ec0a929c255926081ed740c7ca3a07514759cf298eeca10656b"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "fb3802105dcb0740222d82f8a19555ad0fc82b3d8f8aaadca1bce42199cf575e"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "57b1a615182688cf979e988adae2cbed702e41663886f19fca314a95d3e59922"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged the reviewed deltas against the current baseline and passed strict OpenSpec validation.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "44c50126fd52c64a6debde90373a3afbab556d5e47607cd2435fe2a88dc274aa"
+      },
+      {
+        "source": "specs/document-heading-numbering/spec.md",
+        "target": "openspec/specs/document-heading-numbering/spec.md",
+        "sha256": "2ff91c3a8f2fcfcea431b22dc868742a1da5a964e71a62162690fb283f047fc3"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Published the scoped binding into the owned implementation map.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "9264294b7d2efc4bacc5ec0e09eff3a68029a5a4ba69fec1de9887d1e6290044"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed mapped requirements, consumers, guide and maintained references against the recorded acceptance checks.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "68cb0d05f71569820be18c06a852b5ad419f68a78ba79dfdfff13852ec585113"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "5144b1dd53e47176d96f48db215d42ceb551d25541ae7b01a932fd6742021330"
+      },
+      {
+        "path": "user-doc/themes.md",
+        "sha256": "3609684cb5c96ad72f60968db05d2a2396c5c5298065676762fd2aa9992fde62"
+      },
+      {
+        "path": "apps/logseq-plugin/docs/authoring-contract.json",
+        "sha256": "953baaf7ee22a374b40220c59c2ffb7f1ec49d62ebc36c123d720a4628a626f5"
+      },
+      {
+        "path": "apps/publisher/app/contracts/manifest.json",
+        "sha256": "5629fbc817d2ff7bf00637cb8f66622e14ce89a8098ccd38b826e26af9aea6c0"
+      },
+      {
+        "path": "apps/publisher/app/qualifications/manifest.json",
+        "sha256": "5b64f075831fa04c03b981af7a1985dc4a419f9e486d7a039a2209f6a269234c"
+      }
+    ],
+    "references": [
+      "apps/publisher/app/contracts/document-heading-numbering-authoring-extension.json",
+      "apps/publisher/app/qualifications/document-heading-numbering-7b6683d39742e2f8.json",
+      "apps/publisher/tests/native/test_document_renderer.py",
+      "apps/publisher/tests/native/test_neutral_theme.py"
+    ]
+  }
+}

@@ -1,0 +1,718 @@
+[2026-12-06T02:40:38.019Z] ----- Check what blocks removal of Publisher definitions (read-only) -----
+[2026-12-06T02:40:39.355Z] Start-value tracking ready: 4 existing Lecturer node(s) recorded read-only. New tag changes are tracked; existing empty fields are not backfilled.
+[2026-12-06T02:40:39.678Z] No blocking uses found. 699 Publisher definitions can be removed. Nothing deleted.
+[2026-12-06T02:40:39.809Z] Start-value tracking ready: 4 existing Lecturer node(s) recorded read-only. New tag changes are tracked; existing empty fields are not backfilled.
+[2026-12-06T02:40:40.008Z] ----- Remove Publisher definitions -----
+[2026-12-06T02:40:41.638Z] Clear the default of Publisher property Structure
+[2026-12-06T02:40:41.767Z] DB changed-node events detected without transaction datoms; using stored tag snapshots for start values and type controls.
+[2026-12-06T02:40:41.773Z] Node 1 of 4: remove #lp.Publication
+[2026-12-06T02:40:41.934Z] Node 1 of 4: remove the Publisher value of Date
+[2026-12-06T02:40:42.009Z] Node 1 of 4: remove the Publisher value of Outputs
+[2026-12-06T02:40:42.076Z] Node 1 of 4: remove the Publisher value of Subtitle
+[2026-12-06T02:40:42.171Z] Node 1 of 4: remove the Publisher value of Structure
+[2026-12-06T02:40:42.229Z] Node 2 of 4: remove #lp.Chapter
+[2026-12-06T02:40:42.320Z] Node 3 of 4: remove #lp.Slide
+[2026-12-06T02:40:42.517Z] Node 3 of 4: remove the Publisher value of Slide type
+[2026-12-06T02:40:42.592Z] Node 3 of 4: remove the Publisher value of Layout
+[2026-12-06T02:40:42.659Z] Node 4 of 4: remove #lp.Slide
+[2026-12-06T02:40:43.242Z] Remove Publisher choice Inherit
+[2026-12-06T02:40:43.305Z] Remove Publisher choice Highlight-current-red
+[2026-12-06T02:40:43.363Z] Remove Publisher choice Generated
+[2026-12-06T02:40:43.410Z] Remove Publisher choice 2 : 1
+[2026-12-06T02:40:43.469Z] Remove Publisher choice Legacy: table
+[2026-12-06T02:40:43.536Z] Remove Publisher choice Chapters + sections
+[2026-12-06T02:40:43.580Z] Remove Publisher choice Equal
+[2026-12-06T02:40:43.634Z] Remove Publisher choice None
+[2026-12-06T02:40:43.679Z] Remove Publisher choice Image above
+[2026-12-06T02:40:43.725Z] Remove Publisher choice 1, 2, 3
+[2026-12-06T02:40:43.777Z] Remove Publisher choice Rows
+[2026-12-06T02:40:43.834Z] Remove Publisher choice Split-y
+[2026-12-06T02:40:43.881Z] Remove Publisher choice Table: Plain
+[2026-12-06T02:40:43.945Z] Remove Publisher choice Zoom
+[2026-12-06T02:40:43.995Z] Remove Publisher choice Presentation
+[2026-12-06T02:40:44.042Z] Remove Publisher choice Table: Outline
+[2026-12-06T02:40:44.115Z] Remove Publisher choice Hide
+[2026-12-06T02:40:44.170Z] Remove Publisher choice Statement
+[2026-12-06T02:40:44.237Z] Remove Publisher choice Image left
+[2026-12-06T02:40:44.293Z] Remove Publisher choice Info
+[2026-12-06T02:40:44.342Z] Remove Publisher choice Caution
+[2026-12-06T02:40:44.397Z] Remove Publisher choice Highlight-current-green
+[2026-12-06T02:40:44.474Z] Remove Publisher choice Top
+[2026-12-06T02:40:44.529Z] Remove Publisher choice Legacy: compare
+[2026-12-06T02:40:44.586Z] Remove Publisher choice Center
+[2026-12-06T02:40:44.646Z] Remove Publisher choice End
+[2026-12-06T02:40:44.694Z] Remove Publisher choice Table: Plain
+[2026-12-06T02:40:44.761Z] Remove Publisher choice Legacy: split
+[2026-12-06T02:40:44.833Z] Remove Publisher choice Compact
+[2026-12-06T02:40:44.876Z] Remove Publisher choice Fill space
+[2026-12-06T02:40:44.922Z] Remove Publisher choice Legacy: compact
+[2026-12-06T02:40:44.999Z] Remove Publisher choice Large
+[2026-12-06T02:40:45.043Z] Remove Publisher choice Rows
+[2026-12-06T02:40:45.088Z] Remove Publisher choice Show
+[2026-12-06T02:40:45.139Z] Remove Publisher choice Exercise
+[2026-12-06T02:40:45.187Z] Remove Publisher choice Left
+[2026-12-06T02:40:45.227Z] Remove Publisher choice Question
+[2026-12-06T02:40:45.280Z] Remove Publisher choice Small
+[2026-12-06T02:40:45.333Z] Remove Publisher choice Browser Pane
+[2026-12-06T02:40:45.381Z] Remove Publisher choice Table: Tag
+[2026-12-06T02:40:45.453Z] Remove Publisher choice Concave
+[2026-12-06T02:40:45.494Z] Remove Publisher choice Warning
+[2026-12-06T02:40:45.538Z] Remove Publisher choice Auto
+[2026-12-06T02:40:45.590Z] Remove Publisher choice No outputs
+[2026-12-06T02:40:45.639Z] Remove Publisher choice Chapters and slides
+[2026-12-06T02:40:45.676Z] Remove Publisher choice Split-x
+[2026-12-06T02:40:45.732Z] Remove Publisher choice Success
+[2026-12-06T02:40:45.775Z] Remove Publisher choice End
+[2026-12-06T02:40:45.817Z] Remove Publisher choice Image below
+[2026-12-06T02:40:45.865Z] Remove Publisher choice i, ii, iii
+[2026-12-06T02:40:45.925Z] Remove Publisher choice Every slide
+[2026-12-06T02:40:45.964Z] Remove Publisher choice Table: Panel
+[2026-12-06T02:40:46.023Z] Remove Publisher choice No outputs
+[2026-12-06T02:40:46.066Z] Remove Publisher choice Large
+[2026-12-06T02:40:46.111Z] Remove Publisher choice Bottom-right
+[2026-12-06T02:40:46.160Z] Remove Publisher choice Side by side
+[2026-12-06T02:40:46.209Z] Remove Publisher choice Statement
+[2026-12-06T02:40:46.261Z] Remove Publisher choice Table
+[2026-12-06T02:40:46.323Z] Remove Publisher choice Rows
+[2026-12-06T02:40:46.368Z] Remove Publisher choice Large
+[2026-12-06T02:40:46.415Z] Remove Publisher choice Fixed size
+[2026-12-06T02:40:46.467Z] Remove Publisher choice Presentation
+[2026-12-06T02:40:46.515Z] Remove Publisher choice Legacy: timeline
+[2026-12-06T02:40:46.571Z] Remove Publisher choice Large
+[2026-12-06T02:40:46.625Z] Remove Publisher choice Hide
+[2026-12-06T02:40:46.668Z] Remove Publisher choice Image below
+[2026-12-06T02:40:46.719Z] Remove Publisher choice Legacy: question
+[2026-12-06T02:40:46.798Z] Remove Publisher choice Fade-out
+[2026-12-06T02:40:46.863Z] Remove Publisher choice Important
+[2026-12-06T02:40:46.907Z] Remove Publisher choice Table: Lane
+[2026-12-06T02:40:46.976Z] Remove Publisher choice Custom
+[2026-12-06T02:40:47.017Z] Remove Publisher choice Stack
+[2026-12-06T02:40:47.059Z] Remove Publisher choice Flow
+[2026-12-06T02:40:47.110Z] Remove Publisher choice Split-x
+[2026-12-06T02:40:47.157Z] Remove Publisher choice Both outputs
+[2026-12-06T02:40:47.195Z] Remove Publisher choice Block background
+[2026-12-06T02:40:47.252Z] Remove Publisher choice Fixed size
+[2026-12-06T02:40:47.291Z] Remove Publisher choice Equal
+[2026-12-06T02:40:47.335Z] Remove Publisher choice Table: Card
+[2026-12-06T02:40:47.395Z] Remove Publisher choice Apa
+[2026-12-06T02:40:47.451Z] Remove Publisher choice Center
+[2026-12-06T02:40:47.490Z] Remove Publisher choice Narrow
+[2026-12-06T02:40:47.545Z] Remove Publisher choice Article
+[2026-12-06T02:40:47.586Z] Remove Publisher choice Right
+[2026-12-06T02:40:47.626Z] Remove Publisher choice Cover
+[2026-12-06T02:40:47.672Z] Remove Publisher choice Warning
+[2026-12-06T02:40:47.726Z] Remove Publisher choice Hide
+[2026-12-06T02:40:47.764Z] Remove Publisher choice Right
+[2026-12-06T02:40:47.819Z] Remove Publisher choice Hero
+[2026-12-06T02:40:47.867Z] Remove Publisher choice Automatic
+[2026-12-06T02:40:47.909Z] Remove Publisher choice Legacy: quote
+[2026-12-06T02:40:47.973Z] Remove Publisher choice Cover
+[2026-12-06T02:40:48.024Z] Remove Publisher choice Title-first
+[2026-12-06T02:40:48.062Z] Remove Publisher choice Success
+[2026-12-06T02:40:48.120Z] Remove Publisher choice Mla
+[2026-12-06T02:40:48.156Z] Remove Publisher choice Stack
+[2026-12-06T02:40:48.196Z] Remove Publisher choice Stretch
+[2026-12-06T02:40:48.246Z] Remove Publisher choice Legacy: flow
+[2026-12-06T02:40:48.296Z] Remove Publisher choice Columns
+[2026-12-06T02:40:48.343Z] Remove Publisher choice Table: Outline
+[2026-12-06T02:40:48.395Z] Remove Publisher choice Hero
+[2026-12-06T02:40:48.449Z] Remove Publisher choice Standard
+[2026-12-06T02:40:48.504Z] Remove Publisher choice Left
+[2026-12-06T02:40:48.562Z] Remove Publisher choice Top-left
+[2026-12-06T02:40:48.602Z] Remove Publisher choice Document
+[2026-12-06T02:40:48.642Z] Remove Publisher choice Readable
+[2026-12-06T02:40:48.700Z] Remove Publisher choice Centered-stack
+[2026-12-06T02:40:48.754Z] Remove Publisher choice Full
+[2026-12-06T02:40:48.794Z] Remove Publisher choice Quote
+[2026-12-06T02:40:48.852Z] Remove Publisher choice Legacy: support
+[2026-12-06T02:40:48.908Z] Remove Publisher choice Normal
+[2026-12-06T02:40:48.946Z] Remove Publisher choice Flow
+[2026-12-06T02:40:49.001Z] Remove Publisher choice Grow
+[2026-12-06T02:40:49.051Z] Remove Publisher choice Stretch
+[2026-12-06T02:40:49.089Z] Remove Publisher choice None
+[2026-12-06T02:40:49.135Z] Remove Publisher choice Question
+[2026-12-06T02:40:49.177Z] Remove Publisher choice Contain
+[2026-12-06T02:40:49.218Z] Remove Publisher choice Table: Card
+[2026-12-06T02:40:49.276Z] Remove Publisher choice Fade-right
+[2026-12-06T02:40:49.336Z] Remove Publisher choice Table: Outline
+[2026-12-06T02:40:49.390Z] Remove Publisher choice Table: Tag
+[2026-12-06T02:40:49.458Z] Remove Publisher choice Failure
+[2026-12-06T02:40:49.498Z] Remove Publisher choice Ease-in-out
+[2026-12-06T02:40:49.544Z] Remove Publisher choice Custom tracks
+[2026-12-06T02:40:49.591Z] Remove Publisher choice Table: Band
+[2026-12-06T02:40:49.640Z] Remove Publisher choice Presentation
+[2026-12-06T02:40:49.679Z] Remove Publisher choice Stack
+[2026-12-06T02:40:49.735Z] Remove Publisher choice Bottom-left
+[2026-12-06T02:40:49.772Z] Remove Publisher choice Plain
+[2026-12-06T02:40:49.828Z] Remove Publisher choice Tip
+[2026-12-06T02:40:49.878Z] Remove Publisher choice Danger
+[2026-12-06T02:40:49.932Z] Remove Publisher choice With parent
+[2026-12-06T02:40:49.971Z] Remove Publisher choice Fade in then out
+[2026-12-06T02:40:50.038Z] Remove Publisher choice Chapter contents
+[2026-12-06T02:40:50.081Z] Remove Publisher choice Image left
+[2026-12-06T02:40:50.125Z] Remove Publisher choice Legacy: panel
+[2026-12-06T02:40:50.189Z] Remove Publisher choice Callout
+[2026-12-06T02:40:50.252Z] Remove Publisher choice Legacy: support
+[2026-12-06T02:40:50.303Z] Remove Publisher choice Table: Band
+[2026-12-06T02:40:50.376Z] Remove Publisher choice Equal
+[2026-12-06T02:40:50.423Z] Remove Publisher choice Fit-visible
+[2026-12-06T02:40:50.461Z] Remove Publisher choice Custom
+[2026-12-06T02:40:50.521Z] Remove Publisher choice Card
+[2026-12-06T02:40:50.570Z] Remove Publisher choice Inherit
+[2026-12-06T02:40:50.605Z] Remove Publisher choice Legacy: quote
+[2026-12-06T02:40:50.664Z] Remove Publisher choice Neutral
+[2026-12-06T02:40:50.709Z] Remove Publisher choice Bottom-left
+[2026-12-06T02:40:50.749Z] Remove Publisher choice Copy
+[2026-12-06T02:40:50.796Z] Remove Publisher choice Neutral
+[2026-12-06T02:40:50.840Z] Remove Publisher choice Start
+[2026-12-06T02:40:50.877Z] Remove Publisher choice Left
+[2026-12-06T02:40:50.925Z] Remove Publisher choice Table: Tag
+[2026-12-06T02:40:50.967Z] Remove Publisher choice Table: Showcase
+[2026-12-06T02:40:51.020Z] Remove Publisher choice Auto
+[2026-12-06T02:40:51.073Z] Remove Publisher choice Show
+[2026-12-06T02:40:51.131Z] Remove Publisher choice Bibliography
+[2026-12-06T02:40:51.178Z] Remove Publisher choice Custom
+[2026-12-06T02:40:51.225Z] Remove Publisher choice Center
+[2026-12-06T02:40:51.278Z] Remove Publisher choice Split-y
+[2026-12-06T02:40:51.319Z] Remove Publisher choice Legacy: compare
+[2026-12-06T02:40:51.383Z] Remove Publisher choice First slide only
+[2026-12-06T02:40:51.424Z] Remove Publisher choice Legacy: support
+[2026-12-06T02:40:51.481Z] Remove Publisher choice Ieee
+[2026-12-06T02:40:51.531Z] Remove Publisher choice Table: Step
+[2026-12-06T02:40:51.589Z] Remove Publisher choice Children are columns
+[2026-12-06T02:40:51.635Z] Remove Publisher choice Callout
+[2026-12-06T02:40:51.686Z] Remove Publisher choice Table: Tag
+[2026-12-06T02:40:51.735Z] Remove Publisher choice Harvard
+[2026-12-06T02:40:51.777Z] Remove Publisher choice Children are rows
+[2026-12-06T02:40:51.819Z] Remove Publisher choice Zoom in
+[2026-12-06T02:40:51.871Z] Remove Publisher choice Split-y
+[2026-12-06T02:40:51.909Z] Remove Publisher choice Strike
+[2026-12-06T02:40:51.961Z] Remove Publisher choice Centered-stack
+[2026-12-06T02:40:52.011Z] Remove Publisher choice Bottom
+[2026-12-06T02:40:52.054Z] Remove Publisher choice Whole publication
+[2026-12-06T02:40:52.107Z] Remove Publisher choice Author and year
+[2026-12-06T02:40:52.145Z] Remove Publisher choice Table: Card
+[2026-12-06T02:40:52.181Z] Remove Publisher choice Plain
+[2026-12-06T02:40:52.243Z] Remove Publisher choice Plain
+[2026-12-06T02:40:52.291Z] Remove Publisher choice Before title
+[2026-12-06T02:40:52.345Z] Remove Publisher choice Stretch
+[2026-12-06T02:40:52.390Z] Remove Publisher choice Table: Band
+[2026-12-06T02:40:52.451Z] Remove Publisher choice Immediate
+[2026-12-06T02:40:52.500Z] Remove Publisher choice Image right
+[2026-12-06T02:40:52.555Z] Remove Publisher choice Table: Lane
+[2026-12-06T02:40:52.598Z] Remove Publisher choice Legacy: question
+[2026-12-06T02:40:52.648Z] Remove Publisher choice End
+[2026-12-06T02:40:52.697Z] Remove Publisher choice Slide
+[2026-12-06T02:40:52.756Z] Remove Publisher choice None
+[2026-12-06T02:40:52.795Z] Remove Publisher choice Stacked
+[2026-12-06T02:40:52.843Z] Remove Publisher choice Auto
+[2026-12-06T02:40:52.878Z] Remove Publisher choice Both
+[2026-12-06T02:40:52.916Z] Remove Publisher choice Center
+[2026-12-06T02:40:52.967Z] Remove Publisher choice After title
+[2026-12-06T02:40:53.005Z] Remove Publisher choice Medium
+[2026-12-06T02:40:53.047Z] Remove Publisher choice Flow
+[2026-12-06T02:40:53.093Z] Remove Publisher choice Default
+[2026-12-06T02:40:53.131Z] Remove Publisher choice Narrow
+[2026-12-06T02:40:53.166Z] Remove Publisher choice Convex
+[2026-12-06T02:40:53.215Z] Remove Publisher choice Top
+[2026-12-06T02:40:53.264Z] Remove Publisher choice Both outputs
+[2026-12-06T02:40:53.301Z] Remove Publisher choice Text width
+[2026-12-06T02:40:53.349Z] Remove Publisher choice Ease-in
+[2026-12-06T02:40:53.387Z] Remove Publisher choice Highlight-green
+[2026-12-06T02:40:53.435Z] Remove Publisher choice Contents
+[2026-12-06T02:40:53.493Z] Remove Publisher choice None
+[2026-12-06T02:40:53.533Z] Remove Publisher choice Top and bottom
+[2026-12-06T02:40:53.577Z] Remove Publisher choice Custom tracks
+[2026-12-06T02:40:53.622Z] Remove Publisher choice Keep images in cells
+[2026-12-06T02:40:53.669Z] Remove Publisher choice Legacy: compact
+[2026-12-06T02:40:53.718Z] Remove Publisher choice Auto
+[2026-12-06T02:40:53.765Z] Remove Publisher choice Equal
+[2026-12-06T02:40:53.801Z] Remove Publisher choice Start
+[2026-12-06T02:40:53.840Z] Remove Publisher choice Table: Plain
+[2026-12-06T02:40:53.898Z] Remove Publisher choice Table: Showcase
+[2026-12-06T02:40:53.944Z] Remove Publisher choice Hybrid
+[2026-12-06T02:40:53.991Z] Remove Publisher choice Image above
+[2026-12-06T02:40:54.034Z] Remove Publisher choice Plain
+[2026-12-06T02:40:54.088Z] Remove Publisher choice Original size
+[2026-12-06T02:40:54.127Z] Remove Publisher choice Current chapter
+[2026-12-06T02:40:54.173Z] Remove Publisher choice Flow
+[2026-12-06T02:40:54.209Z] Remove Publisher choice Legacy: table
+[2026-12-06T02:40:54.254Z] Remove Publisher choice Shrink first
+[2026-12-06T02:40:54.308Z] Remove Publisher choice Text
+[2026-12-06T02:40:54.349Z] Remove Publisher choice Legacy: split
+[2026-12-06T02:40:54.403Z] Remove Publisher choice Statement
+[2026-12-06T02:40:54.453Z] Remove Publisher choice Tip
+[2026-12-06T02:40:54.499Z] Remove Publisher choice Table: Step
+[2026-12-06T02:40:54.544Z] Remove Publisher choice Stack
+[2026-12-06T02:40:54.593Z] Remove Publisher choice Table: Card
+[2026-12-06T02:40:54.636Z] Remove Publisher choice Document
+[2026-12-06T02:40:54.677Z] Remove Publisher choice Legacy: definition
+[2026-12-06T02:40:54.735Z] Remove Publisher choice Stretch
+[2026-12-06T02:40:54.783Z] Remove Publisher choice Table: Lane
+[2026-12-06T02:40:54.826Z] Remove Publisher choice Normal
+[2026-12-06T02:40:54.874Z] Remove Publisher choice Author
+[2026-12-06T02:40:54.911Z] Remove Publisher choice Small
+[2026-12-06T02:40:54.952Z] Remove Publisher choice Legacy: flow
+[2026-12-06T02:40:55.029Z] Remove Publisher choice Flow
+[2026-12-06T02:40:55.084Z] Remove Publisher choice None
+[2026-12-06T02:40:55.139Z] Remove Publisher choice Original size
+[2026-12-06T02:40:55.198Z] Remove Publisher choice Legacy: split
+[2026-12-06T02:40:55.242Z] Remove Publisher choice Legacy: example
+[2026-12-06T02:40:55.287Z] Remove Publisher choice Table: Panel
+[2026-12-06T02:40:55.337Z] Remove Publisher choice Custom
+[2026-12-06T02:40:55.384Z] Remove Publisher choice Small
+[2026-12-06T02:40:55.426Z] Remove Publisher choice Slide sequence
+[2026-12-06T02:40:55.477Z] Remove Publisher choice Custom label
+[2026-12-06T02:40:55.515Z] Remove Publisher choice Inherit
+[2026-12-06T02:40:55.553Z] Remove Publisher choice Table: Outline
+[2026-12-06T02:40:55.602Z] Remove Publisher choice Side by side
+[2026-12-06T02:40:55.648Z] Remove Publisher choice Chapter
+[2026-12-06T02:40:55.684Z] Remove Publisher choice Slide
+[2026-12-06T02:40:55.740Z] Remove Publisher choice Stack
+[2026-12-06T02:40:55.778Z] Remove Publisher choice Natural (retired)
+[2026-12-06T02:40:55.819Z] Remove Publisher choice Legacy: timeline
+[2026-12-06T02:40:55.868Z] Remove Publisher choice Columns
+[2026-12-06T02:40:55.919Z] Remove Publisher choice Fill frame and crop edges
+[2026-12-06T02:40:55.953Z] Remove Publisher choice Center
+[2026-12-06T02:40:56.003Z] Remove Publisher choice Card
+[2026-12-06T02:40:56.042Z] Remove Publisher choice Show
+[2026-12-06T02:40:56.084Z] Remove Publisher choice Stacked
+[2026-12-06T02:40:56.130Z] Remove Publisher choice None
+[2026-12-06T02:40:56.174Z] Remove Publisher choice Side by side
+[2026-12-06T02:40:56.213Z] Remove Publisher choice Custom
+[2026-12-06T02:40:56.260Z] Remove Publisher choice Table: Band
+[2026-12-06T02:40:56.303Z] Remove Publisher choice Success
+[2026-12-06T02:40:56.347Z] Remove Publisher choice Minimal
+[2026-12-06T02:40:56.393Z] Remove Publisher choice Table: Step
+[2026-12-06T02:40:56.456Z] Remove Publisher choice Off
+[2026-12-06T02:40:56.498Z] Remove Publisher choice Off
+[2026-12-06T02:40:56.553Z] Remove Publisher choice Hero
+[2026-12-06T02:40:56.590Z] Remove Publisher choice Statement
+[2026-12-06T02:40:56.634Z] Remove Publisher choice Top-right
+[2026-12-06T02:40:56.682Z] Remove Publisher choice Fill free space
+[2026-12-06T02:40:56.738Z] Remove Publisher choice Fade up
+[2026-12-06T02:40:56.781Z] Remove Publisher choice Legacy: table
+[2026-12-06T02:40:56.834Z] Remove Publisher choice App Component
+[2026-12-06T02:40:56.873Z] Remove Publisher choice Legacy: definition
+[2026-12-06T02:40:56.925Z] Remove Publisher choice Legacy: question
+[2026-12-06T02:40:56.977Z] Remove Publisher choice Failure
+[2026-12-06T02:40:57.017Z] Remove Publisher choice Chapters only
+[2026-12-06T02:40:57.053Z] Remove Publisher choice Manual
+[2026-12-06T02:40:57.099Z] Remove Publisher choice Top-right
+[2026-12-06T02:40:57.149Z] Remove Publisher choice Table: Lane
+[2026-12-06T02:40:57.187Z] Remove Publisher choice Standard
+[2026-12-06T02:40:57.239Z] Remove Publisher choice Wide
+[2026-12-06T02:40:57.275Z] Remove Publisher choice Caution
+[2026-12-06T02:40:57.320Z] Remove Publisher choice Ease-out
+[2026-12-06T02:40:57.364Z] Remove Publisher choice Danger
+[2026-12-06T02:40:57.416Z] Remove Publisher choice Plain
+[2026-12-06T02:40:57.452Z] Remove Publisher choice Both outputs
+[2026-12-06T02:40:57.506Z] Remove Publisher choice Chicago-author-date
+[2026-12-06T02:40:57.542Z] Remove Publisher choice Overlay sequence
+[2026-12-06T02:40:57.583Z] Remove Publisher choice Title-first-minimal
+[2026-12-06T02:40:57.628Z] Remove Publisher choice Info
+[2026-12-06T02:40:57.676Z] Remove Publisher choice Danger
+[2026-12-06T02:40:57.716Z] Remove Publisher choice Chapter
+[2026-12-06T02:40:57.768Z] Remove Publisher choice Group
+[2026-12-06T02:40:57.804Z] Remove Publisher choice Medium
+[2026-12-06T02:40:57.846Z] Remove Publisher choice Custom
+[2026-12-06T02:40:57.891Z] Remove Publisher choice 2 : 1
+[2026-12-06T02:40:57.941Z] Remove Publisher choice a, b, c
+[2026-12-06T02:40:57.981Z] Remove Publisher choice Fade
+[2026-12-06T02:40:58.036Z] Remove Publisher choice Center
+[2026-12-06T02:40:58.074Z] Remove Publisher choice Both
+[2026-12-06T02:40:58.117Z] Remove Publisher choice Bottom-right
+[2026-12-06T02:40:58.161Z] Remove Publisher choice Legacy: quote
+[2026-12-06T02:40:58.208Z] Remove Publisher choice Caution
+[2026-12-06T02:40:58.244Z] Remove Publisher choice Right
+[2026-12-06T02:40:58.296Z] Remove Publisher choice 1 : 2
+[2026-12-06T02:40:58.336Z] Remove Publisher choice Centered-stack
+[2026-12-06T02:40:58.378Z] Remove Publisher choice Table: Panel
+[2026-12-06T02:40:58.436Z] Remove Publisher choice Normal
+[2026-12-06T02:40:58.486Z] Remove Publisher choice Proceedings paper
+[2026-12-06T02:40:58.525Z] Remove Publisher choice Hidden
+[2026-12-06T02:40:58.577Z] Remove Publisher choice Standard
+[2026-12-06T02:40:58.613Z] Remove Publisher choice Medium
+[2026-12-06T02:40:58.654Z] Remove Publisher choice Legacy: timeline
+[2026-12-06T02:40:58.704Z] Remove Publisher choice Compact
+[2026-12-06T02:40:58.754Z] Remove Publisher choice Custom tracks
+[2026-12-06T02:40:58.789Z] Remove Publisher choice Callout
+[2026-12-06T02:40:58.840Z] Remove Publisher choice Important
+[2026-12-06T02:40:58.874Z] Remove Publisher choice Highlight-red
+[2026-12-06T02:40:58.922Z] Remove Publisher choice Background image
+[2026-12-06T02:40:58.967Z] Remove Publisher choice 1 : 2
+[2026-12-06T02:40:59.036Z] Remove Publisher choice Neutral
+[2026-12-06T02:40:59.082Z] Remove Publisher choice Split-x
+[2026-12-06T02:40:59.135Z] Remove Publisher choice Presentation roadmap
+[2026-12-06T02:40:59.172Z] Remove Publisher choice Custom
+[2026-12-06T02:40:59.211Z] Remove Publisher choice Publication
+[2026-12-06T02:40:59.253Z] Remove Publisher choice None
+[2026-12-06T02:40:59.300Z] Remove Publisher choice Legacy: example
+[2026-12-06T02:40:59.341Z] Remove Publisher choice Presentation only
+[2026-12-06T02:40:59.389Z] Remove Publisher choice Output Note
+[2026-12-06T02:40:59.425Z] Remove Publisher choice Background image
+[2026-12-06T02:40:59.470Z] Remove Publisher choice Legacy: definition
+[2026-12-06T02:40:59.517Z] Remove Publisher choice Highlight-current-blue
+[2026-12-06T02:40:59.567Z] Remove Publisher choice Inherit
+[2026-12-06T02:40:59.599Z] Remove Publisher choice Document
+[2026-12-06T02:40:59.649Z] Remove Publisher choice Callout
+[2026-12-06T02:40:59.687Z] Remove Publisher choice Presentation roadmap
+[2026-12-06T02:40:59.728Z] Remove Publisher choice Success
+[2026-12-06T02:40:59.774Z] Remove Publisher choice 1 : 2
+[2026-12-06T02:40:59.820Z] Remove Publisher choice Fade-down
+[2026-12-06T02:40:59.860Z] Remove Publisher choice Table: Showcase
+[2026-12-06T02:40:59.913Z] Remove Publisher choice Warning
+[2026-12-06T02:40:59.953Z] Remove Publisher choice Neutral
+[2026-12-06T02:40:59.995Z] Remove Publisher choice Right
+[2026-12-06T02:41:00.046Z] Remove Publisher choice Presentation
+[2026-12-06T02:41:00.095Z] Remove Publisher choice Document
+[2026-12-06T02:41:00.132Z] Remove Publisher choice Banner
+[2026-12-06T02:41:00.179Z] Remove Publisher choice Card
+[2026-12-06T02:41:00.215Z] Remove Publisher choice 2 : 1
+[2026-12-06T02:41:00.253Z] Remove Publisher choice Columns
+[2026-12-06T02:41:00.299Z] Remove Publisher choice Table: Step
+[2026-12-06T02:41:00.347Z] Remove Publisher choice Off
+[2026-12-06T02:41:00.385Z] Remove Publisher choice Document
+[2026-12-06T02:41:00.443Z] Remove Publisher choice Miscellaneous item
+[2026-12-06T02:41:00.485Z] Remove Publisher choice Rows
+[2026-12-06T02:41:00.525Z] Remove Publisher choice Symlink
+[2026-12-06T02:41:00.570Z] Remove Publisher choice Presentation
+[2026-12-06T02:41:00.620Z] Remove Publisher choice None
+[2026-12-06T02:41:00.657Z] Remove Publisher choice None
+[2026-12-06T02:41:00.713Z] Remove Publisher choice Title
+[2026-12-06T02:41:00.752Z] Remove Publisher choice Web resource
+[2026-12-06T02:41:00.793Z] Remove Publisher choice Success
+[2026-12-06T02:41:00.842Z] Remove Publisher choice Question
+[2026-12-06T02:41:00.891Z] Remove Publisher choice None
+[2026-12-06T02:41:00.930Z] Remove Publisher choice Important
+[2026-12-06T02:41:00.979Z] Remove Publisher choice Tip
+[2026-12-06T02:41:01.040Z] Remove Publisher choice Important
+[2026-12-06T02:41:01.089Z] Remove Publisher choice Editor
+[2026-12-06T02:41:01.137Z] Remove Publisher choice Top-left
+[2026-12-06T02:41:01.186Z] Remove Publisher choice Callout
+[2026-12-06T02:41:01.224Z] Remove Publisher choice Split-y
+[2026-12-06T02:41:01.272Z] Remove Publisher choice Ease
+[2026-12-06T02:41:01.311Z] Remove Publisher choice Split-x
+[2026-12-06T02:41:01.356Z] Remove Publisher choice Image right
+[2026-12-06T02:41:01.397Z] Remove Publisher choice Slide background
+[2026-12-06T02:41:01.446Z] Remove Publisher choice Stretch
+[2026-12-06T02:41:01.483Z] Remove Publisher choice Table: Panel
+[2026-12-06T02:41:01.531Z] Remove Publisher choice Legacy: panel
+[2026-12-06T02:41:01.565Z] Remove Publisher choice Immediately
+[2026-12-06T02:41:01.600Z] Remove Publisher choice Columns
+[2026-12-06T02:41:01.645Z] Remove Publisher choice Document only
+[2026-12-06T02:41:01.682Z] Remove Publisher choice Inherit
+[2026-12-06T02:41:01.717Z] Remove Publisher choice Failure
+[2026-12-06T02:41:01.764Z] Remove Publisher choice Danger
+[2026-12-06T02:41:01.798Z] Remove Publisher choice Auto
+[2026-12-06T02:41:01.831Z] Remove Publisher choice Show
+[2026-12-06T02:41:01.876Z] Remove Publisher choice Legacy: panel
+[2026-12-06T02:41:01.915Z] Remove Publisher choice Bottom
+[2026-12-06T02:41:01.951Z] Remove Publisher choice Fade-left
+[2026-12-06T02:41:02.000Z] Remove Publisher choice Information
+[2026-12-06T02:41:02.038Z] Remove Publisher choice Shrink
+[2026-12-06T02:41:02.077Z] Remove Publisher choice Warning
+[2026-12-06T02:41:02.125Z] Remove Publisher choice Fit to slide
+[2026-12-06T02:41:02.158Z] Remove Publisher choice Info
+[2026-12-06T02:41:02.192Z] Remove Publisher choice Legacy: compare
+[2026-12-06T02:41:02.240Z] Remove Publisher choice Contain
+[2026-12-06T02:41:02.273Z] Remove Publisher choice Legacy: compact
+[2026-12-06T02:41:02.308Z] Remove Publisher choice Hero
+[2026-12-06T02:41:02.357Z] Remove Publisher choice Question
+[2026-12-06T02:41:02.393Z] Remove Publisher choice Important
+[2026-12-06T02:41:02.430Z] Remove Publisher choice Rows
+[2026-12-06T02:41:02.484Z] Remove Publisher choice Chapter contents
+[2026-12-06T02:41:02.521Z] Remove Publisher choice Show whole image
+[2026-12-06T02:41:02.555Z] Remove Publisher choice Book
+[2026-12-06T02:41:02.600Z] Remove Publisher choice Linear
+[2026-12-06T02:41:02.633Z] Remove Publisher choice Custom
+[2026-12-06T02:41:02.673Z] Remove Publisher choice Fit
+[2026-12-06T02:41:02.724Z] Remove Publisher choice Warning
+[2026-12-06T02:41:02.786Z] Remove Publisher choice Legacy: example
+[2026-12-06T02:41:02.828Z] Remove Publisher choice Centered-stack
+[2026-12-06T02:41:02.875Z] Remove Publisher choice Numbers
+[2026-12-06T02:41:02.910Z] Remove Publisher choice Start
+[2026-12-06T02:41:02.947Z] Remove Publisher choice Flat slides
+[2026-12-06T02:41:02.995Z] Remove Publisher choice Center
+[2026-12-06T02:41:03.031Z] Remove Publisher choice Highlight-blue
+[2026-12-06T02:41:03.068Z] Remove Publisher choice Columns
+[2026-12-06T02:41:03.114Z] Remove Publisher choice Legacy: flow
+[2026-12-06T02:41:03.151Z] Remove Publisher choice Semi-fade-out
+[2026-12-06T02:41:03.187Z] Remove Publisher choice None
+[2026-12-06T02:41:03.229Z] Remove Publisher choice Info
+[2026-12-06T02:41:03.275Z] Remove Publisher choice Fade in
+[2026-12-06T02:41:03.315Z] Remove Publisher choice None
+[2026-12-06T02:41:03.361Z] Remove Publisher choice Table: Showcase
+[2026-12-06T02:41:03.394Z] Remove Publisher choice Table: Plain
+[2026-12-06T02:41:03.429Z] Remove Publisher choice Medium
+[2026-12-06T02:41:03.481Z] Remove Publisher choice Inherit
+[2026-12-06T02:41:03.518Z] Remove Publisher choice Card
+[2026-12-06T02:41:03.553Z] Remove Publisher choice Inherit
+[2026-12-06T02:41:03.595Z] Remove Publisher choice Fade-in-then-semi-out
+[2026-12-06T02:41:03.631Z] Remove Publisher choice Bottom
+[2026-12-06T02:41:03.664Z] Remove Publisher property Custom block position
+[2026-12-06T02:41:03.832Z] Remove Publisher property Chapter-start slide
+[2026-12-06T02:41:03.959Z] Remove Publisher property Chapter contents depth
+[2026-12-06T02:41:04.090Z] Remove Publisher property Presentation bullets
+[2026-12-06T02:41:04.249Z] Remove Publisher property Autoplay background video
+[2026-12-06T02:41:04.345Z] Remove Publisher property Shared column tracks
+[2026-12-06T02:41:04.511Z] Remove Publisher property Shared custom gap
+[2026-12-06T02:41:04.669Z] Remove Publisher property Placement
+[2026-12-06T02:41:04.823Z] Remove Publisher property Figure reference text
+[2026-12-06T02:41:04.965Z] Remove Publisher property Contents outputs
+[2026-12-06T02:41:05.071Z] Remove Publisher property Container title
+[2026-12-06T02:41:05.171Z] Remove Publisher property Document view
+[2026-12-06T02:41:05.337Z] Remove Publisher property Custom reveal effect
+[2026-12-06T02:41:05.481Z] Remove Publisher property Presentation media size
+[2026-12-06T02:41:05.649Z] Remove Publisher property Contents depth
+[2026-12-06T02:41:05.763Z] Remove Publisher property Diagram animation easing
+[2026-12-06T02:41:05.929Z] Remove Publisher property View
+[2026-12-06T02:41:06.089Z] Remove Publisher property Vertical placement
+[2026-12-06T02:41:06.228Z] Remove Publisher property Figure caption
+[2026-12-06T02:41:06.382Z] Remove Publisher property Given name
+[2026-12-06T02:41:06.469Z] Remove Publisher property Shared track ratio
+[2026-12-06T02:41:06.613Z] Remove Publisher property Table outputs
+[2026-12-06T02:41:06.737Z] Remove Publisher property Hide slide title
+[2026-12-06T02:41:06.866Z] Remove Publisher property Date
+[2026-12-06T02:41:06.975Z] Remove Publisher property Author
+[2026-12-06T02:41:07.082Z] Remove Publisher property Custom bibliography style
+[2026-12-06T02:41:07.202Z] Remove Publisher property Document outline bullets
+[2026-12-06T02:41:07.348Z] Remove Publisher property Row tracks
+[2026-12-06T02:41:07.499Z] Remove Publisher property Span document columns
+[2026-12-06T02:41:07.655Z] Remove Publisher property Hide chapter header
+[2026-12-06T02:41:07.765Z] Remove Publisher property Shared layout gap
+[2026-12-06T02:41:07.919Z] Remove Publisher property Margin right
+[2026-12-06T02:41:08.063Z] Remove Publisher property Contents image
+[2026-12-06T02:41:08.190Z] Remove Publisher property Contents block image
+[2026-12-06T02:41:08.287Z] Remove Publisher property Presentation view
+[2026-12-06T02:41:08.460Z] Remove Publisher property Document media height
+[2026-12-06T02:41:08.619Z] Remove Publisher property Animation duration (ms)
+[2026-12-06T02:41:08.795Z] Remove Publisher property Transition
+[2026-12-06T02:41:08.934Z] Remove Publisher property Project directory
+[2026-12-06T02:41:09.034Z] Remove Publisher property Additional Publisher properties
+[2026-12-06T02:41:09.109Z] Remove Publisher property Media cropping
+[2026-12-06T02:41:09.256Z] Remove Publisher property Row label width
+[2026-12-06T02:41:09.343Z] Remove Publisher property Image lightbox
+[2026-12-06T02:41:09.486Z] Remove Publisher property Document language
+[2026-12-06T02:41:09.572Z] Remove Publisher property Combine body columns
+[2026-12-06T02:41:09.640Z] Remove Publisher property Design profile
+[2026-12-06T02:41:09.707Z] Remove Publisher property Background fit
+[2026-12-06T02:41:09.790Z] Remove Publisher property Document custom gap
+[2026-12-06T02:41:09.906Z] Remove Publisher property logseq_publisher_presentation_contents_chapter_contents_heading
+[2026-12-06T02:41:09.972Z] Remove Publisher property Background position
+[2026-12-06T02:41:10.048Z] Remove Publisher property Document contents depth
+[2026-12-06T02:41:10.138Z] Remove Publisher property Loop video
+[2026-12-06T02:41:10.260Z] Remove Publisher property Background media fit
+[2026-12-06T02:41:10.333Z] Remove Publisher property Apps
+[2026-12-06T02:41:10.429Z] Remove Publisher property Document contents
+[2026-12-06T02:41:10.530Z] Remove Publisher property Document media width
+[2026-12-06T02:41:10.650Z] Remove Publisher property Attribution
+[2026-12-06T02:41:10.710Z] Remove Publisher property Additional runtimes
+[2026-12-06T02:41:10.801Z] Remove Publisher property Chapter heading
+[2026-12-06T02:41:10.867Z] Remove Publisher property ISBN
+[2026-12-06T02:41:10.939Z] Remove Publisher property Document layout gap
+[2026-12-06T02:41:11.053Z] Remove Publisher property Outputs
+[2026-12-06T02:41:11.117Z] Remove Publisher property Repeat chapter heading
+[2026-12-06T02:41:11.182Z] Remove Publisher property Hide footer
+[2026-12-06T02:41:11.248Z] Remove Publisher property Pages
+[2026-12-06T02:41:11.340Z] Remove Publisher property Template ID
+[2026-12-06T02:41:11.422Z] Remove Publisher property Document media maximum height
+[2026-12-06T02:41:11.554Z] Remove Publisher property Additional table classes
+[2026-12-06T02:41:11.614Z] Remove Publisher property Preset ID
+[2026-12-06T02:41:11.686Z] Remove Publisher property Slide source list style
+[2026-12-06T02:41:11.818Z] Remove Publisher property Contents image position
+[2026-12-06T02:41:11.935Z] Remove Publisher property Margin left
+[2026-12-06T02:41:12.099Z] Remove Publisher property Column tracks
+[2026-12-06T02:41:12.248Z] Remove Publisher property Theme success color
+[2026-12-06T02:41:12.356Z] Remove Publisher property Table column widths
+[2026-12-06T02:41:12.462Z] Remove Publisher property Child reveal
+[2026-12-06T02:41:12.581Z] Remove Publisher property Diagram animation duration (ms)
+[2026-12-06T02:41:12.723Z] Remove Publisher property Domain preset
+[2026-12-06T02:41:12.823Z] Remove Publisher property Presentation font size
+[2026-12-06T02:41:12.968Z] Remove Publisher property Note outputs
+[2026-12-06T02:41:13.028Z] Remove Publisher property Sequence mode
+[2026-12-06T02:41:13.140Z] Remove Publisher property Theme text color
+[2026-12-06T02:41:13.209Z] Remove Publisher property Citation key
+[2026-12-06T02:41:13.278Z] Remove Publisher property Theme font family
+[2026-12-06T02:41:13.342Z] Remove Publisher property Diagram minimum zoom
+[2026-12-06T02:41:13.452Z] Remove Publisher property Document heading numbering
+[2026-12-06T02:41:13.527Z] Remove Publisher property Padding left
+[2026-12-06T02:41:13.639Z] Remove Publisher property Highlight current chapter
+[2026-12-06T02:41:13.698Z] Remove Publisher property Theme corner radius
+[2026-12-06T02:41:13.797Z] Remove Publisher property Volume
+[2026-12-06T02:41:13.855Z] Remove Publisher property Citation markers
+[2026-12-06T02:41:13.935Z] Remove Publisher property Chapter numbering
+[2026-12-06T02:41:14.019Z] Remove Publisher property custom gap
+[2026-12-06T02:41:14.135Z] Remove Publisher property Custom media border
+[2026-12-06T02:41:14.246Z] Remove Publisher property Use default table bullets
+[2026-12-06T02:41:14.301Z] Remove Publisher property Loop background video
+[2026-12-06T02:41:14.375Z] Remove Publisher property Presentation visibility
+[2026-12-06T02:41:14.432Z] Remove Publisher property Default block view
+[2026-12-06T02:41:14.524Z] Remove Publisher property Presentation media minimum height
+[2026-12-06T02:41:14.632Z] Remove Publisher property Excluded runtimes
+[2026-12-06T02:41:14.748Z] Remove Publisher property Default table view
+[2026-12-06T02:41:14.858Z] Remove Publisher property Document visibility
+[2026-12-06T02:41:14.942Z] Remove Publisher property Presentation media width
+[2026-12-06T02:41:15.076Z] Remove Publisher property Port
+[2026-12-06T02:41:15.166Z] Remove Publisher property Contents block image position
+[2026-12-06T02:41:15.255Z] Remove Publisher property Page break before
+[2026-12-06T02:41:15.397Z] Remove Publisher property Block background
+[2026-12-06T02:41:15.508Z] Remove Publisher property Horizontal placement
+[2026-12-06T02:41:15.653Z] Remove Publisher property Edition
+[2026-12-06T02:41:15.738Z] Remove Publisher property Advance interval (ms)
+[2026-12-06T02:41:15.870Z] Remove Publisher property Chapter-start slide layout
+[2026-12-06T02:41:15.975Z] Remove Publisher property Diagram viewport padding
+[2026-12-06T02:41:16.103Z] Remove Publisher property Code highlighted lines
+[2026-12-06T02:41:16.223Z] Remove Publisher property Document tone
+[2026-12-06T02:41:16.361Z] Remove Publisher property Additional theme tokens
+[2026-12-06T02:41:16.460Z] Remove Publisher property Figure across document columns
+[2026-12-06T02:41:16.583Z] Remove Publisher property Advance mode
+[2026-12-06T02:41:16.714Z] Remove Publisher property Theme ID
+[2026-12-06T02:41:16.827Z] Remove Publisher property Default block tone
+[2026-12-06T02:41:16.940Z] Remove Publisher property Padding bottom
+[2026-12-06T02:41:17.080Z] Remove Publisher property Sources on each slide
+[2026-12-06T02:41:17.197Z] Remove Publisher property Issued year
+[2026-12-06T02:41:17.314Z] Remove Publisher property Document layout
+[2026-12-06T02:41:17.441Z] Remove Publisher property Default block layout
+[2026-12-06T02:41:17.520Z] Remove Publisher property Family name
+[2026-12-06T02:41:17.585Z] Remove Publisher property Theme danger color
+[2026-12-06T02:41:17.647Z] Remove Publisher property Asset mode
+[2026-12-06T02:41:17.723Z] Remove Publisher property Highlight chapter in overview
+[2026-12-06T02:41:17.791Z] Remove Publisher property DOI
+[2026-12-06T02:41:17.854Z] Remove Publisher property Theme background color
+[2026-12-06T02:41:17.941Z] Remove Publisher property Table width
+[2026-12-06T02:41:18.035Z] Remove Publisher property Translated title
+[2026-12-06T02:41:18.116Z] Remove Publisher property Diagram maximum zoom
+[2026-12-06T02:41:18.237Z] Remove Publisher property Slide type
+[2026-12-06T02:41:18.302Z] Remove Publisher property Theme warning color
+[2026-12-06T02:41:18.394Z] Remove Publisher property Legacy column weight
+[2026-12-06T02:41:18.488Z] Remove Publisher property Theme spacing unit
+[2026-12-06T02:41:18.545Z] Remove Publisher property Table image column width
+[2026-12-06T02:41:18.608Z] Remove Publisher property Code maximum height
+[2026-12-06T02:41:18.709Z] Remove Publisher property Reveal diagram layers
+[2026-12-06T02:41:18.805Z] Remove Publisher property Kind
+[2026-12-06T02:41:18.860Z] Remove Publisher property Stack position (%)
+[2026-12-06T02:41:18.958Z] Remove Publisher property Table structure
+[2026-12-06T02:41:19.017Z] Remove Publisher property logseq_publisher_presentation_contents_roadmap_heading
+[2026-12-06T02:41:19.082Z] Remove Publisher property Margin bottom
+[2026-12-06T02:41:19.179Z] Remove Publisher property Shared row tracks
+[2026-12-06T02:41:19.272Z] Remove Publisher property Outer spacing
+[2026-12-06T02:41:19.364Z] Remove Publisher property Table image position
+[2026-12-06T02:41:19.422Z] Remove Publisher property Column break before
+[2026-12-06T02:41:19.513Z] Remove Publisher property logseq_publisher_description
+[2026-12-06T02:41:19.575Z] Remove Publisher property Issued day
+[2026-12-06T02:41:19.640Z] Remove Publisher property Source list scope
+[2026-12-06T02:41:19.691Z] Remove Publisher property Code line numbers
+[2026-12-06T02:41:19.777Z] Remove Publisher property Issued month
+[2026-12-06T02:41:19.887Z] Remove Publisher property Theme accent color
+[2026-12-06T02:41:19.962Z] Remove Publisher property Table density
+[2026-12-06T02:41:20.024Z] Remove Publisher property Presentation tone
+[2026-12-06T02:41:20.118Z] Remove Publisher property Show contents
+[2026-12-06T02:41:20.191Z] Remove Publisher property Block type
+[2026-12-06T02:41:20.277Z] Remove Publisher property Presentation media autoscale
+[2026-12-06T02:41:20.377Z] Remove Publisher property Media blend mode
+[2026-12-06T02:41:20.471Z] Remove Publisher property Document code breaks
+[2026-12-06T02:41:20.559Z] Remove Publisher property Custom date
+[2026-12-06T02:41:20.618Z] Remove Publisher property Bibliography enabled
+[2026-12-06T02:41:20.690Z] Remove Publisher property Padding top
+[2026-12-06T02:41:20.783Z] Remove Publisher property Background opacity
+[2026-12-06T02:41:20.841Z] Remove Publisher property Visibility
+[2026-12-06T02:41:20.943Z] Remove Publisher property Media shadow
+[2026-12-06T02:41:21.035Z] Remove Publisher property Figure reference label
+[2026-12-06T02:41:21.120Z] Remove Publisher property Background media opacity
+[2026-12-06T02:41:21.178Z] Remove Publisher property Include in contents
+[2026-12-06T02:41:21.245Z] Remove Publisher property Plugins
+[2026-12-06T02:41:21.304Z] Remove Publisher property Component ID
+[2026-12-06T02:41:21.361Z] Remove Publisher property Roadmap heading
+[2026-12-06T02:41:21.460Z] Remove Publisher property Media alignment
+[2026-12-06T02:41:21.571Z] Remove Publisher property Document row tracks
+[2026-12-06T02:41:21.676Z] Remove Publisher property URL
+[2026-12-06T02:41:21.756Z] Remove Publisher property Title slide style
+[2026-12-06T02:41:21.835Z] Remove Publisher property Presentation media height
+[2026-12-06T02:41:21.920Z] Remove Publisher property Shared placement
+[2026-12-06T02:41:22.003Z] Remove Publisher property Media width
+[2026-12-06T02:41:22.089Z] Remove Publisher property Chapter-start slide highlight
+[2026-12-06T02:41:22.153Z] Remove Publisher property Shared layout
+[2026-12-06T02:41:22.240Z] Remove Publisher property Padding right
+[2026-12-06T02:41:22.324Z] Remove Publisher property Layout
+[2026-12-06T02:41:22.416Z] Remove Publisher property Additional plugins
+[2026-12-06T02:41:22.498Z] Remove Publisher property Media border
+[2026-12-06T02:41:22.589Z] Remove Publisher property Issue
+[2026-12-06T02:41:22.643Z] Remove Publisher property Presentation contents layout
+[2026-12-06T02:41:22.704Z] Remove Publisher property Accessed date
+[2026-12-06T02:41:22.810Z] Remove Publisher property Chapter contents outputs
+[2026-12-06T02:41:22.893Z] Remove Publisher property Document column tracks
+[2026-12-06T02:41:22.978Z] Remove Publisher property Combine body rows
+[2026-12-06T02:41:23.028Z] Remove Publisher property App ID
+[2026-12-06T02:41:23.093Z] Remove Publisher property Contents block presentation depth
+[2026-12-06T02:41:23.172Z] Remove Publisher property Soft table labels
+[2026-12-06T02:41:23.232Z] Remove Publisher property Reveal effect
+[2026-12-06T02:41:23.332Z] Remove Publisher property Auto-Animate
+[2026-12-06T02:41:23.401Z] Remove Publisher property layout gap
+[2026-12-06T02:41:23.485Z] Remove Publisher property Custom media shadow
+[2026-12-06T02:41:23.567Z] Remove Publisher property Bare slide
+[2026-12-06T02:41:23.619Z] Remove Publisher property logseq_publisher_icon
+[2026-12-06T02:41:23.676Z] Remove Publisher property Organization name
+[2026-12-06T02:41:23.756Z] Remove Publisher property Source type
+[2026-12-06T02:41:23.816Z] Remove Publisher property Source URL
+[2026-12-06T02:41:23.864Z] Remove Publisher property Subtitle
+[2026-12-06T02:41:23.927Z] Remove Publisher property Theme info color
+[2026-12-06T02:41:24.010Z] Remove Publisher property Presentation font scale
+[2026-12-06T02:41:24.107Z] Remove Publisher property Hide decoration
+[2026-12-06T02:41:24.156Z] Remove Publisher property Document media size
+[2026-12-06T02:41:24.238Z] Remove Publisher property Runtimes
+[2026-12-06T02:41:24.295Z] Remove Publisher property Code width
+[2026-12-06T02:41:24.385Z] Remove Publisher property Original title
+[2026-12-06T02:41:24.442Z] Remove Publisher property Excluded plugins
+[2026-12-06T02:41:24.515Z] Remove Publisher property Chapter contents heading
+[2026-12-06T02:41:24.579Z] Remove Publisher property Presentation media preferred height
+[2026-12-06T02:41:24.656Z] Remove Publisher property Expand content height
+[2026-12-06T02:41:24.711Z] Remove Publisher property Publisher
+[2026-12-06T02:41:24.771Z] Remove Publisher property Presentation contents
+[2026-12-06T02:41:24.844Z] Remove Publisher property track ratio
+[2026-12-06T02:41:24.922Z] Remove Publisher property Floating position
+[2026-12-06T02:41:25.002Z] Remove Publisher property Document columns
+[2026-12-06T02:41:25.127Z] Remove Publisher property Default slide layout
+[2026-12-06T02:41:25.208Z] Remove Publisher property Tone
+[2026-12-06T02:41:25.297Z] Remove Publisher property Document track ratio
+[2026-12-06T02:41:25.397Z] Remove Publisher property Table spacing
+[2026-12-06T02:41:25.463Z] Remove Publisher property Document placement
+[2026-12-06T02:41:25.539Z] Remove Publisher property Margin top
+[2026-12-06T02:41:25.616Z] Remove Publisher property Theme important color
+[2026-12-06T02:41:25.665Z] Remove Publisher property Contents scope
+[2026-12-06T02:41:25.720Z] Remove Publisher property Date label
+[2026-12-06T02:41:25.794Z] Remove Publisher property Inner spacing
+[2026-12-06T02:41:25.871Z] Remove Publisher property Bibliography style
+[2026-12-06T02:41:25.926Z] Remove Publisher property Structure
+[2026-12-06T02:41:25.983Z] Remove Publisher property Contributor role
+[2026-12-06T02:41:26.063Z] Remove Publisher property Media height
+[2026-12-06T02:41:26.142Z] Remove Publisher property Diagram viewport
+[2026-12-06T02:41:26.212Z] Remove Publisher property Presentation contents highlight
+[2026-12-06T02:41:26.259Z] Remove Publisher property Reveal step
+[2026-12-06T02:41:26.329Z] Remove Publisher property Slide background
+[2026-12-06T02:41:26.380Z] Remove Publisher tag lp.Source.Contributor
+[2026-12-06T02:41:26.419Z] Remove Publisher tag lp.Source
+[2026-12-06T02:41:26.452Z] Remove Publisher tag lp.Block.Background
+[2026-12-06T02:41:26.480Z] Remove Publisher tag lp.Slide.Background
+[2026-12-06T02:41:26.515Z] Remove Publisher tag lp.Block.Bibliography
+[2026-12-06T02:41:26.544Z] Remove Publisher tag lp.Block.Contents
+[2026-12-06T02:41:26.573Z] Remove Publisher tag lp.Block.Table
+[2026-12-06T02:41:26.608Z] Remove Publisher tag lp.Block.Group
+[2026-12-06T02:41:26.637Z] Remove Publisher tag lp.DesignProfile
+[2026-12-06T02:41:26.668Z] Remove Publisher tag lp.Configuration
+[2026-12-06T02:41:26.706Z] Remove Publisher tag lp.Block.AppComponent
+[2026-12-06T02:41:26.740Z] Remove Publisher tag lp.Block.BrowserPane
+[2026-12-06T02:41:26.770Z] Remove Publisher tag lp.Block.OutputNote
+[2026-12-06T02:41:26.806Z] Remove Publisher tag lp.Block.Quote
+[2026-12-06T02:41:26.836Z] Remove Publisher tag lp.Block.Exercise
+[2026-12-06T02:41:26.865Z] Remove Publisher tag lp.Block.Question
+[2026-12-06T02:41:26.898Z] Remove Publisher tag lp.Block.Callout
+[2026-12-06T02:41:26.928Z] Remove Publisher tag lp.Block
+[2026-12-06T02:41:26.959Z] Remove Publisher tag lp.Slide
+[2026-12-06T02:41:26.996Z] Remove Publisher tag lp.Chapter
+[2026-12-06T02:41:27.024Z] Remove Publisher tag lp.PublicationGroup
+[2026-12-06T02:41:27.052Z] Remove Publisher tag lp.Publication
+[2026-12-06T02:41:27.086Z] Remove Publisher tag lp.Structure
+[2026-12-06T02:41:27.113Z] Remove Publisher tag lp.Node
+[2026-12-06T02:41:27.168Z] Publisher definitions removed: 24 tag(s), 240 propert(ies), 435 choice(s); Publisher tags and values removed from 4 migrated node(s). Lecturer data was not changed.
+[2026-12-06T02:41:27.340Z] Start-value tracking ready: 4 existing Lecturer node(s) recorded read-only. New tag changes are tracked; existing empty fields are not backfilled.

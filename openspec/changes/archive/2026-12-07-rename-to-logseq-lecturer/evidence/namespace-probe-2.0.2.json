@@ -1,0 +1,109 @@
+{
+  "choiceWrite": {
+    "ok": true,
+    "value": null
+  },
+  "textWrite": {
+    "ok": true,
+    "value": null
+  },
+  "publisherValue": [
+    [
+      611
+    ]
+  ],
+  "publisherNote": [
+    [
+      {
+        "parent": {
+          "id": 617
+        },
+        "id": 619,
+        "updated-at": 1796492853543,
+        "uuid": "6b144e35-e9f7-4fda-b41a-d3d58540b6f7",
+        "created-at": 1796492853543,
+        "content": "hello",
+        "order": "b2H",
+        "title": "hello",
+        "full-title": "hello",
+        "page": {
+          "id": 204
+        },
+        ":logseq.property/created-from-property": {
+          "id": 618
+        }
+      }
+    ]
+  ],
+  "foreignRead": {
+    "ok": true,
+    "value": [
+      [
+        617,
+        611
+      ]
+    ]
+  },
+  "foreignTagRead": {
+    "ok": true,
+    "value": [
+      [
+        1
+      ]
+    ]
+  },
+  "foreignNoteRead": {
+    "ok": true,
+    "value": [
+      [
+        617,
+        {
+          "title": "hello"
+        }
+      ]
+    ]
+  },
+  "foreignPropertyBefore": [
+    [
+      609
+    ]
+  ],
+  "ownUpsert": {
+    "ok": true,
+    "value": ":plugin.property.logseq-lecturer/logseq_lecturer_probe_text"
+  },
+  "writeMsPer20": 2062,
+  "ownTagCreate": {
+    "ok": true,
+    "value": ":plugin.class.logseq-lecturer/llProbeSlide"
+  },
+  "addOwnTagToForeignTaggedBlock": {
+    "ok": true,
+    "value": null
+  },
+  "foreignRemoveBlockProperty": {
+    "ok": true,
+    "value": null
+  },
+  "afterForeignRemoveBlockProperty": [],
+  "foreignRemoveBlockTag": {
+    "ok": true,
+    "value": null
+  },
+  "foreignPropertyBeforeRemove": [
+    [
+      609
+    ]
+  ],
+  "foreignRemoveProperty": {
+    "ok": true,
+    "value": null
+  },
+  "foreignPropertyAfter": [],
+  "foreignDeleteTag": {
+    "ok": true,
+    "value": null
+  },
+  "foreignTagAfter": [],
+  "host": "2.0.2"
+}

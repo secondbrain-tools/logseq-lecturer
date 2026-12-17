@@ -1,0 +1,86 @@
+- chapter: What Logseq Lecturer is
+  id: what
+  children:
+    - slide: One outline, two outputs
+      id: what-outputs
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: large }
+      children:
+        - block: You write once
+          id: what-write
+          set: { view: card, tone: info }
+          children:
+            - text: Pages and blocks in Logseq are the outline.
+            - text: Types such as **Chapter** and **Slide** give it structure.
+            - text: One outline becomes slides and a PDF.
+        - diagram: diagrams/pipeline.svg
+          id: fig-pipeline
+          alt: From the Logseq graph through the plugin and the HTTP API to the app, which writes slides and a PDF
+          set:
+            figure_caption: The plugin edits the graph. The app reads it and writes both outputs.
+            figure_label: fig-pipeline
+            figure_reference: the pipeline figure
+            presentation_media_size: fit
+            lightbox: true
+
+    - slide: The tour at a glance
+      id: what-roadmap
+      set: { hide_header: true, slide_layout: columns }
+      children:
+        - block:
+          image: images/lectern.png
+          alt: A lectern with open notes
+          set: { visibility: presentation, presentation_media_size: fit }
+        - contents: Twelve chapters
+          id: what-contents
+          set:
+            contents_scope: publication
+            contents_outputs: presentation
+            presentation_contents_mode: roadmap
+            presentation_contents_layout: side-by-side
+            presentation_contents_depth: 1
+            presentation_contents_highlight: true
+            presentation_contents_roadmap_heading: Twelve chapters
+
+    - slide: Two programs
+      id: what-programs
+      set: { slide_layout: columns, layout_gap: medium }
+      children:
+        - block: The Lecturer plugin
+          id: what-plugin
+          set: { view: card }
+          children:
+            - text: Runs inside Logseq.
+            - text: Adds the types and a **ribbon** with the settings of the selected block.
+            - text: Stores every setting as an ordinary Logseq property.
+        - block: The Logseq Lecturer app
+          id: what-app
+          set: { view: card }
+          children:
+            - text: Runs beside Logseq and reads the graph through the HTTP API.
+            - text: Generates, previews and presents.
+            - text: Has a command line for scripts and servers.
+
+    - slide: What you need
+      id: what-needs
+      children:
+        - block: A Logseq DB graph
+          set: { view: callout, tone: warning }
+          children:
+            - text: Lecturer reads DB graphs of Logseq 2.x. File graphs are not supported.
+        - text: The plugin, loaded in Logseq, and its schema installed through **Setup**.
+        - text: The app, connected to Logseq's HTTP API with an endpoint and a token.
+        - text: FFmpeg, if a Lecture contains video.
+
+    - slide: How this tour is built
+      id: what-tour
+      set: { slide_layout: centered-stack }
+      children:
+        - block: Every Slide uses the feature it explains.
+          set: { view: statement }
+        - text: The outline of this tour is in the repository under `demo/graph`. Read a Slide here, then open the same block in Logseq and look at its ribbon.
+        - output-note: Speaker note. This note is shown in the speaker view of the Presentation and is left out of the PDF.
+          set: { note_outputs: [presentation] }
+        - output-note: "Author's note. This note stays in Logseq and is printed in neither output."
+          set: { note_outputs: [none] }
+        - output-note: Reading note. This paragraph is printed in the PDF only and tells the reader that the Slides exist as a Presentation as well.
+          set: { note_outputs: [document] }

@@ -1,0 +1,18 @@
+id: fixture-explainer
+type: app
+name: Fixture Explainer
+template-mode: augment
+output-root: apps/fixture-explainer
+defaults: {}
+dependencies: []
+components:
+  version: 1
+  entry: app/include.js
+  ids:
+    - step-architecture
+    - step-tokens
+    - step-logits
+inject:
+  html-head:
+    - app/explainer.css
+outputs: [presentation]

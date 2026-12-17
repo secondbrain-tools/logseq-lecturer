@@ -1,0 +1,1 @@
+Current producer projections match source; no files regenerated

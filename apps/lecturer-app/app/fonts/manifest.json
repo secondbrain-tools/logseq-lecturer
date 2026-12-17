@@ -1,0 +1,18 @@
+{
+  "family": [
+    "DejaVu Sans",
+    "DejaVu Sans Mono"
+  ],
+  "provenance": "DejaVu fonts, bundled immutable export inputs; qualified on 2026-11-05",
+  "files": {
+    "DejaVuSans-Bold.ttf": "d1c3ff99f1e1ce1827a33efd4dad81f40babda06bff9e43bd7591c86662a287b",
+    "DejaVuSans-BoldOblique.ttf": "0c6513ec0ec9f1ab20911c1bc504d8147181b4a629617a554a4a1e5092217a98",
+    "DejaVuSans-Oblique.ttf": "407e832b067328af32a4941b1fc96be1affb88a2727cb8a95c752c310018217a",
+    "DejaVuSans.ttf": "690243adfefe0ce154b547db6205794bd30ac4277275179517a90994f4980648",
+    "DejaVuSansMono-Bold.ttf": "f8aa70b5d4210d77624f5b5b5cf094fadf9fd019caf5b528fa5af42fc4ac43a5",
+    "DejaVuSansMono-BoldOblique.ttf": "166f485cb39da15fb04de913e7572a76739ba9580a78ef876f97b593e42fd376",
+    "DejaVuSansMono-Oblique.ttf": "6df35684aa7ed7060354c946464d6e047a957d307c3aef4c7bc87aee9e33d729",
+    "DejaVuSansMono.ttf": "39c29931201f08dd89fdba4129c76288e6baeecf7c94fe4f6a757f2b50718b1b"
+  },
+  "license": "DEJAVU-LICENSE.txt"
+}

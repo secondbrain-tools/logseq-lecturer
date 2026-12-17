@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "change": "add-demo-graph",
+  "evidence": "verification.md",
+  "inputs": [],
+  "requirements": {
+    "status": "pending",
+    "reason": "The new demo-graph spec and the added requirement of interactive-app-components await separate authorization. The scenario 'Generate with fresh settings' is not met as written (verification.md, Current conclusion) and has to be decided before the merge.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "ADR-suite-017 awaits a check of its number, acceptance and publication; the glossary entry 'Demo graph' awaits publication (domain-model-changes.md, Publication mapping).",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "The implementation-map sections, the paragraph in openspec/system-architecture/building-blocks.md, the ADR index link and the catalog entry named in the design's publication mapping await the separately authorized integration.",
+    "files": [],
+    "references": []
+  }
+}

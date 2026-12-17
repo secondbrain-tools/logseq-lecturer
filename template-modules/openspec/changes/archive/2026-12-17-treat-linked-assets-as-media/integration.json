@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "change": "treat-linked-assets-as-media",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "0e5b3beadf437aa93812be1c423f9ba204976ab39b6f06256cb2c787b9986064"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "ec6da29f244dc284511fe3d6dc9777d2fd8ab0e70637ec6b4ad79e35d710e3fe"
+    },
+    {
+      "path": "design.md",
+      "sha256": "e0f31968474d1d727413ae0dd29af74c791d3e50c9632975abfd9c5a80ac1b64"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "c4f7b30a1cc16ec3570b0a651d2382198dff88ba06546ee39abfff2170af60e6"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "91e702a868080c87d47681fe91d06e98a32e7a479868bd91b179c04c6576b0ff"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "78f1639f6e050ce0a47b1a14a474077d0a37581c80e7d3dc54c0f1806e976bb0"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "a66fb7cf70d92ad1362e14b6cf7b5848ce0c9dbe9b6500d6cc7e6abb814ad614"
+    },
+    {
+      "path": "specs/slide-context-formatting/spec.md",
+      "sha256": "c3caca8ed876e06570615dfa786519d9fe1f508e48f1374b6c72b66b07c473db"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "0280ced2a9480861563210671ccb75c59cf102014187dc3e42b5bbe94cfcd038"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "fe7bfcc7742d70cc0135e3d0bd4ae22cb030f1ed3005fba5ea3acc1906dab614"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/slide-context-formatting/spec.md",
+        "target": "openspec/specs/slide-context-formatting/spec.md",
+        "sha256": "158b29f95e1b096977b0f3d5dda318634a87afae573ab9e24357732057b70fe4"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The change has no separate protected companion publication in the approved mapping.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "not-needed",
+    "reason": "The approved mapping requires no additional maintained consumer edit beyond requirement integration.",
+    "files": [],
+    "references": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": "0.9.0",
+  "pluginBuild": "90cb746cae4be4be",
+  "pluginBundleSha256": "f8b4ff5cd8ad07c3657fc138e89984527368c3eed1274d7d2a362dd6e332bf16",
+  "pluginZipSha256": "ffa875d39fe358bea897d61e590bf8f70860199fe1c66079ddebbf2422d2fde8",
+  "publisherWheel": "logseq_publisher-0.9.0-py3-none-any.whl",
+  "publisherWheelSha256": "466ab5384fcefc9b0c233dacb9a86221ee6eadc69461336fb99672a583255aca",
+  "contractManifestSha256": "2a442abb99db7ba9f007539278ba3e82dd5ed76eaa2716e9fa9dee7a8d374c25",
+  "producerSchemaSha256": "655ced371b37a6aa6492f3a5915fb029a11d4d61f98f4c872d4e9c1f90bbc858",
+  "qualificationManifestSha256": "b853efe2b02cd3856e1941f82654b17f6d7caad90f312c26a09590529e11c92a",
+  "qualificationReceipt": "presentation-contents-bd98fe62314ecf06.json",
+  "qualificationReceiptSha256": "bd98fe62314ecf0671a4592a59481535ac54aba8f95d5c7ff40986f56bd85e35",
+  "schemaVersion": 15,
+  "packagedBrowserResourceSha256": {
+    "native.css": "3686b733e41a9a54b486565ee54396f765f45890495ad639a57a6133eee37a6f",
+    "runtime/native-runtime.js": "dfebff778972c99e5316014c890c74d5c7eeff631b94d4bf1d612be055e89ab8"
+  },
+  "checkedBothTargetsInOneGeneration": true
+}

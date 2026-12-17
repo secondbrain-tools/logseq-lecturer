@@ -1,0 +1,5 @@
+
+> logseq-publisher-suite@0.9.0 migration:check
+> python3 scripts/migration_check.py
+
+Import: 3872 files verified, 59 reviewed changes

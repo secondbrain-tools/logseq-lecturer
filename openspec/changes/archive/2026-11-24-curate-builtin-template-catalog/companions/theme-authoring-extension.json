@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "schemaVersion": 12,
+  "baseAuthoringSha256": "98011074e28285452e353e2b44437d171a67433340cf5ad89122bf1b68b94b56",
+  "types": [],
+  "extendFields": [],
+  "fields": [
+    {
+      "key": "theme_id",
+      "apiKey": "logseq_publisher_theme_id",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "composition.theme_id",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "composition.theme_id"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Composition",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "help": "Exact Theme ID in the Publisher catalog. Leave unset to inherit the default.",
+        "glyph": "profile"
+      }
+    }
+  ],
+  "producerProjections": {
+    "authoring-contract.json": "9da5fa94a6949ea56f1df1384e756ccdd13e70341a2a9c091d5e3e4739891f9c",
+    "source-record-contract.json": "9348455a9a2bf3446fb58157458b11809db049204f3c5996706db7acada743b4",
+    "schema-manifest.json": "99a4f1920e0717bb7fe4458b5f50eee0e5c79487ff99b002aba6c1de9655dfb7"
+  }
+}

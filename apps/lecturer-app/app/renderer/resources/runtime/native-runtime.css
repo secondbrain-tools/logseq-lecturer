@@ -1,0 +1,37 @@
+.pub-reveal { font-family:inherit; color:inherit; }
+.pub-reveal .slides { text-align:left; }
+.pub-reveal .slides>section.pub-slide { box-sizing:border-box; margin:0; display:flex!important; flex-direction:column; height:var(--pub-slide-height,720px); width:var(--pub-slide-width,1280px); }
+.pub-reveal .slides>section.pub-bare { padding:0; }
+.pub-reveal .slides>section.pub-expand-height { height:var(--pub-slide-height,720px); overflow:auto; }
+.pub-reveal .slides>section:not(.present) { pointer-events:none; }
+.pub-reveal .pub-overlay { display:grid!important; grid-template-columns:minmax(0,1fr)!important; grid-template-rows:minmax(0,1fr)!important; }
+.pub-reveal .pub-overlay-cell { grid-area:1/1; opacity:0; visibility:hidden; pointer-events:none; transition:opacity var(--pub-overlay-duration,300ms); }
+.pub-reveal .pub-overlay-cell.pub-sequence-current { opacity:1; visibility:visible; pointer-events:auto; }
+.pub-sequence-control { position:absolute; width:0; height:0; overflow:hidden; }
+.pub-reveal pre { width:100%; box-shadow:none; margin:0; }
+.pub-reveal pre code { max-height:none; }
+.pub-reveal .pub-media { max-width:100%; }
+/* Reveal retains nearby slides in the DOM; forced flex must not expose them. */
+.pub-reveal:not(.overview) .slides>section:not(.present) { visibility:hidden; }
+/* Keep the authored layout width while fitting its height below the chrome.
+   Scale from the top-left corner so shrunk content stays aligned with the
+   slide title instead of appearing indented. */
+.pub-reveal .pub-content.pub-fit-content { position:relative; overflow:hidden; }
+.pub-reveal .pub-fit-content>.pub-children { position:absolute; top:0; left:0; width:100%; height:calc(100% / var(--pub-content-scale,1))!important; transform:scale(var(--pub-content-scale,1)); transform-origin:top left; }
+/* Media size: the renderer's and runtime's height is authoritative, so theme
+   caps (Reveal's max-height:95%) must not distort the frame; it stays within its column. */
+.pub-reveal .pub-content [data-pub-media-size] { box-sizing:border-box; max-height:none!important; max-width:100%!important; }
+/* A fitted content area is not scrollable: the runtime fits it within a 2 px
+   tolerance and the content area clips the rest. The flow selector must outrank
+   native.css, whose overflow:auto would show a scrollbar for a trailing margin. */
+.pub-reveal .pub-fit-content>.pub-children>.pub-cell,
+.pub-reveal .pub-slide:not(.pub-expand-height)>.pub-content.pub-fit-content>.pub-children[data-layout=flow] { overflow:visible; }
+
+/* Fit backgrounds to the deck viewport, including Reveal's content margin. */
+.pub-reveal:not(.overview) .slides>section.pub-slide>.pub-slide-background {
+  inset:auto;
+  left:var(--pub-background-left,0px);
+  top:var(--pub-background-top,0px);
+  width:var(--pub-background-width,100%);
+  height:var(--pub-background-height,100%);
+}

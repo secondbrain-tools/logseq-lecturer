@@ -1,0 +1,9 @@
+id: drawio-viewport
+type: plugin
+name: Draw.io Viewport
+output-root: plugin/drawio-viewport
+inject:
+  html-head-raw:
+    - '<script src="./plugin/drawio-viewport/drawio-viewport.js"></script>'
+
+include-paths: [native-provider.json]

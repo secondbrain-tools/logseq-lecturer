@@ -1,0 +1,23 @@
+Checking ribbon-details-ui-smoke
+PASS: pointer/keyboard detail opening, viewport and hit testing under transformed/clipped host; reattachment, drafts, Escape and outside close
+Checking ribbon-layout-ui-smoke
+PASS: header/type/visibility/reset, Publication recovery, spacing drafts/details, artifact validation, task groups, actual widths, dark/forced colors and zoom (compiled SDK fixture)
+Checking ribbon-ui-smoke
+PASS: compiled bundle installs and verifies the current schema in the native SDK fixture
+PASS: display-only recovery changes only unfinished metadata and skips confirmed properties on repeat
+PASS: tab changes cause no database queries or outline invalidation
+PASS: help opens only from labels/icons after two seconds; editor focus and dropdown hover never open help
+PASS: saved fields and tabs are marked, clears remove markers, and light/dark/forced-color themes retain indicators
+PASS: navigation, text drafts, inactive search and explicit preset application
+PASS: mixed content, keyboard, narrow layout, inspector drafts/refresh/search and stale-value guard
+Checking inline-save-ui-smoke
+PASS: changing Layout/Flow and editing again unlocks without waiting for unrelated slide-order reads
+PASS: delayed host acknowledgement is reported, keeps the write lock, never retries, and unlocks when acknowledged
+PASS: rejected writes restore the confirmed selection and unlock the editor
+Checking outline-performance-ui-smoke
+PASS: 60 newly mounted hosts with 15ms simulated query latency {"elapsedMs":194,"queries":1}
+PASS: removed controls restore before another API round trip
+PASS: replacing the virtualized host window mounts the correct controls
+Checking slide-context-ui-smoke
+Table opened: edit
+PASS: dense idle outline without inherited labels or helper rows; exact-block activation in all modes; contextual discovery, keyboard, unset fields, progressive details, native controls, save/read-back, summary, mixed content, narrow themes and stale-move rejection (simulated host)

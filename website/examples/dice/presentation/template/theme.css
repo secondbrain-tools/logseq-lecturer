@@ -1,0 +1,103 @@
+/* Appearance controls. Shared palette defaults live in manifest.yaml's
+   authoring-defaults; a Design profile overrides them for both HTML and PDF. */
+/* Colour roles. They are computed for the document and again for everything that is
+   inverse, because a role derived at the document does not follow a colour that
+   changes on a Slide. Other rules use only these roles. */
+:root, [data-slide-variant="inverse"] {
+    --suite-accent: var(--pub-accent);
+    --suite-background: var(--pub-background);
+    --suite-text: var(--pub-text);
+    --suite-muted: color-mix(in srgb, var(--suite-text) 70%, var(--suite-background));
+    --suite-surface: color-mix(in srgb, var(--suite-accent) 6%, var(--suite-background));
+    --suite-border: color-mix(in srgb, var(--suite-text) 18%, var(--suite-background));
+    --r-background-color: var(--suite-background);
+    --r-main-color: var(--suite-text);
+    --r-heading-color: var(--suite-text);
+    --r-link-color: var(--suite-accent);
+    --r-link-color-hover: var(--suite-accent);
+    --r-selection-background-color: var(--suite-surface);
+    --r-selection-color: var(--suite-text);
+}
+:root {
+    /* Theme token accent-secondary; the accent while it is unset. */
+    --suite-accent-secondary: var(--pub-token-accent-secondary, var(--suite-accent));
+    --suite-on-accent: #ffffff;
+    --suite-info: #2463ad;
+    --suite-success: #187847;
+    --suite-warning: #966000;
+    --suite-danger: #b02b2b;
+    --suite-important: #7941a2;
+    --suite-tip: #946c00;
+    --suite-question: #007874;
+    --suite-exercise: #5046b9;
+    --suite-solution: #187847;
+    --suite-definition: #2463ad;
+    --suite-example: #007874;
+    --suite-summary: #7941a2;
+    /* The colours of a standard Slide, for the inverse ones and for code. */
+    --suite-standard-background: var(--suite-background);
+    --suite-standard-text: var(--suite-text);
+    --suite-standard-accent: var(--suite-accent);
+    --suite-standard-accent-secondary: var(--suite-accent-secondary);
+    --suite-standard-surface: var(--suite-surface);
+    --suite-standard-border: var(--suite-border);
+    --suite-standard-info: var(--pub-tone-info, var(--suite-info));
+    --suite-standard-success: var(--pub-tone-success, var(--suite-success));
+    --suite-standard-warning: var(--pub-tone-warning, var(--suite-warning));
+    --suite-standard-danger: var(--pub-tone-danger, var(--suite-danger));
+    --suite-standard-important: var(--pub-tone-important, var(--suite-important));
+    --suite-standard-tip: var(--pub-tone-tip, var(--suite-tip));
+    --suite-standard-question: var(--pub-tone-question, var(--suite-question));
+    --suite-standard-exercise: var(--pub-tone-exercise, var(--suite-exercise));
+    --suite-standard-solution: var(--pub-tone-solution, var(--suite-solution));
+    --suite-standard-definition: var(--pub-tone-definition, var(--suite-definition));
+    --suite-standard-example: var(--pub-tone-example, var(--suite-example));
+    --suite-standard-summary: var(--pub-tone-summary, var(--suite-summary));
+    /* Theme tokens inverse-background and inverse-text; the standard colours the other way round while they are unset. */
+    --suite-inverse-background: var(--pub-token-inverse-background, var(--suite-standard-text));
+    --suite-inverse-text: var(--pub-token-inverse-text, var(--suite-standard-background));
+    /* Standard CSS list-style-type values: disc, circle, square, none. */
+    --suite-list-style: disc;
+    --suite-nested-list-style: circle;
+    --suite-list-indent: 1.25em;
+    /* For an optional prefix use e.g. "—" and .5em. */
+    --suite-heading-marker: "";
+    --suite-heading-marker-gap: 0;
+    /* Optional url("cover.jpg"); declare template/cover.jpg in include-paths. */
+    --suite-title-background: none;
+}
+/* An inverse Slide: accents and tones move toward its text colour, so that they stay readable. */
+[data-slide-variant="inverse"] {
+    --pub-background: var(--suite-inverse-background);
+    --pub-text: var(--suite-inverse-text);
+    --pub-accent: var(--pub-token-inverse-accent, color-mix(in srgb, var(--suite-standard-accent) 60%, var(--suite-inverse-text)));
+    --suite-accent-secondary: var(--pub-token-inverse-accent, color-mix(in srgb, var(--suite-standard-accent-secondary) 60%, var(--suite-inverse-text)));
+    --suite-on-accent: var(--suite-inverse-background);
+    --pub-tone-info: color-mix(in srgb, var(--suite-standard-info) 50%, var(--suite-inverse-text));
+    --pub-tone-success: color-mix(in srgb, var(--suite-standard-success) 50%, var(--suite-inverse-text));
+    --pub-tone-warning: color-mix(in srgb, var(--suite-standard-warning) 50%, var(--suite-inverse-text));
+    --pub-tone-danger: color-mix(in srgb, var(--suite-standard-danger) 50%, var(--suite-inverse-text));
+    --pub-tone-important: color-mix(in srgb, var(--suite-standard-important) 50%, var(--suite-inverse-text));
+    --pub-tone-tip: color-mix(in srgb, var(--suite-standard-tip) 50%, var(--suite-inverse-text));
+    --pub-tone-question: color-mix(in srgb, var(--suite-standard-question) 50%, var(--suite-inverse-text));
+    --pub-tone-exercise: color-mix(in srgb, var(--suite-standard-exercise) 50%, var(--suite-inverse-text));
+    --pub-tone-solution: color-mix(in srgb, var(--suite-standard-solution) 50%, var(--suite-inverse-text));
+    --pub-tone-definition: color-mix(in srgb, var(--suite-standard-definition) 50%, var(--suite-inverse-text));
+    --pub-tone-example: color-mix(in srgb, var(--suite-standard-example) 50%, var(--suite-inverse-text));
+    --pub-tone-summary: color-mix(in srgb, var(--suite-standard-summary) 50%, var(--suite-inverse-text));
+    color: var(--suite-text);
+}
+:root {
+    /* Text sizes on the 1600 x 900 canvas. Slide titles keep the author's
+       capitalization; the chapter heading above them is set in capitals. */
+    /* Theme token slide-text-size; the fallback equals its declared default. */
+    --r-main-font-size: var(--pub-token-slide-text-size, 36px);
+    --r-heading-text-transform: none;
+    --suite-title-size: 1.6em;
+    /* ship-fonts-with-themes: the family of titles and headings; body text's family while the token is unset. */
+    --suite-heading-font: var(--pub-token-font-heading, var(--pub-font, var(--r-heading-font)));
+    /* Defaults for the Theme's spacing and radius. They are relative to the text
+       they apply to; a Design profile or Theme value (a later :root rule) wins. */
+    --pub-spacing: .6em;
+    --pub-radius: .4em;
+}

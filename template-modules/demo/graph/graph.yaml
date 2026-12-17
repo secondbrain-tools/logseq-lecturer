@@ -1,0 +1,11 @@
+# The Demo graph: its name in Logseq and the page files in the order of the build.
+# Block identities are derived from the entry ids in this namespace; do not change it.
+name: Lecturer Demo
+namespace: 7a2bc35d-d198-4a6f-8c3b-c28667d88b46
+pages:
+  - profile.yaml
+  - sources.yaml
+  - tour.yaml
+  - handouts.yaml
+  - short-tour.yaml
+  - group.yaml

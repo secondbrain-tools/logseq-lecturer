@@ -1,0 +1,121 @@
+/* The native content boundary inherits the standard-vscode canvas and spacing. */
+body { margin: 0; background: var(--suite-background); color: var(--suite-text); font-family: var(--pub-font,var(--body-font)); }
+slide-deck.suite-default { display: block; width: 100vw; height: 100vh; }
+slide-deck .pub-reveal { font-family: var(--pub-font,var(--r-main-font)); color: var(--suite-text); }
+slide-deck .pub-reveal .slides { left: 50%; top: 50%; transform-origin: 50% 50%; }
+slide-deck .pub-reveal .slides>section.pub-slide { padding: var(--pad-top) var(--pad) var(--pad-bottom); background: var(--suite-background); font-size: var(--r-main-font-size); --pub-base-font-size: var(--r-main-font-size); box-shadow: none; }
+slide-deck .pub-reveal .slides>section.pub-bare { padding: 0; }
+slide-deck .pub-reveal .slides>section.pub-expand-height { top: calc(-100% / 38); height: calc(100% + 100% / 38); }
+slide-deck .pub-reveal .pub-slide-title { margin: 0 0 .4em; font-family: var(--suite-heading-font); font-size: var(--suite-title-size); color: var(--suite-text); font-weight: var(--r-heading-font-weight); text-transform: var(--r-heading-text-transform); letter-spacing: -.01em; line-height: 1.15; }
+/* Corner logo: beside the title, centred on its first line. The title wraps before it. Its negative
+   bottom margin equals its height, so it never takes height from the content. */
+slide-deck .suite-title-row { position: relative; z-index: 1; display: flex; flex: 0 0 auto; align-items: flex-start; gap: calc(var(--pad) / 2); --suite-logo-offset: calc((var(--suite-title-size) * 1.15 - var(--logo-corner-height)) / 2); }
+slide-deck .suite-title-row>.pub-slide-title { flex: 1 1 0; min-width: 0; }
+slide-deck .pub-reveal .suite-title-row>.suite-logo { flex: none; width: auto; height: var(--logo-corner-height); max-width: 40%; max-height: none; margin: var(--suite-logo-offset) 0 calc(0px - var(--logo-corner-height) - var(--suite-logo-offset)) auto; object-fit: contain; object-position: right center; }
+slide-deck .pub-slide-header { color: var(--suite-accent); font-family: var(--suite-heading-font); font-size: .58em; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; line-height: 1.2; margin: 0 0 .5em; }
+slide-deck .pub-reveal .slides>section.pub-slide-title-page { background-image: var(--suite-title-background); background-size: cover; background-position: center; }
+slide-deck .pub-reveal .slides>section.pub-slide-title-page:has(>.pub-slide-background) { background-image: none; }
+slide-deck .title-banner { position: absolute; bottom: 12%; left: var(--pad); width: 85%; color: var(--suite-text); }
+slide-deck .title-banner .pub-slide-title { margin: 0 0 .35em; font-size: 2.3em; line-height: 1.08; letter-spacing: -.015em; }
+slide-deck .title-banner .pub-title-content { flex: none; margin: 0 0 .8em; font-size: var(--r-main-font-size); --pub-base-font-size: var(--r-main-font-size); font-family: var(--pub-font,var(--r-main-font)); font-weight: 400; line-height: 1.3; }
+slide-deck .title-banner .pub-title-content>.pub-children,
+slide-deck .title-banner .pub-title-content>.pub-children>.pub-cell { overflow: visible; }
+slide-deck .title-banner .pub-title-content .pub-body p { color: inherit; margin: 0; }
+slide-deck .title-banner .pub-title-metadata { font-size: var(--r-main-font-size); color: var(--suite-muted); }
+slide-deck .title-banner .pub-title-metadata :is(h2,h3) { font-size: 1em; color: inherit; margin: .25em 0; font-variant: normal; text-transform: none; letter-spacing: normal; }
+/* Title Slide: title, then the subtitle in regular weight, then date and author. */
+slide-deck .title-banner .pub-title-metadata .pub-meta-subtitle { margin: 0 0 1em; color: var(--suite-text); font-size: 1.05em; font-weight: 400; line-height: 1.3; }
+slide-deck .title-banner .pub-title-metadata :is(.pub-meta-date,.pub-meta-author) { margin: .15em 0; font-size: .65em; font-weight: 400; letter-spacing: .02em; }
+slide-deck .pub-slide-title-page:not([data-title-style="banner"]) > .title-banner::before { content: ""; display: block; width: 2.2em; height: .16em; margin-bottom: .8em; background: var(--suite-accent-secondary); }
+slide-deck .title-banner :is(h2,h3)::before { content: none; }
+slide-deck .pub-reveal .pub-view-card { padding: .5em .7em; border: 1px solid color-mix(in srgb,var(--suite-accent) 18%,var(--suite-background)); border-radius: var(--pub-radius); background: var(--suite-surface); box-shadow: 0 .05em .25em color-mix(in srgb,var(--suite-text) 8%,transparent); }
+slide-deck .pub-reveal .pub-view-callout { padding: .35em .65em .4em .8em; border: 0; border-left: .2em solid var(--pub-tone,var(--suite-accent)); border-radius: var(--pub-radius); background: color-mix(in srgb,var(--pub-tone,var(--suite-accent)) 9%,var(--suite-background)); }
+slide-deck .pub-view-statement { padding: .15em 0 .15em .7em; border-left: .22em solid var(--pub-tone,var(--suite-accent)); font-size: 1.45em; font-weight: 600; line-height: 1.25; }
+slide-deck .pub-view-hero { padding: .6em; font-size: 1.7em; font-weight: 600; line-height: 1.2; text-align: center; }
+/* Only the marker is visible. The status has a single accessible name.
+   A separate gutter keeps wrapped text and nested markers aligned. */
+slide-deck .pub-status { color:var(--pub-tone); display:block; line-height:1; }
+slide-deck .pub-status>.pub-tone-name { display:none; }
+slide-deck .pub-node:has(>.pub-status) { padding-inline-start:1.35em; }
+slide-deck .pub-reveal .pub-view-card:has(>.pub-status) { padding-inline-start:2.05em; }
+slide-deck .pub-reveal .pub-view-callout:has(>.pub-status) { padding-inline-start:2.15em; }
+slide-deck .pub-view-statement:has(>.pub-status) { padding-inline-start:2.05em; }
+slide-deck .pub-view-hero:has(>.pub-status) { padding-inline-start:1.95em; }
+slide-deck .pub-node>.pub-status { position:absolute; margin-inline-start:-1.35em; margin-top:.16em; }
+slide-deck .pub-node:has(>.pub-body>p:first-child)>.pub-status { margin-top:.44em; }
+slide-deck .pub-status>[aria-hidden="true"] { display:block; width:1em; height:1em; overflow:hidden; color:transparent; background-color:var(--pub-tone); mask:center / contain no-repeat; }
+slide-deck .pub-tone-info>.pub-status>[aria-hidden="true"] { mask-image:url("tabler-icons/info-circle.svg"); }
+slide-deck .pub-tone-success>.pub-status>[aria-hidden="true"] { mask-image:url("tabler-icons/circle-check.svg"); }
+slide-deck .pub-tone-warning>.pub-status>[aria-hidden="true"] { mask-image:url("tabler-icons/alert-triangle.svg"); }
+slide-deck .pub-tone-danger>.pub-status>[aria-hidden="true"] { mask-image:url("tabler-icons/alert-octagon.svg"); }
+slide-deck .pub-tone-important>.pub-status>[aria-hidden="true"] { mask-image:url("tabler-icons/exclamation-circle.svg"); }
+slide-deck .pub-tone-tip>.pub-status>[aria-hidden="true"] { mask-image:url("tabler-icons/bulb.svg"); }
+slide-deck .pub-tone-question>.pub-status>[aria-hidden="true"] { mask-image:url("tabler-icons/help-circle.svg"); }
+slide-deck .pub-tone-exercise>.pub-status>[aria-hidden="true"] { mask-image:url("tabler-icons/pencil.svg"); }
+slide-deck .pub-tone-solution>.pub-status>[aria-hidden="true"] { mask-image:url("tabler-icons/key.svg"); }
+slide-deck .pub-tone-definition>.pub-status>[aria-hidden="true"] { mask-image:url("tabler-icons/book.svg"); }
+slide-deck .pub-tone-example>.pub-status>[aria-hidden="true"] { mask-image:url("tabler-icons/flask.svg"); }
+slide-deck .pub-tone-summary>.pub-status>[aria-hidden="true"] { mask-image:url("tabler-icons/list-check.svg"); }
+/* Distances inside blocks follow the block's text size (the renderer's defaults use rem). */
+slide-deck .pub-reveal .pub-node .pub-body p { margin: .3em 0; }
+slide-deck .pub-reveal .pub-node>.pub-body:not(:empty)+.pub-children:not(:empty) { margin-top: .25em; }
+/* The title of a Card, Callout or Group with children is heavier than its children. */
+slide-deck .pub-reveal .pub-node:is(.pub-view-card,.pub-view-callout,[data-kind="group"])>.pub-body:has(+.pub-children:not(:empty)) { font-weight: 600; }
+/* Captions of pictures and figures are smaller than body text; table captions keep theirs. */
+slide-deck .pub-reveal :is(.pub-image,.pub-native-figure)>figcaption { margin-top: .45em; color: var(--suite-muted); font-size: .62em; line-height: 1.3; }
+slide-deck .pub-sources { font-size: .72em; line-height: 1.35; margin: .6em 0; }
+slide-deck :is(.pub-content,.pub-title-metadata) { position: relative; z-index: 1; }
+/* Code: a tinted surface panel with a full hairline border, matching cards and callouts. */
+slide-deck .reveal pre.pub-code { box-sizing: border-box; width: 100%; margin: .3em 0 .6em; padding: .7em 1em; font-size: .55em; line-height: 1.45; background: var(--suite-surface); border: 1px solid var(--suite-border); border-radius: 6px; box-shadow: none; color: var(--suite-text); }
+slide-deck .reveal pre.pub-code code { padding: 0; background: transparent; color: inherit; overflow: visible; }
+slide-deck .reveal :not(pre)>code { font-size: .85em; padding: .05em .3em; border-radius: .25em; background: var(--suite-surface); border: 1px solid var(--suite-border); }
+/* Code keeps the look of a standard Slide: a highlighting style is made for one background. */
+slide-deck .reveal [data-slide-variant="inverse"] pre.pub-code { background: var(--suite-standard-surface); border-color: var(--suite-standard-border); color: var(--suite-standard-text); }
+/* A formula is an image with black glyphs: on a dark Slide its lightness is inverted and its hue kept. */
+slide-deck [data-slide-scheme="dark"] .pub-math { filter: invert(1) hue-rotate(180deg); }
+/* The banner of an inverse Title Slide is light. */
+slide-deck [data-slide-variant="inverse"][data-slide-scheme="dark"][data-title-style="banner"] > .title-banner .pub-math { filter: none; }
+slide-deck a { color: var(--suite-accent); text-underline-offset: .15em; }
+slide-deck a:focus-visible { outline: 2px solid var(--suite-accent); outline-offset: 3px; }
+slide-deck ::selection { color: var(--suite-text); background: color-mix(in srgb,var(--suite-accent) 22%,var(--suite-background)); }
+/* The footer lies in the frame, outside the scaled canvas, but takes its size and
+   edges from it: layout.js publishes the canvas scale and offsets. The side columns
+   share the free width equally, so the center text is centered in the content area;
+   a long center text shrinks first and ends with an ellipsis. */
+slide-deck .pub-reveal { --suite-footer-scale: var(--suite-canvas-scale, 1); --suite-footer-bottom: calc(var(--suite-canvas-bottom, 0px) + var(--pad-bottom) * var(--suite-footer-scale) / 2); }
+slide-deck .pub-reveal>[data-template-footer] { position: absolute; left: calc(var(--suite-canvas-left, 0px) + var(--pad) * var(--suite-footer-scale)); right: calc(var(--suite-canvas-right, 0px) + var(--pad) * var(--suite-footer-scale)); bottom: var(--suite-footer-bottom); transform: translateY(50%); display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: baseline; column-gap: 2em; font-size: calc(var(--footer-font-size) * var(--suite-footer-scale)); line-height: 1.2; z-index: 1001; pointer-events: none; }
+slide-deck [data-template-footer]>span { white-space: nowrap; min-width: 0; }
+slide-deck [data-template-footer] .left { text-align: start; }
+slide-deck [data-template-footer] .center { text-align: center; overflow: hidden; text-overflow: ellipsis; }
+slide-deck [data-template-footer] .right { text-align: end; font-variant-numeric: tabular-nums; }
+slide-deck .pub-reveal>[data-template-footer][hidden] { display: none; }
+/* The frame shows the Slide's background; this outranks the runtime's white .reveal-viewport. */
+html body.reveal-viewport { background: var(--suite-background); }
+html body.reveal-viewport[data-frame-variant="inverse"] { background: var(--suite-inverse-background); }
+slide-deck a:hover { color: var(--suite-accent); }
+/* Title content grows intrinsically; the runtime fitter is for bounded bodies. */
+slide-deck .title-banner .pub-title-content.pub-fit-content { overflow: visible; }
+slide-deck .title-banner .pub-title-content.pub-fit-content>.pub-children { position: static; height: auto !important; transform: none; flex: none; }
+
+
+slide-deck [data-title-style="banner"] > .title-banner {
+    bottom: 0;
+    left: 0;
+    width: min(80%, 1150px);
+    max-height: 100%;
+    box-sizing: border-box;
+    padding: .9em 1.4em 1em var(--pad);
+    overflow: auto;
+    background: var(--suite-banner-fill, var(--pub-accent));
+    color: var(--suite-banner-text, var(--suite-on-accent));
+}
+slide-deck [data-title-style="banner"] > .title-banner :is(.pub-slide-title, .pub-title-metadata, .pub-meta-subtitle) {
+    color: inherit;
+}
+slide-deck [data-theme-edges] {
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none !important;
+}
+slide-deck [data-theme-edges][hidden] { display: none !important; }

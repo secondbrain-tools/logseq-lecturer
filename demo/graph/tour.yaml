@@ -1,0 +1,41 @@
+# The tour: one outline that becomes a Presentation and a PDF Document.
+page: Logseq Lecturer tour
+id: tour
+type: publication
+set:
+  outputs: [presentation, document]
+  structure: chapters
+  design_profile: "@profile-demo"
+  subtitle: From a Logseq outline to slides and a handout
+  author: The Logseq Lecturer project
+  date_mode: fixed
+  publication_date: "2026-12-12"
+  numbering: decimal
+  chapter_start_mode: roadmap
+  chapter_start_roadmap_heading: Where we are
+  chapter_start_highlight: true
+  document_contents: true
+  document_contents_depth: 2
+  document_heading_numbering: chapters
+  document_language: en
+  bibliography_enabled: true
+  bibliography_style: apa
+  citation_style: author-year
+  slide_bibliography_style: default
+  apps: [lecturer-demo]
+  plugins_remove: [browser-mounter, drawio-viewport]
+  asset_mode: auto
+include:
+  - tour/00-title.yaml
+  - tour/01-what-it-is.yaml
+  - tour/02-set-up.yaml
+  - tour/03-author.yaml
+  - tour/04-layouts.yaml
+  - tour/05-views-tones-text.yaml
+  - tour/06-tables.yaml
+  - tour/07-media-code-math.yaml
+  - tour/08-animation.yaml
+  - tour/09-contents-sources.yaml
+  - tour/10-interactive.yaml
+  - tour/11-generate-present.yaml
+  - tour/12-closing.yaml

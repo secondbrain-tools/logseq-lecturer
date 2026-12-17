@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "change": "count-chapter-start-slide-references",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "d834f7ca4b14ebacc6aa229555b2360ffa773081642f195093f01f054a86870f"
+    },
+    {
+      "path": "architectural-decisions/ADR-suite-007.md",
+      "sha256": "fd9f1c1e6627e3cd44bd2b7fbef4c94797334ca072c48ea987401fedb44f552a"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "bd1de6a3e26491e44d094e7a4e7c38a6e6180e4733308b04e66dbe05f2c704ad"
+    },
+    {
+      "path": "companions/chapter-start-references-e78ef7ae27d133d5.json",
+      "sha256": "e78ef7ae27d133d541e97fdeba9a70061bac5a8ea0262f76d2fda11fb47d592f"
+    },
+    {
+      "path": "companions/contracts.md",
+      "sha256": "c7a7a50c1a9403c54e214f779e65d9b3ddf3e2d7278657342a76ce99626af5da"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "1e0ef7ab70146ce865baa37c8dbb22d0788eea2e20552f127b61fe8298516f3b"
+    },
+    {
+      "path": "companions/model-and-glossary.md",
+      "sha256": "1f5ca5cd63bee9070d6f42607ad93cb5ca4e609ed0a80a6e0fe5ad7f9356754e"
+    },
+    {
+      "path": "companions/qualification.md",
+      "sha256": "109f21cf456a2998968a6ee0ed92dc9762239836431e35fe0496ce4399f0d5d9"
+    },
+    {
+      "path": "design.md",
+      "sha256": "c1437566252c409e3a49edac53241d51fcc9af6d99ce52cc8a002c73899be507"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "8b4cab50e9ec51a407f63312273ec4c4048eb6e500f7541c197a4cfc1194464b"
+    },
+    {
+      "path": "evidence/candidate-inputs.json",
+      "sha256": "8ff8c88b65bbf933a4de312d6b7fb25d331b5ff1a6bbcce8830f9a89edb3990d"
+    },
+    {
+      "path": "evidence/native-fixture.json",
+      "sha256": "2dfc19b0590dbeef09a9e87fed3dabe9039a851e17e482d156bcf9e8a667f0f4"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "26daee0211d12552ff78019b52ffc619ea9a4d66d04c442c338a1314d695589e"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "a3f061032f3d418b7912a7102877f58ff2d931cc333d71fa155206fcc9f0b1c6"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "3ac0abd3e97f162f95a024ceca9992b9b25bf29ce8f1f1fa09b8ea27510de7e7"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "1393949666fca3ed6bee8be4e5ae3e4ba005b515bd16b69ebb5a6bcfe697ff30"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "afb892ab189c92d04ad874db508c124b66597d61ed0b91fba10b86b5361d23dd"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "044677c6a5a2d4249328030c73eb07ec63a6cc5547f525f737f65c4757f50e5b"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Both deltas were merged and checked against the maintained requirement bodies and scenarios.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "dec42ba0627412cf9fbbcf4e2ef8f2303a134513cf4c7d35912aa192483e546b"
+      },
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "ea1cdd734a9713a7705db31b2386d616a746c1c908a5e8c88b49c568a54afe0a"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Published the reference definition, decision and ownership bindings, and verified the qualification files already adopted with Presentation roadmap.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "domain-model-changes.md",
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "b19bae99e983f93c05750048de63e7d298c6cd308060b472660ea5e9488a32fc"
+      },
+      {
+        "action": "publish",
+        "source": "architectural-decisions/ADR-suite-007.md",
+        "target": "openspec/specs/suite-foundation/architecture/ADR-suite-007.md",
+        "sha256": "c9fc027f471a061520abc58d9397cb121f7b4da2c655b72da9102c9d48a08c24"
+      },
+      {
+        "action": "publish",
+        "source": "companions/model-and-glossary.md",
+        "target": "openspec/specs/suite-foundation/architecture/ADR-suite-005.md",
+        "sha256": "c2f167c9678e263cd29ff6c2bcca699aee62554174910b3f9c074b2c6cd34870"
+      },
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "71bae356374f0b1969492bfa4794f210d6099de74dfaf81e883bf118ea27952a"
+      },
+      {
+        "action": "publish",
+        "source": "companions/contracts.md",
+        "target": "contracts/README.md",
+        "sha256": "e0b84c1dbc6dee36ef184ccf484c4b19ad4c209a970ccb1d3a9fbd1bce7080cf"
+      },
+      {
+        "action": "reuse",
+        "source": null,
+        "target": "apps/publisher/app/qualifications/manifest.json",
+        "sha256": "53740e090fe27ceec44c3910f42eb75ad1539eadbdefea14f1cee9cbc7168a06"
+      },
+      {
+        "action": "reuse",
+        "source": null,
+        "target": "apps/publisher/app/qualifications/chapter-start-references-e78ef7ae27d133d5.json",
+        "sha256": "e78ef7ae27d133d541e97fdeba9a70061bac5a8ea0262f76d2fda11fb47d592f"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reconciled the glossary, decision navigation, developer documentation, ownership catalog and migration ledger. Reviewed the maintained user guidance and verified paired package identity.",
+    "files": [
+      {
+        "path": "README.md",
+        "sha256": "23dcc415eeb96f95c3c628a085e246de6c5ac9f9c013db458f9a64b752b922d5"
+      },
+      {
+        "path": "docs/migration/current-qualification/candidate.json",
+        "sha256": "7f5f5c09298956f123cabfe49fc94c51272770121fe4ebe1f8cb83e448afa780"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "2a97cc15c26b261536d7b45b0d3386f4806b5ddbb65ac824f99121fb22c9e120"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "bd875867201b5cf997609ece33ccfa742911ebf63da3ecbdab6f24ce71dd0eed"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "0a755dd59344e832eafa91d165ed7b6bf918ab644e03f30ff020f6d05781d122"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "cd5ce69bb1caa3270bfdf6ac90a992bec6e1e5e6ec32e7c7953835cfd188a9fe"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "561d90bc9181ec6959b6c026fbac96f5ae881ae694a2fa17cc487087d1b09e3e"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "5c216bda45055d10f8a6eaa2a2d6e294f9b38b9c76f4abe8ff9c9cb3afab92cd"
+      },
+      {
+        "path": "user-doc/presentation-contents.md",
+        "sha256": "ca8a1ce2ec1d622b76e1fe83f9b28ae577598e994270fd23099bbdf0353dd652"
+      },
+      {
+        "path": "user-doc/SUMMARY.md",
+        "sha256": "217da18236a9f87a9a1dc12b3645b637d343d2afe95bd141464b2dbaaf8a3cd5"
+      },
+      {
+        "path": "scripts/slide-reference-impact-paths.json",
+        "sha256": "3008cc59c2ce438263dc05322b53c4d3afe31bb769a523093edc2c0afab2755d"
+      },
+      {
+        "path": "contracts/slide-reference-vectors.json",
+        "sha256": "2ed318990d4b3d7a2680523f55b5590a4b16a963d0344b3c7e25cb26ba0fbe1a"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "1e655675ab4620541060ee4a435d31ab4010e34748ccbd522c3cbd98da1cb10d"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-007.md",
+        "sha256": "9b894aed6d4480eff9ff08bf6890d78fa3393b888d9b12c0ff75bf93dce97a98"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/spec.md",
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "openspec/specs/authoring-ribbons/spec.md",
+      "openspec/specs/presentation-contents/spec.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-007.md"
+    ]
+  }
+}

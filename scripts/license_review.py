@@ -1,0 +1,60 @@
+"""Pure comparison of observed dependency fingerprints and recorded decisions."""
+
+from collections import Counter
+
+PRODUCTS = {"wheel", "sdist", "plugin", "appimage", "export"}
+OTHER = {"test", "build", "host", "optional"}
+FIELDS = (
+    "name",
+    "version",
+    "url",
+    "license",
+    "notices",
+    "changes",
+    "obligations",
+    "compatibility",
+    "reviewer",
+    "evidence",
+)
+UNKNOWN = {"unknown", "none", "pending", "noassertion", "tbd", "unreviewed"}
+
+
+def review_dependencies(observed, records, previous=()):
+    """Return all discrepancies, including stale entries. Never rewrite a review."""
+    errors = []
+    covered = Counter()
+    prior = {r["name"]: r for r in previous}
+    for row in records:
+        name = row["name"]
+        scope = set(row["scope"])
+        label = f"{name} ({', '.join(sorted(scope))})"
+        if not scope or scope - PRODUCTS - OTHER or not row["inputs"]:
+            errors.append(f"{label}: provide valid scope and exact inputs")
+        if scope & PRODUCTS:
+            for field in FIELDS:
+                value = row.get(field)
+                if (
+                    not value
+                    or not str(value).strip()
+                    or str(value).strip().lower() in UNKNOWN
+                ):
+                    errors.append(f"{label}: supply reviewed {field}")
+            if row.get("compatibility") != "compatible":
+                errors.append(f"{label}: resolve grant compatibility")
+            if not row.get("url", "").startswith("https://"):
+                errors.append(f"{label}: provide HTTPS project URL")
+        old = prior.get(name)
+        if old and old != row and row.get("evidence") == old.get("evidence"):
+            errors.append(f"{label}: update review evidence for changed use")
+        for path, digest in row["inputs"].items():
+            covered[path] += 1
+            if path not in observed:
+                errors.append(f"{label}: remove stale input {path}")
+            elif observed[path] != digest:
+                errors.append(f"{label}: review changed bytes or linkage at {path}")
+    for path in sorted(observed.keys() - covered.keys()):
+        errors.append(f"{path}: classify new dependency and provide review evidence")
+    for name, count in Counter(r["name"] for r in records).items():
+        if count > 1:
+            errors.append(f"{name}: disambiguate duplicate component identities")
+    return errors

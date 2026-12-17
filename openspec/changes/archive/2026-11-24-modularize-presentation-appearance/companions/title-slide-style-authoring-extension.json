@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "schemaVersion": 12,
+  "baseAuthoringSha256": "98011074e28285452e353e2b44437d171a67433340cf5ad89122bf1b68b94b56",
+  "types": [],
+  "extendFields": [],
+  "fields": [
+    {
+      "key": "title_slide_style",
+      "apiKey": "logseq_publisher_title_slide_style",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "appearance.titleSlideStyle",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "appearance.titleSlideStyle"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "plain",
+          "uuid": "9f66e21e-23d9-5ccd-be9c-6531f0dd01f5",
+          "label": "Plain",
+          "help": "Plain — Choose how the title is arranged. Clear the value to inherit the applicable style.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "banner",
+          "uuid": "db209d08-72cb-5c94-bcd2-f0c47e71a1da",
+          "label": "Banner",
+          "help": "Banner — Choose how the title is arranged. Clear the value to inherit the applicable style.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Appearance",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "help": "Choose how the title is arranged. Clear the value to inherit the applicable style.",
+        "glyph": "slide"
+      }
+    }
+  ],
+  "producerProjections": {
+    "schema-manifest.json": "42605403024a92674025ef3996afc6b4ff09be6070f8514fae2b0ae0462aef24",
+    "authoring-contract.json": "7cf66075bfa533146296490a8a18fff0a4cbf40c8ea0616447a515dcdb54634c",
+    "source-record-contract.json": "9348455a9a2bf3446fb58157458b11809db049204f3c5996706db7acada743b4"
+  }
+}

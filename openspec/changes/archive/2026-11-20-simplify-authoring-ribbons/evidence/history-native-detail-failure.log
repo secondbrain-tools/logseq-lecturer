@@ -1,0 +1,38 @@
+
+> publisher-extension-native-e2e@0.1.0 test
+> playwright test --grep Ribbon|contextual code formatting
+
+
+Running 2 tests using 1 worker
+
+(node:372527) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:372527) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 specs/ribbon.spec.mjs:8:1 › Ribbon header and detail edits persist through the native guarded editor (38.5s)
+PASS native contextual write/read-back: 6b0019fc-1844-4454-9eb7-cf0d16724d3b
+PASS native contextual write/read-back: 6b0019fc-0c65-40b4-9c53-6ab26f2fcc2e
+  ✘  2 specs/slide-context-formatting.spec.mjs:13:1 › contextual code formatting saves untagged direct and nested Slide content in the native host (59.7s)
+
+
+  1) specs/slide-context-formatting.spec.mjs:13:1 › contextual code formatting saves untagged direct and nested Slide content in the native host 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('.ls-block[blockid="6b001a04-131f-4159-9de3-0acb422ac2ee"]').first().locator(':scope > .lp-outline-controls').getByRole('button', { name: 'Finish editing', exact: true })[22m
+
+
+      66 |   }
+      67 |   await expect(tableControls).toHaveCount(1);
+    > 68 |   await tableControls.getByRole('button',{name:'Finish editing',exact:true}).click();
+         |                                                                              ^
+      69 |   // Graph path isolation was checked by readyHost before these fixture writes.
+      70 |   const assets=path.join(ready.graph.path,'assets');await fs.mkdir(assets,{recursive:true});
+      71 |   await fs.writeFile(path.join(assets,'context-image.svg'),'<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40"><rect width="80" height="40" fill="#345678"/></svg>');
+        at withHost.name (/home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/e2e/specs/slide-context-formatting.spec.mjs:68:78)
+        at withHost (/home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/e2e/runtime.mjs:226:12)
+        at /home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/e2e/specs/slide-context-formatting.spec.mjs:14:2
+
+  1 failed
+    specs/slide-context-formatting.spec.mjs:13:1 › contextual code formatting saves untagged direct and nested Slide content in the native host 
+  1 passed (1.7m)

@@ -1,0 +1,50 @@
+# Chapter 12: what to take away, and the sources of the whole tour.
+- chapter: Closing
+  id: closing
+  set: { chapter_start_mode: "off", chapter_heading: hide, numbering: inherit }
+  children:
+    - slide: The PDF of this tour
+      id: closing-pdf
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - block: What the PDF keeps
+          set: { view: card, tone: success }
+          children:
+            - text: Chapters as headings and Slides as sections.
+            - text: Text, tables, pictures, diagrams, code and formulas.
+            - text: Columns, split layouts, views and tones.
+            - text: Captions, references and the bibliography.
+        - block: What the PDF replaces
+          set: { view: card, tone: warning }
+          children:
+            - text: A video becomes one frame.
+            - text: Reveal steps and sequences are printed in full.
+            - text: An App Component is replaced by its children.
+            - text: Rows, stacks and Slide backgrounds are for the Presentation.
+
+    - slide: Where to read on
+      id: closing-next
+      children:
+        - table: Next steps
+          set: { table_orientation: rows, view: table-step, table_label_width: wide }
+          children:
+            - group: Open this graph
+              children:
+                - text: "Run `npm run demo:open` and look at the blocks behind the Slides."
+            - group: Read the user guide
+              children:
+                - text: "The folder `user-doc` of the repository explains every setting."
+            - group: Print the cheat sheet
+              children:
+                - text: The Lecture **Cheat sheet** of this graph is a PDF with two text columns.
+
+    - slide: Sources of this tour
+      id: closing-sources
+      children:
+        - bibliography: References
+          id: closing-bibliography
+          set: { bibliography_scope: publication }
+
+    - slide: Thank you
+      id: closing-end
+      set: { slide_type: title, title_slide_style: plain, visibility: presentation }

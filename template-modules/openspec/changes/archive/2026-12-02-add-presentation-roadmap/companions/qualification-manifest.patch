@@ -1,0 +1,10 @@
+--- a/apps/publisher/app/qualifications/manifest.json
++++ b/apps/publisher/app/qualifications/manifest.json
+@@ -1,6 +1,7 @@
+ {
+   "version": 1,
+   "files": {
++    "presentation-contents-a6682ef913655091.json": "a6682ef913655091249463df4aa8bc7e87def5091924d2cf8fadb27ba631a9d7",
+     "large-app-resources-0b88c6c6472c010c.json": "0b88c6c6472c010cc0655c6c35e285753b2fa59dddd8f9aa4b28b0dbe472a24e",
+     "native-app-components-401ebf3ee77277a2.json": "401ebf3ee77277a2fde5ca88ce055b97ae551e3cb2076dba2df71966c826d380",
+     "document-heading-numbering-7b6683d39742e2f8.json": "7b6683d39742e2f86f1e2f5d4bcbf4c525fe2fedf68840cb2c56959ecb0484ce",

@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "change": "add-native-app-components",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "194a2571d02c15314aad6643bf3de55eefc76db24147725da03dfaf3ae7fb041"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "6f61fd5ae45e530e994023b1af327897c87c8d17f8fd771c15e84503ffe811a7"
+    },
+    {
+      "path": "architectural-decisions/ADR-interactive-app-components-001.md",
+      "sha256": "6f064d1927ee618d4da564b790dd0a05f5e2962e763b60851b8d21bd40dd47ab"
+    },
+    {
+      "path": "companions/component-contract.md",
+      "sha256": "1ea6549e227aecfe82c703e405358162e4351c9327e15da1696fd47aa6588851"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "67090d2aaf6ab7e097470a2142f8809158ae2dddf09a0d1bc9372bd3283a801c"
+    },
+    {
+      "path": "design.md",
+      "sha256": "8cb3cc1a6b7545088e29c431bc8626e151b5d86f2effacf6c085099262bf9dec"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "1e0519103376e359e1eb8c4158f5bdfad235828e3bb2c967bd9fabc46fd84c53"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "b97c2caef9558695e8b97b119f71c35cc84603302e3021916dfde2d7724fe8d7"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "d1083788d97e377219e57c72a43ca510440942a30551b5fc459dc5d50df486f2"
+    },
+    {
+      "path": "specs/interactive-app-components/spec.md",
+      "sha256": "12c248e1e76ba4175c86a6b14a735b6426e3bf571b94ae8a1b13e32128d8075c"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "1c0d734d8e1cde19dd6b48f0e4634086ccd03c0933b8ababa9f39ee4ce69022e"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "9223ffa23452de0ce4b4dba37c522a9bbdc75947c02b11e9733a1361d79f75ae"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed the merged requirements against the current baseline and retained the change evidence.",
+    "files": [
+      {
+        "source": "specs/interactive-app-components/spec.md",
+        "target": "openspec/specs/interactive-app-components/spec.md",
+        "sha256": "7403d5b4b7fd078bbb1954a0b97331c11f948cec09e717aa735a28ab6218943b"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Published the scoped map, model, accepted ADR and producer extension. Preserved the frozen base materialization contract and indexed the active browser interface.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "domain-model-changes.md",
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "db1ed3330acbc0a24634ce1e98d11d8192db134b66dddec31d3f5eeda7a1f447"
+      },
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "bbd057993441dfed9dfc33293dab99b2df78bedacefbc86f906c2a6977486d68"
+      },
+      {
+        "action": "publish",
+        "source": "architectural-decisions/ADR-interactive-app-components-001.md",
+        "target": "openspec/specs/interactive-app-components/architecture/ADR-interactive-app-components-001.md",
+        "sha256": "6fda7a07c1517c2ec355578bda68a433f3fffb10ba7c7ffbfcfaba98cd4e6140"
+      },
+      {
+        "action": "publish",
+        "source": "companions/component-contract.md",
+        "target": "apps/publisher/app/contracts/app-component-authoring-extension.json",
+        "sha256": "52b69281990dfa492a2ea8f66bc641c8420eaebc60ebac82b465e4bf78563a73"
+      },
+      {
+        "action": "reuse",
+        "source": null,
+        "target": "apps/publisher/contracts/drafts/capability-materialization-contract.json",
+        "sha256": "f67170121f26194adfa2881e00186baabadd833de0b067c323cf924b9cb111c1"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Verified exact active projections, browser lifecycle, glossary and accepted decision links against the real-app and native editor evidence.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "8497f18ae5d853a62e39a4b2232403ead96048afed4807bfad29264b6bcfafec"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "1b1ba4850b75e845824c7ada339eb6518913047350cfa5126f937827184ae580"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "0a755dd59344e832eafa91d165ed7b6bf918ab644e03f30ff020f6d05781d122"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "b15c9dad04e6e5e1a2870092ca271958e7cbaa6ff74a227be8b1d97b9ddafd1e"
+      },
+      {
+        "path": "openspec/system-architecture/adr-interactive-app-components-001.md",
+        "sha256": "203ed630d7e17237d5a540eec931f018b485ce10d9e5dfd7ba424d008c3a799e"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "c7b4ec5d45692d85984c81d4b9de11c02d88b0378f91217d3c40c516c86fed6b"
+      },
+      {
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": "4097fb04a9eff4cc1e17f6cc752f4dfa4409f99930eb5fcbf6eba6f73e56a20d"
+      },
+      {
+        "path": "contracts/README.md",
+        "sha256": "568bd5f031ac1a4f6e1ac3b25f45f6f056acda6916f0ddba800e7a7644e4ca98"
+      },
+      {
+        "path": "apps/publisher/app/contracts/manifest.json",
+        "sha256": "17f0417422f96ae0dff7f6df56748883ffb3851c726c80c5a19052544877a7f2"
+      },
+      {
+        "path": "apps/publisher/app/contracts/capability-materialization-contract.json",
+        "sha256": "f67170121f26194adfa2881e00186baabadd833de0b067c323cf924b9cb111c1"
+      },
+      {
+        "path": "apps/logseq-plugin/docs/schema-manifest.json",
+        "sha256": "0e4e397eefc63d3f11a2d26b4465a07827fa8a79195b537776ff046737d8fb0b"
+      },
+      {
+        "path": "apps/logseq-plugin/docs/authoring-contract.json",
+        "sha256": "56feda453e3f6f0e33d763eaef2143c1ece54649da78db56de063b7b080fce78"
+      },
+      {
+        "path": "apps/logseq-plugin/docs/source-record-contract.json",
+        "sha256": "126bc460a183767164aa713b4f60792dd57bca91722cc33d83e4b9341b7f8118"
+      },
+      {
+        "path": "apps/publisher/MODULAR_TEMPLATES.md",
+        "sha256": "bea3a16b40748f9445c68e5f158f2bb61d95168a49f6c6a0f272ce25a8b312ea"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "74b6771871c3180ca3c2cbead2676946c794dd2ab2cfee40788e71930c1d3387"
+      }
+    ],
+    "references": [
+      "openspec/specs/interactive-app-components/spec.md",
+      "openspec/specs/interactive-app-components/architecture/ADR-interactive-app-components-001.md",
+      "user-doc/app-components.md",
+      "apps/publisher/app/renderer/composition_static.py"
+    ]
+  }
+}

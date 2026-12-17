@@ -1,0 +1,33 @@
+{
+  "spec": "apps/lecturer-plugin/tests/e2e/specs/transition-publisher-migration.spec.mjs",
+  "run": "2026-12-06, profile migration-15, passed in 27.5 min; fixture and checks of design Apply refinements 13 and 14",
+  "lecturerPluginBuild": "2038b226335baa1b",
+  "publisherCommit": "382d1c1",
+  "host": "2.0.2",
+  "publisherExport": {
+    "directory": "builds/lecturer-extension-test/migrated-course"
+  },
+  "notice": "Publisher data found in 5 nodes.",
+  "review": "The migration will copy:\n\n5 nodes\n5 tag assignments\n7 values\n\nMigrated tags will be titled with \"ll.\", for example \"ll.Slide\".\n\nBack up your graph before you continue.\n\nMigrate now\nCancel",
+  "result": "Completed with zero differences: 5 nodes, 5 tag assignments and 7 values. Publisher data is unchanged.",
+  "coexistence": {
+    "headers": [
+      "lp-outline-controls",
+      "ll-outline-controls",
+      "block-main-container",
+      "ls-block-content-indent",
+      "block-children-container"
+    ],
+    "responsive": true
+  },
+  "lecturerExport": {
+    "directory": "builds/lecturer-extension-test/migrated-course",
+    "settingsAdoption": null
+  },
+  "removalFixture": {
+    "numbersEqualToTheTagId": 2,
+    "tagPageViews": 1,
+    "valueBlocksOnThePropertyPage": 1
+  },
+  "removal": "Publisher definitions removed: 24 tags, 240 fields and 435 choices. Lecturer data was not changed."
+}

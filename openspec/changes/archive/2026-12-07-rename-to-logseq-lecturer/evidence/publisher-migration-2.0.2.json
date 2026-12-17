@@ -1,0 +1,18 @@
+{
+  "spec": "apps/lecturer-plugin/tests/e2e/specs/transition-publisher-migration.spec.mjs",
+  "run": "2026-12-06, profile migration-12, passed in 21.9 min",
+  "lecturerPluginBuild": "a64853591d5771c6",
+  "publisherCommit": "382d1c1",
+  "host": "2.0.2",
+  "publisherExport": {
+    "directory": "builds/lecturer-extension-test/migrated-course"
+  },
+  "notice": "Publisher data found in 4 nodes.",
+  "review": "The migration will copy:\n\n4 nodes\n4 tag assignments\n6 values\n\nMigrated tags will be titled with \"ll.\", for example \"ll.Slide\".\n\nBack up your graph before you continue.\n\nMigrate now\nCancel",
+  "result": "Completed with zero differences: 4 nodes, 4 tag assignments and 6 values. Publisher data is unchanged.",
+  "lecturerExport": {
+    "directory": "builds/lecturer-extension-test/migrated-course",
+    "settingsAdoption": null
+  },
+  "removal": "Publisher definitions removed: 24 tags, 240 fields and 435 choices. Lecturer data was not changed."
+}

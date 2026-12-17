@@ -1,0 +1,6 @@
+{
+  "binding": "0.15.0",
+  "compiler": "version(0, 15, 0)",
+  "ignoreSystemFonts": true,
+  "fontManifestSha256": "8f4caf3569533764bdcc3dd851dd9c097f25faf8c995937ef10b5cd88c7063ab"
+}

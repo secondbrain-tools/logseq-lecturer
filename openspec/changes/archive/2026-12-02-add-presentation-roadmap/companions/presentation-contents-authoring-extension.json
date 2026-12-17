@@ -1,0 +1,868 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98011074e28285452e353e2b44437d171a67433340cf5ad89122bf1b68b94b56",
+  "schemaVersion": 16,
+  "types": [],
+  "fields": [
+    {
+      "key": "chapter_start_mode",
+      "apiKey": "logseq_publisher_chapter_start_mode",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.chapterStart.mode",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapterStart.mode"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "off",
+          "uuid": "f282a678-ca67-573e-ac05-2393e7a27084",
+          "label": "Off",
+          "help": "Off — Choose which lists open a Chapter in the presentation. Use defaults to follow the Publication or Design profile and fall back to the existing chapter overview settings.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "roadmap",
+          "uuid": "8d95d951-1312-5e3a-9ad5-6960c503f959",
+          "label": "Presentation roadmap",
+          "help": "Presentation roadmap — Choose which lists open a Chapter in the presentation. Use defaults to follow the Publication or Design profile and fall back to the existing chapter overview settings.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "chapter-contents",
+          "uuid": "a60dce1a-0927-5048-97e9-b2d23c5d0d96",
+          "label": "Chapter contents",
+          "help": "Chapter contents — Choose which lists open a Chapter in the presentation. Use defaults to follow the Publication or Design profile and fall back to the existing chapter overview settings.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "both",
+          "uuid": "9dd6ef38-7fb8-5475-b334-dceebe07bc51",
+          "label": "Both",
+          "help": "Both — Choose which lists open a Chapter in the presentation. Use defaults to follow the Publication or Design profile and fall back to the existing chapter overview settings.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 30,
+        "inline": true,
+        "help": "Choose which lists open a Chapter in the presentation. Use defaults to follow the Publication or Design profile and fall back to the existing chapter overview settings.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "chapter_start_layout",
+      "apiKey": "logseq_publisher_chapter_start_layout",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.chapterStart.layout",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "chapter_start_mode",
+          "equals": "both"
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "side-by-side"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapterStart.layout"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "side-by-side",
+          "uuid": "62703979-3fe8-5557-a1c2-b72e82de0d80",
+          "label": "Side by side",
+          "help": "Side by side — Arrange the roadmap before Chapter contents. Side by side stacks the lists when space is limited.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "stacked",
+          "uuid": "f6af3162-dc1a-59b0-a6c9-bf6a00ed1737",
+          "label": "Stacked",
+          "help": "Stacked — Arrange the roadmap before Chapter contents. Side by side stacks the lists when space is limited.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 31,
+        "inline": true,
+        "showWhen": {
+          "property": "chapter_start_mode",
+          "equals": "both"
+        },
+        "help": "Arrange the roadmap before Chapter contents. Side by side stacks the lists when space is limited.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "chapter_start_highlight",
+      "apiKey": "logseq_publisher_chapter_start_highlight",
+      "type": "checkbox",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.chapterStart.highlight",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "chapter_start_mode",
+          "oneOf": [
+            "roadmap",
+            "both"
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": true
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapterStart.highlight"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 32,
+        "inline": true,
+        "showWhen": {
+          "any": [
+            {
+              "property": "chapter_start_mode",
+              "equals": "roadmap"
+            },
+            {
+              "property": "chapter_start_mode",
+              "equals": "both"
+            }
+          ]
+        },
+        "help": "Mark the containing Chapter as current in the roadmap. The default is Yes.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "presentation_contents_mode",
+      "apiKey": "logseq_publisher_presentation_contents_mode",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.presentation.mode",
+      "legacy": [],
+      "allowedTypes": [
+        "contents"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.presentation.mode"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "off",
+          "uuid": "c088681f-1c9c-5770-80dd-adbd9d7404cf",
+          "label": "Off",
+          "help": "Off — Choose which lists this block shows in the presentation. Use saved scope to keep the existing list. Chapter contents and Both require a containing Chapter.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "roadmap",
+          "uuid": "f2be8adc-9974-5acc-a278-6f47a03037fa",
+          "label": "Presentation roadmap",
+          "help": "Presentation roadmap — Choose which lists this block shows in the presentation. Use saved scope to keep the existing list. Chapter contents and Both require a containing Chapter.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "chapter-contents",
+          "uuid": "85581022-309a-587a-b839-42d7a4e98eca",
+          "label": "Chapter contents",
+          "help": "Chapter contents — Choose which lists this block shows in the presentation. Use saved scope to keep the existing list. Chapter contents and Both require a containing Chapter.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "both",
+          "uuid": "76ad85de-d75a-5d7c-b461-0068016a5f97",
+          "label": "Both",
+          "help": "Both — Choose which lists this block shows in the presentation. Use saved scope to keep the existing list. Chapter contents and Both require a containing Chapter.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 30,
+        "inline": true,
+        "help": "Choose which lists this block shows in the presentation. Use saved scope to keep the existing list. Chapter contents and Both require a containing Chapter.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "presentation_contents_layout",
+      "apiKey": "logseq_publisher_presentation_contents_layout",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.presentation.layout",
+      "legacy": [],
+      "allowedTypes": [
+        "contents"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "presentation_contents_mode",
+          "equals": "both"
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "side-by-side"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.presentation.layout"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "side-by-side",
+          "uuid": "29011f3d-038d-5ea9-896b-99eb8317489d",
+          "label": "Side by side",
+          "help": "Side by side — Arrange the roadmap before Chapter contents. Side by side stacks the lists when space is limited.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "stacked",
+          "uuid": "90564c0a-0387-5266-87bb-e54e0c5c73d9",
+          "label": "Stacked",
+          "help": "Stacked — Arrange the roadmap before Chapter contents. Side by side stacks the lists when space is limited.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 31,
+        "inline": true,
+        "showWhen": {
+          "property": "presentation_contents_mode",
+          "equals": "both"
+        },
+        "help": "Arrange the roadmap before Chapter contents. Side by side stacks the lists when space is limited.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "presentation_contents_highlight",
+      "apiKey": "logseq_publisher_presentation_contents_highlight",
+      "type": "checkbox",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.presentation.highlight",
+      "legacy": [],
+      "allowedTypes": [
+        "contents"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "presentation_contents_mode",
+          "oneOf": [
+            "roadmap",
+            "both"
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": true
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.presentation.highlight"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 32,
+        "inline": true,
+        "showWhen": {
+          "any": [
+            {
+              "property": "presentation_contents_mode",
+              "equals": "roadmap"
+            },
+            {
+              "property": "presentation_contents_mode",
+              "equals": "both"
+            }
+          ]
+        },
+        "help": "Mark the containing Chapter as current in the roadmap. The default is Yes.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "chapter_start_roadmap_heading",
+      "apiKey": "logseq_publisher_chapter_start_roadmap_heading",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.chapterStart.roadmapHeading",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "chapter_start_roadmap_heading",
+          "exists": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapterStart.roadmapHeading"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 33,
+        "inline": true,
+        "trim": true,
+        "showWhen": {
+          "any": [
+            {
+              "property": "chapter_start_mode",
+              "equals": "roadmap"
+            },
+            {
+              "property": "chapter_start_mode",
+              "equals": "both"
+            },
+            {
+              "property": "chapter_start_mode",
+              "exists": false
+            }
+          ]
+        },
+        "help": "Set the heading above this list. Clear the field to use the applicable default heading.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "chapter_start_chapter_contents_heading",
+      "apiKey": "logseq_publisher_chapter_start_chapter_contents_heading",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.chapterStart.chapterContentsHeading",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "chapter_start_chapter_contents_heading",
+          "exists": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapterStart.chapterContentsHeading"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 34,
+        "inline": true,
+        "trim": true,
+        "showWhen": {
+          "any": [
+            {
+              "property": "chapter_start_mode",
+              "equals": "chapter-contents"
+            },
+            {
+              "property": "chapter_start_mode",
+              "equals": "both"
+            },
+            {
+              "property": "chapter_start_mode",
+              "exists": false
+            }
+          ]
+        },
+        "help": "Set the heading above this list. Clear the field to use the applicable default heading.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "presentation_contents_roadmap_heading",
+      "apiKey": "logseq_publisher_presentation_contents_roadmap_heading",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.presentation.roadmapHeading",
+      "legacy": [],
+      "allowedTypes": [
+        "contents"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "presentation_contents_mode",
+          "oneOf": [
+            "roadmap",
+            "both"
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.presentation.roadmapHeading"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 33,
+        "inline": true,
+        "trim": true,
+        "showWhen": {
+          "any": [
+            {
+              "property": "presentation_contents_mode",
+              "equals": "roadmap"
+            },
+            {
+              "property": "presentation_contents_mode",
+              "equals": "both"
+            }
+          ]
+        },
+        "help": "Set the heading above this list. Clear the field to use the applicable default heading.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "presentation_contents_chapter_contents_heading",
+      "apiKey": "logseq_publisher_presentation_contents_chapter_contents_heading",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.presentation.chapterContentsHeading",
+      "legacy": [],
+      "allowedTypes": [
+        "contents"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "presentation_contents_mode",
+          "oneOf": [
+            "chapter-contents",
+            "both"
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.presentation.chapterContentsHeading"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 34,
+        "inline": true,
+        "trim": true,
+        "showWhen": {
+          "any": [
+            {
+              "property": "presentation_contents_mode",
+              "equals": "chapter-contents"
+            },
+            {
+              "property": "presentation_contents_mode",
+              "equals": "both"
+            }
+          ]
+        },
+        "help": "Set the heading above this list. Clear the field to use the applicable default heading.",
+        "glyph": "structure"
+      }
+    }
+  ],
+  "extendFields": [],
+  "producerProjections": {
+    "schema-manifest.json": "e41de8c7b6eb0f609c02e90a9b730414113a883e2dc99902f6ad6bb19634bdb8",
+    "authoring-contract.json": "875047660281bb7d20db4e863f46e6dc5cdaa6d4f03ef248927c0a430046d7cf",
+    "source-record-contract.json": "6065d3b8d408dbd76ed0af68df1ea69e4ecbb2d736dbfdba53b0d0eed34fc0fa"
+  },
+  "candidateProducerProjections": {
+    "schema-manifest.json": "e41de8c7b6eb0f609c02e90a9b730414113a883e2dc99902f6ad6bb19634bdb8",
+    "authoring-contract.json": "875047660281bb7d20db4e863f46e6dc5cdaa6d4f03ef248927c0a430046d7cf",
+    "source-record-contract.json": "6065d3b8d408dbd76ed0af68df1ea69e4ecbb2d736dbfdba53b0d0eed34fc0fa"
+  }
+}

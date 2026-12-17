@@ -1,0 +1,3 @@
+/* Negative fixture: a stylesheet that loads from the network. */
+@import url("https://fonts.example.org/css?family=Demo");
+.demo { background: url(https://example.org/tile.png); }

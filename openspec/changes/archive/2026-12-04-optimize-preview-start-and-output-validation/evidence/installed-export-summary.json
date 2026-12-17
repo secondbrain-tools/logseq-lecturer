@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "Logseq": "2.0.2",
+  "inputFingerprint": "24ede3d9d44d603e0da31849fb746aef551fef3d428640eac21ff5cd751950a9",
+  "sequence": [
+    "first",
+    "unchanged",
+    "edit"
+  ],
+  "directMs": [
+    23419,
+    3444,
+    7183
+  ],
+  "historyMs": [
+    16339,
+    5114,
+    8542
+  ],
+  "directPublishedBytes": [
+    12961664,
+    0,
+    28478
+  ],
+  "historyPublishedBytes": [
+    14498309,
+    0,
+    1565175
+  ],
+  "currentBuildBytes": 12961716,
+  "retainedGenerationBytes": 3073342
+}

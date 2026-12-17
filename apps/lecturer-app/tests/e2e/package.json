@@ -1,0 +1,23 @@
+{
+  "name": "lecturer-app-native-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Development-only real Logseq DB host and Electron acceptance harness",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "prepare:host": "node cli.mjs prepare",
+    "init": "node cli.mjs init",
+    "start": "node cli.mjs start",
+    "probe": "node cli.mjs probe",
+    "fixtures": "node cli.mjs fixtures",
+    "test": "playwright test",
+    "test:feasibility": "playwright test --config feasibility.config.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "transit-js": "0.8.874"
+  }
+}

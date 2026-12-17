@@ -1,0 +1,65 @@
+/** topic-lane-table
+ *
+ * Usage:
+ * <table class="topic-lane-table is-column-table">
+ * <table class="topic-lane-table is-col-table">
+ * <table class="topic-lane-table is-row-table">
+ * <table class="topic-lane-table is-column-table equal-columns">
+ */
+
+/* Base */
+
+slide-deck .reveal table.topic-lane-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 2rem auto);
+
+    color: var(--suite-text);
+
+    --topic-column-gap: 1.2rem;
+
+    --topic-th-padding: 0 0 0.6rem;
+    --topic-th-font-size: 1.5em;
+    --topic-th-weight: 800;
+
+    --topic-td-padding: 0.85rem 1rem;
+
+    --topic-lane-background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--suite-text) 6%, var(--suite-background)),
+        color-mix(in srgb, var(--suite-text) 6%, var(--suite-background))
+    );
+
+    --topic-lane-radius: 10px;
+    --topic-lane-border-width: 4px;
+}
+
+slide-deck .reveal table.topic-lane-table th,
+slide-deck .reveal table.topic-lane-table td {
+    border: none;
+    background: transparent;
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Header */
+
+slide-deck .reveal table.topic-lane-table th {
+    padding: var(--topic-th-padding);
+
+    font-size: var(--topic-th-font-size);
+    font-weight: var(--topic-th-weight);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    color: var(--suite-accent);
+}
+
+/* Body */
+
+slide-deck .reveal table.topic-lane-table td {
+    padding: var(--topic-td-padding);
+
+    background: var(--topic-lane-background);
+    border-left: var(--topic-lane-border-width) solid var(--suite-accent);
+    border-radius: var(--topic-lane-radius);
+}

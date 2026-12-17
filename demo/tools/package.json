@@ -1,0 +1,22 @@
+{
+  "name": "lecturer-demo-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Development-only tools and tests for the Demo graph and the built-in demonstration App",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "graph": "node build-graph.mjs",
+    "open": "node open.mjs",
+    "generate": "node generate.mjs",
+    "screenshots": "node capture.mjs",
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "status": "draft",
+  "task": "M1-04",
+  "freeze": "M1-07",
+  "identity": {
+    "graph": "durable native logseq.kv/local-graph-uuid, lowercase canonical UUID",
+    "graphKey": "SHA-256 of UTF-8 native-db followed by NUL followed by graph UUID",
+    "publication": "native publication UUID; title, slug and hierarchy are display-only",
+    "root": "Assigned readable Publication location in the artifact store. UUID-based legacy job and history roots remain resolvable.",
+    "generation": "generations/generation-N/ in the readable layout, with UUID-based directory names supported in legacy storage",
+    "generationId": "UUID allocated for a successfully committed immutable Generation in history mode",
+    "currentPointer": "current.json",
+    "manifest": "generation-local manifest.json, hashed by current pointer"
+  },
+  "states": {
+    "fresh": "available target with inputFingerprint matching current target-relevant desired fingerprint",
+    "stale": "available retained target with an older target-relevant input fingerprint",
+    "not-generated": "enabled target without an available committed build",
+    "disabled": "target excluded by committed policy; no current entrypoint or file closure"
+  },
+  "provenance": {
+    "rebuilt": "Rendered by this successful job. History mode records the new Generation identity and direct mode records a scoped delivery token.",
+    "carried-forward": "Retain a verified complete target closure and source snapshot, with freshness determined by the desired fingerprint. A closure imported from direct output into history is bound to the importing Generation for retention.",
+    "none": "no current artifact"
+  },
+  "dependencyClosure": {
+    "inputs": "complete target-relevant native nodes, profiles, source records, reference labels and visibility, schema, contracts, composition, asset bytes and compiler settings by identity and digest",
+    "files": "entrypoint plus every reachable static file/asset/font/script/runtime file, with relative path, digest, byte size and storage strategy",
+    "carry": "Keep matching verified Current build files in direct mode. In history mode materialize the complete retained closure using verified copies or owned immutable cache objects.",
+    "validation": "An entrypoint occurs exactly once in its target closure. Dependency paths are safe, unique within a target and verified against their digests and sizes. An immutable cache link must resolve to an owned object with the declared digest.",
+    "freshness": "compare old inputFingerprint with new desiredTargetFingerprints[target], not timestamps, title or job success"
+  },
+  "jobIdentity": [
+    "jobId",
+    "graphUuid",
+    "publicationUuid",
+    "hostSessionEpoch",
+    "publicationSequence",
+    "basePointerRevision",
+    "snapshotId",
+    "snapshotFingerprint",
+    "configFingerprint",
+    "enabledTargets",
+    "requestedTargets"
+  ],
+  "commit": {
+    "renderSet": "enabledTargets intersect requestedTargets",
+    "required": "all requested enabled targets succeeded, closures and hashes validated, graph/session/job sequence still current, expected basePointerRevision still matches",
+    "publication": "History mode fsyncs the immutable Generation before atomically replacing its pointer and installs the Current build. Direct mode stages all requested closures, installs changed files with rollback protection and atomically records successful completion. Both modes use the Publication job fence.",
+    "failureOrCancellation": "Preserve the previous completed output when requested rendering, compilation or validation fails. A direct installation with an unfinished journal must recover the preceding state before another installation or Preview read. History mode can reconcile a late destination failure from the committed Generation.",
+    "events": "Notify Preview after successful direct completion or an authoritative history commit. Selecting a different mode requires a successfully published result. Reconnect resolves current publication state again. HTML identity changes trigger live navigation.",
+    "metadataOnly": "withdrawal and validated availability/freshness changes may commit without renderer; identical policy/targets/fingerprints are a no-op",
+    "retention": "historical generations, open-preview leases and immutable-cache reference accounting are separate from current availability",
+    "manifestSerialization": "UTF-8 JSON, sorted object keys, no whitespace, ensure_ascii=false, no trailing newline; pointer digest is over those exact bytes"
+  },
+  "actions": {
+    "freshOrStalePresentation": [
+      "Preview",
+      "Open"
+    ],
+    "freshOrStaleDocument": [
+      "Open",
+      "Download"
+    ],
+    "stale": "label freshness and retained build/snapshot provenance; never call it newly rendered",
+    "not-generatedOrDisabled": [],
+    "tombstone": "Both targets disabled. The completed publication withdraws its Current build actions and live Preview shows unavailable.",
+    "history": "explicit pinned generation URLs only; historical existence does not restore current actions"
+  },
+  "transitions": [
+    {
+      "case": "requested and enabled",
+      "result": "rebuild; every rendered target must succeed before any commit"
+    },
+    {
+      "case": "enabled, unrequested, prior build",
+      "result": "carry full closure; fresh only on target input fingerprint equality, otherwise stale"
+    },
+    {
+      "case": "enabled, unrequested, no prior build",
+      "result": "not-generated"
+    },
+    {
+      "case": "explicitly disabled",
+      "result": "disabled; omit current closure and entrypoint"
+    },
+    {
+      "case": "one requested enabled target fails",
+      "result": "preserve complete old manifest and policy, including withdrawals proposed by this failed job"
+    },
+    {
+      "case": "cancelled or superseded",
+      "result": "preserve current manifest and emit no replacement event"
+    },
+    {
+      "case": "no enabled targets",
+      "result": "metadata-only tombstone; no renderer needed"
+    },
+    {
+      "case": "empty requested targets",
+      "result": "does not disable enabled targets; commit validated policy/freshness changes if any, otherwise no-op"
+    }
+  ],
+  "proofBoundary": "Schemas and executable transition examples only; actual atomic filesystem publication/live-shell behavior remain M0-06 and M10 proofs.",
+  "currentBuild": {
+    "requirementsOwner": "openspec/specs/suite-foundation/spec.md#requirement-allocate-readable-output-locations",
+    "location": "<output-dir>/builds/<owned graph and ancestor folders>/<publication folder>. Optional parent folders come from the selected output layout. Ownership metadata and ordinal suffixes allocate stable paths across renames and moves.",
+    "files": "The ordinary files from available verified target closures. The public PDF entrypoint uses the current Publication title and is reported in build.entrypoints.document. Private output metadata records assignment and ownership.",
+    "cliReport": {
+      "scope": "Per Publication in result.publications[] of the logseq-lecturer/cli-v1 envelope of generate --format json (ADR-suite-014).",
+      "build.directory": "Absolute stable publication directory, or the Explicit build location",
+      "build.generationId": "Committed Generation UUID in history mode and JSON null in direct mode",
+      "build.entrypoints": "Map of available targets to absolute paths in the assigned build directory or the Explicit build location"
+    },
+    "incompletePublication": "generate reports the Publication with status incomplete and code BUILD_UPDATE_INCOMPLETE and exits with code 1. Direct recovery restores the last completed state. History mode reconciles a committed Generation into the Current build.",
+    "representation": "Existing Generation manifest, Generation job and pointer schemas remain valid. The direct completion receipt is stored in the separate build state.",
+    "explicitPlacement": {
+      "requirementsOwner": "openspec/specs/suite-foundation/spec.md#requirement-place-a-current-build-in-an-explicit-build-location",
+      "mode": "Direct mode only. Requesting it with generation history is rejected with EXPLICIT_LOCATION_WITH_HISTORY before any write.",
+      "layout": "Flat: the presentation closure with index.html at the top of the directory; the document entrypoint, named from the Publication title, beside it. Private state is kept under .lecturer in the directory.",
+      "ownership": "The directory must be empty or owned by the same Publication identity. A foreign owner, an unowned non-empty directory or a non-directory is refused with BUILD_DESTINATION_CONFLICT and left unchanged.",
+      "update": "Only files recorded as installed by Lecturer are replaced or removed; other files stay. A failed render keeps the previous bytes; an interrupted install is restored by the journal.",
+      "registry": "Not registered in an output directory's location registry and not suffixed."
+    }
+  },
+  "publicationMode": {
+    "setting": "export.keep-generations",
+    "type": "boolean",
+    "default": false,
+    "direct": "Install the completed closure at the assigned Current build path without retaining a Generation.",
+    "history": "Commit an immutable Generation, install the Current build and apply the existing history policy.",
+    "liveSelection": "A completed direct Current build receipt selects the live result for its output scope. When history is successfully installed, the history pointer selects the live result. Retained pins continue resolving through the Generation store.",
+    "receipt": "Current build state records the revision, identity, ownership, installed entrypoints, file digests and target status. Direct mode uses a deliveryToken for scoped Preview and runtime compatibility. A rollback journal records the previous state and affected files until installation completes.",
+    "runtime": "The browser session field generationId carries the Presentation delivery token for direct builds. A carried Presentation can reuse the token across unrelated PDF changes. When imported into history, the importing Generation owns the closure and the preserved token is bound to its verified composition input.",
+    "cliReport": {
+      "scope": "Per-Publication entry of generate --format json (ADR-suite-014).",
+      "outputMode": "direct or history",
+      "generationId": "JSON null in direct mode, committed Generation UUID in history mode",
+      "revision": "Completed build revision in direct mode, pointer revision in history mode",
+      "directory": "Absolute Current build path in direct mode, immutable Generation directory in history mode",
+      "targets": "Available target entrypoints are relative to directory and the direct report omits private delivery identifiers."
+    }
+  },
+  "artifactLocationRegistry": {
+    "path": ".publisher/locations.json",
+    "version": 1,
+    "publications": "Keys combine graph digest and canonical Publication UUID. Values carry graphUuid, owned relative path, legacy and active flags, a sequence counter, and generations mapping canonical UUIDs to distinct positive folder numbers.",
+    "ownership": ".lecturer-owner.json identifies an owned graph, ancestor or Publication directory. Resolve registered paths by identity before loading pointers and manifests.",
+    "activation": "A prepared readable location becomes authoritative only after its complete validated Generation and pointer are durable. Until activation the legacy pointer remains authoritative where present.",
+    "retention": "Resolve registered readable and earlier UUID-based Generation paths through the same validated identity. Missing or invalid initialized registry metadata holds affected collection."
+  }
+}

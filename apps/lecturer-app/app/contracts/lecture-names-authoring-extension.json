@@ -1,0 +1,3423 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 28,
+  "types": [],
+  "fields": [],
+  "extendFields": [],
+  "reviseFields": [
+    {
+      "key": "outputs",
+      "apiKey": "logseq_lecturer_outputs",
+      "type": "default",
+      "cardinality": "many",
+      "path": "publication.outputs",
+      "target": "shared",
+      "legacy": [
+        "publish"
+      ],
+      "allowedTypes": [
+        "publication"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": [
+          "none"
+        ]
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {
+        "publication": [
+          "presentation",
+          "document"
+        ]
+      },
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": [
+              "presentation",
+              "document"
+            ]
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": [
+            "none"
+          ]
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "publication.outputs"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "presentation",
+          "uuid": "48782dad-6b3f-5b8e-9228-c57aa95a8b6c",
+          "label": "Presentation",
+          "help": "Include in presentation output.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "document",
+          "uuid": "765309c1-d6b7-5d88-8cd2-e99d67889aaa",
+          "label": "Document",
+          "help": "Include in paginated document output.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "none",
+          "uuid": "54ce769b-8472-5c55-94c7-7abd8b15e274",
+          "label": "No outputs",
+          "help": "Explicitly disables all outputs. Choose this value alone. An unset field uses export defaults.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Lecture",
+        "order": 10,
+        "inline": true,
+        "glyph": "outputs",
+        "help": "Select targets, or No outputs alone. Clearing every choice removes the local override and uses export defaults."
+      }
+    },
+    {
+      "key": "design_profile",
+      "apiKey": "logseq_lecturer_design_profile",
+      "type": "node",
+      "cardinality": "one",
+      "path": "publication.profile",
+      "target": "shared",
+      "legacy": [],
+      "allowedTypes": [
+        "publication"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [
+          "design-profile"
+        ],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "publication.profile"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Lecture",
+        "order": 40,
+        "inline": false,
+        "glyph": "profile",
+        "help": "Reference a reusable DesignProfile. Explicit local values override the applicable profile defaults when the Lecturer app reads them."
+      }
+    },
+    {
+      "key": "structure",
+      "apiKey": "logseq_lecturer_structure",
+      "type": "default",
+      "cardinality": "one",
+      "path": "publication.structure",
+      "target": "shared",
+      "legacy": [
+        "p.chapter-mode"
+      ],
+      "allowedTypes": [
+        "publication"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": "chapters",
+      "initialValues": {
+        "publication": "chapters"
+      },
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": "chapters",
+          "effective": {
+            "kind": "value",
+            "value": "chapters"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "publication.structure"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "flat",
+          "uuid": "71a8d39a-f1ab-5cd0-ab68-c5af9e4715ef",
+          "label": "Flat slides",
+          "help": "Slides are direct children of the lecture, without chapters.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "chapters",
+          "uuid": "5ec06349-d114-53bc-92ec-3f151c90f2dd",
+          "label": "Chapters and slides",
+          "help": "Slides are organized inside chapters.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Lecture",
+        "order": 20,
+        "inline": true,
+        "glyph": "structure",
+        "help": "Choose whether slides are direct children of the lecture or organized inside chapters."
+      }
+    },
+    {
+      "key": "author",
+      "apiKey": "logseq_lecturer_author",
+      "type": "default",
+      "cardinality": "one",
+      "path": "metadata.author",
+      "target": "shared",
+      "legacy": [
+        "author",
+        "b.author"
+      ],
+      "allowedTypes": [
+        "publication"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "metadata.author"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Metadata",
+        "order": 50,
+        "inline": false,
+        "glyph": "user",
+        "help": "Author name printed in lecture metadata and supported title templates."
+      }
+    },
+    {
+      "key": "subtitle",
+      "apiKey": "logseq_lecturer_subtitle",
+      "type": "default",
+      "cardinality": "one",
+      "path": "metadata.subtitle",
+      "target": "shared",
+      "legacy": [
+        "b.subtitle"
+      ],
+      "allowedTypes": [
+        "publication"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "metadata.subtitle"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Metadata",
+        "order": 60,
+        "inline": false,
+        "glyph": "text",
+        "help": "Secondary title text used by the lecture template."
+      }
+    },
+    {
+      "key": "numbering",
+      "apiKey": "logseq_lecturer_numbering",
+      "type": "default",
+      "cardinality": "one",
+      "path": "chapter.numbering",
+      "target": "presentation",
+      "legacy": [
+        "p.chapter-enum",
+        "b.chapter-enum"
+      ],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "none"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": true,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "chapter.numbering"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "356435e9-88f8-5507-b5fa-b36f56f4a372",
+          "label": "Inherit",
+          "help": "Follow the lecture or template numbering style.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "none",
+          "uuid": "1af0da9c-47eb-5370-87cf-f0505661534a",
+          "label": "None",
+          "help": "Do not print chapter numbers.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "decimal",
+          "uuid": "f8f34be2-36a7-51f8-81c8-6276a8de9550",
+          "label": "1, 2, 3",
+          "help": "Number chapters 1, 2, 3, …",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "roman",
+          "uuid": "c2be3675-c880-54f8-b98e-86fb94c5ec5b",
+          "label": "i, ii, iii",
+          "help": "Number chapters i, ii, iii, …",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "alpha",
+          "uuid": "8257ae54-d246-5eae-a52e-7bab3e7e258a",
+          "label": "a, b, c",
+          "help": "Number chapters a, b, c, …",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Lecture",
+        "advanced": true,
+        "help": "Lecture-wide chapter numbering style. A value on an individual chapter is a compatibility override; leave it unset to follow the lecture.",
+        "order": 70,
+        "inline": false,
+        "glyph": "hash"
+      }
+    },
+    {
+      "key": "chapter_heading",
+      "apiKey": "logseq_lecturer_chapter_heading",
+      "type": "default",
+      "cardinality": "one",
+      "path": "chapter.heading",
+      "target": "presentation",
+      "legacy": [
+        "p.chapter-heading",
+        "p.chapter-headings"
+      ],
+      "allowedTypes": [
+        "chapter"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "chapter"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "show"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": true,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "chapter.heading"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "f0bdae92-6033-5797-9d15-ff83ca78958c",
+          "label": "Inherit",
+          "help": "Use the applicable parent, lecture or template default.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "show",
+          "uuid": "e6c0b0a2-133e-529a-8a5a-0d9bdf87f411",
+          "label": "Show",
+          "help": "Show — Control whether chapter headings appear in the presentation. Leave unset to use the lecture default.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "hide",
+          "uuid": "1aa87eee-3e0d-5b2f-8925-c5bb8f1f9e30",
+          "label": "Hide",
+          "help": "Hide — Control whether chapter headings appear in the presentation. Leave unset to use the lecture default.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Chapter",
+        "advanced": true,
+        "order": 70,
+        "inline": false,
+        "glyph": "heading",
+        "help": "Control whether chapter headings appear in the presentation. Leave unset to use the lecture default."
+      }
+    },
+    {
+      "key": "repeat_chapter_heading",
+      "apiKey": "logseq_lecturer_repeat_chapter_heading",
+      "type": "default",
+      "cardinality": "one",
+      "path": "chapter.repeatHeading",
+      "target": "presentation",
+      "legacy": [
+        "p.chapter-heading-repeat",
+        "p.chapter-headings-repeat"
+      ],
+      "allowedTypes": [
+        "chapter"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "chapter"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "first"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": true,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "chapter.repeatHeading"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "a145e682-2398-5283-8de4-8fa2d2eb1811",
+          "label": "Inherit",
+          "help": "Use the applicable parent, lecture or template default.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "first",
+          "uuid": "3d124d24-d12e-5bb4-bc1e-0c1595ba5844",
+          "label": "First slide only",
+          "help": "First slide only — Choose whether a chapter heading appears on its first slide or on every slide.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "every",
+          "uuid": "6d26ca04-6022-5143-a23d-979db9f17cd4",
+          "label": "Every slide",
+          "help": "Every slide — Choose whether a chapter heading appears on its first slide or on every slide.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Chapter",
+        "advanced": true,
+        "order": 70,
+        "inline": false,
+        "glyph": "repeat",
+        "help": "Choose whether a chapter heading appears on its first slide or on every slide."
+      }
+    },
+    {
+      "key": "slide_type",
+      "apiKey": "logseq_lecturer_slide_type",
+      "type": "default",
+      "cardinality": "one",
+      "path": "slide.type",
+      "target": "presentation",
+      "legacy": [
+        "p.title-page"
+      ],
+      "allowedTypes": [
+        "slide"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "standard"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "slide.type"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "standard",
+          "uuid": "0b831304-f4f6-5052-b0cf-f702149da72d",
+          "label": "Standard",
+          "help": "Use the normal content-slide treatment.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "title",
+          "uuid": "da974b78-651d-5dfc-a841-44ce4ae23d4c",
+          "label": "Title",
+          "help": "Use the template’s lecture title treatment.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": false,
+        "group": "General",
+        "order": 20,
+        "inline": true,
+        "glyph": "slide",
+        "help": "Title uses the template’s title-slide treatment. Only the confirmed first slide is shown by default; other slides can reveal this field through +. Existing types are preserved."
+      }
+    },
+    {
+      "key": "placement",
+      "apiKey": "logseq_lecturer_placement",
+      "type": "default",
+      "cardinality": "one",
+      "path": "layout.place",
+      "target": "presentation",
+      "legacy": [
+        "p.place"
+      ],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "slide_layout",
+          "oneOf": [
+            "stack",
+            "columns",
+            "rows",
+            "split-x",
+            "split-y",
+            "centered-stack"
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": true,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "layout.place"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "c00d7f1c-b3e1-5b03-8beb-44ca7f373b75",
+          "label": "Inherit",
+          "help": "Use the applicable parent, lecture or template default.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "start",
+          "uuid": "0faa13d4-d7f8-592d-a561-b285d6fb4b97",
+          "label": "Start",
+          "help": "Start — Align children inside their layout cells; independent of the reading order.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "center",
+          "uuid": "0019d654-d067-562f-911e-ae75fc5576d2",
+          "label": "Center",
+          "help": "Center — Align children inside their layout cells; independent of the reading order.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "end",
+          "uuid": "94016c7b-efdb-551a-9661-0eed8cbb1a4d",
+          "label": "End",
+          "help": "End — Align children inside their layout cells; independent of the reading order.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "stretch",
+          "uuid": "635b2451-a5f4-5f4f-8c0b-8d6aa4d11bff",
+          "label": "Stretch",
+          "help": "Stretch — Align children inside their layout cells; independent of the reading order.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Layout",
+        "showWhen": {
+          "any": [
+            {
+              "property": "slide_layout",
+              "equals": "stack"
+            },
+            {
+              "property": "slide_layout",
+              "equals": "columns"
+            },
+            {
+              "property": "slide_layout",
+              "equals": "rows"
+            },
+            {
+              "property": "slide_layout",
+              "equals": "split-x"
+            },
+            {
+              "property": "slide_layout",
+              "equals": "split-y"
+            }
+          ]
+        },
+        "order": 21,
+        "inline": true,
+        "glyph": "align",
+        "help": "Align children inside their layout cells; independent of the reading order."
+      }
+    },
+    {
+      "key": "transition",
+      "apiKey": "logseq_lecturer_transition",
+      "type": "default",
+      "cardinality": "one",
+      "path": "transition.effect",
+      "target": "presentation",
+      "legacy": [
+        "p.transition"
+      ],
+      "allowedTypes": [
+        "slide",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "none"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": true,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "transition.effect"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "b08f874f-43db-5d4c-8344-13528a8b38d6",
+          "label": "Inherit",
+          "help": "Follow the lecture or template transition.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "none",
+          "uuid": "62612557-c1cc-57ae-a1af-7804d196cd5f",
+          "label": "None",
+          "help": "Switch slides without an animated transition.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "fade",
+          "uuid": "99110084-5739-5793-a31f-4293fbdd90cb",
+          "label": "Fade",
+          "help": "Use the fade slide transition.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "slide",
+          "uuid": "2b7743f1-140e-5a28-a586-3a778a6d0cb7",
+          "label": "Slide",
+          "help": "Use the slide slide transition.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "convex",
+          "uuid": "1be87e16-e5ee-5d61-a48e-128915c6b3d9",
+          "label": "Convex",
+          "help": "Use the convex slide transition.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "concave",
+          "uuid": "54dadcdd-a186-5b0a-affb-569c9e5cf231",
+          "label": "Concave",
+          "help": "Use the concave slide transition.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "zoom",
+          "uuid": "45c7558a-46ca-5d49-b4ee-7eaf09d80708",
+          "label": "Zoom",
+          "help": "Use the zoom slide transition.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Animation",
+        "advanced": true,
+        "order": 40,
+        "inline": false,
+        "glyph": "arrow",
+        "help": "Transition used when entering this slide. Inherit follows the presentation’s configured transition."
+      }
+    },
+    {
+      "key": "presentation_visibility",
+      "apiKey": "logseq_lecturer_presentation_visibility",
+      "type": "default",
+      "cardinality": "one",
+      "path": "visibility",
+      "target": "presentation",
+      "legacy": [],
+      "allowedTypes": [],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": true,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "visibility"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "7bfa6e04-1d78-5841-92b3-3cdb1d88d156",
+          "label": "Inherit",
+          "help": "Use the applicable parent, lecture or template default.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "show",
+          "uuid": "861f2ab7-e5f8-5e2d-ad9c-48edee1c329d",
+          "label": "Show",
+          "help": "Show — visibility. Set a local value; leave it unset to use the applicable default.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "hide",
+          "uuid": "b944d9ac-f3e9-5808-a289-8875ee89bd39",
+          "label": "Hide",
+          "help": "Hide — visibility. Set a local value; leave it unset to use the applicable default.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Legacy visibility",
+        "advanced": true,
+        "order": 70,
+        "inline": false,
+        "glyph": "eye",
+        "help": "visibility. Set a local value; leave it unset to use the applicable default."
+      }
+    },
+    {
+      "key": "document_visibility",
+      "apiKey": "logseq_lecturer_document_visibility",
+      "type": "default",
+      "cardinality": "one",
+      "path": "visibility",
+      "target": "document",
+      "legacy": [],
+      "allowedTypes": [],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": true,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "visibility"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "022a703f-1b4f-5790-8b32-10d7a6695abb",
+          "label": "Inherit",
+          "help": "Use the applicable parent, lecture or template default.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "show",
+          "uuid": "702ea987-cf34-53b7-88af-f632ff4db5ae",
+          "label": "Show",
+          "help": "Show — visibility. Set a local value; leave it unset to use the applicable default.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "hide",
+          "uuid": "95d817a3-db1e-567a-8839-a3eb0222306c",
+          "label": "Hide",
+          "help": "Hide — visibility. Set a local value; leave it unset to use the applicable default.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Legacy visibility",
+        "advanced": true,
+        "order": 70,
+        "inline": false,
+        "glyph": "eye",
+        "help": "visibility. Set a local value; leave it unset to use the applicable default."
+      }
+    },
+    {
+      "key": "bibliography_enabled",
+      "apiKey": "logseq_lecturer_bibliography_enabled",
+      "type": "checkbox",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "sources.enabled",
+      "legacy": [
+        "b.bibliography",
+        "p.bibliography",
+        "d.bibliography"
+      ],
+      "allowedTypes": [
+        "publication",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": false
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "sources.enabled"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Sources",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "book",
+        "help": "Enable bibliography generation from citation references in the lecture."
+      }
+    },
+    {
+      "key": "bibliography_scope",
+      "apiKey": "logseq_lecturer_bibliography_scope",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "sources.scope",
+      "legacy": [],
+      "allowedTypes": [
+        "bibliography"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "publication"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "sources.scope"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "publication",
+          "uuid": "0214ba2c-37f1-5724-82cb-30b255049eef",
+          "label": "Lecture",
+          "help": "Lecture — Source list scope. Control generated references and source lists; citations remain in content.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "chapter",
+          "uuid": "1dcd0ed5-b543-5f4c-9844-029fb91172cb",
+          "label": "Chapter",
+          "help": "Chapter — Source list scope. Control generated references and source lists; citations remain in content.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "slide",
+          "uuid": "533b20e0-22e9-527f-9d42-00a3d5387481",
+          "label": "Slide",
+          "help": "Slide — Source list scope. Control generated references and source lists; citations remain in content.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Sources",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "book",
+        "help": "Source list scope. Control generated references and source lists; citations remain in content."
+      }
+    },
+    {
+      "key": "slide_variant",
+      "apiKey": "logseq_lecturer_slide_variant",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "appearance.slideVariant",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "slide",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "appearance.slideVariant"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "standard",
+          "uuid": "7798882f-1dd9-5210-9690-bab813f61767",
+          "label": "Standard",
+          "help": "Standard — Colours of a whole Slide in the Presentation. Inverse swaps the text colour and the background of the Theme, for a Slide that stands out or light text on a dark photo. On a Lecture or a Design profile it is the default of all Slides; a Slide can still be Standard. Images, diagrams and code keep their colours, and the PDF does not change.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "inverse",
+          "uuid": "8b9112df-3d60-5eee-9ace-c0eebf491644",
+          "label": "Inverse",
+          "help": "Inverse — Colours of a whole Slide in the Presentation. Inverse swaps the text colour and the background of the Theme, for a Slide that stands out or light text on a dark photo. On a Lecture or a Design profile it is the default of all Slides; a Slide can still be Standard. Images, diagrams and code keep their colours, and the PDF does not change.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Slide",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "slide",
+        "help": "Colours of a whole Slide in the Presentation. Inverse swaps the text colour and the background of the Theme, for a Slide that stands out or light text on a dark photo. On a Lecture or a Design profile it is the default of all Slides; a Slide can still be Standard. Images, diagrams and code keep their colours, and the PDF does not change."
+      }
+    },
+    {
+      "key": "chapter_contents",
+      "apiKey": "logseq_lecturer_chapter_contents",
+      "type": "checkbox",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "contents.chapter.enabled",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": false
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapter.enabled"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 35,
+        "inline": true,
+        "help": "Generate a chapter overview at the beginning of this chapter on export. On a lecture this is the default for its chapters; a chapter can override it.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "contents_scope",
+      "apiKey": "logseq_lecturer_contents_scope",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "contents.scope",
+      "legacy": [],
+      "allowedTypes": [
+        "contents"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "publication"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.scope"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "publication",
+          "uuid": "bdf32e1f-fdb3-501f-937c-62864250f3bd",
+          "label": "Whole lecture",
+          "help": "Whole lecture — A Contents block can list the whole lecture or just its containing chapter. A chapter must exist for Current chapter.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "chapter",
+          "uuid": "50389e1f-f411-5685-a6f8-00c6f195e590",
+          "label": "Current chapter",
+          "help": "Current chapter — A Contents block can list the whole lecture or just its containing chapter. A chapter must exist for Current chapter.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 35,
+        "inline": true,
+        "help": "A Contents block can list the whole lecture or just its containing chapter. A chapter must exist for Current chapter.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "chapter_start_mode",
+      "apiKey": "logseq_lecturer_chapter_start_mode",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.chapterStart.mode",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapterStart.mode"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "off",
+          "uuid": "72d82391-ab61-591e-b008-e47d758b103f",
+          "label": "Off",
+          "help": "Off — Choose which lists open a Chapter in the presentation. Use defaults to follow the Lecture or Design profile and fall back to the existing chapter overview settings.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "roadmap",
+          "uuid": "80874d89-8742-5453-b171-e81421460edc",
+          "label": "Presentation roadmap",
+          "help": "Presentation roadmap — Choose which lists open a Chapter in the presentation. Use defaults to follow the Lecture or Design profile and fall back to the existing chapter overview settings.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "chapter-contents",
+          "uuid": "ae7ab2fb-1e0c-5815-a058-888ccac22b06",
+          "label": "Chapter contents",
+          "help": "Chapter contents — Choose which lists open a Chapter in the presentation. Use defaults to follow the Lecture or Design profile and fall back to the existing chapter overview settings.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "both",
+          "uuid": "2bcd1e8c-c79b-53ac-871a-230af4537694",
+          "label": "Both",
+          "help": "Both — Choose which lists open a Chapter in the presentation. Use defaults to follow the Lecture or Design profile and fall back to the existing chapter overview settings.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 30,
+        "inline": true,
+        "help": "Choose which lists open a Chapter in the presentation. Use defaults to follow the Lecture or Design profile and fall back to the existing chapter overview settings.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "chapter_start_variant",
+      "apiKey": "logseq_lecturer_chapter_start_variant",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.chapterStart.variant",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "chapter_start_mode",
+          "oneOf": [
+            "roadmap",
+            "chapter-contents",
+            "both"
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapterStart.variant"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "standard",
+          "uuid": "6ce5a260-02cc-5f24-b09a-1ef4c080cf8f",
+          "label": "Standard",
+          "help": "Standard — Colours of the generated Chapter-start Slides. Inverse swaps the text colour and the background of the Theme. Clear the value to follow the Lecture, its Design profile and then the Slide variant of the Lecture.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "inverse",
+          "uuid": "fc6f6b9a-a333-557a-ab7c-7ceb54ce629a",
+          "label": "Inverse",
+          "help": "Inverse — Colours of the generated Chapter-start Slides. Inverse swaps the text colour and the background of the Theme. Clear the value to follow the Lecture, its Design profile and then the Slide variant of the Lecture.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 30,
+        "inline": true,
+        "showWhen": {
+          "any": [
+            {
+              "property": "chapter_start_mode",
+              "equals": "roadmap"
+            },
+            {
+              "property": "chapter_start_mode",
+              "equals": "chapter-contents"
+            },
+            {
+              "property": "chapter_start_mode",
+              "equals": "both"
+            },
+            {
+              "property": "chapter_start_mode",
+              "exists": false
+            }
+          ]
+        },
+        "help": "Colours of the generated Chapter-start Slides. Inverse swaps the text colour and the background of the Theme. Clear the value to follow the Lecture, its Design profile and then the Slide variant of the Lecture.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "source_type",
+      "apiKey": "logseq_lecturer_source_type",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.type",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.type"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "article",
+          "uuid": "bfbe673e-0fcf-5ad7-a5a9-90a7400b2095",
+          "label": "Article",
+          "help": "Article — Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "book",
+          "uuid": "89e220fa-8ce8-5007-a3b3-1ea2681062ba",
+          "label": "Book",
+          "help": "Book — Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "chapter",
+          "uuid": "5d349788-e97a-5737-98cb-1f29fed46085",
+          "label": "Chapter",
+          "help": "Chapter — Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "proceedings",
+          "uuid": "819756f6-cd22-5f08-a3f6-4166639c8bee",
+          "label": "Proceedings paper",
+          "help": "Proceedings paper — Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "webpage",
+          "uuid": "bb1db07f-ee93-5464-b286-0ed04246ded4",
+          "label": "Web resource",
+          "help": "Web resource — Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "misc",
+          "uuid": "55ad5a3a-1c81-5b3f-8253-956d0425562b",
+          "label": "Miscellaneous item",
+          "help": "Miscellaneous item — Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_citation_key",
+      "apiKey": "logseq_lecturer_source_citation_key",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.citation_key",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.citation_key"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Citation key for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_original_title",
+      "apiKey": "logseq_lecturer_source_original_title",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.original_title",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.original_title"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Original title for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_translated_title",
+      "apiKey": "logseq_lecturer_source_translated_title",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.translated_title",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.translated_title"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Translated title for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_issued_year",
+      "apiKey": "logseq_lecturer_source_issued_year",
+      "type": "number",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.issued.year",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": 1,
+        "max": 9999,
+        "integer": true,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.issued.year"
+        },
+        "units": "number"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Issued year for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_issued_month",
+      "apiKey": "logseq_lecturer_source_issued_month",
+      "type": "number",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.issued.month",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": 1,
+        "max": 12,
+        "integer": true,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.issued.month"
+        },
+        "units": "number"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Issued month for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_issued_day",
+      "apiKey": "logseq_lecturer_source_issued_day",
+      "type": "number",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.issued.day",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": 1,
+        "max": 31,
+        "integer": true,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.issued.day"
+        },
+        "units": "number"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Issued day for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_accessed",
+      "apiKey": "logseq_lecturer_source_accessed",
+      "type": "date",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.accessed",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.accessed"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Accessed date for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_container",
+      "apiKey": "logseq_lecturer_source_container",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.container",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.container"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Container title for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_publisher",
+      "apiKey": "logseq_lecturer_source_publisher",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.publisher",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.publisher"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Publisher for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_volume",
+      "apiKey": "logseq_lecturer_source_volume",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.volume",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.volume"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Volume for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_issue",
+      "apiKey": "logseq_lecturer_source_issue",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.issue",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.issue"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Issue for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_pages",
+      "apiKey": "logseq_lecturer_source_pages",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.pages",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.pages"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Pages for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_edition",
+      "apiKey": "logseq_lecturer_source_edition",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.edition",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.edition"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Edition for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_doi",
+      "apiKey": "logseq_lecturer_source_doi",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.doi",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.doi"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "DOI for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_isbn",
+      "apiKey": "logseq_lecturer_source_isbn",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.isbn",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.isbn"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "ISBN for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "source_url",
+      "apiKey": "logseq_lecturer_source_url",
+      "type": "url",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.url",
+      "legacy": [],
+      "allowedTypes": [
+        "source"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.url"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Source URL for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "contributor_role",
+      "apiKey": "logseq_lecturer_contributor_role",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.contributor.role",
+      "legacy": [],
+      "allowedTypes": [
+        "source-contributor"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.contributor.role"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "author",
+          "uuid": "a88c56b0-ff4d-540b-ada2-e75d169c3c49",
+          "label": "Author",
+          "help": "Author — Contributor role for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "editor",
+          "uuid": "1bf4a746-b428-5101-aaef-dea27ddf9e6f",
+          "label": "Editor",
+          "help": "Editor — Contributor role for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Contributor role for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "contributor_given",
+      "apiKey": "logseq_lecturer_contributor_given",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.contributor.given",
+      "legacy": [],
+      "allowedTypes": [
+        "source-contributor"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.contributor.given"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Given name for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "contributor_family",
+      "apiKey": "logseq_lecturer_contributor_family",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.contributor.family",
+      "legacy": [],
+      "allowedTypes": [
+        "source-contributor"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.contributor.family"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Family name for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "contributor_organization",
+      "apiKey": "logseq_lecturer_contributor_organization",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "source.contributor.organization",
+      "legacy": [],
+      "allowedTypes": [
+        "source-contributor"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "source.contributor.organization"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Source records",
+        "order": 40,
+        "inline": false,
+        "help": "Organization name for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "block_type",
+      "apiKey": "logseq_lecturer_block_type",
+      "type": "default",
+      "cardinality": "one",
+      "path": "kind",
+      "target": "shared",
+      "legacy": [
+        "block"
+      ],
+      "allowedTypes": [
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "derived",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "kind"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "block",
+          "uuid": "6abcf74c-58b9-51b4-8085-fff7f1d5ce52",
+          "label": "Text",
+          "help": "Generic content block with shared controls. Choose a Block type to specialize it. Ordinary text still needs no Lecturer tag.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "callout",
+          "uuid": "5850d6a5-12ac-51fa-b007-6d2c8bcd8d09",
+          "label": "Callout",
+          "help": "Compatibility value retained for existing content. Visible information, warning, success or takeaway box. Not a speaker note.",
+          "legacy": true,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "question",
+          "uuid": "423d9a39-b65d-5385-8a19-0f5b7013b8e4",
+          "label": "Question",
+          "help": "Compatibility value retained for existing content. A question presented to the audience.",
+          "legacy": true,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "exercise",
+          "uuid": "c75f4537-fb46-5db6-8199-08f291cfb80e",
+          "label": "Exercise",
+          "help": "Compatibility value retained for existing content. An exercise or task for the audience.",
+          "legacy": true,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "quote",
+          "uuid": "3b3f328a-7e5f-5a1f-ab6c-8c9f0607f650",
+          "label": "Quote",
+          "help": "A quotation with optional attribution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "output-note",
+          "uuid": "c276521b-fc8d-579a-aec2-69c91108a4c7",
+          "label": "Output Note",
+          "help": "Presenter/document notes; these remain visible while authoring.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "browser-pane",
+          "uuid": "f3401e9b-171b-55c3-8e46-6cccc320a9e2",
+          "label": "Browser Pane",
+          "help": "Browser-pane export metadata. The extension does not launch servers or embed sites.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "app-component",
+          "uuid": "78a031d6-4059-5bbe-a2d3-4e9879b401d2",
+          "label": "App Component",
+          "help": "A component from a selected app. Child blocks are static fallback content.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "group",
+          "uuid": "d690807f-9bf0-5afc-ab2e-15e56a7aee69",
+          "label": "Group",
+          "help": "A container whose direct children can have their own nested layouts.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "table",
+          "uuid": "0e9dbaf8-d0aa-5f68-9bf9-59d7b351353a",
+          "label": "Table",
+          "help": "An outline table. Orientation and cell transformations are independent of its View.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "contents",
+          "uuid": "8668d0e5-7b11-526d-bd01-5e828da93fd5",
+          "label": "Contents",
+          "help": "A generated table of contents for the current lecture.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "bibliography",
+          "uuid": "cb05511b-b9da-5b6f-8f70-ad7cb3a01299",
+          "label": "Bibliography",
+          "help": "An explicitly placed source list. Citation processing is configured on the lecture.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "slide-background",
+          "uuid": "2e523d63-c67f-5dfc-9a40-82afc33373e2",
+          "label": "Slide background",
+          "help": "Use this block’s single image or video as the nearest enclosing slide’s background. It is removed from the content layout and omitted from document output.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "block-background",
+          "uuid": "81ed08ae-2f33-5509-938e-ad16a962b057",
+          "label": "Block background",
+          "help": "Use this block’s single image or video as its parent content block’s background. It is removed from the content layout and omitted from document output.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "logo",
+          "uuid": "8d93fa16-48d8-532f-add7-276b358f880d",
+          "label": "Logo",
+          "help": "Use this block’s single image as the logo of every Lecture that refers to the Design profile. Place the block directly under the Design profile.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "group": "Content",
+        "hideWhenEmpty": false,
+        "help": "A native control synchronized with the actual Block tag while Lecturer is active. Tags remain authoritative for export.",
+        "order": 5,
+        "inline": true,
+        "glyph": "block"
+      }
+    }
+  ],
+  "producerProjections": {
+    "schema-manifest.json": "6e5c721e0b0b6350b4e01da18371a9e2288a5f4261d7d8941b0c53e634f0fc81",
+    "authoring-contract.json": "51f8df230b9cf011cc767e41ea00e9d17037e50a30b54af310fd5b625bda1d66",
+    "source-record-contract.json": "dd1df21e2e2c8f3964a80a0f35b1d3552a666b7b82d0857d8fb713c7cb4c396d"
+  }
+}

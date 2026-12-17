@@ -1,0 +1,9 @@
+# Implementation map updates for Slide references
+
+Reconcile this material with the suite foundation's Diagnostics and Slide references section after adopting the Presentation contents and Title Slide Visibility rules.
+
+| Owner | Binding | Verification |
+| --- | --- | --- |
+| Authoring | `OutlineControls.readSnapshot` supplies the graph revision, schema, native property inventory and tag inheritance edges to `createFirstSlideResolver`. The resolver batches ancestor, Design profile and relevant value reads through the graph gateway. `outlineModel` and `slideReferenceBadge` render the result. `initializeDefaults` uses the independently tracked first authored Slide. | Exercise native order, mode and placement edits, profile resolution, the badge toggle, graph writes and the loaded bundle in the Outline. |
+| Publishing | `SnapshotAcquirer._slide_references` uses the complete native outline and decodes the graph-owned eligibility projection before target filtering. Snapshot consistency includes a fingerprint of those facts. The projection leaves hidden body and asset reads outside the numbering operation. `SourceLocator` uses the authored map with the diagnostic's UUID. `TargetPlanner`, `plan_contents` and the renderer own the exported deck and its footer. | Exercise both target captures, outline and visibility changes, shared vectors, paired installed execution and exported Reveal steps. |
+| Suite foundation | `chapter-start-reference.js` and `chapter_start_reference.py` evaluate graph-only Chapter eligibility and per-list suppression. The two `slide-reference` modules assign positions using the native ordered tree. The applications share executable vectors and no source dependencies. | Run both vector consumers, architecture negative controls and the pull-request impact gate. |

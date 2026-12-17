@@ -1,0 +1,5 @@
+# Impact of split captions
+
+The current suite-foundation implementation map, ADR-suite-011, slide-context-formatting, authoring-ribbons and the schema 28 projection establish one shared property and target-aware resolution. The active add-short-demo-tour design duplicates screenshot blocks. This change supersedes that workaround where placement agrees. It preserves the manual overlay.
+
+Authoring owns Edit publication from the outline through the ribbon model, guarded saves and the Logseq gateway. Extend schema installation and search, preserve graph-scoped identities and publish a new producer projection. Publishing consumes its packaged revision through the native decoder during Publish generation. Asset acquisition needs both fields. The resolver already selects by target before the Figure registry and renderer adapters. Check actual native links, references and rendered outputs. No source dependency between the applications is needed. Older consumers may reject new fields, so update both programs together.

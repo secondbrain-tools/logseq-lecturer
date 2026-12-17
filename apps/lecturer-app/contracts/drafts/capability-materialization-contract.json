@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "task": "M1-05",
+  "freeze": "M1-07",
+  "levels": {
+    "full": "requested behavior is qualified for this target and all declared immutable resources are available",
+    "reduced": "a named, content-preserving fallback is qualified and reported for this target",
+    "unsupported": "preflight error; storing a property or having a template file does not imply support"
+  },
+  "claim": {
+    "required": [
+      "feature",
+      "target",
+      "support",
+      "qualification",
+      "requires",
+      "evidence"
+    ],
+    "target": [
+      "presentation",
+      "document"
+    ],
+    "support": [
+      "full",
+      "reduced",
+      "unsupported"
+    ],
+    "qualification": "proven; otherwise CAPABILITY_UNQUALIFIED",
+    "requires": "resource role, immutable content digest and owning composition artifact; every required resource must resolve before staging",
+    "reduced": "requires fallback and diagnostic; never silently clip, omit or shrink content",
+    "unknown": "CAPABILITY_UNKNOWN"
+  },
+  "featureRequirements": {
+    "layout.columns.presentation": {
+      "requires": [
+        "direct-child layout CSS",
+        "bounded-media fit CSS where needed"
+      ],
+      "fullProof": "recursive independent child cells, ratios and content preserved",
+      "requiredRoles": {
+        "full": [
+          "layout-css"
+        ]
+      }
+    },
+    "layout.columns.document": {
+      "requires": [
+        "qualified Typst compiler >=0.15",
+        "breakable independent grid cells"
+      ],
+      "reducedFallback": "linearize direct children in outline order",
+      "diagnostic": "DOCUMENT_LAYOUT_LINEARIZED",
+      "requiredRoles": {
+        "full": [
+          "typst-compiler",
+          "independent-grid-module"
+        ],
+        "reduced": [
+          "document-flow-module"
+        ]
+      }
+    },
+    "layout.rows.document": {
+      "requires": [
+        "natural content-sized document flow"
+      ],
+      "reducedFallback": "natural stacked rows; no simulated slide height",
+      "diagnostic": "DOCUMENT_ROWS_NATURAL_FLOW",
+      "requiredRoles": {
+        "reduced": [
+          "document-flow-module"
+        ]
+      }
+    },
+    "layout.stack": {
+      "requires": [
+        "target-qualified layout resource"
+      ],
+      "fullProof": "natural content growth without clipping",
+      "requiredRoles": {
+        "full": [
+          "layout-resource"
+        ]
+      }
+    },
+    "view.general": {
+      "requires": [
+        "target View resources",
+        "independent Tone resources"
+      ],
+      "fullProof": "semantic meaning and recursive child content preserved",
+      "requiredRoles": {
+        "full": [
+          "view-resource",
+          "tone-resource"
+        ]
+      }
+    },
+    "table.views": {
+      "requires": [
+        "selected table View resource",
+        "qualified table renderer"
+      ],
+      "choices": [
+        "plain",
+        "band",
+        "panel",
+        "lane",
+        "card",
+        "showcase",
+        "step",
+        "tag",
+        "outline"
+      ],
+      "fullProof": "all nine choices tested separately for each target",
+      "requiredRoles": {
+        "full": [
+          "table-view-resource",
+          "table-renderer"
+        ],
+        "reduced": [
+          "table-renderer"
+        ]
+      }
+    },
+    "reveal.document": {
+      "requires": [
+        "static visible content rendering"
+      ],
+      "reducedFallback": "include all document-visible content without timed hiding",
+      "diagnostic": "DOCUMENT_ANIMATION_STATIC",
+      "requiredRoles": {
+        "reduced": [
+          "document-flow-module"
+        ]
+      }
+    },
+    "video.document": {
+      "requires": [
+        "snapshot-owned original video bytes",
+        "qualified poster converter"
+      ],
+      "reducedFallback": "static poster and readable reference",
+      "diagnostic": "DOCUMENT_VIDEO_STATIC",
+      "requiredRoles": {
+        "reduced": [
+          "video-snapshot",
+          "poster-converter"
+        ]
+      }
+    },
+    "drawio.document": {
+      "requires": [
+        "snapshot-owned Draw.io bytes",
+        "qualified static diagram converter"
+      ],
+      "reducedFallback": "static complete diagram",
+      "diagnostic": "DOCUMENT_DIAGRAM_STATIC",
+      "requiredRoles": {
+        "reduced": [
+          "drawio-snapshot",
+          "diagram-converter"
+        ]
+      }
+    },
+    "bibliography.scoped": {
+      "requires": [
+        "native source contract",
+        "one qualified target citation registry",
+        "canonical marker and formatted-entry results"
+      ],
+      "fullProof": "repeated sources retain markers in cumulative scope lists and publication union",
+      "requiredRoles": {
+        "full": [
+          "source-contract",
+          "citation-registry",
+          "formatted-entries"
+        ]
+      }
+    },
+    "native.embed": {
+      "support": "unsupported",
+      "diagnostic": "NATIVE_EMBED_UNSUPPORTED"
+    }
+  },
+  "templateQualification": [
+    {
+      "id": "standard-vscode",
+      "qualification": "pending M0 proofs and M6 regressions",
+      "claims": [],
+      "reason": "Existing resources and manifest output labels are not qualification of the migrated renderer."
+    }
+  ],
+  "assetModes": {
+    "copy": {
+      "effective": "copy",
+      "behavior": "copy verified bytes as generation-local regular files; no hardlinks to mutable inputs"
+    },
+    "symlink": {
+      "effective": "symlink",
+      "behavior": "per-file links only to Lecturer-owned immutable digest objects; generated/transformed bytes must also be immutable objects",
+      "unavailable": "IMMUTABLE_LINK_UNAVAILABLE"
+    },
+    "hybrid": {
+      "effective": "hybrid",
+      "behavior": "copy generated/transformed entrypoints; link reusable resources only to the same immutable cache",
+      "unavailable": "IMMUTABLE_LINK_UNAVAILABLE"
+    },
+    "auto": {
+      "effective": [
+        "hybrid",
+        "copy"
+      ],
+      "behavior": "verified immutable-cache links when supported, otherwise copy; record effective mode and reason",
+      "fallbackDiagnostic": "IMMUTABLE_LINK_COPY_FALLBACK"
+    }
+  },
+  "cache": {
+    "address": "objects/sha256/<full digest>",
+    "ownership": "Lecturer-owned managed cache only; no graph or checkout target",
+    "write": "create a new object without overwriting an existing digest; verify existing bytes on reuse; finalize read-only before linking",
+    "failure": "CACHE_INTEGRITY_ERROR; never repair an object in place or silently bypass corruption",
+    "retention": "retain every object while any committed generation, staged job or preview/history lease references it",
+    "verification": "generation closure records every resource digest, byte size, copy/link strategy and cache object identity"
+  },
+  "composition": {
+    "selectionOrder": [
+      "explicit target composition",
+      "explicit common composition",
+      "publication/profile preset and artifact defaults"
+    ],
+    "templateSelection": "resolve composition before template styling defaults; no circular template default selection",
+    "missingLists": "continue defaults",
+    "explicitEmptyLists": "native text JSON [] is durable and replaces the list; not missing",
+    "listEncoding": "JSON arrays of exact artifact IDs; additions/removals are explicit and applied after replacement/default selection; removal wins an add/remove conflict with a diagnostic",
+    "identity": "ordered exact artifact IDs, versions/resource digests, static template settings, requested/effective asset strategies, target and contract versions form the committed composition fingerprint"
+  },
+  "runtimeSession": {
+    "location": "outside immutable generations, keyed by graph/publication/generation/session",
+    "examples": [
+      "allocated ports",
+      "runtime environment",
+      "tool upload output",
+      "live server endpoints",
+      "authentication secrets"
+    ],
+    "generationRule": "never write session changes into committed resources or manifests; session routes are no-cache and leased separately",
+    "immutableRuntimeFiles": "static JS/CSS/binaries are still part of the committed dependency closure"
+  },
+  "proofBoundary": "This draft and filesystem oracle prove the immutable resource strategy, not production TemplateMaterializer integration or renderer support. M4-03/M8/M10 implement the contract after freeze. No general Grid authoring choice is introduced."
+}

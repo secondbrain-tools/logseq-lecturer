@@ -1,0 +1,884 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 19,
+  "types": [],
+  "fields": [],
+  "extendFields": [],
+  "reviseFields": [
+    {
+      "key": "position",
+      "apiKey": "logseq_lecturer_position",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "position.css",
+      "legacy": [
+        "p.position"
+      ],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "position.css"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Compatibility",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "property",
+        "help": "Custom block position. Preserve an existing Lecturer setting for the future adapter."
+      }
+    },
+    {
+      "key": "float_position",
+      "apiKey": "logseq_lecturer_float_position",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "position.float",
+      "legacy": [
+        "p.float"
+      ],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "none"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "position.float"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "none",
+          "uuid": "0821282a-7887-540a-a0fe-79a8e6cb542c",
+          "label": "None",
+          "help": "None — Floating position. Preserve an existing Lecturer setting for the future adapter.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "top-left",
+          "uuid": "7b893cb0-d7c0-5898-a8dc-5202b993ed9d",
+          "label": "Top-left",
+          "help": "Top-left — Floating position. Preserve an existing Lecturer setting for the future adapter.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "top-right",
+          "uuid": "cfda9832-36e0-5991-951c-7fcc301b8394",
+          "label": "Top-right",
+          "help": "Top-right — Floating position. Preserve an existing Lecturer setting for the future adapter.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "bottom-left",
+          "uuid": "90eb617b-be4b-54a5-8e16-09a80b40086d",
+          "label": "Bottom-left",
+          "help": "Bottom-left — Floating position. Preserve an existing Lecturer setting for the future adapter.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "bottom-right",
+          "uuid": "2810230b-c6ec-5169-a282-1115bff72911",
+          "label": "Bottom-right",
+          "help": "Bottom-right — Floating position. Preserve an existing Lecturer setting for the future adapter.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Compatibility",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "property",
+        "help": "Floating position. Preserve an existing Lecturer setting for the future adapter."
+      }
+    },
+    {
+      "key": "table_custom_classes",
+      "apiKey": "logseq_lecturer_table_custom_classes",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "table.classes",
+      "legacy": [],
+      "allowedTypes": [
+        "table"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "table.classes"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Compatibility",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "help": "Keeps custom CSS classes. Built-in table designs are selected through View.",
+        "glyph": "property"
+      }
+    },
+    {
+      "key": "background_size",
+      "apiKey": "logseq_lecturer_background_size",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "slide.backgroundSize",
+      "legacy": [
+        "p.background-size"
+      ],
+      "allowedTypes": [
+        "slide"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "cover"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "slide.backgroundSize"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "contain",
+          "uuid": "84b04e90-069e-5a41-b3ae-ba5eeb1fb7e3",
+          "label": "Contain",
+          "help": "Contain — Background fit. Control the slide frame and decoration.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "cover",
+          "uuid": "7fab0af0-8051-5ab7-8db4-a4a17062fe56",
+          "label": "Cover",
+          "help": "Cover — Background fit. Control the slide frame and decoration.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "auto",
+          "uuid": "aa64442a-d851-5a7d-8cbb-577438ef512a",
+          "label": "Auto",
+          "help": "Auto — Background fit. Control the slide frame and decoration.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Slide",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "slide",
+        "help": "Background fit. Control the slide frame and decoration."
+      }
+    },
+    {
+      "key": "chapter_contents",
+      "apiKey": "logseq_lecturer_chapter_contents",
+      "type": "checkbox",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "contents.chapter.enabled",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": false
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapter.enabled"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 35,
+        "inline": true,
+        "help": "Generate a chapter overview at the beginning of this chapter on export. On a publication this is the default for its chapters; a chapter can override it.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "chapter_contents_outputs",
+      "apiKey": "logseq_lecturer_chapter_contents_outputs",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "contents.chapter.outputs",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "property": "chapter_contents",
+          "equals": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "presentation"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapter.outputs"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "presentation",
+          "uuid": "43519f80-55c9-54f3-ad93-05aefce0a3b6",
+          "label": "Presentation",
+          "help": "Include in presentation output.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "document",
+          "uuid": "578dfcc2-26c3-5201-807d-0b70c53331ec",
+          "label": "Document",
+          "help": "Include in paginated document output.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "both",
+          "uuid": "2212c8d0-4783-57c5-97f9-0f307a9e03e6",
+          "label": "Both outputs",
+          "help": "Include in both presentation and document output.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 35,
+        "inline": true,
+        "showWhen": {
+          "property": "chapter_contents",
+          "equals": true
+        },
+        "emptyLabel": "Presentation (default)",
+        "help": "Where the generated chapter overview appears. Presentation is the default. Document chapter overviews are optional and separate from the document’s main contents.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "chapter_contents_depth",
+      "apiKey": "logseq_lecturer_chapter_contents_depth",
+      "type": "number",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "contents.chapter.depth",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": 1,
+        "max": 9,
+        "integer": true,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "property": "chapter_contents",
+          "equals": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": 1
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapter.depth"
+        },
+        "units": "number"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 35,
+        "inline": true,
+        "showWhen": {
+          "property": "chapter_contents",
+          "equals": true
+        },
+        "help": "How many heading levels to include in a generated chapter overview. Default: 1.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "chapter_contents_highlight",
+      "apiKey": "logseq_lecturer_chapter_contents_highlight",
+      "type": "checkbox",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "contents.chapter.highlight",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "property": "chapter_contents",
+          "equals": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": true
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapter.highlight"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 35,
+        "inline": true,
+        "showWhen": {
+          "property": "chapter_contents",
+          "equals": true
+        },
+        "emptyLabel": "Yes (default)",
+        "help": "Emphasize the current chapter in a presentation overview. Enabled by default; has no navigation highlight in a static document.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "chapter_contents_image",
+      "apiKey": "logseq_lecturer_chapter_contents_image",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "contents.chapter.image",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "property": "chapter_contents",
+          "equals": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapter.image"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 35,
+        "inline": true,
+        "help": "Optional image for the chapter-start lists and any enabled document chapter contents.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "chapter_contents_image_position",
+      "apiKey": "logseq_lecturer_chapter_contents_image_position",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "contents.chapter.imagePosition",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "all": [
+            {
+              "property": "chapter_contents",
+              "equals": true
+            },
+            {
+              "property": "chapter_contents_image",
+              "exists": true
+            }
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "right"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapter.imagePosition"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "left",
+          "uuid": "743d4c4e-34a1-5e91-b15f-036742d059d7",
+          "label": "Image left",
+          "help": "Image left — Place the optional image beside or around the TOC. A background image must keep the TOC readable.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "right",
+          "uuid": "84c64258-3f28-5017-b616-88681c36399e",
+          "label": "Image right",
+          "help": "Image right — Place the optional image beside or around the TOC. A background image must keep the TOC readable.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "above",
+          "uuid": "dcd86daf-d45d-552f-af24-9195ed0b65ad",
+          "label": "Image above",
+          "help": "Image above — Place the optional image beside or around the TOC. A background image must keep the TOC readable.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "below",
+          "uuid": "8b86a64c-d779-5ff4-82a4-17ad51412bf6",
+          "label": "Image below",
+          "help": "Image below — Place the optional image beside or around the TOC. A background image must keep the TOC readable.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "background",
+          "uuid": "4bcb981e-f094-5b81-a852-d20cfd233a86",
+          "label": "Background image",
+          "help": "Background image — Place the optional image beside or around the TOC. A background image must keep the TOC readable.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 35,
+        "inline": true,
+        "showWhen": {
+          "property": "chapter_contents_image",
+          "exists": true
+        },
+        "emptyLabel": "Image right (default)",
+        "help": "Place the optional image beside or around the TOC. A background image must keep the TOC readable.",
+        "glyph": "structure"
+      }
+    }
+  ],
+  "producerProjections": {
+    "schema-manifest.json": "45b6ed81f36a325f82a067758dc6e19911aa682e65322a9eea45cfd671f44e27",
+    "authoring-contract.json": "e5fc90cc10a54ecf91addc2e475e3f84f8b456ac68324850be592d5b6063730c",
+    "source-record-contract.json": "874cb6b45c345407223f22e6b4db6171ca9bacfeb3681c7ef7e5bb4c890df519"
+  },
+  "candidateProducerProjections": {
+    "schema-manifest.json": "45b6ed81f36a325f82a067758dc6e19911aa682e65322a9eea45cfd671f44e27",
+    "authoring-contract.json": "e5fc90cc10a54ecf91addc2e475e3f84f8b456ac68324850be592d5b6063730c",
+    "source-record-contract.json": "874cb6b45c345407223f22e6b4db6171ca9bacfeb3681c7ef7e5bb4c890df519"
+  }
+}

@@ -1,0 +1,10 @@
+id: scalemenu
+type: plugin
+name: Scalemenu
+output-root: plugin/scalemenu
+
+outputs: [presentation]
+inject:
+  html-body-end: [native-plugin.js]
+
+include-paths: [scalemenu.js, native-plugin.js]

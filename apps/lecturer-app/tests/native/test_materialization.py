@@ -1,0 +1,181 @@
+from pathlib import Path
+from dataclasses import replace
+from unittest.mock import patch
+import errno
+import os
+import hashlib
+import pytest
+from app.template_architecture.materializer import TemplateMaterializer, ImmutableResourceCache
+from app.template_architecture.models import ArtifactManifest, ArtifactType, ResolvedComposition, AssetMode
+from app.logseq.native import NativeDataError
+from app.template_architecture import materializer as resource_storage
+
+
+def composition(tmp_path):
+    source = tmp_path/'checkout'
+    source.mkdir()
+    for name, data in {'presentation.typ': b'#text("Original")', 'theme.css': b'original css',
+                       'font.ttf': b'original font', 'image.png': b'original image', 'script.js': b'original script'}.items():
+        (source/name).write_bytes(data)
+    manifest = source/'manifest.yaml'
+    manifest.write_text('id: sample\ntype: template\n')
+    sha = hashlib.sha256(manifest.read_bytes()).hexdigest()
+    template = ArtifactManifest('sample', ArtifactType.TEMPLATE, source=source,
+                                manifest_path=manifest, manifest_sha256=sha)
+    return ResolvedComposition(template, (), (), (), None, AssetMode.AUTO)
+
+
+@pytest.mark.parametrize('mode', list(AssetMode))
+def test_every_strategy_freezes_checkout_and_records_complete_closure(tmp_path, mode):
+    c = composition(tmp_path)
+    materializer = TemplateMaterializer(cache_dir=tmp_path/'cache')
+    snapshot = materializer.capture(c, generated={'presentation.typ': b'#text("Generated")'})
+    result = materializer.materialize(c, tmp_path/'generation', mode=mode, snapshot=snapshot)
+    before = {f.relative_path: f.target.read_bytes() for f in result.files}
+    for path in c.template.source.iterdir():
+        path.write_bytes(b'changed')
+    assert before == {f.relative_path: f.target.read_bytes() for f in result.files}
+    assert len(result.manifest_bytes) == 1
+    assert result.requested_mode == mode
+    for f in result.files:
+        assert f.source.is_relative_to(tmp_path/'cache/objects/sha256')
+        assert not f.source.stat().st_mode & 0o222
+        assert f.sha256 == hashlib.sha256(f.target.read_bytes()).hexdigest()
+        assert f.size == len(f.target.read_bytes())
+        if f.strategy == 'symlink':
+            assert f.target.is_symlink() and f.target.resolve() == f.source
+    if mode in (AssetMode.HYBRID, AssetMode.AUTO):
+        assert (tmp_path/'generation/font.ttf').is_symlink()
+        assert not (tmp_path/'generation/presentation.typ').is_symlink()
+    assert result.provenance()['resources']
+
+
+def test_missing_link_support_errors_for_required_modes_and_records_auto_copy(tmp_path):
+    c = composition(tmp_path)
+    m = TemplateMaterializer(cache_dir=tmp_path/'cache')
+    with patch('app.template_architecture.materializer.os.symlink', side_effect=OSError('disabled')):
+        for mode in [AssetMode.SYMLINK, AssetMode.HYBRID]:
+            with pytest.raises(NativeDataError, match='IMMUTABLE_LINK_UNAVAILABLE'):
+                m.materialize(c, tmp_path/mode.value, mode=mode)
+            assert not list((tmp_path/mode.value).rglob('*.typ'))  # Rollback partial workspace.
+        result = m.materialize(c, tmp_path/'auto')
+    assert result.effective_mode == AssetMode.COPY
+    assert result.diagnostics == ('IMMUTABLE_LINK_COPY_FALLBACK',)
+    assert all(not f.target.is_symlink() for f in result.files)
+
+
+def test_cache_never_overwrites_or_silently_repairs_corruption(tmp_path):
+    cache = ImmutableResourceCache(tmp_path/'cache')
+    path = cache.put(b'original')
+    inode = path.stat().st_ino
+    assert cache.put(b'original').stat().st_ino == inode
+    path.chmod(0o644)
+    path.write_bytes(b'corrupt!')
+    with pytest.raises(NativeDataError, match='CACHE_INTEGRITY_ERROR'):
+        cache.put(b'original')
+    assert path.read_bytes() == b'corrupt!'
+
+
+def test_changed_streamed_app_input_does_not_publish_a_cache_object(tmp_path, monkeypatch):
+    comp = composition(tmp_path)
+    source = tmp_path / 'app'
+    source.mkdir()
+    model = source / 'model.onnx'
+    model.write_bytes(b'original')
+    app = ArtifactManifest('app', ArtifactType.APP, source=source)
+    comp = replace(comp, apps=(app,))
+    cache_dir = tmp_path / 'cache'
+    materializer = TemplateMaterializer(cache_dir=cache_dir)
+    monkeypatch.setattr(resource_storage, 'APP_DISK_THRESHOLD', 4)
+    original = resource_storage.stream_digest
+
+    def change_source(stream, destination=None):
+        result = original(stream, destination)
+        if destination is not None:
+            before = model.stat()
+            model.write_bytes(b'modified')
+            # The source check compares size, mtime and ctime. A same-size rewrite
+            # within one tick of a coarse kernel clock keeps all three, which the
+            # check cannot see; a later modification time models a visible change.
+            os.utime(model, ns=(before.st_atime_ns, before.st_mtime_ns + 1_000_000_000))
+        return result
+
+    monkeypatch.setattr(resource_storage, 'stream_digest', change_source)
+    with pytest.raises(NativeDataError, match='COMPOSITION_RESOURCES_CHANGED'):
+        materializer.capture(comp)
+    assert list((cache_dir / 'objects/sha256').iterdir()) == []
+
+
+def test_changed_manifest_and_escaping_sources_fail_before_materialization(tmp_path):
+    c = composition(tmp_path)
+    m = TemplateMaterializer(cache_dir=tmp_path/'cache',verify_hashes=True)
+    c.template.manifest_path.write_text('changed')
+    with pytest.raises(NativeDataError, match='COMPOSITION_MANIFEST_CHANGED'):
+        m.capture(c)
+    c = replace(c, template=replace(c.template, manifest_path=None))
+    (c.template.source/'escape.png').symlink_to(tmp_path/'outside')
+    with pytest.raises(NativeDataError, match='RESOURCE_SOURCE_SYMLINK'):
+        m.capture(c)
+    (c.template.source/'escape.png').unlink()
+    c = replace(c, template=replace(c.template, output_root='../escape'))
+    with pytest.raises(NativeDataError, match='RESOURCE_PATH_INVALID'):
+        m.capture(c)
+
+
+def test_two_pass_capture_detects_concurrent_edits_and_reusing_output_is_rejected(tmp_path):
+    c = composition(tmp_path)
+    m = TemplateMaterializer(cache_dir=tmp_path/'cache',verify_hashes=True)
+    original = m._capture_once
+    count = 0
+    def changed(comp):
+        nonlocal count
+        count += 1
+        if count == 2:
+            (c.template.source/'image.png').write_bytes(b'new image')
+        return original(comp)
+    with patch.object(m, '_capture_once', changed):
+        with pytest.raises(NativeDataError, match='COMPOSITION_RESOURCES_CHANGED'):
+            m.capture(c)
+    m.materialize(c, tmp_path/'generation', mode=AssetMode.COPY)
+    with pytest.raises(NativeDataError, match='RESOURCE_OUTPUT_EXISTS'):
+        m.materialize(c, tmp_path/'generation', mode=AssetMode.COPY)
+    assert (tmp_path/'generation/image.png').read_bytes() == b'new image'
+
+
+def test_generated_bytes_extend_accepted_snapshot_without_recapturing_mutable_sources(tmp_path):
+    c=composition(tmp_path);m=TemplateMaterializer(cache_dir=tmp_path/'cache');snapshot=m.capture(c)
+    (c.template.source/'image.png').write_bytes(b'changed after acceptance')
+    extended=snapshot.with_generated({'main.typ':b'generated native source'})
+    result=m.materialize(c,tmp_path/'generation',snapshot=extended,mode=AssetMode.COPY)
+    assert (result.output_dir/'image.png').read_bytes()==b'original image'
+    assert (result.output_dir/'main.typ').read_bytes()==b'generated native source'
+    assert snapshot.fingerprint!=extended.fingerprint
+    with pytest.raises(NativeDataError):snapshot.with_generated({'../escape':b'x'})
+
+
+def test_private_compiler_inputs_compile_with_regular_links_or_copy_fallback(tmp_path):
+    from datetime import datetime, timezone
+    from app.compiler_process import compile_bounded
+
+    selected = composition(tmp_path)
+    materializer = TemplateMaterializer(cache_dir=tmp_path/'cache')
+    snapshot = materializer.capture(selected, generated={
+        'main.typ': b'#include "presentation.typ"\nRead-only compiler workspace.',
+    })
+    expected = None
+    for mode in ('hardlink', 'copy'):
+        workspace = tmp_path/mode
+        if mode == 'copy':
+            with patch.object(materializer, '_link_compile_input', return_value=False):
+                result = materializer.materialize_compile_inputs(selected, workspace, snapshot=snapshot)
+        else:
+            result = materializer.materialize_compile_inputs(selected, workspace, snapshot=snapshot)
+        assert all(item.strategy == mode and not item.target.is_symlink() for item in result.files)
+        pdf = compile_bounded(workspace/'main.typ', root=workspace,
+                              timestamp=datetime(2026, 1, 1, tzinfo=timezone.utc), fonts='packaged')
+        if expected is None:
+            expected = pdf
+        assert pdf == expected and pdf.startswith(b'%PDF-')
+
+    with patch('app.template_architecture.materializer.os.link', side_effect=OSError(errno.EXDEV, 'cross-device')):
+        assert not materializer._link_compile_input(tmp_path/'source', tmp_path/'destination')

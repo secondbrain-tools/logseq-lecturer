@@ -1,0 +1,18 @@
+
+> publisher-extension-native-e2e@0.1.0 test
+> playwright test --grep Ribbon DesignProfile
+
+
+Running 1 test using 1 worker
+
+(node:749091) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:749091) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Profile procedure: native fixture ready
+Profile procedure: reference and local override saved
+Profile procedure: exported override
+Profile procedure: exported reset
+  ✓  1 specs/ribbon-profile.spec.mjs:12:1 › Ribbon DesignProfile procedure assigns, exports and resets local overrides (2.3m)
+
+  1 passed (2.4m)

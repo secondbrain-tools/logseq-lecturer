@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 20,
+  "types": [],
+  "fields": [
+    {
+      "key": "date_format",
+      "apiKey": "logseq_lecturer_date_format",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "metadata.dateFormat",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "metadata.dateFormat"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "numeric",
+          "uuid": "afe497e4-f106-5514-8725-3e59b788b0fa",
+          "label": "Numeric",
+          "help": "Numeric — Choose how the date is written on Slides and in the PDF. Clear the value to use the Design profile’s format or the template default. A custom text is shown as typed.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "iso",
+          "uuid": "b3ea7a2a-ae51-51f3-b4aa-803a747d7401",
+          "label": "ISO",
+          "help": "ISO — Choose how the date is written on Slides and in the PDF. Clear the value to use the Design profile’s format or the template default. A custom text is shown as typed.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "long-de",
+          "uuid": "ec555318-3dea-50f5-a3e3-69d0133d1613",
+          "label": "Long (German)",
+          "help": "Long (German) — Choose how the date is written on Slides and in the PDF. Clear the value to use the Design profile’s format or the template default. A custom text is shown as typed.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "long-en",
+          "uuid": "c07664e6-fa26-59c0-85a6-09d1650c7cae",
+          "label": "Long (English)",
+          "help": "Long (English) — Choose how the date is written on Slides and in the PDF. Clear the value to use the Design profile’s format or the template default. A custom text is shown as typed.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "month-year-de",
+          "uuid": "809bffa9-bd67-5847-add9-068522ad7875",
+          "label": "Month and year (German)",
+          "help": "Month and year (German) — Choose how the date is written on Slides and in the PDF. Clear the value to use the Design profile’s format or the template default. A custom text is shown as typed.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "month-year-en",
+          "uuid": "311460a4-a950-5627-af4e-5640c2c01678",
+          "label": "Month and year (English)",
+          "help": "Month and year (English) — Choose how the date is written on Slides and in the PDF. Clear the value to use the Design profile’s format or the template default. A custom text is shown as typed.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Metadata",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "help": "Choose how the date is written on Slides and in the PDF. Clear the value to use the Design profile’s format or the template default. A custom text is shown as typed.",
+        "glyph": "property"
+      }
+    }
+  ],
+  "extendFields": [],
+  "reviseFields": [],
+  "producerProjections": {
+    "schema-manifest.json": "b9206a20e5dcbd4b66f4e9b81b161a0231865c7e004b41e066bcf7b9d21d10b2",
+    "authoring-contract.json": "e7abe36e4e05d204cdcaf931f47dc5ddd4afb20b9b3a4db477fbb61468324987",
+    "source-record-contract.json": "f2f524d7024a03ddeb62aef67afbe80a79f6170d5b4f93860245179c4b228c86"
+  }
+}

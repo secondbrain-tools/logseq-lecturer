@@ -1,0 +1,56 @@
+
+> logseq-publisher-suite@0.9.0 check
+> python3 scripts/suite.py check
+
+Builtin inventory: 308 files verified
+
+> logseq-plugin-publisher@0.9.0 check
+> node scripts/check.mjs
+
+Checked 126 JavaScript files. Valid schema: 23 tags, 219 properties, 407 choices.
+
+> logseq-plugin-publisher@0.9.0 check:build
+> node scripts/verify-build.mjs
+
+Verified release 0.9.0, build 7968d7da3d7bc0ed: bundle and 66 input hashes match.
+Current producer projections match source; no files regenerated
+PASS: frozen packaged contracts, 24 shared vectors, source/matrix hashes, isolated Python-only runtime loading.
+Frozen runtime contracts verified: 11 files, 24 shared Python vectors, build 577ca4743c170e8f, input 24ede3d9d44d603e0da31849fb746aef551fef3d428640eac21ff5cd751950a9.
+Architecture: 109 resolved modules; 31 explicit legacy edges; no new violations
+Architecture: 64 JS modules; resolved static imports, re-exports and literal dynamic imports
+{
+  "status": "ok",
+  "catalog": {
+    "status": "checked",
+    "path": "openspec/catalog.json",
+    "owners": 4,
+    "unlisted_main_specs": [],
+    "note": "Structural check only; dependency completeness and conformance need review."
+  },
+  "decisions": {
+    "status": "checked",
+    "count": 2,
+    "records": [
+      {
+        "path": "openspec/specs/suite-distribution/architecture/ADR-suite-002.md",
+        "id": "ADR-suite-002",
+        "title": "Embedded CPython AppImage and coordinated versions",
+        "status": "Accepted",
+        "date": "2026-11-18",
+        "scope": "Suite distribution",
+        "references": []
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/ADR-suite-001.md",
+        "id": "ADR-suite-001",
+        "title": "Snapshot monorepo with owned deployment boundaries",
+        "status": "Accepted",
+        "date": "2026-11-18",
+        "scope": "Suite",
+        "references": []
+      }
+    ]
+  },
+  "note": "Structural check only; this does not establish decision authority, approval, architecture correctness, code conformance, or delivery acceptance."
+}
+Local documentation sources verified; external URLs and code conformance were not checked.

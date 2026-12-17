@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "change": "enable-unified-github-releases",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "b992e09a73d9b38eb4910cb18e406441d47dc7ee2676632c8a278824065cbd9b"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "4763ead383721620780120b82e7ac3f869c0cd08cf1438bb3ceee5cdfa819ce8"
+    },
+    {
+      "path": "design.md",
+      "sha256": "f7938f8cce6edeeee68185ba2a3401a912a792bd7d25c752e8cbff6fb72f6490"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "f9f3d76954002cebf6d2ecd05f7ab5e97c5952a14057188eefc49459c5718548"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "15612ee8d8cab6d29d8dc0cb715f96828e10b95cf8f186f523e557aa1d57cca1"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "8c2a061753dbb30540c66edd5efe04f6fce3de2b7c12c100ca9e214cb06937f9"
+    },
+    {
+      "path": "specs/suite-release-ci/spec.md",
+      "sha256": "4c9a541ff5c3632030c47a449b8bb8c1cb38eae16f6a9de3135819ea35747979"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "d12d7681811570b9b36da207b41cb983b53cd4c5e2ee0cba33023f1001d6681f"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "40b8c55eb2d926be6e0de2e39f18ffec7d1420654d72e5cbbb6e97fe3cc6ef43"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Manually reconciled the adopted/new requirement deltas against the empty initial baseline; no repeated native sync.",
+    "files": [
+      {
+        "source": "specs/suite-release-ci/spec.md",
+        "target": "openspec/specs/suite-release-ci/spec.md",
+        "sha256": "03c78bb27e19f38a8bc463e4bf31a187e9d172fa9b55fe4b2bbb48a6d1edded8"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "Reuses integrated foundation model/map/decision; no semantic model change or new ADR is needed.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed changed sections, contract ownership, English glossary grouping/order and output navigation; fresh source/render checks recorded in verification.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "819e79f82be8a341b40512fcdefb8df92ec5120dee06097cbbab11e5aa75700c"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "9f1507c68749e89b90b334fe473966f5fa4c913f1de27af141adc13f6ffde065"
+      },
+      {
+        "path": "docs/migration/implementation-map.md",
+        "sha256": "30557b43cad130720149da5051f1df6231958de47266885c0fd39623f794c8e7"
+      },
+      {
+        "path": "user-doc/releases.md",
+        "sha256": "bf2b7513f4959f2e000dc2337c73238c08fa909584526b77b8602bdcbdc035e5"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "32fd8eea415d94c58577659bc4a752331adca4be04509d22b92a24b0ce0b5aa0"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "f3697b88bee5b5d9ea49583c0249cc6f7fb7072d2e4d3a5af5b04e39882150dc"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "3573ecc257393a6d974e76dafacc89abe3e54dff12c9de7ecf295fb220687d6f"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "c2b76078c1fa79bbe94627899bf25d440b239f352e7c266c08e10002e94c6b0c"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-001.md",
+        "sha256": "349838c777649d2aa43b6b24aac95f89ceaf282fa2dfe984c595e19ee2e3e862"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-release-ci/spec.md",
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-001.md"
+    ]
+  }
+}

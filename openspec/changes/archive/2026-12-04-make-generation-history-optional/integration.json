@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "change": "make-generation-history-optional",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "1db0b434054e02e9484370d92fc63af11878633d65a06e926274342e4305dded"
+    },
+    {
+      "path": "architectural-decisions/ADR-suite-010.md",
+      "sha256": "8d90aa19a5f2af96b0186066881814a8f5403e824fabb9ee606d9b559111e5c8"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "8b7e2afddafbd75cfca2af9eff9a43a3c5c62da647f610ee1bc919f963d00e88"
+    },
+    {
+      "path": "companions/publication-modes.md",
+      "sha256": "4ab2b0b3c706b0cb83e4a948625ae6da4cf8c7a23cecbdf62d773c6bb24d583a"
+    },
+    {
+      "path": "design.md",
+      "sha256": "dd869d6ddc4c35d3e024c21ffa9a18178dab1a63f1e9b9eb6ac20af597f277b9"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "b8b60b10d1e16f6569e07ca52139ee071f9f1e3e4bb8b7b8c6e75294e41375b1"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "b3d5b5dd031ef2679be73d6e596ca8cf2d1ce4c9cff9186234b183e807e358ce"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "55e0a90a89a583f970491cb5f7924da7e75b93ea928775e3e1dd82d736e3d5b0"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "472738b58dda5debff5f761fe061510336d8ae8f39eb89095cb17b054e2b6179"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "8881d4952281c85062146690fd261562e40898de66bd5fd8fe472a9367d47d75"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "603531618de5c53bcfacd6600729f33999c3741729306fbd6ed43c9b538224fa"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged the layout and mode requirements into suite foundation while preserving existing scenarios and reconciling shared coverage.",
+    "files": [
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "ea61405ce11547a9f9d0d802176d78a319016e8cdca189ca01f757c427cefa1b"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Published the approved location and mode companion clauses, owned model and implementation map, and the accepted decision.",
+    "files": [
+      {
+        "source": "companions/publication-modes.md",
+        "target": "apps/publisher/contracts/drafts/artifact-lifecycle-contract.json",
+        "sha256": "0f647b237a6d0701b355dd3196c16b114b7403e922b6707b0f00b871f0aff7d1",
+        "action": "publish"
+      },
+      {
+        "source": "domain-model-changes.md",
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "875c79a087baa629918bd3189f727ea465b29b6396d7347062830c5a20a7275e",
+        "action": "publish"
+      },
+      {
+        "source": "design.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "b9b61969ffc2681cdedd76bdbb2b73388e3f75d2f129115e8820062ba478a34e",
+        "action": "publish"
+      },
+      {
+        "source": "architectural-decisions/ADR-suite-010.md",
+        "target": "openspec/specs/suite-foundation/architecture/ADR-suite-010.md",
+        "sha256": "18be0c952bc7cdb5c9ad129a81e2da75bc19e85f3aab2da20dfa137e83a6e3bf",
+        "action": "publish"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed configuration and report guidance, model anchors, runtime view, catalog and handbook navigation against the published contracts.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "b48bade096f19310126c31b873106d54c6878d092baadf8fcf05bf395d3864b0"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "16821dbcae26e365eb6539d7f06a2fea128eff5f506d2241bb8f2aae9f9993c6"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "49288cbdea83759a08880f6f6fb362fe6f3f5fa738802b9d28eb784c53d241de"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "3e9a64236a7f67931fbb9c73841a621deb820f6021a685ba075234881bcfde3e"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-010.md",
+        "sha256": "4aa4cb07307667a6f747129d62e01513db1c8f101397596b0285af081a9fe63f"
+      },
+      {
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": "2da0ecc72ad5ddc3065adfbf7431d1948ef07446bcc91863c444916df8c7f45a"
+      },
+      {
+        "path": "apps/publisher/README.md",
+        "sha256": "6a3684b908ab4df6b5bfaf22222f0b006edd22a4b79a79897df58537e0353a97"
+      },
+      {
+        "path": "apps/publisher/docs/native-config.example.yaml",
+        "sha256": "ffa2a853eade595b9a601f9bb82b7e5de86bca389838ecab98280d504f3353de"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "2073dc93ca94cb13c0017dd5b6c4a007b9f103cb81140f34fd977832c80d6609"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "c8c5c29354e22d39da030a5e0131057b1ec17d60c062e70e80cb8b6fbd15d6ee"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/spec.md",
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md"
+    ]
+  }
+}

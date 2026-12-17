@@ -1,0 +1,5 @@
+{
+  "manifest": "docs/design-authoring-inputs.current.json",
+  "inputFingerprint": "fb51446e04f99de64587c4b053989bbb1556af618d7fd63f88a63f8475b0bbf0",
+  "gate": "docs/migration/evidence/LR-01/result.json"
+}

@@ -1,0 +1,22 @@
+{
+  "fixture": "M9 SDK-captured native rows replayed through FixtureHost and NativeProcessor",
+  "clock": "2026-11-05T00:00:00+00:00",
+  "adjustments": [
+    "Expose the legacy main Contents block in both outputs.",
+    "Enable the legacy automatic overview of the second Chapter by clearing its local exclusion."
+  ],
+  "comparisons": {
+    "contents.html": {
+      "before": "ac6981700ccc86955ccb04f7800c776bee45365af2f2ae555e64ac63974404f9",
+      "candidate": "ac6981700ccc86955ccb04f7800c776bee45365af2f2ae555e64ac63974404f9"
+    },
+    "document.txt": {
+      "before": "c420e1f16f5fefcb8ba37963a8e82a37d63d35b4c1233511cf889d3e7e24f398",
+      "candidate": "c420e1f16f5fefcb8ba37963a8e82a37d63d35b4c1233511cf889d3e7e24f398"
+    },
+    "document.pdf": {
+      "before": "541938b10edb417ea8983ec69f765bb83416d5216f67457053f1721d0e69ac72",
+      "candidate": "541938b10edb417ea8983ec69f765bb83416d5216f67457053f1721d0e69ac72"
+    }
+  }
+}

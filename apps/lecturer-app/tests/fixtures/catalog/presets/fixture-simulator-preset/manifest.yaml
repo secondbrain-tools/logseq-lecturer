@@ -1,0 +1,5 @@
+id: fixture-simulator-preset
+type: preset
+name: Fixture simulator preset
+apps:
+  - fixture-simulator

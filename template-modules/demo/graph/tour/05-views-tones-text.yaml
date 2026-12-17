@@ -1,0 +1,247 @@
+# Chapter 5: how blocks look. View and tone are independent; text size, spacing
+# and backgrounds are settings of the Design tab.
+- chapter: Views, tones and text
+  id: styling
+  set: { default_block_view: card, repeat_chapter_heading: every }
+  children:
+    - slide: Five views
+      id: styling-views
+      set: { slide_layout: columns, layout_gap: small }
+      children:
+        - group: Quiet views
+          children:
+            - block: Plain
+              set: { view: plain }
+              children:
+                - text: No surface at all.
+            - block: Card
+              set: { view: card }
+              children:
+                - text: A surface with a border.
+            - block: Callout
+              set: { view: callout }
+              children:
+                - text: A marked box with a heading.
+        - group: Loud views
+          children:
+            - block: Statement
+              set: { view: statement }
+              children:
+                - text: One sentence that stands alone.
+            - block: Hero
+              set: { view: hero }
+              children:
+                - text: The main message of a Slide.
+
+    - slide: General tones
+      id: styling-tones
+      set: { slide_layout: columns, layout_gap: small }
+      children:
+        - group: First column
+          children:
+            - block: Neutral
+              set: { view: callout, tone: neutral }
+            - block: Information
+              set: { view: callout, tone: info }
+            - block: Success
+              set: { view: callout, tone: success }
+        - group: Second column
+          children:
+            - block: Warning
+              set: { view: callout, tone: warning }
+            - block: Danger
+              set: { view: callout, tone: danger }
+            - block: Important
+              set: { view: callout, tone: important }
+
+            - block: Tip
+              set: { view: callout, tone: tip }
+
+    - slide: Teaching tones
+      id: styling-teaching-tones
+      set: { slide_layout: columns, layout_gap: small }
+      children:
+        - group:
+          children:
+            - block: Which sum is most likely?
+              set: { view: card, tone: question }
+            - block: List the pairs that make seven.
+              set: { view: card, tone: exercise }
+            - block: Six pairs make seven.
+              set: { view: card, tone: solution }
+        - group:
+          children:
+            - block: A pair records both dice in order.
+              set: { view: card, tone: definition }
+            - block: Three and four make seven.
+              set: { view: card, tone: example }
+            - block: More pairs mean a higher chance.
+              set: { view: card, tone: summary }
+
+    - slide: Every view takes every tone
+      id: styling-combinations
+      set: { slide_layout: columns, layout_gap: small }
+      children:
+        - block: Card, success
+          set: { view: card, tone: success }
+          children:
+            - text: View chooses the shape.
+        - block: Statement, danger
+          set: { view: statement, tone: danger }
+        - block: Hero, information
+          set: { view: hero, tone: info }
+          children:
+            - text: Tone chooses the symbol and colour.
+
+    - slide: A different view per output
+      id: styling-per-output
+      set: { slide_layout: columns, layout_gap: small }
+      children:
+        - group: Slide and PDF differ
+          children:
+            - block: Hero on the Slide, card in the PDF
+              set: { presentation_view: hero, document_view: card }
+              children:
+                - text: "**Set per output** stores one view for the Presentation and one for the PDF."
+            - block: Statement on the Slide, callout in the PDF
+              set: { presentation_view: statement, document_view: callout }
+        - group: More pairs
+          children:
+            - block: Card on the Slide, plain in the PDF
+              set: { presentation_view: card, document_view: plain }
+            - block: Callout on the Slide, statement in the PDF
+              set: { presentation_view: callout, document_view: statement }
+            - block: Plain on the Slide, hero in the PDF
+              set: { presentation_view: plain, document_view: hero }
+
+    - slide: A different tone per output
+      id: styling-tone-per-output
+      set: { slide_layout: columns, layout_gap: small }
+      children:
+        - group: First column
+          children:
+            - block: Warning on the Slide, information in the PDF
+              set: { view: callout, presentation_tone: warning, document_tone: info }
+            - block: Information on the Slide, warning in the PDF
+              set: { view: callout, presentation_tone: info, document_tone: warning }
+            - block: Success on the Slide, neutral in the PDF
+              set: { view: callout, presentation_tone: success, document_tone: neutral }
+        - group: Second column
+          children:
+            - block: Danger on the Slide, important in the PDF
+              set: { view: callout, presentation_tone: danger, document_tone: important }
+            - block: Important on the Slide, danger in the PDF
+              set: { view: callout, presentation_tone: important, document_tone: danger }
+            - block: Neutral on the Slide, success in the PDF
+              set: { view: callout, presentation_tone: neutral, document_tone: success }
+
+    - slide: Quotes
+      id: styling-quote
+      set: { slide_layout: centered-stack }
+      children:
+        - quote: The outline is the presentation. Everything else is a setting.
+          set: { quote_author: A Lecturer user }
+        - text: A **Quote** is a type of its own with an attribution. It can carry a citation like any other text.
+
+    - slide: Text size
+      id: styling-text
+      set: { slide_layout: columns }
+      children:
+        - block: Font scale 0.8
+          set: { font_scale: 0.8 }
+          children:
+            - text: "**Font scale** multiplies the text size of a block and of everything inside it."
+        - block: Normal size
+          children:
+            - text: This block uses the text size of the Slide.
+        - block: Font size 1.4em
+          set: { font_size: 1.4em }
+          children:
+            - text: "**Font size** sets a length."
+
+    - slide: Bullets
+      id: styling-bullets
+      set: { slide_layout: columns }
+      children:
+        - block: With bullets
+          set: { presentation_bullets: true, document_bullets: true }
+          children:
+            - text: Child blocks are a list.
+            - text: Each child gets a marker.
+        - block: Without bullets
+          set: { presentation_bullets: false, document_bullets: false }
+          children:
+            - text: The same children,
+            - text: printed as paragraphs.
+
+    - slide: Margin and padding
+      id: styling-spacing
+      set: { slide_layout: columns, layout_gap: none }
+      children:
+        - block: Margin 2em
+          set: { margin: 2em }
+          children:
+            - text: Space around the block.
+        - block: Padding 2em
+          set: { padding: 2em }
+          children:
+            - text: Space inside the block.
+        - block: Single sides
+          set: { margin_top: 3em, margin_right: 0.5em, margin_bottom: "0", margin_left: 0.5em, padding_top: 0.2em, padding_right: 2em, padding_bottom: 1.5em, padding_left: 2em }
+          children:
+            - text: Each side can have its own value.
+
+    - slide: Block colour and Slide colour
+      id: styling-colours
+      set: { slide_background: "#cfe6e1", background_opacity: 0.9, slide_layout: columns }
+      children:
+        - block: A block with its own colour
+          set: { block_background: "#e9c46a" }
+          children:
+            - text: "A block takes a **Color** of its own."
+        - block: A block on the Slide colour
+          set: { view: plain, block_background: "#fdfcf9" }
+          children:
+            - text: "The Slide has the **Color** `#cfe6e1` with 90 % **Opacity**."
+
+    - slide: Pictures behind a Slide and a block
+      id: styling-backgrounds
+      set: { slide_layout: columns }
+      children:
+        - slide-background:
+          image: images/backdrop.png
+          alt: Bands of teal with three circles
+          set: { background_fit: cover, background_position: top-right, background_media_opacity: 0.25 }
+        - block: A block with a picture behind it
+          set: { view: card }
+          children:
+            - block-background:
+              image: images/paper.png
+              alt: A light dotted paper texture
+              set: { background_fit: cover, background_position: center, background_media_opacity: 0.9 }
+            - text: A **Block background** child puts a picture or a video behind the block.
+        - block: The Slide background
+          set: { view: card }
+          children:
+            - text: A **Slide background** child does the same for the whole Slide. Fit, position and opacity are its settings.
+
+    - slide: Presets
+      id: styling-presets
+      set: { slide_layout: columns, layout_ratio: equal, layout_gap: small }
+      children:
+        - group: Presets for a block
+          children:
+            - block: Warning
+              set: { view: callout, tone: warning }
+              children:
+                - text: A preset writes several settings at once.
+            - block: Information
+              set: { view: callout, tone: info }
+            - block: Success
+              set: { view: callout, tone: success }
+        - group: More presets
+          children:
+            - block: Key takeaway
+              set: { view: statement, tone: important }
+            - text: "**Side-by-side comparison** gives two equal columns, as here."
+            - text: "**Showcase table** sets up a table; the next Chapter shows one."

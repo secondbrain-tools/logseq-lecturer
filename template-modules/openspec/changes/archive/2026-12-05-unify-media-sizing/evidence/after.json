@@ -1,0 +1,268 @@
+[
+ {
+  "i": 1,
+  "title": "LLM-gestützte Softwareentwicklung",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 2,
+  "title": "",
+  "scale": null,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 3,
+  "title": "Lehrevaluation",
+  "scale": 1,
+  "media": [
+   [
+    500,
+    500
+   ]
+  ],
+  "scrollable": 0
+ },
+ {
+  "i": 4,
+  "title": "",
+  "scale": null,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 5,
+  "title": "CLI Coding Agents vs. IDE-Integrationen",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 6,
+  "title": "Vendor CLI Clients",
+  "scale": 1,
+  "media": [
+   [
+    772,
+    428
+   ]
+  ],
+  "scrollable": 0
+ },
+ {
+  "i": 7,
+  "title": "Open-Source CLI Coding Agents",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 8,
+  "title": "Open-Source Coding Agent Projekte",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 9,
+  "title": "Pi Coding Agent",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 10,
+  "title": "Pi Coding Agent Extensions",
+  "scale": 1,
+  "media": [
+   [
+    871,
+    500
+   ]
+  ],
+  "scrollable": 0
+ },
+ {
+  "i": 11,
+  "title": "",
+  "scale": null,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 12,
+  "title": "Language Server Protocol - Integrationen",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 13,
+  "title": "Git Nexus",
+  "scale": 1,
+  "media": [
+   [
+    650,
+    366
+   ]
+  ],
+  "scrollable": 0
+ },
+ {
+  "i": 14,
+  "title": "Plannotator",
+  "scale": 1,
+  "media": [
+   [
+    896,
+    500
+   ]
+  ],
+  "scrollable": 0
+ },
+ {
+  "i": 15,
+  "title": "Interessante Pi Extensions",
+  "scale": 0.641,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 16,
+  "title": "",
+  "scale": null,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 17,
+  "title": "Manuelle Workflows",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 18,
+  "title": "Agentic Orchestration mit Subagents",
+  "scale": 1,
+  "media": [
+   [
+    567,
+    714
+   ]
+  ],
+  "scrollable": 0
+ },
+ {
+  "i": 19,
+  "title": "",
+  "scale": null,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 20,
+  "title": "Ralph Wiggum Loop",
+  "scale": 1,
+  "media": [
+   [
+    306,
+    500
+   ]
+  ],
+  "scrollable": 0
+ },
+ {
+  "i": 21,
+  "title": "Ralph Loop mit Ende-Bedingung",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 22,
+  "title": "Beispiel : Ralph PROMPT_build.md (1)",
+  "scale": 0.813,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 23,
+  "title": "Einfacher Python Orchestrator",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 24,
+  "title": "Demo",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 25,
+  "title": "Fertige Orchestrierungs-Lösungen",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 26,
+  "title": "",
+  "scale": null,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 27,
+  "title": "Grundidee",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 28,
+  "title": "Nutzen",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 29,
+  "title": "Worktrees anlegen",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 30,
+  "title": "Weiteres Worktree Management",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 31,
+  "title": "Parallel aus einem Feature-Branch arbeiten (1)",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 32,
+  "title": "Parallel aus einem Feature-Branch arbeiten (2)",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ },
+ {
+  "i": 33,
+  "title": "Parallel aus einem Feature-Branch arbeiten (3)",
+  "scale": 1,
+  "media": [],
+  "scrollable": 0
+ }
+]

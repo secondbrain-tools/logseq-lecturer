@@ -1,0 +1,46 @@
+{
+  "name": "logseq-lecturer",
+  "version": "0.10.0",
+  "private": true,
+  "workspaces": [
+    "apps/lecturer-plugin",
+    "apps/lecturer-plugin/tests/e2e",
+    "apps/lecturer-app/tests/e2e",
+    "demo/tools"
+  ],
+  "devDependencies": {
+    "@fission-ai/openspec": "1.13.2"
+  },
+  "scripts": {
+    "setup": "python3 scripts/suite.py setup",
+    "dev:app": "python3 scripts/suite.py dev-app",
+    "dev:plugin": "python3 scripts/suite.py dev-plugin",
+    "check": "python3 scripts/suite.py check",
+    "test": "python3 scripts/suite.py test",
+    "test:e2e": "python3 scripts/suite.py e2e",
+    "build": "python3 scripts/suite.py build",
+    "build:appimage": "python3 scripts/suite.py appimage",
+    "release:check": "python3 scripts/suite.py release-check",
+    "version:sync": "python3 scripts/suite.py version-sync",
+    "contracts:check": "python3 scripts/suite.py contracts-check",
+    "docs:check": "python3 scripts/suite.py docs-check",
+    "release:candidate": "python3 scripts/release.py candidate",
+    "release:qualify": "python3 scripts/suite.py qualify",
+    "release:assemble": "python3 scripts/release.py assemble",
+    "test:architecture": "python3 scripts/architecture.py && node scripts/architecture-js.mjs && python3 -m unittest discover -s scripts/tests",
+    "migration:check": "python3 scripts/migration_check.py",
+    "openspec:close": "python3 scripts/close_change.py",
+    "check:clean": "python3 scripts/clean_checkout.py",
+    "website:update-demo": "npm --prefix website run update-demo",
+    "website:build": "npm --prefix website run build",
+    "website:check": "npm run website:build && npm --prefix website test && node scripts/architecture-js.mjs",
+    "demo:graph": "npm run graph --workspace lecturer-demo-tools",
+    "demo:open": "npm run open --workspace lecturer-demo-tools",
+    "demo:generate": "npm run generate --workspace lecturer-demo-tools",
+    "demo:check": "npm run check --workspace lecturer-demo-tools",
+    "demo:screenshots": "npm run screenshots --workspace lecturer-demo-tools --"
+  },
+  "logseq": {
+    "id": "_60ptoavoy"
+  }
+}

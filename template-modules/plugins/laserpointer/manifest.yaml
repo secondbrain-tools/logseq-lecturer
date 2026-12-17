@@ -1,0 +1,10 @@
+id: laserpointer
+type: plugin
+name: Laserpointer
+output-root: plugin/laserpointer
+
+outputs: [presentation]
+inject:
+  html-body-end: [native-plugin.js]
+
+include-paths: [laserpointer.js, native-plugin.js]

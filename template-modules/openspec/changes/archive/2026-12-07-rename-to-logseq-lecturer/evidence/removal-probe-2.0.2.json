@@ -1,0 +1,390 @@
+{
+  "tagId": 195,
+  "numberWriteA": {
+    "ok": true,
+    "value": null
+  },
+  "numberWriteB": {
+    "ok": true,
+    "value": null
+  },
+  "numberWriteC": {
+    "ok": true,
+    "value": null
+  },
+  "property": [
+    [
+      {
+        "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_probe_number",
+        "index": true,
+        ":logseq.property/hide?": false,
+        ":logseq.property/type": "number",
+        "tags": [
+          {
+            "id": 3
+          }
+        ],
+        "id": 208,
+        "updated-at": 1796558559849,
+        "name": "logseq_lecturer_probe_number",
+        "uuid": "00000002-1455-5051-3900-000000000000",
+        "created-at": 1796558559849,
+        "content": "logseq_lecturer_probe_number",
+        "order": "b1W",
+        "title": "logseq_lecturer_probe_number",
+        "full-title": "logseq_lecturer_probe_number",
+        "cardinality": ":db.cardinality/one",
+        "valueType": ":db.type/ref",
+        "refs": [
+          {
+            "id": 3
+          },
+          {
+            "id": 23
+          }
+        ]
+      }
+    ]
+  ],
+  "valueBlocks": [
+    [
+      {
+        ":logseq.property/value": 195,
+        "parent": {
+          "id": 208
+        },
+        "id": 209,
+        "updated-at": 1796558559909,
+        "uuid": "6b154edf-f6c6-4121-b364-0cabec370364",
+        "created-at": 1796558559909,
+        "order": "b1X",
+        "page": {
+          "id": 208
+        },
+        "tx-id": 536870967,
+        ":logseq.property/created-from-property": {
+          "id": 208
+        }
+      }
+    ],
+    [
+      {
+        ":logseq.property/value": 100195,
+        "parent": {
+          "id": 208
+        },
+        "id": 210,
+        "updated-at": 1796558560003,
+        "uuid": "6b154ee0-7b53-4105-8af3-e64385a3a7ab",
+        "created-at": 1796558560003,
+        "order": "b1Y",
+        "page": {
+          "id": 208
+        },
+        "tx-id": 536870971,
+        ":logseq.property/created-from-property": {
+          "id": 208
+        }
+      }
+    ]
+  ],
+  "holderPulled": [
+    [
+      {
+        "parent": {
+          "id": 204
+        },
+        "tags": [
+          {
+            "id": 195
+          }
+        ],
+        "id": 205,
+        "updated-at": 1796558559911,
+        "uuid": "6b154edf-01d9-4ddb-9175-4a6ffa9d6cde",
+        "created-at": 1796558559544,
+        "content": "probe a",
+        "order": "a0",
+        "title": "probe a",
+        "full-title": "probe a",
+        ":plugin.property.logseq-lecturer/logseq_lecturer_probe_number": {
+          "id": 209
+        },
+        "page": {
+          "id": 204
+        },
+        "refs": [
+          {
+            "id": 23
+          },
+          {
+            "id": 195
+          },
+          {
+            "id": 208
+          }
+        ]
+      }
+    ]
+  ],
+  "incomingRows": [
+    [
+      205,
+      "refs",
+      195
+    ],
+    [
+      205,
+      "tags",
+      195
+    ],
+    [
+      209,
+      ":logseq.property/value",
+      195
+    ]
+  ],
+  "refAttributeCount": 54,
+  "refAttributeSample": [
+    ":logseq.property.view/gallery-asset-property",
+    ":logseq.property/asset",
+    ":logseq.property/created-from-property",
+    ":logseq.property/view-for"
+  ],
+  "refFilteredRows": {
+    "ok": true,
+    "value": [
+      [
+        205,
+        "tags",
+        195
+      ],
+      [
+        205,
+        "refs",
+        195
+      ]
+    ]
+  },
+  "removeValueA": {
+    "ok": true,
+    "value": null
+  },
+  "removeValueB": {
+    "ok": true,
+    "value": null
+  },
+  "valueBlocksAfterNodeRemoval": [
+    [
+      {
+        ":logseq.property/value": 100195,
+        "parent": {
+          "id": 208
+        },
+        "id": 210,
+        "updated-at": 1796558560003,
+        "uuid": "6b154ee0-7b53-4105-8af3-e64385a3a7ab",
+        "created-at": 1796558560003,
+        "order": "b1Y",
+        "page": {
+          "id": 208
+        },
+        "tx-id": 536870971,
+        ":logseq.property/created-from-property": {
+          "id": 208
+        }
+      }
+    ]
+  ],
+  "valueBlocksAfterOrphanRemoval": [
+    [
+      {
+        ":logseq.property/value": 100195,
+        "parent": {
+          "id": 208
+        },
+        "id": 210,
+        "updated-at": 1796558560003,
+        "uuid": "6b154ee0-7b53-4105-8af3-e64385a3a7ab",
+        "created-at": 1796558560003,
+        "order": "b1Y",
+        "page": {
+          "id": 208
+        },
+        "tx-id": 536870971,
+        ":logseq.property/created-from-property": {
+          "id": 208
+        }
+      }
+    ]
+  ],
+  "removeProperty": {
+    "ok": true,
+    "value": null
+  },
+  "propertyAfter": [],
+  "valueBlocksAfterPropertyRemoval": [],
+  "createViewTag": {
+    "ok": true,
+    "value": 211
+  },
+  "createViewTag2": {
+    "ok": true,
+    "value": 212
+  },
+  "viewsA": [
+    [
+      {
+        "parent": {
+          "id": 189
+        },
+        "id": 213,
+        "updated-at": 1796558560889,
+        "uuid": "00000006-5176-8486-7000-000000000000",
+        "created-at": 1796558560889,
+        "content": "All",
+        "order": "a0",
+        "title": "All",
+        "full-title": "All",
+        ":logseq.property.view/feature-type": "class-objects",
+        "page": {
+          "id": 189
+        },
+        ":logseq.property/view-for": {
+          "id": 211
+        }
+      }
+    ]
+  ],
+  "viewsB": [
+    [
+      {
+        "parent": {
+          "id": 189
+        },
+        "id": 214,
+        "updated-at": 1796558561629,
+        "uuid": "00000006-1850-0010-7500-000000000000",
+        "created-at": 1796558561629,
+        "content": "All",
+        "order": "a1",
+        "title": "All",
+        "full-title": "All",
+        ":logseq.property.view/feature-type": "class-objects",
+        "page": {
+          "id": 189
+        },
+        ":logseq.property/view-for": {
+          "id": 212
+        }
+      }
+    ]
+  ],
+  "viewIncomingRows": [
+    [
+      206,
+      "refs",
+      211
+    ],
+    [
+      206,
+      "tags",
+      211
+    ],
+    [
+      213,
+      ":logseq.property/view-for",
+      211
+    ]
+  ],
+  "deleteTagA": {
+    "ok": true,
+    "value": null
+  },
+  "tagAAfter": [],
+  "viewAAfterTagRemoval": [],
+  "removeViewB": {
+    "ok": true,
+    "value": null
+  },
+  "viewBAfter": [],
+  "deleteTagB": {
+    "ok": true,
+    "value": null
+  },
+  "tagBAfter": [],
+  "propertyViews": [
+    [
+      {
+        "parent": {
+          "id": 189
+        },
+        "id": 217,
+        "updated-at": 1796558563406,
+        "uuid": "00000006-1810-2714-9900-000000000000",
+        "created-at": 1796558563406,
+        "content": "All",
+        "order": "a0",
+        "title": "All",
+        "full-title": "All",
+        ":logseq.property.view/feature-type": "property-objects",
+        "page": {
+          "id": 189
+        },
+        ":logseq.property/view-for": {
+          "id": 215
+        }
+      }
+    ]
+  ],
+  "textValueBlocks": [
+    [
+      {
+        "parent": {
+          "id": 207
+        },
+        "id": 216,
+        "updated-at": 1796558563046,
+        "uuid": "6b154ee3-ef21-4600-9aec-78b120aec1df",
+        "created-at": 1796558563046,
+        "content": "probe text",
+        "order": "b1a",
+        "title": "probe text",
+        "full-title": "probe text",
+        "page": {
+          "id": 204
+        },
+        ":logseq.property/created-from-property": {
+          "id": 215
+        }
+      }
+    ]
+  ],
+  "removeViewProperty": {
+    "ok": true,
+    "value": null
+  },
+  "viewPropertyAfter": [],
+  "propertyViewAfterRemoval": [],
+  "textValueBlockAfterRemoval": [
+    [
+      {
+        "parent": {
+          "id": 207
+        },
+        "id": 216,
+        "updated-at": 1796558563046,
+        "uuid": "6b154ee3-ef21-4600-9aec-78b120aec1df",
+        "created-at": 1796558563046,
+        "content": "probe text",
+        "order": "b1a",
+        "title": "probe text",
+        "full-title": "probe text",
+        "page": {
+          "id": 204
+        }
+      }
+    ]
+  ],
+  "host": "2.0.2"
+}

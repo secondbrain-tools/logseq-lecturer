@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "task": "M1-03",
+  "freeze": "M1-07",
+  "host": "Logseq 2.0.2",
+  "nativeForms": {
+    "ordinaryNodeLink": {
+      "text": "[[node-uuid]]",
+      "targets": [
+        "page",
+        "block"
+      ],
+      "identity": "target UUID resolved through raw refs; local numeric IDs are scoped to snapshot",
+      "expansion": "never"
+    },
+    "embed": {
+      "rawAttribute": "block/link (HTTP pull serializes as link.id)",
+      "supported": false,
+      "diagnostic": "NATIVE_EMBED_UNSUPPORTED",
+      "preflight": "reject on presence before any target traversal; repeated/self/cyclic forms have the same bounded error"
+    },
+    "oldBlockRef": {
+      "text": "((uuid))",
+      "observed": "plain text in this DB host; not a native node link",
+      "compatibilityAdapter": false
+    }
+  },
+  "ordinaryReferencePolicy": {
+    "insideVisiblePublication": "plain label plus link to canonical authored occurrence for this target",
+    "outsidePublication": "readable plain label, no local link; never import body, children, citations or generated placements",
+    "hiddenOrExcludedTarget": {
+      "diagnostic": "REFERENCE_HIDDEN",
+      "severity": "error",
+      "label": null,
+      "href": null
+    },
+    "missingTarget": {
+      "diagnostic": "REFERENCE_MISSING",
+      "severity": "error",
+      "label": null,
+      "href": null
+    },
+    "insideWithoutCanonicalOccurrence": {
+      "diagnostic": "REFERENCE_NOT_RENDERED",
+      "severity": "error",
+      "label": null,
+      "href": null
+    },
+    "cycles": "read target identity/title only once per reference; no recursive reference expansion",
+    "label": "collapse whitespace, use the first title line, strip literal UUID link tokens without resolving their targets, cap at 160 Unicode code points; fallback to target UUID for an empty label; escape at the HTML/Typst boundary",
+    "visibility": "ancestor exclusion is monotone per output; local show cannot reactivate excluded content; preflight never reads a hidden label for rendering",
+    "sourceRecords": "bibliographic references route through the separate M1-02 source contract; never interpret quote attribution, publication authors or ordinary web links as contributor metadata"
+  },
+  "dependencies": [
+    "reference site UUID and raw link token",
+    "target UUID and existence",
+    "target title used for label",
+    "visibility/exclusion policy and its ancestor/default inputs",
+    "canonical target occurrence when linked",
+    "native schema identities",
+    "durable graph UUID and snapshot/session identity"
+  ],
+  "occurrenceIdentity": {
+    "source_uuid": "original native node UUID; never replaced with a generated occurrence UUID",
+    "algorithm": "occ- + full lowercase SHA-256 of UTF-8 JSON array, separators comma/colon, ensure_ascii=false",
+    "tuple": [
+      "logseq-lecturer-occurrence-v1",
+      "graph_uuid",
+      "publication_uuid",
+      "target",
+      "source_uuid",
+      "placement_chain",
+      "generated_step_key"
+    ],
+    "placement_chain": "ordered native UUIDs from publication through the authored placement to this source, inclusive; future reference placement sites must be explicit UUIDs in the chain",
+    "generated_step_key": "authored for the original placement; otherwise explicit semantic kind/component/step key, for example code:<component-key>:lines:1-3; never loop index or wrapper count",
+    "canonical": "one visible authored occurrence per source/target; generated duplicates never replace it",
+    "uniqueness": "assert all occurrence IDs and semantic generated keys are unique before rendering; fail OCCURRENCE_COLLISION instead of appending a counter",
+    "anchors": "HTML fragment anchors, document labels, animation element IDs and local reference targets use occurrence IDs",
+    "graphBoundary": "identical publication/source UUIDs in different graphs have different occurrence IDs"
+  },
+  "vectors": [
+    {
+      "name": "visible internal",
+      "target": {
+        "uuid": "target",
+        "title": "A title",
+        "scope": "inside",
+        "visible": true,
+        "canonical": "occ-verified"
+      },
+      "expected": {
+        "label": "A title",
+        "href": "#occ-verified",
+        "diagnostic": null
+      }
+    },
+    {
+      "name": "outside label only",
+      "target": {
+        "uuid": "outside",
+        "title": "Outside page",
+        "scope": "outside",
+        "visible": true,
+        "bodyCitations": [
+          "must-not-import"
+        ],
+        "children": [
+          "must-not-expand"
+        ]
+      },
+      "expected": {
+        "label": "Outside page",
+        "href": null,
+        "diagnostic": null
+      }
+    },
+    {
+      "name": "hidden never leaks",
+      "target": {
+        "uuid": "hidden",
+        "title": "PRIVATE HIDDEN TITLE",
+        "scope": "inside",
+        "visible": false,
+        "canonical": "occ-hidden"
+      },
+      "expected": {
+        "label": null,
+        "href": null,
+        "diagnostic": "REFERENCE_HIDDEN"
+      }
+    },
+    {
+      "name": "missing",
+      "target": null,
+      "expected": {
+        "label": null,
+        "href": null,
+        "diagnostic": "REFERENCE_MISSING"
+      }
+    },
+    {
+      "name": "internal unrendered",
+      "target": {
+        "uuid": "unrendered",
+        "title": "No visible occurrence",
+        "scope": "inside",
+        "visible": true
+      },
+      "expected": {
+        "label": null,
+        "href": null,
+        "diagnostic": "REFERENCE_NOT_RENDERED"
+      }
+    },
+    {
+      "name": "ordinary self ref does not recurse",
+      "target": {
+        "uuid": "self",
+        "title": "A [[00000000-0000-0000-0000-000000000001]]",
+        "scope": "outside",
+        "visible": true
+      },
+      "expected": {
+        "label": "A",
+        "href": null,
+        "diagnostic": null
+      }
+    }
+  ],
+  "occurrenceVectors": [
+    {
+      "graph": "00000000-0000-0000-0000-000000000001",
+      "publication": "00000000-0000-0000-0000-000000000002",
+      "target": "presentation",
+      "source": "00000000-0000-0000-0000-000000000003",
+      "chain": [
+        "00000000-0000-0000-0000-000000000002",
+        "00000000-0000-0000-0000-000000000003"
+      ],
+      "step": "authored",
+      "expected": "occ-024e1bd0ed1d5af34ee20ec88df4faa8d55d39ac6f15f77c4dfb2ed6f999c767"
+    }
+  ]
+}

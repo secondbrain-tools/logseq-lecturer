@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "provenance": "synthetic transition vectors, not a filesystem atomicity or renderer proof",
+  "cases": [
+    {
+      "name": "both-built",
+      "previous": null,
+      "enabled": [
+        "presentation",
+        "document"
+      ],
+      "requested": [
+        "presentation",
+        "document"
+      ],
+      "inputs": {
+        "presentation": "a",
+        "document": "a"
+      },
+      "outcome": "success",
+      "expected": {
+        "commit": true,
+        "presentation": [
+          "fresh",
+          "rebuilt"
+        ],
+        "document": [
+          "fresh",
+          "rebuilt"
+        ],
+        "tombstone": false
+      }
+    },
+    {
+      "name": "html-only-request",
+      "previous": "both-built",
+      "enabled": [
+        "presentation",
+        "document"
+      ],
+      "requested": [
+        "presentation"
+      ],
+      "inputs": {
+        "presentation": "b",
+        "document": "b"
+      },
+      "outcome": "success",
+      "expected": {
+        "commit": true,
+        "presentation": [
+          "fresh",
+          "rebuilt"
+        ],
+        "document": [
+          "stale",
+          "carried-forward"
+        ],
+        "tombstone": false
+      }
+    },
+    {
+      "name": "unchanged-pdf-carry",
+      "previous": "both-built",
+      "enabled": [
+        "presentation",
+        "document"
+      ],
+      "requested": [
+        "presentation"
+      ],
+      "inputs": {
+        "presentation": "b",
+        "document": "a"
+      },
+      "outcome": "success",
+      "expected": {
+        "commit": true,
+        "presentation": [
+          "fresh",
+          "rebuilt"
+        ],
+        "document": [
+          "fresh",
+          "carried-forward"
+        ],
+        "tombstone": false
+      }
+    },
+    {
+      "name": "disable-all",
+      "previous": "html-only-request",
+      "enabled": [],
+      "requested": [],
+      "inputs": {
+        "presentation": "b",
+        "document": "b"
+      },
+      "outcome": "success",
+      "expected": {
+        "commit": true,
+        "presentation": [
+          "disabled",
+          "none"
+        ],
+        "document": [
+          "disabled",
+          "none"
+        ],
+        "tombstone": true
+      }
+    },
+    {
+      "name": "withdraw-pdf-only",
+      "previous": "both-built",
+      "enabled": [
+        "presentation"
+      ],
+      "requested": [],
+      "inputs": {
+        "presentation": "a",
+        "document": "b"
+      },
+      "outcome": "success",
+      "expected": {
+        "commit": true,
+        "presentation": [
+          "fresh",
+          "carried-forward"
+        ],
+        "document": [
+          "disabled",
+          "none"
+        ],
+        "tombstone": false
+      }
+    },
+    {
+      "name": "failed-request-keeps-policy",
+      "previous": "both-built",
+      "enabled": [
+        "presentation"
+      ],
+      "requested": [
+        "presentation"
+      ],
+      "inputs": {
+        "presentation": "b",
+        "document": "b"
+      },
+      "outcome": "failed",
+      "expected": {
+        "commit": false,
+        "presentation": [
+          "fresh",
+          "rebuilt"
+        ],
+        "document": [
+          "fresh",
+          "rebuilt"
+        ],
+        "tombstone": false
+      }
+    },
+    {
+      "name": "combined-one-fails",
+      "previous": "both-built",
+      "enabled": [
+        "presentation",
+        "document"
+      ],
+      "requested": [
+        "presentation",
+        "document"
+      ],
+      "inputs": {
+        "presentation": "b",
+        "document": "b"
+      },
+      "outcome": "document-failed",
+      "expected": {
+        "commit": false,
+        "presentation": [
+          "fresh",
+          "rebuilt"
+        ],
+        "document": [
+          "fresh",
+          "rebuilt"
+        ],
+        "tombstone": false
+      }
+    },
+    {
+      "name": "cancelled-keeps-generation",
+      "previous": "html-only-request",
+      "enabled": [],
+      "requested": [],
+      "inputs": {
+        "presentation": "c",
+        "document": "c"
+      },
+      "outcome": "cancelled",
+      "expected": {
+        "commit": false,
+        "presentation": [
+          "fresh",
+          "rebuilt"
+        ],
+        "document": [
+          "stale",
+          "carried-forward"
+        ],
+        "tombstone": false
+      }
+    },
+    {
+      "name": "superseded-cannot-withdraw",
+      "previous": "both-built",
+      "enabled": [],
+      "requested": [],
+      "inputs": {
+        "presentation": "a",
+        "document": "a"
+      },
+      "outcome": "superseded",
+      "expected": {
+        "commit": false,
+        "presentation": [
+          "fresh",
+          "rebuilt"
+        ],
+        "document": [
+          "fresh",
+          "rebuilt"
+        ],
+        "tombstone": false
+      }
+    },
+    {
+      "name": "empty-request-carries-without-disabling",
+      "previous": "both-built",
+      "enabled": [
+        "presentation",
+        "document"
+      ],
+      "requested": [],
+      "inputs": {
+        "presentation": "b",
+        "document": "b"
+      },
+      "outcome": "success",
+      "expected": {
+        "commit": true,
+        "presentation": [
+          "stale",
+          "carried-forward"
+        ],
+        "document": [
+          "stale",
+          "carried-forward"
+        ],
+        "tombstone": false
+      }
+    },
+    {
+      "name": "first-html-leaves-pdf-unbuilt",
+      "previous": null,
+      "enabled": [
+        "presentation",
+        "document"
+      ],
+      "requested": [
+        "presentation"
+      ],
+      "inputs": {
+        "presentation": "a",
+        "document": "a"
+      },
+      "outcome": "success",
+      "expected": {
+        "commit": true,
+        "presentation": [
+          "fresh",
+          "rebuilt"
+        ],
+        "document": [
+          "not-generated",
+          "none"
+        ],
+        "tombstone": false
+      }
+    },
+    {
+      "name": "empty-request-no-change",
+      "previous": "empty-request-carries-without-disabling",
+      "enabled": [
+        "presentation",
+        "document"
+      ],
+      "requested": [],
+      "inputs": {
+        "presentation": "b",
+        "document": "b"
+      },
+      "outcome": "success",
+      "expected": {
+        "commit": false,
+        "presentation": [
+          "stale",
+          "carried-forward"
+        ],
+        "document": [
+          "stale",
+          "carried-forward"
+        ],
+        "tombstone": false
+      }
+    },
+    {
+      "name": "empty-request-immediate-noop",
+      "previous": "both-built",
+      "enabled": [
+        "presentation",
+        "document"
+      ],
+      "requested": [],
+      "inputs": {
+        "presentation": "a",
+        "document": "a"
+      },
+      "outcome": "success",
+      "expected": {
+        "commit": false,
+        "presentation": [
+          "fresh",
+          "rebuilt"
+        ],
+        "document": [
+          "fresh",
+          "rebuilt"
+        ],
+        "tombstone": false
+      }
+    }
+  ]
+}

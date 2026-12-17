@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "change": "curate-builtin-template-catalog",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "664f0f2d29e654181360c39a40cebe8ecab7fbd849bc9365c0e5f388a933ecb7"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "0a12943e68f27f98261dfcae14f9b14eadd5dfa33fc939276e4bf99071ede13e"
+    },
+    {
+      "path": "architectural-decisions/ADR-suite-003.md",
+      "sha256": "838554ccea88efcf745bb2cb251938a2afe93aadb902ec12e6aa74ae82cc8fe7"
+    },
+    {
+      "path": "companions/deployment.md",
+      "sha256": "67c8edf099655b312972de6ba94072f07363807fa7b6e89fd96e4e99d8e46791"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "83217cf181a91c8d9c3dcbd547a0f72389c2e4b42fa34cf1d46055fd1f765899"
+    },
+    {
+      "path": "companions/theme-authoring-extension.json",
+      "sha256": "fbf87bf1f3fa436cdb03a4bda6634a3b88bf6dcd7c76b1accfd572f4302d710e"
+    },
+    {
+      "path": "design.md",
+      "sha256": "c8b131fb7033da4812d66f8de0cfc46a33d2b84e3c19d8dd1e53779b4eae8dba"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "ffade0e0aed041e79aa8c228040567e8fbea41b099de93edae78465084c09236"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "f274cbf349247d89b9e822e4ec84351f988f067444fab8acbdb65531f7fd098b"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "b5e0a917f0ac3e0b77eae92706cf40c3541cfe6802b3338511d37e909f0fb8f5"
+    },
+    {
+      "path": "specs/neutral-default-theme/spec.md",
+      "sha256": "b4892797a9f9251cf99e4a808395b3a217bf2c9ce06485aaccd0b1823f2969e9"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "5665d5ba8eb23dfb959497efb7c6e5e2582c406cf422464d80838d2b329634a7"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "923e8a9820a7ecf94854ec5e57026772993cbb934890b8d6f540fea0f3ab887e"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "9d64952fe50be97f6736879429713eca1a7744f578a3e5be9633932f2c8f92f7"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed the merged requirements against the current baseline and retained the change evidence.",
+    "files": [
+      {
+        "source": "specs/neutral-default-theme/spec.md",
+        "target": "openspec/specs/neutral-default-theme/spec.md",
+        "sha256": "c0a146d5d081fd8b01c7a79c5032e414aaad04c87b6061b27f5f25e032543efa"
+      },
+      {
+        "source": "specs/suite-distribution/spec.md",
+        "target": "openspec/specs/suite-distribution/spec.md",
+        "sha256": "db1500fea65d69806b262057e928b481f126b8a762fe6e747f92c4cc1fc4047f"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Published the approved catalog decision, Theme projection, implementation map, deployment view and owned model definitions.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/theme-authoring-extension.json",
+        "target": "apps/publisher/app/contracts/theme-authoring-extension.json",
+        "sha256": "fbf87bf1f3fa436cdb03a4bda6634a3b88bf6dcd7c76b1accfd572f4302d710e"
+      },
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "bbd057993441dfed9dfc33293dab99b2df78bedacefbc86f906c2a6977486d68"
+      },
+      {
+        "action": "publish",
+        "source": "companions/deployment.md",
+        "target": "openspec/system-architecture/deployment.md",
+        "sha256": "6adb5d079c5914fbaecd297bfb6a97cd54c9756d37c44046d9facf7e0f2e6cee"
+      },
+      {
+        "action": "publish",
+        "source": "domain-model-changes.md",
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "db1ed3330acbc0a24634ce1e98d11d8192db134b66dddec31d3f5eeda7a1f447"
+      },
+      {
+        "action": "publish",
+        "source": "architectural-decisions/ADR-suite-003.md",
+        "target": "openspec/specs/suite-distribution/architecture/ADR-suite-003.md",
+        "sha256": "4615cb2981d2c9b3c6299bf2c7fc48df469df29bab4bf797d85b7b58aa400f6e"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the current catalog, approved ADR, configuration and contract bindings and rendered handbook navigation. The maintainer confirmed manual AppImage product acceptance.",
+    "files": [
+      {
+        "path": "apps/logseq-plugin/docs/authoring-contract.json",
+        "sha256": "56feda453e3f6f0e33d763eaef2143c1ece54649da78db56de063b7b080fce78"
+      },
+      {
+        "path": "apps/logseq-plugin/docs/schema-manifest.json",
+        "sha256": "0e4e397eefc63d3f11a2d26b4465a07827fa8a79195b537776ff046737d8fb0b"
+      },
+      {
+        "path": "apps/logseq-plugin/docs/source-record-contract.json",
+        "sha256": "126bc460a183767164aa713b4f60792dd57bca91722cc33d83e4b9341b7f8118"
+      },
+      {
+        "path": "apps/publisher/app/contracts/manifest.json",
+        "sha256": "17f0417422f96ae0dff7f6df56748883ffb3851c726c80c5a19052544877a7f2"
+      },
+      {
+        "path": "apps/publisher/docs/native-config.example.yaml",
+        "sha256": "4e877d5d3f86508ac17210ba152a5db813a8baebeedd4f4e3380ed347eefa060"
+      },
+      {
+        "path": "apps/publisher/MODULAR_TEMPLATES.md",
+        "sha256": "bea3a16b40748f9445c68e5f158f2bb61d95168a49f6c6a0f272ce25a8b312ea"
+      },
+      {
+        "path": "contracts/README.md",
+        "sha256": "568bd5f031ac1a4f6e1ac3b25f45f6f056acda6916f0ddba800e7a7644e4ca98"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "66a111e60c917fb6dd9f6d9b42eed955354045f579e902a1031c1f4687dd6f6d"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "d22e3875475d79de761a6485250d53ffed31911113a1b45dda8d234a00d01c92"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "a0417fcf8aa7364836de63d85e9c836b155e9e7029fb5faab1ae8f2d8a2ef47d"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-003.md",
+        "sha256": "13af7ad73910da210f9dba9dab82a65fd1c7ae88aec377f79bf680425bac40e0"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "0e00d84a95928582b3d65ef78a600be6c99188cdf20bfeb4831a1f6f093af14f"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "1b1ba4850b75e845824c7ada339eb6518913047350cfa5126f937827184ae580"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "0a755dd59344e832eafa91d165ed7b6bf918ab644e03f30ff020f6d05781d122"
+      },
+      {
+        "path": "user-doc/themes.md",
+        "sha256": "3609684cb5c96ad72f60968db05d2a2396c5c5298065676762fd2aa9992fde62"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-distribution/architecture/ADR-suite-002.md",
+      "openspec/specs/suite-distribution/architecture/ADR-suite-003.md",
+      "template-modules/templates/suite-default/README.md",
+      "apps/publisher/app/ui/config_ui.py",
+      "apps/publisher/app/template_architecture/copy_template.py",
+      "apps/publisher/app/template_architecture/resolver.py"
+    ]
+  }
+}

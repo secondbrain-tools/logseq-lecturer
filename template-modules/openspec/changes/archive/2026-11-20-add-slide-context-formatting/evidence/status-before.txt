@@ -1,0 +1,2 @@
+?? .pi/
+?? openspec/changes/add-slide-context-formatting/

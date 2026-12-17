@@ -1,0 +1,198 @@
+{
+ "version": 1,
+ "change": "unify-media-sizing",
+ "evidence": "verification.md",
+ "inputs": [
+  {
+   "path": "architectural-decisions.md",
+   "sha256": "79ab5cb6813c237e92c2cc473da4715bbbb5c3078e1c8c8a76cd8c62a2a789a1"
+  },
+  {
+   "path": "architectural-decisions/adr-suite-011.md",
+   "sha256": "1afcf8e020a87baabe00fbce0fb5c8c9c53e84dde6d3ed93de841da27ca8183e"
+  },
+  {
+   "path": "companions/implementation-map.md",
+   "sha256": "0964f2d94c7a813f1b6a656dda4e3fef2cc17915bd69dd57988e05edecee16b2"
+  },
+  {
+   "path": "companions/model-and-glossary.md",
+   "sha256": "1c26d41aff7c49ce5b4b5a7e12ea440cebdb3c2f3ef8e1e8625d5f1a58477548"
+  },
+  {
+   "path": "design.md",
+   "sha256": "4bd89c936d84cb7608f9d1b0c99bbd11acc508e078aba10ded4ceb61720edcce"
+  },
+  {
+   "path": "domain-model-changes.md",
+   "sha256": "3c5fb252507f5064ad2809aa625f4ae0c30d10ecfca204954e7d64f94fbc6bad"
+  },
+  {
+   "path": "evidence/after-slide18.png",
+   "sha256": "23f9c1a95f5c40788193bde553aadbe8b942ef0873fc8159266f954afba0868e"
+  },
+  {
+   "path": "evidence/after-slide20.png",
+   "sha256": "5771b16c0547605e1abf59f58a17ec36604bb319477886bb8e1bcd88df0cf979"
+  },
+  {
+   "path": "evidence/after-slide6.png",
+   "sha256": "98f0d838b6a43296931ee2ea1d4d3ee95ff4875cf7a5b6cb34fc0992b63a5e08"
+  },
+  {
+   "path": "evidence/after.json",
+   "sha256": "85193eb6596d5d1921990b59e12cc26834cf6f2c04d1c3b3eb1563d7f06c3106"
+  },
+  {
+   "path": "evidence/before-slide18.png",
+   "sha256": "3a4547ea1d8e622e2dfcf6f56ca600e3a47e9ca0375146a4f2d37369be9c2a2c"
+  },
+  {
+   "path": "evidence/before-slide20.png",
+   "sha256": "4c502316e98577211e174bf70ee741f1628406ed4c2362840594dcd20b9357d4"
+  },
+  {
+   "path": "evidence/before-slide6.png",
+   "sha256": "150f8bc87c9caaec2b65ea6e3eabc7dd91d8da864a7abbfa6c4a59bd58fa6c01"
+  },
+  {
+   "path": "evidence/before.json",
+   "sha256": "9083956004c2ab22add7a248bb56bd06511ed68a389205ac7d88ad2722c0ebb7"
+  },
+  {
+   "path": "evidence/dirty-before.txt",
+   "sha256": "e9d84ecb05e1117886116c0866e256a8067cae4bfb69ff79ce4c921fe0718c1e"
+  },
+  {
+   "path": "evidence/protected-after.sha256",
+   "sha256": "0e04b78e484846572b65d35aa129d9985945d5e84a54b4eba0218292ff786f76"
+  },
+  {
+   "path": "evidence/protected-before.sha256",
+   "sha256": "0e04b78e484846572b65d35aa129d9985945d5e84a54b4eba0218292ff786f76"
+  },
+  {
+   "path": "evidence/template-qualification/suite-default-capabilities.json",
+   "sha256": "e9220ceba9b6afb593b3a66da109a07a2a17c165fa2effd390679152dc2b0743"
+  },
+  {
+   "path": "evidence/template-qualification/templates.json",
+   "sha256": "f64fddd10e9950fab9652906d8c7ae9e2937edc2c313ff31e02c003a01643902"
+  },
+  {
+   "path": "impact.md",
+   "sha256": "369c4a74e19346237fa2185b8b3c1d2065201e4db9127667b3fd92ac8b31f9a0"
+  },
+  {
+   "path": "proposal.md",
+   "sha256": "173523ccb338f4f0daec36f36db77016d7974fb67992e1e9019f0125a6615046"
+  },
+  {
+   "path": "specs/media-sizing/spec.md",
+   "sha256": "af026d06930cfa3321fb94533c836767ffc4fb00d3def7e1dae4e7f758a1033d"
+  },
+  {
+   "path": "specs/slide-content-fitting/spec.md",
+   "sha256": "27e6a8cd42cc1ec8b945e19f8be4ebb013a0578e8e15045a2fc822219c5b0350"
+  },
+  {
+   "path": "tasks.md",
+   "sha256": "4581d19b02cdcf2a4953aa09381dce4fce6a05e60a2ecc41230eefdd68c3c6d6"
+  },
+  {
+   "path": "verification.md",
+   "sha256": "c3e9ced1ff6cebe2e7d898e8a25e69522561aa1688124402847db726c54ae1f1"
+  }
+ ],
+ "requirements": {
+  "status": "complete",
+  "reason": "media-sizing became a new main spec; the slide-content-fitting REMOVED and MODIFIED requirements were merged into the main spec published by add-slide-media-autoscale, with its Purpose reconciled. See verification.md.",
+  "files": [
+   {
+    "source": "specs/media-sizing/spec.md",
+    "target": "openspec/specs/media-sizing/spec.md",
+    "sha256": "72dfa0e3ed219eecb27dbed7a59cbd4eed344a900eb0eea858492e9eaba1cc62"
+   },
+   {
+    "source": "specs/slide-content-fitting/spec.md",
+    "target": "openspec/specs/slide-content-fitting/spec.md",
+    "sha256": "4c045c087b636e65687ea449016b371cb17d71d8470e478373834af037d4b9ee"
+   }
+  ]
+ },
+ "companions": {
+  "status": "complete",
+  "reason": "The model and glossary sections replace Media autoscale, the implementation map section replaces the autoscale section while keeping the valid runtime and Preview bindings, and ADR-suite-011 is published as Accepted. Deviations from the drafts are recorded in verification.md.",
+  "files": [
+   {
+    "action": "publish",
+    "source": "companions/model-and-glossary.md",
+    "target": "openspec/specs/suite-foundation/domain-model.md",
+    "sha256": "d35c6c5b28ebfcb481576bb124632395bf8330907a805d99b559cb3d41b36eef"
+   },
+   {
+    "action": "publish",
+    "source": "companions/model-and-glossary.md",
+    "target": "openspec/system-architecture/glossary.md",
+    "sha256": "46af4cee12b0ed0fb960ea700d1197c281a2fdf8d437ab196c1f6b1e6a1575ad"
+   },
+   {
+    "action": "publish",
+    "source": "companions/implementation-map.md",
+    "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+    "sha256": "7a1a26a5d37159e80e2a281d27461dcc56507dbfb910d8aebaa10aacfd797ee0"
+   },
+   {
+    "action": "publish",
+    "source": "architectural-decisions/adr-suite-011.md",
+    "target": "openspec/specs/suite-foundation/architecture/ADR-suite-011.md",
+    "sha256": "ec26c3ed5cd3c054e23c372fc99c31ec618b6a52d35395077096a5ad555f55d3"
+   }
+  ]
+ },
+ "reconciliation": {
+  "status": "complete",
+  "reason": "Catalog, ADR stub, index and navigation, contract index and the migration entries of this change were reconciled, and rendered links and anchors checked. The release candidate record and other sessions' ledger entries are outside this integration, as recorded in verification.md.",
+  "files": [
+   {
+    "path": "openspec/catalog.json",
+    "sha256": "4cc753152e2e7279b2d07c923e3d4c8e264e9c4ea9b8772b9b4408a3559a074a"
+   },
+   {
+    "path": "openspec/system-architecture/adr-suite-011.md",
+    "sha256": "ea3390b628979a5e5ad7bd65f05a41a048396faf90aa4509605632abaa9487c9"
+   },
+   {
+    "path": "openspec/system-architecture/architectural-decisions.md",
+    "sha256": "afae564a605e7ae28baad1f99a61d44c54e5bf81f681b4be3aa9eea6dfb660e6"
+   },
+   {
+    "path": "openspec/system-architecture/SUMMARY.md",
+    "sha256": "27d92b8014987ceb1c1046c9987338c35e1c9655e0203b238dbbb0070cf43242"
+   },
+   {
+    "path": "contracts/README.md",
+    "sha256": "3e1a22fcc0bc2a03309532108b73674dc225f8b8e1d911edc26e61415d2845aa"
+   },
+   {
+    "path": "docs/migration/destination-changes.json",
+    "sha256": "96eb5da406e7af45a617523cf1f92e91c183eb9d772103995f4f1d33a39c34df"
+   },
+   {
+    "path": "apps/publisher/app/contracts/manifest.json",
+    "sha256": "02138a13efe08e9afec6afdac003b9458bf6db1c8222fcbe0425dad8ef8880ec"
+   }
+  ],
+  "references": [
+   "openspec/specs/media-sizing/spec.md",
+   "openspec/specs/slide-content-fitting/spec.md",
+   "openspec/system-architecture/domain-model.md",
+   "openspec/system-architecture/implementation-map.md",
+   "apps/publisher/app/contracts/media-sizing-authoring-extension.json",
+   "apps/publisher/app/contracts/extensions.py",
+   "apps/publisher/app/renderer/block_renderer.py",
+   "apps/publisher/app/renderer/typst_renderer.py",
+   "apps/publisher/app/renderer/resources/runtime/content-fit.js"
+  ]
+ }
+}

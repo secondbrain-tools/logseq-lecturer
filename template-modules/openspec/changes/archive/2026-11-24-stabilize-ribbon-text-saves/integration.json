@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "change": "stabilize-ribbon-text-saves",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "69b60d092979e932e40eb75af10fd0cc0dc38336be9028019847b99f00fe0c09"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "ec2db7f76c17a933a05d9ed67fd3dcc59e0162a4c52b56ba17ceb0a9df46ba79"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "1b1b60ad14a875984e1cf6067122228ef395876314713dc1f775c5c12958a86b"
+    },
+    {
+      "path": "design.md",
+      "sha256": "6f529893c725269ad059f277f2f61a63dfa47c0a149df00aa240717e4d1636a9"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "be657bba2de6cf1df0eb7561f5c0261b1a2dbe29f32e3661aef195f2f5c64bd5"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "f528ff3d3717a6d1377aa0493c25f4088cf3d7046f81a2bc3506a9f56f74ab69"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "77ed6e26db543f503870eb1218f455b1ad75088f1223c194a0b73ebde75f969e"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "9df135aa926e581937756466a40698efc7e5af53cea9e7806874b667727e2a2e"
+    },
+    {
+      "path": "specs/slide-context-formatting/spec.md",
+      "sha256": "4a9ec1fabb62afefb22b4f03b049e1eb4ed3fd74701bb929a24d5821613ebaa8"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "99b7e6780962c62f4dd2921bf8cc72518d931c0e806cea4f778c4902c93e0f2c"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "330e1de69c4f4ef8fe90045d72f54bdcc72c178b257de833ba1a438ce3c832e9"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged the reviewed deltas against the current baseline and passed strict OpenSpec validation.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "44c50126fd52c64a6debde90373a3afbab556d5e47607cd2435fe2a88dc274aa"
+      },
+      {
+        "source": "specs/slide-context-formatting/spec.md",
+        "target": "openspec/specs/slide-context-formatting/spec.md",
+        "sha256": "efd5f220b056422c2cc64f448baad61d8e57a19e330a5760458de9fb5de78d85"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Published the scoped binding into the owned implementation map.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "9264294b7d2efc4bacc5ec0e09eff3a68029a5a4ba69fec1de9887d1e6290044"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed mapped requirements, consumers, guide and maintained references against the recorded acceptance checks.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "68cb0d05f71569820be18c06a852b5ad419f68a78ba79dfdfff13852ec585113"
+      },
+      {
+        "path": "openspec/system-architecture/building-blocks.md",
+        "sha256": "f0321db02ff5edcfc1ed16527fb10aab8acbb9d8206e19a0c685c9a40dd6d00f"
+      },
+      {
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": "4097fb04a9eff4cc1e17f6cc752f4dfa4409f99930eb5fcbf6eba6f73e56a20d"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "36015ac7175ef80c61ba2d78740dc4aa2b55added11b52859f9f024592aba506"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-001.md",
+      "apps/logseq-plugin/src/main.js",
+      "apps/logseq-plugin/src/ribbon-text-input.js",
+      "apps/logseq-plugin/src/ribbon-saves.js",
+      "apps/logseq-plugin/tests/ribbon-saves.test.js"
+    ]
+  }
+}

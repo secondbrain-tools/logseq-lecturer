@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "change": "add-presentation-roadmap",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "194a2571d02c15314aad6643bf3de55eefc76db24147725da03dfaf3ae7fb041"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "ce18d563860ec18ae7a2f2aa7581a11700e9e639b853923f3a3f47b5f2fb1243"
+    },
+    {
+      "path": "companions/contracts.md",
+      "sha256": "6ce9f2c088d261b4b4fb963c87e0dbd9508b06d7935c976435e0824ba1ebb2d2"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "d4525c2d8bde7f95ef9bcc8add2760a157fa6785c3b14273e431b31dc6b4fa44"
+    },
+    {
+      "path": "companions/migration-destination-changes.patch",
+      "sha256": "ae38a44d6e98ece58dfd8b9ced069409e2598a361cba1212f523ed6b5943a53d"
+    },
+    {
+      "path": "companions/model-and-glossary.md",
+      "sha256": "18c4783745a3b4e8d04d1260ba1aab38fbe594191a260b0c2563cfa4ce4d950e"
+    },
+    {
+      "path": "companions/presentation-contents-6ab99bdf73ecfda8.json",
+      "sha256": "6ab99bdf73ecfda8641aaf987743043b702d5ab8b9728e74d3d197f765ce58b0"
+    },
+    {
+      "path": "companions/presentation-contents-a6682ef913655091.json",
+      "sha256": "a6682ef913655091249463df4aa8bc7e87def5091924d2cf8fadb27ba631a9d7"
+    },
+    {
+      "path": "companions/presentation-contents-authoring-extension.json",
+      "sha256": "34b60410771c94d374d3ddc85b98021d3aad13105781ce7221b0a35176cf674d"
+    },
+    {
+      "path": "companions/presentation-contents-bd98fe62314ecf06.json",
+      "sha256": "bd98fe62314ecf0671a4592a59481535ac54aba8f95d5c7ff40986f56bd85e35"
+    },
+    {
+      "path": "companions/producer-projections.patch",
+      "sha256": "94125d7cdd01a5b7cf4f04fd2054c42e707e5a12d5d5f696ff6c81f1115f26ae"
+    },
+    {
+      "path": "companions/qualification-manifest.patch",
+      "sha256": "90d1adbb8616eb535504143357d21ad831984a2265d16568c9d4aaffb5616bf9"
+    },
+    {
+      "path": "companions/runtime-manifest.patch",
+      "sha256": "eb550539a553ff17f3b191a1e5e5f5a85a0033caaf0a81ed180feadd72b825bd"
+    },
+    {
+      "path": "design.md",
+      "sha256": "4ced40623ab34b674c3bc3f86e692d6f9fda2416bc0abe7bbb961cbb930fd5da"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "11886c20f13cc47732e886bd46add3e2d1152bb31e656e762f42884627b5a97f"
+    },
+    {
+      "path": "evidence/candidate-inputs-headings.json",
+      "sha256": "c1574fa35b9f2ecdaa751e701ed1f055ae12306efcfeed86396b2f4e67f1f98f"
+    },
+    {
+      "path": "evidence/candidate-inputs-no-overview.json",
+      "sha256": "a9edaf41b91f89b0147074b1179af91740f47adbd1bd84b4869564081dfd9216"
+    },
+    {
+      "path": "evidence/candidate-inputs-theme.json",
+      "sha256": "6f804bdccfe25d1991d00905e4fddeef791a47e0e1eef84d3af89768aa056877"
+    },
+    {
+      "path": "evidence/candidate-inputs.json",
+      "sha256": "461c9705c69a96814c240835a3ad96af7cb06fd65d2842a6471cbe2af322902d"
+    },
+    {
+      "path": "evidence/legacy-compatibility.json",
+      "sha256": "90c0fd11bfb446c1777bef7e1dfc234250ebc30da433ddea5521bf0cc173b027"
+    },
+    {
+      "path": "evidence/template-qualification-headings.json",
+      "sha256": "ccdc80ba64cdfc23e77acec0ce570f26c51ab2dea068bfd07ad54434a6ecfda7"
+    },
+    {
+      "path": "evidence/template-qualification-theme.json",
+      "sha256": "a9e59129fdf75beb78ef18887cb52f09d843a38228416498abeffd5786a02079"
+    },
+    {
+      "path": "evidence/template-qualification.json",
+      "sha256": "ac7df27add12faa2846df7aac2fac68ff877d2f6b66fcbb14d1098828ce79484"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "17b063e1f915430d2adb03f514f423d4f42c81676eada39ffe5e49d6a2f2a6c7"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "aedfa206159ed0a3e9834416470dd00a07bdab313214a033e23460a716b2f865"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "803e498cbb485e23862652d584c15adeb1d6aba25a7a4fd51f5e7ceee57b6a7d"
+    },
+    {
+      "path": "specs/presentation-contents/spec.md",
+      "sha256": "d09a1e4513e29459ff6f41c87a17412a7ebf40398ccf65f90a44f491194bab12"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "e2f19cd404bee33df205e1c186a862a1eeed85be164ee5d1b3f0ce0a09b60ee4"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "48482b56f9517b4766c99cc4beee2d804d3e76d62c61ecf95bac32bef04fd0a2"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Both deltas were merged and reviewed against the maintained baseline. Strict change and main-spec validation passed.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "c8fac39dcd328be17e2deb119533af76786de61ae79f9becff82f1212051b1f1"
+      },
+      {
+        "source": "specs/presentation-contents/spec.md",
+        "target": "openspec/specs/presentation-contents/spec.md",
+        "sha256": "5a1b47c6123517835845f83f94695f982400022925b5ce5ae76aa2c92bf48e28"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "The paired schema 16 producer and Publisher contracts, model and implementation map are published. The historical Roadmap qualification is preserved and the current combined qualification is registered.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/producer-projections.patch",
+        "target": "apps/logseq-plugin/docs/schema-manifest.json",
+        "sha256": "e41de8c7b6eb0f609c02e90a9b730414113a883e2dc99902f6ad6bb19634bdb8"
+      },
+      {
+        "action": "publish",
+        "source": "companions/producer-projections.patch",
+        "target": "apps/logseq-plugin/docs/authoring-contract.json",
+        "sha256": "875047660281bb7d20db4e863f46e6dc5cdaa6d4f03ef248927c0a430046d7cf"
+      },
+      {
+        "action": "publish",
+        "source": "companions/producer-projections.patch",
+        "target": "apps/logseq-plugin/docs/source-record-contract.json",
+        "sha256": "6065d3b8d408dbd76ed0af68df1ea69e4ecbb2d736dbfdba53b0d0eed34fc0fa"
+      },
+      {
+        "action": "publish",
+        "source": "companions/runtime-manifest.patch",
+        "target": "apps/publisher/app/contracts/manifest.json",
+        "sha256": "706acb111ff177f19ed7b38a25a402b14eca3f17ea72baef3af92cbccfbea0ac"
+      },
+      {
+        "action": "publish",
+        "source": "companions/presentation-contents-authoring-extension.json",
+        "target": "apps/publisher/app/contracts/presentation-contents-authoring-extension.json",
+        "sha256": "34b60410771c94d374d3ddc85b98021d3aad13105781ce7221b0a35176cf674d"
+      },
+      {
+        "action": "publish",
+        "source": "companions/qualification-manifest.patch",
+        "target": "apps/publisher/app/qualifications/manifest.json",
+        "sha256": "53740e090fe27ceec44c3910f42eb75ad1539eadbdefea14f1cee9cbc7168a06"
+      },
+      {
+        "action": "publish",
+        "source": "companions/presentation-contents-a6682ef913655091.json",
+        "target": "apps/publisher/app/qualifications/presentation-contents-a6682ef913655091.json",
+        "sha256": "a6682ef913655091249463df4aa8bc7e87def5091924d2cf8fadb27ba631a9d7"
+      },
+      {
+        "action": "publish",
+        "source": "domain-model-changes.md",
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "02893919d62eb97e08b00af36e05be5dbe609b4baefa7d88b9fd75f0743890cb"
+      },
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "7cd5ba02369b1e202b374c0f87330c2c290a9ac77c65d24f5e69ebe200203c86"
+      },
+      {
+        "action": "reuse",
+        "source": null,
+        "target": "apps/publisher/app/qualifications/chapter-start-references-e78ef7ae27d133d5.json",
+        "sha256": "e78ef7ae27d133d541e97fdeba9a70061bac5a8ea0262f76d2fda11fb47d592f"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reconciled the local candidate and bundle, exact imported destination hashes, catalog, contract index, handbook and guide links, and the dependent change references.",
+    "files": [
+      {
+        "path": "contracts/README.md",
+        "sha256": "76e5ca0ae546b5a4c9cf4ccf3b4a250ee770770cc613b37d296837a8e579cc08"
+      },
+      {
+        "path": "docs/migration/current-qualification/candidate.json",
+        "sha256": "7f5f5c09298956f123cabfe49fc94c51272770121fe4ebe1f8cb83e448afa780"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "23d8b34100131782fbfc36e4083335fefa70b6bd458c654495bd5d55b9466b89"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "ad6bcaf9fd9bce46b5f54384aa26c09f878bdb5404167bcfcdfcb7de0b5da573"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "0a755dd59344e832eafa91d165ed7b6bf918ab644e03f30ff020f6d05781d122"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "cd5ce69bb1caa3270bfdf6ac90a992bec6e1e5e6ec32e7c7953835cfd188a9fe"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "5c216bda45055d10f8a6eaa2a2d6e294f9b38b9c76f4abe8ff9c9cb3afab92cd"
+      },
+      {
+        "path": "user-doc/SUMMARY.md",
+        "sha256": "217da18236a9f87a9a1dc12b3645b637d343d2afe95bd141464b2dbaaf8a3cd5"
+      },
+      {
+        "path": "user-doc/presentation-contents.md",
+        "sha256": "ca8a1ce2ec1d622b76e1fe83f9b28ae577598e994270fd23099bbdf0353dd652"
+      },
+      {
+        "path": "apps/logseq-plugin/dist/BUILD.json",
+        "sha256": "349e1b9a1b457ba0442521556ee29223245bcd44eb18b18126ebef93061ce5c3"
+      },
+      {
+        "path": "apps/logseq-plugin/dist/index.js",
+        "sha256": "e86c945522523caadf6545d8479ce31f7727908298dde8cb150fef33c8adc44f"
+      },
+      {
+        "path": "scripts/suite.py",
+        "sha256": "95786c8fe7ddcb20adf4d48834def3932f9063292081783e24c6cece8d7e3fab"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "openspec/specs/presentation-contents/spec.md",
+      "openspec/specs/authoring-ribbons/spec.md",
+      "apps/publisher/app/contracts/presentation-contents-authoring-extension.json"
+    ]
+  }
+}

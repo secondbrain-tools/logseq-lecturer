@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "kind": "native",
+  "version": "0.9.0",
+  "candidateSha256": "891840e7c79c979c369b3f1c64ff95c36ab3839ba5196e73fdb58e65559a6e6f",
+  "artifacts": {
+    "logseq-publisher-plugin.zip": "ffa875d39fe358bea897d61e590bf8f70860199fe1c66079ddebbf2422d2fde8",
+    "Logseq-Publisher-0.9.0-x86_64.AppImage": "2ed74dd3a2fb6e5d94b42bd8a916a8446a08a266c55780ec5fceea39a1b67478",
+    "logseq_publisher-0.9.0-py3-none-any.whl": "50036b0fe4c5cfc0c130cf9409597a51dd49f25d7b6406b93f2ea8ef385626d4",
+    "logseq_publisher-0.9.0.tar.gz": "94923f688c5f48eb3baad936b2c709a58acd3938e41ceb7746d344010803ee00"
+  },
+  "host": "Logseq 2.0.2",
+  "checks": [
+    "isolated profile",
+    "distributed plugin",
+    "installed wheel",
+    "native pipeline",
+    "watcher",
+    "preview",
+    "restart"
+  ]
+}

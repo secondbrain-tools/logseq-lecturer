@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "change": "add-product-website",
+  "evidence": "verification.md",
+  "inputs": [],
+  "requirements": {
+    "status": "pending",
+    "reason": "Reconcile the product-website purpose and requirements with the latest baseline and combined demo-graph changes.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "Publish companions/implementation-map.md into the suite foundation map under separate authorization.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Check the handbook inclusion, CLI spelling, release and guide references, website notices and catalog after integration.",
+    "files": [],
+    "references": []
+  }
+}

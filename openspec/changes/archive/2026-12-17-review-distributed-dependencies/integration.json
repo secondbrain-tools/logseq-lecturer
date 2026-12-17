@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "change": "review-distributed-dependencies",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "7b2d893d2ccffafe468a3f327c29229c524ca09046db64bc1a3b9fb5480fba27"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "a2f705595e6ad6239eddffbd19ee1d05d5a074ed293023027ac9e1daaf28adac"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "c30fd078e0cccbb556914fe7844df7250d7a1ac32c7344c83319c0184be135ed"
+    },
+    {
+      "path": "design.md",
+      "sha256": "afd5dd1485faf59b1f2c6e4b5c1d80e7642ad1b1eab4d5a4398bb0f8655b12c5"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "f3f5392ba068e079d0fc4b1e9d5e826cbd13fd4a2724e442b5dd69552e1bfedc"
+    },
+    {
+      "path": "evidence/protected-snapshot-before-gpl.sha256",
+      "sha256": "c38462d5310b20e3281f563c5752e92e20ac8c154de6e9e835c5346e7ed3f421"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "309cf1b6ae9d46bf90691e38f047337339c24d7a82742ffb065a3c9f12d2a8f4"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "392ab9a0558315bd74cd1f2107e034cf1b0a3d32bd5ef73002e31e0516e02a9f"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "bb363b770f7fe46394e7e8a1251d5e31ebbc9740e2e097c51357f9244b28a48c"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "39d425b0a0b70a61c48e6c0e4dc1b4a8fe02fba91e583afaeb9f9be9d8753822"
+    },
+    {
+      "path": "specs/suite-release-ci/spec.md",
+      "sha256": "c7fde116a4eb11f5d4b7ffcb266ca64b54614ed6c922c8c50d6b0d4539728e64"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "e8fddf9593fd0c4f77b815d09aadbdb0c0623e435b87241884a5516599f2a74c"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "f4e8d169408cb60a3aa0f66a94be752885debcf0f3dacf3aeab63fc0a3803c78"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Both deltas were merged with the maintained requirements and checked against the original scenarios.",
+    "files": [
+      {
+        "source": "specs/suite-distribution/spec.md",
+        "target": "openspec/specs/suite-distribution/spec.md",
+        "sha256": "36fcbe77978474a5b551a8881ff2bac5a49b87680f4e75d8dac0b8a24e6a215c"
+      },
+      {
+        "source": "specs/suite-release-ci/spec.md",
+        "target": "openspec/specs/suite-release-ci/spec.md",
+        "sha256": "a05c6903809baeefe445022d89bd7f872963a350cfb0ac1c773f1e06d0821f2f"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Both mapped sections were integrated into the existing implementation map.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "b8de4d7f232cb5982cc6f78c06f2b1db37940eb101e219c542011f80a00382c6"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed deployment, book navigation, existing catalog ownership, terminology and release procedures. Remaining production evidence is tracked separately.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "9872b274d1f41ab3ac9d208dcb15edc6cf830c78e275790d174f655f64d4a132"
+      },
+      {
+        "path": "openspec/system-architecture/deployment.md",
+        "sha256": "dc5fc5b73304c140ae7e7c3b6711301d4b08bb427365e7387ba5c04b380c9e8f"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "63e3354d26cbf9118953a03a40331c76353fb2b632bc04b924419db6b7e4d18d"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "8ceddcb7f510da14d586476ccbf1a7814f6e95fc8fa23ee584ddbf471a1747a6"
+      },
+      {
+        "path": "LICENSES.md",
+        "sha256": "4abedc195a53942bb16c1541f2a00b6b44eebdbdb16efc87b0602ff39cf8ba34"
+      },
+      {
+        "path": "README.md",
+        "sha256": "984664c4dfc6f6d4ddfed0301a48503a671601db0fbb43438b700e363a25d599"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "2f80055b4a80eadc6785559489768f43460f7e08ab52d54d8d75afb9085eb987"
+      },
+      {
+        "path": "user-doc/releases.md",
+        "sha256": "1b494badab87c17a52f4e0012321f2210db4a5a2e03c2910d675480487a9efe1"
+      },
+      {
+        "path": "contracts/README.md",
+        "sha256": "93db605aeee7fc70d68cf22299f3e67faaea0548bb6823bc0fc0abde99369419"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "scripts/license_review.py",
+      "scripts/license_inputs.py",
+      "scripts/license_materials.py",
+      "scripts/license_sources.py",
+      "scripts/release.py",
+      "apps/lecturer-app/app/ui/licenses.py",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      "licenses/approval.json"
+    ]
+  }
+}

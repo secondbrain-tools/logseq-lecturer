@@ -1,0 +1,100 @@
+{
+  "recorded": "2026-12-07",
+  "workflow": "Release candidate qualification",
+  "run": 47846445125,
+  "runUrl": "https://github.com/secondbrain-tools/publisher-suite/actions/runs/47846445125",
+  "ref": "main",
+  "commit": "4e274c1564a3e6176a5af821c74f95e35d919add",
+  "jobs": {
+    "build": "success",
+    "installed (ubuntu-22.04)": "success",
+    "installed (ubuntu-24.04)": "success",
+    "native": "success",
+    "verified-bundle": "success"
+  },
+  "candidate": {
+    "version": "0.10.0",
+    "commit": "4e274c1564a3e6176a5af821c74f95e35d919add",
+    "artifacts": {
+      "logseq-lecturer-plugin.zip": "2e1091065daeb8e06cffb6e2d1feedd0935fa1a6734c5769cc0c17c5e364b066",
+      "Logseq-Lecturer-0.10.0-x86_64.AppImage": "f25a3d4501e8eafa2c765e295659337ad73c7042bde6d7c3f6eae4a50302a8c3",
+      "logseq_lecturer-0.10.0-py3-none-any.whl": "ed5da934d24881887db44281768b5ea9690a3a14fa919820a4255c085d85299a",
+      "logseq_lecturer-0.10.0.tar.gz": "c8d9e1859e1d9ec174826d87674806a65a2d575db55b9393e200cdb3b0e1edcc"
+    },
+    "pluginBuild": "2038b226335baa1b",
+    "pluginBundleSha256": "c7e4aa17f61071e5fa47f8b427cdbde2bbfd716878c7f797568bbbb655975aa9",
+    "toolchainSha256": "1c6e57112f38d1565aad3fbb6c2d844200b30016cefdfdf82f704a321fddd5ae",
+    "contractManifestSha256": "9193f73210835bb727f72d456dec659799a88e2550ba0f74f45d19336c41daaa",
+    "producerSchemaSha256": "8511b54bd0ee19ffb6fe83cf9c6b2e051cc939c5f071f065f9196dbce358bf9b"
+  },
+  "sha256sums": {
+    "Logseq-Lecturer-0.10.0-x86_64.AppImage": "f25a3d4501e8eafa2c765e295659337ad73c7042bde6d7c3f6eae4a50302a8c3",
+    "candidate.json": "33099836ded60e0deeedb206dffe5ddc6bc14657dc1ce98227e618a1745a709a",
+    "logseq-lecturer-plugin.zip": "2e1091065daeb8e06cffb6e2d1feedd0935fa1a6734c5769cc0c17c5e364b066",
+    "logseq_lecturer-0.10.0-py3-none-any.whl": "ed5da934d24881887db44281768b5ea9690a3a14fa919820a4255c085d85299a",
+    "logseq_lecturer-0.10.0.tar.gz": "c8d9e1859e1d9ec174826d87674806a65a2d575db55b9393e200cdb3b0e1edcc",
+    "release-manifest.json": "a011f7ec2fc0d1f7d52001c65711cf7e3f3e3ee8f1793f397218a3385e30d9f4"
+  },
+  "receipts": {
+    "ubuntu-22.04": {
+      "status": "passed",
+      "kind": "installed",
+      "platform": "ubuntu-22.04",
+      "host": null,
+      "version": "0.10.0",
+      "mountedAppImage": true,
+      "candidateSha256": "33099836ded60e0deeedb206dffe5ddc6bc14657dc1ce98227e618a1745a709a",
+      "checks": [
+        "wheel isolated",
+        "embedded Python isolated",
+        "Typst child process",
+        "packaged resources and hashes",
+        "relocated AppRun",
+        "Tk GUI"
+      ]
+    },
+    "ubuntu-24.04": {
+      "status": "passed",
+      "kind": "installed",
+      "platform": "ubuntu-24.04",
+      "host": null,
+      "version": "0.10.0",
+      "mountedAppImage": true,
+      "candidateSha256": "33099836ded60e0deeedb206dffe5ddc6bc14657dc1ce98227e618a1745a709a",
+      "checks": [
+        "wheel isolated",
+        "embedded Python isolated",
+        "Typst child process",
+        "packaged resources and hashes",
+        "relocated AppRun",
+        "Tk GUI"
+      ]
+    },
+    "native": {
+      "status": "passed",
+      "kind": "native",
+      "platform": null,
+      "host": "Logseq 2.0.2",
+      "version": "0.10.0",
+      "mountedAppImage": null,
+      "candidateSha256": "33099836ded60e0deeedb206dffe5ddc6bc14657dc1ce98227e618a1745a709a",
+      "checks": [
+        "isolated profile",
+        "distributed plugin",
+        "installed wheel",
+        "native pipeline",
+        "watcher",
+        "preview",
+        "restart"
+      ]
+    }
+  },
+  "releaseCheck": {
+    "command": "npm run release:check",
+    "where": "detached worktree at the candidate commit with the verified-release artifact in dist/ and the receipts in build/qualification/",
+    "output": [
+      "Public catalog: 68 files verified",
+      "Release artifacts and exact-byte qualifications verified"
+    ]
+  }
+}

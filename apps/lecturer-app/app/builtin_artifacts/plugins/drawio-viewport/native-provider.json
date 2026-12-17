@@ -1,0 +1,5 @@
+{
+  "provider": "lecturer-native",
+  "feature": "drawio-viewport",
+  "resources": "resources/runtime/native-runtime.js"
+}

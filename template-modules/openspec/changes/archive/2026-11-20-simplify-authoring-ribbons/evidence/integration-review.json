@@ -1,0 +1,23 @@
+{
+  "requirementCount": 11,
+  "scenarioCount": 27,
+  "deltaMatchesMergedMain": true,
+  "purposeReconciled": "Copied the complete new-capability Purpose; no existing supporting prose or requirements replaced.",
+  "publishedCompanionMatchesReviewedMap": true,
+  "authorizedProtectedChanges": {
+    "openspec/specs/suite-foundation/architecture/implementation-map.md": {
+      "before": "15abce6de6076287bb616c7bd2d93d38cd359a547d8d861f006064b01377dd94",
+      "after": "62db5db477cb506f748f5e303a4a68dc53228631785aac9671a2f4f130172d3a"
+    },
+    "openspec/catalog.json": {
+      "before": "b26505f109a8fa0d2a235db66ff49157711190fe2c0b3f608912b832f96fe542",
+      "after": "d5e84c0cb6a13be014ab55cec3fb21305240c622b1b1adcabe30d3cddf0a9027"
+    }
+  },
+  "addedMainSpecs": [
+    "openspec/specs/authoring-ribbons/spec.md"
+  ],
+  "otherProtectedFilesUnchanged": 36,
+  "languageAndContracts": "No new domain/process meaning, glossary translation, native key, value representation or ADR status. Existing owners and frozen contracts reused unchanged.",
+  "acceptance": "User accepted the implementation and explicitly requested sync/archive and necessary prior steps."
+}

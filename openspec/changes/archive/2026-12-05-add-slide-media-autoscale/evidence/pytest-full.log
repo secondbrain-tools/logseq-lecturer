@@ -1,0 +1,39 @@
+............................................................... [ 10%]
+........................................................................ [ 23%]
+............................................................ [ 33%]
+........................................................................ [ 46%]
+........................................................................ [ 58%]
+.................................................................... [ 70%]
+............................................................ [ 81%]
+....................................... [ 87%]
+......................................................................   [100%]
+=============================== warnings summary ===============================
+tests/native/test_current_build.py::test_two_distinct_stores_cannot_publish_one_build
+tests/native/test_current_build.py::test_two_distinct_stores_cannot_publish_one_build
+tests/native/test_current_build.py::test_independent_writers_allocate_distinct_readable_names
+tests/native/test_current_build.py::test_independent_writers_allocate_distinct_readable_names
+  /home/st6ka8/.local/share/uv/python/cpython-3.13.7-linux-x86_64-gnu/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=2067901) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/test_remote_upload.py::test_run_upload_tool_not_found
+  /home/st6ka8/Code/logseq-publisher-suite/apps/publisher/tests/test_remote_upload.py:172: DeprecationWarning: run_upload() is deprecated; use the generalized run_tool() pipeline instead.
+    result = run_upload(
+
+tests/test_remote_upload.py::test_run_upload_nonzero_exit
+  /home/st6ka8/Code/logseq-publisher-suite/apps/publisher/tests/test_remote_upload.py:189: DeprecationWarning: run_upload() is deprecated; use the generalized run_tool() pipeline instead.
+    result = run_upload(
+
+tests/test_remote_upload.py::test_run_upload_success
+  /home/st6ka8/Code/logseq-publisher-suite/apps/publisher/tests/test_remote_upload.py:207: DeprecationWarning: run_upload() is deprecated; use the generalized run_tool() pipeline instead.
+    result = run_upload(
+
+tests/test_remote_upload.py::test_run_upload_calls_on_line
+  /home/st6ka8/Code/logseq-publisher-suite/apps/publisher/tests/test_remote_upload.py:226: DeprecationWarning: run_upload() is deprecated; use the generalized run_tool() pipeline instead.
+    result = run_upload(
+
+tests/test_remote_upload.py::test_run_upload_timeout
+  /home/st6ka8/Code/logseq-publisher-suite/apps/publisher/tests/test_remote_upload.py:243: DeprecationWarning: run_upload() is deprecated; use the generalized run_tool() pipeline instead.
+    result = run_upload(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+576 passed, 9 warnings, 70 subtests passed in 195.63s (0:03:15)

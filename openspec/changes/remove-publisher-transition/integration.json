@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "change": "remove-publisher-transition",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "d709fe1dd8ab6466b027140a90d45e43592ddd3736db0a4040d0a2ab5e9be70c"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "557a94b01b973f4ddec6df7e11e5a78a0b86965221fbb704bf34a4f751bba28b"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "b7539e50704f560afdca0df0dcce13178d307fc393574aa95d7d44c2c4d5a5af"
+    },
+    {
+      "path": "design.md",
+      "sha256": "b59281515ed68347b1de4de4927080176fa61aa83348448c635c0b765d39c87c"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "84daa696fb161ff55fa93dd9234361e2f7119f246144a6d5f80a574e778361ef"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "c98717219dbdd8537ada5272f6f237c5c42a01983d38b4ff7453dce6c9bed640"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "db61458e6229b05d9dd0bc5cb0b9484ef6eb16c71b9318a01a8afcf419e1ad29"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "0b1edce9019136e290833d78bb82023da024cea49de4090e6e1bd29cd950d8e3"
+    },
+    {
+      "path": "specs/authoring-setup/spec.md",
+      "sha256": "21b853ba042bcbcd2e85f56ba6e1b317f187a8297bcf0718d49d5cfa08090375"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "384a8dbce9b88a903c6f7b23fbc897006481c39333026b7a5298a803e01acbd6"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "3c0b01a808087c8fb23145f1ec15bb3bf280fb9517cf52742659e7fef443d21b"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "f548a763942d38f26adc66c150d03204cd95afa42a0fe5ed7eabf48fc31feee8"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "411997fc4b82ff796055ded4f5f19781ce549b8ad6a554f9c62e424e4a2d552a"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "Merge of the authoring-setup, suite-foundation and suite-distribution deltas awaits separate authorization.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "companions/implementation-map.md awaits separately authorized publication.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Domain model section, glossary row and catalog entry await separately authorized reconciliation.",
+    "files": [],
+    "references": []
+  }
+}

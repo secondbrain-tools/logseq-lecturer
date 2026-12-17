@@ -1,0 +1,8 @@
+id: fragment-autoplay
+type: plugin
+name: Fragment Autoplay
+output-root: plugin/fragment-autoplay
+inject:
+  html-head-raw:
+    - '<script src="./plugin/fragment-autoplay/fragment-autoplay.js"></script>'
+include-paths: [native-provider.json]

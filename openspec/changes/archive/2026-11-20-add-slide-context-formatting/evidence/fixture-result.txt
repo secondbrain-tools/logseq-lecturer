@@ -1,0 +1,1 @@
+PASS: dense idle outline without inherited labels or helper rows; exact-block activation in all modes; contextual discovery, keyboard, unset fields, progressive details, native controls, save/read-back, summary, mixed content, narrow themes and stale-move rejection (simulated host)

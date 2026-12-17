@@ -1,0 +1,12 @@
+# A Lecture Group names Lectures that belong together. Each child block
+# links one Lecture; the app generates the members in this order.
+page: Lecturer demo
+id: group-demo
+type: publication-group
+set:
+  description: The reference tour, cheat sheet, lightning talk and short dice lesson.
+children:
+  - text: "[[@tour]]"
+  - text: "[[@cheat-sheet]]"
+  - text: "[[@lightning]]"
+  - text: "[[@short-tour]]"

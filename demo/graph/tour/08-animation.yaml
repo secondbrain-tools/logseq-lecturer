@@ -1,0 +1,153 @@
+# Chapter 8: movement. Reveal effects, sequences and transitions change the
+# Presentation only; the PDF prints every block once.
+- chapter: Animation
+  id: animation
+  set: { chapter_heading: show, repeat_chapter_heading: first }
+  children:
+    - slide: One step at a time
+      id: animation-reveal
+      set: { transition: slide }
+      children:
+        - text: "A block with a **Reveal effect** appears on the next key press. Press the right arrow three times."
+        - block: First, this block fades in.
+          set: { view: card, reveal_effect: fade-in }
+        - block: Then this one moves up.
+          set: { view: card, reveal_effect: fade-up }
+        - block: The last one zooms in.
+          set: { view: card, reveal_effect: zoom-in }
+        - block: This block has the effect Immediate and is there from the start.
+          set: { view: card, tone: info, reveal_effect: immediate }
+
+    - slide: Directions
+      id: animation-directions
+      set: { transition: convex, slide_layout: columns, layout_gap: small }
+      children:
+        - block: From above
+          set: { view: card, reveal_effect: fade-down }
+        - block: From the right
+          set: { view: card, reveal_effect: fade-left }
+        - block: From the left
+          set: { view: card, reveal_effect: fade-right }
+        - block: Larger
+          set: { view: card, reveal_effect: grow }
+        - block: Smaller
+          set: { view: card, reveal_effect: shrink }
+
+    - slide: Effects that take away
+      id: animation-out
+      set: { transition: concave }
+      children:
+        - block: Fade in, then out again on the next step.
+          set: { view: card, reveal_effect: fade-in-then-out }
+        - block: Fade in, then stay half visible.
+          set: { view: card, reveal_effect: fade-in-then-semi-out }
+        - block: Visible first, then gone.
+          set: { view: card, reveal_effect: fade-out }
+        - block: Visible first, then half visible.
+          set: { view: card, reveal_effect: semi-fade-out }
+        - block: Visible first, then struck through.
+          set: { view: card, reveal_effect: strike }
+
+    - slide: Highlights
+      id: animation-highlights
+      set: { transition: zoom, slide_layout: columns, layout_gap: large }
+      children:
+        - group: Stays highlighted
+          children:
+            - block: Red
+              set: { reveal_effect: highlight-red }
+            - block: Green
+              set: { reveal_effect: highlight-green }
+            - block: Blue
+              set: { reveal_effect: highlight-blue }
+        - group: Highlighted for one step
+          children:
+            - block: Red
+              set: { reveal_effect: highlight-current-red }
+            - block: Green
+              set: { reveal_effect: highlight-current-green }
+            - block: Blue
+              set: { reveal_effect: highlight-current-blue }
+
+    - slide: Order and children
+      id: animation-order
+      set: { transition: none, slide_layout: columns, layout_gap: large, sequence_mode: none }
+      children:
+        - group: Reveal step
+          children:
+            - block: Step 1, together with the block below
+              set: { view: card, reveal_effect: fade-in, reveal_step: 1 }
+            - block: Step 0, first of all
+              set: { view: card, reveal_effect: fade-in, reveal_step: 0 }
+            - block: Step 1 as well
+              set: { view: card, reveal_effect: fade-in, reveal_step: 1 }
+            - text: "**Reveal step** sets the order. Blocks with the same number appear together."
+        - group: Children
+          children:
+            - block: Children come with the parent
+              set: { view: card, reveal_effect: fade-up, child_reveal: with-parent, reveal_step: 2 }
+              children:
+                - text: This line waits for its block.
+            - block: Children are there before
+              set: { view: card, reveal_effect: highlight-blue, child_reveal: immediately, reveal_step: 3 }
+              children:
+                - text: This line is visible from the start.
+            - block: A custom effect
+              set: { view: card, reveal_effect: custom, reveal_custom: fade-in grow, reveal_step: 4 }
+              children:
+                - text: "**Custom reveal effect** takes class names of the Presentation, here `fade-in grow`."
+
+    - slide: A sequence of Slides
+      id: animation-sequence-slides
+      set: { sequence_mode: slides, advance_mode: manual, transition: inherit }
+      children:
+        - block: Step one of three
+          set: { view: hero }
+          children:
+            - text: "With the **Sequence mode** **Slide sequence** each child of this Slide becomes a Slide of its own."
+        - block: Step two of three
+          set: { view: hero, tone: info }
+          children:
+            - text: The title stays; the content changes.
+        - block: Step three of three
+          set: { view: hero, tone: success }
+          children:
+            - text: The PDF prints the three blocks one after another.
+
+    - slide: An overlay that runs by itself
+      id: animation-sequence-overlay
+      set: { slide_layout: columns, layout_ratio: one-two }
+      children:
+        - group: About overlays
+          children:
+            - text: "**Overlay sequence** shows the children in the same place, one over the other."
+            - text: "This one advances **automatically** every 1500 ms; each change takes 600 ms."
+        - group: Phases
+          set: { sequence_mode: overlay, advance_mode: automatic, advance_interval: 1500, animation_duration: 600 }
+          children:
+            - block: Write
+              set: { view: statement }
+            - block: Check
+              set: { view: statement, tone: info }
+            - block: Generate
+              set: { view: statement, tone: success }
+            - block: Present
+              set: { view: statement, tone: important }
+
+    - slide: Moving between two Slides
+      id: animation-auto-1
+      set: { auto_animate: true, slide_layout: columns, column_tracks: "1fr 3fr" }
+      children:
+        - image: images/mark.png
+          alt: A round mark in teal and white
+          set: { presentation_media_size: fit }
+        - text: "**Auto-Animate** moves elements that two neighbouring Slides share. Go to the next Slide."
+
+    - slide: Moving between two Slides
+      id: animation-auto-2
+      set: { auto_animate: true, slide_layout: columns, column_tracks: "3fr 1fr", include_in_toc: false }
+      children:
+        - image: images/mark.png
+          alt: A round mark in teal and white
+          set: { presentation_media_size: fit }
+        - text: The mark grew and the text moved. This second Slide is left out of the contents.

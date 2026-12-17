@@ -1,0 +1,60 @@
+{
+  "host": {
+    "version": "2.0.2",
+    "electron": "42.3.0",
+    "chrome": "148.0.7778.180",
+    "userData": "/home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/.cache/logseq-e2e/profile-1335725626f6cbfb-0e13d0bfc50ed97b/electron",
+    "home": "/home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/.cache/logseq-e2e/profile-1335725626f6cbfb-0e13d0bfc50ed97b/home"
+  },
+  "build": {
+    "version": "0.9.0",
+    "entry": "dist/index.js",
+    "fingerprint": "0e13d0bfc50ed97b"
+  },
+  "node": {
+    ":plugin.property.logseq-publisher/logseq_publisher_margin_left": {
+      "id": 246
+    },
+    "parent": {
+      "id": 243
+    },
+    "tags": [
+      {
+        "id": 195
+      }
+    ],
+    "id": 244,
+    "updated-at": 1795169362284,
+    "uuid": "6b001c4d-1f84-43e6-a9a5-5065a3f37ab2",
+    "created-at": 1795169357312,
+    "content": "Ribbon Slide",
+    "order": "a0",
+    "title": "Ribbon Slide",
+    "full-title": "Ribbon Slide",
+    ":plugin.property.logseq-publisher/logseq_publisher_slide_type": {
+      "id": 217
+    },
+    "page": {
+      "id": 243
+    },
+    "refs": [
+      {
+        "id": 23
+      },
+      {
+        "id": 195
+      },
+      {
+        "id": 215
+      },
+      {
+        "id": 238
+      }
+    ]
+  },
+  "fields": [
+    "slide_type",
+    "visibility",
+    "margin_left"
+  ]
+}

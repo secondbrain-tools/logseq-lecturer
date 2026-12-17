@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 25,
+  "types": [],
+  "fields": [],
+  "extendFields": [],
+  "reviseFields": [
+    {
+      "key": "document_heading_numbering",
+      "apiKey": "logseq_lecturer_document_heading_numbering",
+      "type": "default",
+      "cardinality": "one",
+      "target": "document",
+      "path": "document.headingNumbering",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "none"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "document.headingNumbering"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "none",
+          "uuid": "454ccccc-d81a-5220-8c0a-71374e854752",
+          "label": "None",
+          "help": "None — Number PDF headings and their contents entries. Clear this setting to follow the Design profile.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "chapters",
+          "uuid": "3595309c-abaa-5020-be4d-9ecade34a86e",
+          "label": "Chapters only",
+          "help": "Chapters only — Number PDF headings and their contents entries. Clear this setting to follow the Design profile.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "sections",
+          "uuid": "9ddc50de-57c8-5883-a4f9-f81d6d66e533",
+          "label": "Chapters + sections",
+          "help": "Chapters + sections — Number PDF headings and their contents entries. Clear this setting to follow the Design profile.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Document",
+        "order": 35,
+        "inline": true,
+        "glyph": "hash",
+        "help": "Number PDF headings and their contents entries. Clear this setting to follow the Design profile."
+      }
+    }
+  ],
+  "producerProjections": {
+    "schema-manifest.json": "3e7bac6e67a01609edcfc5a747052eaab5bb9f9bc0f4115fea51fb8e0a925880",
+    "authoring-contract.json": "1fdc9ae3b4a09d433c73133796692682ef48d8d68df2bb5b9116bf23e7a98590",
+    "source-record-contract.json": "ddac971a2503e9972d129bddc59a955244456dccfc1ca6914042171f554aed0c"
+  },
+  "candidateProducerProjections": {
+    "schema-manifest.json": "3e7bac6e67a01609edcfc5a747052eaab5bb9f9bc0f4115fea51fb8e0a925880",
+    "authoring-contract.json": "1fdc9ae3b4a09d433c73133796692682ef48d8d68df2bb5b9116bf23e7a98590",
+    "source-record-contract.json": "ddac971a2503e9972d129bddc59a955244456dccfc1ca6914042171f554aed0c"
+  }
+}

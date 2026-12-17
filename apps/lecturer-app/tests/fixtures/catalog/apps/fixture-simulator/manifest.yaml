@@ -1,0 +1,17 @@
+id: fixture-simulator
+type: app
+name: Fixture Simulator
+template-mode: augment
+output-root: apps/fixture-simulator
+defaults: {}
+dependencies: []
+components:
+  version: 1
+  entry: app/include.js
+  ids:
+    - Phase
+    - Sweep
+  keyboard:
+    Phase: true
+    Sweep: false
+outputs: [presentation]

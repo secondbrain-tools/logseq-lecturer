@@ -1,0 +1,4 @@
+{
+  "colors": ["#e9c46a", "#fff", "#20252bcc", "#ABCD", "rgb(10, 20, 30)", "white", "Navy", "transparent"],
+  "retired": ["../assets/hall.jpg", "assets/hall.jpg", "https://example.org/hall.jpg", "[[00000000-0000-0000-0000-000000000001]]", "#12345", "rgb(300, 0, 0)", "hall.jpg"]
+}

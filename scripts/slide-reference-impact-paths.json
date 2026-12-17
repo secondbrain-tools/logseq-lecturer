@@ -1,0 +1,212 @@
+[
+  {
+    "path": ".github/workflows/ci.yml",
+    "owner": "suite foundation",
+    "reason": "Pull-request enforcement and vector test execution."
+  },
+  {
+    "path": "apps/lecturer-plugin/config/authoring-scope.js",
+    "owner": "Authoring",
+    "reason": "Applicable native node types and retired visibility controls."
+  },
+  {
+    "path": "apps/lecturer-plugin/config/authoring-semantics.js",
+    "owner": "Authoring",
+    "reason": "Field defaults, scopes, target eligibility and precedence."
+  },
+  {
+    "path": "apps/lecturer-plugin/config/design-schema.js",
+    "owner": "Authoring",
+    "reason": "Slide inclusion and target routing eligibility."
+  },
+  {
+    "path": "apps/lecturer-plugin/config/editor-schema.js",
+    "owner": "Authoring",
+    "reason": "Chapter-start mode and placed Contents field bindings."
+  },
+  {
+    "path": "apps/lecturer-plugin/config/schema.js",
+    "owner": "Authoring",
+    "reason": "Publication Outputs, Visibility and Slide type native identities."
+  },
+  {
+    "path": "apps/lecturer-plugin/src/api.js",
+    "owner": "Authoring",
+    "reason": "Native value and tag decoding for the graph projection."
+  },
+  {
+    "path": "apps/lecturer-plugin/src/authoring-defaults.js",
+    "owner": "Authoring",
+    "reason": "First authored Slide initialization."
+  },
+  {
+    "path": "apps/lecturer-plugin/src/chapter-start-reference.js",
+    "owner": "suite foundation",
+    "reason": "Authoring Chapter-start eligibility evaluator."
+  },
+  {
+    "path": "apps/lecturer-plugin/src/contents-settings.js",
+    "owner": "Authoring",
+    "reason": "Graph-view Chapter-start mode defaults and local legacy exclusion."
+  },
+  {
+    "path": "apps/lecturer-plugin/src/main.js",
+    "owner": "Authoring",
+    "reason": "Graph changes and revision invalidation."
+  },
+  {
+    "path": "apps/lecturer-plugin/src/outline-controls.js",
+    "owner": "Authoring",
+    "reason": "Revision refresh and Chapter annotations."
+  },
+  {
+    "path": "apps/lecturer-plugin/src/outline-fields.js",
+    "owner": "Authoring",
+    "reason": "Reference acquisition and view model."
+  },
+  {
+    "path": "apps/lecturer-plugin/src/outline-snapshot.js",
+    "owner": "Authoring",
+    "reason": "Shared revision-scoped host reads."
+  },
+  {
+    "path": "apps/lecturer-plugin/src/slide-reference.js",
+    "owner": "suite foundation",
+    "reason": "Authoring reference sequence."
+  },
+  {
+    "path": "apps/lecturer-plugin/src/structure-context.js",
+    "owner": "Authoring",
+    "reason": "Native order, ancestor, profile and reference inputs."
+  },
+  {
+    "path": "apps/lecturer-app/app/authoring/chapter_start_reference.py",
+    "owner": "suite foundation",
+    "reason": "Publishing Chapter-start eligibility evaluator."
+  },
+  {
+    "path": "apps/lecturer-app/app/authoring/contents.py",
+    "owner": "Publishing",
+    "reason": "Matching lists and placed Contents suppression."
+  },
+  {
+    "path": "apps/lecturer-app/app/authoring/planner.py",
+    "owner": "Publishing",
+    "reason": "Presentation eligibility and Notes routing."
+  },
+  {
+    "path": "apps/lecturer-app/app/authoring/presentation_lists.py",
+    "owner": "Publishing",
+    "reason": "Mode-to-list mapping for automatic and placed Contents."
+  },
+  {
+    "path": "apps/lecturer-app/app/authoring/resolver.py",
+    "owner": "Publishing",
+    "reason": "Visibility, mode precedence and local legacy exclusion."
+  },
+  {
+    "path": "apps/lecturer-app/app/authoring/slide_reference.py",
+    "owner": "suite foundation",
+    "reason": "Publishing reference sequence."
+  },
+  {
+    "path": "apps/lecturer-app/app/authoring/structure.py",
+    "owner": "Publishing",
+    "reason": "Publication containment and ancestor traversal."
+  },
+  {
+    "path": "apps/lecturer-app/app/authoring/visibility.py",
+    "owner": "Publishing",
+    "reason": "Visibility and Title Slide fallback."
+  },
+  {
+    "path": "apps/lecturer-app/app/contracts/*authoring-extension.json",
+    "owner": "Publishing",
+    "reason": "Packaged changes to graph-independent defaults and eligibility."
+  },
+  {
+    "path": "apps/lecturer-app/app/contracts/authoring-contract.json",
+    "owner": "Publishing",
+    "reason": "Packaged graph-independent default and eligibility rules."
+  },
+  {
+    "path": "apps/lecturer-app/app/contracts/manifest.json",
+    "owner": "Publishing",
+    "reason": "Selection of the packaged contract and additive projections."
+  },
+  {
+    "path": "apps/lecturer-app/app/logseq/decoding.py",
+    "owner": "Publishing",
+    "reason": "Native choice, field and override decoding."
+  },
+  {
+    "path": "apps/lecturer-app/app/logseq/repository.py",
+    "owner": "Publishing",
+    "reason": "Native outline membership and type acquisition."
+  },
+  {
+    "path": "apps/lecturer-app/app/logseq/snapshot.py",
+    "owner": "Publishing",
+    "reason": "Graph profile and complete outline capture before target filtering."
+  },
+  {
+    "path": "apps/lecturer-app/app/logseq/target_snapshot.py",
+    "owner": "Publishing",
+    "reason": "Target filtering, settings and snapshot consistency."
+  },
+  {
+    "path": "apps/lecturer-app/app/native_processor.py",
+    "owner": "Publishing",
+    "reason": "Cross-target reference consistency and diagnostic Source location binding."
+  },
+  {
+    "path": "contracts/slide-reference-vectors.json",
+    "owner": "suite foundation",
+    "reason": "Shared executable expectations for both deployments."
+  },
+  {
+    "path": "openspec/changes/*/specs/authoring-ribbons/spec.md",
+    "owner": "Authoring",
+    "reason": "Active and archived Outline requirement deltas."
+  },
+  {
+    "path": "openspec/changes/*/specs/presentation-contents/spec.md",
+    "owner": "Publishing",
+    "reason": "Active and archived placement and suppression deltas."
+  },
+  {
+    "path": "openspec/changes/*/specs/suite-foundation/spec.md",
+    "owner": "suite foundation",
+    "reason": "Active and archived requirement deltas for the suite foundation."
+  },
+  {
+    "path": "openspec/specs/authoring-ribbons/spec.md",
+    "owner": "Authoring",
+    "reason": "Outline annotation and refresh requirements."
+  },
+  {
+    "path": "openspec/specs/presentation-contents/spec.md",
+    "owner": "Publishing",
+    "reason": "Placement, membership and suppression requirements."
+  },
+  {
+    "path": "openspec/specs/suite-foundation/domain-model.md",
+    "owner": "suite foundation",
+    "reason": "Shared Slide reference meaning."
+  },
+  {
+    "path": "openspec/specs/suite-foundation/spec.md",
+    "owner": "suite foundation",
+    "reason": "Visibility, output selection and reference numbering."
+  },
+  {
+    "path": "scripts/check-slide-reference-impact.py",
+    "owner": "suite foundation",
+    "reason": "Assessment validation and evidence resolution."
+  },
+  {
+    "path": "scripts/slide-reference-impact-paths.json",
+    "owner": "suite foundation",
+    "reason": "Coverage of the review gate itself."
+  }
+]

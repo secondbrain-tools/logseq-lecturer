@@ -1,0 +1,11 @@
+
+> logseq-publisher-suite@0.9.0 test:architecture
+> python3 scripts/architecture.py && node scripts/architecture-js.mjs && python3 -m unittest discover -s scripts/tests
+
+Architecture: 109 resolved modules; 31 explicit legacy edges; no new violations
+Architecture: 64 JS modules; resolved static imports, re-exports and literal dynamic imports
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.055s
+
+OK

@@ -1,0 +1,6 @@
+
+> logseq-plugin-publisher@0.9.0 build
+> node scripts/build.mjs
+
+Built dist/index.js: 628834 bytes, 61 modules, no runtime ESM imports.
+Load the folder containing package.json in Logseq Desktop. No npm commands are required for a prebuilt release.

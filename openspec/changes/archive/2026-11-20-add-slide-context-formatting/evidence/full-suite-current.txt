@@ -1,0 +1,779 @@
+
+> logseq-publisher-suite@0.9.0 test
+> python3 scripts/suite.py test
+
+
+> logseq-plugin-publisher@0.9.0 test
+> node --test tests/*.test.js
+
+✔ picker excludes already displayed fields and separates inactive conditions (3.74044ms)
+✔ revealing an inactive field changes no selection, input or visibility rule (11.222931ms)
+✔ reveal order follows schema importance, not clicking order (0.597411ms)
+✔ unknown and other-type field keys never expand the schema or picker (1.425314ms)
+✔ picker inherits shared fields from the current type through the model (2.382596ms)
+✔ deprecated legacy settings are not offered even if a model includes them (0.280789ms)
+✔ existing relevant values already in the form are never offered twice (1.708345ms)
+✔ Publication picker includes Author, Subtitle, Visibility and delegated Design profile (1.311043ms)
+✔ compound conditions have human-readable stable labels (0.876258ms)
+✔ no inactive notice remains once the condition becomes satisfied (0.622096ms)
+✔ plugin property creation omits obsolete public metadata rejected by DB graph validation (2.370673ms)
+✔ adapter sends entityId only when a caller marks a value as a reference (0.728527ms)
+✔ clearing a field retracts its value, not its definition (0.401042ms)
+✔ native choice and Node restriction APIs use different identity formats (0.627892ms)
+✔ Datalog query inputs are safe EDN strings and retain namespaced results (1.460088ms)
+✔ unexpected host query result fails closed (0.621499ms)
+✔ graph identity without a URL/path is refused (0.386779ms)
+✔ graph session checks before and after every write (1.699786ms)
+✔ pull declares the implicit host database without an extra JS input (5.629317ms)
+✔ the old identity-only query is refused before reaching the host (0.867411ms)
+✔ query errors retain actual query, explicit inputs and original cause (0.773749ms)
+✔ read-only query preflight verifies its result before installation (6.223201ms)
+✔ a swallowed query error cannot masquerade as successful preflight (0.348424ms)
+✔ value-node reference collection preserves scalar numbers and booleans (0.873699ms)
+✔ snapshot IDs accept raw/SDK page identities without relying on property serialization (3.534943ms)
+✔ snapshot deltas compare memberships, not ordering or title text (0.979501ms)
+✔ a new page tag initializes source defaults with empty txData (277.72784ms)
+✔ priming and revisiting existing empty publications are read-only (149.734155ms)
+✔ clearing defaults is not undone by a subsequent changed-node event (168.264655ms)
+✔ page start values honor graph preferences and preserve explicit values (138.616959ms)
+✔ No start value and explicit output selections survive new page tagging (109.598102ms)
+✔ native empty-placeholder references are filled on a proven new tag (153.638115ms)
+✔ native Block type requests work with snapshot-only events (277.11821ms)
+✔ native tag change updates the type projection without treating it as an opposing request (169.870348ms)
+✔ a simultaneous conflicting tag/type change stops instead of selecting arbitrarily (172.899059ms)
+✔ snapshot events queued during an unrelated Publisher operation are not lost (132.388368ms)
+✔ a queued tag removed before processing does not set defaults (147.198219ms)
+✔ a deleted queued page is not recreated (113.612452ms)
+✔ graph invalidation clears snapshot history and queued authoring work (164.639536ms)
+✔ events before the read-only baseline do not backfill ambiguous existing pages (123.183318ms)
+✔ disabled controls ignore snapshot events and baseline does not write (105.770117ms)
+✔ schema and choice entities never receive authoring defaults (100.17885ms)
+✔ multiple prime calls reuse the read-only baseline instead of losing edit history (114.49658ms)
+✔ M1-01 shared presence, precedence and spacing vectors run against exported draft (6.351737ms)
+✔ M1-01 activation uses effective values, target and detected content without changing stored fields (0.544749ms)
+✔ M1-01 all fields carry constraints, semantic activation, targets and separate defaults (3.111462ms)
+✔ M1-01 explicit disabling is valid alone and rejected before authoring writes when mixed (0.817675ms)
+✔ M1-01 dates, nodes and numeric values never use title or truthiness coercion (0.523622ms)
+✔ M1-07 explicit tracks remain active with a preset ratio, for both targets (0.294676ms)
+✔ publication defaults are both outputs, chapters, and dynamic date mode; no actual date is saved (219.315941ms)
+✔ repeat defaults are idempotent and never add a second output to a deliberate selection (159.518821ms)
+✔ legacy free text date label gets Custom label source and retains its original value (191.851291ms)
+✔ existing fixed date is retained, and empty placeholders are not treated as missing (244.926376ms)
+✔ silent missing-value writes fail read-back (264.846714ms)
+✔ native single-choice default is installed after native choices and is stable on a rerun (293.209075ms)
+✔ custom native default is preserved rather than reset by schema updates (187.044468ms)
+✔ schema validates initializer defaults and native property selector (33.864283ms)
+✔ Visibility hides when empty while Slide type, Layout, Reveal effect and native Block type remain discoverable (1.155719ms)
+✔ unacknowledged native default write blocks installer success (262.859597ms)
+✔ initializer honors a customized native Structure default instead of overwriting it with chapters (138.822862ms)
+✔ M1-06 retired fields and values are diagnosed without conversion or erasure (4.44425ms)
+✔ M1-06 legacy choices stay visible only when already stored, table identities remain nine choices (0.744612ms)
+✔ M1-06 empty composition selections have nonempty native JSON encoding (1.475758ms)
+✔ Automatic starts as Minimal; a tag event, not the initial scan, opens it (1.949834ms)
+✔ leaving a clean automatic form allows collapse; staying in its fields or menus does not (4.006363ms)
+✔ drafts, saving, errors, type conflicts and pinned editors always remain open (0.275183ms)
+✔ manual modes and compact forms do not collapse as an automatic edit (0.232281ms)
+✔ background roles are media Block types and never inherit structural Slide (60.572275ms)
+✔ background controls retain zero/false and video controls follow detected video (41.475763ms)
+✔ new roles install and native type switching preserves the attachment and options (173.607121ms)
+✔ native Asset blocks and native references reveal video options without Markdown paths (1.732101ms)
+✔ background blocks focus on their role controls and preserve unrelated stored settings (12.391612ms)
+✔ distributed entry, package version and source hashes are in sync (64.803628ms)
+✔ a source-only API patch fails release consistency validation (416.347241ms)
+✔ raw registration reproduces the missing-provenance invalid-data error (7.20715ms)
+✔ adapter prepares required provenance before calling the native choice API (6.549681ms)
+✔ retries preserve all existing choice and property UUIDs and IDs (5.570916ms)
+✔ partial provenance can be resumed without rewriting the already-prepared choice (1.82234ms)
+✔ silent metadata no-op stops before the native registration call (2.764478ms)
+✔ permission errors are not bypassed or retried as raw transactions (2.508514ms)
+✔ generic registration failure retains resolved metadata and exact SDK call (1.476289ms)
+✔ readback catches success-shaped registration no-op (4.039985ms)
+✔ conflicting provenance on the last choice blocks all writes (1.558121ms)
+✔ choice assigned to another property cannot be adopted (0.736761ms)
+✔ both parent and page must be the expected property (0.771165ms)
+✔ manifest identity mismatch or duplicate input cannot cause a write (1.12645ms)
+✔ native built-in relation must already exist with a compatible datatype (0.6475ms)
+✔ a schema/page identity in place of a choice is refused (0.455558ms)
+✔ missing outline order is reported before any write (0.441186ms)
+✔ unknown choice labels remain intact and unrelated choices remain linked (4.163444ms)
+✔ duplicate label in another choice node blocks registration (0.822352ms)
+✔ graph switch after first metadata write prevents further operations (0.844376ms)
+✔ final validation demands metadata as well as registration (0.427566ms)
+✔ minimal values preserve zero and false, omit only empty values (1.588818ms)
+✔ an empty publication does not invent Generated or defaults in the summary (195.921031ms)
+✔ only stored relevant fields appear in importance order (177.337652ms)
+✔ stored advanced values are included; empty inline essentials are omitted (180.602341ms)
+✔ multi-select uses readable labels and supports customized choice names (202.369738ms)
+✔ no native Block type value means no fabricated Text value in summary (242.147823ms)
+✔ conflicting native type remains an explicit stored value, not a silent tag change (181.697226ms)
+✔ custom-date summary uses stored date only when its mode is relevant (274.27735ms)
+✔ boolean display is explicit and text is not HTML interpreted (3.198557ms)
+✔ preferences accept choice, multi-choice, numeric, boolean, URL and date values, rejecting foreign fields (301.919054ms)
+✔ Block defaults inherit into subtypes and a child override/no-start wins (277.022029ms)
+✔ graph settings do not affect another graph and saving does not write author content (343.857062ms)
+✔ explicit Structure start value aligns the native default without rewriting existing values (301.763844ms)
+✔ No start value removes native Structure default and survives reinstall and verification (276.857621ms)
+✔ explicit Structure flat survives install instead of reverting to the shipped default (183.225659ms)
+✔ resetting the override restores the configured Structure default (180.295476ms)
+✔ custom native Structure default is preserved when changing an unrelated preference (130.175793ms)
+✔ missing defaults honor choices and primitive types while preserving false, zero and explicit values (140.823632ms)
+✔ No start value does not clear an existing value or force an explicit visibility override (105.262066ms)
+✔ a stale preferences panel refuses to save into another graph (104.339937ms)
+✔ validation fails before any native metadata write (94.218348ms)
+✔ silent native default write fails before saving successful preferences (98.814045ms)
+✔ configurable defaults apply on native Slide tag creation; ordinary changes never refill a cleared field (104.123655ms)
+✔ a tag removed before queued work runs does not initialize defaults or open an editor (89.704194ms)
+✔ a newly added subtype receives its configured value and inherited Block defaults (103.070413ms)
+✔ literal numbers matching an empty-placeholder entity ID are preserved (128.388873ms)
+✔ numeric defaults verify DB value nodes and preserve an existing zero (121.454376ms)
+✔ the contract accounts for every native field and separates output scopes (46.956064ms)
+✔ all released keys, native types and choice UUIDs survive the additive schema (23.177605ms)
+✔ mixed media is detected without turning code examples into image fields (2.279341ms)
+✔ content hints gate fields but revealing fields never changes the content (0.758463ms)
+✔ View choices follow the actual type and retain an incompatible stored choice (0.565616ms)
+✔ table structural options and layout contexts do not silently convert data (0.416824ms)
+✔ all fragment choices disclose their step settings, including custom effects (0.277393ms)
+✔ presets produce an explicit field preview without tags, content or stored-value mutation (1.067079ms)
+✔ text ranges, lengths and theme data are validated in one shared path (2.897198ms)
+✔ declarative conditions and preset references fail before native writes (9.672597ms)
+✔ views and tones decorate authoring blocks independently (1.164784ms)
+✔ v4 install upgrades in place, retains authored values and verifies new associations (417.844851ms)
+✔ native DB code metadata exposes code controls without parsing example media as content (0.355478ms)
+✔ all properties and values have reusable help, with meaningful common examples (2.200581ms)
+✔ presentation tracks, ratio and gap share a group distinct from document settings (0.497651ms)
+✔ first slide uses outline order across chapters, never entity creation order (199.219168ms)
+✔ Title initializes only a missing first-slide type; explicit preferences and reordering are preserved (267.698359ms)
+✔ missing or ambiguous native order never writes a contextual slide default (119.417618ms)
+✔ normal later-slide types stay in the picker while explicit Title remains visible (0.225284ms)
+✔ publication numbering and chapter override share the same permanent field (0.372329ms)
+✔ document and chapter contents are independent, preserve false, and support image/output overrides (1.448731ms)
+✔ layout labels describe direct cells independently per output (0.371462ms)
+✔ tracks depend on layout without introducing new tags (2.741393ms)
+✔ reveal controls require an explicit animated effect (0.328579ms)
+✔ advance interval requires both active sequence and automatic mode (0.252358ms)
+✔ show all is non-destructive and bypasses field filtering (0.172007ms)
+✔ schema rejects invalid conditional-property references (9.231214ms)
+✔ importance precedes group order and duplicate field rows are removed (1.003975ms)
+✔ core selector and single-field visibility schema validate (3.445671ms)
+✔ empty labels are compact without changing the schema or its help (0.180889ms)
+✔ actual direct/nested containment permits formatting without tags (2.541473ms)
+✔ references, page fallback and outer slides beyond Publication do not grant context (1.050308ms)
+✔ missing, ambiguous, cyclic, failed and excessive ancestry fails closed (0.847554ms)
+✔ tag inheritance recognizes exact Slide identity and conflicting structure fails closed (0.573806ms)
+✔ preview is read-only and install creates native hierarchy and choices (242.476992ms)
+✔ repeated installation creates no duplicate schema objects (290.633296ms)
+✔ prefix change renames existing tags without changing UUIDs (179.854687ms)
+✔ manually renamed tags stay renamed over multiple updates (392.82833ms)
+✔ same-name foreign tag collision fails before any mutation (10.970367ms)
+✔ foreign entity with reserved UUID cannot be adopted (10.120257ms)
+✔ reserved UUID collision with non-tag node is blocked (69.903399ms)
+✔ incompatible datatype or cardinality is not silently changed (173.596971ms)
+✔ node restriction changes fail during preflight, not after writes (156.396602ms)
+✔ used tag prevents any uninstall write (168.794146ms)
+✔ remaining property values block uninstall even after tags were removed (158.063178ms)
+✔ custom notes on schema pages block deletion (135.892552ms)
+✔ custom choices on owned property block uninstall (98.953458ms)
+✔ external tag inheriting from a Publisher tag blocks deletion (109.671722ms)
+✔ unused schema can be removed and installed again with stable UUIDs (239.068422ms)
+✔ graph switch after first write stops subsequent mutation and preserves progress state (15.239415ms)
+✔ file graph is rejected without writes (6.958532ms)
+✔ interrupted choice creation is recoverable on next installation (119.872594ms)
+✔ host-retained entities prevent a false successful uninstall report (180.827393ms)
+✔ simultaneous schema operations are refused (8.777373ms)
+✔ query preflight failure occurs before any tag/property creation (8.997276ms)
+✔ successful install rereads all stored associations and counts them (118.470531ms)
+✔ silent addTagProperty failure is caught; installed phase is not saved (111.511837ms)
+✔ silent Extends failure is caught by stored relationship verification (77.31807ms)
+✔ a choice error no longer leaves all created tags without attached fields (55.801667ms)
+✔ silent native choice registration failure is reported by verification (87.822092ms)
+✔ repair resumes a tags-only installation, preserving UUIDs and author data (121.556055ms)
+✔ Verify stored schema is read-only and reports missing assignments (99.406406ms)
+✔ Preview lists missing tag-property edges after a partial install (107.164766ms)
+✔ schema-v2 retirement removes only legacy tag links and preserves actual old field data (120.356675ms)
+✔ a short-label collision is reported while keeping the existing property identity (116.083885ms)
+✔ removing Additional Publisher properties retires tag links and preserves stored data (133.172006ms)
+✔ native compact display previews and persists hide-empty for every Publisher field without changing content (117.195414ms)
+✔ a newly created native property with host-initialized false still receives managed hide-empty (60.225317ms)
+✔ display-only recovery skips confirmed fields and avoids global catalogues and choices (81.641638ms)
+✔ failed bulk verification does not replay writes; explicit resume reads actual state (88.353331ms)
+✔ display-only operation stops on a graph change and preserves metadata in the other graph (80.527611ms)
+✔ repeated installation reads the global property catalogue only twice when labels are unchanged (88.594098ms)
+✔ bulk inventory preserves complete definitions, custom labels and user-added choices without per-field calls (274.121998ms)
+✔ graph change during bulk reads rejects the entire inventory (1.173437ms)
+✔ an epoch change rejects a snapshot even if the graph token is reused (0.653846ms)
+✔ bulk transport uses validated EDN inputs and retains native type joins for tags (4.521302ms)
+✔ UUID v5 matches the RFC reference vector (2.22784ms)
+✔ stable tag identity does not use visible prefix (70.327595ms)
+✔ prefix normalization rejects slashes, empty, CSS and malformed names (0.86854ms)
+✔ raw Datalog and SDK entity representations are supported (0.676037ms)
+✔ schema validates all shipped tags and fields (28.151592ms)
+✔ inheritance cycle and missing parent are rejected (0.582368ms)
+✔ fields inherit within semantic blocks, not from Publication to Slide (26.502644ms)
+✔ malformed datatype, choice key and unknown field fail before writes (14.413211ms)
+✔ API/Python schema and other plugin ownership is rejected (0.837789ms)
+✔ snapshots retain removed definitions and choices for cleanup accounting (0.582578ms)
+✔ diagnostic assessment preserves all combinations of the existing ownership policy (7.785183ms)
+✔ diagnostic gate matches unchanged hiding predicate for every state combination (0.667966ms)
+✔ all blockers are explained, not only the first failed test (11.398464ms)
+✔ native structural attributes remain ignored exactly as before (0.355754ms)
+✔ unclassified built-in tag is named without reclassifying it as safe (0.575567ms)
+✔ built-in property ident is reported but its value is omitted (0.369821ms)
+✔ inherited unknown fields include their owning tag and keep blocking (0.220399ms)
+✔ unresolved references use a numeric identity instead of user content (7.501145ms)
+✔ manual reveal and native expansion both remain valid reasons (0.450095ms)
+✔ label lookup rejects ambiguous display names without exposing them (0.712854ms)
+✔ missing DOM selectors are explicitly uncertain rather than reported absent (0.50997ms)
+✔ report identifies a pending rendered-state mismatch without changing it (0.416948ms)
+✔ report escapes newline/bidi tricks in identifiers (0.254866ms)
+✔ no mounted surface is not mistaken for a clean graph (0.141314ms)
+✔ read-only assessment leaves both node and inventory unchanged (0.570549ms)
+✔ standalone native report includes loaded plugin/build identity (0.473195ms)
+✔ expanded native properties always override duplicate suppression (3.428143ms)
+✔ collapsed native properties follow the independent manual Native fields preference (0.263884ms)
+✔ unrecognized disclosure markup preserves an explicit reveal request (0.461709ms)
+✔ redundant native controls require positive Publisher-only evidence (1.534709ms)
+✔ an unrelated tag preserves native entry points even without set values (0.448096ms)
+✔ foreign properties preserve native entry points for empty, null, false and zero values (1.371529ms)
+✔ unknown plugin fields keep the native controls available (0.271661ms)
+✔ foreign fields attached to a Publisher tag are still foreign, even while unset (0.285414ms)
+✔ native safety inspects inherited fields and does not recurse forever (0.693437ms)
+✔ external parent definitions and linked-page property surfaces fail open (1.422269ms)
+✔ empty metadata, missing inventory, and untagged nodes cannot hide native controls (0.441057ms)
+✔ native expansion, manual reveal, uncertain DOM and user settings override compact cleanup (0.319312ms)
+✔ structural defaults name exactly Page and Root, blank restores strict mode (14.4454ms)
+✔ reject display names, wildcards, other namespaces and malformed lists (0.934154ms)
+✔ reported Page + lp.Node -> Root case becomes eligible, no graph edits (5.252238ms)
+✔ Page-only list leaves Root as a separate blocker (1.322286ms)
+✔ Root-only list still blocks the native Page membership (0.549018ms)
+✔ empty list reproduces both reported blockers (1.893846ms)
+✔ a user tag named Page is not equivalent to logseq.class/Page (0.687714ms)
+✔ allowlisted tags alone do not authorize compacting a non-Publisher page (0.693061ms)
+✔ unset foreign fields on Page and Root remain blockers (0.619236ms)
+✔ custom parent below allowlisted Root remains a blocker (0.896057ms)
+✔ known managed fields on structural tags are allowed but do not grant property exceptions (0.478432ms)
+✔ false, zero and empty unknown field values preserve native access (1.230667ms)
+✔ a listed Task still exposes its native user-facing fields (0.55499ms)
+✔ unresolved identities never receive exceptions (0.404336ms)
+✔ identity-free or wrong-ID lookup cannot satisfy the policy (0.317668ms)
+✔ lookup failure retains native access and emits value-free reason (0.508451ms)
+✔ bounded lookup failure does not become an allowlisted result (0.202785ms)
+✔ invalid SDK-side settings retain access instead of reverting silently to defaults (0.16987ms)
+✔ malformed structural field/parent references are not an empty safe schema (0.397714ms)
+✔ shared structural snapshots avoid duplicate lookups within one refresh (0.210491ms)
+✔ a new snapshot detects native schema customization after previous safe render (0.307948ms)
+✔ cycles do not recurse indefinitely, foreign fields in a cycle remain blockers (0.330574ms)
+✔ native expansion, native fields request and uncertain rows override safe structural scope (0.519534ms)
+✔ diagnostic distinguishes recognized structural tags from blockers without leaking values (3.643892ms)
+✔ custom-field reason identifies the structural owner and does not say it was ignored (0.463163ms)
+✔ native type choices derive from the actual configured Block descendants (228.877835ms)
+✔ sync mirrors the actual tag and leaves unrelated tags and field values intact (148.149905ms)
+✔ editing the native choice requests a real tag change and preserves all content (130.743349ms)
+✔ initial mismatched tag choices are not resolved unless an explicit direction is selected (147.537591ms)
+✔ unrecognized custom choices never remove actual tags (131.443892ms)
+✔ event parser responds only to explicit tag/type datoms and ignores title edits (0.404679ms)
+✔ new native Publication tag initializes missing defaults; later ordinary edits do not refill them (164.499062ms)
+✔ automation processes a native type edit but does not run during startup (199.040055ms)
+✔ conflicting simultaneous tag and type edit is reported instead of picked arbitrarily (154.207287ms)
+✔ graph invalidation drops queued requests rather than applying them to the next graph (118.495784ms)
+✔ disabled native controls do not mutate graph data (135.576391ms)
+✔ other plugins with a similar property suffix cannot trigger Publisher type changes (0.205257ms)
+✔ outline starts with Layout and hides an unconfirmed Slide type; Stack reveals Placement (446.886214ms)
+✔ Columns and Rows disclose different fields on different nodes without global property changes (331.337893ms)
+✔ actual block tags are authoritative, Block type is first, reveal options disclose (202.399338ms)
+✔ inline type edit immediately changes actual tag and native value, retaining unrelated data (149.485455ms)
+✔ Date labels change without changing permanent keys; Generated does not write a timestamp (116.350401ms)
+✔ switching away from a conditional property retains its stored value (164.297501ms)
+✔ per-node read-back rejects silent property writes (138.841127ms)
+✔ inline edits refuse stale fields, missing tags and graph switches (208.907927ms)
+✔ numeric strings validate ranges and choices use IDs rather than labels (98.95264ms)
+✔ native empty-placeholder resolves as unset and can receive missing defaults (113.813632ms)
+✔ old managed Date source/Publication date labels migrate; custom names do not (0.595996ms)
+✔ old date choice labels migrate in place; custom choice labels remain (121.631869ms)
+✔ no state mutations occur when rendering multiple different layouts (102.65833ms)
+✔ empty type-specific Quote, Browser and Output note fields remain discoverable in inline editing (294.879064ms)
+✔ layout save verifies only its stored field and returns the confirmed node without querying slide order (138.160915ms)
+✔ an unacknowledged write keeps its lock until the host responds, without retrying (156.649221ms)
+✔ DB numeric value nodes save and reload zero instead of their internal entity ID (107.537462ms)
+✔ DB checkbox value nodes preserve false when reread (105.649016ms)
+✔ untagged Slide content exposes and saves code fields without asserting native type (116.750471ms)
+✔ contextual saves reject content changes, schema changes and ambiguous writes without retry (105.269618ms)
+✔ contextual edits preserve an external value and reject another graph or removed Slide definition (108.493658ms)
+✔ UUID block reads are deduplicated, bounded and validated before querying (4.852061ms)
+✔ one refresh shares in-flight reads; the next refresh rereads native changes (1.338041ms)
+✔ model reads have bounded concurrency and preserve result order (14.565358ms)
+✔ 100 outline hosts use one block batch and two graph checks (46.609267ms)
+✔ a graph switch during the batch cannot commit old controls (21.550663ms)
+✔ invalidation while the final graph read is pending prevents a stale commit (12.710832ms)
+✔ DOM remount keeps the existing editor and dirty draft without database reads (0.796478ms)
+✔ a DOM change has its own urgent queue without postponing a pending data refresh (0.384794ms)
+✔ DOM waves read only newly revealed identities and share the schema snapshot (13.954206ms)
+✔ a new DOM wave can commit while an earlier node read is pending (10.016664ms)
+✔ data changes during a pending model read prevent a stale commit (1.043135ms)
+✔ failed graph verification preserves native fields and retries on another refresh (6.651176ms)
+✔ contextual siblings share ancestor reads while a new revision sees moves (13.116307ms)
+✔ technical title becomes a friendly label (1.75455ms)
+✔ manually customized label is preserved (0.385515ms)
+✔ an explicitly managed previous label can follow a schema label change (0.246193ms)
+✔ foreign label collision is never merged (0.508124ms)
+✔ hide-empty initializes absent metadata but preserves an explicit user change (0.429046ms)
+✔ native title repair preserves property UUID and ident (9.377815ms)
+✔ silent rename failure is caught by rereading the property (1.265708ms)
+✔ renaming refuses a collision at write time (0.474733ms)
+✔ identity mutation during rename is not accepted (3.061608ms)
+✔ hide-empty uses the native qualified metadata field and is verified (2.864154ms)
+✔ silent hide-empty write is rejected (0.446205ms)
+✔ compact native display explicitly sets hide-empty even for formerly visible fields (1.414233ms)
+✔ every shipped property has an explicit valid glyph including Author and Date (2.630408ms)
+✔ future, unknown and malformed glyph names fall back without HTML evaluation (0.355329ms)
+✔ glyph renderer uses local geometry, currentColor and decorative accessibility (1.574088ms)
+✔ label includes glyph and literal label, not raw HTML or duplicate icon speech (0.530763ms)
+✔ setting glyph false keeps a readable label (0.363295ms)
+✔ glyph path registry contains no external resource or executable markup (1.176158ms)
+✔ help fits above or below without covering the control (1.312608ms)
+✔ help uses side space when neither vertical space fits (0.275095ms)
+✔ narrow and short windows constrain help within the viewport (0.377947ms)
+✔ no usable space suppresses the tooltip instead of covering the control (0.172564ms)
+✔ generation date comes from the supplied export timestamp and explicit timezone (27.341526ms)
+✔ generation mode never freezes silently to today without an export timestamp (0.75188ms)
+✔ legacy date text wins when Date source is unset, including free-form semesters (0.299179ms)
+✔ fixed date and no-date mode do not depend on generation time (0.497014ms)
+✔ calendar validation supports journal-day numbers and leap years but rejects impossible days (0.641233ms)
+✔ raw journal references decode to an ISO date not a localized title (0.706619ms)
+✔ date picker writes a verified journal reference and never a date-shaped text node (3.799928ms)
+✔ a wrong host journal date is detected before the field is written (6.929085ms)
+✔ failure appends to creation history rather than replacing it (1.493707ms)
+✔ history survives panel reopen/new reporter when storage is available (0.354589ms)
+✔ starting a new operation does not erase the previous failed operation (0.201542ms)
+✔ denied local storage does not break the report or the installer (1.456564ms)
+✔ storage quota exhaustion retains current-session history (1.258498ms)
+✔ bounded history marks truncation and retains the newest error (0.410946ms)
+✔ only explicit clear removes history (0.19174ms)
+✔ all active tags have ordered tabs and exactly one position for every active field (198.485212ms)
+✔ layout always precedes appearance and behavior, independent of schema field order (7.318637ms)
+✔ media tabs use local detected content and mixed media has one primary position (11.524676ms)
+✔ inactive search reveals fields without changing prerequisites or values (27.847467ms)
+✔ output-specific appearance, media and layout fields stay with their function (6.836161ms)
+✔ warning action follows the actual specialized type, not inherited Block membership (48.018146ms)
+✔ Design stays focused; text, spacing, figures and document controls have separate tabs (3.731134ms)
+✔ indicators use stored values, including false and zero, instead of inferred display defaults (6.179649ms)
+✔ tab indicators include saved values outside the visible panel and distinguish unsaved clears (10.362727ms)
+✔ UUID SHA-1 matches node:crypto for 0 bytes (3.376919ms)
+✔ UUID SHA-1 matches node:crypto for 1 bytes (0.601586ms)
+✔ UUID SHA-1 matches node:crypto for 3 bytes (0.188607ms)
+✔ UUID SHA-1 matches node:crypto for 55 bytes (0.112503ms)
+✔ UUID SHA-1 matches node:crypto for 56 bytes (0.25069ms)
+✔ UUID SHA-1 matches node:crypto for 63 bytes (0.204683ms)
+✔ UUID SHA-1 matches node:crypto for 64 bytes (0.308734ms)
+✔ UUID SHA-1 matches node:crypto for 65 bytes (0.168224ms)
+✔ UUID SHA-1 matches node:crypto for 127 bytes (0.683681ms)
+✔ UUID SHA-1 matches node:crypto for 1000 bytes (3.519722ms)
+✔ all v0.1.0 tag and choice UUIDs remain unchanged (90.916528ms)
+✔ UUID generation works with global crypto completely absent (71.693708ms)
+✔ M1-02 exported vectors validate required metadata and partial calendar dates (11.935151ms)
+✔ M1-02 contributor roles and nonalphabetical native order remain separate (6.832512ms)
+✔ M1-02 keys survive renames, repeated citations deduplicate, authored/derived collisions fail (4.762664ms)
+✔ settings and commands exist before asynchronous initialization (2.499928ms)
+✔ async initializer rejection is caught even when SDK ignores its Promise (0.702383ms)
+✔ optional toolbar failure does not prevent commands or authoring startup (0.658741ms)
+✔ ready callback is guarded against duplicate execution (0.382067ms)
+✔ disposal before initialization completes disposes late resources (35.055132ms)
+✔ read timeout is bounded and does not retry the underlying request (12.800717ms)
+✔ fast read resolves and thrown read errors are preserved (1.262527ms)
+✔ DB availability check does not fetch every tag (0.738813ms)
+✔ hung graph API returns a clear read timeout (15.150335ms)
+✔ failed plugin preference persistence does not publish new in-memory defaults (2.514549ms)
+✔ successful graph-scoped preferences preserve other graph entries (0.469757ms)
+✔ all visible slides share one order calculation and one ancestor lookup (7.40902ms)
+✔ a new data revision recomputes reordered slides (0.560223ms)
+✔ ambiguous order and cyclic ancestry keep first-slide status unknown (0.450617ms)
+✔ invalid order in another publication does not hide a valid first slide (0.503111ms)
+✔ a failed shared read is evicted so transient host errors can recover (1.14845ms)
+✔ queued slide work is bounded and cannot starve ordinary blocks (19.315297ms)
+✔ local conditional styles resolve canonical choice keys (2.124474ms)
+✔ slide title and exclusion variants do not hide author content (3.328947ms)
+✔ a later matching variant wins deterministically (0.299283ms)
+✔ parent rules apply before child rules even with a larger parent priority (1.752927ms)
+✔ all, any, exists, includes and numeric comparisons (0.267497ms)
+✔ invalid style predicates fail with clear errors (5.180744ms)
+✔ CSS is scoped to exact UUID and original-block UUID, not tag display names (1.555855ms)
+✔ identical rules are grouped, and labels can be disabled independently (0.507346ms)
+✔ style compilation rejects malformed IDs and URL-bearing declarations (3.89416ms)
+✔ CSS label escaping handles quotes, markup and control characters (0.6759ms)
+✔ actual external tag subclasses inherit known Publisher styles (1.117765ms)
+✔ unknown cycles in external tag graph do not recurse forever (0.22024ms)
+✔ DB enum entity references decode to canonical keys, not label text (0.582507ms)
+✔ plain numeric values remain literal, even when they match an entity ID (0.215629ms)
+✔ text ref nodes and multi-select choices are decoded (0.247554ms)
+✔ clearing styles sends a non-empty replacement to the SDK (4.939682ms)
+✔ late async style result is discarded after invalidation (45.600233ms)
+✔ busy authoring work preserves existing CSS and schedules a later refresh (12.645855ms)
+✔ same-graph invalidation does not remove the current stylesheet before async work (2.807194ms)
+✔ temporary query failure preserves visible CSS, reports staleness and can recover (4.633165ms)
+✔ successful empty results remove decorations rather than keeping deleted tags forever (1.623151ms)
+✔ disable removes CSS immediately, even while authoring is busy (2.018502ms)
+✔ graph reset removes previous CSS before a slow or failing new graph read (1.998476ms)
+✔ missed graph event is caught by the next refresh before stale CSS is reused (1.098737ms)
+✔ in-flight snapshot is not committed when an authoring mutation starts (3.615778ms)
+✔ late graph A refresh cannot restore its stylesheet after reset (11.216199ms)
+✔ same nodes in different database order compile to exactly the same CSS (7.479339ms)
+✔ ordinary text edits and query-order changes cause no new stylesheet injection (5.522531ms)
+✔ initial styles start immediately but a busy authoring lock retries at the normal throttle (1.817228ms)
+✔ native attachment is preferred and verified in the database (14.310439ms)
+✔ precise native tag validation error permits scalar reference append (7.660476ms)
+✔ string and structured property validation errors are supported (7.525637ms)
+✔ existing membership is a read-only no-op on retries (0.847721ms)
+✔ permission, transport and unrelated validation errors never trigger fallback (5.847952ms)
+✔ native type membership is required independently of the title and ident (2.128283ms)
+✔ field must be a true native Property, not a similarly named content block (0.506222ms)
+✔ wrong plugin ownership is rejected before mutations (0.352908ms)
+✔ stale graph-local IDs or idents are rejected before mutations (0.350686ms)
+✔ recycled definitions cannot be used to bypass validation (0.494257ms)
+✔ unknown native relation schema prevents fallback creation or mutation (2.99857ms)
+✔ immediate verification catches silent failure of dedicated API (0.535302ms)
+✔ immediate verification catches silent failure of compatibility API (0.750564ms)
+✔ removal fallback preserves unrelated fields without clearing author values (1.475809ms)
+✔ removing the final field retracts only the tag definition relation (1.029275ms)
+✔ renamed tag and duplicate titles do not affect UUID-based attachment (0.612588ms)
+✔ graph switching after native rejection stops the fallback (2.443228ms)
+✔ mutating API diagnostics include identities and exact arguments (0.399332ms)
+✔ readback catches removal of unrelated existing fields (0.823262ms)
+✔ family includes generic Text plus concrete descendants but no Slide (245.81927ms)
+✔ switch to Callout changes tags, not a second type property, and preserves user tags/data (167.808543ms)
+✔ multiple semantic subtypes are shown as a conflict and only explicit choice resolves them (118.577439ms)
+✔ new type is verified before removing the old one (126.608008ms)
+✔ external user subtypes are not silently removed or overridden (114.650989ms)
+✔ selecting Text removes subtype but retains all stored subtype fields (100.672564ms)
+✔ config-only additional descendants appear automatically in selector (97.514672ms)
+✔ a redundant parent type and its configured subtype resolve to the most-specific tag (107.073863ms)
+✔ theme roles prefer current Logseq lx tokens, then legacy ls tokens (1.535098ms)
+✔ shui HSL channels become a complete CSS color, not raw channels (0.293286ms)
+✔ empty, reset and unsupported tokens fall through safely (0.43239ms)
+✔ explicit Logseq light theme wins over dark OS/SDK preference (0.43368ms)
+✔ theme mode understands compatibility classes and SDK fallback (0.301762ms)
+✔ theme snapshot copies colors, font family and radius without arbitrary CSS (0.685355ms)
+✔ missing host document has a safe nullable snapshot (0.30521ms)
+✔ exact visibility mapping show/show -> show (2.182296ms)
+✔ exact visibility mapping show/hide -> presentation (0.255023ms)
+✔ exact visibility mapping hide/show -> document (0.173037ms)
+✔ exact visibility mapping hide/hide -> hidden (0.127168ms)
+✔ mixed/unknown show/inherit requires review (0.24528ms)
+✔ mixed/unknown inherit/hide requires review (0.163149ms)
+✔ mixed/unknown show/undefined requires review (0.116717ms)
+✔ mixed/unknown undefined/hide requires review (0.122668ms)
+✔ mixed/unknown custom/show requires review (0.131907ms)
+✔ absence/inherit is not converted into explicit Show (0.365985ms)
+✔ new values always take precedence and are not overwritten automatically (0.186933ms)
+✔ ancestor exclusion gates descendant Show (0.21412ms)
+✔ styles can use unified or exact legacy values without mutating data (0.230448ms)
+✔ migration preview is read-only and classifies exact vs mixed nodes (226.666075ms)
+✔ migration saves backup, verifies new enum ref, clears only old fields and preserves content (159.843112ms)
+✔ mixed values remain untouched by automatic conversion (152.260165ms)
+✔ changed values after preview are refused before writing that node (106.366528ms)
+✔ a different graph cannot apply the old migration preview (109.277752ms)
+✔ silent unified write does not clear any legacy data (125.744791ms)
+✔ a backup failure prevents any visibility write (121.824654ms)
+✔ partial cleanup failure preserves backup and already verified new value (114.528198ms)
+✔ explicit Clear local value removes legacy overrides too, restoring inheritance (102.696811ms)
+✔ existing unified values with leftover legacy data are reported rather than purged (110.375077ms)
+ℹ tests 469
+ℹ suites 0
+ℹ pass 469
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4948.615942
+..................F............................................ [ 11%]
+........................................................................ [ 25%]
+........................................................................ [ 38%]
+...........................F......FF.FF............................. [ 51%]
+........................................................................ [ 65%]
+........................................................................ [ 78%]
+........................................................................ [ 92%]
+........................................                                 [100%]
+=================================== FAILURES ===================================
+_ test_native_snapshot_and_generation_capture_attached_background_without_a_path_property _
+
+tmp_path = PosixPath('/tmp/pytest-of-st6ka8/pytest-18/test_native_snapshot_and_gener0')
+
+    def test_native_snapshot_and_generation_capture_attached_background_without_a_path_property(tmp_path):
+        from test_target_snapshot import TargetSnapshotTests
+        from app.logseq.target_snapshot import TargetSnapshotBuilder
+        from app.native_processor import NativeProcessor
+        from app.authoring.styling import ExportClock
+        from datetime import datetime,timezone
+        case=TargetSnapshotTests();case.setUp()
+        try:
+            schema=case.repo.schema()
+            block=plain(schema.types['block'])
+            spec=next(t for t in load_contracts()['authoring-contract.json']['types'] if t['key']=='slide-background')
+            tag={**block,'id':990001,'uuid':spec['uuid'],'title':'lp.Slide.Background',
+                 'ident':':plugin.class.logseq-publisher/lpSlideBackground',
+                 ':logseq.property.class/extends':[{'id':block['id']}]}
+            case.host.rows[tag['id']]=tag;case.host.by_uuid[tag['uuid']]=tag
+            # Installing a schema definition requires the same explicit cache refresh as the UI.
+            case.repo.schema(refresh=True)
+            row=case.host.by_uuid[case.roles['hidden']]
+            case.choice(row,'visibility','presentation')
+            row['tags']=[{'id':tag['id']}]
+            row['title']='![Attached background](../'+str(case.image_path.relative_to(case.directory))+')'
+            prepared=TargetSnapshotBuilder(case.repo,case.compositions).prepare(case.identity,'presentation')
+            backgrounds=[]
+            def visit(n):
+                if '__background__' in n.settings:backgrounds.append(n.settings['__background__'])
+                for child in n.children:visit(child)
+            for root in prepared.plan.roots:visit(root)
+            assert len(backgrounds)==1 and backgrounds[0]['sourceUuid']==row['uuid']
+            assert any(a.identity==backgrounds[0]['assetIdentity'] for a in prepared.snapshot.assets)
+            processor=NativeProcessor(case.repo,tmp_path/'artifacts',template_roots=[Path(__file__).parents[2]/'template-modules'])
+>           exported=processor.export(case.identity,requested=('presentation',),clock=ExportClock(datetime(2026,11,12,tzinfo=timezone.utc),'UTC'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/native/test_backgrounds.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/native_processor.py:269: in export
+    return self._export(identity,requested=requested,requests=requests,cancel=cancel,clock=clock,changed_only=changed_only)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/native_processor.py:321: in _export
+    DiagnosticReport(tuple(diagnostics)).raise_if_errors()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DiagnosticReport(diagnostics=(Diagnostic(code='CAPABILITY_UNQUALIFIED', graph_uuid='00000000-2570-44d7-8e21-077040a01d...=None, field='view.general', target='document', severity='warning', message='CAPABILITY_UNQUALIFIED')), resolutions=())
+
+    def raise_if_errors(self):
+>       if self.errors:raise PreflightError(self)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       app.authoring.diagnostics.PreflightError: CAPABILITY_UNQUALIFIED [presentation]
+
+app/authoring/diagnostics.py:22: PreflightError
+__________ test_export_budget_and_unchanged_cache_skip_expensive_work __________
+
+native_case = <test_target_snapshot.TargetSnapshotTests testMethod=runTest>
+
+    def test_export_budget_and_unchanged_cache_skip_expensive_work(native_case):
+        case=native_case;processor=NativeProcessor(case.repo,case.directory/'artifacts',template_roots=[ROOT/'template-modules'])
+        clock=ExportClock(datetime(2026,11,9,tzinfo=timezone.utc),'UTC');before=case.gateway.request_count
+>       first=processor.export(case.identity,requested=('presentation',),clock=clock)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/native/test_performance.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/native_processor.py:269: in export
+    return self._export(identity,requested=requested,requests=requests,cancel=cancel,clock=clock,changed_only=changed_only)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/native_processor.py:321: in _export
+    DiagnosticReport(tuple(diagnostics)).raise_if_errors()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DiagnosticReport(diagnostics=(Diagnostic(code='CAPABILITY_UNQUALIFIED', graph_uuid='00000000-2570-44d7-8e21-077040a01d...=None, field='view.general', target='document', severity='warning', message='CAPABILITY_UNQUALIFIED')), resolutions=())
+
+    def raise_if_errors(self):
+>       if self.errors:raise PreflightError(self)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       app.authoring.diagnostics.PreflightError: CAPABILITY_UNQUALIFIED [presentation]
+
+app/authoring/diagnostics.py:22: PreflightError
+______ test_changed_source_assets_and_renderer_invalidate_cached_targets _______
+
+native_case = <test_target_snapshot.TargetSnapshotTests testMethod=runTest>
+
+    def test_changed_source_assets_and_renderer_invalidate_cached_targets(native_case):
+        from PIL import Image
+        import os
+        case=native_case;processor=NativeProcessor(case.repo,case.directory/'artifacts',template_roots=[ROOT/'template-modules'])
+        clock=ExportClock(datetime(2026,11,9,tzinfo=timezone.utc),'UTC')
+>       first=processor.export(case.identity,requested=('presentation',),clock=clock)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/native/test_performance.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/native_processor.py:269: in export
+    return self._export(identity,requested=requested,requests=requests,cancel=cancel,clock=clock,changed_only=changed_only)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/native_processor.py:321: in _export
+    DiagnosticReport(tuple(diagnostics)).raise_if_errors()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DiagnosticReport(diagnostics=(Diagnostic(code='CAPABILITY_UNQUALIFIED', graph_uuid='00000000-2570-44d7-8e21-077040a01d...=None, field='view.general', target='document', severity='warning', message='CAPABILITY_UNQUALIFIED')), resolutions=())
+
+    def raise_if_errors(self):
+>       if self.errors:raise PreflightError(self)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       app.authoring.diagnostics.PreflightError: CAPABILITY_UNQUALIFIED [presentation]
+
+app/authoring/diagnostics.py:22: PreflightError
+______ test_shared_cache_does_not_reuse_runtime_paths_across_output_roots ______
+
+native_case = <test_target_snapshot.TargetSnapshotTests testMethod=runTest>
+
+    def test_shared_cache_does_not_reuse_runtime_paths_across_output_roots(native_case):
+        case=native_case;cache=ContentCache();clock=ExportClock(datetime(2026,11,9,tzinfo=timezone.utc),'UTC')
+        first=NativeProcessor(case.repo,case.directory/'first/artifacts',template_roots=[ROOT/'template-modules'],build_cache=cache)
+>       first.export(case.identity,requested=('presentation',),clock=clock)
+
+tests/native/test_performance.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/native_processor.py:269: in export
+    return self._export(identity,requested=requested,requests=requests,cancel=cancel,clock=clock,changed_only=changed_only)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/native_processor.py:321: in _export
+    DiagnosticReport(tuple(diagnostics)).raise_if_errors()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DiagnosticReport(diagnostics=(Diagnostic(code='CAPABILITY_UNQUALIFIED', graph_uuid='00000000-2570-44d7-8e21-077040a01d...=None, field='view.general', target='document', severity='warning', message='CAPABILITY_UNQUALIFIED')), resolutions=())
+
+    def raise_if_errors(self):
+>       if self.errors:raise PreflightError(self)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       app.authoring.diagnostics.PreflightError: CAPABILITY_UNQUALIFIED [presentation]
+
+app/authoring/diagnostics.py:22: PreflightError
+____ test_export_constants_are_read_once_per_job_and_refreshed_on_next_job _____
+
+native_case = <test_target_snapshot.TargetSnapshotTests testMethod=runTest>
+
+    def test_export_constants_are_read_once_per_job_and_refreshed_on_next_job(native_case):
+        from app.native_processor import implementation_digest
+        from app.authoring.citations import format_registry
+        from app.template_architecture import TemplateCatalog
+        case=native_case;processor=NativeProcessor(case.repo,case.directory/'artifacts',template_roots=[ROOT/'template-modules'])
+        clock=ExportClock(datetime(2026,11,9,tzinfo=timezone.utc),'UTC')
+        fingerprints=[]
+        def capture_digest():
+            value=implementation_digest();fingerprints.append(value);return value
+        with patch('app.native_processor.implementation_digest',side_effect=capture_digest) as digest,patch('app.authoring.citations.implementation_digest',side_effect=AssertionError('rehashed code in CSL')),patch('app.authoring.citations.format_registry',wraps=format_registry) as registry,patch.object(TemplateCatalog,'discover_native',wraps=TemplateCatalog.discover_native) as catalog:
+>           first=processor.export(case.identity,requested=('presentation',),changed_only=True,clock=clock)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/native/test_performance.py:239: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/native_processor.py:269: in export
+    return self._export(identity,requested=requested,requests=requests,cancel=cancel,clock=clock,changed_only=changed_only)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/native_processor.py:321: in _export
+    DiagnosticReport(tuple(diagnostics)).raise_if_errors()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DiagnosticReport(diagnostics=(Diagnostic(code='CAPABILITY_UNQUALIFIED', graph_uuid='00000000-2570-44d7-8e21-077040a01d...=None, field='view.general', target='document', severity='warning', message='CAPABILITY_UNQUALIFIED')), resolutions=())
+
+    def raise_if_errors(self):
+>       if self.errors:raise PreflightError(self)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       app.authoring.diagnostics.PreflightError: CAPABILITY_UNQUALIFIED [presentation]
+
+app/authoring/diagnostics.py:22: PreflightError
+_______ test_normal_ui_export_skips_unchanged_outputs_and_rebuilds_edits _______
+
+native_case = <test_target_snapshot.TargetSnapshotTests testMethod=runTest>
+
+    def test_normal_ui_export_skips_unchanged_outputs_and_rebuilds_edits(native_case):
+        case=native_case
+        config=YamlConfig(case.directory/'config.yaml');config.config['templates']['root-directories']=[str(ROOT/'template-modules')]
+        state=AppState(selected_presentations=[case.identity.key],export_directory=str(case.directory/'output'),presentation_only=True)
+        ui=UiCalls(config,state);ui.gateway=case.gateway;ui.repository=case.repo
+        progress=[];notify=lambda _,message:progress.append(message)
+>       first=ui.generate(notify)[0]
+              ^^^^^^^^^^^^^^^^^^^
+
+tests/native/test_performance.py:255: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/ui/ui_calls.py:120: in generate
+    return self._generate(progress_callback,app_state,cancel=cancel,changed_only=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/ui/ui_calls.py:139: in _generate
+    results.append(processor.export(identity,requested=requested,requests=requests,cancel=cancel,changed_only=changed_only,progress=lambda message:progress_callback(index/max(1,len(keys))*100,message)))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/native_processor.py:269: in export
+    return self._export(identity,requested=requested,requests=requests,cancel=cancel,clock=clock,changed_only=changed_only)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/native_processor.py:321: in _export
+    DiagnosticReport(tuple(diagnostics)).raise_if_errors()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DiagnosticReport(diagnostics=(Diagnostic(code='CAPABILITY_UNQUALIFIED', graph_uuid='00000000-2570-44d7-8e21-077040a01d...=None, field='view.general', target='document', severity='warning', message='CAPABILITY_UNQUALIFIED')), resolutions=())
+
+    def raise_if_errors(self):
+>       if self.errors:raise PreflightError(self)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       app.authoring.diagnostics.PreflightError: CAPABILITY_UNQUALIFIED [presentation]
+E       CAPABILITY_UNQUALIFIED [presentation] field=view.general: CAPABILITY_UNQUALIFIED
+
+app/authoring/diagnostics.py:22: PreflightError
+=============================== warnings summary ===============================
+tests/test_remote_upload.py::test_run_upload_tool_not_found
+  /home/st6ka8/Code/logseq-publisher-suite/apps/publisher/tests/test_remote_upload.py:172: DeprecationWarning: run_upload() is deprecated; use the generalized run_tool() pipeline instead.
+    result = run_upload(
+
+tests/test_remote_upload.py::test_run_upload_nonzero_exit
+  /home/st6ka8/Code/logseq-publisher-suite/apps/publisher/tests/test_remote_upload.py:189: DeprecationWarning: run_upload() is deprecated; use the generalized run_tool() pipeline instead.
+    result = run_upload(
+
+tests/test_remote_upload.py::test_run_upload_success
+  /home/st6ka8/Code/logseq-publisher-suite/apps/publisher/tests/test_remote_upload.py:207: DeprecationWarning: run_upload() is deprecated; use the generalized run_tool() pipeline instead.
+    result = run_upload(
+
+tests/test_remote_upload.py::test_run_upload_calls_on_line
+  /home/st6ka8/Code/logseq-publisher-suite/apps/publisher/tests/test_remote_upload.py:226: DeprecationWarning: run_upload() is deprecated; use the generalized run_tool() pipeline instead.
+    result = run_upload(
+
+tests/test_remote_upload.py::test_run_upload_timeout
+  /home/st6ka8/Code/logseq-publisher-suite/apps/publisher/tests/test_remote_upload.py:243: DeprecationWarning: run_upload() is deprecated; use the generalized run_tool() pipeline instead.
+    result = run_upload(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/native/test_backgrounds.py::test_native_snapshot_and_generation_capture_attached_background_without_a_path_property
+FAILED tests/native/test_performance.py::test_export_budget_and_unchanged_cache_skip_expensive_work
+FAILED tests/native/test_performance.py::test_changed_source_assets_and_renderer_invalidate_cached_targets
+FAILED tests/native/test_performance.py::test_shared_cache_does_not_reuse_runtime_paths_across_output_roots
+FAILED tests/native/test_performance.py::test_export_constants_are_read_once_per_job_and_refreshed_on_next_job
+FAILED tests/native/test_performance.py::test_normal_ui_export_skips_unchanged_outputs_and_rebuilds_edits
+6 failed, 525 passed, 5 warnings, 13 subtests passed in 157.80s (0:02:37)
+/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/lib/python3.13/site-packages/_pytest/pathlib.py:96: PytestWarning: (rm_rf) error removing /tmp/pytest-of-st6ka8/garbage-24494edb-ccea-406a-9bc7-785d5659dba5/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/b02bdb98-5aee-4381-891d-03e6c498fd6d/presentation/resources/fonts
+<class 'OSError'>: [Errno 39] Directory not empty: '/tmp/pytest-of-st6ka8/garbage-24494edb-ccea-406a-9bc7-785d5659dba5/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/b02bdb98-5aee-4381-891d-03e6c498fd6d/presentation/resources/fonts'
+  warnings.warn(
+/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/lib/python3.13/site-packages/_pytest/pathlib.py:96: PytestWarning: (rm_rf) error removing /tmp/pytest-of-st6ka8/garbage-24494edb-ccea-406a-9bc7-785d5659dba5/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/b02bdb98-5aee-4381-891d-03e6c498fd6d/presentation/resources/producers
+<class 'OSError'>: [Errno 39] Directory not empty: '/tmp/pytest-of-st6ka8/garbage-24494edb-ccea-406a-9bc7-785d5659dba5/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/b02bdb98-5aee-4381-891d-03e6c498fd6d/presentation/resources/producers'
+  warnings.warn(
+/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/lib/python3.13/site-packages/_pytest/pathlib.py:96: PytestWarning: (rm_rf) error removing /tmp/pytest-of-st6ka8/garbage-24494edb-ccea-406a-9bc7-785d5659dba5/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/b02bdb98-5aee-4381-891d-03e6c498fd6d/presentation/resources
+<class 'OSError'>: [Errno 39] Directory not empty: '/tmp/pytest-of-st6ka8/garbage-24494edb-ccea-406a-9bc7-785d5659dba5/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/b02bdb98-5aee-4381-891d-03e6c498fd6d/presentation/resources'
+  warnings.warn(
+/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/lib/python3.13/site-packages/_pytest/pathlib.py:96: PytestWarning: (rm_rf) error removing /tmp/pytest-of-st6ka8/garbage-685c4677-3233-4d57-b458-5219fb6bdf63/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/c2350d18-ccd3-4be7-82b2-2b7b2d313b8e/presentation/resources/fonts
+<class 'OSError'>: [Errno 39] Directory not empty: '/tmp/pytest-of-st6ka8/garbage-685c4677-3233-4d57-b458-5219fb6bdf63/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/c2350d18-ccd3-4be7-82b2-2b7b2d313b8e/presentation/resources/fonts'
+  warnings.warn(
+/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/lib/python3.13/site-packages/_pytest/pathlib.py:96: PytestWarning: (rm_rf) error removing /tmp/pytest-of-st6ka8/garbage-685c4677-3233-4d57-b458-5219fb6bdf63/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/c2350d18-ccd3-4be7-82b2-2b7b2d313b8e/presentation/resources/producers
+<class 'OSError'>: [Errno 39] Directory not empty: '/tmp/pytest-of-st6ka8/garbage-685c4677-3233-4d57-b458-5219fb6bdf63/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/c2350d18-ccd3-4be7-82b2-2b7b2d313b8e/presentation/resources/producers'
+  warnings.warn(
+/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/lib/python3.13/site-packages/_pytest/pathlib.py:96: PytestWarning: (rm_rf) error removing /tmp/pytest-of-st6ka8/garbage-685c4677-3233-4d57-b458-5219fb6bdf63/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/c2350d18-ccd3-4be7-82b2-2b7b2d313b8e/presentation/resources
+<class 'OSError'>: [Errno 39] Directory not empty: '/tmp/pytest-of-st6ka8/garbage-685c4677-3233-4d57-b458-5219fb6bdf63/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/c2350d18-ccd3-4be7-82b2-2b7b2d313b8e/presentation/resources'
+  warnings.warn(
+/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/lib/python3.13/site-packages/_pytest/pathlib.py:96: PytestWarning: (rm_rf) error removing /tmp/pytest-of-st6ka8/garbage-6ebc00bc-3c1f-49ec-971a-e7c314401312/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/392b1f6b-c0df-4e51-a2ce-fa20320419da/presentation/resources/fonts
+<class 'OSError'>: [Errno 39] Directory not empty: '/tmp/pytest-of-st6ka8/garbage-6ebc00bc-3c1f-49ec-971a-e7c314401312/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/392b1f6b-c0df-4e51-a2ce-fa20320419da/presentation/resources/fonts'
+  warnings.warn(
+/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/lib/python3.13/site-packages/_pytest/pathlib.py:96: PytestWarning: (rm_rf) error removing /tmp/pytest-of-st6ka8/garbage-6ebc00bc-3c1f-49ec-971a-e7c314401312/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/392b1f6b-c0df-4e51-a2ce-fa20320419da/presentation/resources/producers
+<class 'OSError'>: [Errno 39] Directory not empty: '/tmp/pytest-of-st6ka8/garbage-6ebc00bc-3c1f-49ec-971a-e7c314401312/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/392b1f6b-c0df-4e51-a2ce-fa20320419da/presentation/resources/producers'
+  warnings.warn(
+/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/lib/python3.13/site-packages/_pytest/pathlib.py:96: PytestWarning: (rm_rf) error removing /tmp/pytest-of-st6ka8/garbage-6ebc00bc-3c1f-49ec-971a-e7c314401312/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/392b1f6b-c0df-4e51-a2ce-fa20320419da/presentation/resources
+<class 'OSError'>: [Errno 39] Directory not empty: '/tmp/pytest-of-st6ka8/garbage-6ebc00bc-3c1f-49ec-971a-e7c314401312/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/392b1f6b-c0df-4e51-a2ce-fa20320419da/presentation/resources'
+  warnings.warn(
+/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/lib/python3.13/site-packages/_pytest/pathlib.py:96: PytestWarning: (rm_rf) error removing /tmp/pytest-of-st6ka8/garbage-125c2288-676a-4a40-af48-9ccb22d8edce/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/59d30e8c-92da-4654-808c-90a62f2e67e1/presentation/resources/fonts
+<class 'OSError'>: [Errno 39] Directory not empty: '/tmp/pytest-of-st6ka8/garbage-125c2288-676a-4a40-af48-9ccb22d8edce/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/59d30e8c-92da-4654-808c-90a62f2e67e1/presentation/resources/fonts'
+  warnings.warn(
+/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/lib/python3.13/site-packages/_pytest/pathlib.py:96: PytestWarning: (rm_rf) error removing /tmp/pytest-of-st6ka8/garbage-125c2288-676a-4a40-af48-9ccb22d8edce/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/59d30e8c-92da-4654-808c-90a62f2e67e1/presentation/resources/producers
+<class 'OSError'>: [Errno 39] Directory not empty: '/tmp/pytest-of-st6ka8/garbage-125c2288-676a-4a40-af48-9ccb22d8edce/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/59d30e8c-92da-4654-808c-90a62f2e67e1/presentation/resources/producers'
+  warnings.warn(
+/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/lib/python3.13/site-packages/_pytest/pathlib.py:96: PytestWarning: (rm_rf) error removing /tmp/pytest-of-st6ka8/garbage-125c2288-676a-4a40-af48-9ccb22d8edce/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/59d30e8c-92da-4654-808c-90a62f2e67e1/presentation/resources
+<class 'OSError'>: [Errno 39] Directory not empty: '/tmp/pytest-of-st6ka8/garbage-125c2288-676a-4a40-af48-9ccb22d8edce/test_native_snapshot_and_gener0/artifacts/da666095f9cac25769823d94078d601d19475b9e43e12561145d8801433e6404/6aebe1d4-c8d8-4f2e-bf6e-12e9e72e5181/generations/59d30e8c-92da-4654-808c-90a62f2e67e1/presentation/resources'
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/st6ka8/Code/logseq-publisher-suite/scripts/suite.py", line 67, in <module>
+    if __name__=='__main__':main()
+  File "/home/st6ka8/Code/logseq-publisher-suite/scripts/suite.py", line 59, in main
+    elif cmd=='test':run('npm','test','--workspace','logseq-plugin-publisher');py('-m','pytest','-q','tests');run('python3','-m','unittest','discover','-s','scripts/tests')
+  File "/home/st6ka8/Code/logseq-publisher-suite/scripts/suite.py", line 7, in py
+    def py(*args):run('uv','run','--frozen','--extra','dev','python',*args,cwd=PUB)
+  File "/home/st6ka8/Code/logseq-publisher-suite/scripts/suite.py", line 6, in run
+    subprocess.run([str(a) for a in args],cwd=cwd,env=env,check=True)
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['uv', 'run', '--frozen', '--extra', 'dev', 'python', '-m', 'pytest', '-q', 'tests']' returned non-zero exit status 1.

@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "change": "add-inverse-slide-variant",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "a67a9d7edc6e97b4d39056d698f4073e9345cba7df656b0dd315ea38213814dd"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "daf9bd6b04947d81fd172c7c8d995e6da6bdead3b17620e7fd74892c331ff064"
+    },
+    {
+      "path": "design.md",
+      "sha256": "df6e2e773dfe9dac7e402aeb4741cd1d11ce844336223695bb4da965be506800"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "3abb59b27f4ce4c9e748bcda97b0d3e502321d7f06a853779d1f8aaaaf73220e"
+    },
+    {
+      "path": "evidence/protected-snapshot-after.sha256",
+      "sha256": "09d3abd962d0d6166ff98d40f5e10874f6112db89b0fdef09a580535d7db4b8e"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "09d3abd962d0d6166ff98d40f5e10874f6112db89b0fdef09a580535d7db4b8e"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "d25272c59af5d6c3f28a98d0a26fc4197bd049b3808c22ce3e9f6929aba10481"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "23dd79d745414358a1fd1504cbbb0dace003b464ae8692152145837d2f1bcd90"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "8190387232f7eb6cc745d22c932a5620586e83b75e0b7c89ca7aa02a63b22cb8"
+    },
+    {
+      "path": "specs/neutral-default-theme/spec.md",
+      "sha256": "092132eca4189cb1015082967d46ea1bb68c69275f0ce7e1584419c340d12698"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "ac7628c475a6bd2fd21c50e5f2a897f6fff52febbab1389d2ebca69c346ea4bd"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "b31ddf4c1801bbe46d3622cb3010e8f75f0adfd3cb9fd8ed8fc16d378305156a"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "da7ebe9eec7be39d6520eb7f4c7850c10a57a38d2eba2a73019afef2ed4c5a22"
+      },
+      {
+        "source": "specs/neutral-default-theme/spec.md",
+        "target": "openspec/specs/neutral-default-theme/spec.md",
+        "sha256": "70a0a48f610649d06fc96da182a089b21f7282194a461a94b33926b150827475"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The change has no separate protected companion publication in the approved mapping.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "The verification strategy requires trying a real branded Theme with edge decoration on an inverse Slide. Completion of that check has not been confirmed.",
+    "files": [
+      {
+        "path": "apps/lecturer-app/MODULAR_TEMPLATES.md",
+        "sha256": "cb5c75a6e48b1e284f971af6b067d7109c659dbb58675da588802ba133cc0e4e"
+      },
+      {
+        "path": "contracts/README.md",
+        "sha256": "93db605aeee7fc70d68cf22299f3e67faaea0548bb6823bc0fc0abde99369419"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "e87df2acb3015ab43eb1892e285e3dcb534df9537007bb9b36ec686e1ae5d6c4"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/themes.md",
+        "sha256": "ad36a8b05aa78b4aa90b7c4478f5acfb78d3dfedea9ef1a440ac610f75825ef9"
+      }
+    ],
+    "references": []
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "change": "show-schema-install-progress",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "69b60d092979e932e40eb75af10fd0cc0dc38336be9028019847b99f00fe0c09"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "f315848f551723e102857c7fbfb02169585ba9b6824ae0228d643de161defcfb"
+    },
+    {
+      "path": "design.md",
+      "sha256": "363b6b928a3324a399de7e165dc9825ceb96cef2581f5b999579a7634c947af4"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "6bfca558b969a3cee64155fed873967cbf4a20169d236ddeb19f015871627329"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "3f99e16b57d2041c374be959b73d673a2b0f419497c273853fb8a6561d2f1a9d"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "b53bb3b7d5966db603d169a7edccf21562ef674643ad3b38a5521d414ce7f160"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "8abb3ab529a5c38902bb72ea17410604e19e0dd2942ed410c4e039aa55d46ba8"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "c3cec5181d31d0f25c453235ec161e936d75bced18ef654c21b6c518f3092126"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "c52e8498603f8a8d61a0ca63d72c98ca69444a0ff0d9469da41b29f940eb157a"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged the reviewed deltas against the current baseline and passed strict OpenSpec validation.",
+    "files": [
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "e605a25f2f4bc03db6baee00f1d4a480e960a6c80c42cee2e95de44c4faff48a"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The Authoring model, implementation map and decision records already cover the affected process and boundaries.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed mapped requirements, consumers, guide and maintained references against the recorded acceptance checks.",
+    "files": [
+      {
+        "path": "user-doc/README.md",
+        "sha256": "36015ac7175ef80c61ba2d78740dc4aa2b55added11b52859f9f024592aba506"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "911abba96b4264351da3db3c7db68acd99f8bc11680dc06bd27c9438ce2e5943"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "bf17e59f0ae6030f1501a2479a99406d77c1a68f437955a7dcfb959aefb6c687"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "apps/logseq-plugin/src/installer.js",
+      "apps/logseq-plugin/src/main.js"
+    ]
+  }
+}

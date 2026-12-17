@@ -1,0 +1,16 @@
+{
+  "target": "apps/publisher/contracts/drafts/artifact-lifecycle-contract.json",
+  "section": "currentBuild",
+  "proposed": {
+    "requirementsOwner": "openspec/specs/suite-foundation/spec.md#requirement-publish-generation",
+    "location": "<output-dir>/builds/<graph-folder>/<publication-folder>. Names are allocated from graph and publication labels and retained across renames. The next successful export of a publication with earlier ID-based output reports the readable path. The older directory remains on disk.",
+    "files": "The ordinary files in available target dependency records. The public PDF entrypoint uses the current publication title and is reported in build.entrypoints.document. Other files use their generation-relative paths. Destination metadata lives outside this directory.",
+    "cliReport": {
+      "build.directory": "Absolute stable publication directory",
+      "build.generationId": "Identity of the generation published to the directory",
+      "build.entrypoints": "Map of available targets to absolute paths in the assigned build directory"
+    },
+    "incompletePublication": "If the generation has committed and installation or cleanup fails, CLI reports status incomplete and code BUILD_UPDATE_INCOMPLETE on stderr and returns 1. A later export reconciles the destination.",
+    "representation": "No new fields in the generation manifest, generation job or current pointer."
+  }
+}

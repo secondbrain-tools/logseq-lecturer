@@ -1,0 +1,105 @@
+/** topic-panel-table
+ *
+ * Usage:
+ * <table class="topic-panel-table is-column-table">
+ * <table class="topic-panel-table is-col-table">
+ * <table class="topic-panel-table is-row-table">
+ */
+
+/* Base */
+
+slide-deck .reveal table.topic-panel-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 2rem auto);
+
+    color: var(--suite-text);
+
+    --topic-column-gap: 0.9rem;
+
+    --topic-th-padding: 0.7rem 0.9rem 0.3rem;
+    --topic-th-font-size: 0.95em;
+    --topic-th-weight: 750;
+
+    --topic-td-padding: 0.9rem 1rem;
+    --topic-td-background: color-mix(in srgb, var(--suite-text) 6%, var(--suite-background));
+    --topic-td-radius: 12px;
+    --topic-td-shadow: inset 0 0 0 1px color-mix(in srgb, var(--suite-text) 6%, var(--suite-background));
+}
+
+slide-deck .reveal table.topic-panel-table th,
+slide-deck .reveal table.topic-panel-table td {
+    border: none;
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Header */
+
+slide-deck .reveal table.topic-panel-table th {
+    padding: var(--topic-th-padding);
+
+    font-weight: var(--topic-th-weight);
+    font-size: var(--topic-th-font-size);
+    line-height: 1.25;
+    color: var(--suite-text);
+
+    background: transparent;
+}
+
+slide-deck .reveal table.topic-panel-table th::after {
+    content: "";
+    display: block;
+
+    width: 2.5rem;
+    height: 3px;
+    margin-top: 0.35rem;
+
+    background: var(--suite-accent);
+    border-radius: 999px;
+}
+
+/* Body */
+
+slide-deck .reveal table.topic-panel-table td {
+    padding: var(--topic-td-padding);
+
+    background: var(--topic-td-background);
+    border-radius: var(--topic-td-radius);
+
+    box-shadow: var(--topic-td-shadow);
+}
+
+/* Row-specific interpretation */
+
+slide-deck .reveal table.topic-panel-table.is-row-table {
+    --row-label-width: 40%;
+    --row-gap: 0.55rem;
+    --row-table-margin: 1.2rem auto;
+
+    --topic-th-padding: 0.75rem 1.2rem 0.75rem 0;
+    --topic-th-font-size: 0.92em;
+
+    --topic-td-padding: 0.75rem 1rem;
+}
+
+slide-deck .reveal table.topic-panel-table.is-row-table th::after {
+    width: 2.4rem;
+    margin-top: 0.45rem;
+}
+
+/* Compact variant */
+
+slide-deck .reveal table.topic-panel-table.compact {
+    --topic-table-margin: 1rem auto;
+
+    --topic-th-padding: 0.45rem 0.9rem 0.2rem;
+    --topic-td-padding: 0.65rem 0.85rem;
+}
+
+slide-deck .reveal table.topic-panel-table.is-row-table.compact {
+    --row-gap: 0.35rem;
+
+    --topic-th-padding: 0.55rem 1.2rem 0.55rem 0;
+    --topic-td-padding: 0.6rem 0.85rem;
+}

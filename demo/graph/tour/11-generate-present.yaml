@@ -1,0 +1,142 @@
+# Chapter 11: the Lecturer app, from Generate to the lecture hall.
+- chapter: Generate and present
+  id: generate
+  children:
+    - slide: The Publish tab
+      id: generate-publish
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: medium }
+      children:
+        - group: From top to bottom
+          children:
+            - text: "**Lecture type** selects Presentations, Documents or Lecture Groups."
+            - text: The list names the state of each Lecture.
+            - text: "**Outputs**: **Slides + PDF**, **Slides only** or **PDF only**."
+            - text: "**Generate** writes into the **Output folder**."
+        - image: screenshots/app-publish.png
+          alt: The Publish tab of the app with the list of Lectures, the outputs, the output folder and the button Generate
+          set: { presentation_media_size: fill, lightbox: true }
+
+    - slide: A run shows its progress
+      id: generate-running
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: medium }
+      children:
+        - group: While it runs
+          children:
+            - text: The line below the bar names the step, its number and the time so far.
+            - text: "**Generate** becomes **Cancel**."
+            - text: The **Log** tab keeps every run of the session.
+            - text: Unchanged outputs are kept.
+        - image: screenshots/app-publish-running.png
+          alt: The Publish tab during a generation, with the progress bar and the name of the current step
+          set: { presentation_media_size: fill, lightbox: true }
+
+    - slide: Problems and Artifacts
+      id: generate-problems
+      set: { slide_layout: columns, layout_gap: medium }
+      children:
+        - group: Problems
+          children:
+            - image: screenshots/app-problems.png
+              alt: The Problems tab with the notices of the last generation of this tour
+              set: { presentation_media_size: fit, lightbox: true, media_border: standard }
+            - text: "**Problems** lists what the last run reported, with the Chapter and the Slide reference of the place. **Open in Logseq** asks Logseq to show the block."
+        - group: Artifacts
+          children:
+            - image: screenshots/app-artifacts.png
+              alt: The Artifacts tab with the generated tour
+              set: { presentation_media_size: fit, lightbox: true, media_border: standard }
+            - text: "**Artifacts** lists the generated Lectures. Select one to **Present** it, **Open PDF** or **Show in folder**."
+
+    - slide: Preview and Present
+      id: generate-preview
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: medium }
+      children:
+        - group: Two ways to look at the slides
+          children:
+            - text: "**Preview** (Ctrl+P) opens the browser and follows your edits."
+            - text: "**Present** (Ctrl+Shift+P) shows them in the presentation window."
+            - text: "**Generate and Present** (Ctrl+Shift+Enter) does both."
+        - image: screenshots/preview-slide.png
+          alt: The Slide Columns of this tour in the browser
+          set:
+            figure_caption: The Slide "Columns" of this tour in the Preview.
+            figure_label: fig-preview
+            figure_reference: the Preview figure
+            presentation_media_size: fill
+            lightbox: true
+            media_shadow: standard
+
+    - slide: Keys while you present
+      id: generate-keys
+      children:
+        - table: Keys of the default Plugins
+          set: { table_orientation: rows, view: table-tag, table_label_width: narrow }
+          children:
+            - group: q
+              children:
+                - text: Switches the laser pointer on and off.
+            - group: r
+              children:
+                - text: Draws a rectangle around what you want to point out.
+            - group: c
+              children:
+                - text: Clears the rectangles of the Slide.
+            - group: ^
+              children:
+                - text: Opens the menu that scales the content of the Slide.
+        - text: Try them now. The arrow keys, the space bar and Escape work as in every reveal.js presentation [[@source-reveal]].
+
+    - slide: Generation that follows your edits
+      id: generate-auto
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - block: Auto-generate on change
+          set: { view: card, tone: info }
+          children:
+            - text: The switch is next to **Outputs**.
+            - text: It generates once when you turn it on, and then after every change to a selected Lecture.
+            - text: Each run adds a section to the **Log** and updates **Problems**.
+        - block: The tray icon
+          set: { view: card, tone: neutral }
+          children:
+            - text: "It shows the state that needs attention first: not connected, running, failed or warnings."
+            - text: A click hides or shows the window.
+            - text: Its menu offers **Generate**, **Auto-generate on change**, **Settings…** and **Quit**.
+
+    - slide: Light and dark
+      id: generate-appearance
+      set: { slide_layout: columns, layout_gap: medium }
+      children:
+        - group: The setting
+          children:
+            - image: screenshots/app-settings-appearance.png
+              alt: The Settings window of the app with the page Appearance and the colour scheme
+              set: { presentation_media_size: fit, lightbox: true }
+            - text: "**File › Settings… › Appearance** offers **Match system**, **Light** and **Dark**."
+        - group: The dark scheme
+          children:
+            - image: screenshots/app-publish-dark.png
+              alt: The Publish tab of the app in the dark colour scheme
+              set: { presentation_media_size: fit, lightbox: true }
+            - text: The colour scheme changes the windows of the app only. Slides and PDFs keep the Theme of their Lecture.
+
+    - slide: The same from the command line
+      id: generate-cli
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - group: Commands
+          children:
+            - code: |
+                logseq-lecturer publications list
+                logseq-lecturer check "Logseq Lecturer tour" --strict
+                logseq-lecturer generate "Logseq Lecturer tour"
+                logseq-lecturer generate --all --type document
+                logseq-lecturer preview "Logseq Lecturer tour" --open
+              lang: bash
+              set: { code_line_numbers: false }
+        - group: What to know
+          children:
+            - text: The command line uses the settings of the app.
+            - text: "`check` reads and reports without writing."
+            - text: "`--format json` prints one JSON document for scripts."
+            - text: "Exit code 0 means done, 1 means that a Lecture failed or that `check` found problems."

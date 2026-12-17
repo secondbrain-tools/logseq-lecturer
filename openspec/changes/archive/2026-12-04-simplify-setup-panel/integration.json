@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "change": "simplify-setup-panel",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "da0ad714ea045563bce457972026e6dc1fb5f5acdc659625451ec3370e3093c0"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "9b6127020244dba3a850deabb14e6f0a099aa29dc4877b6044e4979dad3a917a"
+    },
+    {
+      "path": "design.md",
+      "sha256": "bc0070f258180670078242ec7e23f3c1e09767186faf55807af989320bfc86b0"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "32d89704419f218edb816ca77f781134aaf203fe4220fc367757dafe95041fc4"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "8fd59281b716f9ccc1da131d8a87f64289d0f0a79d670f0b1586fd508e723e85"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "3a9c53827f3e6e285d8744638d33629e52f9a6b54e637f3c15c0f9742cd024d6"
+    },
+    {
+      "path": "specs/authoring-setup/spec.md",
+      "sha256": "94d277f4031b7020e9956efbe8302fde999bd851c80db730765e63307970408c"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "60e3024863f5fd41ac05e61da9642636ba03d53fa311d153210ddb4f6ef290e1"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "d8da2ee5aefb6328aef487a53272252bd7e6d6f1d6c92a3dcfec25eaf9ce7047"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "The authoring-setup delta was merged as a new capability after authorization on 2026-12-04.",
+    "files": [
+      {
+        "source": "specs/authoring-setup/spec.md",
+        "target": "openspec/specs/authoring-setup/spec.md",
+        "sha256": "f87c16bd59a5dc6c5f223b8436ec928da8019c140ff3ef0c683dd25ae0a6ce1b"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Setup status and Installed schema fingerprint were published into the suite-foundation domain model per domain-model-changes.md.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "domain-model-changes.md",
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "15a170bb65ed7b91cbd06828aa57e487d17d322e7bd8a63976c2e4355767bf4b"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Glossary rows, implementation-map row and paragraphs, and the catalog registration were reconciled; no obsolete labels remained in current docs.",
+    "files": [
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "6fb6b38b2a6690c9b49e469dbd65b6756a3c3134c18484eff796e1bf4b7f00cb"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "b6cf5efac217d566cab494a161191edf13734e8c80e8fe648fd7b11841d52e25"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "0544023f033489ccf659c36033f1cfa850e51bf8472ff62c68397919f8129773"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/authoring-setup/spec.md",
+      "user-doc/README.md"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.textContent: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#lp-help-description-181 lp-value-state-204')[22m
+
+    at /home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/ribbon-layout-ui-smoke.mjs:58:92
+    at async file:///home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/ribbon-layout-ui-smoke.mjs:58:15 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

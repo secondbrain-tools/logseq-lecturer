@@ -1,0 +1,104 @@
+{
+  "cpython-3.13.18-linux-aarch64-gnu": {
+    "name": "cpython",
+    "arch": {
+      "family": "aarch64",
+      "variant": null
+    },
+    "os": "linux",
+    "libc": "gnu",
+    "major": 3,
+    "minor": 13,
+    "patch": 18,
+    "prerelease": "",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.13.18%2B20261208-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "a430cb35e503b93af0722a968e98e04eeb708b088de08b5c9961efe345cd7083",
+    "variant": null,
+    "build": "20261208"
+  },
+  "cpython-3.13.18-linux-x86_64-gnu": {
+    "name": "cpython",
+    "arch": {
+      "family": "x86_64",
+      "variant": null
+    },
+    "os": "linux",
+    "libc": "gnu",
+    "major": 3,
+    "minor": 13,
+    "patch": 18,
+    "prerelease": "",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.13.18%2B20261208-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "7bbc44ee15a9fc40f164506682064d1014695a9cbec99e3c1cba7ae7e37a2f4b",
+    "variant": null,
+    "build": "20261208"
+  },
+  "cpython-3.13.18-macos-aarch64-none": {
+    "name": "cpython",
+    "arch": {
+      "family": "aarch64",
+      "variant": null
+    },
+    "os": "macos",
+    "libc": "none",
+    "major": 3,
+    "minor": 13,
+    "patch": 18,
+    "prerelease": "",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.13.18%2B20261208-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "84822e190b61355cb221ae0f376a29e386f0017e908876914c6bc0a15886b45a",
+    "variant": null,
+    "build": "20261208"
+  },
+  "cpython-3.13.18-macos-x86_64-none": {
+    "name": "cpython",
+    "arch": {
+      "family": "x86_64",
+      "variant": null
+    },
+    "os": "macos",
+    "libc": "none",
+    "major": 3,
+    "minor": 13,
+    "patch": 18,
+    "prerelease": "",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.13.18%2B20261208-x86_64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "6680a3d717b40d522eb4b5bc3ee564b12d78e1b9dfb4a04630d8f158640aa1d0",
+    "variant": null,
+    "build": "20261208"
+  },
+  "cpython-3.13.18-windows-aarch64-none": {
+    "name": "cpython",
+    "arch": {
+      "family": "aarch64",
+      "variant": null
+    },
+    "os": "windows",
+    "libc": "none",
+    "major": 3,
+    "minor": 13,
+    "patch": 18,
+    "prerelease": "",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.13.18%2B20261208-aarch64-pc-windows-msvc-install_only_stripped.tar.gz",
+    "sha256": "c1959375e663afd42bc970613eb234a53093678d7a10b4fed5ba9ebedd9add56",
+    "variant": null,
+    "build": "20261208"
+  },
+  "cpython-3.13.18-windows-x86_64-none": {
+    "name": "cpython",
+    "arch": {
+      "family": "x86_64",
+      "variant": null
+    },
+    "os": "windows",
+    "libc": "none",
+    "major": 3,
+    "minor": 13,
+    "patch": 18,
+    "prerelease": "",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.13.18%2B20261208-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+    "sha256": "6d098792842b513c60c6e96f087257553cc705b9e06e8d7a200e10021eaf1c05",
+    "variant": null,
+    "build": "20261208"
+  }
+}

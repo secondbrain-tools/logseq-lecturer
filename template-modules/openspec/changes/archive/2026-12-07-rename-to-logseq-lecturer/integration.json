@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "change": "rename-to-logseq-lecturer",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "f926a466a790371eb780c2fd8c71e1482be389327f9c93854cc5fe5b6545a437"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "16d5703673bcdf2a4b7151021b4c3dc3c4aae56c04a53c43cfd3466a875fa8ee"
+    },
+    {
+      "path": "design.md",
+      "sha256": "18f0bc2d4468ef106ad64564fe05dfb4fc39b17df7efe933d6af40ca5bab783f"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "819a117667d8ee98234cf0615766a1369c2d1fc4166344b4b0c5f9450d4d379f"
+    },
+    {
+      "path": "drafts/domain-model-migrate-from-publisher.md",
+      "sha256": "bb14c81dbf5fe5a26e50297c17d5199358dd48da3fea7113697300dd496bc27f"
+    },
+    {
+      "path": "drafts/integration-reconciliation.md",
+      "sha256": "4d7682c72aac23ac1e93d5ba921fdc2476a009f85d41e46b2c523003e84f88a8"
+    },
+    {
+      "path": "evidence/coexistence-freeze-2.0.2.json",
+      "sha256": "86707750900a1bff06f43002a70031532cef67f14bcedd190f5dfcd7f71f14ee"
+    },
+    {
+      "path": "evidence/namespace-probe-2.0.2.json",
+      "sha256": "82b420abe7fab95abb298ca9ff2b01475c6e1af65dc072330e8217e54bcb1860"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.txt",
+      "sha256": "40fe30a72ba5880c1b223569bc9ca89936d78d40d0fdc43f6ca98ec6a34aceaf"
+    },
+    {
+      "path": "evidence/publisher-migration-2.0.2-run-2.json",
+      "sha256": "0b31686fe47d7a922d2c8e89f77ab123b54ecf481bf37747c625b75f7a4dd691"
+    },
+    {
+      "path": "evidence/publisher-migration-2.0.2.json",
+      "sha256": "c53539c330e6a1b60af3e43094f0f7e38c29f811d6b2cdf3a07c7696940e4237"
+    },
+    {
+      "path": "evidence/publisher-removal-report-2.0.2-run-2.txt",
+      "sha256": "36441bbe49d8c21e9c4b70aa4adb5608d14ca1541dc517fe28dd1bbefe32c61c"
+    },
+    {
+      "path": "evidence/publisher-removal-report-2.0.2.txt",
+      "sha256": "2ef269169f8a32b105203a4160780f0007acb746f263818c2c9a007ab6793de3"
+    },
+    {
+      "path": "evidence/release-check-0.10.0.json",
+      "sha256": "0fca18b3df2b2a9d9919b445053b952228348e2ea83f185659b07a414ad77760"
+    },
+    {
+      "path": "evidence/removal-probe-2.0.2.json",
+      "sha256": "f19edc4a3306cd0eaefc79e6fb54f62f44d3b7e30c7dabb686712f57e2afdecf"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "34e6ebd0b54c8107d1d84b018a9a400c685c9d24e424ba6599747e6a88202bd4"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "9b9ca32fefeee6c88812a4e6ef31d3d8fcf7e16ec16b688cf28ec5bb6a906d5e"
+    },
+    {
+      "path": "specs/authoring-setup/spec.md",
+      "sha256": "faeb7ae49ce8e0abde532be85957013ef110de582439d47c8cc9eb2126172df9"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "03d8482e7d9382eb90c7286c680aa1f975cac6e7bdbd70691d604726418f9c60"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "dbb81292e387893ae17bb1e6880dcc814ca46d467a4869258fd5a94cae2ff494"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "c8c842aafb00dcfde511038c491f01c702d1c31e0f14f9099f2ac831ff9cc74c"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "00d2a794071bee8135585731fef461d25ce141aac6cce75225a3624da0d92846"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Three deltas merged in OpenSpec order on 2026-12-06; product-name wording reconciled in nine further specs (verification.md, integration record).",
+    "files": [
+      {
+        "source": "specs/authoring-setup/spec.md",
+        "target": "openspec/specs/authoring-setup/spec.md",
+        "sha256": "783223e2ff190bdf96a3b7fa74abdfed751d6e97b61d93f4beadef95e7596cc8"
+      },
+      {
+        "source": "specs/suite-distribution/spec.md",
+        "target": "openspec/specs/suite-distribution/spec.md",
+        "sha256": "4a5aab7850144015558c973781b2be5eb4a3be35ce9f671a074476cb015b492e"
+      },
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "05a7f3ce2db33e3a2d9fb618ba50c39f710f4b999cebf4c561b6a269546f2c2f"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Domain-model section Migrate from Publisher published from the draft; glossary row added. No ADR, contract or configuration companion changes.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "drafts/domain-model-migrate-from-publisher.md",
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "418c9cd398ee0b72828e6fc4292d0fc02ea155795eabf2a11932976158316fc7"
+      },
+      {
+        "action": "publish",
+        "source": "drafts/integration-reconciliation.md",
+        "target": "openspec/system-architecture/glossary.md",
+        "sha256": "8d61199a2530c735aaa1926e6b9e0eacf442354252666803e9041af77218e80d"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Catalog and implementation-map paths, new implementation-map rows, openspec/README.md, product-name wording in dependent specs and the migration declarations reconciled; docs-check and book build pass. The migration declarations were recorded anew at closure on 2026-12-07 (verification.md, closure record).",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "e3ad3743496f6ca7427570b90e655839f440a937d689b611a6715935f74da731"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "3760d820fcd8ab2b86d561e120721c5a0f78073709c5f6f0c1e8357676f19853"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "5f466c1eec405d1dc1a292a29eed389497329f9be7478ffd48486ca4fcae4789"
+      },
+      {
+        "path": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "70ffc8be8d2369be32ff820aab3ace7193bfe3f021ae4f7dcc4c5a9231597615"
+      },
+      {
+        "path": "openspec/specs/interactive-app-components/spec.md",
+        "sha256": "6ccd2d803e9e83e1037a245743f71f7093b10ad074cb06168b306f24b48ce85d"
+      },
+      {
+        "path": "openspec/specs/neutral-default-theme/spec.md",
+        "sha256": "a072e99f5fb13fb2dc2e59e13b13d7acfb153130ebbe3903bf09af3fb53eecae"
+      },
+      {
+        "path": "openspec/specs/presentation-contents/spec.md",
+        "sha256": "ddbc4bb244335e69451272bb74a7b982b50d19d0e938aeb2e73ece95238033b9"
+      },
+      {
+        "path": "openspec/specs/presentation-selection/spec.md",
+        "sha256": "e6c5abf3139bbb1aad8e181ca344b1df4207973477e89bd6889d236e2dafc6de"
+      },
+      {
+        "path": "openspec/specs/slide-context-formatting/spec.md",
+        "sha256": "c7c2d9da87743d114b40768bd77f08fcd73728718b6057ab310bba3113d172cc"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "bfbca8b209a425b49c77378ae0139b0b1baf167d035864650c9e0123f72da04e"
+      }
+    ],
+    "references": [
+      "apps/lecturer-app/app/transition/publisher_graph.py",
+      "apps/lecturer-plugin/src/transition/publisher-migration.js",
+      "apps/lecturer-app/app/renderer/resources/runtime/publisher-aliases.js",
+      "apps/lecturer-app/app/logseq/native_identity.py",
+      "apps/lecturer-app/contracts/drafts/artifact-lifecycle-contract.json"
+    ]
+  }
+}

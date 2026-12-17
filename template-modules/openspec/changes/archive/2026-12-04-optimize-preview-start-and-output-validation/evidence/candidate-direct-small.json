@@ -1,0 +1,891 @@
+{
+  "operations": [
+    {
+      "variant": "small",
+      "mode": "direct",
+      "samples": 3,
+      "environment": {
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "python": "3.13.7",
+        "artifactFilesystem": 4096
+      },
+      "warm": [
+        {
+          "operation": "export.unchanged",
+          "seconds": 0.44065174102433957,
+          "phases": [
+            [
+              "Read publication settings",
+              0.0
+            ],
+            [
+              "Load exporter information and compiler",
+              0.04
+            ],
+            [
+              "presentation: read document, properties and references",
+              0.01
+            ],
+            [
+              "presentation: build publication structure",
+              0.0
+            ],
+            [
+              "presentation: resolve settings and validate metadata",
+              0.05
+            ],
+            [
+              "presentation: capture template resources",
+              0.02
+            ],
+            [
+              "presentation: read assets (2)",
+              0.0
+            ],
+            [
+              "presentation: validate content and format bibliography",
+              0.04
+            ],
+            [
+              "Prepare presentation",
+              0.12
+            ],
+            [
+              "document: read document, properties and references",
+              0.01
+            ],
+            [
+              "document: build publication structure",
+              0.0
+            ],
+            [
+              "document: resolve settings and validate metadata",
+              0.03
+            ],
+            [
+              "document: capture template resources",
+              0.01
+            ],
+            [
+              "document: read assets (2)",
+              0.0
+            ],
+            [
+              "document: validate content and format bibliography",
+              0.03
+            ],
+            [
+              "Prepare document",
+              0.08
+            ],
+            [
+              "Build presentation",
+              0.0
+            ],
+            [
+              "Build document",
+              0.0
+            ],
+            [
+              "Publish direct output",
+              0.02
+            ],
+            [
+              "Export",
+              0.44
+            ]
+          ],
+          "filesWritten": 0,
+          "bytesWritten": 0,
+          "generationBytes": 7113369,
+          "regularClosureBytes": 7113369,
+          "gatewayRequests": 55
+        },
+        {
+          "operation": "export.text-only",
+          "seconds": 0.6540620779851452,
+          "phases": [
+            [
+              "Read publication settings",
+              0.0
+            ],
+            [
+              "Load exporter information and compiler",
+              0.03
+            ],
+            [
+              "presentation: read document, properties and references",
+              0.01
+            ],
+            [
+              "presentation: build publication structure",
+              0.0
+            ],
+            [
+              "presentation: resolve settings and validate metadata",
+              0.03
+            ],
+            [
+              "presentation: capture template resources",
+              0.01
+            ],
+            [
+              "presentation: read assets (2)",
+              0.0
+            ],
+            [
+              "presentation: validate content and format bibliography",
+              0.03
+            ],
+            [
+              "Prepare presentation",
+              0.08
+            ],
+            [
+              "document: read document, properties and references",
+              0.01
+            ],
+            [
+              "document: build publication structure",
+              0.0
+            ],
+            [
+              "document: resolve settings and validate metadata",
+              0.03
+            ],
+            [
+              "document: capture template resources",
+              0.01
+            ],
+            [
+              "document: read assets (2)",
+              0.0
+            ],
+            [
+              "document: validate content and format bibliography",
+              0.03
+            ],
+            [
+              "Prepare document",
+              0.08
+            ],
+            [
+              "Convert media",
+              0.0
+            ],
+            [
+              "Render output source",
+              0.03
+            ],
+            [
+              "Build presentation",
+              0.04
+            ],
+            [
+              "Convert media",
+              0.0
+            ],
+            [
+              "Render output source",
+              0.02
+            ],
+            [
+              "Build document",
+              0.03
+            ],
+            [
+              "Materialize output files",
+              0.18
+            ],
+            [
+              "Publish direct output",
+              0.34
+            ],
+            [
+              "Export",
+              0.65
+            ]
+          ],
+          "filesWritten": 1,
+          "bytesWritten": 15752,
+          "generationBytes": 7113392,
+          "regularClosureBytes": 7113392,
+          "gatewayRequests": 61
+        },
+        {
+          "operation": "export.unchanged",
+          "seconds": 0.3894327309972141,
+          "phases": [
+            [
+              "Read publication settings",
+              0.01
+            ],
+            [
+              "Load exporter information and compiler",
+              0.03
+            ],
+            [
+              "presentation: read document, properties and references",
+              0.01
+            ],
+            [
+              "presentation: build publication structure",
+              0.0
+            ],
+            [
+              "presentation: resolve settings and validate metadata",
+              0.05
+            ],
+            [
+              "presentation: capture template resources",
+              0.02
+            ],
+            [
+              "presentation: read assets (2)",
+              0.0
+            ],
+            [
+              "presentation: validate content and format bibliography",
+              0.05
+            ],
+            [
+              "Prepare presentation",
+              0.14
+            ],
+            [
+              "document: read document, properties and references",
+              0.01
+            ],
+            [
+              "document: build publication structure",
+              0.0
+            ],
+            [
+              "document: resolve settings and validate metadata",
+              0.04
+            ],
+            [
+              "document: capture template resources",
+              0.02
+            ],
+            [
+              "document: read assets (2)",
+              0.0
+            ],
+            [
+              "document: validate content and format bibliography",
+              0.04
+            ],
+            [
+              "Prepare document",
+              0.11
+            ],
+            [
+              "Build presentation",
+              0.0
+            ],
+            [
+              "Build document",
+              0.0
+            ],
+            [
+              "Publish direct output",
+              0.03
+            ],
+            [
+              "Export",
+              0.39
+            ]
+          ],
+          "filesWritten": 0,
+          "bytesWritten": 0,
+          "generationBytes": 7113392,
+          "regularClosureBytes": 7113392,
+          "gatewayRequests": 55
+        },
+        {
+          "operation": "export.text-only",
+          "seconds": 0.7886878130084369,
+          "phases": [
+            [
+              "Read publication settings",
+              0.01
+            ],
+            [
+              "Load exporter information and compiler",
+              0.03
+            ],
+            [
+              "presentation: read document, properties and references",
+              0.01
+            ],
+            [
+              "presentation: build publication structure",
+              0.0
+            ],
+            [
+              "presentation: resolve settings and validate metadata",
+              0.05
+            ],
+            [
+              "presentation: capture template resources",
+              0.02
+            ],
+            [
+              "presentation: read assets (2)",
+              0.0
+            ],
+            [
+              "presentation: validate content and format bibliography",
+              0.06
+            ],
+            [
+              "Prepare presentation",
+              0.14
+            ],
+            [
+              "document: read document, properties and references",
+              0.01
+            ],
+            [
+              "document: build publication structure",
+              0.0
+            ],
+            [
+              "document: resolve settings and validate metadata",
+              0.03
+            ],
+            [
+              "document: capture template resources",
+              0.01
+            ],
+            [
+              "document: read assets (2)",
+              0.0
+            ],
+            [
+              "document: validate content and format bibliography",
+              0.03
+            ],
+            [
+              "Prepare document",
+              0.09
+            ],
+            [
+              "Convert media",
+              0.0
+            ],
+            [
+              "Render output source",
+              0.04
+            ],
+            [
+              "Build presentation",
+              0.05
+            ],
+            [
+              "Convert media",
+              0.0
+            ],
+            [
+              "Render output source",
+              0.02
+            ],
+            [
+              "Build document",
+              0.02
+            ],
+            [
+              "Materialize output files",
+              0.16
+            ],
+            [
+              "Publish direct output",
+              0.38
+            ],
+            [
+              "Export",
+              0.79
+            ]
+          ],
+          "filesWritten": 1,
+          "bytesWritten": 15775,
+          "generationBytes": 7113415,
+          "regularClosureBytes": 7113415,
+          "gatewayRequests": 61
+        },
+        {
+          "operation": "export.unchanged",
+          "seconds": 2.2251246139931027,
+          "phases": [
+            [
+              "Read publication settings",
+              0.0
+            ],
+            [
+              "Load exporter information and compiler",
+              0.04
+            ],
+            [
+              "presentation: read document, properties and references",
+              0.01
+            ],
+            [
+              "presentation: build publication structure",
+              0.0
+            ],
+            [
+              "presentation: resolve settings and validate metadata",
+              0.04
+            ],
+            [
+              "presentation: capture template resources",
+              0.02
+            ],
+            [
+              "presentation: read assets (2)",
+              0.0
+            ],
+            [
+              "presentation: validate content and format bibliography",
+              0.05
+            ],
+            [
+              "Prepare presentation",
+              0.12
+            ],
+            [
+              "document: read document, properties and references",
+              0.01
+            ],
+            [
+              "document: build publication structure",
+              0.0
+            ],
+            [
+              "document: resolve settings and validate metadata",
+              0.04
+            ],
+            [
+              "document: capture template resources",
+              0.02
+            ],
+            [
+              "document: read assets (2)",
+              0.0
+            ],
+            [
+              "document: validate content and format bibliography",
+              0.04
+            ],
+            [
+              "Prepare document",
+              0.11
+            ],
+            [
+              "Build presentation",
+              0.0
+            ],
+            [
+              "Build document",
+              0.0
+            ],
+            [
+              "Publish direct output",
+              0.04
+            ],
+            [
+              "Export",
+              2.23
+            ]
+          ],
+          "filesWritten": 0,
+          "bytesWritten": 0,
+          "generationBytes": 7113415,
+          "regularClosureBytes": 7113415,
+          "gatewayRequests": 55
+        },
+        {
+          "operation": "export.text-only",
+          "seconds": 0.7919788080034778,
+          "phases": [
+            [
+              "Read publication settings",
+              0.0
+            ],
+            [
+              "Load exporter information and compiler",
+              0.02
+            ],
+            [
+              "presentation: read document, properties and references",
+              0.01
+            ],
+            [
+              "presentation: build publication structure",
+              0.0
+            ],
+            [
+              "presentation: resolve settings and validate metadata",
+              0.04
+            ],
+            [
+              "presentation: capture template resources",
+              0.01
+            ],
+            [
+              "presentation: read assets (2)",
+              0.0
+            ],
+            [
+              "presentation: validate content and format bibliography",
+              0.04
+            ],
+            [
+              "Prepare presentation",
+              0.1
+            ],
+            [
+              "document: read document, properties and references",
+              0.01
+            ],
+            [
+              "document: build publication structure",
+              0.0
+            ],
+            [
+              "document: resolve settings and validate metadata",
+              0.07
+            ],
+            [
+              "document: capture template resources",
+              0.01
+            ],
+            [
+              "document: read assets (2)",
+              0.0
+            ],
+            [
+              "document: validate content and format bibliography",
+              0.04
+            ],
+            [
+              "Prepare document",
+              0.14
+            ],
+            [
+              "Convert media",
+              0.0
+            ],
+            [
+              "Render output source",
+              0.04
+            ],
+            [
+              "Build presentation",
+              0.05
+            ],
+            [
+              "Convert media",
+              0.0
+            ],
+            [
+              "Render output source",
+              0.02
+            ],
+            [
+              "Build document",
+              0.03
+            ],
+            [
+              "Materialize output files",
+              0.17
+            ],
+            [
+              "Publish direct output",
+              0.39
+            ],
+            [
+              "Export",
+              0.79
+            ]
+          ],
+          "filesWritten": 1,
+          "bytesWritten": 15798,
+          "generationBytes": 7113438,
+          "regularClosureBytes": 7113438,
+          "gatewayRequests": 61
+        }
+      ],
+      "cold": [],
+      "first": {
+        "operation": "prime",
+        "seconds": 3.849171148991445,
+        "phases": [
+          [
+            "Read publication settings",
+            0.01
+          ],
+          [
+            "Load exporter information and compiler",
+            0.92
+          ],
+          [
+            "presentation: read document, properties and references",
+            0.01
+          ],
+          [
+            "presentation: build publication structure",
+            0.0
+          ],
+          [
+            "presentation: resolve settings and validate metadata",
+            0.05
+          ],
+          [
+            "presentation: capture template resources",
+            0.04
+          ],
+          [
+            "presentation: read assets (2)",
+            0.0
+          ],
+          [
+            "presentation: validate content and format bibliography",
+            0.38
+          ],
+          [
+            "Prepare presentation",
+            0.48
+          ],
+          [
+            "document: read document, properties and references",
+            0.01
+          ],
+          [
+            "document: build publication structure",
+            0.0
+          ],
+          [
+            "document: resolve settings and validate metadata",
+            0.03
+          ],
+          [
+            "document: capture template resources",
+            0.02
+          ],
+          [
+            "document: read assets (2)",
+            0.0
+          ],
+          [
+            "document: validate content and format bibliography",
+            0.03
+          ],
+          [
+            "Prepare document",
+            0.1
+          ],
+          [
+            "Convert media",
+            0.03
+          ],
+          [
+            "Render output source",
+            0.12
+          ],
+          [
+            "Build presentation",
+            0.17
+          ],
+          [
+            "Convert media",
+            0.0
+          ],
+          [
+            "Render output source",
+            0.02
+          ],
+          [
+            "Build document",
+            0.03
+          ],
+          [
+            "Materialize output files",
+            1.3
+          ],
+          [
+            "Publish direct output",
+            2.03
+          ],
+          [
+            "Export",
+            3.85
+          ]
+        ],
+        "filesWritten": 88,
+        "bytesWritten": 7113369,
+        "generationBytes": 7113369,
+        "regularClosureBytes": 7113369,
+        "gatewayRequests": 68
+      },
+      "preview": {
+        "open": {
+          "operation": "preview.open",
+          "count": 3,
+          "median": 0.01109137199819088,
+          "p90": 0.02077241797815077,
+          "errors": 0
+        },
+        "openPlusShell": {
+          "operation": "preview.shell",
+          "count": 3,
+          "median": 0.012403378990711644,
+          "p90": 0.012995205994229764,
+          "errors": 0
+        }
+      },
+      "watcher": {
+        "baselineSeconds": 0.0106,
+        "detectionSeconds": 0.0126
+      },
+      "warmPhases": {
+        "Build document": {
+          "count": 6,
+          "median": 0.02,
+          "p90": 0.03
+        },
+        "Build presentation": {
+          "count": 6,
+          "median": 0.04,
+          "p90": 0.05
+        },
+        "Convert media": {
+          "count": 6,
+          "median": 0.0,
+          "p90": 0.0
+        },
+        "Export": {
+          "count": 6,
+          "median": 0.79,
+          "p90": 2.23
+        },
+        "Load exporter information and compiler": {
+          "count": 6,
+          "median": 0.03,
+          "p90": 0.04
+        },
+        "Materialize output files": {
+          "count": 3,
+          "median": 0.17,
+          "p90": 0.18
+        },
+        "Prepare document": {
+          "count": 6,
+          "median": 0.11,
+          "p90": 0.14
+        },
+        "Prepare presentation": {
+          "count": 6,
+          "median": 0.12,
+          "p90": 0.14
+        },
+        "Publish direct output": {
+          "count": 6,
+          "median": 0.34,
+          "p90": 0.39
+        },
+        "Read publication settings": {
+          "count": 6,
+          "median": 0.0,
+          "p90": 0.01
+        },
+        "Render output source": {
+          "count": 6,
+          "median": 0.03,
+          "p90": 0.04
+        },
+        "document: build publication structure": {
+          "count": 6,
+          "median": 0.0,
+          "p90": 0.0
+        },
+        "document: capture template resources": {
+          "count": 6,
+          "median": 0.01,
+          "p90": 0.02
+        },
+        "document: read assets (2)": {
+          "count": 6,
+          "median": 0.0,
+          "p90": 0.0
+        },
+        "document: read document, properties and references": {
+          "count": 6,
+          "median": 0.01,
+          "p90": 0.01
+        },
+        "document: resolve settings and validate metadata": {
+          "count": 6,
+          "median": 0.04,
+          "p90": 0.07
+        },
+        "document: validate content and format bibliography": {
+          "count": 6,
+          "median": 0.04,
+          "p90": 0.04
+        },
+        "presentation: build publication structure": {
+          "count": 6,
+          "median": 0.0,
+          "p90": 0.0
+        },
+        "presentation: capture template resources": {
+          "count": 6,
+          "median": 0.02,
+          "p90": 0.02
+        },
+        "presentation: read assets (2)": {
+          "count": 6,
+          "median": 0.0,
+          "p90": 0.0
+        },
+        "presentation: read document, properties and references": {
+          "count": 6,
+          "median": 0.01,
+          "p90": 0.01
+        },
+        "presentation: resolve settings and validate metadata": {
+          "count": 6,
+          "median": 0.05,
+          "p90": 0.05
+        },
+        "presentation: validate content and format bibliography": {
+          "count": 6,
+          "median": 0.05,
+          "p90": 0.06
+        }
+      },
+      "warmOperations": {
+        "export.unchanged": {
+          "operation": "export.unchanged",
+          "count": 3,
+          "median": 0.44065174102433957,
+          "p90": 2.2251246139931027,
+          "errors": 0,
+          "bytesWritten": 0,
+          "gatewayRequests": 165
+        },
+        "export.text-only": {
+          "operation": "export.text-only",
+          "count": 3,
+          "median": 0.7886878130084369,
+          "p90": 0.7919788080034778,
+          "errors": 0,
+          "bytesWritten": 47325,
+          "gatewayRequests": 183
+        }
+      }
+    }
+  ]
+}

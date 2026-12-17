@@ -1,0 +1,91 @@
+# Chapter 10: the built-in demonstration App. Its three Components show one
+# sampling experiment; the samples are shared by every Slide of the deck.
+- chapter: Interactive components
+  id: interactive
+  set: { chapter_start_mode: chapter-contents, chapter_start_layout: side-by-side }
+  children:
+    - slide: A program inside a Slide
+      id: interactive-controls
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: large }
+      children:
+        - group: The experiment
+          children:
+            - text: An **App Component** block places a running program in a Slide.
+            - text: Choose the number of dice and roll them. Each roll adds the sum of the dice as one sample.
+            - text: Then go on. The next Slides show the same samples.
+        - app-component: Controls of the experiment
+          id: interactive-controls-component
+          set: { app_component_app_id: lecturer-demo, app_component_id: experiment-controls }
+          children:
+            - block: "In the Presentation this place holds the controls of a sampling experiment: the number of dice, Roll, Roll 100, Automatic and Reset."
+              set: { visibility: document, view: callout, tone: info }
+
+    - slide: The same samples on another Slide
+      id: interactive-histogram
+      set: { slide_layout: columns, layout_ratio: two-one, layout_gap: large }
+      children:
+        - app-component: Histogram of the sums
+          id: interactive-histogram-component
+          set: { app_component_app_id: lecturer-demo, app_component_id: experiment-histogram }
+          children:
+            - image: images/test-card.png
+              alt: A grid of squares, shown where the histogram cannot run
+            - block: The histogram counts how often each sum occurred. It needs the Presentation; this picture and this sentence take its place wherever it cannot run.
+              set: { visibility: show, view: callout }
+        - group: About the histogram
+          children:
+            - text: The histogram shows how often each sum occurred.
+            - text: "Select a bar. Turn on **Expected** and use **Replay** to see how the lead changed."
+
+    - slide: Observed and expected
+      id: interactive-summary
+      set: { slide_layout: columns, layout_ratio: two-one, layout_gap: large }
+      children:
+        - app-component: Summary of the experiment
+          id: interactive-summary-component
+          set: { app_component_app_id: lecturer-demo, app_component_id: experiment-summary }
+          children:
+            - block: The summary compares the observed mean and standard deviation of the samples with the expected values.
+              set: { visibility: document, view: callout, tone: info }
+        - group: Expectation
+          children:
+            - text: "For $n$ dice the expected mean is $3.5\\,n$."
+            - math: "\\sigma = \\sqrt{\\frac{35\\,n}{12}}"
+            - text: Larger samples usually give more stable estimates.
+
+    - slide: Two views of one experiment
+      id: interactive-two
+      set: { slide_layout: columns, layout_gap: medium }
+      children:
+        - app-component: Histogram on the left
+          id: interactive-left
+          set: { app_component_app_id: lecturer-demo, app_component_id: experiment-histogram }
+          children:
+            - block: Two histograms of the same samples stand side by side in the Presentation.
+              set: { visibility: document }
+        - app-component: Histogram on the right
+          id: interactive-right
+          set: { app_component_app_id: lecturer-demo, app_component_id: experiment-histogram }
+          children:
+            - block: Each histogram has its own timeline, units and overlays.
+              set: { visibility: document }
+
+    - slide: How it is set up
+      id: interactive-setup
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - block: In the Lecture
+          set: { view: card }
+          children:
+            - text: "The Lecture names the App in its list **Apps**: `lecturer-demo`."
+            - text: The App is part of the built-in catalog. It needs no installation.
+        - block: In the Slide
+          set: { view: card }
+          children:
+            - text: "An App Component block names the **App ID** and a **Component ID**."
+            - text: "`experiment-controls`, `experiment-histogram` and `experiment-summary` are the Components of this App."
+        - block: For the PDF
+          set: { view: card, tone: info }
+          children:
+            - text: The children of an App Component are its static content.
+            - text: The PDF prints them in place of the program.

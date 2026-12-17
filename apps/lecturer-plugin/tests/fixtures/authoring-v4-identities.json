@@ -1,0 +1,706 @@
+{
+  "version": 4,
+  "tags": [
+    {
+      "key": "node",
+      "uuid": "a36e2774-f54f-58de-a061-245d6918cbd0",
+      "parents": []
+    },
+    {
+      "key": "structure",
+      "uuid": "c61bd2fd-dd38-54d8-a3fd-e7d039f5f494",
+      "parents": [
+        "node"
+      ]
+    },
+    {
+      "key": "publication",
+      "uuid": "48d6a98c-9256-5d1f-b19c-ba8054d7ed02",
+      "parents": [
+        "structure"
+      ]
+    },
+    {
+      "key": "publication-group",
+      "uuid": "ef6bf88e-29e6-5ca6-82e4-a2201f5e8c18",
+      "parents": [
+        "structure"
+      ]
+    },
+    {
+      "key": "chapter",
+      "uuid": "19624701-ee6a-58f2-8d7f-88c524dc7950",
+      "parents": [
+        "structure"
+      ]
+    },
+    {
+      "key": "slide",
+      "uuid": "6607d324-81ae-540f-a7b4-d305daaa2ad1",
+      "parents": [
+        "structure"
+      ]
+    },
+    {
+      "key": "block",
+      "uuid": "88f8048f-90d6-5a08-900f-1ad87d8b251f",
+      "parents": [
+        "node"
+      ]
+    },
+    {
+      "key": "callout",
+      "uuid": "9df41391-041f-5b1e-ab6b-660c1a93375f",
+      "parents": [
+        "block"
+      ]
+    },
+    {
+      "key": "question",
+      "uuid": "8a0c9521-73c0-53ee-8f80-219825ec6738",
+      "parents": [
+        "block"
+      ]
+    },
+    {
+      "key": "exercise",
+      "uuid": "7efa52a4-275a-503a-9d86-a6c236f11135",
+      "parents": [
+        "block"
+      ]
+    },
+    {
+      "key": "quote",
+      "uuid": "29c6011c-35c3-5c0e-b5da-21a5602a47db",
+      "parents": [
+        "block"
+      ]
+    },
+    {
+      "key": "output-note",
+      "uuid": "b0e81b7b-b925-58f1-b0c6-5a543eed4c75",
+      "parents": [
+        "block"
+      ]
+    },
+    {
+      "key": "browser-pane",
+      "uuid": "91d989da-da19-5d52-a7db-55446dc4f137",
+      "parents": [
+        "block"
+      ]
+    },
+    {
+      "key": "configuration",
+      "uuid": "a6941189-1f74-58cc-9430-8961105dcdc8",
+      "parents": [
+        "node"
+      ]
+    },
+    {
+      "key": "design-profile",
+      "uuid": "a6839e62-d70a-575c-bc62-5122391f40ae",
+      "parents": [
+        "configuration"
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "key": "outputs",
+      "apiKey": "logseq_lecturer_outputs",
+      "type": "default",
+      "cardinality": "many",
+      "choices": [
+        {
+          "key": "presentation",
+          "uuid": "48782dad-6b3f-5b8e-9228-c57aa95a8b6c"
+        },
+        {
+          "key": "document",
+          "uuid": "765309c1-d6b7-5d88-8cd2-e99d67889aaa"
+        }
+      ]
+    },
+    {
+      "key": "design_profile",
+      "apiKey": "logseq_lecturer_design_profile",
+      "type": "node",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "structure",
+      "apiKey": "logseq_lecturer_structure",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "flat",
+          "uuid": "71a8d39a-f1ab-5cd0-ab68-c5af9e4715ef"
+        },
+        {
+          "key": "chapters",
+          "uuid": "5ec06349-d114-53bc-92ec-3f151c90f2dd"
+        }
+      ]
+    },
+    {
+      "key": "author",
+      "apiKey": "logseq_lecturer_author",
+      "type": "default",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "subtitle",
+      "apiKey": "logseq_lecturer_subtitle",
+      "type": "default",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "date_label",
+      "apiKey": "logseq_lecturer_date_label",
+      "type": "default",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "date_mode",
+      "apiKey": "logseq_lecturer_date_mode",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "generation",
+          "uuid": "da65994d-0bb7-5424-a0ff-afbb4c5954cf"
+        },
+        {
+          "key": "fixed",
+          "uuid": "49b4bbb8-7dcc-59ee-999f-3c25650e0c6e"
+        },
+        {
+          "key": "custom",
+          "uuid": "055918d7-e13e-5183-b148-7ffcf527310b"
+        },
+        {
+          "key": "none",
+          "uuid": "d24574fd-439f-53f8-875a-5094e9ca3398"
+        }
+      ]
+    },
+    {
+      "key": "publication_date",
+      "apiKey": "logseq_lecturer_publication_date",
+      "type": "date",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "preset_id",
+      "apiKey": "logseq_lecturer_preset_id",
+      "type": "default",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "description",
+      "apiKey": "logseq_lecturer_description",
+      "type": "default",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "numbering",
+      "apiKey": "logseq_lecturer_numbering",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "356435e9-88f8-5507-b5fa-b36f56f4a372"
+        },
+        {
+          "key": "none",
+          "uuid": "1af0da9c-47eb-5370-87cf-f0505661534a"
+        },
+        {
+          "key": "decimal",
+          "uuid": "f8f34be2-36a7-51f8-81c8-6276a8de9550"
+        },
+        {
+          "key": "roman",
+          "uuid": "c2be3675-c880-54f8-b98e-86fb94c5ec5b"
+        },
+        {
+          "key": "alpha",
+          "uuid": "8257ae54-d246-5eae-a52e-7bab3e7e258a"
+        }
+      ]
+    },
+    {
+      "key": "chapter_heading",
+      "apiKey": "logseq_lecturer_chapter_heading",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "f0bdae92-6033-5797-9d15-ff83ca78958c"
+        },
+        {
+          "key": "show",
+          "uuid": "e6c0b0a2-133e-529a-8a5a-0d9bdf87f411"
+        },
+        {
+          "key": "hide",
+          "uuid": "1aa87eee-3e0d-5b2f-8925-c5bb8f1f9e30"
+        }
+      ]
+    },
+    {
+      "key": "repeat_chapter_heading",
+      "apiKey": "logseq_lecturer_repeat_chapter_heading",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "a145e682-2398-5283-8de4-8fa2d2eb1811"
+        },
+        {
+          "key": "first",
+          "uuid": "3d124d24-d12e-5bb4-bc1e-0c1595ba5844"
+        },
+        {
+          "key": "every",
+          "uuid": "6d26ca04-6022-5143-a23d-979db9f17cd4"
+        }
+      ]
+    },
+    {
+      "key": "slide_type",
+      "apiKey": "logseq_lecturer_slide_type",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "standard",
+          "uuid": "0b831304-f4f6-5052-b0cf-f702149da72d"
+        },
+        {
+          "key": "title",
+          "uuid": "da974b78-651d-5dfc-a841-44ce4ae23d4c"
+        }
+      ]
+    },
+    {
+      "key": "slide_layout",
+      "apiKey": "logseq_lecturer_slide_layout",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "flow",
+          "uuid": "562f9803-8593-5b66-b6ab-d19b10095b25"
+        },
+        {
+          "key": "stack",
+          "uuid": "1649b7f3-6ecd-5efa-9fa9-67689cf3655f"
+        },
+        {
+          "key": "columns",
+          "uuid": "11f73218-24e0-50d9-9034-cd80ce49b268"
+        },
+        {
+          "key": "rows",
+          "uuid": "11a753dd-8789-57d4-8ca3-e8e49fb44d1f"
+        },
+        {
+          "key": "split-x",
+          "uuid": "f5bc9ffa-12e4-55e4-b7bf-4455331f4c95"
+        },
+        {
+          "key": "split-y",
+          "uuid": "70991749-57eb-56e1-8620-320951849829"
+        }
+      ]
+    },
+    {
+      "key": "placement",
+      "apiKey": "logseq_lecturer_placement",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "c00d7f1c-b3e1-5b03-8beb-44ca7f373b75"
+        },
+        {
+          "key": "start",
+          "uuid": "0faa13d4-d7f8-592d-a561-b285d6fb4b97"
+        },
+        {
+          "key": "center",
+          "uuid": "0019d654-d067-562f-911e-ae75fc5576d2"
+        },
+        {
+          "key": "end",
+          "uuid": "94016c7b-efdb-551a-9661-0eed8cbb1a4d"
+        },
+        {
+          "key": "stretch",
+          "uuid": "635b2451-a5f4-5f4f-8c0b-8d6aa4d11bff"
+        }
+      ]
+    },
+    {
+      "key": "transition",
+      "apiKey": "logseq_lecturer_transition",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "b08f874f-43db-5d4c-8344-13528a8b38d6"
+        },
+        {
+          "key": "none",
+          "uuid": "62612557-c1cc-57ae-a1af-7804d196cd5f"
+        },
+        {
+          "key": "fade",
+          "uuid": "99110084-5739-5793-a31f-4293fbdd90cb"
+        },
+        {
+          "key": "slide",
+          "uuid": "2b7743f1-140e-5a28-a586-3a778a6d0cb7"
+        },
+        {
+          "key": "convex",
+          "uuid": "1be87e16-e5ee-5d61-a48e-128915c6b3d9"
+        },
+        {
+          "key": "concave",
+          "uuid": "54dadcdd-a186-5b0a-affb-569c9e5cf231"
+        },
+        {
+          "key": "zoom",
+          "uuid": "45c7558a-46ca-5d49-b4ee-7eaf09d80708"
+        }
+      ]
+    },
+    {
+      "key": "column_tracks",
+      "apiKey": "logseq_lecturer_column_tracks",
+      "type": "default",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "row_tracks",
+      "apiKey": "logseq_lecturer_row_tracks",
+      "type": "default",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "visibility",
+      "apiKey": "logseq_lecturer_visibility",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "show",
+          "uuid": "1ac8caac-870f-5ede-8fec-172d55dae1ea"
+        },
+        {
+          "key": "presentation",
+          "uuid": "8c371c08-378a-54d6-9f11-cda79e96d9f1"
+        },
+        {
+          "key": "document",
+          "uuid": "b36ed480-0849-5838-99af-ec3a430f7ef8"
+        },
+        {
+          "key": "hidden",
+          "uuid": "428d9104-6e26-5920-8128-b8dc9e57a050"
+        }
+      ]
+    },
+    {
+      "key": "presentation_visibility",
+      "apiKey": "logseq_lecturer_presentation_visibility",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "7bfa6e04-1d78-5841-92b3-3cdb1d88d156"
+        },
+        {
+          "key": "show",
+          "uuid": "861f2ab7-e5f8-5e2d-ad9c-48edee1c329d"
+        },
+        {
+          "key": "hide",
+          "uuid": "b944d9ac-f3e9-5808-a289-8875ee89bd39"
+        }
+      ]
+    },
+    {
+      "key": "document_visibility",
+      "apiKey": "logseq_lecturer_document_visibility",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "inherit",
+          "uuid": "022a703f-1b4f-5790-8b32-10d7a6695abb"
+        },
+        {
+          "key": "show",
+          "uuid": "702ea987-cf34-53b7-88af-f632ff4db5ae"
+        },
+        {
+          "key": "hide",
+          "uuid": "95d817a3-db1e-567a-8839-a3eb0222306c"
+        }
+      ]
+    },
+    {
+      "key": "reveal_effect",
+      "apiKey": "logseq_lecturer_reveal_effect",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "immediate",
+          "uuid": "238d55b8-8192-501d-a55f-935f45e4d153"
+        },
+        {
+          "key": "fade-in",
+          "uuid": "c8dd2995-582d-54ac-9a86-69f394a37907"
+        },
+        {
+          "key": "fade-up",
+          "uuid": "7363f2b1-b1e3-5377-9d2a-5658efde92ff"
+        },
+        {
+          "key": "zoom-in",
+          "uuid": "7237dfb3-c748-559f-b644-9651570e8266"
+        },
+        {
+          "key": "fade-in-then-out",
+          "uuid": "452576f6-930f-51fb-88ef-d9eff9068154"
+        }
+      ]
+    },
+    {
+      "key": "reveal_step",
+      "apiKey": "logseq_lecturer_reveal_step",
+      "type": "number",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "child_reveal",
+      "apiKey": "logseq_lecturer_child_reveal",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "with-parent",
+          "uuid": "a957d93e-ad5b-5aca-b4a0-4c08a97f4837"
+        },
+        {
+          "key": "immediately",
+          "uuid": "c5a4bbdf-6188-5f8c-9481-096ad19f9930"
+        }
+      ]
+    },
+    {
+      "key": "sequence_mode",
+      "apiKey": "logseq_lecturer_sequence_mode",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "none",
+          "uuid": "09dff06e-a9fb-5cc1-b4b0-5516cfffc666"
+        },
+        {
+          "key": "slides",
+          "uuid": "b80bf340-0cdf-5d3e-84b1-82b58040d346"
+        },
+        {
+          "key": "overlay",
+          "uuid": "7bac446b-d83e-5dee-bd75-eac741d9f528"
+        }
+      ]
+    },
+    {
+      "key": "advance_mode",
+      "apiKey": "logseq_lecturer_advance_mode",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "manual",
+          "uuid": "5d4e6370-35ce-551e-9000-dc18e567675e"
+        },
+        {
+          "key": "automatic",
+          "uuid": "78a30219-e4ee-5a6b-aea4-87efbbc0d5e1"
+        }
+      ]
+    },
+    {
+      "key": "advance_interval",
+      "apiKey": "logseq_lecturer_advance_interval",
+      "type": "number",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "animation_duration",
+      "apiKey": "logseq_lecturer_animation_duration",
+      "type": "number",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "callout_kind",
+      "apiKey": "logseq_lecturer_callout_kind",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "info",
+          "uuid": "a1bb573b-c723-5bb4-9546-b9449a794627"
+        },
+        {
+          "key": "warning",
+          "uuid": "7d30655f-ef2f-57d7-841c-49fa3da32a3b"
+        },
+        {
+          "key": "success",
+          "uuid": "12fe4363-ee95-52a7-919e-2820c624f905"
+        },
+        {
+          "key": "important",
+          "uuid": "9fc90610-4be4-5869-b7f4-ac84346dbae1"
+        }
+      ]
+    },
+    {
+      "key": "quote_author",
+      "apiKey": "logseq_lecturer_quote_author",
+      "type": "default",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "note_outputs",
+      "apiKey": "logseq_lecturer_note_outputs",
+      "type": "default",
+      "cardinality": "many",
+      "choices": [
+        {
+          "key": "presentation",
+          "uuid": "341b145b-fb6d-5907-87a0-3d29e278faea"
+        },
+        {
+          "key": "document",
+          "uuid": "771018f5-4434-5cd9-9dc1-5470511d33d0"
+        }
+      ]
+    },
+    {
+      "key": "browser_url",
+      "apiKey": "logseq_lecturer_browser_url",
+      "type": "url",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "domain_preset",
+      "apiKey": "logseq_lecturer_domain_preset",
+      "type": "default",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "project_directory",
+      "apiKey": "logseq_lecturer_project_directory",
+      "type": "default",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "port",
+      "apiKey": "logseq_lecturer_port",
+      "type": "number",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "icon",
+      "apiKey": "logseq_lecturer_icon",
+      "type": "default",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "document_columns",
+      "apiKey": "logseq_lecturer_document_columns",
+      "type": "number",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "page_break",
+      "apiKey": "logseq_lecturer_page_break",
+      "type": "checkbox",
+      "cardinality": "one",
+      "choices": []
+    },
+    {
+      "key": "block_type",
+      "apiKey": "logseq_lecturer_block_type",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "block",
+          "uuid": "6abcf74c-58b9-51b4-8085-fff7f1d5ce52"
+        },
+        {
+          "key": "callout",
+          "uuid": "5850d6a5-12ac-51fa-b007-6d2c8bcd8d09"
+        },
+        {
+          "key": "question",
+          "uuid": "423d9a39-b65d-5385-8a19-0f5b7013b8e4"
+        },
+        {
+          "key": "exercise",
+          "uuid": "c75f4537-fb46-5db6-8199-08f291cfb80e"
+        },
+        {
+          "key": "quote",
+          "uuid": "3b3f328a-7e5f-5a1f-ab6c-8c9f0607f650"
+        },
+        {
+          "key": "output-note",
+          "uuid": "c276521b-fc8d-579a-aec2-69c91108a4c7"
+        },
+        {
+          "key": "browser-pane",
+          "uuid": "f3401e9b-171b-55c3-8e46-6cccc320a9e2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "changedSnapshottedFiles": [
+    ".pi/lambda/run-presence-versions/run-presence-1.json"
+  ],
+  "specAdditionsOrRemovals": [],
+  "ownerChecks": {
+    "apps/logseq-plugin/docs/authoring-contract.json": {
+      "sha256": "bb89489c95a468c3627a15c1259ffd468445bc2872d8365b1ca19a36a5600dac",
+      "equalsInitialCleanHead": true
+    },
+    "apps/logseq-plugin/docs/schema-manifest.json": {
+      "sha256": "0872c9f10f84059188539e25aef0e9b417d9c9a32c589d20586b840d2258fc3c",
+      "equalsInitialCleanHead": true
+    },
+    "apps/publisher/app/contracts/authoring-contract.json": {
+      "sha256": "98011074e28285452e353e2b44437d171a67433340cf5ad89122bf1b68b94b56",
+      "equalsInitialCleanHead": true
+    },
+    "openspec/catalog.json": {
+      "sha256": "660519e8657e4be163356a42df7239d85a3c3d1381274d485d5b30c2f6dc7143",
+      "equalsInitialCleanHead": true
+    }
+  },
+  "note": "Only the pre-existing .pi run-presence runtime file changed concurrently. Apply did not edit it. Protected OpenSpec/model/ADR/catalog paths and contract definitions remain unchanged."
+}

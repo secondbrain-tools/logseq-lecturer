@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 17,
+  "types": [],
+  "fields": [
+    {
+      "key": "presentation_media_autoscale",
+      "apiKey": "logseq_lecturer_presentation_media_autoscale",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "media.autoscale",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "off"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.autoscale"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "off",
+          "uuid": "08488650-fcea-5fca-b7e9-d3efb75611ff",
+          "label": "Off",
+          "help": "Off — On a full slide, Shrink first reduces this medium before the text is made smaller. Fill space also lets it grow into free height. Off keeps the set size and scales the whole slide content.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "shrink",
+          "uuid": "103db90d-18df-502f-99f0-aca4e6cf611f",
+          "label": "Shrink first",
+          "help": "Shrink first — On a full slide, Shrink first reduces this medium before the text is made smaller. Fill space also lets it grow into free height. Off keeps the set size and scales the whole slide content.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "fill",
+          "uuid": "67d47a2d-f524-5aac-a17a-61b7cc401e0c",
+          "label": "Fill space",
+          "help": "Fill space — On a full slide, Shrink first reduces this medium before the text is made smaller. Fill space also lets it grow into free height. Off keeps the set size and scales the whole slide content.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "help": "On a full slide, Shrink first reduces this medium before the text is made smaller. Fill space also lets it grow into free height. Off keeps the set size and scales the whole slide content.",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "presentation_media_min_height",
+      "apiKey": "logseq_lecturer_presentation_media_min_height",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "media.minHeight",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": "length",
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "presentation_media_autoscale",
+          "oneOf": [
+            "shrink",
+            "fill"
+          ]
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.minHeight"
+        },
+        "units": "target-qualified-length"
+      },
+      "validation": "length",
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "showWhen": {
+          "any": [
+            {
+              "property": "presentation_media_autoscale",
+              "equals": "shrink"
+            },
+            {
+              "property": "presentation_media_autoscale",
+              "equals": "fill"
+            }
+          ]
+        },
+        "help": "The smallest height autoscale may use, for example 6em or 30%. Percentages refer to the available content height. Default: 25%.",
+        "glyph": "image"
+      }
+    }
+  ],
+  "extendFields": [],
+  "producerProjections": {
+    "schema-manifest.json": "db2ef70478328eac3cf9f2be1420a5721c35432d5e5441fedcf5e891d6541e09",
+    "authoring-contract.json": "1096457d2964dee7c895f299d4b5e99c2ed81525fac6505b52cacb610bdc77f5",
+    "source-record-contract.json": "ed9163b8722ec6aa1692fd25700951eba033e8cdab5d9c9fe2f9582ac8e99962"
+  },
+  "candidateProducerProjections": {
+    "schema-manifest.json": "db2ef70478328eac3cf9f2be1420a5721c35432d5e5441fedcf5e891d6541e09",
+    "authoring-contract.json": "1096457d2964dee7c895f299d4b5e99c2ed81525fac6505b52cacb610bdc77f5",
+    "source-record-contract.json": "ed9163b8722ec6aa1692fd25700951eba033e8cdab5d9c9fe2f9582ac8e99962"
+  }
+}

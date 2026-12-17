@@ -1,0 +1,12 @@
+{
+  "repository": "logseq/logseq",
+  "tag": "2.0.2",
+  "sourceCommit": "533ac4382a7b69baa98de3a973bff90305b212dc",
+  "publishedAt": "2026-10-07T14:18:57Z",
+  "checkedOn": "2026-11-05",
+  "channel": "latest non-prerelease DB desktop release",
+  "releaseUrl": "https://github.com/logseq/logseq/releases/tag/2.0.2",
+  "asset": "Logseq-linux-x86_64-2.0.2.AppImage",
+  "url": "https://github.com/logseq/logseq/releases/download/2.0.2/Logseq-linux-x86_64-2.0.2.AppImage",
+  "sha256": "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"
+}

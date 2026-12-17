@@ -1,0 +1,382 @@
+# Chapter 6: tables. A Table block turns its outline into a table: each child is
+# a column (or a row), and the children of that child are its cells.
+- chapter: Tables
+  id: tables
+  set: { default_table_view: table-band }
+  children:
+    - slide: An outline becomes a table
+      id: tables-outline
+      children:
+        - text: "A **Table** block reads its children as columns. The title of a child is the column heading, and its children are the cells."
+        - table: Types of the outline
+          id: tables-first
+          set: { table_orientation: columns, table_width: full, figure_caption: The outline of this table has three children with three children each., figure_label: tab-types, figure_reference: the table of types }
+          children:
+            - group: Type
+              children:
+                - text: Chapter
+                - text: Slide
+                - text: Block
+            - group: Contains
+              children:
+                - text: Slides
+                - text: Blocks, Groups and content
+                - text: Text and further blocks
+            - group: In the PDF
+              children:
+                - text: A heading
+                - text: A section
+                - text: A paragraph or a box
+
+    - slide: Rows instead of columns
+      id: tables-rows
+      children:
+        - text: "With **Structure** set to **Children are rows** each child is a row, and its title is the row label."
+        - table: Outputs
+          set: { table_orientation: rows, view: table-panel, table_label_width: wide, table_width: readable }
+          children:
+            - group: Presentation
+              children:
+                - text: HTML slides for the browser
+                - text: "`presentation/index.html`"
+            - group: Document
+              children:
+                - text: A PDF to read and print
+                - text: "`document/<title>.pdf`"
+
+    - slide: Plain and Band
+      id: tables-views-1
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - table: Plain
+          set: { view: table-plain }
+          children:
+            - group: Looks like
+              children:
+                - text: Lines only
+            - group: Good for
+              children:
+                - text: Plain data
+        - table: Band
+          set: { view: table-band }
+          children:
+            - group: Looks like
+              children:
+                - text: A coloured heading
+            - group: Good for
+              children:
+                - text: Most tables
+
+    - slide: Panel and Lane
+      id: tables-views-2
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - table: Panel
+          set: { view: table-panel }
+          children:
+            - group: Looks like
+              children:
+                - text: One surface per row
+            - group: Good for
+              children:
+                - text: Short records
+        - table: Lane
+          set: { view: table-lane }
+          children:
+            - group: Looks like
+              children:
+                - text: Columns as lanes
+            - group: Good for
+              children:
+                - text: Steps per actor
+
+    - slide: Card and Showcase
+      id: tables-views-3
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - table: Card
+          set: { view: table-card }
+          children:
+            - group: Looks like
+              children:
+                - text: Columns as cards
+            - group: Good for
+              children:
+                - text: Options to compare
+        - table: Showcase
+          set: { view: table-showcase, table_columns: equal }
+          children:
+            - group: Looks like
+              children:
+                - text: Strong headings
+            - group: Good for
+              children:
+                - text: The preset **Showcase table**
+
+    - slide: Step, Tag and Outline
+      id: tables-views-4
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - table: Step
+          set: { view: table-step }
+          children:
+            - group: First
+              children:
+                - text: Install
+            - group: Then
+              children:
+                - text: Set up
+            - group: Finally
+              children:
+                - text: Generate
+        - group: Tag and Outline
+          children:
+            - table: Tag
+              set: { view: table-tag, table_orientation: rows }
+              children:
+                - group: Tag
+                  children:
+                    - text: Labels look like tags
+                - group: Use
+                  children:
+                    - text: Short keyed facts
+            - table: Outline
+              set: { view: table-outline, table_orientation: rows }
+              children:
+                - group: Outline
+                  children:
+                    - text: Framed cells
+                - group: Use
+                  children:
+                    - text: Forms and grids
+
+    - slide: Width
+      id: tables-width
+      children:
+        - table: Narrow
+          set: { table_orientation: rows, table_width: narrow }
+          children:
+            - group: Narrow
+              children:
+                - text: a third of the width
+        - table: Medium
+          set: { table_orientation: rows, table_width: medium }
+          children:
+            - group: Medium
+              children:
+                - text: about half of the width
+        - table: Readable
+          set: { table_orientation: rows, table_width: readable }
+          children:
+            - group: Readable
+              children:
+                - text: a line length that reads well
+
+    - slide: Width by content
+      id: tables-width-content
+      children:
+        - table: Fit
+          set: { table_orientation: rows, table_width: fit }
+          children:
+            - group: Fit
+              children:
+                - text: as wide as the content
+        - table: Automatic
+          set: { table_orientation: rows, table_width: auto }
+          children:
+            - group: Automatic
+              children:
+                - text: the template decides
+        - text: "The first table of this Chapter uses the full width."
+
+    - slide: Density, gap and columns
+      id: tables-density
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - table: Compact
+          set: { table_density: compact, table_gap: compact, table_columns: auto }
+          children:
+            - group: Setting
+              children:
+                - text: Density
+                - text: Gap
+                - text: Columns
+            - group: Value in this table
+              children:
+                - text: Compact
+                - text: Compact
+                - text: Automatic, by content
+        - table: Roomy
+          set: { table_density: normal, table_gap: large, table_columns: equal }
+          children:
+            - group: Setting
+              children:
+                - text: Density
+                - text: Gap
+                - text: Columns
+            - group: Value in this table
+              children:
+                - text: Normal
+                - text: Large
+                - text: Equal widths
+
+    - slide: Merged rows and columns
+      id: tables-merge
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - table: Merged rows
+          set: { table_merge_rows: true, table_gap: normal }
+          children:
+            - group: Morning
+              children:
+                - text: Welcome
+                - text: Layouts
+                - text: Tables
+            - group: Afternoon
+              children:
+                - text: Media
+                - text: Animation
+                - text: Questions
+        - table: Merged columns
+          set: { table_merge_columns: true, table_label_width: normal }
+          children:
+            - group: Plugin
+              children:
+                - text: Setup
+                - text: Ribbons
+                - text: Start values
+            - group: App
+              children:
+                - text: Generate
+                - text: Preview
+                - text: Present
+
+    - slide: Pictures in a table
+      id: tables-images
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - table: Pictures below the columns
+          set: { table_orientation: columns, table_image_position: bottom, view: table-card }
+          children:
+            - group: Portrait
+              children:
+                - text: A picture below its column.
+                - image: images/portrait.png
+                  alt: A portrait picture with a yellow circle
+            - group: Mark
+              children:
+                - text: The text stays in its row.
+                - image: images/mark.png
+                  alt: A round mark in teal and white
+        - table: Pictures beside the rows
+          set: { table_orientation: rows, table_image_position: right, table_image_column_width: 6em }
+          children:
+            - group: Wide
+              children:
+                - text: A column of its own, 6em wide.
+                - image: images/wide.png
+                  alt: A wide coloured strip
+            - group: Lectern
+              children:
+                - text: One picture per row.
+                - image: images/lectern.png
+                  alt: A lectern with open notes
+
+    - slide: Pictures at the heading
+      id: tables-images-title
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - table: Before the title
+          set: { table_image_position: before-title, view: table-card }
+          children:
+            - group: Lectern
+              children:
+                - image: images/lectern.png
+                  alt: A lectern with open notes
+                - text: The picture stands above the heading.
+        - table: After the title
+          set: { table_image_position: after-title, view: table-card }
+          children:
+            - group: Mark
+              children:
+                - image: images/mark.png
+                  alt: A round mark in teal and white
+                - text: The picture follows the heading.
+        - table: In the cells
+          set: { table_image_position: none, view: table-card }
+          children:
+            - group: Wide
+              children:
+                - text: The picture stays where the outline has it.
+                - image: images/wide.png
+                  alt: A wide coloured strip
+
+    - slide: Labels and bullets
+      id: tables-labels
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - table: Soft labels
+          set: { table_orientation: rows, table_soft_labels: true, table_default_bullets: false }
+          children:
+            - group: Soft labels
+              children:
+                - text: The row labels are printed lighter.
+            - group: Bullets
+              children:
+                - text: Cells with several blocks
+                - text: have no list markers here.
+        - table: Strong labels
+          set: { table_orientation: rows, table_soft_labels: false, table_default_bullets: true }
+          children:
+            - group: Strong labels
+              children:
+                - text: The row labels keep their weight.
+            - group: Bullets
+              children:
+                - text: Cells with several blocks
+                - text: use the normal list markers.
+
+    - slide: A table in one output only
+      id: tables-outputs
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - table: Table on the Slide
+          set: { table_outputs: presentation, table_orientation: rows }
+          children:
+            - group: Slide
+              children:
+                - text: A table
+            - group: PDF
+              children:
+                - text: Plain text
+        - table: Table in the PDF
+          set: { table_outputs: document, table_orientation: rows }
+          children:
+            - group: Slide
+              children:
+                - text: Plain text
+            - group: PDF
+              children:
+                - text: A table
+        - table: Table in both
+          set: { table_outputs: both, table_orientation: rows }
+          children:
+            - group: Slide
+              children:
+                - text: A table
+            - group: PDF
+              children:
+                - text: A table
+
+    - slide: Markdown tables
+      id: tables-markdown
+      children:
+        - text: "A block that contains a Markdown table needs no type. Inside a Slide it still gets a **Table** tab with a caption."
+        - text: |-
+            | Key | Action |
+            | --- | --- |
+            | Ctrl+Enter | Generate |
+            | Ctrl+P | Preview |
+            | Ctrl+Shift+P | Present |
+          id: tables-shortcuts
+          set: { figure_caption: Shortcuts of the Logseq Lecturer app., figure_label: tab-shortcuts, figure_reference: the shortcut table }

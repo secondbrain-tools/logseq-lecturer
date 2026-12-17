@@ -1,0 +1,56 @@
+Table opened: edit
+Table HTML: TimeoutError: locator.innerHTML: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#context-table > .lp-outline-controls')[22m
+
+Fixture report: lock type / Group.
+[2026-11-20T09:51:38.358Z] Prepare choice provenance: Block type / Table.
+[2026-11-20T09:51:38.370Z] Prepare choice provenance: Block type / Contents.
+[2026-11-20T09:51:38.383Z] Prepare choice provenance: Block type / Bibliography.
+[2026-11-20T09:51:38.403Z] Prepare choice provenance: Block type / Slide background.
+[2026-11-20T09:51:38.417Z] Prepare choice provenance: Block type / Block background.
+[2026-11-20T09:51:38.436Z] Stored choices verified: Block type: 13/13 (origin + choice links).
+[2026-11-20T09:51:38.448Z] Configure native default: Structure
+[2026-11-20T09:51:38.462Z] Verify stored schema: reread tag-property, parent and choice relationships
+[2026-11-20T09:51:38.474Z] Verified #lp.Node: 0/0 direct tag properties.
+[2026-11-20T09:51:38.484Z] Verified #lp.Structure: 0/0 direct tag properties.
+[2026-11-20T09:51:38.493Z] Verified #lp.Publication: 43/43 direct tag properties.
+[2026-11-20T09:51:38.503Z] Verified #lp.PublicationGroup: 1/1 direct tag properties.
+[2026-11-20T09:51:38.513Z] Verified #lp.Chapter: 16/16 direct tag properties.
+[2026-11-20T09:51:38.523Z] Verified #lp.Slide: 102/102 direct tag properties.
+[2026-11-20T09:51:38.539Z] Verified #lp.Block: 93/93 direct tag properties.
+[2026-11-20T09:51:38.551Z] Verified #lp.Block.Callout: 1/1 direct tag properties.
+[2026-11-20T09:51:38.562Z] Verified #lp.Block.Question: 0/0 direct tag properties.
+[2026-11-20T09:51:38.572Z] Verified #lp.Block.Exercise: 0/0 direct tag properties.
+[2026-11-20T09:51:38.582Z] Verified #lp.Block.Quote: 1/1 direct tag properties.
+[2026-11-20T09:51:38.592Z] Verified #lp.Block.OutputNote: 1/1 direct tag properties.
+[2026-11-20T09:51:38.603Z] Verified #lp.Block.BrowserPane: 5/5 direct tag properties.
+[2026-11-20T09:51:38.613Z] Verified #lp.Configuration: 0/0 direct tag properties.
+[2026-11-20T09:51:38.623Z] Verified #lp.DesignProfile: 48/48 direct tag properties.
+[2026-11-20T09:51:38.633Z] Verified #lp.Block.Group: 4/4 direct tag properties.
+[2026-11-20T09:51:38.643Z] Verified #lp.Block.Table: 14/14 direct tag properties.
+[2026-11-20T09:51:38.661Z] Verified #lp.Block.Contents: 7/7 direct tag properties.
+[2026-11-20T09:51:38.671Z] Verified #lp.Block.Bibliography: 1/1 direct tag properties.
+[2026-11-20T09:51:38.682Z] Verified #lp.Slide.Background: 5/5 direct tag properties.
+[2026-11-20T09:51:38.693Z] Verified #lp.Block.Background: 5/5 direct tag properties.
+[2026-11-20T09:51:38.703Z] Verified #lp.Source: 17/17 direct tag properties.
+[2026-11-20T09:51:38.713Z] Verified #lp.Source.Contributor: 4/4 direct tag properties.
+[2026-11-20T09:51:38.727Z] Stored schema verification passed.
+tags: 23/23
+properties: 219/219
+choices: 407/407
+tagProperties: 368/368
+parents: 22/22
+[2026-11-20T09:51:38.736Z] Installation complete. Stored tag-property assignments were verified. Existing content and custom labels were preserved.
+[2026-11-20T09:51:38.747Z] Native empty Publisher fields are configured to stay hidden. Reload Logseq to refresh its native property display.
+Browser errors: []
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 30000ms exceeded.
+    at /home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/slide-context-ui-smoke.mjs:97:13 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

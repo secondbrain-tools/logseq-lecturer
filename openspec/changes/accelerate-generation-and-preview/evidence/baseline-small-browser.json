@@ -1,0 +1,260 @@
+{
+  "variant": "small",
+  "cold": {
+    "count": 5,
+    "errors": 0,
+    "median": 2302,
+    "p90": 2492
+  },
+  "coldPaint": {
+    "count": 5,
+    "errors": 0,
+    "median": 2304,
+    "p90": 2492
+  },
+  "coldOpen": {
+    "count": 5,
+    "errors": 0,
+    "median": 94,
+    "p90": 107
+  },
+  "warmReady": {
+    "count": 20,
+    "errors": 0,
+    "median": 2434,
+    "p90": 2554
+  },
+  "warmPaint": {
+    "count": 20,
+    "errors": 0,
+    "median": 2435,
+    "p90": 2555
+  },
+  "warmOpen": {
+    "count": 20,
+    "errors": 0,
+    "median": 85,
+    "p90": 101
+  },
+  "editCommitToReload": {
+    "count": 5,
+    "errors": 0,
+    "median": 2676,
+    "p90": 4196
+  },
+  "editDriverAck": {
+    "count": 5,
+    "errors": 0,
+    "median": 1.6232632000028389,
+    "p90": 1.6449082019971684
+  },
+  "raw": {
+    "variant": "small",
+    "cold": [
+      {
+        "open": 94,
+        "availability": 214.69999999552965,
+        "ready": 2302,
+        "revealPaint": 2304,
+        "total": 2304
+      },
+      {
+        "open": 96,
+        "availability": 326.6000000014901,
+        "ready": 1966,
+        "revealPaint": 1966,
+        "total": 1966
+      },
+      {
+        "open": 90,
+        "availability": 273.6000000014901,
+        "ready": 1772,
+        "revealPaint": 1773,
+        "total": 1773
+      },
+      {
+        "open": 92,
+        "availability": 309.6000000014901,
+        "ready": 2492,
+        "revealPaint": 2492,
+        "total": 2492
+      },
+      {
+        "open": 107,
+        "availability": 283.79999999701977,
+        "ready": 2325,
+        "revealPaint": 2327,
+        "total": 2327
+      }
+    ],
+    "warm": [
+      {
+        "open": 92,
+        "availability": 295.6000000014901,
+        "ready": 2268,
+        "revealPaint": 2268,
+        "total": 2268
+      },
+      {
+        "open": 101,
+        "availability": 312.40000000596046,
+        "ready": 2482,
+        "revealPaint": 2482,
+        "total": 2482
+      },
+      {
+        "open": 57,
+        "availability": 243.60000000149012,
+        "ready": 2434,
+        "revealPaint": 2435,
+        "total": 2435
+      },
+      {
+        "open": 88,
+        "availability": 317.70000000298023,
+        "ready": 2476,
+        "revealPaint": 2476,
+        "total": 2476
+      },
+      {
+        "open": 81,
+        "availability": 330.70000000298023,
+        "ready": 2477,
+        "revealPaint": 2477,
+        "total": 2477
+      },
+      {
+        "open": 69,
+        "availability": 222.60000000149012,
+        "ready": 2335,
+        "revealPaint": 2335,
+        "total": 2335
+      },
+      {
+        "open": 85,
+        "availability": 348.79999999701977,
+        "ready": 2480,
+        "revealPaint": 2480,
+        "total": 2480
+      },
+      {
+        "open": 98,
+        "availability": 299.29999999701977,
+        "ready": 2544,
+        "revealPaint": 2544,
+        "total": 2544
+      },
+      {
+        "open": 63,
+        "availability": 176.80000000447035,
+        "ready": 2040,
+        "revealPaint": 2040,
+        "total": 2040
+      },
+      {
+        "open": 102,
+        "availability": 321.3999999985099,
+        "ready": 2472,
+        "revealPaint": 2472,
+        "total": 2472
+      },
+      {
+        "open": 81,
+        "availability": 320.19999999552965,
+        "ready": 2178,
+        "revealPaint": 2178,
+        "total": 2178
+      },
+      {
+        "open": 69,
+        "availability": 264.30000000447035,
+        "ready": 2273,
+        "revealPaint": 2273,
+        "total": 2273
+      },
+      {
+        "open": 89,
+        "availability": 213.5,
+        "ready": 2414,
+        "revealPaint": 2415,
+        "total": 2415
+      },
+      {
+        "open": 91,
+        "availability": 328.1000000014901,
+        "ready": 2547,
+        "revealPaint": 2547,
+        "total": 2547
+      },
+      {
+        "open": 88,
+        "availability": 342.3999999985099,
+        "ready": 1988,
+        "revealPaint": 1988,
+        "total": 1988
+      },
+      {
+        "open": 29,
+        "availability": 86.10000000149012,
+        "ready": 1619,
+        "revealPaint": 1619,
+        "total": 1619
+      },
+      {
+        "open": 58,
+        "availability": 242.29999999701977,
+        "ready": 2554,
+        "revealPaint": 2555,
+        "total": 2555
+      },
+      {
+        "open": 68,
+        "availability": 302.6000000014901,
+        "ready": 2597,
+        "revealPaint": 2597,
+        "total": 2597
+      },
+      {
+        "open": 89,
+        "availability": 328.3999999985099,
+        "ready": 2358,
+        "revealPaint": 2358,
+        "total": 2358
+      },
+      {
+        "open": 83,
+        "availability": 272.3999999985099,
+        "ready": 2144,
+        "revealPaint": 2144,
+        "total": 2144
+      }
+    ],
+    "edits": [
+      {
+        "commitToReload": 2404,
+        "driverAckSeconds": 1.3561588250013301,
+        "total": 2404
+      },
+      {
+        "commitToReload": 2530,
+        "driverAckSeconds": 1.6232632000028389,
+        "total": 2530
+      },
+      {
+        "commitToReload": 2711,
+        "driverAckSeconds": 1.6449082019971684,
+        "total": 2711
+      },
+      {
+        "commitToReload": 2676,
+        "driverAckSeconds": 1.5162921360024484,
+        "total": 2676
+      },
+      {
+        "commitToReload": 4196,
+        "driverAckSeconds": 1.6236252800008515,
+        "total": 4196
+      }
+    ]
+  }
+}

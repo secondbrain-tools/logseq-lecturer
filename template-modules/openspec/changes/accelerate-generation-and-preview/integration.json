@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "change": "accelerate-generation-and-preview",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "87c42479decf02c7821cb3f228411a30f48436807b36a01f2404f3cf95bb4c30"
+    },
+    {
+      "path": "architectural-decisions/ADR-suite-008.md",
+      "sha256": "fd24ae9c5f3a1050c3c8487dd879f80e7105fba5fd11ad7765a98916818f57d2"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "57a47a6ba0b8fb1c04cf257e9beab6fabebe28530b887bd9b50ff59e9afb786b"
+    },
+    {
+      "path": "design.md",
+      "sha256": "897f3bea4e1583f6ad759a7284cdf8fa5d8c39f9209e6fdc6ff5f5b8ac683534"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "6da8a60bb8755b759a237cf6534719f2b1a22ea219949a54b6f73d5c97feca83"
+    },
+    {
+      "path": "evidence/baseline-combined-python.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/baseline-combined-python.json",
+      "sha256": "1af22c545313a98572f08cb33df96597c8b2c6641bb0e437538e81c2e2e28e3b"
+    },
+    {
+      "path": "evidence/baseline-heavy-browser.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/baseline-heavy-browser.json",
+      "sha256": "7111a21f497c3ce3685b570467c88abb5af430273433a98e7982ba3bcb747e0e"
+    },
+    {
+      "path": "evidence/baseline-heavy-python.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/baseline-heavy-python.json",
+      "sha256": "1fef1d0286e31cf030574a83bbadfe24ffb8d1494f3274699d76ac88fe563834"
+    },
+    {
+      "path": "evidence/baseline-small-browser.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/baseline-small-browser.json",
+      "sha256": "58effbab2cc8687525628020aecff9fb88abf79cd4712da7d7931a52cdd34f7d"
+    },
+    {
+      "path": "evidence/baseline-small-python.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/baseline-small-python.json",
+      "sha256": "df620dbae561afcf5c17794d7e0d8ab6b833d38e34a52b935f84ad4175d944c0"
+    },
+    {
+      "path": "evidence/protected-snapshot-9487cbf.txt",
+      "sha256": "18ef1ecc77de192920295b4f0e0c664286bce016f5bfa01387ed947dabeb318e"
+    },
+    {
+      "path": "evidence/small-preview-archive-check-2026-12-02.json",
+      "sha256": "acea8c8aba68ab767146bfaffb0838a730fa7a736a1c52c96e18778fb50c90ad"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "33d5627399a51619c61760c5e9f8fbd8e1d753d826955c02d1115dc8b01c08ae"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "51ceeaadedbfc3758f4c96443d0283e4c8d330a781f3b341407d85566e5e9b10"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "f871494df118477aa3c925d4fdda5fbafe71d288275e87db79890b6aeafea031"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "568849af99730901647a9a0fc7fb876c08bdaa0472f0f47cc4bace01ff931397"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "fa067a243eb73797fd05d8705cc3239b4cc60624ffa2a87c831dae1c6b65468f"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "Complete the mandatory latency and installed-host qualification before merging the reviewed requirement delta.",
+    "files": [
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": null
+      }
+    ]
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "Publish the reviewed preview definition, implementation mapping, lifecycle references and preview decision after qualification.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "domain-model-changes.md",
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": null
+      },
+      {
+        "action": "publish",
+        "source": "design.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": null
+      },
+      {
+        "action": "publish",
+        "source": "design.md",
+        "target": "apps/publisher/contracts/drafts/artifact-lifecycle-contract.json",
+        "sha256": null
+      },
+      {
+        "action": "publish",
+        "source": "architectural-decisions/ADR-suite-008.md",
+        "target": "openspec/specs/suite-foundation/architecture/ADR-suite-008.md",
+        "sha256": null
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Reconcile handbook navigation, contract ownership and configuration references against the qualified implementation.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": null
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": null
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": null
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": null
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-008.md",
+        "sha256": null
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": null
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": null
+      },
+      {
+        "path": "apps/publisher/README.md",
+        "sha256": null
+      },
+      {
+        "path": "apps/publisher/docs/native-config.example.yaml",
+        "sha256": null
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/spec.md",
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md"
+    ]
+  }
+}

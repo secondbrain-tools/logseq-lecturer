@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "change": "resolve-main-window-critique",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "f34db638925afdc7b5608a268585d3609c3a05c2b4fe840e3737493f769dfd70"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "ad4a34d104e3b99d43b01ac1a32d3ab8288cc2789e1f7669c6ff2b98ca2db359"
+    },
+    {
+      "path": "design.md",
+      "sha256": "2035f70918c09f57a06946e878dd6ef537b702258c1dabbb971ff51492990dcf"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "f7ece48701bd5bd1dae19eeb5e429e9549e6bbfc2906c834f871a41ca2aead3a"
+    },
+    {
+      "path": "evidence/impeccable-critique-2026-12-10-second.md",
+      "sha256": "ca4ad10806d6ba4186e252eaa916300a4ed1dee3f0dd19830ae6c0facb52002d"
+    },
+    {
+      "path": "evidence/impeccable-critique-2026-12-10-third.md",
+      "sha256": "3efba6d6728c6414217d948f7f0f1234543127019ce6ed739c5cdda2fd5f8e12"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "d8c880aef8fd6ea8718e5e523ec095cac057527aa960be5b7cc3aaf728200459"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "b04fc48112fe49df36487f83409e908e4c5d4750cec4962570481b8681c4a40d"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "f03cf0d90e143617af856ec39c19b321587e8f38e9e5faab9f10bc2d0c9ec0f7"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "c52129c8627141b0d57e719851962acd793178251e34ef9599cbfe851b56fbba"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "689102bddd80ff9d9f30b6f761add50b2ad7c0dd29dc1e4e4f8194451cab07e0"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "5eb3d515201311f3a5e7148f0ee4a32cff4322110d0c1eec192cf5b5523dcbfb"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/suite-distribution/spec.md",
+        "target": "openspec/specs/suite-distribution/spec.md",
+        "sha256": "3dfc57bc6b799b5c86a7600b710b02f6ac8591579354618732ec2ccd735f9ae7"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The change has no separate protected companion publication in the approved mapping.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "not-needed",
+    "reason": "The approved mapping requires no additional maintained consumer edit beyond requirement integration.",
+    "files": [],
+    "references": []
+  }
+}

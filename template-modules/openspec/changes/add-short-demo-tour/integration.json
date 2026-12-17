@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "change": "add-short-demo-tour",
+  "evidence": "verification.md",
+  "inputs": [],
+  "requirements": {
+    "status": "pending",
+    "reason": "Reconcile the short tour with the pending demo-graph capability and its original membership scenario at authorized integration.",
+    "files": []
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The example reuses the existing contract, model and decisions without new definitions.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Review the combined Publication inventory and mapped documentation after the requirement merge.",
+    "files": [],
+    "references": []
+  }
+}

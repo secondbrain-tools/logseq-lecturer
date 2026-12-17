@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "change": "migrate-local-template-designs",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "c5df28ec27a82f6ee37b92038053926c77c8b4ce646b9209e3e74db71d7fcf58"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "0c1736fa0d9ec6cebc132c7793cec2bd965c0d463c6103add698a260e28d577c"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "96b6a45f4449222ae4b592abcaf5f0159433f3b0a213501cac58bc7803b9ad1c"
+    },
+    {
+      "path": "design.md",
+      "sha256": "5601de56f3248ea29ad13310cad223b3a1ad976951dcefa22b01721a82389c1b"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "6083479bfb1691054a388dab11b37ebf60ef1609124f334bbf2fa1e8e4cf601b"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "7976ca92070504c560ecc3341f82d0abc7cf8d9e749c971007084a2aa8f11947"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "09f8cefa83afc3624144515f9dbda91424f3ce658fe9c0c256ce4b6a8947c4f9"
+    },
+    {
+      "path": "specs/neutral-default-theme/spec.md",
+      "sha256": "2fa4216e15fdb556adfccb06bf75ca92c51dfaecdbf92cf46b27e9d3c2e94fc5"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "39100a410e33142b22de2ef0bb204a28b5f376e4149f1c1324cf5347d76112c0"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "bbbad5149beab187cbb2f5d25217d1184e7eef708585749f9eb2d24bfb6fe9f1"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed the merged requirements against the current baseline and retained the change evidence.",
+    "files": [
+      {
+        "source": "specs/neutral-default-theme/spec.md",
+        "target": "openspec/specs/neutral-default-theme/spec.md",
+        "sha256": "c0a146d5d081fd8b01c7a79c5032e414aaad04c87b6061b27f5f25e032543efa"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Integrated the local catalog and target-specific selection bindings.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "bbd057993441dfed9dfc33293dab99b2df78bedacefbc86f906c2a6977486d68"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the retired IDs, App Preset definition, rendered glossary and desktop procedure against the fixture and real-app results.",
+    "files": [
+      {
+        "path": "openspec/specs/neutral-default-theme/spec.md",
+        "sha256": "c0a146d5d081fd8b01c7a79c5032e414aaad04c87b6061b27f5f25e032543efa"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "8497f18ae5d853a62e39a4b2232403ead96048afed4807bfad29264b6bcfafec"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "1b1ba4850b75e845824c7ada339eb6518913047350cfa5126f937827184ae580"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "0a755dd59344e832eafa91d165ed7b6bf918ab644e03f30ff020f6d05781d122"
+      },
+      {
+        "path": "apps/publisher/MODULAR_TEMPLATES.md",
+        "sha256": "bea3a16b40748f9445c68e5f158f2bb61d95168a49f6c6a0f272ce25a8b312ea"
+      },
+      {
+        "path": "user-doc/themes.md",
+        "sha256": "3609684cb5c96ad72f60968db05d2a2396c5c5298065676762fd2aa9992fde62"
+      }
+    ],
+    "references": [
+      "apps/publisher/app/ui/ui_calls.py",
+      "apps/publisher/app/gui.py",
+      "openspec/specs/interactive-app-components/spec.md"
+    ]
+  }
+}

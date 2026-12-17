@@ -1,0 +1,56 @@
+name: Suite CI
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+# No uv release lists the Xft-enabled python-build-standalone 20261208 builds yet
+# (ADR-suite-013). uv installs them from this hash-pinned list instead.
+env:
+  UV_PYTHON_DOWNLOADS_JSON_URL: ${{ github.workspace }}/scripts/uv-python-downloads.json
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check Slide reference impact
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/check-slide-reference-impact.py --base "$PR_BASE" --head "$PR_HEAD"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.8.4'
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils squashfs-tools python3-jsonschema
+      - run: npm run setup
+      - name: Review changed dependency inputs
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/license_inputs.py --base "$BASE"
+      - run: npm run check
+      - run: npm run migration:check
+      - run: npm test
+      - run: npx --no-install openspec validate --all --strict
+      - run: sh scripts/book.sh build
+      - run: python3 openspec/schemas/ddd+arc42+user-doc/helpers/docs-check.py
+      - run: npm run build
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm ci --prefix website --ignore-scripts
+      - run: npm run website:check
+      - run: npm run test:ribbon --workspace logseq-plugin-lecturer
+      # Builds and checks the AppImage without storing it; only the release workflow uploads packages.
+      - run: npm run build:appimage
+      - run: python3 scripts/license_inputs.py --products

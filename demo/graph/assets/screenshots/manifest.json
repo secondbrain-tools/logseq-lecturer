@@ -1,0 +1,272 @@
+{
+  "screenshots": [
+    {
+      "file": "app-artifacts.png",
+      "scene": "The Artifacts tab with the generated tour",
+      "surface": "app",
+      "productVersion": "0.10.0",
+      "sha256": "431c56a62c4d4841f267d0b2b2e4fbcaee9b6c034cf2f135840e86864ce924b9"
+    },
+    {
+      "file": "app-http-api-help.png",
+      "scene": "The help window Set up the Logseq HTTP API",
+      "surface": "app",
+      "productVersion": "0.10.0",
+      "sha256": "7fdda31deef094b15c3a73f98b2b87752e66dc4afa006e8c159b1b3798f0bde7"
+    },
+    {
+      "file": "app-problems.png",
+      "scene": "The Problems tab after a generation of the tour",
+      "surface": "app",
+      "productVersion": "0.10.0",
+      "sha256": "9fcff567e0fbeb89e22998261d6e3779d94f7f45a247617d5c9f79f79f0f50c3"
+    },
+    {
+      "file": "app-publish-dark.png",
+      "scene": "The Publish tab in the dark colour scheme",
+      "surface": "app",
+      "productVersion": "0.10.0",
+      "sha256": "3255483e90a549cb39938d0f38daf1c79fcd932420b4f5611da956e6ebf43027"
+    },
+    {
+      "file": "app-publish-running.png",
+      "scene": "The Publish tab during a generation, with the progress",
+      "surface": "app",
+      "productVersion": "0.10.0",
+      "sha256": "4d30956474e39724e72986ae158dc9a95d1984dbcf39d3aee72c99149eb6c2ae"
+    },
+    {
+      "file": "app-publish.png",
+      "scene": "The Publish tab of the Lecturer app with the tour selected",
+      "surface": "app",
+      "productVersion": "0.10.0",
+      "sha256": "81be042e28bc03eb4c4d067fc6a36691b7a3c2ada534a0a86d9363e9d4c94308"
+    },
+    {
+      "file": "app-settings-appearance.png",
+      "scene": "Settings, page Appearance",
+      "surface": "app",
+      "productVersion": "0.10.0",
+      "sha256": "4757b70fe94dc187fa3e2d514ef15a6ec4b729fd1755adc832278ee1de36c6af"
+    },
+    {
+      "file": "app-settings-connection.png",
+      "scene": "Settings, page Connection",
+      "surface": "app",
+      "productVersion": "0.10.0",
+      "sha256": "243a295c5b820f2b16c6f2425e331eaf97814bfaae3cb97309a27375a2ec1b4c"
+    },
+    {
+      "file": "dice-native.png",
+      "scene": "The first question in Logseq with Lecturer inline controls turned off",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "0a4ca9afc981470935294973a3d243ca6e82733b64fac631abc27b89da87f077"
+    },
+    {
+      "file": "dice-outline.png",
+      "scene": "The first question and its child blocks in the Two dice Chapter",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "1a3bcce3590a8651f40f1462de1030a301889a19915ffebbf2156f4624131c42"
+    },
+    {
+      "file": "dice-slide.png",
+      "scene": "The complete histogram Slide in the short tour after 100 rolls",
+      "surface": "presentation",
+      "productVersion": "0.10.0",
+      "sha256": "471fc3d88480641bbfd45a3bf0e93b389832ee3973d7b34943a9ca4e21e8de63"
+    },
+    {
+      "file": "dice-source.png",
+      "scene": "The histogram App Component with printable children and Presentation prompts",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "665042d280923daf7abe6cc46c1cacd74bc4635582e861441af8a2a1085a945f"
+    },
+    {
+      "file": "plugin-app-component.png",
+      "scene": "The App Component tab of an App Component block",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "4d95a8359bbe8a445dcad9ea78ffb51086ddf9fb2bee0c982e6478a379069bf9"
+    },
+    {
+      "file": "plugin-outline.png",
+      "scene": "The outline of the tour in Logseq, with type labels and set values",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "090cd7c301c3dce84f9276c9af25aeb303de108dda60682d533865859dc3c29d"
+    },
+    {
+      "file": "plugin-ribbon-animation.png",
+      "scene": "The Animation tab of a Slide ribbon",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "f9f09181bbafa31ab252b978be8428f539e4e3d267e5286cafe4969f531cea60"
+    },
+    {
+      "file": "plugin-ribbon-block-design.png",
+      "scene": "The Design tab of a Block ribbon, with a view and a tone",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "db36fc396f0f6b2ad101105bd104e26540c5b340d7f552ce561331ec043fd62b"
+    },
+    {
+      "file": "plugin-ribbon-block-layout.png",
+      "scene": "The Layout tab of a Group ribbon",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "d4ed8e290a60f97857190308730ba57c53b96c70c2119376c7e9b7868b66a71a"
+    },
+    {
+      "file": "plugin-ribbon-code.png",
+      "scene": "The Code tab of a code block",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "5e934e2a5ecc6492eec66ed709cc373c1e435954c306b31670b294bc122c868d"
+    },
+    {
+      "file": "plugin-ribbon-composition.png",
+      "scene": "The Composition tab of the Publication ribbon, with the Apps list",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "9726e6215a76743aacdad30b00ccc6c54ae146b5eac0c4809f7bf69b6a6ba4ae"
+    },
+    {
+      "file": "plugin-ribbon-image.png",
+      "scene": "The Image tab of a picture that is stored as an asset block",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "b3f9e89f6febbdbf24c7680487b65ffc2ce4dd454c8289d53e8a45ec7e3da930"
+    },
+    {
+      "file": "plugin-ribbon-profile-theme.png",
+      "scene": "The Theme tab of a Design profile",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "dda697324daf45200e923dc680633d97ee719b2e5e6b3531c0aa117752e27ecb"
+    },
+    {
+      "file": "plugin-ribbon-publication.png",
+      "scene": "The Publication tab of the Publication ribbon",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "8d3095a17917b673f658c9fa88eeb71c5fea9791f9c01fa5b443d6f7ed57dfee"
+    },
+    {
+      "file": "plugin-ribbon-slide-dark.png",
+      "scene": "The Slide tab of a Slide ribbon in the dark theme",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "414b6c93501525ba509f51a66dec5b9fbe2a006c89327f362be1e2b1028a2165"
+    },
+    {
+      "file": "plugin-ribbon-slide-design.png",
+      "scene": "The Design tab of a Slide ribbon",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "93954348cbdb630230883487c163f52983d79e3a3080c0a13c78c89f053b6bee"
+    },
+    {
+      "file": "plugin-ribbon-slide.png",
+      "scene": "The Slide tab of a Slide ribbon, with the layout options open",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "b3bfec488abc13ef53caec04ef274f5b033be552ef073397b4620f582af76d37"
+    },
+    {
+      "file": "plugin-ribbon-table.png",
+      "scene": "The Table tab of a Table block",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "cb2edc4ca73a320244a2e3d94e869f7d33bd2e00440e75fbe1b4a4a2021ce88c"
+    },
+    {
+      "file": "plugin-setup-installed.png",
+      "scene": "Setup after the installation, with the status Up to date",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "56dc0c59b4c4ce372500f93928e52c71fa73c96856d10e45587d0fd4010dac9f"
+    },
+    {
+      "file": "plugin-setup-progress.png",
+      "scene": "Setup during the installation, with the progress",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "a9f0975f0c358c5fdf08414fb9672c707b5069d3a43c2eef6f1590b61e200ca7"
+    },
+    {
+      "file": "plugin-setup-review.png",
+      "scene": "The review of an installation in Setup, before Install now",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "81357b5556710820472c2017371e9b1c7fa600a00dc947c50b34309fc30653a6"
+    },
+    {
+      "file": "plugin-start-values.png",
+      "scene": "The Start values tab of the Lecturer panel",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "558a2d7653ea4608f2b327730303ce2318ed30ef655522ae0b15eb759fdb41f1"
+    },
+    {
+      "file": "plugin-toolbar.png",
+      "scene": "The Logseq toolbar with the Lecturer button",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "7f41e5637f40b2ef8b9dde7e8b0392b5f0dd5ffd1f04c657132b2dbc31fd9ff3"
+    },
+    {
+      "file": "plugin-type-chooser.png",
+      "scene": "The panel that Lecturer: type and properties opens for a block",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "ce6f8542d72c959a45e54f0565f1804901f8e8848da4016eeebaba64286390d7"
+    },
+    {
+      "file": "preview-experiment.png",
+      "scene": "The histogram of the demonstration App after 300 samples",
+      "surface": "presentation",
+      "productVersion": "0.10.0",
+      "sha256": "16d02b7ba00fd21cc0576287c9a121226be9ff35a15b03ac8116effa7d69fb25"
+    },
+    {
+      "file": "preview-slide.png",
+      "scene": "A Slide of the tour with the layout Columns",
+      "surface": "presentation",
+      "productVersion": "0.10.0",
+      "sha256": "06f1fc072aa6824adab4390cc8fad313ca8c1002c6e6c65909c62950dbe701c7"
+    },
+    {
+      "file": "preview-title.png",
+      "scene": "The title Slide of the tour",
+      "surface": "presentation",
+      "productVersion": "0.10.0",
+      "sha256": "6c9771ca75d44262e36b97930b8e91abc79551d047628a66e7e924f652361d38"
+    }
+  ]
+}

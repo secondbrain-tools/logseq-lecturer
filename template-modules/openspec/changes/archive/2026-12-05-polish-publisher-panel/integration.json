@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "change": "polish-publisher-panel",
+ "evidence": "verification.md",
+ "inputs": [
+  {
+   "path": "architectural-decisions.md",
+   "sha256": "1efc184ab024b09d9ef06d9f7c4ea36874572cca1d77734093098d2d9ec440a3"
+  },
+  {
+   "path": "design.md",
+   "sha256": "a31288ac8162e80bc4d6c383127e1c7b0e3bc3f7cf2f32e5b1bc9edbf943fb56"
+  },
+  {
+   "path": "domain-model-changes.md",
+   "sha256": "9c94643b8cb707a6fbe4b9d77921c7acf0df30745fc5b5aa9ed948e502f40bf0"
+  },
+  {
+   "path": "impact.md",
+   "sha256": "ca58faf8805c63a2ca7bd4eda7ef49579f320b77136c4ae4f7b2f47ea9e6c237"
+  },
+  {
+   "path": "proposal.md",
+   "sha256": "f4833db3e863e0ffa06fa825bf833e3db691be17cdce95bb1adecc17900898e4"
+  },
+  {
+   "path": "specs/authoring-setup/spec.md",
+   "sha256": "b690a3a5752365d64615943dad0b61416048545a16f36338c68d3faec4f44ecb"
+  },
+  {
+   "path": "tasks.md",
+   "sha256": "3ae551c9f4369f4ced4d624a0c85eb9965b87b4be9220cc09ebe5c7f57663701"
+  },
+  {
+   "path": "verification.md",
+   "sha256": "a53eb35da330dc05e2f9d389bd9ff5c0bae8a26c7f8e5b3a66b7f12221db57f2"
+  }
+ ],
+ "requirements": {
+  "status": "complete",
+  "reason": "Three added requirements merged unchanged into the authoring-setup main spec.",
+  "files": [
+   {
+    "source": "specs/authoring-setup/spec.md",
+    "target": "openspec/specs/authoring-setup/spec.md",
+    "sha256": "b40ab99fa329d5c53178a5b4e8bf6035f52043befade691a57f456d700d6c3c8"
+   }
+  ]
+ },
+ "companions": {
+  "status": "not-needed",
+  "reason": "No domain model, ADR, contract, configuration key or glossary definition changes; domain-model-changes.md and architectural-decisions.md record no change.",
+  "files": []
+ },
+ "reconciliation": {
+  "status": "not-needed",
+  "reason": "Reviewed: authoring-setup is already registered in the catalog, the implementation map remains accurate, and user-doc/README.md was delivered during Apply; no dependent reference changes.",
+  "files": [],
+  "references": []
+ }
+}

@@ -1,0 +1,175 @@
+/** topic-showcase-table
+ *
+ * Usage:
+ * <table class="topic-showcase-table is-column-table">
+ * <table class="topic-showcase-table is-col-table">
+ * <table class="topic-showcase-table is-row-table">
+ * <table class="topic-showcase-table is-column-table equal-columns">
+ */
+
+/* Base */
+
+slide-deck .reveal table.topic-showcase-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 2.2rem auto);
+
+    color: var(--suite-text);
+
+    --topic-column-gap: 1rem;
+
+    --topic-th-padding: 0.85rem 1rem;
+    --topic-th-font-size: 1em;
+    --topic-th-weight: 750;
+
+    --topic-td-padding: 1rem 1.1rem;
+
+    --topic-showcase-radius: 14px;
+    --topic-showcase-shadow: 0 6px 18px color-mix(in srgb, var(--suite-text) 6%, var(--suite-background));
+    /* Image variants cast one shadow from the whole card silhouette.
+       Set to none to disable, or customize the drop-shadow here. */
+    --topic-showcase-card-filter: drop-shadow(0 6px 18px color-mix(in srgb, var(--suite-text) 6%, var(--suite-background)));
+}
+
+slide-deck .reveal table.topic-showcase-table th,
+slide-deck .reveal table.topic-showcase-table td {
+    border: none;
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Header */
+
+slide-deck .reveal table.topic-showcase-table th {
+    padding: var(--topic-th-padding);
+
+    color: var(--suite-on-accent);
+    background: var(--suite-accent);
+
+    font-size: var(--topic-th-font-size);
+    font-weight: var(--topic-th-weight);
+    line-height: 1.25;
+
+    border-radius: var(--topic-showcase-radius) var(--topic-showcase-radius) 0 0;
+}
+
+/* Body */
+
+slide-deck .reveal table.topic-showcase-table td {
+    padding: var(--topic-td-padding);
+
+    color: var(--suite-text);
+    background: var(--suite-background);
+
+    border-radius: 0 0 var(--topic-showcase-radius) var(--topic-showcase-radius);
+    box-shadow: var(--topic-showcase-shadow);
+}
+
+/* Opt-in image rows form one continuous card per column. The image row
+   can be above the header, below it, or at the end of the body.
+   A table-level drop-shadow follows the opaque header/body silhouettes,
+   including each column separately across the transparent column gaps.
+   Unlike per-cell box-shadows, it produces no internal shadow seams. */
+
+slide-deck .reveal table.topic-showcase-table.has-table-images {
+    background: transparent;
+    filter: var(--topic-showcase-card-filter);
+}
+
+slide-deck .reveal table.topic-showcase-table.has-table-images th,
+slide-deck .reveal table.topic-showcase-table.has-table-images td {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Only the actual final body row closes the card (including images-bottom).
+   In images-after-title, the image row is normally an intermediate row. */
+slide-deck .reveal table.topic-showcase-table.has-table-images > tbody > tr:last-child > td {
+    border-radius: 0 0 var(--topic-showcase-radius) var(--topic-showcase-radius);
+}
+
+slide-deck .reveal table.topic-showcase-table.has-table-images:not(.images-before-title) > thead > tr:first-child > th {
+    border-radius: var(--topic-showcase-radius) var(--topic-showcase-radius) 0 0;
+}
+
+slide-deck .reveal table.topic-showcase-table.has-table-images.images-before-title > thead > .table-image-row > td {
+    border-radius: var(--topic-showcase-radius) var(--topic-showcase-radius) 0 0;
+}
+
+/* Row-based interpretation */
+
+slide-deck .reveal table.topic-showcase-table.is-row-table {
+    --row-label-width: 34%;
+    --row-gap: 0.65rem;
+    --row-table-margin: 1.2rem auto;
+
+    --topic-th-padding: 0.85rem 1rem;
+    --topic-th-font-size: 0.92em;
+
+    --topic-td-padding: 0.85rem 1.1rem;
+}
+
+slide-deck .reveal table.topic-showcase-table.is-row-table th {
+    width: var(--row-label-width);
+
+    border-radius: var(--topic-showcase-radius) 0 0 var(--topic-showcase-radius);
+}
+
+slide-deck .reveal table.topic-showcase-table.is-row-table td {
+    border-radius: 0 var(--topic-showcase-radius) var(--topic-showcase-radius) 0;
+    box-shadow: var(--topic-showcase-shadow);
+}
+
+/* Compact variant */
+
+slide-deck .reveal table.topic-showcase-table.compact {
+    --topic-table-margin: 1.2rem auto;
+
+    --topic-th-padding: 0.65rem 0.9rem;
+    --topic-td-padding: 0.75rem 0.95rem;
+}
+
+slide-deck .reveal table.topic-showcase-table.is-row-table.compact {
+    --row-gap: 0.4rem;
+
+    --topic-th-padding: 0.65rem 0.85rem;
+    --topic-td-padding: 0.65rem 0.9rem;
+}
+
+/* Softer row variant */
+
+slide-deck .reveal table.topic-showcase-table.is-row-table.soft-labels th {
+    color: var(--suite-accent);
+    background: color-mix(in srgb, var(--suite-text) 6%, var(--suite-background));
+    border-left: 4px solid var(--suite-accent);
+}
+
+slide-deck .reveal table.topic-showcase-table.is-row-table.soft-labels td {
+    box-shadow:
+        inset 0 0 0 1px color-mix(in srgb, var(--suite-text) 6%, var(--suite-background)),
+        var(--topic-showcase-shadow);
+}
+
+/* Image columns form one continuous card per row, in any image position.
+   Keep only the vertical gap; the existing table filter shadows each row's
+   silhouette without internal cell shadows (including soft-labels). */
+slide-deck .reveal table.topic-showcase-table.is-row-table.has-table-images.has-table-image-column {
+    border-spacing: 0 var(--row-gap, 0.65rem);
+}
+
+/* Also overrides the column-image final-body-row rounding. Leave the soft
+   label's red border on th, even when an image cell comes before it. */
+slide-deck .reveal table.topic-showcase-table.is-row-table.has-table-images.has-table-image-column > tbody > tr > :is(th, td) {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+slide-deck .reveal table.topic-showcase-table.is-row-table.has-table-images.has-table-image-column > tbody > tr > :is(th, td):first-child {
+    border-top-left-radius: var(--topic-showcase-radius);
+    border-bottom-left-radius: var(--topic-showcase-radius);
+}
+
+slide-deck .reveal table.topic-showcase-table.is-row-table.has-table-images.has-table-image-column > tbody > tr > :is(th, td):last-child {
+    border-top-right-radius: var(--topic-showcase-radius);
+    border-bottom-right-radius: var(--topic-showcase-radius);
+}

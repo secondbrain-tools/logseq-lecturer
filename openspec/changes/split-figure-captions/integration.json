@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "change": "split-figure-captions",
+  "evidence": "verification.md",
+  "inputs": [],
+  "requirements": {
+    "status": "pending",
+    "reason": "Reconcile the authoring-ribbons and slide-context-formatting deltas under separate authorization.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "Publish the staged implementation map section in suite-foundation and reconcile the contract index.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Review the short tour, active naming changes, catalog, producer projections and destination checks before closure.",
+    "files": [],
+    "references": []
+  }
+}

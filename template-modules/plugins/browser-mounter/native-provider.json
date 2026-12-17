@@ -1,0 +1,5 @@
+{
+  "provider": "lecturer-native",
+  "feature": "browser-mounter",
+  "resources": "resources/runtime/native-session.js"
+}

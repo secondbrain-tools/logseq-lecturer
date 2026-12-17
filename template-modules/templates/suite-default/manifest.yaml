@@ -1,0 +1,170 @@
+id: suite-default
+type: template
+appearance-interface: suite-appearance-v1
+default-theme: default
+title-slide-styles: [plain, banner]
+slide-variants: [standard, inverse]
+fonts:
+  Source Sans Pro:
+  - template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.ttf
+  - template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.ttf
+  - template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.ttf
+  - template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.ttf
+  Source Sans 3:
+  - template/fonts/source-sans-3/SourceSans3-Regular.ttf
+  - template/fonts/source-sans-3/SourceSans3-It.ttf
+  - template/fonts/source-sans-3/SourceSans3-Bold.ttf
+  - template/fonts/source-sans-3/SourceSans3-BoldIt.ttf
+theme-tokens:
+  font-heading:
+    type: font
+    outputs: [presentation]
+    description: Family of Slide titles and headings. Body text's family is used when it is unset.
+  slide-text-size:
+    type: length
+    outputs: [presentation]
+    default: 36px
+    description: Size of body text on the 1600 x 900 slide canvas.
+  slide-inset:
+    type: length
+    outputs: [presentation]
+    default: 56px
+    description: Distance between the left and right edge of a Slide and its content.
+  accent-secondary:
+    type: color
+    outputs: [presentation]
+    description: Colour of marks that point at one thing. The accent is used when it is unset.
+  inverse-background:
+    type: color
+    outputs: [presentation]
+    description: Background of an inverse Slide. The Theme's text colour is used when it is unset.
+  inverse-text:
+    type: color
+    outputs: [presentation]
+    description: Text colour of an inverse Slide. The Theme's background colour is used when it is unset.
+  inverse-accent:
+    type: color
+    outputs: [presentation]
+    description: Accent of an inverse Slide. A mix of the accent and the inverse text colour is used when it is unset.
+  logo-title:
+    type: image
+    outputs: [presentation]
+    description: Logo of a Title Slide. The Theme's logo resource is used when it is unset.
+  logo-title-dark:
+    type: image
+    outputs: [presentation]
+    description: Logo of a dark Title Slide. The logo of a Title Slide is used when it is unset.
+  logo-corner:
+    type: image
+    outputs: [presentation]
+    description: Logo at the top right of every other Slide.
+  logo-corner-dark:
+    type: image
+    outputs: [presentation]
+    description: Logo at the top right of every other dark Slide. The other corner logo is used when it is unset.
+  logo-corner-height:
+    type: length
+    outputs: [presentation]
+    default: 40px
+    description: Height of the corner logo on the 1600 x 900 slide canvas.
+  document-font:
+    type: font
+    outputs: [document]
+    default: Source Sans 3
+    description: Family of the PDF's text. The field Theme font is used instead when it is set.
+  document-text-size:
+    type: length
+    outputs: [document]
+    default: 11pt
+    description: Size of the PDF's body text.
+  document-page-margin:
+    type: length
+    outputs: [document]
+    default: 25mm
+    description: Distance between the edges of a PDF page and its text.
+presentation-edge: true
+name: Suite Default
+aliases: []
+outputs:
+- presentation
+- document
+defaults:
+  plugins:
+  - revealjs
+  - browser-mounter
+  - laserpointer
+  - scalemenu
+  - rectdraw
+  - fragment-autoplay
+  - drawio-viewport
+  runtimes:
+  - code-server
+entrypoints:
+  presentation: presentation.html
+  document: presentation.typ
+include-paths:
+- presentation.html
+- presentation.typ
+- template/fonts/source-sans-3/OFL.txt
+- template/fonts/source-sans-3/SourceSans3-Bold.ttf
+- template/fonts/source-sans-3/SourceSans3-BoldIt.ttf
+- template/fonts/source-sans-3/SourceSans3-It.ttf
+- template/fonts/source-sans-3/SourceSans3-Regular.ttf
+- template/headings_lists.css
+- template/layout-spacing-system.css
+- template/layout.css
+- template/layout.js
+- template/native-adapter.css
+- template/reveal-theme/fonts/source-sans-pro/LICENSE
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.eot
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.ttf
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.woff
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.eot
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.ttf
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.woff
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.eot
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.ttf
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.woff
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.eot
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.ttf
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.woff
+- template/reveal-theme/fonts/source-sans-pro/source-sans-pro.css
+- template/reveal-theme/white.css
+- template/semantic-blocks.css
+- template/table-designs/table-bullets.css
+- template/table-designs/topic-band-table.css
+- template/table-designs/topic-card-table.css
+- template/table-designs/topic-lane-table.css
+- template/table-designs/topic-outline-table.css
+- template/table-designs/topic-panel-table.css
+- template/table-designs/topic-showcase-table.css
+- template/table-designs/topic-step-table.css
+- template/table-designs/topic-tag-table.css
+- template/tabler-icons/alert-octagon.svg
+- template/tabler-icons/pencil.svg
+- template/tabler-icons/key.svg
+- template/tabler-icons/book.svg
+- template/tabler-icons/flask.svg
+- template/tabler-icons/list-check.svg
+- template/tabler-icons/alert-circle.svg
+- template/tabler-icons/alert-triangle.svg
+- template/tabler-icons/bulb.svg
+- template/tabler-icons/circle-check.svg
+- template/tabler-icons/circle-x.svg
+- template/tabler-icons/circle.svg
+- template/tabler-icons/exclamation-circle.svg
+- template/tabler-icons/help-circle.svg
+- template/tabler-icons/info-circle.svg
+- template/tabler-icons/shield-exclamation.svg
+- template/tables.css
+- template/variables.css
+- template/theme.css
+- theme.typ
+- README.md
+authoring-defaults:
+  date_format: numeric
+  footer_left: '{date}'
+  footer_center: '{title}'
+  footer_right: '{slide} / {slides}'
+  repeat_chapter_heading: every
+  transition: slide

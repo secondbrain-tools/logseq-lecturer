@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "error": "Unchecked Apply task: - [ ] 4.2 Run the design's full suite, compatibility, architecture and configured-book checks. Verify projection output without regenerating protected or frozen content. If a contract delta is necessary, revise the impact/publication mapping and prepare exact change-local companions before expanding work. Resolve failures and review signals with evidence; preserve unrelated dirty work.",
+  "note": "Evidence/structure check only: semantic merge, scope completeness, actual test execution, link anchors/symbols, and authorization require recorded review and project-specific checks. No files are written and no commands are run."
+}

@@ -1,0 +1,21 @@
+{
+  "installedApplication": "/tmp/logseq-numbering-qualification.ffgQTzht/installed/lib/python3.13/site-packages/app/native_processor.py",
+  "numberedPDF": "9c423a529338d8e88bf4d11fef595f8aaf00f2376e565f5fe1c05ad610974ede",
+  "legacyPDF": "af66a5ecf8e5b5ff73080a100b7bf6ea33ffaa359413a5b69f051fb348a4add3",
+  "presentation": "d4a0295b7036ebc53129e85ab6f932cbd8e584a5ee46b8dee9b55a0a36366c74",
+  "strictHashVerification": true,
+  "numberedHeadingsAndTOC": [
+    "1 M9 First Chapter",
+    "1.1 M9 Text And Table",
+    "2 M9 Second Chapter",
+    "2.1 M9 Repeated Source"
+  ],
+  "presentationChapterNumbering": "Roman",
+  "legacyDocumentNumbering": "off",
+  "wheel": "logseq_publisher-0.9.0-py3-none-any.whl",
+  "wheelSha256": "4d4011701f9c802a14137ee521e89a62333200de06bc118b321d248e9cd728b1",
+  "checkedPDFLinks": {
+    "numberedPDF": 4,
+    "legacyPDF": 4
+  }
+}

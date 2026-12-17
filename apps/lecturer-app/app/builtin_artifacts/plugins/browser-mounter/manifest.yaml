@@ -1,0 +1,19 @@
+id: browser-mounter
+type: plugin
+# `output-root` deliberately lives under `libs/…` (matching slot-mounter), NOT
+# `plugin/…`. The publishing layer treats `plugin/…` and `lib/plugin/…` as a
+# marker for "this is a Reveal.js plugin — register it on <slide-deck plugins>"
+# (`app/template_architecture/rendering.py:_is_reveal_plugin_manifest`).
+# Browser-mounter is a standalone ES module, not a Reveal plugin, so it must
+# stay outside that bucket.
+output-root: libs/browser-mounter
+name: Browser Mounter
+inject:
+  # `_html_tag_for_asset` wraps `.css` and `.js` here as `<link rel="stylesheet">`
+  # and `<script type="module" src="…">` respectively, so loading the plugin is
+  # fully automatic on every page that pulls in this artifact.
+  html-head:
+    - browser-mounter.css
+    - browser-mounter.js
+
+include-paths: [native-provider.json]

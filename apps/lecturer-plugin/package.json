@@ -1,0 +1,33 @@
+{
+  "name": "logseq-plugin-lecturer",
+  "version": "0.10.0",
+  "description": "Declarative tags, typed properties and authoring styles for Logseq Lecturer DB graphs.",
+  "main": "dist/index.js",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.mjs",
+    "preview": "node scripts/serve.mjs",
+    "schema:export": "node scripts/export-schema.mjs",
+    "check:build": "node scripts/verify-build.mjs",
+    "prepack": "npm run check && npm run check:build",
+    "test:e2e": "npm --prefix tests/e2e test",
+    "test:ribbon": "node scripts/ribbon-smoke.mjs"
+  },
+  "logseq": {
+    "id": "logseq-lecturer",
+    "title": "Lecturer",
+    "icon": "./icon.svg",
+    "supportsDB": true,
+    "supportsDBOnly": true,
+    "mode": "iframe"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

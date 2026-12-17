@@ -1,0 +1,1399 @@
+{
+  "version": 2,
+  "rule": "Suite foundation requirement Number Slides by outline position. The graph-derived sequence includes authored Slides and established Chapter-start positions.",
+  "cases": [
+    {
+      "name": "Slides across Chapters with a hidden Slide and a Contents block",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "toc",
+            "kind": "contents"
+          },
+          {
+            "uuid": "ch1",
+            "kind": "chapter",
+            "children": [
+              {
+                "uuid": "intro",
+                "kind": "slide",
+                "title": "Intro"
+              },
+              {
+                "uuid": "goals",
+                "kind": "slide",
+                "title": "Goals"
+              }
+            ]
+          },
+          {
+            "uuid": "ch2",
+            "kind": "chapter",
+            "children": [
+              {
+                "uuid": "components",
+                "kind": "slide",
+                "title": "Components",
+                "visibility": "document",
+                "fields": {
+                  "visibility": "document"
+                }
+              },
+              {
+                "uuid": "interfaces",
+                "kind": "slide",
+                "title": "Interfaces"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "intro": 1,
+        "goals": 2,
+        "components": 3,
+        "interfaces": 4
+      },
+      "id": "authored-hidden",
+      "chapters": {
+        "ch1": {
+          "state": "absent"
+        },
+        "ch2": {
+          "state": "absent"
+        }
+      },
+      "firstSlide": "intro"
+    },
+    {
+      "name": "Insert a Slide between Intro and Goals",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "toc",
+            "kind": "contents"
+          },
+          {
+            "uuid": "ch1",
+            "kind": "chapter",
+            "children": [
+              {
+                "uuid": "intro",
+                "kind": "slide",
+                "title": "Intro"
+              },
+              {
+                "uuid": "scope",
+                "kind": "slide",
+                "title": "Scope"
+              },
+              {
+                "uuid": "goals",
+                "kind": "slide",
+                "title": "Goals"
+              }
+            ]
+          },
+          {
+            "uuid": "ch2",
+            "kind": "chapter",
+            "children": [
+              {
+                "uuid": "components",
+                "kind": "slide",
+                "title": "Components",
+                "visibility": "document",
+                "fields": {
+                  "visibility": "document"
+                }
+              },
+              {
+                "uuid": "interfaces",
+                "kind": "slide",
+                "title": "Interfaces"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "intro": 1,
+        "scope": 2,
+        "goals": 3,
+        "components": 4,
+        "interfaces": 5
+      },
+      "id": "authored-insert",
+      "chapters": {
+        "ch1": {
+          "state": "absent"
+        },
+        "ch2": {
+          "state": "absent"
+        }
+      },
+      "firstSlide": "intro"
+    },
+    {
+      "name": "Title Slide, Bibliography and ordinary content without Chapters",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "cover",
+            "kind": "slide",
+            "title": "Cover",
+            "slideType": "title",
+            "fields": {
+              "visibility": "presentation"
+            }
+          },
+          {
+            "uuid": "methods",
+            "kind": "slide",
+            "title": "Methods",
+            "children": [
+              {
+                "uuid": "para",
+                "kind": "block"
+              },
+              {
+                "uuid": "note",
+                "kind": "output-note"
+              }
+            ]
+          },
+          {
+            "uuid": "results",
+            "kind": "slide",
+            "title": "Results",
+            "visibility": "presentation",
+            "fields": {
+              "visibility": "presentation"
+            }
+          },
+          {
+            "uuid": "bib",
+            "kind": "bibliography"
+          }
+        ]
+      },
+      "expected": {
+        "cover": 1,
+        "methods": 2,
+        "results": 3
+      },
+      "id": "title-and-bibliography",
+      "chapters": {},
+      "firstSlide": "cover"
+    },
+    {
+      "name": "Content outside a Slide does not consume a number",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "ch1",
+            "kind": "chapter",
+            "children": [
+              {
+                "uuid": "s1",
+                "kind": "slide"
+              },
+              {
+                "uuid": "loose",
+                "kind": "block"
+              },
+              {
+                "uuid": "s2",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s1": 1,
+        "s2": 2
+      },
+      "id": "ordinary-content",
+      "chapters": {
+        "ch1": {
+          "state": "absent"
+        }
+      },
+      "firstSlide": "s1"
+    },
+    {
+      "name": "Publication without Slides",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "ch1",
+            "kind": "chapter",
+            "children": [
+              {
+                "uuid": "para",
+                "kind": "block"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {},
+      "id": "no-authored-slides",
+      "chapters": {
+        "ch1": {
+          "state": "absent"
+        }
+      },
+      "firstSlide": null
+    },
+    {
+      "id": "number-automatic-opening",
+      "name": "Number automatic opening",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "1",
+            "kind": "slide",
+            "title": "Repeated"
+          },
+          {
+            "uuid": "2",
+            "kind": "slide",
+            "title": "Repeated"
+          },
+          {
+            "uuid": "3",
+            "kind": "slide",
+            "title": "Repeated"
+          },
+          {
+            "uuid": "4",
+            "kind": "slide",
+            "title": "Repeated"
+          },
+          {
+            "uuid": "5",
+            "kind": "slide",
+            "title": "Repeated"
+          },
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "roadmap"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide",
+                "title": "Repeated"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "s": 7
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 6
+        }
+      },
+      "firstSlide": "1"
+    },
+    {
+      "id": "first-authored-after-opening",
+      "name": "First authored after opening",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "both"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 2
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "explicit-off-over-profile",
+      "name": "Explicit off over profile",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "off"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 1
+      },
+      "chapters": {
+        "methods": {
+          "state": "absent"
+        }
+      },
+      "firstSlide": "s",
+      "profile": {
+        "chapter_start_mode": "roadmap"
+      }
+    },
+    {
+      "id": "unreadable-profile",
+      "name": "Unreadable profile",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 1
+      },
+      "chapters": {
+        "methods": {
+          "state": "unresolved",
+          "reason": "Chapter-start mode or Design profile"
+        }
+      },
+      "firstSlide": "s",
+      "profile": {
+        "chapter_start_mode": "unknown"
+      }
+    },
+    {
+      "id": "known-profile",
+      "name": "Known profile",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 2
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "s",
+      "profile": {
+        "chapter_start_mode": "roadmap"
+      }
+    },
+    {
+      "id": "publication-over-profile",
+      "name": "Publication over profile",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "fields": {
+          "chapter_start_mode": "roadmap"
+        },
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 2
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "s",
+      "profile": {
+        "chapter_start_mode": "off"
+      }
+    },
+    {
+      "id": "legacy-exclusion-of-inherited-mode",
+      "name": "Retired chapter overview value does not exclude an inherited mode",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "fields": {
+          "chapter_start_mode": "roadmap"
+        },
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_contents": false
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 2
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "local-mode-over-legacy-exclusion",
+      "name": "Local mode with a retired chapter overview value",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "roadmap",
+              "chapter_contents_outputs": "document"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 2
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "legacy-automatic-overview-no-position",
+      "name": "Retired automatic chapter overview takes no position",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_contents": true
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 1
+      },
+      "chapters": {
+        "methods": {
+          "state": "absent"
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "disabled-output-wins-over-uncertainty",
+      "name": "Disabled output wins over uncertainty",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "fields": {
+          "outputs": [
+            "document"
+          ]
+        },
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "unknown"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 1
+      },
+      "chapters": {
+        "methods": {
+          "state": "absent"
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "malformed-outputs",
+      "name": "Malformed outputs",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "fields": {
+          "outputs": "unknown"
+        },
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "roadmap"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 1
+      },
+      "chapters": {
+        "methods": {
+          "state": "unresolved",
+          "reason": "Lecture outputs or Chapter Visibility"
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "hidden-ancestor",
+      "name": "Hidden ancestor",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "container",
+            "kind": "block",
+            "fields": {
+              "visibility": "document"
+            },
+            "children": [
+              {
+                "uuid": "methods",
+                "kind": "chapter",
+                "fields": {
+                  "chapter_start_mode": "roadmap",
+                  "visibility": "show"
+                },
+                "children": [
+                  {
+                    "uuid": "s",
+                    "kind": "slide",
+                    "fields": {
+                      "visibility": "show"
+                    }
+                  }
+                ]
+              }
+            ],
+            "tagged": true
+          }
+        ]
+      },
+      "expected": {
+        "s": 1
+      },
+      "chapters": {
+        "methods": {
+          "state": "absent"
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "logo-outside-design-profile",
+      "name": "Logo outside a Design profile",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "roadmap"
+            },
+            "children": [
+              {
+                "uuid": "logo",
+                "kind": "logo",
+                "tagged": true,
+                "children": [
+                  {
+                    "uuid": "below",
+                    "kind": "slide"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "results",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "roadmap"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "below": 1,
+        "s": 3
+      },
+      "chapters": {
+        "methods": {
+          "state": "absent"
+        },
+        "results": {
+          "state": "established",
+          "reference": 2
+        }
+      },
+      "firstSlide": "below"
+    },
+    {
+      "id": "hidden-chapter",
+      "name": "Hidden chapter",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "roadmap",
+              "visibility": "hidden"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 1
+      },
+      "chapters": {
+        "methods": {
+          "state": "absent"
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "roadmap-includes-slide-excluded-from-list",
+      "name": "Roadmap includes slide excluded from list",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "both"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide",
+                "fields": {
+                  "include_in_toc": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 2
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "empty-chapter-contents",
+      "name": "Empty chapter contents",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "chapter-contents"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide",
+                "fields": {
+                  "include_in_toc": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 1
+      },
+      "chapters": {
+        "methods": {
+          "state": "absent"
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "partial-suppression",
+      "name": "Partial suppression",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "both"
+            },
+            "children": [
+              {
+                "uuid": "placed",
+                "kind": "contents",
+                "fields": {
+                  "presentation_contents_mode": "roadmap"
+                }
+              },
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 2
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "complete-suppression",
+      "name": "Complete suppression",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "both"
+            },
+            "children": [
+              {
+                "uuid": "placed",
+                "kind": "contents",
+                "fields": {
+                  "presentation_contents_mode": "roadmap"
+                }
+              },
+              {
+                "uuid": "legacy",
+                "kind": "contents",
+                "fields": {
+                  "contents_scope": "chapter"
+                }
+              },
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 1
+      },
+      "chapters": {
+        "methods": {
+          "state": "absent"
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "off-placement",
+      "name": "Off placement",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "both"
+            },
+            "children": [
+              {
+                "uuid": "placed",
+                "kind": "contents",
+                "fields": {
+                  "presentation_contents_mode": "off"
+                }
+              },
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 2
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "filtered-placement",
+      "name": "Filtered placement",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "both"
+            },
+            "children": [
+              {
+                "uuid": "placed",
+                "kind": "contents",
+                "fields": {
+                  "presentation_contents_mode": "both",
+                  "contents_outputs": "document"
+                }
+              },
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 2
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "notes-placement",
+      "name": "Notes placement",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "both"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide",
+                "children": [
+                  {
+                    "uuid": "note",
+                    "kind": "output-note",
+                    "children": [
+                      {
+                        "uuid": "placed",
+                        "kind": "contents",
+                        "fields": {
+                          "presentation_contents_mode": "both"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 2
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "unknown-placement",
+      "name": "Unknown placement",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "both"
+            },
+            "children": [
+              {
+                "uuid": "placed",
+                "kind": "contents",
+                "fields": {
+                  "presentation_contents_mode": "unknown"
+                }
+              },
+              {
+                "uuid": "s",
+                "kind": "slide"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 1
+      },
+      "chapters": {
+        "methods": {
+          "state": "unresolved",
+          "reason": "Slide eligibility or placed Contents"
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "first-list-proven-with-uncertain-second-list",
+      "name": "First list proven with uncertain second list",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "both"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide",
+                "fields": {
+                  "include_in_toc": "unknown"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 2
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "nested-chapter-membership",
+      "name": "Nested chapter membership",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "roadmap"
+            },
+            "children": [
+              {
+                "uuid": "nested",
+                "kind": "chapter",
+                "fields": {
+                  "chapter_start_mode": "roadmap"
+                },
+                "children": [
+                  {
+                    "uuid": "s",
+                    "kind": "slide"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 2
+      },
+      "chapters": {
+        "methods": {
+          "state": "absent"
+        },
+        "nested": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "s"
+    },
+    {
+      "id": "nested-publication-isolated",
+      "name": "Nested publication isolated",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "nested",
+            "kind": "publication",
+            "fields": {
+              "chapter_start_mode": "roadmap"
+            },
+            "children": [
+              {
+                "uuid": "methods",
+                "kind": "chapter",
+                "fields": {
+                  "chapter_start_mode": "roadmap"
+                },
+                "children": [
+                  {
+                    "uuid": "nested-s",
+                    "kind": "slide"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "s",
+            "kind": "slide"
+          }
+        ]
+      },
+      "expected": {
+        "s": 1
+      },
+      "chapters": {},
+      "firstSlide": "s"
+    },
+    {
+      "id": "native-order",
+      "name": "Native order",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "s",
+            "kind": "slide",
+            "order": "z"
+          },
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "roadmap"
+            },
+            "children": [
+              {
+                "uuid": "earlier",
+                "kind": "slide"
+              }
+            ],
+            "order": "a"
+          }
+        ]
+      },
+      "expected": {
+        "earlier": 2,
+        "s": 3
+      },
+      "chapters": {
+        "methods": {
+          "state": "established",
+          "reference": 1
+        }
+      },
+      "firstSlide": "earlier"
+    },
+    {
+      "id": "missing-order",
+      "name": "Missing order",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "roadmap"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide",
+                "order": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {},
+      "chapters": {},
+      "firstSlide": null,
+      "invalid": true
+    },
+    {
+      "id": "duplicate-order",
+      "name": "Duplicate order",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "s",
+            "kind": "slide",
+            "order": "a"
+          },
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "roadmap"
+            },
+            "children": [
+              {
+                "uuid": "s2",
+                "kind": "slide"
+              }
+            ],
+            "order": "a"
+          }
+        ]
+      },
+      "expected": {},
+      "chapters": {},
+      "firstSlide": null,
+      "invalid": true
+    },
+    {
+      "id": "uncertain-branch-always-suppressed",
+      "name": "A list placement shares the only Slide’s uncertain Visibility",
+      "tree": {
+        "uuid": "pub",
+        "kind": "publication",
+        "children": [
+          {
+            "uuid": "methods",
+            "kind": "chapter",
+            "fields": {
+              "chapter_start_mode": "both"
+            },
+            "children": [
+              {
+                "uuid": "s",
+                "kind": "slide",
+                "fields": {
+                  "visibility": "unknown"
+                },
+                "children": [
+                  {
+                    "uuid": "placed",
+                    "kind": "contents",
+                    "fields": {
+                      "presentation_contents_mode": "both"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "s": 1
+      },
+      "chapters": {
+        "methods": {
+          "state": "absent"
+        }
+      },
+      "firstSlide": "s"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+SchemaInstaller.plan matches the former shipped name at the configured or remembered prefix on a reserved tag UUID. Install uses LogseqGateway.renameTag and checks the result before saving the checkpoint. Remove the fallback after the existing graph has upgraded. A schema fingerprint change prompts review. No page traversal or second write path is needed.
+
+For authors, update user-doc setup and usage, demo text and plugin instructions against the schema and UI. Check source links, rendered books and automated Setup behaviour separately. For operators, keep CLI examples executable. Stage protected language reconciliation per domain-model-changes.md and the contract reference for integration.

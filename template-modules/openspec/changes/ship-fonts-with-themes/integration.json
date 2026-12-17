@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "change": "ship-fonts-with-themes",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "a67a9d7edc6e97b4d39056d698f4073e9345cba7df656b0dd315ea38213814dd"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "b5466c59c7d752b5188ce99ee6f2eabcf9e2f07083b3121fbc07ce0cb9b84577"
+    },
+    {
+      "path": "design.md",
+      "sha256": "71ed701c8743e03873adf0d8eb17fbe346a6275fbc33ff970605d63130f692db"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "c4abcd5b27bd2b9f2d29b0bffeafabe88d7271c92ae064b3f73b792c92cecebb"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "09d3abd962d0d6166ff98d40f5e10874f6112db89b0fdef09a580535d7db4b8e"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "731c55ce0c5ddab5d1fe7f3e31de9bbc004030faf3110325b0ef112eb30c6ca6"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "8ecf348c61ac50d74f82e3e1b3b445bd252707faab44d5002e10865cd7326e67"
+    },
+    {
+      "path": "specs/command-line-automation/spec.md",
+      "sha256": "93270ace724ca0d40a021e058df490c1cf244876069c7f05362acb3398215880"
+    },
+    {
+      "path": "specs/neutral-default-theme/spec.md",
+      "sha256": "89526abc5507180ca956e2fcfb83935e779b7c0f7d9ba95dbc46adffd5d829b9"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "b8dab2fbd5cd720f9b9703866215d713caa6b2b4d2f1f68e46fc4d1c8b9e8e43"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "a29e89a32af5cfa8d9388259241328faa84a3cbd8c3d373138428f5a359db15c"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/command-line-automation/spec.md",
+        "target": "openspec/specs/command-line-automation/spec.md",
+        "sha256": "260a1decbca252c45ecd30acb4b73d4c21c8289217f499e2c2e9efde38c6bc4f"
+      },
+      {
+        "source": "specs/neutral-default-theme/spec.md",
+        "target": "openspec/specs/neutral-default-theme/spec.md",
+        "sha256": "70a0a48f610649d06fc96da182a089b21f7282194a461a94b33926b150827475"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The change has no separate protected companion publication in the approved mapping.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "The verification strategy requires trying a branded Theme with its own font family outside the repository. Completion of that check has not been confirmed.",
+    "files": [
+      {
+        "path": "apps/lecturer-app/MODULAR_TEMPLATES.md",
+        "sha256": "cb5c75a6e48b1e284f971af6b067d7109c659dbb58675da588802ba133cc0e4e"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "e87df2acb3015ab43eb1892e285e3dcb534df9537007bb9b36ec686e1ae5d6c4"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/command-line.md",
+        "sha256": "304a82f8f62fd170f40d5e79411bf459db5bb1eb4f086c76842b7f4e74802117"
+      },
+      {
+        "path": "user-doc/themes.md",
+        "sha256": "ad36a8b05aa78b4aa90b7c4478f5acfb78d3dfedea9ef1a440ac610f75825ef9"
+      }
+    ],
+    "references": []
+  }
+}

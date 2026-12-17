@@ -1,0 +1,10 @@
+id: default
+type: theme
+name: Default
+appearance-interface: suite-appearance-v1
+authoring-defaults:
+  theme_accent: '#1b5f7a'
+  theme_text: '#20252b'
+  theme_background: '#ffffff'
+tokens:
+  accent-secondary: '#b5541c'

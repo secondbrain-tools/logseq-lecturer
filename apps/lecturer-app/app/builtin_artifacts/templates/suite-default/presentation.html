@@ -1,0 +1,27 @@
+{% extends "lecturer/base.html" %}
+{% block configuration %}{"version":1,"width":1600,"height":900,"margin":0.05,"controls":false,"progress":false}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="template/reveal-theme/white.css">
+<link rel="stylesheet" href="template/theme.css">
+<link rel="stylesheet" href="template/layout.css">
+<link rel="stylesheet" href="template/native-adapter.css">
+{% endblock %}
+{% block presentation_shell %}
+<slide-deck class="suite-default">
+  <div class="reveal pub-reveal" data-lecturer-deck>
+    {% if presentation.edge_decoration|default(false) %}<div data-theme-edges aria-hidden="true" hidden></div>{% endif %}
+    <footer class="deck-footer" data-template-footer hidden><span class="left"></span><span class="center"></span><span class="right"></span></footer>
+    <div class="slides">{{ body }}</div>
+  </div>
+</slide-deck>
+{% endblock %}
+{% block title_slide %}<div class="title-banner" data-lecturer-chrome>{{ slide.title }}<div class="pub-content pub-title-content">{{ slide.content }}</div><div class="pub-title-metadata">
+{% if presentation.metadata.subtitle %}<h2 class="pub-meta-subtitle">{{ presentation.metadata.subtitle }}</h2>{% endif %}
+{% if presentation.metadata.date %}<h3 class="pub-meta-date">{{ presentation.metadata.date }}</h3>{% endif %}
+{% if presentation.metadata.author %}<h3 class="pub-meta-author">{{ presentation.metadata.author }}</h3>{% endif %}
+</div></div>{% endblock %}
+{% block slide_title %}{% if slide.logo|default(none) %}<div class="suite-title-row">{{ slide.title }}<img class="suite-logo" src="{{ slide.logo }}" alt=""></div>{% else %}{{ slide.title }}{% endif %}{% endblock %}
+{% block content %}{% if slide.type != 'title' %}{{ super() }}{% endif %}{% endblock %}
+{% block decoration %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block scripts %}<script type="module" src="template/layout.js"></script>{% endblock %}

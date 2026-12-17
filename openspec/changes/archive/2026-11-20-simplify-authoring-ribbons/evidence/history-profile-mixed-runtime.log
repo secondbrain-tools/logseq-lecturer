@@ -1,0 +1,76 @@
+
+> publisher-extension-native-e2e@0.1.0 test
+> playwright test --grep Ribbon DesignProfile
+
+
+Running 1 test using 1 worker
+
+(node:735728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:735728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Profile procedure: native fixture ready
+Profile procedure: reference and local override saved
+  ✘  1 specs/ribbon-profile.spec.mjs:12:1 › Ribbon DesignProfile procedure assigns, exports and resets local overrides (2.8m)
+
+
+  1) specs/ribbon-profile.spec.mjs:12:1 › Ribbon DesignProfile procedure assigns, exports and resets local overrides 
+
+    Error: Command failed: /home/st6ka8/Code/logseq-publisher-suite/apps/publisher/.venv/bin/python -I /home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/e2e/installed-export.py
+    Export — started
+    Read publication settings — started
+    Read publication settings — completed in 1.47 s
+    Load exporter information and compiler — started
+    Load exporter information and compiler — completed in 2.54 s
+    Prepare presentation — started
+    presentation: read document, properties and references — started
+    presentation: read document, properties and references — completed in 0.74 s
+    presentation: build publication structure — started
+    presentation: build publication structure — completed in 0.00 s
+    presentation: resolve settings and validate metadata — started
+    presentation: resolve settings and validate metadata — completed in 0.12 s
+    presentation: capture template resources — started
+    presentation: capture template resources — completed in 0.36 s
+    presentation: read assets (0) — started
+    presentation: read assets (0) — completed in 0.00 s
+    presentation: validate content and format bibliography — started
+    presentation: validate content and format bibliography — completed in 0.16 s
+    Prepare presentation — completed in 1.38 s
+    Prepare document — started
+    document: read document, properties and references — started
+    document: read document, properties and references — completed in 0.75 s
+    document: build publication structure — started
+    document: build publication structure — completed in 0.00 s
+    document: resolve settings and validate metadata — started
+    document: resolve settings and validate metadata — completed in 0.05 s
+    document: capture template resources — started
+    document: capture template resources — completed in 0.15 s
+    document: read assets (0) — started
+    document: read assets (0) — completed in 0.00 s
+    document: validate content and format bibliography — started
+    document: validate content and format bibliography — completed in 0.14 s
+    Prepare document — completed in 1.10 s
+    Build presentation — started
+    Convert media — started
+    Convert media — completed in 0.00 s
+    Render output source — started
+    Render output source — completed in 0.43 s
+    Build presentation — completed in 0.48 s
+    Build document — started
+    Convert media — started
+    Convert media — completed in 0.00 s
+    Render output source — started
+    Render output source — completed in 0.03 s
+    Build document — completed in 0.11 s
+    Publish generation — started
+    Materialize output files — started
+    Materialize output files — completed in 2.09 s
+    Compile PDF — started
+    Compile PDF — failed after 1.26 s
+    Publish generation — failed after 4.45 s
+    Export — failed after 12.01 s
+    {"status": "failed", "code": "TYPST_COMPILE_FAILED", "diagnostics": null, "message": "TYPST_COMPILE_FAILED: [Errno 2] No such file or directory: \"MultiplexedPath('/tmp/ribbon-profile-installed/app/typst-packages', '/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/app/typst-packages')/manifest.json\"\n"}
+
+
+  1 failed
+    specs/ribbon-profile.spec.mjs:12:1 › Ribbon DesignProfile procedure assigns, exports and resets local overrides 

@@ -1,0 +1,42 @@
+Syntax Error: Suspects object is wrong type (boolean)
+{
+  "suite-default:document": {
+    "support": "qualified",
+    "templateSha256": "75d2a5207ca536f2031fb78dcec85f40dc2ceb535aaec8d4fe1cf6fcb06e7740",
+    "compositionFingerprint": "f835f0bb822fa4c4072bfe471c8e06bb40f9361f3253226d2d6be1c1610236a6",
+    "diagnostics": [
+      {
+        "code": "DOCUMENT_TABLE_PRINT_SURFACE",
+        "nodeUuid": "d4d95b34-5c22-5b9c-95c4-9696041b3b79",
+        "target": "document",
+        "field": null
+      },
+      {
+        "code": "DOCUMENT_TABLE_PRINT_SURFACE",
+        "nodeUuid": "7cda9297-2559-5624-ab3e-d7583cfc4bac",
+        "target": "document",
+        "field": null
+      },
+      {
+        "code": "DOCUMENT_TABLE_PRINT_SURFACE",
+        "nodeUuid": "b5490539-9048-51b5-88c2-68537efa6a6a",
+        "target": "document",
+        "field": null
+      },
+      {
+        "code": "DOCUMENT_TABLE_PRINT_SURFACE",
+        "nodeUuid": "70e7e3d0-d25d-58e1-a740-65c00ec3e909",
+        "target": "document",
+        "field": null
+      }
+    ],
+    "pdfSha256": "8188c33930a0839048423b58b081fb73a5d3ea91650d8dca1aae49586ef8ac1f",
+    "pages": 3
+  },
+  "suite-default:presentation": {
+    "support": "qualified",
+    "templateSha256": "19a3e03c5781fe406a0ec9705ed626799f12af78f16dc2fa6bda8ab20485337f",
+    "compositionFingerprint": "671c0125e528429e33c01277eef0048cf2ea25a0a9e49d0be4fb98ba136218da",
+    "diagnostics": []
+  }
+}

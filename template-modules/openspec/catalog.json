@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "specs": [
+    {
+      "id": "suite-foundation",
+      "path": "openspec/specs/suite-foundation/spec.md",
+      "depends_on": [],
+      "contracts": [
+        "contracts/README.md",
+        "contracts/slide-reference-vectors.json",
+        "apps/lecturer-app/contracts/drafts/artifact-lifecycle-contract.json"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ],
+      "decisions": [
+        "openspec/specs/suite-foundation/architecture/ADR-suite-001.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-004.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-005.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-007.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-009.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-010.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-011.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-012.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-014.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-018.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-019.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-020.md"
+      ]
+    },
+    {
+      "id": "suite-release-ci",
+      "path": "openspec/specs/suite-release-ci/spec.md",
+      "depends_on": [],
+      "contracts": [
+        "contracts/README.md"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ],
+      "decisions": [
+        "openspec/specs/suite-foundation/architecture/ADR-suite-001.md"
+      ]
+    },
+    {
+      "id": "suite-distribution",
+      "path": "openspec/specs/suite-distribution/spec.md",
+      "depends_on": [],
+      "contracts": [
+        "contracts/README.md"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ],
+      "decisions": [
+        "openspec/specs/suite-distribution/architecture/ADR-suite-002.md",
+        "openspec/specs/suite-distribution/architecture/ADR-suite-003.md",
+        "openspec/specs/suite-distribution/architecture/ADR-suite-013.md",
+        "openspec/specs/suite-distribution/architecture/ADR-suite-015.md"
+      ]
+    },
+    {
+      "id": "slide-context-formatting",
+      "path": "openspec/specs/slide-context-formatting/spec.md",
+      "depends_on": [
+        "suite-foundation"
+      ],
+      "contracts": [
+        "contracts/README.md"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ],
+      "decisions": [
+        "openspec/specs/suite-foundation/architecture/ADR-suite-001.md"
+      ]
+    },
+    {
+      "id": "authoring-ribbons",
+      "path": "openspec/specs/authoring-ribbons/spec.md",
+      "depends_on": [
+        "suite-foundation",
+        "slide-context-formatting",
+        "media-sizing"
+      ],
+      "contracts": [
+        "contracts/README.md",
+        "contracts/slide-reference-vectors.json"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ],
+      "decisions": [
+        "openspec/specs/suite-foundation/architecture/ADR-suite-001.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-005.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-007.md"
+      ]
+    },
+    {
+      "id": "presentation-contents",
+      "kind": "feature",
+      "path": "openspec/specs/presentation-contents/spec.md",
+      "depends_on": [
+        "suite-foundation",
+        "authoring-ribbons"
+      ],
+      "contracts": [
+        "contracts/README.md",
+        "apps/lecturer-app/app/contracts/presentation-contents-authoring-extension.json"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ]
+    },
+    {
+      "id": "neutral-default-theme",
+      "kind": "feature",
+      "path": "openspec/specs/neutral-default-theme/spec.md",
+      "depends_on": [
+        "suite-foundation"
+      ],
+      "contracts": [
+        "contracts/README.md"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ],
+      "decisions": [
+        "openspec/specs/suite-distribution/architecture/ADR-suite-003.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-001.md"
+      ]
+    },
+    {
+      "id": "presentation-selection",
+      "kind": "feature",
+      "path": "openspec/specs/presentation-selection/spec.md",
+      "depends_on": [
+        "suite-foundation"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ],
+      "decisions": [
+        "openspec/specs/suite-foundation/architecture/ADR-suite-001.md"
+      ]
+    },
+    {
+      "id": "document-heading-numbering",
+      "kind": "feature",
+      "path": "openspec/specs/document-heading-numbering/spec.md",
+      "depends_on": [
+        "suite-foundation",
+        "authoring-ribbons"
+      ],
+      "contracts": [
+        "apps/lecturer-app/app/contracts/document-heading-numbering-authoring-extension.json"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ]
+    },
+    {
+      "id": "interactive-app-components",
+      "kind": "feature",
+      "path": "openspec/specs/interactive-app-components/spec.md",
+      "depends_on": [
+        "suite-foundation",
+        "authoring-ribbons",
+        "neutral-default-theme"
+      ],
+      "contracts": [
+        "apps/lecturer-app/app/contracts/app-component-authoring-extension.json",
+        "apps/lecturer-app/MODULAR_TEMPLATES.md"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ],
+      "decisions": [
+        "openspec/specs/interactive-app-components/architecture/ADR-interactive-app-components-001.md"
+      ]
+    },
+    {
+      "id": "authoring-setup",
+      "path": "openspec/specs/authoring-setup/spec.md",
+      "depends_on": [
+        "suite-foundation"
+      ],
+      "contracts": [
+        "contracts/README.md"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ]
+    },
+    {
+      "id": "slide-content-fitting",
+      "kind": "feature",
+      "path": "openspec/specs/slide-content-fitting/spec.md",
+      "depends_on": [
+        "suite-foundation",
+        "media-sizing"
+      ],
+      "contracts": [
+        "contracts/README.md",
+        "apps/lecturer-app/app/contracts/slide-media-autoscale-authoring-extension.json"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ],
+      "decisions": [
+        "openspec/specs/suite-foundation/architecture/ADR-suite-001.md"
+      ]
+    },
+    {
+      "id": "media-sizing",
+      "kind": "feature",
+      "path": "openspec/specs/media-sizing/spec.md",
+      "depends_on": [
+        "suite-foundation"
+      ],
+      "contracts": [
+        "contracts/README.md",
+        "apps/lecturer-app/app/contracts/media-sizing-authoring-extension.json"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ],
+      "decisions": [
+        "openspec/specs/suite-foundation/architecture/ADR-suite-001.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-011.md"
+      ]
+    },
+    {
+      "id": "command-line-automation",
+      "kind": "feature",
+      "path": "openspec/specs/command-line-automation/spec.md",
+      "depends_on": [
+        "suite-foundation",
+        "presentation-selection"
+      ],
+      "contracts": [
+        "apps/lecturer-app/contracts/drafts/artifact-lifecycle-contract.json"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ],
+      "decisions": [
+        "openspec/specs/suite-foundation/architecture/ADR-suite-014.md"
+      ]
+    },
+    {
+      "id": "block-type-defaults",
+      "kind": "feature",
+      "path": "openspec/specs/block-type-defaults/spec.md",
+      "depends_on": [
+        "suite-foundation"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ]
+    },
+    {
+      "id": "recycled-pages",
+      "kind": "feature",
+      "path": "openspec/specs/recycled-pages/spec.md",
+      "depends_on": [
+        "suite-foundation"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ]
+    },
+    {
+      "id": "generation-notices",
+      "kind": "feature",
+      "path": "openspec/specs/generation-notices/spec.md",
+      "depends_on": [
+        "suite-foundation",
+        "neutral-default-theme"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ]
+    },
+    {
+      "id": "document-text-columns",
+      "kind": "feature",
+      "path": "openspec/specs/document-text-columns/spec.md",
+      "depends_on": [
+        "suite-foundation",
+        "media-sizing"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ]
+    },
+    {
+      "id": "content-typesetting",
+      "kind": "feature",
+      "path": "openspec/specs/content-typesetting/spec.md",
+      "depends_on": [
+        "suite-foundation"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ]
+    }
+  ]
+}

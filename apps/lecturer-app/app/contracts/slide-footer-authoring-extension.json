@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 21,
+  "types": [],
+  "fields": [
+    {
+      "key": "footer_left",
+      "apiKey": "logseq_lecturer_footer_left",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "footer.left",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "{author}"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "footer.left"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Footer",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Text shown on this side of the Slide footer. Placeholders: {title} the title, {subtitle} the subtitle, {author} the author, {date} the date in the Date format, {chapter} the number and title of the current Chapter, {slide} the number of the Slide, {slides} the number of Slides; {none} alone shows nothing. Leave empty to use the Design profile’s text or the Template default."
+      }
+    },
+    {
+      "key": "footer_center",
+      "apiKey": "logseq_lecturer_footer_center",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "footer.center",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "{date}"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "footer.center"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Footer",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Text shown on this side of the Slide footer. Placeholders: {title} the title, {subtitle} the subtitle, {author} the author, {date} the date in the Date format, {chapter} the number and title of the current Chapter, {slide} the number of the Slide, {slides} the number of Slides; {none} alone shows nothing. Leave empty to use the Design profile’s text or the Template default."
+      }
+    },
+    {
+      "key": "footer_right",
+      "apiKey": "logseq_lecturer_footer_right",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "footer.right",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "{slide}"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "footer.right"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Footer",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Text shown on this side of the Slide footer. Placeholders: {title} the title, {subtitle} the subtitle, {author} the author, {date} the date in the Date format, {chapter} the number and title of the current Chapter, {slide} the number of the Slide, {slides} the number of Slides; {none} alone shows nothing. Leave empty to use the Design profile’s text or the Template default."
+      }
+    }
+  ],
+  "extendFields": [],
+  "reviseFields": [],
+  "producerProjections": {
+    "schema-manifest.json": "f9cb3af0e1ee1252a1196cf4f926ab37d3702c126d565f2abfcc7215f3a7656c",
+    "authoring-contract.json": "893b6667853d6b8006f9ea522769708c2aff2605b27733750679953b0a33126b",
+    "source-record-contract.json": "9d25c4de9dd5daa99d3fa5e7be71c3c0c89748cb530f58205331736322975b45"
+  }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dice experiment · Logseq Lecturer</title>
+<link rel="icon" href="data:,">
+<style>/* styles */</style>
+<script type="importmap">/* imports */</script>
+<div class="study">
+<nav aria-label="Experiment views">
+  <a href="#rolls"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h0M12 12h0M16 16h0"/></svg>Roll dice</a>
+  <a href="#distribution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16v-5m6 5V4m6 12V8"/></svg>Distribution</a>
+</nav>
+<main aria-label="Dice experiment">
+  <div class="columns">
+    <section class="panel" aria-label="Experiment controls">
+      <fieldset>
+        <legend>Number of dice</legend>
+        <div id="choices"></div>
+      </fieldset>
+      <button id="roll"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-18 12 12)"><rect x="4" y="4" width="16" height="16" rx="3"/><path stroke-width="3" d="M8.5 8.5h0M12 12h0M15.5 15.5h0"/></g></svg>Roll</button>
+      <button id="batch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14l9-7zM12 5v14l9-7z"/></svg><span>Roll 100</span></button>
+      <button id="auto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg><span>Automatic</span></button>
+    </section>
+    <section class="tray" aria-label="Dice tray">
+      <div id="stage" role="img" aria-label="Dice" aria-live="polite"></div>
+    </section>
+    <section class="plot ld-controls" aria-labelledby="heading">
+      <div class="stats">
+        <h2 id="heading">Rolls by sum</h2>
+        <span id="counter"><b>0</b> / 300</span>
+        <button id="reset" aria-label="Reset" title="Reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></svg>
+        </button>
+      </div>
+      <div id="graph"></div>
+      <div class="axis">Sum</div>
+    </section>
+  </div>
+  <section id="comparison" aria-label="Distribution" hidden>
+    <div class="compare-body">
+      <div class="figure">
+        <div class="key">
+          <span><i class="swatch"></i>Observed</span>
+          <label><input id="expected" type="checkbox" autocomplete="off">Expected</label>
+          <label><input id="variation" type="checkbox">95% range</label>
+        </div>
+        <div class="chart">
+          <div id="grid" aria-hidden="true"></div>
+          <div id="bins" role="group" aria-label="Select a sum"></div>
+          <svg id="model" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polygon id="band"></polygon>
+            <polyline id="curve"></polyline>
+          </svg>
+        </div>
+        <div class="axis">Sum</div>
+      </div>
+      <section class="detail" aria-labelledby="selected">
+        <div class="pick">
+          <h2 id="selected"></h2>
+          <button id="prev-sum" aria-label="Previous sum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button id="next-sum" aria-label="Next sum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <table>
+          <thead><tr><td></td><th>Count</th><th>Share</th></tr></thead>
+          <tbody>
+            <tr><th>Observed</th><td id="actual-count"></td><td id="actual-share"></td></tr>
+            <tr><th>Expected</th><td id="fair-count"></td><td id="fair-share"></td></tr>
+            <tr><th>Difference</th><td id="gap-count"></td><td id="gap-share" title="Difference in percentage points"></td></tr>
+          </tbody>
+        </table>
+        <p id="interpretation"></p>
+      </section>
+    </div>
+    <div class="timeline">
+      <button id="replay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg>
+        <span>Replay</span>
+      </button>
+      <input id="cursor" type="range" min="1" max="1" value="1" aria-label="Rolls shown">
+      <output for="cursor" id="position" aria-live="off"></output>
+      <button id="add-rolls">Roll 100</button>
+    </div>
+  </section>
+</main>
+</div>
+<script type="module">/* controls */</script>
+<!-- notices -->
+</html>

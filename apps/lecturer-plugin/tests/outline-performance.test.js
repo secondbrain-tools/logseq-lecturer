@@ -1,0 +1,124 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {OutlineControls} from '../src/outline-controls.js';
+import {outlineReadSnapshot,mapOutlineModels} from '../src/outline-snapshot.js';
+import {LogseqGateway} from '../src/api.js';
+const uuid=i=>`11111111-1111-4111-8111-${String(i).padStart(12,'0')}`;
+test('UUID block reads are deduplicated, bounded and validated before querying',async()=>{
+  const calls=[],gateway=new LogseqGateway({DB:{datascriptQuery:async(...args)=>{calls.push(args);return [[{id:calls.length}]];}}});
+  assert.deepEqual(await gateway.blocks([]),[]);
+  await assert.rejects(gateway.blocks([uuid(1),'bad UUID']),/Invalid entity UUID/);
+  assert.equal(calls.length,0);
+  assert.equal((await gateway.blocks([...Array.from({length:205},(_,i)=>uuid(i)),uuid(0)])).length,3);
+  assert.deepEqual(calls.map(c=>[...c[1].matchAll(/#uuid/g)].length),[100,100,5]);
+  assert.match(calls[0][0],/:in \$ \[\?uuid \.\.\.\]/);
+});
+test('one refresh shares in-flight reads; the next refresh rereads native changes',async()=>{
+  let calls=0,value='before';const gateway={taggedNodes:async()=>{calls++;return [value];}};
+  const reads=outlineReadSnapshot(gateway);
+  assert.deepEqual(await Promise.all(Array.from({length:40},()=>reads.taggedNodes([10]))),Array.from({length:40},()=>['before']));
+  assert.equal(calls,1);value='after';
+  assert.deepEqual(await outlineReadSnapshot(gateway).taggedNodes([10]),['after']);assert.equal(calls,2);
+});
+test('model reads have bounded concurrency and preserve result order',async()=>{
+  let active=0,max=0;
+  const results=await mapOutlineModels(Array.from({length:40},(_,i)=>i),async i=>{active++;max=Math.max(max,active);await new Promise(r=>setImmediate(r));active--;return i;});
+  assert.equal(max,8);assert.deepEqual(results,Array.from({length:40},(_,i)=>i));
+});
+function fixture(count=100){
+  const hosts=Array.from({length:count},(_,i)=>({isConnected:true,getAttribute:()=>uuid(i),closest:()=>null,contains:()=>true}));
+  const tag={id:10,uuid:uuid(999),'block/title':'Test'};
+  const inv={tags:new Map([['test',tag]]),properties:new Map(),choices:new Map()};
+  const schema={tags:[{key:'test',parents:[],properties:[]}],properties:[],selectors:[]};
+  const calls={graph:0,blocks:0,block:0,mount:0,pullMany:0};let graph='a';
+  const gateway={graphToken:async()=>{calls.graph++;return graph;},parentEdges:async()=>[],allProperties:async()=>[],pullMany:async()=>{calls.pullMany++;return [tag];},
+    blocks:async ids=>{calls.blocks++;return ids.map(uuid=>({uuid,'block/tags':[10]}));},block:async()=>{calls.block++;throw new Error('serial block read');}};
+  const c=new OutlineControls({gateway,schema,installer:{busy:false},getRuntime:async()=>inv,settings:()=>({inlineControls:true,nativeStructuralTags:[]}),hostDocument:{querySelectorAll:()=>hosts}});
+  c.guides={refresh(){},clear(){}};c.mount=(host,model,graph)=>{calls.mount++;return {host,model,graph,uuid:model.uuid,root:{isConnected:true}};};c.render=()=>{};c.hideDuplicates=()=>{};
+  return {c,calls,gateway,setGraph:g=>{graph=g;}};
+}
+test('100 outline hosts use one block batch and two graph checks',async()=>{
+  const {c,calls}=fixture();await c.refresh();assert.equal(c.lastError,undefined);
+  assert.equal(calls.mount,100);assert.equal(calls.blocks,1);assert.equal(calls.block,0);assert.equal(calls.graph,2);
+});
+test('a graph switch during the batch cannot commit old controls',async()=>{
+  const {c,calls,gateway,setGraph}=fixture();const original=gateway.blocks;
+  gateway.blocks=async ids=>{const result=await original(ids);setGraph('b');return result;};
+  await c.refresh();assert.equal(calls.mount,0);
+});
+test('invalidation while the final graph read is pending prevents a stale commit',async()=>{
+  const {c,calls,gateway}=fixture();gateway.graphToken=async()=>{if(++calls.graph===2)c.generation++;return 'a';};
+  await c.refresh();assert.equal(calls.mount,0);
+});
+test('DOM remount keeps the existing editor and dirty draft without database reads',()=>{
+  const {c,calls}=fixture(0);let attached;
+  const host={isConnected:true,getAttribute:()=>uuid(1),contains:()=>false,closest:()=>null};
+  const root={},state={host,root,uuid:uuid(1),graph:'a',revision:c.revision,dirty:true,drafts:new Map([['title','unsaved']])};c.states.set(host,state);
+  c.remove=()=>{};c.attachRoot=(h,r)=>{attached=[h,r];};c.snapshot={value:{graph:'a',labels:new Map()}};
+  c.scheduleDOM(new Set([host]));assert.deepEqual(attached,[host,root]);assert.equal(state.drafts.get('title'),'unsaved');assert.equal(calls.graph,0);
+  attached=null;host.getAttribute=()=>uuid(2);c.scheduleDOM(new Set([host]));assert.equal(attached,null);clearTimeout(c.domTimer);
+});
+test('a DOM change has its own urgent queue without postponing a pending data refresh',()=>{
+  const {c}=fixture(1);
+  try{c.schedule();const slow=c.timer;c.scheduleDOM();assert.ok(c.domTimer);assert.equal(c.timer,slow);}finally{clearTimeout(c.timer);clearTimeout(c.domTimer);}
+});
+test('DOM waves read only newly revealed identities and share the schema snapshot',async()=>{
+  const {c,calls}=fixture(4);await c.refresh();const reads={...calls};
+  await c.refresh();assert.equal(calls.blocks,reads.blocks);assert.equal(calls.pullMany,reads.pullMany);
+  c.dataChanged();await c.refresh();assert.equal(calls.blocks,reads.blocks+1);assert.ok(calls.pullMany>reads.pullMany);
+});
+test('a new DOM wave can commit while an earlier node read is pending',async()=>{
+  const {c,calls,gateway}=fixture(1);const first=c.doc.querySelectorAll()[0];let release;
+  const original=gateway.blocks;gateway.blocks=ids=>ids.includes(uuid(0))?new Promise(r=>{release=()=>original(ids).then(r);}):original(ids);
+  const slow=c.refresh();while(!release)await new Promise(r=>setImmediate(r));
+  const child={...first,getAttribute:()=>uuid(50)};c.pendingHosts.add(child);
+  await c.refresh(false);assert.ok(c.states.has(child));assert.equal(calls.mount,1);assert.equal(c.states.has(first),false);
+  release();await slow;assert.equal(calls.mount,2);
+});
+test('data changes during a pending model read prevent a stale commit',async()=>{
+  const {c,calls,gateway}=fixture(1);let release;const original=gateway.blocks;
+  gateway.blocks=ids=>new Promise(r=>{release=()=>original(ids).then(r);});
+  const pending=c.refresh();while(!release)await new Promise(r=>setImmediate(r));
+  c.dataChanged();release();await pending;assert.equal(calls.mount,0);assert.equal(c.modelCache.size,0);
+});
+test('failed graph verification preserves native fields and retries on another refresh',async()=>{
+  const {c,calls,gateway}=fixture(1);const graph=gateway.graphToken;let reads=0;
+  gateway.graphToken=async()=>{if(++reads===2)throw new Error('graph unavailable');return graph();};
+  await c.refresh();assert.equal(calls.mount,0);assert.equal(c.commitQueue.length,0);
+  await c.refresh();assert.equal(calls.mount,1);
+});
+
+test('contextual siblings share ancestor reads while a new revision sees moves',async()=>{
+ const {resolveFormattingContext}=await import('../src/formatting-context.js');
+ let calls=0,parent=10;const slide={'db/id':10,'block/tags':[1]},container={'db/id':11,'block/parent':10};
+ const gateway={pull:async id=>{calls++;return id===10?slide:{...container,'block/parent':parent};}};
+ const inv={tags:new Map([['slide',{'db/id':1}]])},reads=outlineReadSnapshot(gateway);
+ const results=await Promise.all(Array.from({length:40},(_,i)=>resolveFormattingContext({'db/id':20+i,'block/parent':11},inv,[],reads)));
+ assert.ok(results.every(r=>r.kind==='contextual'));assert.equal(calls,2);
+ parent=null;assert.equal((await resolveFormattingContext({'db/id':20,'block/parent':11},inv,[],outlineReadSnapshot(gateway))).kind,'unavailable');
+});
+test('a block read that fails while Logseq is busy is not kept and is repeated later',async()=>{
+  // todo.md P7: a timeout is not the answer for the block; the controls retry with a growing delay.
+  const {c,calls,gateway}=fixture(3);const original=gateway.blocks;let busy=true;
+  gateway.blocks=async ids=>{if(busy)throw new Error('DB.datascriptQuery did not respond within 8000 ms. The UI remains available; check Diagnostics.');return original(ids);};
+  c.onMessage=()=>{};
+  await c.refresh();
+  assert.equal(calls.mount,0);assert.equal(c.modelCache.size,0);
+  assert.ok(c.timer,'a repeated read is scheduled');const first=c.timerDue-Date.now();clearTimeout(c.timer);c.timer=null;
+  await c.refresh();const second=c.timerDue-Date.now();clearTimeout(c.timer);c.timer=null;
+  assert.ok(second>first,`the delay grows: ${first} ms, then ${second} ms`);
+  busy=false;await c.refresh();
+  assert.equal(calls.mount,3);assert.equal(c.timer,null);
+});
+test('repeated reads stop after the last delay and another error is not repeated',async()=>{
+  const {c,gateway}=fixture(1);c.onMessage=()=>{};
+  gateway.blocks=async()=>{throw new Error('DB.datascriptQuery did not respond within 8000 ms.');};
+  let scheduled=0;
+  for(let i=0;i<10;i++){await c.refresh();if(c.timer){scheduled++;clearTimeout(c.timer);c.timer=null;}}
+  assert.ok(scheduled>0&&scheduled<10,`bounded: ${scheduled} of 10 failures scheduled a repeat`);
+  // A change of the graph or a setting starts new repetitions.
+  c.dataChanged();await c.refresh();assert.ok(c.timer,'repeats again after a data change');clearTimeout(c.timer);c.timer=null;
+  const other=fixture(1);other.c.onMessage=()=>{};
+  other.gateway.blocks=async()=>{throw new Error('Permission denied');};
+  await other.c.refresh();assert.equal(other.c.timer,null);
+});

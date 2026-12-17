@@ -1,0 +1,92 @@
+[
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "Thick colored border on one side of a card — the most recognizable tell of AI-generated UIs. Use a subtler accent or remove it entirely.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/template-modules/templates/suite-default/template/table-designs/topic-band-table.css",
+    "line": 70,
+    "snippet": "border-left: 4px solid var(--suite-accent)"
+  },
+  {
+    "antipattern": "border-accent-on-rounded",
+    "name": "Border accent on rounded element",
+    "description": "Thick accent border on a rounded card — the border clashes with the rounded corners. Remove the border or the border-radius.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/template-modules/templates/suite-default/template/table-designs/topic-band-table.css",
+    "line": 58,
+    "snippet": "border-top: 4px solid"
+  },
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "Thick colored border on one side of a card — the most recognizable tell of AI-generated UIs. Use a subtler accent or remove it entirely.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/template-modules/templates/suite-default/template/table-designs/topic-band-table.css",
+    "line": 67,
+    "snippet": "slide-deck .reveal table.topic-band-table.is-row-table th — border-left 4px stripe on a row or cell (left edge)"
+  },
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "Thick colored border on one side of a card — the most recognizable tell of AI-generated UIs. Use a subtler accent or remove it entirely.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/template-modules/templates/suite-default/template/table-designs/topic-card-table.css",
+    "line": 97,
+    "snippet": "border-left: 4px solid var(--suite-accent)"
+  },
+  {
+    "antipattern": "border-accent-on-rounded",
+    "name": "Border accent on rounded element",
+    "description": "Thick accent border on a rounded card — the border clashes with the rounded corners. Remove the border or the border-radius.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/template-modules/templates/suite-default/template/table-designs/topic-card-table.css",
+    "line": 61,
+    "snippet": "border-top: 4px solid"
+  },
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "Thick colored border on one side of a card — the most recognizable tell of AI-generated UIs. Use a subtler accent or remove it entirely.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/template-modules/templates/suite-default/template/table-designs/topic-card-table.css",
+    "line": 93,
+    "snippet": "slide-deck .reveal table.topic-card-table.is-row-table th — border-left 4px stripe on a row or cell (left edge)"
+  },
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "Thick colored border on one side of a card — the most recognizable tell of AI-generated UIs. Use a subtler accent or remove it entirely.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/template-modules/templates/suite-default/template/table-designs/topic-outline-table.css",
+    "line": 54,
+    "snippet": "slide-deck .reveal table.topic-outline-table.is-row-table th — border-left 4px stripe on a row or cell (left edge)"
+  },
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "Thick colored border on one side of a card — the most recognizable tell of AI-generated UIs. Use a subtler accent or remove it entirely.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/template-modules/templates/suite-default/template/table-designs/topic-showcase-table.css",
+    "line": 144,
+    "snippet": "border-left: 4px solid var(--suite-accent)"
+  },
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "Thick colored border on one side of a card — the most recognizable tell of AI-generated UIs. Use a subtler accent or remove it entirely.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/home/st6ka8/Code/logseq-publisher-suite/apps/publisher/template-modules/templates/suite-default/template/table-designs/topic-showcase-table.css",
+    "line": 141,
+    "snippet": "slide-deck .reveal table.topic-showcase-table.is-row-table.soft-labels th — border-left 4px stripe on a row or cell (left edge)"
+  }
+]

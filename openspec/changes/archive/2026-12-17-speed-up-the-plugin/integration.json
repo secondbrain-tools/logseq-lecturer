@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "change": "speed-up-the-plugin",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "a67a9d7edc6e97b4d39056d698f4073e9345cba7df656b0dd315ea38213814dd"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "40a7412522322896aced181a844b266c0ce4b09231e28ee5e6426746fe87ea9d"
+    },
+    {
+      "path": "design.md",
+      "sha256": "557522986133a0b2a0100cdc015fac4bec0e9b533572ff01a21f81553c87d849"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "7b79e32e631b3dff3c402ea0832f73aacc43bbaf370d3c16d5851e9a8d2c1bee"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "91e702a868080c87d47681fe91d06e98a32e7a479868bd91b179c04c6576b0ff"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "e8514690967aaba82ba7346b5cdff705a6c7201b273dbf5eb1f299d5559696cd"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "d2fed2fb85c5e16aa0d498a947f63d178297e13f8a7b585b56a3ec09996b0e75"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "f8f635e2b499b53ca59d034c88a6057f92cf2640bd1e5a4d28ecaf4dfc027728"
+    },
+    {
+      "path": "specs/authoring-setup/spec.md",
+      "sha256": "e7a682b5d6ab18bc97f2f167e1579ef840bffc9b23479d69b22ac06835d7e471"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "20fa049ed091a4ac9fb0e40a375694f3185d92a6633721834d8a40dc92b6e463"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "57ddff231c97b6c1bf3c56f93fab578cc43fd9b1aaf89048f03bb370060e15e5"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "da7ebe9eec7be39d6520eb7f4c7850c10a57a38d2eba2a73019afef2ed4c5a22"
+      },
+      {
+        "source": "specs/authoring-setup/spec.md",
+        "target": "openspec/specs/authoring-setup/spec.md",
+        "sha256": "f2ef554e9e7751a3015d9d958744bd7e58800ece5f202fe7c494af9418454cb6"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The change has no separate protected companion publication in the approved mapping.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "not-needed",
+    "reason": "The approved mapping requires no additional maintained consumer edit beyond requirement integration.",
+    "files": [],
+    "references": []
+  }
+}

@@ -1,0 +1,48 @@
+ M apps/logseq-plugin/README.md
+ M apps/logseq-plugin/dist/BUILD.json
+ M apps/logseq-plugin/dist/index.js
+ M apps/logseq-plugin/src/content-context.js
+ M apps/logseq-plugin/src/main.js
+ M apps/logseq-plugin/src/outline-controls.js
+ M apps/logseq-plugin/src/outline-fields.js
+ M apps/logseq-plugin/src/ribbon-model.js
+ M apps/logseq-plugin/tests/design-authoring.test.js
+ M apps/logseq-plugin/tests/e2e/README.md
+ M apps/logseq-plugin/tests/e2e/schema-fixture.mjs
+ M apps/logseq-plugin/tests/outline-fields.test.js
+ M apps/logseq-plugin/tests/outline-performance.test.js
+ M docs/migration/destination-changes.json
+ M openspec/system-architecture/building-blocks.md
+ M openspec/system-architecture/runtime.md
+ M scripts/architecture-js.mjs
+ M user-doc/README.md
+?? .pi/lambda/.gitignore
+?? apps/logseq-plugin/src/formatting-context.js
+?? apps/logseq-plugin/src/formatting-presentation.js
+?? apps/logseq-plugin/tests/e2e/installed-export.py
+?? apps/logseq-plugin/tests/e2e/specs/slide-context-formatting.spec.mjs
+?? apps/logseq-plugin/tests/formatting-context.test.js
+?? apps/logseq-plugin/tests/slide-context-ui-smoke.mjs
+?? apps/publisher/tests/native/test_slide_context_formatting.py
+?? openspec/changes/add-neutral-default-theme/.openspec.yaml
+?? openspec/changes/add-neutral-default-theme/architectural-decisions.md
+?? openspec/changes/add-neutral-default-theme/design.md
+?? openspec/changes/add-neutral-default-theme/domain-model-changes.md
+?? openspec/changes/add-neutral-default-theme/evidence/protected-before.json
+?? openspec/changes/add-neutral-default-theme/impact.md
+?? openspec/changes/add-neutral-default-theme/proposal.md
+?? openspec/changes/add-neutral-default-theme/specs/neutral-default-theme/spec.md
+?? openspec/changes/add-neutral-default-theme/tasks.md
+?? openspec/changes/add-slide-context-formatting/.openspec.yaml
+?? openspec/changes/add-slide-context-formatting/architectural-decisions.md
+?? openspec/changes/add-slide-context-formatting/companions/implementation-map.md
+?? openspec/changes/add-slide-context-formatting/design.md
+?? openspec/changes/add-slide-context-formatting/domain-model-changes.md
+?? openspec/changes/add-slide-context-formatting/evidence/protected-before.json
+?? openspec/changes/add-slide-context-formatting/evidence/status-before.txt
+?? openspec/changes/add-slide-context-formatting/impact.md
+?? openspec/changes/add-slide-context-formatting/proposal.md
+?? openspec/changes/add-slide-context-formatting/specs/slide-context-formatting/spec.md
+?? openspec/changes/add-slide-context-formatting/tasks.md
+?? openspec/changes/simplify-authoring-ribbons/.openspec.yaml
+?? openspec/changes/simplify-authoring-ribbons/proposal.md

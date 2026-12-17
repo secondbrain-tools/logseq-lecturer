@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "change": "align-product-display-names",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "b992e09a73d9b38eb4910cb18e406441d47dc7ee2676632c8a278824065cbd9b"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "53ae8acd8fe578e14274b3551968dc036cfcf988f0ad36bd443d42c56e98763c"
+    },
+    {
+      "path": "design.md",
+      "sha256": "391412bca45127a787e4b3ce0c9ec3959406ca6e94a3b75a3fb094eeb0a17279"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "fb837018765424b88719eda6f98fe769b4ac58c341bf501e92133f2cbabf7d3d"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "50562c606ca94a54c9c1e03a8fef8f4708c8312120e9eb3d90f0abd2c7dac4c4"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "7206bd958449363f1c0c97966c87105d86380a55e65b6b3a8b128226628c1967"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "bf7dde2353c423f7e90d1b94520b9b06401da63d8ca65d520a40dd3d0d27213d"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "b86a1c7d19de39da437405b2b4f49c3cc786cb869aa10c76177ce607692234da"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "d90cebd7ce836633a8800263ba04d63cbec1f0f06ba826485e5c7e4a1343e890"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Verified the previously merged requirement and every scenario against the maintained specification.",
+    "files": [
+      {
+        "source": "specs/suite-distribution/spec.md",
+        "target": "openspec/specs/suite-distribution/spec.md",
+        "sha256": "db1500fea65d69806b262057e928b481f126b8a762fe6e747f92c4cc1fc4047f"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The change identifies no model, contract, view or ADR companion.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the documented names, stable technical identity, package metadata and rendered documentation on the qualified local candidate.",
+    "files": [
+      {
+        "path": "README.md",
+        "sha256": "23dcc415eeb96f95c3c628a085e246de6c5ac9f9c013db458f9a64b752b922d5"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "5c216bda45055d10f8a6eaa2a2d6e294f9b38b9c76f4abe8ff9c9cb3afab92cd"
+      },
+      {
+        "path": "apps/logseq-plugin/package.json",
+        "sha256": "662877845c1efc18b6ca171ed9b66a446620d714d21cf7a720004aa3f135d7d9"
+      },
+      {
+        "path": "apps/logseq-plugin/src/startup.js",
+        "sha256": "c542d5153438db12cbc4661e7803ca097e20632d8ea76e8389aef7a070ee1165"
+      },
+      {
+        "path": "apps/logseq-plugin/dist/BUILD.json",
+        "sha256": "349e1b9a1b457ba0442521556ee29223245bcd44eb18b18126ebef93061ce5c3"
+      },
+      {
+        "path": "apps/publisher/app/gui.py",
+        "sha256": "9f220b9e9ab00666d0dd2d7982fe84e8fec1b6ada791c54c33d6cefcfb113c90"
+      },
+      {
+        "path": "scripts/appimage.py",
+        "sha256": "928295e1496f71d81b43f6494ff3d31820e0a3c7c68b0c31e5818622cb66c52c"
+      },
+      {
+        "path": "docs/migration/current-qualification/candidate.json",
+        "sha256": "7f5f5c09298956f123cabfe49fc94c51272770121fe4ebe1f8cb83e448afa780"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-distribution/spec.md",
+      "openspec/specs/suite-distribution/architecture/ADR-suite-002.md"
+    ]
+  }
+}

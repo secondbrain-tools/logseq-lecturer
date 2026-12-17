@@ -1,0 +1,112 @@
+{
+  "variant": "small",
+  "cold": {
+    "count": 1,
+    "errors": 0,
+    "median": 1084,
+    "p90": 1084
+  },
+  "coldPaint": {
+    "count": 1,
+    "errors": 0,
+    "median": 1084,
+    "p90": 1084
+  },
+  "coldOpen": {
+    "count": 1,
+    "errors": 0,
+    "median": 107,
+    "p90": 107
+  },
+  "warmReady": {
+    "count": 5,
+    "errors": 0,
+    "median": 1265,
+    "p90": 1604
+  },
+  "warmPaint": {
+    "count": 5,
+    "errors": 0,
+    "median": 1265,
+    "p90": 1604
+  },
+  "warmOpen": {
+    "count": 5,
+    "errors": 0,
+    "median": 114,
+    "p90": 192
+  },
+  "editCommitToReload": {
+    "count": 2,
+    "errors": 0,
+    "median": 571,
+    "p90": 571
+  },
+  "editDriverAck": {
+    "count": 2,
+    "errors": 0,
+    "median": 1.3034812239930034,
+    "p90": 1.3034812239930034
+  },
+  "raw": {
+    "variant": "small",
+    "cold": [
+      {
+        "open": 107,
+        "availability": 349,
+        "ready": 1084,
+        "revealPaint": 1084,
+        "total": 1084
+      }
+    ],
+    "warm": [
+      {
+        "open": 179,
+        "availability": 504.20000000298023,
+        "ready": 1265,
+        "revealPaint": 1265,
+        "total": 1265
+      },
+      {
+        "open": 42,
+        "availability": 342.20000000298023,
+        "ready": 1014,
+        "revealPaint": 1014,
+        "total": 1014
+      },
+      {
+        "open": 50,
+        "availability": 219.1000000089407,
+        "ready": 905,
+        "revealPaint": 905,
+        "total": 905
+      },
+      {
+        "open": 192,
+        "availability": 701.2000000029802,
+        "ready": 1604,
+        "revealPaint": 1604,
+        "total": 1604
+      },
+      {
+        "open": 114,
+        "availability": 651.6999999880791,
+        "ready": 1457,
+        "revealPaint": 1457,
+        "total": 1457
+      }
+    ],
+    "edits": [
+      {
+        "commitToReload": 284,
+        "driverAckSeconds": 1.1383086510031717,
+        "total": 284
+      },
+      {
+        "commitToReload": 571,
+        "driverAckSeconds": 1.3034812239930034,
+        "total": 571
+      }
+    ]
+  }
+}

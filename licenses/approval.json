@@ -1,0 +1,10 @@
+{
+  "maintainer": null,
+  "reviewSha256": null,
+  "nativeEvidence": null,
+  "pending": [
+    "Confirm static dependency closure and notice coverage for Typst, Jogs, Pillow and CPython from upstream build records",
+    "Verify the launcher base libraries and corresponding source instructions",
+    "Confirm redistribution terms for templates and exported scripts"
+  ]
+}

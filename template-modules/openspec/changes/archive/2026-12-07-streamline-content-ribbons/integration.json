@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "change": "streamline-content-ribbons",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "23ff14e0fe43e494c9b25b708db78a6ff8bea3b9a254b8351b3bc1caa9879cee"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "913a73896a376da90e53b656ce0d509625de4031bc6732fb9e40fbbd398b64ee"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "62708e330313d15e39c0591bb1efce0d05b462021e959a9913bff25e428ab346"
+    },
+    {
+      "path": "design.md",
+      "sha256": "22356e85fb4c1593afa742c71a31f7d8f5eb9d5e819a1b9e853a0897d1fa6f55"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "a85343727db0b2ab5a2b9222625509823a60b54ce789949318392070cf14fcfc"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "a317282346b2568bdd3b50efa7067e4f3a92ca33c0c427448dea488637f59b7f"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "68f90db38761c1577266214486c2652541589da51e464c2c517ceeca625e98c9"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "1670d1a49d914a52b55ceb1482c91073d2f1f1e7699019829797cd75d448014b"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "e9e633b955b69010e8ee0cc1358393c62b33231ca8a6a358263d2a292943d8c3"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "6125ab08e3faad3a0a8d7f55a75c77efc4f2033e90d75643b12a14d073c6fba2"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Delta merged by hand into the main spec on 2026-12-07: four MODIFIED blocks replaced, four ADDED requirements placed beside related ones; other requirements byte-identical.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "adef78195b51cc8b752fea6e76e2f75a627e860c05785496b5cb13fda16290a1"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Implementation map published; only the sections Task-oriented Edit publication binding and Enforced dependencies changed, all named paths and symbols checked.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "62708e330313d15e39c0591bb1efce0d05b462021e959a9913bff25e428ab346"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Catalog: authoring-ribbons depends on media-sizing. Handbook page includes the map unchanged and renders the new sections. contracts/README.md, glossary, domain model and building-blocks.md reviewed without change.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "c3c917959d73fd107b589d480b3cedbd294030b86af9457e694d3fd599c14f8c"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      }
+    ],
+    "references": [
+      "contracts/README.md",
+      "openspec/specs/media-sizing/spec.md",
+      "openspec/system-architecture/building-blocks.md",
+      "openspec/system-architecture/glossary.md",
+      "openspec/specs/suite-foundation/domain-model.md"
+    ]
+  }
+}

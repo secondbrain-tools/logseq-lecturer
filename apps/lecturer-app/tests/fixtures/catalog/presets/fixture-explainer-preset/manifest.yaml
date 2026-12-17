@@ -1,0 +1,5 @@
+id: fixture-explainer-preset
+type: preset
+name: Fixture explainer preset
+apps:
+  - fixture-explainer

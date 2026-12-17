@@ -1,0 +1,10 @@
+id: rectdraw
+type: plugin
+name: Rectdraw
+output-root: plugin/rectdraw
+
+outputs: [presentation]
+inject:
+  html-body-end: [native-plugin.js]
+
+include-paths: [rectdraw.js, native-plugin.js]

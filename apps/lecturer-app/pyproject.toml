@@ -1,0 +1,46 @@
+[project]
+name = "logseq-lecturer"
+version = "0.10.0"
+description = "Native Logseq DB publications with immutable HTML/PDF generations"
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+    "Jinja2==3.1.4", "Markdown==3.6", "MarkupSafe==2.1.5",
+    "PyYAML==6.0.1", "typst==0.15.0", "Pillow==12.0.0", "requests==2.32.3",
+    "jeepney==0.9.0",
+]
+
+[project.scripts]
+logseq-lecturer = "app.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.1",
+    "build==1.3.0",
+    "nuitka>=2.5.1",
+    "ruff",
+]
+presentation = [
+    "pywebview",
+    "qtpy",
+    "PyQt6",
+    "PyQt6-WebEngine",
+]
+
+[tool.ruff]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"app" = ["licenses/notices.json", "fonts/*", "assets/*", "builtin_artifacts/**/*", "builtin_artifacts/**/.*", "typst-packages/**/*", "typst-packages/manifest.json"]
+"app.contracts" = ["*.json", "README.md"]
+"app.renderer" = ["resources/*.css", "resources/*.html", "resources/*.typ", "resources/*.json", "resources/table-designs/*.css", "resources/runtime/*"]
+
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"

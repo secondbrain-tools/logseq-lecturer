@@ -1,0 +1,315 @@
+@import "table-designs/topic-outline-table.css";
+@import "table-designs/topic-tag-table.css";
+@import "table-designs/topic-step-table.css";
+@import "table-designs/table-bullets.css";
+@import "table-designs/topic-band-table.css";
+@import "table-designs/topic-panel-table.css";
+@import "table-designs/topic-lane-table.css";
+@import "table-designs/topic-card-table.css";
+@import "table-designs/topic-showcase-table.css";
+
+/**
+ table classes
+
+ required mode: is-column-table/is-col-table or is-row-table
+
+ additonal modifiers:
+  - reset to default bullets:  .default-bullets
+
+  is-full-width ,  is-readable-width,  is-medium-width,  is-narrow-width , is-fit-width
+**/
+
+/***** column-table mode *****/
+
+slide-deck .reveal table.is-column-table,
+slide-deck .reveal table.is-col-table {
+    border-collapse: separate;
+    border-spacing: var(--column-gap, var(--topic-column-gap, 0.9rem)) 0;
+}
+
+/***** opt-in aligned image rows (column-first outline tables) *****/
+
+slide-deck .reveal table.has-table-images .table-image-slot {
+    height: var(--table-image-height, 8rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+/* Images may arrive inside paragraphs, links, fragments or figure wrappers.
+   Bound those wrappers too, without replacing inline p.width / p.height. */
+slide-deck .reveal table.has-table-images .table-image-slot :where(div, p, figure, a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    max-width: 100%;
+    max-height: var(--table-image-height, 8rem);
+    margin: 0;
+    gap: 0.5rem;
+}
+
+slide-deck .reveal table.has-table-images .table-image-slot img {
+    display: block;
+    flex-shrink: 1;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: var(--table-image-height, 8rem);
+    margin: 0;
+    object-fit: contain;
+}
+
+/***** row-table mode *****/
+
+slide-deck .reveal table.is-row-table {
+    border-collapse: separate;
+    border-spacing: var(--row-column-gap, 0) var(--row-gap, 0.55rem);
+    margin: var(--row-table-margin, 1.2rem auto);
+}
+
+slide-deck .reveal table.is-row-table th {
+    width: var(--row-label-width, 38%);
+    vertical-align: top;
+}
+
+slide-deck .reveal table.is-row-table td {
+    vertical-align: top;
+}
+
+slide-deck .reveal table.is-row-table th,
+slide-deck .reveal table.is-row-table td {
+    text-align: left;
+}
+
+/***** opt-in image columns (row-first outline tables) *****/
+
+slide-deck .reveal table.is-row-table.has-table-image-column {
+    table-layout: auto;
+    width: var(--table-width, 100%);
+}
+
+/* Colgroup order follows the selected image position. Keep columns transparent
+   so they do not fill the gaps between separate row cards. */
+slide-deck .reveal table.is-row-table.has-table-image-column > colgroup > col {
+    background: transparent;
+}
+
+/* A zero preferred column width asks automatic table layout to shrink this
+   column to its content, not to reserve an arbitrary default width. The slot
+   below supplies the image's intrinsic width (or an explicit CSS override). */
+slide-deck .reveal table.is-row-table.has-table-image-column > colgroup > .table-image-column {
+    width: 0;
+}
+
+slide-deck .reveal table.is-row-table.has-table-image-column > colgroup > .table-label-column {
+    width: var(--row-label-width, 38%);
+}
+
+/* Let the colgroup own label sizing. Long text must wrap without forcing
+   extra space in the image column. */
+slide-deck .reveal table.is-row-table.has-table-image-column > tbody > tr > th,
+slide-deck .reveal table.is-row-table.has-table-image-column > tbody > tr > td {
+    width: auto;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+slide-deck .reveal table.is-row-table.has-table-image-column > tbody > tr > .table-image-cell {
+    vertical-align: middle;
+}
+
+/* Row tables align images through a shared column, not a fixed-height row.
+   Small images and empty slots must not impose the column-table slot height.
+   --table-image-height remains an upper bound for large images.
+   Width also follows the images; --table-image-width optionally sizes the
+   image area explicitly, excluding the enclosing cell's padding. */
+slide-deck .reveal table.is-row-table.has-table-image-column .table-image-slot {
+    width: var(--table-image-width, max-content);
+    margin-inline: auto;
+    height: auto;
+    max-height: var(--table-image-height, 8rem);
+    max-width: 100%;
+}
+
+/* Reveal's automatic stretch dimensions are not a user sizing request.
+   Let unsized images keep their aspect ratio in the content-sized column. */
+slide-deck .reveal table.is-row-table.has-table-image-column .table-image-slot img.r-stretch {
+    width: auto !important;
+    height: auto !important;
+}
+
+/***** equal column utilities *****/
+
+slide-deck .reveal table.equal-columns {
+    table-layout: fixed;
+    --column-gap: 2rem;
+}
+
+slide-deck .reveal table.equal-columns th,
+slide-deck .reveal table.equal-columns td {
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/* fallback if equal-columns is used without is-column-table / is-col-table */
+slide-deck .reveal table.equal-columns:not(.is-row-table) {
+    border-collapse: separate;
+    border-spacing: var(--column-gap, 2rem) 0;
+}
+
+/***** larger column gap *****/
+
+slide-deck .reveal .larger-gap table.equal-columns,
+slide-deck .reveal table.equal-columns.larger-gap {
+    --column-gap: 4rem;
+}
+
+/** table width utilities **/
+/***** table width utilities *****/
+
+slide-deck .reveal table.is-full-width {
+    --table-width: 100%;
+}
+
+slide-deck .reveal table.is-readable-width {
+    --table-width: min(100%, 82rem);
+    margin-inline: auto;
+}
+
+slide-deck .reveal table.is-medium-width {
+    --table-width: min(100%, 60rem);
+    margin-inline: auto;
+}
+
+slide-deck .reveal table.is-narrow-width {
+    --table-width: min(100%, 48rem);
+    margin-inline: auto;
+}
+
+slide-deck .reveal table.is-fit-width {
+    --table-width: auto;
+    margin-inline: auto;
+}
+
+/***** row utilities *****/
+
+/* larger vertical gap between rows */
+slide-deck .reveal .larger-row-gap table.is-row-table,
+slide-deck .reveal table.is-row-table.larger-row-gap {
+    --row-gap: 0.9rem;
+}
+
+/* smaller vertical gap between rows */
+slide-deck .reveal .compact-row-gap table.is-row-table,
+slide-deck .reveal table.is-row-table.compact-row-gap {
+    --row-gap: 0.35rem;
+}
+
+/* wider label column in row mode */
+slide-deck .reveal table.is-row-table.wide-row-labels {
+    --row-label-width: 44%;
+}
+
+/* narrower label column in row mode */
+slide-deck .reveal table.is-row-table.narrow-row-labels {
+    --row-label-width: 30%;
+}
+
+/***** bullets old *****/
+/*
+slide-deck .reveal table.topic-card-table ul,
+slide-deck .reveal table.topic-card-table ul,
+slide-deck .reveal table.topic-panel-table ul,
+slide-deck .reveal table.topic-lane-table ul,
+slide-deck .reveal table.topic-showcase-table ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+}
+
+slide-deck .reveal table.topic-band-table li,
+slide-deck .reveal table.topic-card-table li,
+slide-deck .reveal table.topic-panel-table li,
+slide-deck .reveal table.topic-lane-table li,
+slide-deck .reveal table.topic-showcase-table li {
+    position: relative;
+    padding-left: 1.1em;
+    margin: 0.4em 0;
+    line-height: 1.35;
+}
+
+slide-deck .reveal table.topic-band-table ul > li::before,
+slide-deck .reveal table.topic-card-table ul > li::before,
+slide-deck .reveal table.topic-panel-table ul > li::before,
+slide-deck .reveal table.topic-lane-table ul > li::before,
+slide-deck .reveal table.topic-showcase-table ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+
+    width: 0.38em;
+    height: 0.38em;
+
+    background: var(--suite-accent);
+    border-radius: 50%;
+}
+
+slide-deck .reveal table.topic-band-table ul ul > li::before,
+slide-deck .reveal table.topic-card-table ul ul > li::before,
+slide-deck .reveal table.topic-panel-table ul ul > li::before,
+slide-deck .reveal table.topic-lane-table ul ul > li::before,
+slide-deck .reveal table.topic-showcase-table ul ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+
+    width: 0.55em;
+    height: 0.12em;
+
+    background: var(--suite-accent);
+    border-radius: 999px;
+}
+*/
+/** small dash marker **/
+/**
+
+slide-deck .reveal table.topic-card-table ul > li::before,
+slide-deck .reveal table.topic-panel-table ul > li::before,
+slide-deck .reveal table.topic-lane-table ul > li::before,
+slide-deck .reveal table.topic-showcase-table ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+
+    width: 0.55em;
+    height: 0.12em;
+
+    background: var(--suite-accent);
+    border-radius: 999px;
+}
+**/
+
+/** checkstyle marker **/
+
+/**
+slide-deck .reveal table.topic-card-table li::before,
+slide-deck .reveal table.topic-panel-table li::before,
+slide-deck .reveal table.topic-lane-table li::before,
+slide-deck .reveal table.topic-showcase-table li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    color: var(--suite-accent);
+    font-weight: 800;
+    font-size: 0.85em;
+}
+**/

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "change": "improve-pdf-readability",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "e30ccabd340542c3c54f5c8c8265fb3db3aa6e24d43ed5015c08238900c9019b"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "f50b55efe73bbabb663600f6a6dd10dc8c947e85767a99f43b6a04468ea6d16c"
+    },
+    {
+      "path": "design.md",
+      "sha256": "ea11742067001656784a20f1767f0dfac419ea7236929da1d8813358f3742660"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "3cf0bc5886c6de5001cb98b0f3bd6dd64f48753415434a4ae7e151499afe78f5"
+    },
+    {
+      "path": "evidence/protected-snapshot-after.sha256",
+      "sha256": "09d3abd962d0d6166ff98d40f5e10874f6112db89b0fdef09a580535d7db4b8e"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "09d3abd962d0d6166ff98d40f5e10874f6112db89b0fdef09a580535d7db4b8e"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "568db4f9e6df1d011690183eeb07648f47abfb602192cdfd29a26bb6eb02c724"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "65cf764b0555a7517b5d7c9111353d0040e675a270d620703fbdf92a456d2ff6"
+    },
+    {
+      "path": "specs/neutral-default-theme/spec.md",
+      "sha256": "17fe589e3779ae05281800812a33b96c57a0d3680f4b38bb38c78899762264b1"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "c0c00cba6585261e8b7738cd857181ee4d9d2b6c88235ca0dac019143a3d03f2"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "e31409ea15f151b73d25c925a04859a43b744b82ab9e9a1e74145f48def9d417"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/neutral-default-theme/spec.md",
+        "target": "openspec/specs/neutral-default-theme/spec.md",
+        "sha256": "70a0a48f610649d06fc96da182a089b21f7282194a461a94b33926b150827475"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The change has no separate protected companion publication in the approved mapping.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the mapped consumers, links, symbols and supporting sections against the current baseline.",
+    "files": [
+      {
+        "path": "apps/lecturer-app/MODULAR_TEMPLATES.md",
+        "sha256": "cb5c75a6e48b1e284f971af6b067d7109c659dbb58675da588802ba133cc0e4e"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "e87df2acb3015ab43eb1892e285e3dcb534df9537007bb9b36ec686e1ae5d6c4"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/themes.md",
+        "sha256": "ad36a8b05aa78b4aa90b7c4478f5acfb78d3dfedea9ef1a440ac610f75825ef9"
+      }
+    ],
+    "references": []
+  }
+}

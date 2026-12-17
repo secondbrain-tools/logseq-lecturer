@@ -1,0 +1,222 @@
+# Implementation map
+
+## Boundaries and composition
+
+| Process | Owning boundary | Binding |
+| --- | --- | --- |
+| Install schema / Edit publication | Authoring | src/main.js composes SchemaInstaller, model, SDK API and settings store; outline/inspector use ribbonModel/ribbonPlacement metadata with shared ribbon groups/details, and outlineModel and shared RibbonSaves → saveOutlineField with injected formatting-context ancestry reads; src/setup-status.js derives Setup status, schema fingerprint and plan summaries without host I/O, and main.js composes it with the settings store and injects the fingerprint into SchemaInstaller |
+| Capture snapshot | Publishing acquisition | Desktop `app.ui.ui_calls.UiCalls` and CLI `app.cli.main` compose `app.logseq.gateway.NativeGateway` with an authenticated `Endpoint` and `http_transport`. `NativeGateway.connect` checks the reported host version, DB capability, graph identity and required native reads before establishing the session used by the repository and snapshot acquisition. |
+| Plan output | Publishing planning | app.authoring.boundary.validate_model → NativeAdapter → TargetPlanner |
+| Publish direct output / Publish generation | Publishing application and composition | `app.native_processor.NativeProcessor` selects `DirectPublisher` or the existing `GenerationPublisher` staging path for `OutputLifecycle` and binds shared renderers and compiler. |
+| Commit generation | Publishing filesystem adapter | GenerationPublisher stages files and atomically replaces current.json |
+| Follow preview | Publishing delivery adapter | `NativePreviewService` and the detached server read completed direct builds through `GenerationPublisher.published` and immutable pins through Generation lookup. `RuntimeSessionService` binds sessions to the selected Presentation. |
+| Report problems | Publishing delivery adapters | `app.authoring.boundary.locate_all` (composing `app.authoring.source_location.SourceLocator` with `NativeAdapter.kind`) and `NativeProcessor._located` attach Source locations. `app.authoring.diagnostic_text.describe` renders English text. `app.ui.problem_list.ProblemList`, composed in `app.gui` with `webbrowser.open`, the Tk clipboard and `UiCalls.logseq_graph_name`, presents the text, and `app.cli` adds `problems` to its JSON. |
+| Migrate from Publisher | Authoring (temporary transition) | `src/transition/publisher-migration-view.js`, composed in `src/main.js`, drives `src/transition/publisher-migration.js` (detection, review, migrate, verify, removal) over the transition block of `src/api.js`; `src/transition/publisher-migration-plan.js` plans without host I/O, and `src/transition/publisher-identity.js` supplies the Publisher identity. `scripts/architecture-js.mjs` allows only these importers. |
+| Capture snapshot (native identity) | Publishing acquisition | `app.logseq.native_identity` (core) derives every plugin property and class ident; a literal-ident rule in `scripts/architecture.py` rejects idents elsewhere. `app.logseq.snapshot` raises `PUBLISHER_GRAPH_NOT_MIGRATED` through `app.transition.publisher_graph`. |
+| Publishing transition | Publishing composition (temporary transition) | `app.transition.publisher_settings` (called by `app.gui` and `app.cli`), `app.transition.publisher_output` (`app.artifacts.locations`, `app.artifacts.retention`), `app.transition.publisher_templates` (`app.renderer.template_shell`) and `runtime/publisher-aliases.js` (staged by `app.renderer.runtime`). `scripts/architecture.py` names the only allowed importers. |
+
+The Tk GUI and CLI drive the same export pipeline. NativeProcessor remains the explicit existing composition boundary; no service locator or empty wrappers are introduced. app.authoring is consumer normalization within Publishing, not the Authoring deployment context.
+
+### Current-build publication
+
+Desktop `app.ui.ui_calls.UiCalls` resolves the selected Output Directory, and `app.cli.main` resolves the CLI option, YAML and store fallback. Watch-triggered exports use the desktop path. `NativeProcessor` composes `OutputLifecycle`, `GenerationPublisher`, `CurrentBuildWriter` and the selected direct staging adapter. It passes native ancestry to the layout allocators. `ArtifactLocations` maps Generation identities to validated readable and legacy locations. `CurrentBuildWriter` assigns the stable build path and maps the public PDF name from the Publication title.
+
+`GenerationStage.commit` validates the immutable closure and publishes its pointer. `GenerationPublisher.reconcile_build` repairs missing stable files from that closure. `DirectStage.commit` validates requested output and installs it through the writer's recovery journal. `published.read_direct` interprets the completed build state. Desktop opening, detached startup, Artifact actions and Preview consume the mode-aware reader. The executable dependency graph rejects concrete writer, location and direct publisher imports from the application lifecycle. Filesystem, resource delivery, installed CLI and desktop checks exercise the bound adapters.
+
+Follow preview enters through desktop eligibility in `app.presentation.opening._presentation_generation` or the stable live route. `NativePreviewService.open_publication` verifies the declared HTML entrypoint of the selected completed output. Resource delivery uses `_open_resource` and `_verify_resource` to validate the opened file for the authorized dependency. The direct route checks the current build under the Publication lock before opening a file. History and pinned routes retain Generation selection, resource scope and lease behavior.
+
+During Publish direct output and Publish generation, `UiCalls.processor` binds shared bounded `VerifiedFiles` evidence to fresh `NativeProcessor` instances. `GenerationPublisher.validate_target` and `CurrentBuildWriter` compare opened file versions before reusing prior digest checks. The processor supplies `GenerationPublisher.verify_cache_object` to `TemplateMaterializer` to reuse evidence for immutable cache objects. Installed regular files have independent backing. `OutputLifecycle` still calls the publication adapter and owns the target and job decisions. Strict verification uses the digest path.
+
+`PresentationRenderer.render` bundles supported captured table styles in order while leaving the source resources available. The [App Component placement and mounting binding](#app-component-placement-and-mounting) describes the generated Reveal runtime’s startup and lifecycle.
+
+## Contextual Edit publication binding
+
+`apps/lecturer-plugin/src/formatting-context.js` resolves Slide containment through injected parent reads and selects an own-content field subset without native tag mutation. Ordinary text has no new surface; generic Block fields stay in tagged editing. Display, search, presets, summaries and application saves consume the same subset. Explicit Lecturer types keep one existing editor, including Table captions. `outline-fields.js` composes this with typed parsing, graph/session checks, optimistic field checks and read-back. `outline-controls.js` and `main.js` drive the shared save boundary; `formatting-presentation.js` selects view labels/details. `content-context.js` recognizes both fenced text and native Logseq code display metadata. Display reads share `outlineReadSnapshot`; mutation validation uses fresh gateway reads. Native controls remain available on contextual nodes.
+
+Regression coverage includes formatting-context, outline-fields, outline-performance and the compiled slide-context UI smoke. The isolated official Logseq harness exercises native writes and reparenting. Publishing regression `test_slide_context_formatting.py` uses declared synthetic subtree variants through NativeAdapter, full SettingsResolver, TargetPlanner, existing Figure registration, HTML rendering and compiled PDF rendering for native/Markdown table captions and references. No plugin source is imported by Publishing.
+
+## Task-oriented Edit publication binding
+
+`apps/lecturer-plugin/config/ribbon.js` and `src/ribbon-model.js` describe task/header/detail placement, group order, output targets and the control form of each choice (`ribbonControl`, `ribbonFallback`) from supplied schema and model values, without host I/O. `src/ribbon-linking.js` derives the linked or split state of Layout, View, Tone and Bullets from stored values and returns linked edits, Linear in document and Join as ordered write lists of existing fields; it performs no writes itself. A presentation-only layout (`PRESENTATION_ONLY_LAYOUTS`) without a shared value is reported as the linked value (`presentationOnly`), and `linearControl` renders Linear in document fixed on for it. `src/ribbon-view.js` renders shared navigation, groups, accessible detail state, the toggle, segmented control, gallery, swatch row, alignment grid, output marks and link tools, and commits only through a callback that its caller supplies. `src/outline-controls.js` and the inspector in `src/main.js` compose those descriptors with authoring commit triggers: the outline submits an activation, or a write list in order, through its guarded save; the inspector keeps a hidden canonical select per choice, stages the activation as a draft and commits it with Save, and submits Join as sequential guarded saves through the shared RibbonSaves instance. `completeLength` in `src/authoring-contract.js` completes a plain-number length to `em` in both commit paths before validation. The same RibbonSaves instance orders both surfaces in main.js. The DOM adapter ribbon-text-input.js submits eligible edited text; the application coordinator passes draft revisions to the injected guarded save and acknowledges verified results. SchemaInstaller and LogseqGateway still provide the graph session and native I/O. Header type selectors retain actual-tag authority. Visibility labels translate existing native enum values without changing packaged defaults or subtree exclusion; Publication restrictions remain inspectable through native recovery. Search, group state and both views share one primary placement. The same pure presentation model supplies default-state captions and equivalent Inherit menu consolidation, preserving stored identities and avoiding a second export resolver. Shared property-help rendering derives numeric ranges and format guidance from existing constraints; its document-level manager anchors help on labels, on symbol controls and their options (name stage after half a second, full help after two seconds), on group titles and on touch long presses, without graph access. `coalesce()` in `src/report.js` throttles operation-report rendering during schema operations.
+
+`tests/ribbon-saves.test.js` checks ordering, duplicate requests, revision acknowledgment and failure handling. `tests/ribbon-organization.test.js` checks exhaustive type/field ownership and contextual exclusions. `tests/ribbon-linking.test.js` checks link states, linked edits, Join plans and the presentation-only layouts; `tests/ribbon-controls.test.js` checks control forms, fallbacks and length completion. The compiled `scripts/ribbon-smoke.mjs` gate exercises layout, visibility/type/reset, details, drafts, help stages, faults, control forms and linked settings (`tests/ribbon-controls-ui-smoke.mjs`), performance and contextual formatting including media size rows and caption placement, and the Setup flow in `tests/setup-ui-smoke.mjs`; CI and the release build invoke it after building and provisioning Chromium. `tests/e2e/specs/ribbon.spec.mjs` exercises actual typed writes/read-back in isolated Logseq through the visible control forms (helper `tests/e2e/ribbon-ui.mjs`). `tests/e2e/specs/readme-procedures.spec.mjs` follows the user guide procedures for publication settings and media sizes in its own profile and reads every result back from the native DB. `tests/e2e/specs/ribbon-profile.spec.mjs` exercises native profile configuration, inspector reference assignment and local override/reset; an explicitly configured installed-wheel leg verifies committed HTML/PDF exports and records when it is not run. Packaged resolver/planner tests retain visibility fallback, template-default, ancestor and Publication behavior, and prove missing/Inherit equivalence for the five consolidated fields.
+
+### Presentation roadmap and Chapter contents bindings
+
+During Edit publication, the outline and inspector share the Contents ribbon model and guarded native writes. `config/editor-schema.js` declares the ten optional fields and `config/authoring-semantics.js` defines their target, activation and default scopes. The two groups use the shared single-line editor to save and reset headings. The Schema Installer uses existing native property and choice identity and read-back. The generated producer projections and packaged additive revision are the data boundary.
+
+During Plan output, `NativeProcessor` binds `TargetSnapshotBuilder` to the native repository and asset reader. NativeAdapter reads the active versioned fields. SettingsResolver uses its existing precedence levels and candidate provenance to preserve an explicit Chapter-local legacy exclusion. It resolves the effective Slide transition for new standalone and automatic contents. The TargetPlanner filters by output and routes notes before `plan_contents` derives both lists from visible occurrence anchors, resolves headings and suppression, and selects media. The target snapshot uses that result for required asset discovery and repeats the generated-content planning after capture.
+
+During export, `NativeProcessor` supplies the captured native/template resources and the completed plan to `PresentationRenderer`. `GeneratedContent` renders the ordered list sections, using the planned heading for the visible text and navigation name. PresentationRenderer applies the planned transition and the standard Slide Theme classification to mode-selected generated sections. The packaged native CSS arranges the lists within the available content width. The Reveal runtime uses the planned occurrence anchor for navigation and preserves browser history for contents jumps. DocumentRenderer continues on the legacy document record shape. The selected publication adapter owns completion.
+
+The verification paths are the compiled ribbon layout smoke, the isolated Logseq presentation-contents procedure with the installed Logseq Lecturer, the native presentation-contents and target snapshot tests, and the Lecturer presentation-templates browser suite. The Python and JavaScript production dependency scans and their negative controls cover these bindings. There is no new source dependency between applications, host port, rendering-to-catalog dependency or architecture exception.
+
+### Template composition and neutral design
+
+Publishing `NativeProcessor.composition_resolver` binds `TemplateCompositionResolver` with the configured fallback. Fresh defaults in config.py, TemplateDefaults and NativeProcessor select `suite-default`. Explicit request/publication/profile/preset/configuration selections retain existing precedence. `template-modules/templates/suite-default` supplies declared HTML/Typst entrypoints and appearance resources; vendor_artifacts.py produces installed builtin copies. The materializer captures the closure before renderers consume it. Shared palette defaults live in manifest authoring-defaults; profile theme values are translated by SettingsResolver/theme_values. theme.css and theme.typ hold target-local marker/decoration settings.
+
+The existing CapabilityChecker consumes additive suite-default receipts from app.qualifications.load_qualifications. The existing proof_templates.py tool can select the new exact template for real renderer/compiler qualification; normal NativeProcessor export and optional strict hash checks verify receipt consumption.
+
+Native neutral-theme tests, real generated-browser checks and isolated installed-wheel rendering exercise these bindings. Existing architecture graph and negative controls remain required.
+
+
+### Document heading numbering
+
+Edit publication uses the existing schema installer and guarded ribbon saves for the
+optional Publication and Design profile field. The Document tab places the field in
+Headings. Publishing reads the additive packaged authoring projection through
+NativeRepository and NativeDecoder. SettingsResolver applies the field only to the
+document target. TargetSnapshotBuilder uses TargetPlanner and plan_contents to
+attach labels to visible occurrence anchors. NativeProcessor binds the Typst
+renderer and compiler. DocumentRenderer and GeneratedContent reuse the plan labels
+for headings and contents entries while retaining their existing reference targets.
+
+The compiled ribbon layout smoke exercises native SDK fixture save and read-back
+and checks narrow outline and inspector fit. The document renderer tests cover
+real PDF compilation and native graph acquisition through the production export
+entry point with a host transport fixture.
+
+## Select presentations binding
+
+Publishing's desktop picker drives `NativeSelection.refresh(include_page_ancestry=True)` through `PresentationApp._load_selection` and the session-aware `BackgroundLoader`. `NativeRepository.discover` batches parent and containing-page references through `NativeGateway.query`. It normalizes the page path to UUID/title pairs and recognizes the qualified host's built-in Library root by UUID.
+
+`group_presentations` builds the searchable branches from eligible publication keys and their resolved paths. `PresentationTree` renders collapsible branches and emits leaf keys. `PresentationApp` records them in AppState, and `UiCalls.selected_keys` hands them to existing generation and watcher paths.
+
+The Python architecture checker classifies `app.logseq.presentation_selection` as application logic. The production graph negative control injects a repository import and checks that the dependency is rejected. The repository suite checks batching, invalid ancestry and moves. The Tk suite checks the selection handoff, refresh and stale-session handling. The native release wrapper includes the real Logseq HTTP test for page- and block-based publications.
+
+## Select a Theme during Plan output
+
+The CLI drives `app.cli.main` and maps `--theme` to the requested output selections. The native Authoring boundary exposes the optional Publishing Theme reference through the active additive authoring extension. `app.template_architecture.resolver.TemplateCompositionResolver` checks exact IDs, matches the Template appearance interface and resolves the single-parent chain. `app.template_architecture.materializer.TemplateMaterializer` captures the resolved Theme and its artifact-scoped assets. `app.native_processor.NativeProcessor._payload` binds the applicable resource roles to the concrete Reveal and Typst renderers. The renderers receive captured resources without reading the catalog.
+
+## Copy template
+
+`ConfigEditor.copy_builtin_template` binds the Publishing application function `copy_template` to the installed resource reader and a publishing adapter. Both concrete adapters live in `template_copy_filesystem.py`. The adapter stages and validates resources before reserving the destination, and publishes the manifest last. The Python architecture classifier marks Copy template as an application boundary. The copy operation and the subsequent settings Save are separate actions.
+
+## Local design and desktop composition
+
+The repository-root catalog supplies Suite Default. The app-local catalog adds
+Themes, App Presets, apps, plugins and runtimes. Its project Presets retain their
+IDs and dependency declarations. The resolver applies the configured Template
+fallback when a Preset supplies no Template. Obsolete development Template IDs
+follow the usual unknown-artifact path.
+
+The Tk adapter in `app/gui.py` manages target-specific Theme and independent
+App Preset overrides in `AppState`. `UiCalls.get_desktop_composition_choices`
+separates Theme and Template IDs by declared output and lists Presets eligible
+through `ArtifactManifest.is_app_preset`. `UiCalls._generate` binds the Theme
+for each target and the App Preset to its existing `PageHeaderSelection`. The watcher
+copies the current desktop state and calls the same export path.
+`NativeProcessor` binds Plan output to `TemplateCompositionResolver` for
+native fallback and compatibility. No Authoring schema field changes.
+
+`TemplateMaterializer` captures a Theme's document page module.
+`NativeProcessor._payload` binds it to `DocumentRenderer`. The shared Typst
+Template and renderer own the title and body columns. The local page module can
+supply running headers, margins and the dotted notes area. Local resources stay
+outside the public package inventory.
+
+The same capture and binding path supplies an optional document heading module.
+`DocumentRenderer` applies the module's Typst show rules to outlined chapter
+and section headings. The local Legacy Typst Headings Theme supplies both rules.
+
+## Presentation appearance
+
+Authoring uses `config/design-schema.js` and `config/authoring-semantics.js` for the optional native Title Slide style. `src/ribbon-model.js` limits the scope to typed Title Slides and Design profiles and reuses the native guarded save boundary. Publishing decodes the active additive projection and resolves the effective value through `SettingsResolver`. The Theme composition boundary admits the supported field and resolves template capabilities. The publication application binds declared, captured stylesheets in `NativeProcessor._payload`. `PresentationRenderer` applies the effective style and signals the optional edge region to the shared shell. The existing Reveal lifecycle events update the region from the active slide's visibility data. Template and Theme resource paths are shared by `TemplateMaterializer` and `CapabilityChecker`. Neither the renderer nor the Logseq extension queries the installed catalog during rendering or editing.
+
+The current table and layout semantics remain owned by their existing rules. Theme styles use `data-layout` and `data-view` on the existing rendered structures. The local Esslingen demonstration's image and CSS stay outside the public inventory.
+
+## App Component placement and mounting
+
+| Process | Owning boundary | Binding |
+| --- | --- | --- |
+| Install schema and Edit publication | Authoring | `config/schema.js` supplies the type and two string fields to the existing Setup installer and typed outline editor. The matching additive runtime revision is `apps/lecturer-app/app/contracts/app-component-authoring-extension.json`. |
+| Plan output | Publishing planning | `app.authoring.planner.TargetPlanner.plan` carries exact local IDs on visible Presentation nodes and carries authored child content into Document planning. `build_publication` enforces Slide context. |
+| Publish generation | Publishing composition | `NativeProcessor` resolves the existing target composition and captures it. `staged_composition` binds planned placements to captured app-owned modules before rendering. `BlockRenderer` emits the host and fallback using the planned occurrence. Existing output lifecycle owns commit. |
+| Start an app and mount its occurrences | Reveal browser runtime | `native-runtime.js` starts apps for visible placements first, then starts the remaining apps after an initial paint opportunity in a visible document. Each app starts once per deck and completes its optional initialization before mounting its first visible host. The runtime updates placements from the deck's Slide and fragment state. The LLM adapter creates shared deck state during app initialization. The LLM and ANN adapters consume individual hosts through `mountComponent`. |
+
+The authoring and planning modules consume serialized data. Publication
+composition binds adapters. The runtime calls app modules in the browser.
+There are no imports from Authoring to the Lecturer app Python package, from
+the Publishing planning core to renderer or catalog adapters, or from
+the Lecturer app to Lecturer plugin source. The existing Python and JavaScript
+dependency graphs and their negative controls cover these bindings.
+
+The fixture export tests exercise acquisition, composition, asset ownership,
+atomic output and fallback. The Chromium production test serves the committed
+closure and uses the actual components. The pinned native Logseq harness
+exercises Setup and real editing independently of that captured-row fixture.
+
+During Edit publication, the two Logseq editor adapters share
+`artifactListControl` and submit its ordered data through `saveOutlineField`.
+The pure `artifact-list.js` reader reuses the Authoring validator. App ID
+suggestions use `appIdSuggestions` with injected native graph reads. The
+compiled editor fixture exercises retention, inheritance, guarded writes and
+the readable App Component name. Publishing uses the existing stored values.
+
+The two editors share `documentFallbackHint`. The outline attaches the cue
+next to the owned native child area and removes it with the editor. The
+inspector places it with the selected App Component's controls. Publishing
+continues to use the existing child Visibility values during Plan output.
+
+The two editors also share `appComponentTitle`. It derives the primary
+title from the exact Component ID and uses the existing plug glyph and
+secondary App Component label. The exact ID field uses its existing editor.
+
+For Capture snapshot, `NativeProcessor` acquires the generation job lease
+and binds `TargetSnapshotBuilder` to `TemplateMaterializer` and its configured
+`ImmutableResourceCache`. Native renderers request only the captured inputs
+they interpret. `GenerationPublisher` validates committed resource bytes and
+resolves paths for `NativePreviewService`. `TemplateMonitor` reuses file-version
+checks to avoid rehashing large inputs on every poll. The native App Component
+export, materialization, Preview, and watcher tests exercise these bindings.
+
+## Fit slide content and Media size
+
+| Process | Owning boundary | Binding |
+| --- | --- | --- |
+| Edit publication | Authoring | `config/design-schema.js` defines `presentation_media_size` (`media.size`), `presentation_media_preferred_height`, `presentation_media_min_height`, `document_media_size` (`media.size`), `document_media_max_height` and the Fixed size dimensions `{presentation,document}_media_{width,height}`, and relabels `media_fit` as *Cropping*. `config/authoring-semantics.js` (schema version 18) gives the defaults `fit` and `text` and the activations, including the per-output complete Fixed size frame for cropping. `config/authoring-scope.js` retires `media_width`, `media_height` and `presentation_media_autoscale`; the `natural` choice is legacy. `src/ribbon-model.js::ribbonPlacement` puts media fields into Presentation, Shared and Document columns. The packaged extension `apps/lecturer-app/app/contracts/media-sizing-authoring-extension.json` adds the new fields and revises the changed ones. |
+| Contract revision | Authoring → Publishing | `app.contracts.extensions.extend_authoring` applies `reviseFields` after additions (ADR-suite-011); `scripts/contracts-check.mjs` compares the final field state with the producer projection. |
+| Publish generation | Publishing HTML adapter | `app.renderer.block_renderer.BlockRenderer.media_size` validates the Presentation values (`MEDIA_SIZE_INVALID`, `MEDIA_PREFERRED_HEIGHT_INVALID`, `MEDIA_MIN_HEIGHT_INVALID`, `MEDIA_WIDTH_INVALID`, `MEDIA_HEIGHT_INVALID`, `MEDIA_FIT_INVALID`) and emits the frame style and `data-pub-media-size` / `data-pub-min-height`. `resources/native.css` declares `--pub-media-preferred-height`. `app.media.diagrams.animated_svg` fills its wrapper. |
+| Publish generation | Publishing Typst adapter | `app.renderer.typst_renderer.DocumentRenderer.media_size` measures the picture in Typst (`layout`, `measure`) for Text width and Original size, applies the maximum height (default 50 % of the body height, `MEDIA_MAX_HEIGHT_INVALID`) and the Fixed size dimensions and cropping. |
+| Fit slide content | Reveal browser runtime | `content-fit.js::autoscaleMedia` handles `[data-pub-media-size]`: the start height is limited by the column width at the picture's ratio (`maximumHeight`), and `distribute` shares free height among Fill free space media up to those maxima. `native-runtime.js::fitContent` runs on Slide change, resize, media `load` and `loadedmetadata`, font readiness and content mutation. It calls `content-fit.js::fitSlide`, which applies `autoscaleMedia` per bounded box and then `uniformScale`, measuring `needed` heights of `boundedBoxes`. It records `section.pub-slide[data-pub-content-scale]` and dispatches `lecturer-content-fit`. `app.renderer.runtime` injects `content-fit.js` before `native-runtime.js`. |
+| Follow preview (status) | Publishing Preview shell | `app.presentation.native_preview.SHELL::updateFitNotice` reads the current Slide's `data-pub-content-scale` through same-origin `LecturerDeck` access and shows *Slide content reduced to N %* below 0.95, after problem messages. |
+| Plan output | Publishing planning | Retired inputs are reported by `app.authoring.native_adapter` (`RETIRED_INPUT`, `RETIRED_CHOICE`) and skipped by the resolver and planner. |
+
+Checks: `apps/lecturer-app/tests/native/test_media_sizing.py` (including compiled Typst frames), `test_contract_revisions.py`, `test_native_adapter.py`, `content_fit.test.cjs`, `tests/e2e/production-specs/content-fit.spec.mjs` (listed in `scripts/release.py::native`), `preview-status.spec.mjs`, and the plugin tests `design-authoring.test.js`, `ribbon-organization.test.js` and `slide-context-ui-smoke.mjs`.
+
+## Diagnostics and Slide references
+
+**Publishing**
+
+- Capture snapshot reads the complete native outline before target filtering. `SnapshotAcquirer._slide_references` projects graph-owned eligibility through the native decoder and passes it to `publication_references` and `chapter_start_positions`. `NativeSnapshot.slide_references` supplies the authored Slide map to `SourceLocator`. The reference fingerprint participates in Snapshot consistency. `TargetPlanner`, `plan_contents` and the renderer own the exported deck and its footer.
+- `TargetPlanner.plan` collects node-level `NativeDataError`s outside `FATAL_PLAN_CODES` at each child boundary, omits the failing branch, caps the count at `PLAN_ERROR_LIMIT` per target, and raises `PlanErrors` after the outline build. `validate_model` unpacks these errors and adds `DIAGNOSTICS_TRUNCATED`.
+- `boundary.native_diagnostic` translates normalization notices and names the unknown or retired field they concern.
+- `diagnostic_text`, `source_location` and `slide_reference` are core: the Python architecture tests reject tkinter, gateway and UI imports into them.
+
+**Authoring**
+
+- `OutlineControls.readSnapshot` supplies revision-scoped reads and native inventory to `createFirstSlideResolver` in `structure-context.js`. The resolver projects eligible Chapter positions through `chapterStartPositions` and assigns references through `publicationReferences`. `initializeDefaults` uses the independently tracked first authored Slide.
+- `outlineModel` supplies authored and Chapter references to `slideReferenceBadge`. The plugin-local `showSlideReferences` setting controls both annotations.
+- The JS architecture scan includes direct, re-export and dynamic-import negative controls for `slide-reference.js`.
+
+**Shared**
+
+- Both test suites execute `contracts/slide-reference-vectors.json`. The pure Chapter eligibility modules are covered by the architecture scans. The pull-request impact check uses `scripts/slide-reference-impact-paths.json` to locate changes that require an assessment.
+
+## Enforced dependencies
+
+scripts/architecture.py resolves absolute/relative Python imports, aliases, re-exports and literal importlib/__import__ calls against the real app module graph. Core includes canonical planning modules and native identity values. Application includes model boundary, lifecycle and watcher. Composition includes CLI, GUI, UI wiring and NativeProcessor. Other I/O/resource modules are adapters. Core→outward and application→concrete dependencies are rejected unless their exact source/target/rule is in architecture-exceptions.json. Removing an exception's edge requires removing its stale allowance; new edges are not admitted automatically.
+
+The 31 inherited edges document current coupling, owner and removal trigger. In particular contract resource loading and native decoding remain concrete dependencies in portions of planning. This foundation makes those debts visible; it does not claim full hexagonal conformance.
+
+JavaScript uses TypeScript's resolver for production src/config imports, re-exports, require and literal dynamic imports. Pure model/identity/contract modules cannot import host adapters. The pure ribbon presentation subset, including `src/ribbon-linking.js`, also rejects imports into views/composition/host adapters; its allowed helpers remain inward and the actual production graph is scanned with direct, re-export and dynamic-import negative controls, including a dedicated set for the linking module. The Setup status module `src/setup-status.js` belongs to the same pure presentation set, with direct, re-export, dynamic-import and store-import negative controls. The RibbonSaves application module is checked for inward dependencies, with direct, re-export and dynamic-import negative controls. Source imports must remain inside the plugin deployment. style-engine and installer are mixed application modules, not falsely classified as pure core.
+
+Negative/valid controls run under npm run test:architecture and npm test. Nonliteral runtime imports, host-injected SDK globals and computed filesystem paths cannot be proven by static resolution; review those when changing affected boundaries. The module graph is a source-dependency check, not an I/O sandbox.
+
+## Contract and qualification ownership
+
+Authoring owns plugin schema and native producer projections. Publishing owns output/lifecycle contracts and packaged runtime projections. Frozen historical contracts and archive fingerprints remain unchanged. candidate.json binds the current plugin build to the new product version; native qualification validates those exact bytes without rewriting historical freezes.
+
+## Required checks
+
+npm run check, npm run migration:check, npm test, strict OpenSpec validation and both book renders are local/CI checks. Release qualification adds installed wheel/AppDir GUI/compiler checks on Ubuntu 22.04/24.04 and the real isolated Logseq 2.0.2 pipeline. GitHub publication stays with the maintainer.

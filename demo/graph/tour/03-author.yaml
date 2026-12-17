@@ -1,0 +1,152 @@
+# Chapter 3: how an outline in Logseq becomes a Lecture.
+- chapter: Author in Logseq
+  id: author
+  children:
+    - slide: Types give the outline its structure
+      id: author-types
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: medium }
+      children:
+        - group: What you see in Logseq
+          children:
+            - text: A type is a Logseq tag, such as `#ll.Slide`.
+            - text: A **Lecture** holds **Chapters**, a Chapter holds **Slides**.
+            - text: The line above a block names its type, view and tone.
+            - text: "A Slide shows its **Slide reference**: S1, S2, …"
+        - image: screenshots/plugin-outline.png
+          id: fig-outline
+          alt: The page of this tour in Logseq, with the labels Chapter, Slide and Card above the blocks
+          set:
+            figure_caption: The beginning of this tour in Logseq.
+            figure_label: fig-outline
+            figure_reference: the outline figure
+            presentation_media_size: fill
+            lightbox: true
+
+    - slide: Three ways to give a block a type
+      id: author-assign
+      set: { slide_layout: columns, layout_gap: medium }
+      children:
+        - group: Ways
+          children:
+            - text: "**Tag.** Type the tag in the block, for example `#ll.Slide`."
+            - text: "**Block menu.** Right-click the bullet and choose **Lecturer: type and properties**."
+            - text: "**Slash command.** Type `/` and choose **Lecturer: choose type**."
+            - block: Text, pictures and code need no type.
+              set: { view: callout, tone: info }
+        - group: The panel
+          children:
+            - image: screenshots/plugin-type-chooser.png
+              alt: The Lecturer panel with the tab Selected node, the list Block type and the button Apply type
+              set: { presentation_media_size: fill, lightbox: true, media_border: standard }
+            - text: "The block menu opens **Selected node**. Choose the **Block type** and click **Apply type**."
+
+    - slide: The ribbon holds the settings
+      id: author-ribbon
+      children:
+        - image: screenshots/plugin-ribbon-slide.png
+          id: fig-ribbon
+          alt: The ribbon of a Slide with the tabs Slide, Design, Animation and More, and the open group Layout options
+          set:
+            figure_caption: The ribbon of the Slide "Columns" of this tour.
+            figure_label: fig-ribbon
+            figure_reference: the ribbon figure
+            presentation_media_size: fit
+            lightbox: true
+            media_border: standard
+        - text: The pencil **Edit properties** beside a block opens its ribbon.
+        - text: "The first line holds the type and **Visibility**. The tabs of a Slide are **Slide**, **Design**, **Animation** and **More**."
+        - text: A click stores a value at once. A second click on the stored choice removes it, and the default applies again.
+
+    - slide: The ribbon follows the content
+      id: author-content
+      set: { slide_layout: columns, layout_gap: medium }
+      children:
+        - group: Picture
+          children:
+            - image: screenshots/plugin-ribbon-image.png
+              alt: The Image tab of a picture's ribbon
+              set: { presentation_media_size: fill, lightbox: true, media_border: standard }
+            - text: "The tab **Image**: size, alignment, shadow, border and caption."
+        - group: Table
+          children:
+            - image: screenshots/plugin-ribbon-table.png
+              alt: The Table tab of a Table block's ribbon
+              set: { presentation_media_size: fill, lightbox: true, media_border: standard }
+            - text: "The tab **Table**: structure, dimensions and images."
+        - group: Code
+          children:
+            - image: screenshots/plugin-ribbon-code.png
+              alt: The Code tab of a code block's ribbon
+              set: { presentation_media_size: fill, lightbox: true, media_border: standard }
+            - text: "The tab **Code**: line numbers, highlighted lines and size."
+
+    - slide: Visibility decides where a block appears
+      id: author-visibility
+      set: { slide_layout: columns, layout_gap: small }
+      children:
+        - block: Always
+          set: { view: card, tone: success, visibility: show }
+          children:
+            - text: In the Presentation and in the PDF. This is the default.
+        - block: Presentation only
+          set: { view: card, tone: info, visibility: presentation }
+          children:
+            - text: You read this on the Slide. The PDF leaves it out.
+        - block: Document only
+          set: { view: card, tone: warning, visibility: document }
+          children:
+            - text: You read this in the PDF. The Slide leaves it out.
+        - block: Hidden
+          set: { view: card, tone: danger, visibility: hidden }
+          children:
+            - text: This block stays in Logseq. Neither output shows it.
+        - text: This Slide has four cards in Logseq. The Presentation shows two of them, and so does the PDF.
+
+    - slide: A Lecture has a ribbon of its own
+      id: author-publication
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: medium }
+      children:
+        - group: On the Lecture
+          children:
+            - text: "**Lecture** holds outputs, structure, date, author and subtitle."
+            - text: "**Design** names the **Design profile**."
+            - text: "**Document**, **Contents**, **Sources** and **Composition** follow."
+        - image: screenshots/plugin-ribbon-publication.png
+          id: fig-publication
+          alt: The Lecture tab of this tour's ribbon with the outputs, the structure, the date, the author and the subtitle
+          set:
+            figure_caption: The Lecture tab of this tour.
+            figure_label: fig-publication
+            figure_reference: the Lecture figure
+            presentation_media_size: fill
+            lightbox: true
+
+    - slide: A Design profile holds the look
+      id: author-profile
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: medium }
+      children:
+        - group: One page for the look
+          children:
+            - text: A **Design profile** is a page. Several Lectures can name it.
+            - text: "**Theme** holds the font, the colours, the spacing and the corner radius."
+            - text: This tour uses the profile "Demo".
+        - image: screenshots/plugin-ribbon-profile-theme.png
+          alt: The Theme tab of the Design profile of this tour
+          set: { presentation_media_size: fill, lightbox: true }
+
+    - slide: Start values and the theme of Logseq
+      id: author-start-values
+      set: { slide_layout: columns, layout_gap: medium }
+      children:
+        - group: Start values
+          children:
+            - image: screenshots/plugin-start-values.png
+              alt: The Start values tab of the Lecturer panel
+              set: { presentation_media_size: fit, lightbox: true, media_border: standard }
+            - text: "**Start values** are written into a block when it receives a type. Existing blocks keep their values."
+        - group: Dark theme
+          children:
+            - image: screenshots/plugin-ribbon-slide-dark.png
+              alt: The ribbon of a Slide in Logseq's dark theme
+              set: { presentation_media_size: fit, lightbox: true, media_border: standard }
+            - text: The ribbon follows the theme of Logseq.

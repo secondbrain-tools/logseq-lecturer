@@ -1,0 +1,33 @@
+✔ outline starts with Layout and hides an unconfirmed Slide type; Stack reveals Placement (169.621997ms)
+✔ Columns and Rows disclose different fields on different nodes without global property changes (116.801246ms)
+✔ actual block tags are authoritative, Block type is first, reveal options disclose (92.832568ms)
+✔ inline type edit immediately changes actual tag and native value, retaining unrelated data (133.171355ms)
+✔ Date labels change without changing permanent keys; Generated does not write a timestamp (252.51753ms)
+✔ switching away from a conditional property retains its stored value (104.856026ms)
+✔ per-node read-back rejects silent property writes (115.753943ms)
+✔ inline edits refuse stale fields, missing tags and graph switches (218.187635ms)
+✔ numeric strings validate ranges and choices use IDs rather than labels (99.146372ms)
+✔ native empty-placeholder resolves as unset and can receive missing defaults (72.127665ms)
+✔ old managed Date source/Publication date labels migrate; custom names do not (0.434658ms)
+✔ old date choice labels migrate in place; custom choice labels remain (119.453429ms)
+✔ no state mutations occur when rendering multiple different layouts (93.304008ms)
+✔ empty type-specific Quote, Browser and Output note fields remain discoverable in inline editing (425.348162ms)
+✔ layout save verifies only its stored field and returns the confirmed node without querying slide order (84.887432ms)
+✔ an unacknowledged write keeps its lock until the host responds, without retrying (69.4789ms)
+✔ DB numeric value nodes save and reload zero instead of their internal entity ID (74.310491ms)
+✔ DB checkbox value nodes preserve false when reread (67.938986ms)
+✔ untagged Slide content exposes and saves code fields without asserting native type (81.596168ms)
+✔ contextual saves reject content changes, schema changes and ambiguous writes without retry (69.175796ms)
+✔ contextual edits preserve an external value and reject another graph or removed Slide definition (204.353771ms)
+✔ contextual concurrency compares decoded value-node content, not only its stable entity ID (97.185801ms)
+✔ plain descendants have no entry and old generic properties are preserved but never writable contextually (99.667327ms)
+✔ Markdown tables expose only caption fields while tagged Table retains its existing editor (213.93075ms)
+✔ contextual search, presets and summaries cannot reintroduce general fields (93.618718ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3197.423566

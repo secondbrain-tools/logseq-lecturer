@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "change": "always-include-built-in-catalog",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "e30ccabd340542c3c54f5c8c8265fb3db3aa6e24d43ed5015c08238900c9019b"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "51f0702f243862a708f71c98403101092ec766df97de1e16514d7b68b9663db5"
+    },
+    {
+      "path": "design.md",
+      "sha256": "2b4f993f21e5ecba3534f9741fb2a071fa9d463d770a7d3edae8a83b91c02268"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "eb057de524e54fdf65c14983bddb4addd96e0b3c5d3cd295d83fd535fd041efd"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "557d89e71d0e294c87ac9edf88b219cbf36ecbe1dada5b4786a14f46215a5db8"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "2f2c91fb20f7f45f80d6d2ba584b94af4c116fc7f194244800033ab5659298c7"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "622bbaf453b236e91f02ad65507b4a51de6d31f88edf069979b5e3c5a651c55e"
+    },
+    {
+      "path": "specs/command-line-automation/spec.md",
+      "sha256": "064cf3173382af010511c6ac4a9565db9fe46f2f328cec42839a3a807079a491"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "5cf49d53f052d4cc14526f1c9214c25c870a49b4a43b49da47fd20b9b7c0dea3"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "05de99599c5c6064308f336459285c5c63d69bba277873fda1e324a0d0a296ed"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "c0ff992c5c0e5d8d3b892cbc26412aee112e1b2f586e07f442558c6487a69822"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/command-line-automation/spec.md",
+        "target": "openspec/specs/command-line-automation/spec.md",
+        "sha256": "260a1decbca252c45ecd30acb4b73d4c21c8289217f499e2c2e9efde38c6bc4f"
+      },
+      {
+        "source": "specs/suite-distribution/spec.md",
+        "target": "openspec/specs/suite-distribution/spec.md",
+        "sha256": "3dfc57bc6b799b5c86a7600b710b02f6ac8591579354618732ec2ccd735f9ae7"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The change has no separate protected companion publication in the approved mapping.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the mapped consumers, links, symbols and supporting sections against the current baseline.",
+    "files": [
+      {
+        "path": "apps/lecturer-app/MODULAR_TEMPLATES.md",
+        "sha256": "cb5c75a6e48b1e284f971af6b067d7109c659dbb58675da588802ba133cc0e4e"
+      },
+      {
+        "path": "openspec/specs/command-line-automation/spec.md",
+        "sha256": "260a1decbca252c45ecd30acb4b73d4c21c8289217f499e2c2e9efde38c6bc4f"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "e87df2acb3015ab43eb1892e285e3dcb534df9537007bb9b36ec686e1ae5d6c4"
+      },
+      {
+        "path": "user-doc/command-line.md",
+        "sha256": "304a82f8f62fd170f40d5e79411bf459db5bb1eb4f086c76842b7f4e74802117"
+      },
+      {
+        "path": "user-doc/themes.md",
+        "sha256": "ad36a8b05aa78b4aa90b7c4478f5acfb78d3dfedea9ef1a440ac610f75825ef9"
+      }
+    ],
+    "references": []
+  }
+}

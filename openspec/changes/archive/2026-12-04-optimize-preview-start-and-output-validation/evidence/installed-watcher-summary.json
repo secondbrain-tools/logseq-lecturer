@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "Logseq": "2.0.2",
+  "inputFingerprint": "24ede3d9d44d603e0da31849fb746aef551fef3d428640eac21ff5cd751950a9",
+  "checks": {
+    "publicUiGroupPipeline": true,
+    "pageBlockDuplicateTitlesAndDistinctCompositions": true,
+    "installedProductionImplementation": true,
+    "selectedPluginsActuallyInitialized": true,
+    "nativeAppClientActuallyLoaded": true,
+    "allNineNativeTableViews": true,
+    "runtimeAndToolOutputStayExternal": true,
+    "nativeTextWatchAndAlreadyOpenPreview": true,
+    "nativeProfileWatch": true,
+    "nativeSourceWatch": true,
+    "sameAddressSdkAssetWatch": true,
+    "compositionWatchKeepsUnchangedPdf": true,
+    "failedTemplateRegenerationKeepsCommittedBytes": true,
+    "nativeLabelWatch": true,
+    "nativeReferenceLabelWatch": true,
+    "explicitPinnedHistory": true,
+    "headerOnlyWithdrawalAndPinnedSurvival": true,
+    "restoreFromTombstone": true,
+    "graphSwitchCollisionCannotReplaceOutput": true,
+    "reconnectCreatesFreshEpoch": true,
+    "extensionReloadAndReconnect": true,
+    "allCommittedGenerationsUnchanged": true,
+    "restartPreservesGraphAndNativeIdentities": true
+  },
+  "sourceReportSha256": "5aebad812cee314fed1c641f78106b1d602c68710fbc79f72006a739d98f92ea"
+}

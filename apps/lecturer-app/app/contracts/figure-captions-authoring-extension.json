@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 29,
+  "types": [],
+  "fields": [
+    {
+      "key": "presentation_figure_caption",
+      "apiKey": "logseq_lecturer_presentation_figure_caption",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "figure.caption",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "figure.caption"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Figure",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "image",
+        "help": "Caption for the presentation. Clear it to leave the slides unnumbered for this figure."
+      }
+    },
+    {
+      "key": "document_figure_caption",
+      "apiKey": "logseq_lecturer_document_figure_caption",
+      "type": "default",
+      "cardinality": "one",
+      "target": "document",
+      "path": "figure.caption",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "figure.caption"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Figure",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "image",
+        "help": "Caption for the document. Clear it to omit this figure from the document numbering."
+      }
+    }
+  ],
+  "extendFields": [],
+  "reviseFields": [
+    {
+      "key": "figure_label",
+      "apiKey": "logseq_lecturer_figure_label",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "figure.label",
+      "legacy": [
+        "b.fig-label",
+        "p.fig-label",
+        "d.fig-label",
+        "p.fig_label",
+        "d.fig_label"
+      ],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "property": "figure_caption",
+          "exists": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "figure.label"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Figure",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "showWhen": {
+          "any": [
+            {
+              "property": "figure_caption",
+              "exists": true
+            },
+            {
+              "property": "presentation_figure_caption",
+              "exists": true
+            },
+            {
+              "property": "document_figure_caption",
+              "exists": true
+            }
+          ]
+        },
+        "glyph": "image",
+        "help": "Stable reference label used to link to this figure from the content."
+      }
+    },
+    {
+      "key": "figure_reference",
+      "apiKey": "logseq_lecturer_figure_reference",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "figure.reference",
+      "legacy": [
+        "b.fig-ref-text",
+        "p.fig-ref-text",
+        "d.fig-ref-text",
+        "p.fig_ref_text",
+        "d.fig_ref_text"
+      ],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "property": "figure_caption",
+          "exists": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "figure.reference"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Figure",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "showWhen": {
+          "any": [
+            {
+              "property": "figure_caption",
+              "exists": true
+            },
+            {
+              "property": "presentation_figure_caption",
+              "exists": true
+            },
+            {
+              "property": "document_figure_caption",
+              "exists": true
+            }
+          ]
+        },
+        "glyph": "image",
+        "help": "Optional text used when referring to this figure."
+      }
+    },
+    {
+      "key": "figure_all_columns",
+      "apiKey": "logseq_lecturer_figure_all_columns",
+      "type": "checkbox",
+      "cardinality": "one",
+      "target": "document",
+      "path": "figure.allColumns",
+      "legacy": [
+        "d.fig-both-cols",
+        "p.fig-both-cols",
+        "p.fig_both_cols",
+        "p.fig-all-columns",
+        "p.fig_all_columns",
+        "d.fig_both_cols",
+        "d.fig-all-columns",
+        "d.fig_all_columns"
+      ],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "document"
+        ],
+        "activation": {
+          "property": "figure_caption",
+          "exists": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": false
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "figure.allColumns"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Figure",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "showWhen": {
+          "any": [
+            {
+              "property": "figure_caption",
+              "exists": true
+            },
+            {
+              "property": "document_figure_caption",
+              "exists": true
+            }
+          ]
+        },
+        "glyph": "image",
+        "help": "Figure across document columns. Control captions and figure references."
+      }
+    }
+  ],
+  "producerProjections": {
+    "schema-manifest.json": "98c0a0306b393331f3994cc17c6a0f2ed93de6e23a657d0194e984600a2015b7",
+    "authoring-contract.json": "16ececb085349f2871319a523db20d607253c64bd5ddc6d5eb7c8c141347c3b8",
+    "source-record-contract.json": "9816e1e8bc13c9cf03c5dfa116ab33227fbdb4d43cafe5cbb01d3ce3ea001d6c"
+  },
+  "insertProperties": [
+    {
+      "after": "figure_caption",
+      "keys": [
+        "presentation_figure_caption",
+        "document_figure_caption"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lecturer</title><link rel="stylesheet" href="src/ui.css">
+</head>
+<body>
+<main id="app">
+  <header><h1>Lecturer</h1><button id="close" aria-label="Close Lecturer">Close</button></header>
+  <p id="graph" class="muted">Connecting to Logseq...</p>
+  <nav aria-label="Lecturer sections" role="tablist">
+    <button data-tab="setup" id="tab-setup" role="tab" aria-controls="setup" aria-selected="true" class="active">Setup</button><button data-tab="defaults" id="tab-defaults" role="tab" aria-controls="defaults" aria-selected="false" tabindex="-1">Start values</button><button data-tab="styles" id="tab-styles" role="tab" aria-controls="styles" aria-selected="false" tabindex="-1">Appearance</button><button data-tab="help" id="tab-help" role="tab" aria-controls="help" aria-selected="false" tabindex="-1">Help</button><button data-tab="inspector" id="inspector-tab" role="tab" aria-controls="inspector" aria-selected="false" tabindex="-1" hidden>Selected node</button>
+  </nav>
+  <section id="setup" class="tab active" role="tabpanel" aria-labelledby="tab-setup">
+    <div id="legacy-notice" class="setup-notice" role="status" hidden><span id="legacy-notice-text"></span><button id="open-legacy-conversion">Review conversion</button></div>
+    <div id="setup-status" class="status-card">
+      <h2 id="setup-status-title" aria-live="polite">Connecting to Logseq...</h2>
+      <p id="setup-status-text" class="muted"></p>
+      <div class="actions"><button id="setup-primary" class="primary" hidden></button><button id="setup-secondary" hidden></button></div>
+      <p id="setup-content-note" class="muted" hidden>Your content stays unchanged.</p>
+      <p id="setup-result" class="muted" role="status" hidden></p>
+      <div id="setup-review" class="setup-review" hidden>
+        <p id="setup-review-status" role="status"></p>
+        <ul id="setup-review-lines"></ul>
+        <p id="setup-review-notes" class="muted" hidden></p>
+        <ul id="setup-review-conflicts" class="setup-conflicts" hidden></ul>
+        <p id="setup-review-safe" class="muted" hidden>Existing content is not modified.</p>
+        <details id="setup-review-details" hidden><summary>Show details</summary><pre id="setup-review-report"></pre></details>
+        <p id="setup-backup-note" class="warning-text" hidden>Back up your graph before you continue.</p>
+        <div class="actions"><button id="confirm-install" class="primary" hidden>Update now</button><button id="review-again" hidden>Review again</button><button id="review-verify" hidden>Check installation</button><button id="cancel-review">Cancel</button></div>
+      </div>
+      <div id="install-progress" hidden>
+        <p id="install-progress-status" role="status"></p>
+        <progress id="install-progress-bar" aria-label="Installation progress" value="0"></progress>
+        <p id="install-progress-step"></p>
+        <p id="install-progress-note" role="status"></p>
+      </div>
+    </div>
+    <details id="setup-options" class="setup-section"><summary>Options <span id="options-changed" class="muted" hidden>(changed)</span></summary>
+      <label class="check"><input id="reset-names" type="checkbox">Restore renamed tags to their default names</label>
+      <label class="check"><input id="hide-empty-lecturer" type="checkbox" checked>Hide empty Lecturer fields in Logseq</label>
+      <div class="actions"><button id="apply-options">Review and apply</button></div>
+    </details>
+    <details id="setup-maintenance" class="setup-section"><summary>Maintenance</summary>
+      <div class="actions"><button id="verify-schema">Check installation</button><button id="hide-empty-fields">Apply hide-empty setting only</button></div>
+      <p class="muted">Checking reads the graph and changes nothing. The hide-empty button reapplies the Options setting to Logseq's display without reinstalling tags.</p>
+      <p id="maintenance-result" class="action-result" role="status" hidden></p>
+      <details id="rename-prefix" class="migration-panel"><summary>Rename tag prefix</summary>
+        <p class="muted">Current prefix: <code id="current-prefix">ll.</code>. Tag assignments and links follow the rename; text that only mentions an old tag title does not.</p>
+        <label for="prefix">New prefix</label><input id="prefix" value="ll." maxlength="33" placeholder="pub." aria-describedby="prefix-error prefix-example-line">
+        <p id="prefix-example-line" class="muted">Tags will look like <code id="prefix-example">#ll.Slide</code>.</p>
+        <p id="prefix-error" class="field-error" role="alert" hidden></p>
+        <div class="actions"><button id="review-rename">Review rename</button></div>
+      </details>
+      <details id="visibility-migration" class="migration-panel"><summary>Convert legacy visibility values</summary>
+        <p class="muted">Preview finds old Presentation/Document visibility values without changing them.</p>
+        <details class="more"><summary>How this works</summary><p class="muted">Apply converts only unambiguous values and keeps a local backup record.</p></details>
+        <div class="actions"><button id="preview-visibility">Preview conversion</button><button id="save-migration">Save conversion report</button></div>
+        <p id="migration-status" class="action-result" role="status">No preview yet.</p><div id="migration-review" class="actions"></div>
+        <label class="check"><input type="checkbox" id="migration-backup">I have backed up this graph. Local records do not replace a graph backup.</label>
+        <div class="actions"><button id="apply-visibility" disabled aria-describedby="apply-visibility-guard">Apply exact conversions</button></div>
+        <p id="apply-visibility-guard" class="muted">Run Preview conversion and confirm the backup first.</p>
+      </details>
+      <details id="uninstall-panel" class="danger"><summary>Remove Lecturer from this graph</summary>
+        <p class="warning-text">Back up your graph first. Removal deletes only unused Lecturer tags and fields and refuses while content still uses them.</p>
+        <p class="muted">Disabling the plugin instead leaves your content intact.</p>
+        <div class="actions"><button id="preview-uninstall">Check what blocks removal</button></div>
+        <p id="uninstall-check-result" class="action-result" role="status" hidden></p>
+        <label for="confirm-uninstall">Type <code>UNINSTALL</code> to confirm</label><input id="confirm-uninstall" autocomplete="off" spellcheck="false" aria-describedby="uninstall-guard">
+        <div class="actions"><button id="uninstall" class="destructive" disabled>Remove unused Lecturer tags and fields</button></div>
+        <p id="uninstall-guard" class="muted">Enabled once the confirmation matches exactly.</p>
+      </details>
+      <p id="uninstall-result" class="action-result" role="status" hidden></p>
+    </details>
+  </section>
+  <section id="defaults" class="tab" role="tabpanel" aria-labelledby="tab-defaults">
+    <div class="section-heading"><h2>Start values</h2><button class="link-button help-link" data-help="help-start-values">Help</button></div>
+    <p>Choose the values a newly added tag starts with. Existing content is never backfilled.</p>
+    <details class="more"><summary>How this works</summary>
+      <p class="muted">Only missing values on newly added tags are initialized while the plugin is active. Saving these preferences never backfills existing content.</p>
+      <p class="muted">Preferences are scoped to the current graph and stored in this plugin's settings, not a synced graph profile. An explicit Structure start value also updates its native Logseq default. The Block type field follows the actual tag and cannot be a separate default.</p>
+    </details>
+    <div class="defaults-toolbar">
+      <div><label for="defaults-tag">Content type</label><select id="defaults-tag"></select></div>
+      <label class="check"><input type="checkbox" id="defaults-only-set">Only fields with a start value</label>
+    </div>
+    <div id="defaults-fields"></div>
+    <p id="defaults-empty" class="muted" hidden>No field of this content type has its own start value. Clear the filter to set one.</p>
+    <div class="sticky-actions">
+      <p id="defaults-status" class="muted" role="status"></p>
+      <div class="actions"><button id="save-defaults" class="primary" aria-keyshortcuts="Control+S Meta+S">Save start values</button><button id="reload-defaults">Discard changes and reload</button></div>
+    </div>
+  </section>
+  <section id="inspector" class="tab" role="tabpanel" aria-labelledby="inspector-tab">
+    <h2>Selected node</h2><p id="selected-title">Use the Lecturer block context menu or select a block and open this panel.</p>
+    <button id="refresh-selection">Use current Logseq selection</button>
+    <div id="tag-picker"></div><div id="property-editor"></div>
+  </section>
+  <section id="styles" class="tab" role="tabpanel" aria-labelledby="tab-styles">
+    <div class="section-heading"><h2>Appearance</h2><button class="link-button help-link" data-help="help-appearance">Help</button></div>
+    <p id="theme-status" class="muted">Connecting to the Logseq theme...</p>
+    <div class="appearance-controls">
+      <h3>In the outline <span class="muted applies-now">Applies immediately</span></h3>
+      <label class="check"><input type="checkbox" id="inline-controls" checked>Inline Lecturer controls</label>
+      <p class="muted check-help">Show Lecturer's fields and menu directly on tagged blocks.</p>
+      <label class="check"><input type="checkbox" id="compact-native-controls" checked>Hide redundant native property controls</label>
+      <p class="muted check-help">Hide Logseq's own controls for fields Lecturer already shows. Use the three-dot menu / Native fields to add any Logseq property.</p>
+      <details class="more"><summary>How this works</summary><p class="muted">Only on verified Lecturer nodes. Page and Root are the default structural exceptions. Other tags, unrelated fields, expanded native sections and unknown markup stay accessible.</p></details>
+      <details class="native-structural-config">
+        <summary>Structural tag allowlist</summary>
+        <p class="muted">Recognize basic Logseq type tags without treating them as unrelated content tags.</p>
+        <details class="more"><summary>How this works</summary><p class="muted">Exact built-in identifiers only; never display names or wildcards. Their attached fields and parents are still checked. Custom fields, unknown tags, expanded sections and Native fields remain protected.</p></details>
+        <label for="native-structural-tags">Allowed structural tags</label>
+        <textarea id="native-structural-tags" rows="3" spellcheck="false" aria-describedby="native-structural-help"></textarea>
+        <p id="native-structural-help" class="muted">One identifier per line, for example logseq.class/Page. Include logseq.class/Root for the native parent. An empty list restores strict classification. Saved locally for this plugin installation, not to the graph.</p>
+        <div class="actions"><button id="apply-native-structural-tags">Save structural tags</button><button id="reset-native-structural-tags">Restore Page + Root</button><span id="native-structural-dirty" class="dirty-mark" hidden>Unsaved changes</span></div>
+        <p id="native-structural-status" class="muted" aria-live="polite"></p>
+      </details>
+      <label for="outline-mode">Default outline view</label>
+      <select id="outline-mode"><option value="auto">Automatic - edit new tags, then compact</option><option value="minimal">Minimal - stored values only</option><option value="edit">Edit - show form fields</option></select>
+      <p class="muted">Automatic opens fields after tagging and collapses clean forms when you move to another block.</p>
+      <details class="more"><summary>How this works</summary><p class="muted">Automatic opens fields after tagging without taking the text cursor. Moving to another block collapses clean forms. Dirty, saving or failed forms stay open. The pencil and three-dot menu remain available. Inactive or unset values stay out of the minimal view. Text drafts are kept until saved or explicitly discarded.</p></details>
+      <h3>Editor styles <span class="muted applies-now">Applies immediately</span></h3>
+      <label class="check"><input type="checkbox" id="enable-styles" checked>Enable tag-based editor styles</label>
+      <label class="check"><input type="checkbox" id="show-labels" checked>Show concept labels</label>
+      <p class="muted check-help">Label tagged blocks with their type, such as Slide or Question.</p>
+      <p id="style-status" class="muted"></p>
+    </div>
+    <h3>Style configuration</h3>
+    <p class="muted">Edit the JSON below or <code>config/styles.js</code>. It controls the Logseq editor only, not Reveal.js or Typst.</p>
+    <details class="more"><summary>How this works</summary><p class="muted">Tag keys and property choice keys are stable machine keys, not display labels. Conditional styling reads local stored values, not an export/profile inheritance cascade.</p></details>
+    <details id="style-keys" class="more"><summary>Tag and choice keys</summary><div id="style-key-list" class="key-list"></div></details>
+    <textarea id="styles-json" spellcheck="false" aria-label="Style configuration JSON" aria-describedby="styles-error" aria-keyshortcuts="Control+Enter Meta+Enter"></textarea>
+    <p id="styles-error" class="field-error" role="alert" hidden></p>
+    <div class="actions"><button id="apply-styles" class="primary">Validate and apply styles</button><button id="reset-styles">Restore shipped styles</button><button id="undo-reset-styles" hidden>Undo restore</button><span id="styles-dirty" class="dirty-mark" hidden>Unsaved changes</span></div>
+    <p id="styles-result" class="action-result" role="status" hidden></p>
+  </section>
+  <section id="help" class="tab" role="tabpanel" aria-labelledby="tab-help">
+    <h2>Help</h2>
+    <details id="catalogue-panel" class="setup-section"><summary>Tag catalogue</summary>
+      <p class="muted">Parent tags express <em>is a kind of</em>, not outline nesting. Click a tag to open its page.</p>
+      <div id="catalogue-tree"></div>
+    </details>
+    <h3>Get started</h3>
+    <ol class="task-list">
+      <li>Install the tags in <strong>Setup</strong> with <strong>Review and install</strong>.</li>
+      <li>Tag a page as a Lecture, then tag its blocks as slides, chapters or other content types.</li>
+      <li>Use the pencil or three-dot menu on a tagged block to set its fields.</li>
+    </ol>
+    <h3 id="help-content">Content and design</h3>
+    <p>Choose a content type, a View for its appearance and an optional Tone. Layout arranges direct children, so groups can describe nested layouts. Transitions, reveal steps and sequences have their own controls.</p>
+    <p>Images and code are recognized from block content. Use + to reveal their fields, table options, captions and source settings. Inactive values remain stored. Common settings and presentation/document overrides are separate; Layout keeps its presentation scope.</p>
+    <p>Use Property actions / Preview preset to stage a warning, comparison or other preset, then save the displayed changes. Existing Callout, Question and Exercise tags remain supported for compatibility. New hints use View and Tone.</p>
+    <p>Ordinary text needs no special tag. LectureGroup collects references to Lectures for batch generation. OutputNote and Callout have different meanings.</p>
+    <h3 id="help-start-values">Start values</h3>
+    <p>Start values fill missing fields when you add a Lecturer tag. Choose <strong>No start value</strong> to leave a field empty, or set a custom value per content type.</p>
+    <h3 id="help-appearance">Appearance</h3>
+    <p>Outline settings change how Lecturer controls appear in Logseq. Editor styles color and label tagged blocks in the editor; they do not change exported output.</p>
+    <details class="more"><summary>For plugin maintainers</summary>
+      <dl><dt>config/schema.js</dt><dd>Tag hierarchy, descriptions, contexts, fields, datatypes and native choices.</dd><dt>config/styles.js</dt><dd>Per-tag frames, labels, priorities and property-based variants.</dd><dt>src/api.js</dt><dd>All host API and DB serialization assumptions.</dd><dt>src/installer.js</dt><dd>Preflight, stable ownership, installation and guarded removal.</dd><dt>src/style-engine.js</dt><dd>Condition matching and UUID-targeted CSS generation.</dd></dl>
+      <p>Add a tag with a new permanent key, a name, parents and fields; add an optional style entry under that key. Rebuild, reload the plugin and run Review and install in Setup.</p>
+      <p>See README.md and docs/ARCHITECTURE.md for examples, migration notes and the live-host test checklist.</p>
+      <p class="note">This is an authoring extension, not the Lecturer app. Schema ownership differs from the earlier Python HTTP demo; no silent adoption is performed.</p>
+    </details>
+    <h3>Troubleshooting</h3>
+    <p class="muted">Diagnostics explains which native controls are hidden and shows the start-up report.</p>
+    <div class="actions"><button id="help-diagnostics">Open diagnostics</button></div>
+  </section>
+  <section id="diagnostics" class="tab" aria-labelledby="diagnostics-title">
+    <div class="section-heading"><h2 id="diagnostics-title">Diagnostics</h2><button id="diagnostics-back" class="small">Back</button></div>
+    <p id="build-identity" class="muted"></p>
+    <h3>Native controls</h3>
+    <p>Explain why Add property and hidden-property controls are retained or suppressed. This inspection changes nothing.</p>
+    <details class="more"><summary>How this works</summary><p class="muted">This on-demand inspection keeps the existing hiding policy, native disclosure state, drafts and graph values unchanged. The page-title hover action is not modified.</p></details>
+    <div class="actions"><button id="diagnose-native-controls">Diagnose native controls</button><button id="copy-native-diagnostics" disabled>Copy native report</button><button id="save-native-diagnostics" disabled>Save native report</button></div>
+    <p id="native-diagnostics-status" class="muted" role="status">Inspects up to 25 currently mounted Lecturer surfaces. Use a block's three-dot menu for that exact surface.</p>
+    <p class="muted">The native report includes node UUIDs and tag/property identifiers, which may contain custom names. It omits page text, field values and raw DOM. Review before sharing. Copy report below includes the wider existing operation history.</p>
+    <pre id="native-diagnostics-report" aria-live="polite">No native-control snapshot collected yet.</pre>
+    <h3>Start-up</h3>
+    <p>The report can contain schema titles, graph identifiers and node UUIDs. Migration exports include old property values. Review reports before sharing.</p>
+    <button id="retry-graph">Retry graph connection</button>
+    <pre id="startup-diagnostics"></pre>
+  </section>
+  <section class="log-area" aria-label="Operation report">
+    <div class="log-heading">
+      <button id="toggle-report" class="disclosure" aria-expanded="false" aria-controls="report-body"><span class="disclosure-mark" aria-hidden="true"></span>Operation report</button>
+      <span id="report-latest" class="report-latest muted"></span>
+      <div class="report-buttons"><button id="copy-report" class="small">Copy report</button><button id="save-report" class="small">Save report</button></div>
+    </div>
+    <div id="report-body" hidden><p class="muted">Operation history is appended, not replaced by errors. Use Clear history to reset it. Local history is capped at 512 KiB.</p><pre id="report">Starting Lecturer...</pre><div class="actions"><button id="clear-report" class="small">Clear history</button></div></div>
+  </section>
+  <footer class="panel-footer"><span id="loaded-build">Loading version...</span><button id="footer-diagnostics" class="link-button">Diagnostics</button></footer>
+</main>
+<!-- Source template. Load package.json via Logseq, which runs the built dist/index.js. -->
+</body>
+</html>

@@ -1,0 +1,1 @@
+Authoring owns Install schema and the labels. Publishing consumes the same UUIDs and keys in Capture snapshot and Plan output. A conflicting target title can prevent installation. The existing preflight protects that graph. No deployment or graph access is part of this change.

@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "change": "reserve-presentation-keys",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "7b2d893d2ccffafe468a3f327c29229c524ca09046db64bc1a3b9fb5480fba27"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "8e9d3692af7b74b12ef21f2c2882a5502bd4b0fa2952f7fdccef132458a30900"
+    },
+    {
+      "path": "companions/component-keyboard.md",
+      "sha256": "46abf24ee48560f8ab3f0ff428a7fcb850e4fc3c7d5ef90eb292c0c5d952a9a4"
+    },
+    {
+      "path": "design.md",
+      "sha256": "8c88e635ac8cdc918f33ab09897ef8ef5315e8363978dc0e5bbe3b2f2d40a69c"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "33cb1a595f4c09b1ef91696b081f9df38ac014ac021842002e9a3828d16a7d8e"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "b9a21ef3dd4e90a4de2005d3ff74235a32243d42bbfd29383b2ab0a36b502d3b"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "60c2b41f14c4f7770c06c5641ffc6b51413077ca0e4ff102fd9c9397a6b61d47"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "aa2d349636e6e01478609e36c1ec0b16b64b435fc013b80701f68d14436ceb50"
+    },
+    {
+      "path": "specs/interactive-app-components/spec.md",
+      "sha256": "d681c5b7d496b962cef37a70a5082a07551043d0201d8e78fa6d99627813f9fb"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "2470cbe2dee38bbd7900a8962b70317ad0c3189135fc564e41ce9c0a00512dde"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "650c8a5065a54b00eec0eb37959a40fe167bbef05f9b474c837c63967e1bfb9d"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/interactive-app-components/spec.md",
+        "target": "openspec/specs/interactive-app-components/spec.md",
+        "sha256": "aaab23d20177b0ddc07c8ac8e07deb9c04bcaf8304dcc763a821170bc659a9a6"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Published the mapped content in the maintained targets and reviewed dependencies.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/component-keyboard.md",
+        "target": "apps/lecturer-app/MODULAR_TEMPLATES.md",
+        "sha256": "cb5c75a6e48b1e284f971af6b067d7109c659dbb58675da588802ba133cc0e4e"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the mapped consumers, links, symbols and supporting sections against the current baseline.",
+    "files": [
+      {
+        "path": "contracts/README.md",
+        "sha256": "93db605aeee7fc70d68cf22299f3e67faaea0548bb6823bc0fc0abde99369419"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "20e8e0fff8f5ff6cad8f2bf56042121adbc87c4fc517213bf5702517bb25c516"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "9872b274d1f41ab3ac9d208dcb15edc6cf830c78e275790d174f655f64d4a132"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "e87df2acb3015ab43eb1892e285e3dcb534df9537007bb9b36ec686e1ae5d6c4"
+      },
+      {
+        "path": "user-doc/app-components.md",
+        "sha256": "3a34dd9ea184f19150cde048c91347901a8ffc3658cf7b8d762d77b72dc4dfe0"
+      }
+    ],
+    "references": [
+      "openspec/specs/interactive-app-components/architecture/ADR-interactive-app-components-001.md"
+    ]
+  }
+}

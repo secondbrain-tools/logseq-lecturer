@@ -1,0 +1,494 @@
+{
+  "version": 1,
+  "change": "add-slide-context-formatting",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "664f0f2d29e654181360c39a40cebe8ecab7fbd849bc9365c0e5f388a933ecb7"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "ba633d972dd25e17a1d82750b0ab077645f2ee055d5df89f7cf31d174d6fdfe5"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "15abce6de6076287bb616c7bd2d93d38cd359a547d8d861f006064b01377dd94"
+    },
+    {
+      "path": "design.md",
+      "sha256": "2081b9792cc9e79c28a0d0dfa332b71f5c958efbc5232f976a2d1af0d46aaf72"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "19fbb4436110b6e98dcbe197d195664cb920a856b78d39b55a0de556bc8e72c3"
+    },
+    {
+      "path": "evidence/all-validation.txt",
+      "sha256": "66d3eed86651c85acb73cb8b7c3810a12459e43c7254575f13760be5a51de975"
+    },
+    {
+      "path": "evidence/architecture.txt",
+      "sha256": "1e79c063526f54d4ffcbb69ad9c6c2db2c29f7de65aa40bbb63d43b47a92e7fe"
+    },
+    {
+      "path": "evidence/archive/all-validation.txt",
+      "sha256": "5036d22090b5811a111de7599017302129ec310cda165ddfc38903ed15e576e8"
+    },
+    {
+      "path": "evidence/archive/change-validation.txt",
+      "sha256": "a0c5df157d16623d0b4aceacc0034bc7da44fcd57fc4cf3b514b242d51d46d1b"
+    },
+    {
+      "path": "evidence/archive/spec-validation.txt",
+      "sha256": "4044587f2fb951243db3f92764d68fa397554c81ee92b96eea7c2c1aa47977e6"
+    },
+    {
+      "path": "evidence/baseline-typst-integrity.json",
+      "sha256": "c5fc1c1722485192451c40d824b04b5588391d916849ee390db89b29369bcccd"
+    },
+    {
+      "path": "evidence/books-and-links.txt",
+      "sha256": "e841db3f79941694cf17e4e713d264603ba03d394fd5a26c45eee0a2a59e1d4a"
+    },
+    {
+      "path": "evidence/books-current.txt",
+      "sha256": "e841db3f79941694cf17e4e713d264603ba03d394fd5a26c45eee0a2a59e1d4a"
+    },
+    {
+      "path": "evidence/build.json",
+      "sha256": "7b7d5d004d81cd889d22a54c5a6a8f2c60f105d3edb2a9f80eadf51700eff7f8"
+    },
+    {
+      "path": "evidence/change-validation.txt",
+      "sha256": "a0c5df157d16623d0b4aceacc0034bc7da44fcd57fc4cf3b514b242d51d46d1b"
+    },
+    {
+      "path": "evidence/content-only/all-validation.txt",
+      "sha256": "66d3eed86651c85acb73cb8b7c3810a12459e43c7254575f13760be5a51de975"
+    },
+    {
+      "path": "evidence/content-only/architecture.txt",
+      "sha256": "258d7bdd5dfa219964fb638f148982f65b4fe2f98788ed9b027230755b3daeab"
+    },
+    {
+      "path": "evidence/content-only/books-and-links.txt",
+      "sha256": "e841db3f79941694cf17e4e713d264603ba03d394fd5a26c45eee0a2a59e1d4a"
+    },
+    {
+      "path": "evidence/content-only/build.json",
+      "sha256": "d66ee39f2c1b49b21744117808a3db3463a65e3ef1435f584e8796a3833592cb"
+    },
+    {
+      "path": "evidence/content-only/change-validation.txt",
+      "sha256": "a0c5df157d16623d0b4aceacc0034bc7da44fcd57fc4cf3b514b242d51d46d1b"
+    },
+    {
+      "path": "evidence/content-only/editing-tests.txt",
+      "sha256": "b5a47ae2cc2d102d64b645f4ce5802d6eabadbb0ee2c61e1fee6085dde648b5c"
+    },
+    {
+      "path": "evidence/content-only/export-pdf.png",
+      "sha256": "a7516f238d8dc509b75bad98c11d126d55998c5511caf4a4a156f988e5c2882d"
+    },
+    {
+      "path": "evidence/content-only/fixture-result.txt",
+      "sha256": "9b5d04a1504f08bfad8715e9dc8a876e3ad2609c985c9f1d2f0f35c14fef2d4f"
+    },
+    {
+      "path": "evidence/content-only/full-suite.txt",
+      "sha256": "027f3aeb8120d270c5baa25e1bdb7ca76b72d460c28d78d5afb9e6ba277c8ff6"
+    },
+    {
+      "path": "evidence/content-only/javascript-tests.txt",
+      "sha256": "c966aaebfe59b46919cb3fe4bffd39a2a846c99556dc0698354589eda04175d2"
+    },
+    {
+      "path": "evidence/content-only/migration.txt",
+      "sha256": "15934cd8765d8641c22c0f3c06998d0e8501fedd60dbb996b5ab6a1827ca4426"
+    },
+    {
+      "path": "evidence/content-only/native-result.txt",
+      "sha256": "757a8c89415bc79d2b14ff6e0a073c4406f63641abe05c314d114e200d604aef"
+    },
+    {
+      "path": "evidence/content-only/native-table-export-attempt.txt",
+      "sha256": "8474d4cbdeebf03ecadf28398134e5e6cb5499d4e6a28808baa98ae39e123c90"
+    },
+    {
+      "path": "evidence/content-only/protected-after.json",
+      "sha256": "8f0b997bfd0f8a38234d568909e1aad42278ecf7e4bc2bdde80e1ed9a89e7628"
+    },
+    {
+      "path": "evidence/content-only/protected-before.json",
+      "sha256": "0b7f34e98559460cdf0184b11f8663183f64807dbc075435b9951697db59a714"
+    },
+    {
+      "path": "evidence/content-only/publishing-tests.txt",
+      "sha256": "eb5fb8e45a0ace86b3b29ca1bba5798117c39ab13627d9eb1c25cc6495a21190"
+    },
+    {
+      "path": "evidence/content-only/slide-context-export.json",
+      "sha256": "18fb341668fb27d6a477042c76dbb9defce329037ba12fbc65fa8bd97e5c1a38"
+    },
+    {
+      "path": "evidence/content-only/slide-context-formatting.json",
+      "sha256": "bb13c79871280905f73f3b583f9ad403c0df2fb8203c6875b07005e17cccfad4"
+    },
+    {
+      "path": "evidence/content-only/slide-context-formatting.png",
+      "sha256": "75d145609e6541b7e8e9667ed839932b4df990f7d4942ba0b72adb66ebacdc52"
+    },
+    {
+      "path": "evidence/content-only/suite-check.txt",
+      "sha256": "59bb15128c47180c2ea1e008ca76b48ca5b3307455b3bcb99dc24e1d7ae5c69d"
+    },
+    {
+      "path": "evidence/content-only/ui/dark.png",
+      "sha256": "8e1e41241f175e1f3f6c5e0ea87bc9847ebde53b749d276309e4079ccb447c1e"
+    },
+    {
+      "path": "evidence/content-only/ui/dense-idle.png",
+      "sha256": "52180f0660e7d7c77a64b05dc67ac40db897babdf4d06a7792972da892fa76d6"
+    },
+    {
+      "path": "evidence/content-only/ui/light.png",
+      "sha256": "81fd111fea2552d5b5374d6f1768eb044a0337ae626e36c0df63ae0190214a82"
+    },
+    {
+      "path": "evidence/content-only/ui/narrow.png",
+      "sha256": "c83b4141d6c4f4ce05aa96501c80ff966b6123ecdda5581b1c2712e02c5bbd4f"
+    },
+    {
+      "path": "evidence/content-only/wheel-build.txt",
+      "sha256": "b6ed382c32750321b98f6076fd80828182af4904d0fd9c7ba33f31f657895f52"
+    },
+    {
+      "path": "evidence/content-only/wheel.json",
+      "sha256": "dfd213344c18002cc7c239a0557d8cd31909c285b8bca17c816ab71fb4829b7b"
+    },
+    {
+      "path": "evidence/contracts.txt",
+      "sha256": "d0aa6d4bb082c852e9b833c33b21081e847806fb67665e346bfaa66d8b4490df"
+    },
+    {
+      "path": "evidence/correction-protected-after.json",
+      "sha256": "5fe5935b5ef67c939436cfecdeec6571118d36a28c56326ff3d94ca244b3fff8"
+    },
+    {
+      "path": "evidence/correction-protected-before.json",
+      "sha256": "1782cc1572c45d9fc9edd348a951a991ff4d7bddb4c8239a19c851f27e6d738a"
+    },
+    {
+      "path": "evidence/correction-status-before.txt",
+      "sha256": "5fd3721cf6612cd50269bd733b4b0f3dbad84d5d8204312cf139bd127f824778"
+    },
+    {
+      "path": "evidence/dense-regression-before.txt",
+      "sha256": "ef2667bc8e8716a7f5948d4cff69180fc9f8e92fb9a7ba1b0f3c4ccb5cff57aa"
+    },
+    {
+      "path": "evidence/editing-tests.txt",
+      "sha256": "ae181f2c8545a307aa6c4277e2c7499b57d6d280e0931e09ece2702d1ac418b9"
+    },
+    {
+      "path": "evidence/fixture-result.txt",
+      "sha256": "d0c11bf4c7737b481f01583658d0c753cea0ae39314bd55e024fce41619b237e"
+    },
+    {
+      "path": "evidence/full-suite-current.txt",
+      "sha256": "413b309718c5d61b3a16a8dc65ccc5662a4299e4ba3b25bd635001cfcf360b60"
+    },
+    {
+      "path": "evidence/header-regression.txt",
+      "sha256": "5e7dbab38636a5bdc805fad5ac965ed38f607942aff02966ad007a875ac7acd0"
+    },
+    {
+      "path": "evidence/javascript-tests.txt",
+      "sha256": "0cc53a02f25d0a1fe03b7826925e80fa6e87111357599fbbd1c5e7453e988a7a"
+    },
+    {
+      "path": "evidence/local-integration/all-validation.txt",
+      "sha256": "5036d22090b5811a111de7599017302129ec310cda165ddfc38903ed15e576e8"
+    },
+    {
+      "path": "evidence/local-integration/architecture.txt",
+      "sha256": "6cbd36763ac6ac90eb036ff28ddcea863c4124f9a91bf5fa7353c7b2378980a3"
+    },
+    {
+      "path": "evidence/local-integration/books-and-links.txt",
+      "sha256": "a5935d51c40e86dbed9e606accebcabedb4f13019cc3d85c00070fc5e2c78ee7"
+    },
+    {
+      "path": "evidence/local-integration/closure-check.json",
+      "sha256": "679de1c382c4c043d41c9ef48e860fa47ddcc9994a8f74d3db5017533080e62a"
+    },
+    {
+      "path": "evidence/local-integration/migration.txt",
+      "sha256": "15934cd8765d8641c22c0f3c06998d0e8501fedd60dbb996b5ab6a1827ca4426"
+    },
+    {
+      "path": "evidence/local-integration/owners-after.json",
+      "sha256": "1168e9886ea4b0510f8da16dec00dc56362b6c4c08baa6f0952f7e3cf8c011d8"
+    },
+    {
+      "path": "evidence/local-integration/owners-before.json",
+      "sha256": "8f0b997bfd0f8a38234d568909e1aad42278ecf7e4bc2bdde80e1ed9a89e7628"
+    },
+    {
+      "path": "evidence/local-integration/source-check.txt",
+      "sha256": "c5ac32d6ae24f80a55a282406dfadb3858be189e3f6a4ae5b8693b857efa1a00"
+    },
+    {
+      "path": "evidence/local-integration/spec-validation.txt",
+      "sha256": "4044587f2fb951243db3f92764d68fa397554c81ee92b96eea7c2c1aa47977e6"
+    },
+    {
+      "path": "evidence/migration-current.txt",
+      "sha256": "15934cd8765d8641c22c0f3c06998d0e8501fedd60dbb996b5ab6a1827ca4426"
+    },
+    {
+      "path": "evidence/native-result.txt",
+      "sha256": "def310df9855350aa913b1aab34430c7fb5b66b35aa55b0d22703857bec1e647"
+    },
+    {
+      "path": "evidence/protected-after.json",
+      "sha256": "8774b4032882f1f4f6af3e19c7b7b3b62c8a50fe2f0272ade42a96e424feae2a"
+    },
+    {
+      "path": "evidence/protected-before.json",
+      "sha256": "fcce7a5d35ceafbbb57e3cc9dc71d237f9a5b9d3a16e51ee43b0ba9b49706ddc"
+    },
+    {
+      "path": "evidence/publishing-tests.txt",
+      "sha256": "5e482d90186d8776393a6043ce1b5ae9bede13ab61d203b25e26ade54945aea9"
+    },
+    {
+      "path": "evidence/slide-context-export.json",
+      "sha256": "49dc23c26f276a17c61551cc8e881bbc0bf8cb9d0a83117ba914c3fc5116fc88"
+    },
+    {
+      "path": "evidence/slide-context-formatting.json",
+      "sha256": "3ddfd39832fc38a96521e27f0ee7b22c3c906fea6d0aa78fe3e24a0d5e2fbb8b"
+    },
+    {
+      "path": "evidence/slide-context-formatting.png",
+      "sha256": "e77e4d1569fd0be7540fb7f7f698d04657fd4033db0d0bf368e78fdc0e312c1b"
+    },
+    {
+      "path": "evidence/status-before.txt",
+      "sha256": "b7b316ca1084a1ad35c93a3f8963b5cba6a431a49d6e329127a8c87e45a77340"
+    },
+    {
+      "path": "evidence/suite-check.txt",
+      "sha256": "407b2d01a6b22856cacb2634fefb4363c3adbe0e4d1b98bc65a85c24b0c80069"
+    },
+    {
+      "path": "evidence/ui/dark.png",
+      "sha256": "5ba96cae0ce88a819a36350e3490a720c40bf9e564041a0d8afce3bba1dab393"
+    },
+    {
+      "path": "evidence/ui/dense-idle.png",
+      "sha256": "52180f0660e7d7c77a64b05dc67ac40db897babdf4d06a7792972da892fa76d6"
+    },
+    {
+      "path": "evidence/ui/light.png",
+      "sha256": "92a4e4a0135b0ec8a51182c57aea40840ab2927c701148feb168d300b8a5e4b6"
+    },
+    {
+      "path": "evidence/ui/narrow.png",
+      "sha256": "f5ca76fb1a57cc88ffdba7b804b4fa132ff7dea3978bd8df23f84090d3df1001"
+    },
+    {
+      "path": "evidence/wheel.json",
+      "sha256": "742e4ec18179bbcc081af5653b825a37cedc69be250b4499e61854b0f779c4f7"
+    },
+    {
+      "path": "history/2026-11-20-before-archive-authorization.md",
+      "sha256": "fd65d139a709764bb8fda74f49edc106025e527f59cb41d90a38514f3623729d"
+    },
+    {
+      "path": "history/2026-11-20-before-content-only-apply.md",
+      "sha256": "2ca3ce0dbdff679ba628616d5fa9e039bbedc66bb6f28e544940ad1561b1c25f"
+    },
+    {
+      "path": "history/2026-11-20-before-disclosure-correction.md",
+      "sha256": "2e09bc200fb613ab77e90af5caa9f9fb5631d511c6b2fe135f899a461c183dcb"
+    },
+    {
+      "path": "history/2026-11-20-before-local-integration.md",
+      "sha256": "ed7acca6c96eb200d69802b02419053d6bc630a6a2a8d0229b63d4a327b5f5ad"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "0d219247c0b52676593b6e8ca4f36945196a4d39ed308b87742cb0fd10705a16"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "229f4750cae332e1e5a6a9fb02305a131b5a041132f9c53ff682d1d1227dc096"
+    },
+    {
+      "path": "specs/slide-context-formatting/spec.md",
+      "sha256": "60d32e183ddf39c6cb805edaaf4d5fcc63e062ffdeeae8651077925427c9e0f5"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "685c0334c1a7a959cb2bcd4f355e45a86caefc35a4f440b61e1e2ac55fa2bdc6"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "1ecc264fd1fcba10f182ca31c9cf4b300aaca496838ef345a0fa65f878335932"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Authorized local integration merged the approved new capability, preserving all seven requirements and scenarios; main-spec validation passes.",
+    "files": [
+      {
+        "source": "specs/slide-context-formatting/spec.md",
+        "target": "openspec/specs/slide-context-formatting/spec.md",
+        "sha256": "6ea73394ea7b6e13c3b859961cdb8f00a04ad5a0dade9feae1184f0bd456de35"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Authorized local integration published the reviewed map additions against the unchanged current baseline. Models, accepted ADR status and native contracts are reused unchanged.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "15abce6de6076287bb616c7bd2d93d38cd359a547d8d861f006064b01377dd94"
+      },
+      {
+        "action": "reuse",
+        "source": null,
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "de2392150bc0b7b49ee9bff5f07a7f349c9ca480f2a14ff9b2f1abf63a1e2b16"
+      },
+      {
+        "action": "reuse",
+        "source": null,
+        "target": "openspec/specs/suite-foundation/architecture/ADR-suite-001.md",
+        "sha256": "06e7895b977b69d0afae38514925d21db16f4ec566673cceea78f5e60a7d7ec9"
+      },
+      {
+        "action": "reuse",
+        "source": null,
+        "target": "apps/logseq-plugin/docs/authoring-contract.json",
+        "sha256": "bb89489c95a468c3627a15c1259ffd468445bc2872d8365b1ca19a36a5600dac"
+      },
+      {
+        "action": "reuse",
+        "source": null,
+        "target": "apps/logseq-plugin/docs/schema-manifest.json",
+        "sha256": "0872c9f10f84059188539e25aef0e9b417d9c9a32c589d20586b840d2258fc3c"
+      },
+      {
+        "action": "reuse",
+        "source": null,
+        "target": "apps/publisher/app/contracts/authoring-contract.json",
+        "sha256": "98011074e28285452e353e2b44437d171a67433340cf5ad89122bf1b68b94b56"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Local catalog, supporting pages, navigation, symbols, unchanged definitions/contracts and import declarations reviewed and reconciled. All scoped checks pass. The user explicitly requested finalization and archive after the independent Ribbon draft global-validation error was explained; that external exception is accepted and preserved in verification.md. No product qualification or companion publication remains unfinished; release/deployment are outside scope.",
+    "files": [
+      {
+        "path": "user-doc/README.md",
+        "sha256": "7123dfea09fae27732573f599a5431d55a65ebce869c12f3d8b9a215993b1ffc"
+      },
+      {
+        "path": "user-doc/SUMMARY.md",
+        "sha256": "b7f572aebf7e90e2aa770b45f19b0b2d49dfa361fc272098fcc3d40e0d5186f5"
+      },
+      {
+        "path": "apps/logseq-plugin/README.md",
+        "sha256": "f89b6fd55601ce3c63fb2ad731de94cf303cfff9949ba1b6b43d2e7a5c2af475"
+      },
+      {
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": "5c872da33b0d2622c988db59edcd380531c3e8b7e2de5de57eb5e2ddd2f10e80"
+      },
+      {
+        "path": "openspec/system-architecture/building-blocks.md",
+        "sha256": "e9277afd5ea70b183fcb7c80cb67896db918f1ce9fecb2b4b2fed702c76441f0"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "f3697b88bee5b5d9ea49583c0249cc6f7fb7072d2e4d3a5af5b04e39882150dc"
+      },
+      {
+        "path": "contracts/README.md",
+        "sha256": "94eb1d6fc0b3a1104233c1c715c5c52cbdb8f92e90d9397c3e21d2aa1d62f5e9"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "b5f93cf8b7bd7ac0e5573c2de11cb4a56f5a982da08d011b0a78be740ac28f60"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "b26505f109a8fa0d2a235db66ff49157711190fe2c0b3f608912b832f96fe542"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "0f5681a3fdc5b25c02246bcd69cdc5274c568567f1d3946bdafc30a70331a299"
+      },
+      {
+        "path": "openspec/specs/slide-context-formatting/spec.md",
+        "sha256": "6ea73394ea7b6e13c3b859961cdb8f00a04ad5a0dade9feae1184f0bd456de35"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "7975de75a956b270e6dc73ae043c0c0cd34d172696aedb6fb5d24e72730616ce"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "de2392150bc0b7b49ee9bff5f07a7f349c9ca480f2a14ff9b2f1abf63a1e2b16"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/ADR-suite-001.md",
+        "sha256": "06e7895b977b69d0afae38514925d21db16f4ec566673cceea78f5e60a7d7ec9"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "15abce6de6076287bb616c7bd2d93d38cd359a547d8d861f006064b01377dd94"
+      },
+      {
+        "path": "docs/migration/implementation-map.md",
+        "sha256": "30557b43cad130720149da5051f1df6231958de47266885c0fd39623f794c8e7"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "166307ae08855bb246e4da18672a31b6efbb2de443496d783112fa6e12573987"
+      }
+    ],
+    "references": [
+      "user-doc/README.md",
+      "user-doc/SUMMARY.md",
+      "apps/logseq-plugin/README.md",
+      "openspec/system-architecture/runtime.md",
+      "openspec/system-architecture/building-blocks.md",
+      "openspec/system-architecture/implementation-map.md",
+      "openspec/system-architecture/glossary.md",
+      "contracts/README.md",
+      "docs/migration/destination-changes.json",
+      "openspec/catalog.json",
+      "openspec/README.md",
+      "openspec/specs/slide-context-formatting/spec.md",
+      "openspec/specs/suite-foundation/spec.md",
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-001.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "docs/migration/implementation-map.md",
+      "openspec/system-architecture/SUMMARY.md"
+    ]
+  }
+}

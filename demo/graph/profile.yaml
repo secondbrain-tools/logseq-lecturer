@@ -1,0 +1,53 @@
+# Design profiles. A Lecture refers to one with design_profile; its values
+# are defaults that any Chapter, Slide or block can replace.
+- page: Demo
+  id: profile-demo
+  type: design-profile
+  set:
+    description: Colours, default views and the transition of the Logseq Lecturer tour.
+    template_id: suite-default
+    theme_id: default
+    theme_accent: "#0a6c74"
+    theme_text: "#12343b"
+    theme_background: "#fdfcf9"
+    theme_radius: 10px
+    theme_info: "#1d6fa5"
+    theme_success: "#2a7f62"
+    theme_warning: "#b7791f"
+    theme_danger: "#b23a48"
+    theme_important: "#6d4aa3"
+    title_slide_style: banner
+    # The tour is in English: its date reads "12 December 2026" on the Slides and in the PDF.
+    date_format: long-en
+    transition: fade
+    default_block_view: plain
+    theme_tip: "#946c00"
+    theme_question: "#007874"
+    theme_exercise: "#5046b9"
+    theme_solution: "#187847"
+    theme_definition: "#2463ad"
+    theme_example: "#007874"
+    theme_summary: "#7941a2"
+    default_block_tone: neutral
+    default_table_view: table-band
+    default_slide_layout: flow
+    default_block_layout: flow
+    document_heading_numbering: none
+
+- page: Demo handout
+  id: profile-handout
+  type: design-profile
+  set:
+    description: Two text columns and numeric citations for the cheat sheet.
+    # The PDF's own defaults; set here so that the Demo graph uses both fields.
+    theme_font: Source Sans 3
+    theme_spacing: 8pt
+    theme_accent: "#12343b"
+    theme_text: "#1c1c1c"
+    theme_background: "#ffffff"
+    document_columns: 2
+    document_language: en
+    numbering: roman
+    bibliography_style: ieee
+    citation_style: numeric
+    default_table_view: table-plain

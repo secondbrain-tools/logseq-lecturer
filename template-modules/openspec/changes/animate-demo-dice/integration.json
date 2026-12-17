@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "change": "animate-demo-dice",
+  "evidence": "verification.md",
+  "inputs": [],
+  "requirements": {
+    "status": "pending",
+    "reason": "Reconcile the demonstration requirement with add-demo-graph at authorized integration.",
+    "files": []
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "Component identifiers, public interfaces, model and decisions are unchanged.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Recheck the guide against the integrated built-in demonstration.",
+    "files": [],
+    "references": []
+  }
+}

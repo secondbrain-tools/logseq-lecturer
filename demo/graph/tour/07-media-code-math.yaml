@@ -1,0 +1,329 @@
+# Chapter 7: pictures, video, diagrams, code and formulas. Media blocks inside a
+# Slide take their settings without a type. The Chapter opens with both lists,
+# the roadmap beside its own Slide titles.
+- chapter: Media, code and math
+  id: media
+  set: { chapter_start_mode: both, chapter_start_layout: side-by-side, chapter_start_roadmap_heading: The tour so far, chapter_start_chapter_contents_heading: In this chapter, chapter_start_highlight: true }
+  children:
+    - slide: A picture in Logseq
+      id: media-native
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: large }
+      children:
+        - image: images/dropped.png
+          id: media-native-picture
+          native: true
+          alt: A drawing of a picture, a sun and a frame
+          set: { presentation_media_size: fit, presentation_media_preferred_height: 10em }
+        - group: Two forms
+          children:
+            - text: Drop a file into a block and Logseq stores it as an asset. The picture on this Slide is such a block; its ribbon has the tab **Image**.
+            - text: Logseq keeps a file once per graph. To show it again, link the asset block. The other pictures of this tour link an asset of the page "Media library".
+            - text: Both forms take the same settings.
+
+    - slide: Fit and Fill
+      id: media-fit-fill
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - group: Fit to slide
+          children:
+            - text: "**Fit to slide** starts at a preferred height and gives up height before the text is made smaller."
+            - image: images/test-card.png
+              id: media-fit
+              alt: A grid of squares labelled A1 to F3
+              set: { presentation_media_size: fit, presentation_media_preferred_height: 12em, presentation_media_min_height: 6em }
+        - group: Fill free space
+          children:
+            - text: "**Fill free space** also grows into free height, up to the width of its column."
+            - image: images/test-card.png
+              id: media-fill
+              alt: A grid of squares labelled A1 to F3
+              set: { presentation_media_size: fill }
+
+    - slide: Fixed and Original
+      id: media-fixed
+      set: { slide_layout: columns, layout_gap: medium }
+      children:
+        - group: Fixed, whole picture
+          children:
+            - image: images/test-card.png
+              id: media-fixed-whole
+              alt: A grid of squares labelled A1 to F3
+              set: { presentation_media_size: fixed, presentation_media_width: 12em, presentation_media_height: 9em, media_fit: contain }
+            - text: "**Fixed size** with width and height. **Show whole image** keeps the picture complete."
+        - group: Fixed, cropped
+          children:
+            - image: images/test-card.png
+              alt: A grid of squares labelled A1 to F3
+              set: { presentation_media_size: fixed, presentation_media_width: 9em, presentation_media_height: 9em, media_fit: cover }
+            - text: "**Fill frame and crop edges** does what its name says."
+        - group: Original
+          children:
+            - image: images/mark.png
+              alt: A round mark in teal and white
+              set: { presentation_media_size: original }
+            - text: "**Original size** uses the size of the file."
+
+    - slide: Alignment and frame
+      id: media-frame
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - group: Alignment
+          children:
+            - image: images/wide.png
+              alt: A wide coloured strip
+              set: { presentation_media_size: fixed, presentation_media_width: 9em, media_align: left, media_shadow: none, media_border: none }
+            - image: images/wide.png
+              alt: A wide coloured strip
+              set: { presentation_media_size: fixed, presentation_media_width: 9em, media_align: center }
+            - image: images/wide.png
+              alt: A wide coloured strip
+              set: { presentation_media_size: fixed, presentation_media_width: 9em, media_align: right }
+            - text: A picture narrower than its column sits left, centered or right.
+        - group: Shadow and border
+          children:
+            - image: images/wide.png
+              alt: A wide coloured strip
+              set: { presentation_media_size: fixed, presentation_media_width: 12em, media_shadow: standard, media_border: standard }
+            - image: images/wide.png
+              alt: A wide coloured strip
+              set: { presentation_media_size: fixed, presentation_media_width: 12em, media_shadow: custom, media_shadow_custom: "0.3em 0.3em 0 #e9c46a", media_border: custom, media_border_custom: "3px dashed #0a6c74" }
+            - text: Standard values above, a custom shadow and border below.
+
+    - slide: Blend
+      id: media-blend
+      set: { slide_layout: columns, slide_background: "#e9c46a" }
+      children:
+        - group: Normal
+          children:
+            - image: images/portrait.png
+              alt: A portrait picture with a yellow circle
+              set: { presentation_media_size: fixed, presentation_media_height: 10em }
+            - text: The picture as it is.
+        - group: Multiply
+          children:
+            - image: images/portrait.png
+              alt: A portrait picture with a yellow circle
+              set: { presentation_media_size: fixed, presentation_media_height: 10em, media_blend: multiply }
+            - text: "**Blend mode** mixes the picture with what is behind it, here the yellow Slide."
+
+    - slide: Sizes in the PDF
+      id: media-document
+      set: { slide_layout: columns, layout_gap: medium }
+      children:
+        - group: Text width
+          children:
+            - image: images/wide.png
+              alt: A wide coloured strip
+              set: { document_media_size: text, document_media_max_height: 40mm }
+            - text: "**Text width** fills the column of the PDF, up to a maximum height."
+        - group: Original
+          children:
+            - image: images/mark.png
+              alt: A round mark in teal and white
+              set: { document_media_size: original, presentation_media_size: fixed, presentation_media_height: 6em }
+            - text: "**Original size** prints the file in its own size."
+        - group: Fixed
+          children:
+            - image: images/portrait.png
+              alt: A portrait picture with a yellow circle
+              set: { document_media_size: fixed, document_media_width: 30mm, document_media_height: 45mm, presentation_media_size: fixed, presentation_media_height: 7em }
+            - text: "**Fixed size** prints exactly 30 mm by 45 mm. Compare with the PDF."
+
+    - slide: Video
+      id: media-video
+      set: { slide_layout: columns, layout_ratio: two-one }
+      children:
+        - video: video/wave.mp4
+          id: media-wave
+          alt: A point that walks along a wave
+          set: { video_loop: true, presentation_media_size: fit }
+        - group: About video
+          children:
+            - text: A video is a file in the graph, like a picture.
+            - text: "**Loop** repeats it."
+            - text: The PDF prints one frame of the video.
+            - text: Generation needs FFmpeg for video.
+
+    - slide: Video behind a Slide
+      id: media-background-video
+      set: { slide_layout: centered-stack }
+      children:
+        - slide-background:
+          video: video/wave.mp4
+          alt: A point that walks along a wave
+          set: { background_fit: contain, background_position: bottom, background_media_opacity: 0.5, background_video_loop: true, background_video_autoplay: true }
+        - block: A Slide background can be a video.
+          set: { view: hero }
+        - text: It starts by itself and repeats. Fit is **Contain** here, so the whole frame stays visible.
+
+    - slide: Where a background sits
+      id: media-background-position
+      set: { slide_layout: rows, layout_gap: small }
+      children:
+        - group: Top
+          set: { slide_layout: columns, layout_gap: small }
+          children:
+            - block: top-left
+              set: { view: card, padding: 0.5em }
+              children:
+                - block-background:
+                  image: images/mark.png
+                  alt: A round mark
+                  set: { background_fit: auto, background_position: top-left, background_media_opacity: 0.35 }
+            - block: top
+              set: { view: card, padding: 0.5em }
+              children:
+                - block-background:
+                  image: images/mark.png
+                  alt: A round mark
+                  set: { background_fit: auto, background_position: top, background_media_opacity: 0.35 }
+            - block: top-right
+              set: { view: card, padding: 0.5em }
+              children:
+                - block-background:
+                  image: images/mark.png
+                  alt: A round mark
+                  set: { background_fit: auto, background_position: top-right, background_media_opacity: 0.35 }
+        - group: Middle
+          set: { slide_layout: columns, layout_gap: small }
+          children:
+            - block: left
+              set: { view: card, padding: 0.5em }
+              children:
+                - block-background:
+                  image: images/mark.png
+                  alt: A round mark
+                  set: { background_fit: auto, background_position: left, background_media_opacity: 0.35 }
+            - block: "Fit: Auto keeps the size of the file"
+              set: { view: card, padding: 0.5em }
+              children:
+                - block-background:
+                  image: images/mark.png
+                  alt: A round mark
+                  set: { background_fit: auto, background_position: center, background_media_opacity: 0.35 }
+            - block: right
+              set: { view: card, padding: 0.5em }
+              children:
+                - block-background:
+                  image: images/mark.png
+                  alt: A round mark
+                  set: { background_fit: auto, background_position: right, background_media_opacity: 0.35 }
+        - group: Bottom
+          set: { slide_layout: columns, layout_gap: small }
+          children:
+            - block: bottom-left
+              set: { view: card, padding: 0.5em }
+              children:
+                - block-background:
+                  image: images/mark.png
+                  alt: A round mark
+                  set: { background_fit: auto, background_position: bottom-left, background_media_opacity: 0.35 }
+            - block: bottom
+              set: { view: card, padding: 0.5em }
+              children:
+                - block-background:
+                  image: images/mark.png
+                  alt: A round mark
+                  set: { background_fit: auto, background_position: bottom, background_media_opacity: 0.35 }
+            - block: bottom-right
+              set: { view: card, padding: 0.5em }
+              children:
+                - block-background:
+                  image: images/mark.png
+                  alt: A round mark
+                  set: { background_fit: auto, background_position: bottom-right, background_media_opacity: 0.35 }
+
+    - slide: Diagrams
+      id: media-diagram
+      set: { slide_layout: columns, layout_ratio: one-two }
+      children:
+        - group: About diagrams
+          children:
+            - text: An SVG file is a diagram. It stays sharp at every size, on the Slide and in the PDF.
+            - text: Click the diagram to enlarge it; that is the **Lightbox** setting.
+        - diagram: diagrams/defaults.svg
+          id: fig-defaults
+          alt: Six nested bars from the value on the element down to the built-in fallback
+          set: { lightbox: true, presentation_media_size: fit, figure_caption: Where a value comes from. The first source that has a value wins., figure_label: fig-defaults, figure_reference: the figure of defaults }
+
+    - slide: Code
+      id: media-code
+      children:
+        - text: "A code block needs no type. **Line numbers** and **Highlighted lines** are its first two settings; `1-2|4-6|8` highlights three steps one after another."
+        - code: |
+            def generate(publication):
+                outline = read(publication)
+
+                slides = render_slides(outline)
+                handout = render_pdf(outline)
+                write(slides, handout)
+
+                return report(publication)
+          lang: python
+          id: media-code-steps
+          set: { code_line_numbers: true, code_highlights: "1-2|4-6|8" }
+
+    - slide: Code size
+      id: media-code-size
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - group: Width
+          children:
+            - code: |
+                logseq-lecturer check tour --strict
+                logseq-lecturer generate tour
+              lang: bash
+              set: { code_width: 80%, code_line_numbers: false }
+            - text: "**Width** limits a code block, here to 80 % of its column."
+        - group: Height
+          children:
+            - code: |
+                publications:
+                  - Logseq Lecturer tour
+                  - Cheat sheet
+                outputs:
+                  - presentation
+                  - document
+                theme: default
+                template: suite-default
+                apps:
+                  - lecturer-demo
+              lang: yaml
+              set: { code_max_height: 7em, code_line_numbers: true, code_break_lines: "4|7" }
+            - text: "**Maximum height** makes long code scroll on the Slide. In the PDF it may break after lines 4 and 7."
+
+    - slide: Formulas
+      id: media-math
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - group: In the text
+          children:
+            - text: "Write a formula between dollar signs: the mean of $n$ dice is $\\mu = 3.5\\,n$."
+            - text: "The standard deviation is $\\sigma = \\sqrt{35n/12}$."
+        - group: As a block
+          children:
+            - math: "P(S = s) = \\frac{1}{6^n} \\sum_{k=0}^{\\lfloor (s-n)/6 \\rfloor} (-1)^k \\binom{n}{k} \\binom{s-6k-1}{n-1}"
+            - text: A formula block stands on its own line. The Chapter on interactive components rolls these dice.
+
+    - slide: A Slide that is too full
+      id: media-content-fit
+      demonstrates: content-fitting
+      set: { slide_layout: columns, layout_gap: medium }
+      children:
+        - group: What happens
+          children:
+            - text: This Slide holds more than fits.
+            - text: Pictures with **Fit to slide** give up height first, down to their minimum.
+            - text: If the Slide is still too full, the whole content is reduced, text and media together.
+            - text: The Preview then reports *Slide content reduced to N %*.
+            - text: The remedy is less content, a second Slide, or a Slide that grows.
+            - image: images/test-card.png
+              alt: A grid of squares labelled A1 to F3
+              set: { presentation_media_size: fixed, presentation_media_height: 11em }
+        - group: Why it is here
+          children:
+            - text: Every other Slide of this tour stays at full size; a check of the repository makes sure of it.
+            - text: This one is marked as the demonstration of content fitting.
+            - image: images/portrait.png
+              alt: A portrait picture with a yellow circle
+              set: { presentation_media_size: fixed, presentation_media_height: 13em }

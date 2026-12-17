@@ -1,0 +1,11 @@
+id: fixture-banner
+type: theme
+name: Fixture banner
+extends: default
+appearance-interface: suite-appearance-v1
+outputs: [presentation]
+authoring-defaults:
+  title_slide_style: banner
+include-paths: [appearance.css]
+resources:
+  presentation-stylesheet: appearance.css

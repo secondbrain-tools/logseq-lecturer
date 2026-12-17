@@ -1,0 +1,5 @@
+{
+  "provider": "lecturer-native",
+  "feature": "fragment-autoplay",
+  "resources": "resources/runtime/native-runtime.js"
+}

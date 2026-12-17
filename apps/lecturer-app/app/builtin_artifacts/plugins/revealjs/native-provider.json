@@ -1,0 +1,5 @@
+{
+  "provider": "lecturer-native",
+  "feature": "revealjs",
+  "resources": "resources/runtime/native-runtime.js"
+}

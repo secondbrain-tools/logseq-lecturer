@@ -1,0 +1,14 @@
+[
+  {
+    "phase": "override",
+    "generationId": "ba1ad786-a749-4626-8d33-265f4c1e8a2c",
+    "documentMarkersPresent": true,
+    "expectedPresentationView": "plain"
+  },
+  {
+    "phase": "reset",
+    "generationId": "3f22ba30-aa9c-4f03-93e8-837343022122",
+    "documentMarkersPresent": true,
+    "expectedPresentationView": "card"
+  }
+]

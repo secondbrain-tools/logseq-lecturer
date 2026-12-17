@@ -1,0 +1,6 @@
+id: fixture-document
+type: theme
+name: Fixture document
+extends: default
+appearance-interface: suite-appearance-v1
+outputs: [document]

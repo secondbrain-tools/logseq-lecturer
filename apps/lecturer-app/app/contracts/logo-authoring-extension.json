@@ -1,0 +1,930 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 23,
+  "types": [
+    {
+      "key": "logo",
+      "uuid": "2cd64e98-81cc-5476-ade4-95b7fa6e0703",
+      "legacy": false,
+      "abstract": false,
+      "parents": [
+        "block"
+      ],
+      "contexts": [
+        "design-profile"
+      ],
+      "contextPolicy": "nearest structure ancestor; ordinary content containers are transparent",
+      "nativeObjects": [
+        "page",
+        "block"
+      ],
+      "initialValues": {},
+      "properties": [
+        "block_type",
+        "visibility",
+        "reveal_effect",
+        "reveal_step",
+        "child_reveal",
+        "view",
+        "tone",
+        "presentation_view",
+        "presentation_tone",
+        "document_view",
+        "document_tone",
+        "slide_layout",
+        "placement",
+        "column_tracks",
+        "row_tracks",
+        "layout_common",
+        "document_layout",
+        "layout_gap",
+        "layout_gap_custom",
+        "layout_ratio",
+        "shared_layout_gap",
+        "shared_layout_gap_custom",
+        "shared_layout_ratio",
+        "shared_column_tracks",
+        "shared_row_tracks",
+        "shared_placement",
+        "document_layout_gap",
+        "document_layout_gap_custom",
+        "document_layout_ratio",
+        "document_column_tracks",
+        "document_row_tracks",
+        "document_placement",
+        "layout_position",
+        "halign",
+        "valign",
+        "reveal_custom",
+        "sequence_mode",
+        "advance_mode",
+        "advance_interval",
+        "animation_duration",
+        "presentation_media_size",
+        "document_media_size",
+        "presentation_media_preferred_height",
+        "presentation_media_min_height",
+        "document_media_max_height",
+        "presentation_media_width",
+        "presentation_media_height",
+        "document_media_width",
+        "document_media_height",
+        "media_fit",
+        "media_align",
+        "media_shadow",
+        "media_border",
+        "media_width",
+        "media_height",
+        "presentation_media_autoscale",
+        "media_shadow_custom",
+        "media_border_custom",
+        "media_blend",
+        "lightbox",
+        "video_loop",
+        "code_line_numbers",
+        "code_highlights",
+        "code_width",
+        "code_max_height",
+        "code_break_lines",
+        "figure_caption",
+        "figure_label",
+        "figure_reference",
+        "figure_all_columns",
+        "drawio_steps",
+        "drawio_viewport",
+        "drawio_padding",
+        "drawio_max_scale",
+        "drawio_min_scale",
+        "drawio_duration",
+        "drawio_easing",
+        "page_break",
+        "document_columns",
+        "column_break",
+        "all_columns",
+        "presentation_bullets",
+        "document_bullets",
+        "font_scale",
+        "font_size",
+        "margin",
+        "margin_top",
+        "margin_right",
+        "margin_bottom",
+        "margin_left",
+        "padding",
+        "padding_top",
+        "padding_right",
+        "padding_bottom",
+        "padding_left",
+        "block_background",
+        "position",
+        "float_position",
+        "legacy_column_width",
+        "logo_use",
+        "logo_slides"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "key": "logo_use",
+      "apiKey": "logseq_lecturer_logo_use",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "logo.use",
+      "legacy": [],
+      "allowedTypes": [
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "all"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "logo.use"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "all",
+          "uuid": "70a92304-262b-5177-9967-24f8e2f78755",
+          "label": "All",
+          "help": "All — Where this logo is shown. Title Slide also covers the title block of the document; Corner is the top right corner of every other Slide. A logo for one place comes before a logo for all places.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "title",
+          "uuid": "24774dc9-1139-555c-9111-51613295b431",
+          "label": "Title Slide",
+          "help": "Title Slide — Where this logo is shown. Title Slide also covers the title block of the document; Corner is the top right corner of every other Slide. A logo for one place comes before a logo for all places.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "corner",
+          "uuid": "df8b7bae-5f89-5b83-a1df-fc85a5194d6f",
+          "label": "Corner",
+          "help": "Corner — Where this logo is shown. Title Slide also covers the title block of the document; Corner is the top right corner of every other Slide. A logo for one place comes before a logo for all places.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Logo",
+        "order": 10,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "structure",
+        "help": "Where this logo is shown. Title Slide also covers the title block of the document; Corner is the top right corner of every other Slide. A logo for one place comes before a logo for all places."
+      }
+    },
+    {
+      "key": "logo_slides",
+      "apiKey": "logseq_lecturer_logo_slides",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "logo.slides",
+      "legacy": [],
+      "allowedTypes": [
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "all"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "logo.slides"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "all",
+          "uuid": "5586ea00-83ef-512a-a5de-4bbcf9f75d38",
+          "label": "All",
+          "help": "All — The Slides that show this logo. Dark means a Slide whose text is lighter than its background, for example an inverse Slide. A logo for light or dark Slides comes before a logo for all Slides.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "light",
+          "uuid": "77646d73-b6f8-5b40-8628-2bd42ba7c49b",
+          "label": "Light",
+          "help": "Light — The Slides that show this logo. Dark means a Slide whose text is lighter than its background, for example an inverse Slide. A logo for light or dark Slides comes before a logo for all Slides.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "dark",
+          "uuid": "12f2f00a-f533-5905-b121-ee201a18f611",
+          "label": "Dark",
+          "help": "Dark — The Slides that show this logo. Dark means a Slide whose text is lighter than its background, for example an inverse Slide. A logo for light or dark Slides comes before a logo for all Slides.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Logo",
+        "order": 11,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "slide",
+        "help": "The Slides that show this logo. Dark means a Slide whose text is lighter than its background, for example an inverse Slide. A logo for light or dark Slides comes before a logo for all Slides."
+      }
+    }
+  ],
+  "extendFields": [
+    {
+      "key": "slide_layout",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "placement",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "column_tracks",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "row_tracks",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "visibility",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "reveal_effect",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "reveal_step",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "child_reveal",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "sequence_mode",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "advance_mode",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "advance_interval",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "animation_duration",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_columns",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "page_break",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "view",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "tone",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "presentation_view",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "presentation_tone",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_view",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_tone",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "layout_common",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_layout",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "layout_gap",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "layout_gap_custom",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "layout_ratio",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "shared_layout_gap",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "shared_layout_gap_custom",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "shared_layout_ratio",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "shared_column_tracks",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "shared_row_tracks",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "shared_placement",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_layout_gap",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_layout_gap_custom",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_layout_ratio",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_column_tracks",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_row_tracks",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_placement",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "layout_position",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "halign",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "valign",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "reveal_custom",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "presentation_media_size",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_media_size",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "presentation_media_preferred_height",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "presentation_media_min_height",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_media_max_height",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "presentation_media_width",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "presentation_media_height",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_media_width",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_media_height",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "media_fit",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "media_align",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "media_shadow",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "media_border",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "media_width",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "media_height",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "presentation_media_autoscale",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "media_shadow_custom",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "media_border_custom",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "media_blend",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "lightbox",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "video_loop",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "code_line_numbers",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "code_highlights",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "code_width",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "code_max_height",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "code_break_lines",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "figure_caption",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "figure_label",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "figure_reference",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "figure_all_columns",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "drawio_steps",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "drawio_viewport",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "drawio_padding",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "drawio_max_scale",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "drawio_min_scale",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "drawio_duration",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "drawio_easing",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "column_break",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "all_columns",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "presentation_bullets",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "document_bullets",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "font_scale",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "font_size",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "margin",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "margin_top",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "margin_right",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "margin_bottom",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "margin_left",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "padding",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "padding_top",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "padding_right",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "padding_bottom",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "padding_left",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "block_background",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "position",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "float_position",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "legacy_column_width",
+      "allowedTypes": [
+        "logo"
+      ]
+    },
+    {
+      "key": "block_type",
+      "allowedTypes": [
+        "logo"
+      ],
+      "choices": [
+        {
+          "key": "logo",
+          "uuid": "8d93fa16-48d8-532f-add7-276b358f880d",
+          "label": "Logo",
+          "help": "Use this block’s single image as the logo of every Publication that refers to the Design profile. Place the block directly under the Design profile.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ]
+    }
+  ],
+  "reviseFields": [],
+  "producerProjections": {
+    "schema-manifest.json": "9e47adc3550a47a1663e2aca4428561f39671bbfd772f4fdee6d52ffa6d3a5c3",
+    "authoring-contract.json": "aa9f6a80abf6e59bd561b9d9babed160e9d7f92e9ed2a8fbde53776ca1fc2269",
+    "source-record-contract.json": "1199ef04d6d2ea22959bb7d2124119685a0bbaadca33c49dc00af0ab731a48eb"
+  }
+}

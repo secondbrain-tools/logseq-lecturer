@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "change": "extend-installer-property-readback",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "69b60d092979e932e40eb75af10fd0cc0dc38336be9028019847b99f00fe0c09"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "20c4a745646c2cf5a809ef3cf5b5ac341e65e81d1cbae12e93160fe3afa9da67"
+    },
+    {
+      "path": "design.md",
+      "sha256": "83a842af016e07486ddbb90aea8576de8986b590075135d5a22762b63003a1db"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "7b719404b69389ad47da062cbb29e707850cfa476b6485336168a440567f5a39"
+    },
+    {
+      "path": "evidence/native-setup-readback-2026-12-02.json",
+      "sha256": "aa881c09414acfa5f1dc28ead2f691e25e1abbb6f6a53ccd4389470757e35f4c"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "6742200be5cfae6809ef5b6cb15016979624ef0ae9e52695494edf259bbc6b0d"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "32a91053f7205abbd638bc5f7523ce5e1daea3c2dab81aedf0e726aa901f23a5"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "b3cf69b8a7ff6298bee1b18295813d39b328a0273537d720ee78ec7200f35e7e"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "64e07d6173b8d3229f542589fc74b135e365606e7372d46052549694d0d0e2c1"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "ef7c6020108dc4222fd25816fbad24d94d04649c5c756571e23691f34e229ac8"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Verified the previously merged requirement and every scenario against the maintained specification.",
+    "files": [
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "ea1cdd734a9713a7705db31b2386d616a746c1c908a5e8c88b49c568a54afe0a"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "Authoring's existing domain model, implementation map and decisions cover the unchanged meanings and bindings.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed Setup recovery guidance and definition references and verified delayed native read-back on the current plugin.",
+    "files": [
+      {
+        "path": "user-doc/README.md",
+        "sha256": "5c216bda45055d10f8a6eaa2a2d6e294f9b38b9c76f4abe8ff9c9cb3afab92cd"
+      },
+      {
+        "path": "user-doc/SUMMARY.md",
+        "sha256": "217da18236a9f87a9a1dc12b3645b637d343d2afe95bd141464b2dbaaf8a3cd5"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "50e1254e18ec18b80608143cdf4400092106b51616abc836e4d1940edaba8064"
+      },
+      {
+        "path": "apps/logseq-plugin/dist/BUILD.json",
+        "sha256": "349e1b9a1b457ba0442521556ee29223245bcd44eb18b18126ebef93061ce5c3"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/spec.md",
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "openspec/system-architecture/glossary.md"
+    ]
+  }
+}

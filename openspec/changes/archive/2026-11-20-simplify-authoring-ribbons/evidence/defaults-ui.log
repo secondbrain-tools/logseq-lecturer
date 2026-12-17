@@ -1,0 +1,7 @@
+PASS: compiled bundle installs and verifies the current schema in the native SDK fixture
+PASS: display-only recovery changes only unfinished metadata and skips confirmed properties on repeat
+PASS: tab changes cause no database queries or outline invalidation
+PASS: help opens only from labels/icons after two seconds; editor focus and dropdown hover never open help
+PASS: saved fields and tabs are marked, clears remove markers, and light/dark/forced-color themes retain indicators
+PASS: navigation, text drafts, inactive search and explicit preset application
+PASS: mixed content, keyboard, narrow layout, inspector drafts/refresh/search and stale-value guard

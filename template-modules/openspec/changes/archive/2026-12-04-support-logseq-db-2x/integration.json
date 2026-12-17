@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "change": "support-logseq-db-2x",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "1db0b434054e02e9484370d92fc63af11878633d65a06e926274342e4305dded"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "74f74e91f3bbe32f794761b8f5bc4c603c57ddc29469c7eab94fab112b81ff0b"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "f1185825e9a97119c2b3ac98694254f6984d3286db3a17a1d8028836bf9c5519"
+    },
+    {
+      "path": "companions/migration-destination-changes.patch",
+      "sha256": "c4100a1ce8eb7f65a94eb4c6c46f8d614088b674583c9d6470e2d36e85aaa4ca"
+    },
+    {
+      "path": "design.md",
+      "sha256": "eea4062a2c75c13d91b5b7ee04acab451ed846b540d35aea687c974d2579424b"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "28dd33451744889ed60be08b505a668d3325f42de4d9c504b31677bc853a6c9f"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "4845195c2273ad70abe68f63b4d2b92030c385c41ad5f01ff29d5885122833ca"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "f1d81bf923badb0a594e6be85e1fec5fc9b10c41e283fd948f9888998cfebd00"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "5ce7ca0f7ae183f90ba036dfe3a08181ece0567af3d5e8a7a92cbd11089f8148"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "192359641db2ae8eb6f93cf511c4ce7541806c687350e5f5288f9b0aea1d33d4"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "9f8acacbc72cbd61b3cb8f594887b90e280f187de7d6a1538a577e20e1484fca"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "The complete Capture snapshot delta is present in the suite foundation baseline.",
+    "files": [
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "0b76eb9632771dd09eda67d9fc81ab3c21a4a64cea45aaa13735174ac3972122"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "The reviewed gateway binding is published in the owned implementation map.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "8ea0db252288749bd57b8fb11955067d02912e38f40bedaeef1550f2a6dd2ee6"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "The guide, catalog, handbook links and import ledger were reconciled and verified. See verification.md for the integration checks.",
+    "files": [
+      {
+        "path": "user-doc/README.md",
+        "sha256": "397d5b1f2fac381569cdd2b16f9061b0bfc06561748881a090227e56d2c46f79"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "c357b3611e34acd2cfe27d94f85403129a30003655c3660b8660f0cbc91a4566"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "0544023f033489ccf659c36033f1cfa850e51bf8472ff62c68397919f8129773"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/spec.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "openspec/system-architecture/constraints.md",
+      "user-doc/releases.md",
+      "apps/publisher/app/logseq/gateway.py",
+      "apps/publisher/app/contracts/qualification.json",
+      "openspec/system-architecture/implementation-map.md",
+      "openspec/system-architecture/glossary.md",
+      "openspec/specs/suite-foundation/domain-model.md"
+    ]
+  }
+}

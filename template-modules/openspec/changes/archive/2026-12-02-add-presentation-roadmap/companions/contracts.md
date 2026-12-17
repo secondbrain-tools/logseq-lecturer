@@ -1,0 +1,9 @@
+## Presentation contents producer and Publisher revision
+
+The ten presentation-only native fields use schema version 16 on top of the current App Component extension. The six mode, layout and highlight fields retain their existing native identities and values. The four heading fields add single-line text for automatic and placed presentation contents. Their bindings are included in the staged producer projections and runtime extension. The existing source-record contract behavior and vectors are identical. Its generated producer projection changes only its schema version stamp.
+
+Reconcile `producer-projections.patch` and `runtime-manifest.patch` with the current protected checkout and copy the staged additive revision to `apps/publisher/app/contracts/presentation-contents-authoring-extension.json`. Regenerate the plugin distribution and qualify the matching Publisher wheel and plugin. Recompute the migration ledger against the adopted bytes and reconcile the current candidate binding with its actual package and manifest hashes. The accompanying ledger patch represents the isolated candidate. Use it as an input to reconciliation.
+
+The twelve-case [Suite Default proof for the Theme-compatible candidate](../evidence/template-qualification-theme.json) supports the current staged Presentation contents qualification receipt. Apply `qualification-manifest.patch` against the adopted renderer bytes and retain the earlier evidence and receipts. Reconcile the receipt's source-evidence reference when the change moves to the archive.
+
+After the additive revision is adopted, update the [contract ownership index](../../../../../contracts/README.md) to identify the Presentation contents fields and their packaged extension. The frozen historical authoring contract, its archive and its qualification receipts continue to identify their original inputs.

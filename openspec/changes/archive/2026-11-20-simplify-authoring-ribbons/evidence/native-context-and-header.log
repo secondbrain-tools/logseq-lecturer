@@ -1,0 +1,19 @@
+
+> publisher-extension-native-e2e@0.1.0 test
+> playwright test --grep Ribbon|contextual code formatting
+
+
+Running 2 tests using 1 worker
+
+(node:394796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:394796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 specs/ribbon.spec.mjs:8:1 › Ribbon header and detail edits persist through the native guarded editor (36.9s)
+PASS native contextual write/read-back: 6b001ad1-3c9d-44e1-914e-f834b2099e45
+PASS native contextual write/read-back: 6b001ad2-d561-436b-b84c-14e91d2f1e7b
+PASS installed export: not-run
+PASS reparenting removed the stale Publisher editor without saving its draft
+  ✓  2 specs/slide-context-formatting.spec.mjs:13:1 › contextual code formatting saves untagged direct and nested Slide content in the native host (32.4s)
+
+  2 passed (1.2m)

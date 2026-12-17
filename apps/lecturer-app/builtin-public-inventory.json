@@ -1,0 +1,366 @@
+{
+  "apps/lecturer-demo/app/comparison.js": {
+    "source": "template-modules/apps/lecturer-demo/app/comparison.js",
+    "sha256": "37bc01c4a557f0e27ca3d078397f774079da9b3d15afd8dae7f8c46801fb6d21"
+  },
+  "apps/lecturer-demo/app/controls.js": {
+    "source": "template-modules/apps/lecturer-demo/app/controls.js",
+    "sha256": "7795749af96993e8dc354309921cc2574f9b3050ddee8f7d6cd985897a2d958a"
+  },
+  "apps/lecturer-demo/app/demo.css": {
+    "source": "template-modules/apps/lecturer-demo/app/demo.css",
+    "sha256": "2401121263ef39c433b1cc6907212a0cced648c92757b8c778a8e57473e0a0ce"
+  },
+  "apps/lecturer-demo/app/distribution.js": {
+    "source": "template-modules/apps/lecturer-demo/app/distribution.js",
+    "sha256": "cdeed1157c2fb55fbd917c16f94b0e0ef9b3395e9db84b5e7466425ce45b9f1d"
+  },
+  "apps/lecturer-demo/app/experiment.js": {
+    "source": "template-modules/apps/lecturer-demo/app/experiment.js",
+    "sha256": "b53c63b20a9ff3d3499ac4f744264edac89f99cd3d7faab8eb2a756a3995768c"
+  },
+  "apps/lecturer-demo/app/include.js": {
+    "source": "template-modules/apps/lecturer-demo/app/include.js",
+    "sha256": "00ae6b0abdc676f3ad6eb787000a170adf448266081d9ee5f6eab27c25a3173f"
+  },
+  "apps/lecturer-demo/app/stacks.js": {
+    "source": "template-modules/apps/lecturer-demo/app/stacks.js",
+    "sha256": "a83da3c80b1d696c2de0c7b9e1b4410c4372bd3e478e08980f52bd1a1cd4e1ae"
+  },
+  "apps/lecturer-demo/app/three-license.txt": {
+    "source": "template-modules/apps/lecturer-demo/app/three-license.txt",
+    "sha256": "1a3ddc3d420dd577f8fd368ba702f5453fc2ff1703c447c56541fa5890366dcb"
+  },
+  "apps/lecturer-demo/app/three.js": {
+    "source": "template-modules/apps/lecturer-demo/app/three.js",
+    "sha256": "25f49ace5635a43325d7c0c1a65f923d5c98ab45d90ae9c26780836c4101ce5e"
+  },
+  "apps/lecturer-demo/app/tray.js": {
+    "source": "template-modules/apps/lecturer-demo/app/tray.js",
+    "sha256": "8a6b00f57998446e85b55ed1fe185d9ed6a32220cef76fa602c938f525a5bd5b"
+  },
+  "apps/lecturer-demo/app/views.js": {
+    "source": "template-modules/apps/lecturer-demo/app/views.js",
+    "sha256": "2936c0ccbb37a24a47eda2cdad3400d968f424727d1d2a66a76f7e149f116163"
+  },
+  "apps/lecturer-demo/manifest.yaml": {
+    "source": "template-modules/apps/lecturer-demo/manifest.yaml",
+    "sha256": "acd44b5daaa522003013dbb707b1a1beecd23ef3574541610b20304d2e6dc26e"
+  },
+  "plugins/browser-mounter/manifest.yaml": {
+    "source": "template-modules/plugins/browser-mounter/manifest.yaml",
+    "sha256": "446150d800ca9b26b60764e1c09323a5c1e1a5eaa9c4fa5b275a290cfcb94b70"
+  },
+  "plugins/browser-mounter/native-provider.json": {
+    "source": "template-modules/plugins/browser-mounter/native-provider.json",
+    "sha256": "5afc83ad13d6597c430f318232dd88cd30c129cd2d6243899ceeeeefc87da38a"
+  },
+  "plugins/drawio-viewport/manifest.yaml": {
+    "source": "template-modules/plugins/drawio-viewport/manifest.yaml",
+    "sha256": "b696d591c1389bb89610b663afd17c150bd0c69245f940531e42ef7b2642f642"
+  },
+  "plugins/drawio-viewport/native-provider.json": {
+    "source": "template-modules/plugins/drawio-viewport/native-provider.json",
+    "sha256": "9eb752468c5f2204c2a00f467d672a48f7f4dda3c0980e5d34b1d4edd5caf936"
+  },
+  "plugins/fragment-autoplay/manifest.yaml": {
+    "source": "template-modules/plugins/fragment-autoplay/manifest.yaml",
+    "sha256": "c2254e4151898798c56bf9ed6a747641cd4fffb53e7de2ad78afc22a6aa84aa4"
+  },
+  "plugins/fragment-autoplay/native-provider.json": {
+    "source": "template-modules/plugins/fragment-autoplay/native-provider.json",
+    "sha256": "4a0b79b61c19a72d91dde49cc10feda2f71fd7c154631b9eb1e76eb07a7131e4"
+  },
+  "plugins/laserpointer/laserpointer.js": {
+    "source": "template-modules/plugins/laserpointer/laserpointer.js",
+    "sha256": "926906b13d11d0836bc28c704689d144f27efd6e58f55c258a34820aaa1c58d5"
+  },
+  "plugins/laserpointer/manifest.yaml": {
+    "source": "template-modules/plugins/laserpointer/manifest.yaml",
+    "sha256": "bed960985a19cb12e759e4e9f9b031b6d8341f32516ed3906e71b1f5000b1d02"
+  },
+  "plugins/laserpointer/native-plugin.js": {
+    "source": "template-modules/plugins/laserpointer/native-plugin.js",
+    "sha256": "99814f27c7163e89c3d496c8cf79ba8ee1af17ae9c159e7ce507ed22bb261e60"
+  },
+  "plugins/rectdraw/manifest.yaml": {
+    "source": "template-modules/plugins/rectdraw/manifest.yaml",
+    "sha256": "e304349cf5e6c040626597151f02e7f10f73d6ee06b86172c8678532b1e472e2"
+  },
+  "plugins/rectdraw/native-plugin.js": {
+    "source": "template-modules/plugins/rectdraw/native-plugin.js",
+    "sha256": "5dfb57e53816cf4c424d213d98e3db3795bb407c0f303d6a8525a43db99a1139"
+  },
+  "plugins/rectdraw/rectdraw.js": {
+    "source": "template-modules/plugins/rectdraw/rectdraw.js",
+    "sha256": "cd4a7da4f10dad0efdf699442dd0c8330465a939571e0b169b253588f6a0283d"
+  },
+  "plugins/revealjs/manifest.yaml": {
+    "source": "template-modules/plugins/revealjs/manifest.yaml",
+    "sha256": "3ace58fd5c27622e82d76cb79014b44ae94222ca9753892458820004ba5a24e7"
+  },
+  "plugins/revealjs/native-provider.json": {
+    "source": "template-modules/plugins/revealjs/native-provider.json",
+    "sha256": "ede9c7ecf1af97ac3ae89a1bf296918e0fe1aa00f2a648594039b05c367917fb"
+  },
+  "plugins/scalemenu/manifest.yaml": {
+    "source": "template-modules/plugins/scalemenu/manifest.yaml",
+    "sha256": "e07f886a0015857962c6a89884860e269648f517d940bf1a578a22d30a36aea2"
+  },
+  "plugins/scalemenu/native-plugin.js": {
+    "source": "template-modules/plugins/scalemenu/native-plugin.js",
+    "sha256": "0c82fe1cbba6bf96cd946c3fb1d592f01c243575f1bafe9487ec69b8741b6232"
+  },
+  "plugins/scalemenu/scalemenu.js": {
+    "source": "template-modules/plugins/scalemenu/scalemenu.js",
+    "sha256": "fff3d446369dd586cfc1eeaf40ec0b75bd3a40feae62f4ea5a588ad49c47a693"
+  },
+  "runtimes/code-server/manifest.yaml": {
+    "source": "template-modules/runtimes/code-server/manifest.yaml",
+    "sha256": "541ad495ab46c807176c1f2ab70bb43f31ecf696bd6ab8e843703617a536efbd"
+  },
+  "runtimes/code-server/serve.sh": {
+    "source": "template-modules/runtimes/code-server/serve.sh",
+    "sha256": "35f5e5dcbde8b89ce81afa96505028e186503e28c1f1484edeaf73923166b900"
+  },
+  "templates/suite-default/README.md": {
+    "source": "template-modules/templates/suite-default/README.md",
+    "sha256": "fad2b871a0a2e3b008a22cf6dad404addf10b530bc7ba5e8c122ee9e475704d8"
+  },
+  "templates/suite-default/manifest.yaml": {
+    "source": "template-modules/templates/suite-default/manifest.yaml",
+    "sha256": "ab26c18c0e4011012d0b600c502306b751ead35167c267a164a80fc7bf5a2816"
+  },
+  "templates/suite-default/presentation.html": {
+    "source": "template-modules/templates/suite-default/presentation.html",
+    "sha256": "987d2a3c3a9dffd4c12ffb498238da0719aa19705df4cdbd6b2f8a89f82c123d"
+  },
+  "templates/suite-default/presentation.typ": {
+    "source": "template-modules/templates/suite-default/presentation.typ",
+    "sha256": "aaf340df3ed0d32ef423b0d133afb0f685356c5ec9bc0dae8b7b112275246adf"
+  },
+  "templates/suite-default/template/fonts/source-sans-3/OFL.txt": {
+    "source": "template-modules/templates/suite-default/template/fonts/source-sans-3/OFL.txt",
+    "sha256": "db4728023c37bd1db542fd14ff9e4f3bcc23836b8374f6fe1f2351d38c2996d5"
+  },
+  "templates/suite-default/template/fonts/source-sans-3/SourceSans3-Bold.ttf": {
+    "source": "template-modules/templates/suite-default/template/fonts/source-sans-3/SourceSans3-Bold.ttf",
+    "sha256": "9214b9d95e4231c609802815c2646c98174e2102d0d37f88978a7f8e71006e6a"
+  },
+  "templates/suite-default/template/fonts/source-sans-3/SourceSans3-BoldIt.ttf": {
+    "source": "template-modules/templates/suite-default/template/fonts/source-sans-3/SourceSans3-BoldIt.ttf",
+    "sha256": "7978291fc1bf314db887e0366853b33c5cf2e964c7b95cfb9ce403a6ec46a842"
+  },
+  "templates/suite-default/template/fonts/source-sans-3/SourceSans3-It.ttf": {
+    "source": "template-modules/templates/suite-default/template/fonts/source-sans-3/SourceSans3-It.ttf",
+    "sha256": "192afd78f0f54a3c69eaf02d43f4d9a821e9d6110e41d3d25d61a7385cd580e4"
+  },
+  "templates/suite-default/template/fonts/source-sans-3/SourceSans3-Regular.ttf": {
+    "source": "template-modules/templates/suite-default/template/fonts/source-sans-3/SourceSans3-Regular.ttf",
+    "sha256": "4644c81b86ec9caaa76b634889968ed3c4f4f52f054855933acc7c2b21e53b0f"
+  },
+  "templates/suite-default/template/headings_lists.css": {
+    "source": "template-modules/templates/suite-default/template/headings_lists.css",
+    "sha256": "6129158821693da0353b483df4aebdc08f3296807f50b92c57d057fe9b2aa8b5"
+  },
+  "templates/suite-default/template/layout-spacing-system.css": {
+    "source": "template-modules/templates/suite-default/template/layout-spacing-system.css",
+    "sha256": "a1da28f59a60c3e49ffc6842ecfb088911b9b2212f1dd0996d3536d7450b2c5b"
+  },
+  "templates/suite-default/template/layout.css": {
+    "source": "template-modules/templates/suite-default/template/layout.css",
+    "sha256": "aa8176b81400dc275c27ca89075dbed1f473dace39444ae9a1c93bb6337c8669"
+  },
+  "templates/suite-default/template/layout.js": {
+    "source": "template-modules/templates/suite-default/template/layout.js",
+    "sha256": "30c47ae15a4188afe418bce115024bf915f020b163484bbed38956d74faf3f92"
+  },
+  "templates/suite-default/template/native-adapter.css": {
+    "source": "template-modules/templates/suite-default/template/native-adapter.css",
+    "sha256": "26d2597e4eef0824c895ad80a58bd4289d5a0879fe5bcf8d68bf16a8e5715f0d"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/LICENSE": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/LICENSE",
+    "sha256": "bb5f5f9b59ff3ab358efed2c5436e8aa2e12444959c4bde82167b874d5db1b1c"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.eot": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.eot",
+    "sha256": "ad4b0799608b5dc860cc3bd7ff4781f2d9e13144e48a2e3d9321ce57c5a12f2a"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.ttf": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.ttf",
+    "sha256": "d13268affb2204223a1b6b8483afd989a0e2b20bff853eae05fe5d0d32de8ed9"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.woff": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.woff",
+    "sha256": "05d3615fdbe7d35c62d6a1308dc48e3985016b69e65926ed37b99fe7e6b297dc"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.eot": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.eot",
+    "sha256": "dce8869d25c3abcecb33a3486a3c70bb76aed17c21a74069ee83949b1d209c9b"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.ttf": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.ttf",
+    "sha256": "c1865d89d798bc2119872b17774361c7406974b9568121a617007e02af344981"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.woff": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.woff",
+    "sha256": "d4eaa48ba450f4dd2d024ab5b0e895c73c81475718e5453fd1890254c16b7a57"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.eot": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.eot",
+    "sha256": "ebb8918da92bae172dfe322a3947929b3df2330dccc6f13c7d8e8ed3815e1696"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.ttf": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.ttf",
+    "sha256": "a53e27232eff5f0bc1ba1c0af7e0759f0aaaf5c0636370b4c54f83c4652ba924"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.woff": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.woff",
+    "sha256": "b0abd2736335424f9fd3eb27974a36d03783b3db141e0801dca7d3a635218b46"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.eot": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.eot",
+    "sha256": "dfe0b47abfa0fdb0504d7be14015fa3f1cf9647b97ffd8b3bfcceb25c60f4fa6"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.ttf": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.ttf",
+    "sha256": "e8ec22b619599ef4088c788ec410ea3e70481acc9ec43cc0a7fcd00da6441646"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.woff": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.woff",
+    "sha256": "7225cacc06c2f360367c138daa4ce727c2a0d26e42875b1f9e802f181fdb81c5"
+  },
+  "templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro.css": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro.css",
+    "sha256": "5292b4fb38f4e609bf20cd98b3e5c039dbd7271d1c9174302305fbaaf42035cc"
+  },
+  "templates/suite-default/template/reveal-theme/white.css": {
+    "source": "template-modules/templates/suite-default/template/reveal-theme/white.css",
+    "sha256": "5aa3a4e430f08e158a2d4f98a7fc7184f5ef3655942bb53ba86863fc936a2cf0"
+  },
+  "templates/suite-default/template/semantic-blocks.css": {
+    "source": "template-modules/templates/suite-default/template/semantic-blocks.css",
+    "sha256": "2b7d10bd20d457bb4f110bdef37815b03c79c9c72c908c3450fbab7203382216"
+  },
+  "templates/suite-default/template/table-designs/table-bullets.css": {
+    "source": "template-modules/templates/suite-default/template/table-designs/table-bullets.css",
+    "sha256": "1774c5c4268bc3239f3cd4ee09a6ec8e409804d662faa8ad1855a933b651cfda"
+  },
+  "templates/suite-default/template/table-designs/topic-band-table.css": {
+    "source": "template-modules/templates/suite-default/template/table-designs/topic-band-table.css",
+    "sha256": "70b7011b40ee225216f35d5f0c62945a210c9f89c8941d46e10d4db28e14cd20"
+  },
+  "templates/suite-default/template/table-designs/topic-card-table.css": {
+    "source": "template-modules/templates/suite-default/template/table-designs/topic-card-table.css",
+    "sha256": "7f04e77e8fd3f2f3294f997f9434fd58fc9f2f3ae79d158645f0318ada305674"
+  },
+  "templates/suite-default/template/table-designs/topic-lane-table.css": {
+    "source": "template-modules/templates/suite-default/template/table-designs/topic-lane-table.css",
+    "sha256": "0f70eac72c8e429ed9697d0111acdeed5ca33ea219ce86b6a8a55fb9aa19d44d"
+  },
+  "templates/suite-default/template/table-designs/topic-outline-table.css": {
+    "source": "template-modules/templates/suite-default/template/table-designs/topic-outline-table.css",
+    "sha256": "14e9e077cba955adec18a354205ac62e14ef328e635833123c0c7266c8922352"
+  },
+  "templates/suite-default/template/table-designs/topic-panel-table.css": {
+    "source": "template-modules/templates/suite-default/template/table-designs/topic-panel-table.css",
+    "sha256": "b85873fce438474605e68aadc085b1772b6cd0dab4ead8d42d85b745d9fa54ad"
+  },
+  "templates/suite-default/template/table-designs/topic-showcase-table.css": {
+    "source": "template-modules/templates/suite-default/template/table-designs/topic-showcase-table.css",
+    "sha256": "07eb72ba0e17dcd783ec576e94f8c54b24cbc7ea8e0cd606e93502bdc6428e6e"
+  },
+  "templates/suite-default/template/table-designs/topic-step-table.css": {
+    "source": "template-modules/templates/suite-default/template/table-designs/topic-step-table.css",
+    "sha256": "c8b3be0361d68b6423bdfd7b0cad82e3421d53ed71aaf2910fe52fc05b1a2cb1"
+  },
+  "templates/suite-default/template/table-designs/topic-tag-table.css": {
+    "source": "template-modules/templates/suite-default/template/table-designs/topic-tag-table.css",
+    "sha256": "f114187dfe3ae675151eb17b758728b31c6007fdf9dcde879b049d5761fb1d02"
+  },
+  "templates/suite-default/template/tabler-icons/alert-circle.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/alert-circle.svg",
+    "sha256": "b6354407e0d1a6b2a37ec0239e1d5d915fc888c4ddd03c9993f64be3fd31df83"
+  },
+  "templates/suite-default/template/tabler-icons/alert-octagon.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/alert-octagon.svg",
+    "sha256": "cdcd024c89263d5d0b0c31d0bae7e41735f0d410eba36731f05ae3e16c9008a4"
+  },
+  "templates/suite-default/template/tabler-icons/alert-triangle.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/alert-triangle.svg",
+    "sha256": "30d7e3c2a96093b6547c34d13b44eadbb3652f0ca35f87597e86e80244dad845"
+  },
+  "templates/suite-default/template/tabler-icons/book.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/book.svg",
+    "sha256": "026f0dd075105f40ad4fc779f9f0e25284a780ba6dff11fea969c9888771a193"
+  },
+  "templates/suite-default/template/tabler-icons/bulb.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/bulb.svg",
+    "sha256": "123acd6fb23d4db352709be5710200c27071f1da2b82fd6bc9da891adc1217fe"
+  },
+  "templates/suite-default/template/tabler-icons/circle-check.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/circle-check.svg",
+    "sha256": "b8dd5a1adacb75881618c149cb5ca4b1bcadc65422218c3b561a59477ac744be"
+  },
+  "templates/suite-default/template/tabler-icons/circle-x.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/circle-x.svg",
+    "sha256": "fa43bcb8692d0ee40ee973ba6251ec6ec9764038ed67eb480efaceff0ee294cf"
+  },
+  "templates/suite-default/template/tabler-icons/circle.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/circle.svg",
+    "sha256": "3c21e486b2b086fac1f4ea511aaae5747c36229d662537c1eb36bd2481027570"
+  },
+  "templates/suite-default/template/tabler-icons/exclamation-circle.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/exclamation-circle.svg",
+    "sha256": "abb97efb949a2420b3a452f5690e62cecc51144e9aa70c2f08a8909a21cceb6a"
+  },
+  "templates/suite-default/template/tabler-icons/flask.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/flask.svg",
+    "sha256": "16cc2dbd488e60dac98ceb0f578a79b74ebffe7243d4d5675a104b5103c7e973"
+  },
+  "templates/suite-default/template/tabler-icons/help-circle.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/help-circle.svg",
+    "sha256": "3d96a1d3fd84543ef5b97596cf91abf88d138fb0764a2b53be7edeb8e8f12c78"
+  },
+  "templates/suite-default/template/tabler-icons/info-circle.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/info-circle.svg",
+    "sha256": "cc158f3f638dda14cb200ae71be610f4dbd68b1d7ff7f3a6a6a8b099e6e5e7e3"
+  },
+  "templates/suite-default/template/tabler-icons/key.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/key.svg",
+    "sha256": "f5cb5e7bd25843e414435255e599b5b6ce76be7db18edffc264df9e596a618a8"
+  },
+  "templates/suite-default/template/tabler-icons/list-check.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/list-check.svg",
+    "sha256": "dc3b63e0e30b097426e31fe5dd33d8f8a3a0b8c1ac5663099124f7830a5c42ea"
+  },
+  "templates/suite-default/template/tabler-icons/pencil.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/pencil.svg",
+    "sha256": "f8f593a648f30d874e37669bfe019c5ef27efde69a5a0501afd608f6ae6901d2"
+  },
+  "templates/suite-default/template/tabler-icons/shield-exclamation.svg": {
+    "source": "template-modules/templates/suite-default/template/tabler-icons/shield-exclamation.svg",
+    "sha256": "411270bc22f6186bf69acece52245ca1323e864db1de9902ba8cdc079556a95b"
+  },
+  "templates/suite-default/template/tables.css": {
+    "source": "template-modules/templates/suite-default/template/tables.css",
+    "sha256": "9460bf2bc62a28eb89484a48559d3aea13a32481dcf31f5300c0ac7226324de6"
+  },
+  "templates/suite-default/template/theme.css": {
+    "source": "template-modules/templates/suite-default/template/theme.css",
+    "sha256": "867be8dfba7b7623180dd2259a894df03ff2728edf90d3e26be447eb0984f15c"
+  },
+  "templates/suite-default/template/variables.css": {
+    "source": "template-modules/templates/suite-default/template/variables.css",
+    "sha256": "9b4bdc8675ccd11c51c2e5fbcdfeb55aeca882b222283cc22c9929ab6acf2464"
+  },
+  "templates/suite-default/theme.typ": {
+    "source": "template-modules/templates/suite-default/theme.typ",
+    "sha256": "2142a560e95474a2cd052c52accf548d65d567df1d1745cc47b6abe6e2505458"
+  },
+  "themes/default/manifest.yaml": {
+    "source": "template-modules/themes/default/manifest.yaml",
+    "sha256": "e1067665a80013e4ae3ceb0997266e64b095b1960e10dc0b79492ff5c559988d"
+  }
+}

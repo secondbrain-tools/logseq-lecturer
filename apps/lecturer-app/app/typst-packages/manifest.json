@@ -1,0 +1,22 @@
+{
+  "sourceArchiveSha256": "a81aaa86ef2899ccd9d9e7ebc44880035cfed700e54c1c4f70b1f66650b023fe",
+  "files": {
+    "preview/jogs/0.2.4/LICENSE": "eb8f1352ffa1cedb20fc9f84ebb470c3a1670684d2bb2e21b7b6cc5384cf754b",
+    "preview/jogs/0.2.4/README.md": "105469adaa40bb0bc412a4ff6d580ee3249a2920bc779410cf5d15168799b33d",
+    "preview/jogs/0.2.4/jogs.wasm": "9b31510244449a906e8a2f284fcf7a42d14d808e0acd9fdbdf6fb7e92befe1f4",
+    "preview/jogs/0.2.4/lib.typ": "b26557086dfe230d3a791283b6efc3aabc0ea5580980e0e355eb89440ab5c8c9",
+    "preview/jogs/0.2.4/license.html": "2ed30acaf1fa9138c59287b59bdddf91c2a2638cd55305790e124f7a660935de",
+    "preview/jogs/0.2.4/typst.toml": "5319eabf9595b3f3ceb648762d1541f98db72e0278fdef20344e7a1b4706e9cf",
+    "preview/m-jaxon/0.1.2/LICENSE": "eb8f1352ffa1cedb20fc9f84ebb470c3a1670684d2bb2e21b7b6cc5384cf754b",
+    "preview/m-jaxon/0.1.2/NOTICE": "8936297ba2339f156060c198a2c38d445f77d60272bb9e9d1d62bdb4e10a11cd",
+    "preview/m-jaxon/0.1.2/README.md": "2cd6d67382e1cd10ce08d2b036db953856a16b8bfd8b51d41dabf60e410961b9",
+    "preview/m-jaxon/0.1.2/lib.typ": "1852383d0bdf901a7e39c37de55d7475013ac5b6dd166e327b4666a131f604c8",
+    "preview/m-jaxon/0.1.2/mj.js": "025e53b5be9a1f6e5be1a5d8e1044b5583fdb8692a29d43ad884430fe9ac59b9",
+    "preview/m-jaxon/0.1.2/mj.typ": "2f7a02a67e8a386c996d4250957190984703b4d7dbd7e2ec2c69bd23bb645584",
+    "preview/m-jaxon/0.1.2/typst.toml": "7012519dc3d3cf4a45e7256ee932cba5efc0c117ee919b9c27f19723ac904679",
+    "preview/wrap-it/0.1.0/LICENSE": "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83",
+    "preview/wrap-it/0.1.0/README.md": "6abad6ad67597bb461296264fa03b07d3bf342a86b3742cd55f74527b6122c27",
+    "preview/wrap-it/0.1.0/typst.toml": "6d0e2d76b2390492c3507993d6551e6b65b1d4716aae15f98ef872e3d34f5a64",
+    "preview/wrap-it/0.1.0/wrap-it.typ": "3d80f8ea140849dcbd45c397840ffd7c6cf1187031338c1b24d7f1b90f26b168"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "change": "fill-slide-footer-from-publication",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "a67a9d7edc6e97b4d39056d698f4073e9345cba7df656b0dd315ea38213814dd"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "7a5679a4262bf385b87837afa532039db9548f3cd94da5cf69ee89c457fc718e"
+    },
+    {
+      "path": "design.md",
+      "sha256": "277f63b0a3e40040c6628122b45bd58c2ac1ff57702dbb2aea969997cd5effe2"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "60295282dfefe19dcf6b90fdf434aacb8b872b677bf268bcd026e25ae422b4e7"
+    },
+    {
+      "path": "evidence/protected-snapshot-after.sha256",
+      "sha256": "09d3abd962d0d6166ff98d40f5e10874f6112db89b0fdef09a580535d7db4b8e"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "09d3abd962d0d6166ff98d40f5e10874f6112db89b0fdef09a580535d7db4b8e"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "21872e054c4ce773499be4f0fa91cfc076932a1dfa7a8272b7517c399cae9107"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "31070fa95d4fa8caa4c378e77bcd2526f70037fdbf15bd54b9340ce596496d26"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "453f52d2c4ec578184379f134acaf39b3734786e572a000b5d5c7372ec712bb3"
+    },
+    {
+      "path": "specs/neutral-default-theme/spec.md",
+      "sha256": "b6fc7951c64d24a2e215fb0c51dc7df911ceba8b62ff0b001db61423f686f248"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "2ce77a356c1047ff784a640c6ab25517812db3ccf755a96036dff658242557de"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "e20868c3ce7474107a56aa34b759d46cec04267f2dc8d0e5f90fca8f1e710f26"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "da7ebe9eec7be39d6520eb7f4c7850c10a57a38d2eba2a73019afef2ed4c5a22"
+      },
+      {
+        "source": "specs/neutral-default-theme/spec.md",
+        "target": "openspec/specs/neutral-default-theme/spec.md",
+        "sha256": "70a0a48f610649d06fc96da182a089b21f7282194a461a94b33926b150827475"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The change has no separate protected companion publication in the approved mapping.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the mapped consumers, links, symbols and supporting sections against the current baseline.",
+    "files": [
+      {
+        "path": "apps/lecturer-app/MODULAR_TEMPLATES.md",
+        "sha256": "cb5c75a6e48b1e284f971af6b067d7109c659dbb58675da588802ba133cc0e4e"
+      },
+      {
+        "path": "contracts/README.md",
+        "sha256": "93db605aeee7fc70d68cf22299f3e67faaea0548bb6823bc0fc0abde99369419"
+      },
+      {
+        "path": "openspec/specs/neutral-default-theme/spec.md",
+        "sha256": "70a0a48f610649d06fc96da182a089b21f7282194a461a94b33926b150827475"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "e87df2acb3015ab43eb1892e285e3dcb534df9537007bb9b36ec686e1ae5d6c4"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/defaults.md",
+        "sha256": "d5948ad89b3f2a72460c33f6f71bb890a27f176a2ef770b2bfbf86ef1c1043d8"
+      }
+    ],
+    "references": []
+  }
+}

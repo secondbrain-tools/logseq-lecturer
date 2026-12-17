@@ -1,0 +1,44 @@
+
+> publisher-extension-native-e2e@0.1.0 test
+> playwright test --grep Ribbon
+
+
+Running 1 test using 1 worker
+
+(node:444152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:444152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+DETAIL click events: [{"event":"pointerdown","open":false,"connected":true,"label":"Layout options"},{"event":"click","open":false,"connected":true,"label":"Layout options"},{"event":"toggle","open":true,"connected":true,"label":"Layout options"}]
+  ✘  1 specs/ribbon.spec.mjs:8:1 › Ribbon header and detail edits persist through the native guarded editor (42.9s)
+
+
+  1) specs/ribbon.spec.mjs:8:1 › Ribbon header and detail edits persist through the native guarded editor 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeInViewport[2m([22m[2m)[22m failed
+
+    Locator:  locator('.ls-block[blockid="6b001fd4-b2cb-41cd-9d14-674fe42964d0"]').first().locator(':scope > .lp-outline-controls').locator('.lp-ribbon-detail').filter({ has: locator('[data-lp-field=layout_gap]') }).locator('.lp-detail-body')
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - Expect "toBeInViewport" with timeout 15000ms[22m
+    [2m  - waiting for locator('.ls-block[blockid="6b001fd4-b2cb-41cd-9d14-674fe42964d0"]').first().locator(':scope > .lp-outline-controls').locator('.lp-ribbon-detail').filter({ has: locator('[data-lp-field=layout_gap]') }).locator('.lp-detail-body')[22m
+    [2m    18 × locator resolved to <div role="group" class="lp-detail-body" aria-label="Presentation · Layout options">…</div>[22m
+    [2m       - unexpected value "viewport ratio 0"[22m
+
+
+      20 |   await controls.locator('[data-lp-tab=layout]').click();await controls.locator('[data-lp-field=slide_layout] select').selectOption('columns');
+      21 |   const layoutDetails=controls.locator('.lp-ribbon-detail').filter({has:page.locator('[data-lp-field=layout_gap]')});
+    > 22 |   await layoutDetails.locator('summary').click();await page.waitForTimeout(500);console.log('DETAIL click events:',JSON.stringify(await page.evaluate(()=>__ribbonDetailEvents)));await expect(layoutDetails).toHaveJSProperty('open',true);await expect(layoutDetails.locator('.lp-detail-body')).toBeVisible();await expect(layoutDetails.locator('.lp-detail-body')).toBeInViewport();await page.keyboard.press('Escape');
+         |                                                                                                                                                                                                                                                                                                                                                                         ^
+      23 |   await controls.locator('[data-lp-tab=presentation]').click();const decoration=controls.locator('.lp-ribbon-detail').filter({has:page.locator('[data-lp-field=hide_chrome]')});await decoration.locator('summary').click();await page.waitForTimeout(500);await expect(decoration).toHaveJSProperty('open',true);await expect(decoration.locator('.lp-detail-body')).toBeVisible();await expect(decoration.locator('.lp-detail-body')).toBeInViewport();await page.keyboard.press('Escape');
+      24 |   const type=controls.locator('[data-lp-field=slide_type] select');await expect(type).toBeVisible();await type.selectOption('title');await expect(type).toBeEnabled();await expect(type).toHaveValue('title');
+      25 |   const visibility=controls.locator('[data-lp-field=visibility] select');await expect(visibility.locator('option:checked')).toHaveText('Always');await visibility.selectOption('hidden');await expect(visibility).toBeEnabled();await expect(visibility).toHaveValue('hidden');
+        at withHost.name (/home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/e2e/specs/ribbon.spec.mjs:22:361)
+        at withHost (/home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/e2e/runtime.mjs:226:12)
+        at /home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/e2e/specs/ribbon.spec.mjs:9:2
+
+  1 failed
+    specs/ribbon.spec.mjs:8:1 › Ribbon header and detail edits persist through the native guarded editor 

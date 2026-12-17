@@ -1,0 +1,40 @@
+{
+  "hostVersion": "2.0.2",
+  "build": "46e001c4e98adac2",
+  "field": "slide_layout",
+  "controlledDelayMs": 12000,
+  "events": [
+    {
+      "type": "tag-read"
+    },
+    {
+      "type": "diagnostic",
+      "message": "Still waiting for Logseq to finish a schema database query.",
+      "elapsedMs": 8001
+    },
+    {
+      "type": "query-returned",
+      "elapsedMs": 12000
+    },
+    {
+      "type": "write",
+      "method": "addTagProperty",
+      "afterRelease": true
+    },
+    {
+      "type": "diagnostic",
+      "message": "Compatibility: Editor.addTagProperty rejected a database-verified definition (Not a valid tag). Using the checked native Tag Properties relation.",
+      "elapsedMs": 12184
+    },
+    {
+      "type": "write",
+      "method": "upsertBlockProperty",
+      "afterRelease": true
+    },
+    {
+      "type": "diagnostic",
+      "message": "Stored field link verified: #lp.Slide -> logseq_publisher_slide_layout.",
+      "elapsedMs": 13035
+    }
+  ]
+}

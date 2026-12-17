@@ -1,0 +1,58 @@
+import {test,expect} from '@playwright/test';
+import {seedGenerated} from '../generated-native-seed.mjs';
+import {withHost,root,writeJson} from '../runtime.mjs';
+import {startNativeHttp} from '../probe.mjs';
+import {call} from '../host.mjs';
+import {ensureProperty,nativeValue} from '../native-schema.mjs';
+import {idOf,uuidOf} from '../seed.mjs';
+import {promisify} from 'node:util';
+import {execFile} from 'node:child_process';
+import path from 'node:path';
+import fs from 'node:fs/promises';
+import {proofLogPath} from '../proof-logs.mjs';
+const exec=promisify(execFile);
+test('M10 production Processor combines, retains, fails without writes, and withdraws',async()=>{
+ test.setTimeout(600_000);
+ await withHost(async context=>{
+  const {ready,roles,set,fields,schema}=await seedGenerated(context);
+  for(const key of ['outputs','design_profile'])fields[key]=await ensureProperty(ready.frame,schema.properties.find(p=>p.key===key));
+  await set('publication','outputs',['presentation','document']);
+  await call(ready.frame,'Editor','removeBlockProperty',roles.publication,fields.design_profile.spec.apiKey);
+  expect((await startNativeHttp(context)).connected).toBe(true);
+  const probe=async extra=>{const child=exec(process.env.LECTURER_ACCEPTANCE_PYTHON||path.join(root,'.venv/bin/python'),[path.join(root,'scripts/migration/production_pipeline_probe.py')],{cwd:path.join(root,'output'),env:{...process.env,PYTHONPATH:'',PYTHONSAFEPATH:'1'},maxBuffer:8*1024*1024,timeout:300_000});child.child.stdin.end(JSON.stringify({api:context.config.api,graphUuid:ready.nativeGraphUuid,publicationUuid:roles.publication,...extra}));return JSON.parse((await child).stdout);};
+  const both=await probe({step:'both'});expect(both.after.manifest.targets.presentation.status).toBe('fresh');expect(both.after.manifest.targets.document.status).toBe('fresh');
+  await call(ready.frame,'Editor','updateBlock',roles.text,'M10-CHANGED-TEXT [['+roles.book+']] [['+roles.article+']]');
+  const partial=await probe({step:'partial',requested:['presentation']});expect(partial.after.manifest.targets.document.status).toBe('stale');expect(partial.after.manifest.targets.document.builtGeneration).toBe(both.after.generationId);
+  for(const [name,hash]of Object.entries(both.after.hashes).filter(([p])=>p.startsWith('document/')))expect(partial.after.hashes[name]).toBe(hash);
+  const doc=await probe({step:'document',requested:['document']});expect(doc.after.manifest.targets.document.status).toBe('fresh');expect(doc.after.manifest.targets.presentation.status).toBe('fresh');
+  for(const [name,hash]of Object.entries(partial.after.hashes).filter(([p])=>p.startsWith('presentation/')))expect(doc.after.hashes[name]).toBe(hash);
+  await set('codeFigure','figure_label','m9-figure');const failed=await probe({step:'failed',expectError:'FIGURE_LABEL_DUPLICATE'});expect(failed.committedUnchanged).toBe(true);await set('codeFigure','figure_label','m9-code');
+  await set('publication','outputs',['none']);
+  const library=await call(ready.frame,'Editor','getPage','M9 Native Source Library');await call(ready.frame,'Editor','upsertBlockProperty',roles.publication,fields.design_profile.spec.apiKey,idOf(library),{reset:true,entityId:true});
+  const withdrawn=await probe({step:'withdrawn'});expect(withdrawn.after.manifest.tombstone).toBe(true);expect(withdrawn.after.manifest.targets.presentation.status).toBe('disabled');expect(withdrawn.after.manifest.targets.document.status).toBe('disabled');expect(Object.keys(withdrawn.after.hashes)).toEqual(['manifest.json']);
+  await call(ready.frame,'Editor','removeBlockProperty',roles.publication,fields.design_profile.spec.apiKey);await set('publication','outputs',['presentation','document']);
+  const restored=await probe({step:'restored'});expect(restored.after.manifest.targets.presentation.status).toBe('fresh');expect(restored.after.manifest.targets.document.status).toBe('fresh');
+  if(process.env.LECTURER_ACCEPTANCE_INSTALLED==='1'){
+   const output=await fs.mkdtemp(path.join(root,'output/m1009-build-'));
+   const cliRoot=path.join(output,'artifacts'),reportPath=path.join(output,'export.json');
+   const args=['-I','-m','app','--endpoint',context.config.api.url,'--token-env','LECTURER_CLI_TEST_TOKEN','generate',`${ready.nativeGraphUuid}/${roles.publication}`,'--artifact-root',cliRoot,'--output-dir',output,'--outputs','document','--report',reportPath,'--format','json'];
+   const publicationOf=stdout=>JSON.parse(stdout).result.publications[0];
+   const exportCli=extra=>exec(process.env.LECTURER_ACCEPTANCE_PYTHON,[...args,...extra],{cwd:path.join(root,'output'),env:{...process.env,PYTHONPATH:'',PYTHONSAFEPATH:'1',LECTURER_CLI_TEST_TOKEN:context.config.api.token},timeout:300000,maxBuffer:4*1024*1024});
+   const child=await exportCli(['--force']);
+   const result=publicationOf(child.stdout);expect(result.status).toBe('committed');expect(result.targets.document.status).toBe('fresh');const pdf=await fs.readFile(path.join(result.directory,result.targets.document.entrypoint));expect(pdf.subarray(0,5).toString()).toBe('%PDF-');
+   expect(result.build.directory.startsWith(path.join(output,'builds')+path.sep)).toBe(true);
+   expect(await fs.readFile(result.build.entrypoints.document)).toEqual(pdf);
+   const asset=result.targets.document.dependencies.find(item=>item.path.includes('/resources/fonts/'));
+   const staticFile=path.join(result.build.directory,asset.path);
+   const before=await fs.stat(staticFile,{bigint:true});
+   await call(ready.frame,'Editor','updateBlock',roles.text,'M10-STABLE-BUILD-REBUILD [['+roles.book+']] [['+roles.article+']]');
+   const rebuilt=publicationOf((await exportCli([])).stdout);
+   expect(rebuilt.build.entrypoints.document).toBe(result.build.entrypoints.document);
+   expect(await fs.readFile(rebuilt.build.entrypoints.document)).not.toEqual(pdf);
+   const after=await fs.stat(staticFile,{bigint:true});
+   expect([after.ino,after.mtimeNs]).toEqual([before.ino,before.mtimeNs]);
+   await writeJson(proofLogPath(root,'M10-09/cli.json'),{status:'passed',inputFingerprint:context.config.inputFingerprint,host:ready.host,checks:{installedHeadlessEntrypoint:true,actualNativeHttpExport:true,packagedBuiltinComposition:true,actualCompiledPdf:true,credentialOnlyInEnvironment:true,stableBuildAssetsReused:true},command:[process.env.LECTURER_ACCEPTANCE_PYTHON,...args],result});
+  }
+  await writeJson(proofLogPath(root,'M10-04/pipeline-browser.json'),{status:'passed',host:ready.host,checks:{publicProductionEntrypoint:true,combinedTargets:true,partialRetainsExactPdfClosure:true,documentBuildRetainsFreshPresentation:true,failedPreflightKeepsGeneration:true,allNoneIgnoresInvalidProfile:true,withdrawalHasNoOutputFiles:true,restorationBuildsBoth:true}});
+ },{name:'native-pipeline',server:true});
+});

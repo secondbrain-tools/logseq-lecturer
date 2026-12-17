@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "apps/lecturer-app/app/renderer/resources/tables.css"
+        ],
+        "createdAt": "2026-12-05T11:45:18.056Z",
+        "reason": "Claude: plain-table grid edge (neutral grey border-top/left on an unrounded table; cells paint right/bottom), not a side accent"
+      }
+    ]
+  }
+}

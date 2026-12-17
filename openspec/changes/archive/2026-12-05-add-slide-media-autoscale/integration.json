@@ -1,0 +1,156 @@
+{
+ "version": 1,
+ "change": "add-slide-media-autoscale",
+ "evidence": "verification.md",
+ "inputs": [
+  {
+   "path": ".openspec.yaml",
+   "sha256": "1db0b434054e02e9484370d92fc63af11878633d65a06e926274342e4305dded"
+  },
+  {
+   "path": "architectural-decisions.md",
+   "sha256": "56bf4485f02cd725c16fda33198c2531573fb785531337129fc882d409f4f96d"
+  },
+  {
+   "path": "companions/implementation-map.md",
+   "sha256": "d7ba064f2a70704194da8507241fd93f56036ddeee70421219e88935fad351d5"
+  },
+  {
+   "path": "companions/model-and-glossary.md",
+   "sha256": "c14f8472d973eb2565f1a83afeb8c93d6d917223feaf179196d53380eb5c9234"
+  },
+  {
+   "path": "design.md",
+   "sha256": "29fbb98a404a1f861f6a7f34422bccd7c49afdd1c00db2993fd48bc6a6a1fbf2"
+  },
+  {
+   "path": "domain-model-changes.md",
+   "sha256": "68a29842ed98c1f237ce8ab72e00b173a862bce5550b2670c27e2ed118e3ac3a"
+  },
+  {
+   "path": "evidence/after.json",
+   "sha256": "b9887613ca87f6256701880497e772993b85567b2f829a503303cd5ac619375f"
+  },
+  {
+   "path": "evidence/before.json",
+   "sha256": "00d4dbf8df35e6c3b95c072a5ca7fa121173423b0fd78f28e52568d74975fd06"
+  },
+  {
+   "path": "evidence/dirty-before.txt",
+   "sha256": "1e12fdeb816296552f6cc399fc3c250d820f94ad514f6fe73dea8e2e6ef0d749"
+  },
+  {
+   "path": "evidence/prior-origin-change.diff",
+   "sha256": "3d08254082003a1d2073faab7e0a19e937f7250fb2292d2a571709d2fa630df5"
+  },
+  {
+   "path": "evidence/protected-after.sha256",
+   "sha256": "6ab4ade7732c463fe607689023077d418c2f66f69f55e979dc127a0c12efaee7"
+  },
+  {
+   "path": "evidence/protected-before.sha256",
+   "sha256": "6ab4ade7732c463fe607689023077d418c2f66f69f55e979dc127a0c12efaee7"
+  },
+  {
+   "path": "evidence/pytest-full.log",
+   "sha256": "d8d69e4a89874c7960cdfaf96c4ee7d2b4049127bbbb3f04cd214f7a55c93350"
+  },
+  {
+   "path": "evidence/slide6-after.png",
+   "sha256": "5da03d465c66dae44503b5ba9619c9fa40a4e0e127a733978bb23773e69a7620"
+  },
+  {
+   "path": "evidence/slide6-before.png",
+   "sha256": "90e98414113138dbd509afe0d0e3df343d14b7d857db77d938597c8ba7b0841c"
+  },
+  {
+   "path": "evidence/template-qualification/suite-default-capabilities.json",
+   "sha256": "dded5cd6687f2581e0b40be6db6bd48d7fb012437539a234d6b492587e2937a3"
+  },
+  {
+   "path": "evidence/template-qualification/templates.json",
+   "sha256": "c0ae119bdae2ff11f8e0f55f039be928d825960c8a310a71643e134fefb9adf5"
+  },
+  {
+   "path": "impact.md",
+   "sha256": "0b1a51cb665ef60c6f1983905a372cb24a35c39aa0336d32446ec6e285070108"
+  },
+  {
+   "path": "proposal.md",
+   "sha256": "b4801b904d4fae57f41ac1c275e2c37c0e69c4cd063bbbd8c87a226f4a420213"
+  },
+  {
+   "path": "specs/slide-content-fitting/spec.md",
+   "sha256": "8ec692692309ab28b336a42d492a5ee10d8580bd5184425c1ce70f85c7ba21e9"
+  },
+  {
+   "path": "tasks.md",
+   "sha256": "4c5184ea6473c915d917e3c9c5aa7e0fb521c938b01e11164b25629a1762c766"
+  },
+  {
+   "path": "verification.md",
+   "sha256": "1298d63deeeb9a0ec7c5b0cd080dac0536a1279922f97f4ac39b4c80855c7981"
+  }
+ ],
+ "requirements": {
+  "status": "complete",
+  "reason": "The ADDED slide-content-fitting delta is merged into the new main spec; only the heading and the Purpose model links were adapted.",
+  "files": [
+   {
+    "source": "specs/slide-content-fitting/spec.md",
+    "target": "openspec/specs/slide-content-fitting/spec.md",
+    "sha256": "97c6dea244f2ec4bd5600aab4920afe3869f9e2139a34c0d234f19b5096d031e"
+   }
+  ]
+ },
+ "companions": {
+  "status": "complete",
+  "reason": "The model and glossary sections and the implementation map section were published as mapped; the contract extension order and schemaVersion 17 were confirmed against the active changes. See verification.md.",
+  "files": [
+   {
+    "action": "publish",
+    "source": "companions/model-and-glossary.md",
+    "target": "openspec/specs/suite-foundation/domain-model.md",
+    "sha256": "e818994a6d44031797d22e596ad81915ca81e825de82ebd5bdcf01dbd5b06b92"
+   },
+   {
+    "action": "publish",
+    "source": "companions/model-and-glossary.md",
+    "target": "openspec/system-architecture/glossary.md",
+    "sha256": "4e9352fd0763f269ed064339800dbd68e9fdd5409a0d07cd75621f6613fa0c01"
+   },
+   {
+    "action": "publish",
+    "source": "companions/implementation-map.md",
+    "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+    "sha256": "4904c93b48c4f8bdda903e8d519074f2a111bf64d54126cf82f906dc7ee5278a"
+   }
+  ]
+ },
+ "reconciliation": {
+  "status": "complete",
+  "reason": "Catalog registration, contract index and manifest order were reconciled and the rendered glossary and map links checked. The release candidate record is left to the next release candidate, as recorded in verification.md.",
+  "files": [
+   {
+    "path": "openspec/catalog.json",
+    "sha256": "9735c1a51b9457c1995b3222bdab98b5f3676aaa38ec65e2c91c2ba95c15eb9d"
+   },
+   {
+    "path": "contracts/README.md",
+    "sha256": "d440976205e4d5305df4dec3872da2647f78d7fdb7b85e2f12fb25c64d43dbe7"
+   },
+   {
+    "path": "apps/publisher/app/contracts/manifest.json",
+    "sha256": "02138a13efe08e9afec6afdac003b9458bf6db1c8222fcbe0425dad8ef8880ec"
+   }
+  ],
+  "references": [
+   "openspec/specs/slide-content-fitting/spec.md",
+   "openspec/specs/suite-foundation/domain-model.md",
+   "openspec/system-architecture/domain-model.md",
+   "openspec/system-architecture/implementation-map.md",
+   "apps/publisher/app/contracts/slide-media-autoscale-authoring-extension.json",
+   "apps/publisher/app/renderer/resources/runtime/content-fit.js"
+  ]
+ }
+}

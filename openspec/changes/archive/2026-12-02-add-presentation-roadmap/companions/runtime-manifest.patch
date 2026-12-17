@@ -1,0 +1,20 @@
+--- a/apps/publisher/app/contracts/manifest.json
++++ b/apps/publisher/app/contracts/manifest.json
+@@ -25,13 +25,15 @@
+     "theme-authoring-extension.json": "fbf87bf1f3fa436cdb03a4bda6634a3b88bf6dcd7c76b1accfd572f4302d710e",
+     "title-slide-style-authoring-extension.json": "0b617656ae0dd1909379eecc9153b5d4a281092cd8168e0cb0f4f5d15b505e65",
+     "document-heading-numbering-authoring-extension.json": "9ee594a8c56e2271d4f05b655ba06445e75809cace1cfe15905da54c4b5f60fd",
+-    "app-component-authoring-extension.json": "52b69281990dfa492a2ea8f66bc641c8420eaebc60ebac82b465e4bf78563a73"
++    "app-component-authoring-extension.json": "52b69281990dfa492a2ea8f66bc641c8420eaebc60ebac82b465e4bf78563a73",
++    "presentation-contents-authoring-extension.json": "34b60410771c94d374d3ddc85b98021d3aad13105781ce7221b0a35176cf674d"
+   },
+   "authoringExtensions": [
+     "media-backgrounds-v1.json",
+     "theme-authoring-extension.json",
+     "title-slide-style-authoring-extension.json",
+     "document-heading-numbering-authoring-extension.json",
+-    "app-component-authoring-extension.json"
++    "app-component-authoring-extension.json",
++    "presentation-contents-authoring-extension.json"
+   ]
+ }

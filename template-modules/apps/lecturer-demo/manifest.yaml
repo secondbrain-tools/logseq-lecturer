@@ -1,0 +1,30 @@
+# Built-in demonstration App: one sampling experiment shared by three Components.
+# A Publication or Design profile selects it through its Apps list.
+id: lecturer-demo
+type: app
+name: Lecturer demo
+template-mode: augment
+output-root: apps/lecturer-demo
+outputs: [presentation]
+components:
+  version: 1
+  entry: app/include.js
+  ids:
+    - experiment-controls
+    - experiment-histogram
+    - experiment-summary
+inject:
+  html-head:
+    - app/demo.css
+include-paths:
+  - app/include.js
+  - app/experiment.js
+  - app/views.js
+  - app/controls.js
+  - app/comparison.js
+  - app/distribution.js
+  - app/tray.js
+  - app/three.js
+  - app/three-license.txt
+  - app/stacks.js
+  - app/demo.css

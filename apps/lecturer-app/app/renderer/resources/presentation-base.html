@@ -1,0 +1,37 @@
+{# Presentation template API v1: captured inheritance; resolved content only. #}
+{% if render_mode == 'configuration' %}
+{% block configuration %}{"version":1,"width":1280,"height":720,"margin":0.02,"controls":true,"progress":true}{% endblock %}
+{% elif render_mode == 'slide' %}
+{% block slide %}
+{{ slide.background }}{{ slide.status }}
+{% block decoration scoped %}{% endblock %}
+{% block chapter_header scoped %}{{ slide.header }}{% endblock %}
+{% if slide.type == 'title' %}
+{% block title_slide scoped %}{{ slide.title }}{{ slide.metadata }}{% endblock %}
+{% else %}
+{% block slide_title scoped %}{{ slide.title }}{% endblock %}
+{% endif %}
+{% block content scoped %}<div class="pub-content">{{ slide.content }}</div>{% endblock %}
+{% block sources scoped %}{{ slide.sources }}{% endblock %}
+{% block footer scoped %}{{ slide.footer }}{% endblock %}
+{{ slide.notes }}
+{% endblock %}
+{% else %}
+<!doctype html>
+<html lang="{{ presentation.language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+<link rel="stylesheet" href="resources/native.css">
+<link rel="stylesheet" href="resources/tables.css">
+{% block styles %}{% endblock %}
+<style>{{ theme_css }}</style>
+</head>
+<body>
+{% block presentation_shell %}<div class="reveal pub-reveal" data-lecturer-deck><div class="slides">{{ body }}</div></div>{% endblock %}
+<script type="application/json" id="lecturer-presentation">{{ options_json }}</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
+{% endif %}

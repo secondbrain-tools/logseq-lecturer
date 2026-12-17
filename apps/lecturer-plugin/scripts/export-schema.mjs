@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+import definition from '../config/schema.js';
+import { resolveSchema, PLUGIN_ID } from '../src/model.js';
+import { authoringContract } from '../src/authoring-contract.js';
+import { sourceRecordContract } from '../src/source-record-contract.js';
+const schema = await resolveSchema(definition);
+const target = new URL('../docs/schema-manifest.json',import.meta.url);
+await fs.writeFile(target, JSON.stringify({pluginId:PLUGIN_ID, ...schema}, null, 2) + '\n');
+await fs.writeFile(new URL('../docs/authoring-contract.json',import.meta.url),JSON.stringify({pluginId:PLUGIN_ID,...authoringContract(schema)},null,2)+'\n');
+await fs.writeFile(new URL('../docs/source-record-contract.json',import.meta.url),JSON.stringify({pluginId:PLUGIN_ID,...sourceRecordContract(schema)},null,2)+'\n');
+console.log('Wrote docs/schema-manifest.json. Actual graph-local property idents and entity IDs must be resolved through the host.');

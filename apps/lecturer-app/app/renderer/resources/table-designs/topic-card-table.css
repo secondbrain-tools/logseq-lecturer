@@ -1,0 +1,112 @@
+/** topic-card-table
+ *
+ * Usage:
+ * <table class="topic-card-table is-column-table">
+ * <table class="topic-card-table is-col-table">
+ * <table class="topic-card-table is-row-table">
+ * <table class="topic-card-table is-column-table equal-columns">
+ */
+
+/* Base */
+
+table.pub-table.topic-card-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 2rem auto);
+
+    color: #2a3a49;
+
+    --topic-column-gap: 1rem;
+
+    --topic-card-radius: 14px;
+    --topic-card-bg: rgb(42 58 73 / 0.045);
+    --topic-card-bg-strong: rgb(42 58 73 / 0.065);
+    --topic-card-border: rgb(42 58 73 / 0.1);
+    --topic-card-shadow: 0 5px 14px rgb(0 0 0 / 0.07);
+
+    --topic-th-padding: 0.85rem 1rem;
+    --topic-th-font-size: 0.9em;
+    --topic-th-weight: 780;
+
+    --topic-td-padding: 0.85rem 1rem;
+}
+
+table.pub-table.topic-card-table th,
+table.pub-table.topic-card-table td {
+    border: none;
+    text-align: left;
+    vertical-align: top;
+
+    color: #2a3a49;
+    background: var(--topic-card-bg);
+
+    border-radius: var(--topic-card-radius);
+    box-shadow:
+        inset 0 0 0 1px var(--topic-card-border),
+        var(--topic-card-shadow);
+}
+
+/* Header / label cells */
+
+table.pub-table.topic-card-table th {
+    padding: var(--topic-th-padding);
+
+    font-size: var(--topic-th-font-size);
+    font-weight: var(--topic-th-weight);
+    line-height: 1.25;
+
+    color: #2a3a49;
+    background: var(--topic-card-bg-strong);
+
+    border-top: 4px solid var(--brand-red);
+}
+
+/* Body cells */
+
+table.pub-table.topic-card-table td {
+    padding: var(--topic-td-padding);
+
+    color: #2a3a49;
+    background: var(--topic-card-bg);
+}
+
+/* Column mode */
+
+table.pub-table.topic-card-table.is-column-table,
+table.pub-table.topic-card-table.is-col-table {
+    --topic-column-gap: 1rem;
+
+    border-spacing: var(--topic-column-gap) 0.45rem;
+}
+
+/* Row mode */
+
+table.pub-table.topic-card-table.is-row-table {
+    --row-label-width: 36%;
+    --row-gap: 0.55rem;
+    --row-column-gap: 0.7rem;
+    --row-table-margin: 1.2rem auto;
+
+    border-spacing: var(--row-column-gap) var(--row-gap);
+}
+
+table.pub-table.topic-card-table.is-row-table th {
+    width: var(--row-label-width);
+
+    border-top: none;
+    border-left: 4px solid var(--brand-red);
+}
+
+/* Compact variant */
+
+table.pub-table.topic-card-table.compact {
+    --topic-table-margin: 1rem auto;
+
+    --topic-th-padding: 0.65rem 0.85rem;
+    --topic-td-padding: 0.65rem 0.85rem;
+}
+
+table.pub-table.topic-card-table.is-row-table.compact {
+    --row-gap: 0.4rem;
+    --row-column-gap: 0.6rem;
+}

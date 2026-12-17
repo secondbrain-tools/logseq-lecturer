@@ -1,0 +1,76 @@
+/* Heading hierarchy and semantic lists, without the inherited literal I. */
+slide-deck .reveal :is(h1,h2,h3,h4,h5,h6) { font-family: var(--suite-heading-font); }
+slide-deck .reveal :is(h1,h2) { color: var(--suite-accent); }
+slide-deck .reveal h1 { font-size: 2rem; }
+slide-deck .reveal h2 { font-size: 3rem; margin: 0 0 2rem; }
+/* Content headings (h3-h6) form a quiet hierarchy below the slide title:
+   accent for h3, text colour for h4, small muted eyebrow labels for h5/h6. */
+slide-deck .reveal :is(h3,h4,h5,h6) { text-transform: none; font-variant: normal; letter-spacing: normal; line-height: 1.2; }
+slide-deck .reveal h3 { font-size: 1.1em; font-weight: 600; color: var(--suite-accent); margin: .9em 0 .35em; }
+slide-deck .reveal h4 { font-size: 1em; font-weight: 600; color: var(--suite-text); margin: .75em 0 .3em; }
+slide-deck .reveal :is(h5,h6) { font-weight: 600; color: var(--suite-muted); text-transform: uppercase; letter-spacing: .06em; margin: .7em 0 .25em; }
+slide-deck .reveal h5 { font-size: .8em; }
+slide-deck .reveal h6 { font-size: .7em; }
+/* A heading that opens a content block needs no extra space above it. */
+slide-deck .reveal .pub-body>:is(h3,h4,h5,h6):first-child { margin-top: 0; }
+slide-deck .reveal :is(h2,h3)::before,
+slide-deck .pub-slide-standard>.pub-slide-title::before,
+slide-deck .suite-title-row>.pub-slide-title::before {
+    content: var(--suite-heading-marker);
+    margin-right: var(--suite-heading-marker-gap);
+    color: var(--suite-accent-secondary);
+}
+slide-deck .reveal ul { list-style-type: var(--suite-list-style); padding-left: var(--suite-list-indent); margin: .4rem 0; }
+slide-deck .reveal ul ul { list-style-type: var(--suite-nested-list-style); }
+slide-deck .reveal ul>li { padding-left: .2em; margin: .35rem 0; }
+slide-deck .reveal ul>li::before { content: none; }
+slide-deck .reveal :is(.pub-toc,.pub-sources) ul { list-style: none; padding-left: 0; }
+/* Native blocks are semantic role=list wrappers, not HTML ul elements. */
+slide-deck .reveal .pub-children.pub-bullets>.pub-cell {
+    list-style-type: var(--suite-list-style);
+    margin-left: var(--suite-list-indent);
+}
+slide-deck .reveal .pub-bullets .pub-bullets>.pub-cell { list-style-type: var(--suite-nested-list-style); }
+/* Table fragment lists use the same marker grammar; layout tables stay unmarked. */
+slide-deck .reveal table.pub-table ul { list-style-type: var(--suite-list-style); padding-left: var(--suite-list-indent); }
+slide-deck .reveal table.pub-table ul ul { list-style-type: var(--suite-nested-list-style); }
+slide-deck .reveal table.pub-table ul>li::before { content: none; }
+/* Generated chapter-start slide: the Chapter's title is the headline; the lists are
+   quieter, and the current Chapter stands out by colour and weight. Stacked lists sit
+   beside the title, side-by-side lists below it. */
+slide-deck .reveal .pub-generated-slide .pub-presentation-contents>h1 {
+    margin: 0 0 .3em;
+    font-size: 2.65em;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    color: var(--suite-text);
+    text-transform: none;
+}
+slide-deck .reveal .pub-generated-slide .pub-presentation-contents>h1::after {
+    content: "";
+    display: block;
+    width: 1.1em;
+    height: .07em;
+    margin-top: .3em;
+    background: var(--suite-accent);
+}
+slide-deck .reveal .pub-generated-slide .pub-presentation-contents:has(>.pub-toc-lists[data-layout="stacked"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2em;
+    align-items: start;
+}
+slide-deck .reveal .pub-generated-slide .pub-toc-list h2 {
+    margin: 0 0 .7em;
+    font-size: .5em;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--suite-muted);
+}
+slide-deck .reveal .pub-generated-slide .pub-toc-list ol { font-size: .9em; }
+slide-deck .reveal .pub-generated-slide .pub-toc-list li { margin: .2em 0; line-height: 1.25; }
+slide-deck .reveal .pub-generated-slide .pub-toc-list li::marker { color: var(--suite-muted); }
+slide-deck .reveal .pub-generated-slide .pub-toc-list a { color: var(--suite-muted); text-decoration: none; }
+slide-deck .reveal .pub-generated-slide .pub-toc-list a[aria-current="location"] { color: var(--suite-accent-secondary); font-weight: 700; }

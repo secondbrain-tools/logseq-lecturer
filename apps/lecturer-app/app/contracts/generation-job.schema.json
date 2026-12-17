@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:logseq-lecturer:draft:generation-job:1",
+  "title": "M1-04 generation-job draft",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "jobId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+    },
+    "graphUuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+    },
+    "publicationUuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+    },
+    "hostSessionEpoch": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+    },
+    "publicationSequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "basePointerRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "snapshotId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+    },
+    "snapshotFingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "configFingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "enabledTargets": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "presentation",
+          "document"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "requestedTargets": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "presentation",
+          "document"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "state": {
+      "enum": [
+        "queued",
+        "acquiring",
+        "staging",
+        "ready",
+        "committed",
+        "no-op",
+        "failed",
+        "cancelled",
+        "superseded"
+      ]
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "jobId",
+    "graphUuid",
+    "publicationUuid",
+    "hostSessionEpoch",
+    "publicationSequence",
+    "basePointerRevision",
+    "snapshotId",
+    "snapshotFingerprint",
+    "configFingerprint",
+    "enabledTargets",
+    "requestedTargets",
+    "state",
+    "diagnostics"
+  ]
+}

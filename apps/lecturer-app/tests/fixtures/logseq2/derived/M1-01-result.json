@@ -1,0 +1,343 @@
+{
+  "task": "M1-01",
+  "capturedAt": "2026-11-04T20:42:16.719Z",
+  "inputFingerprint": "0a9f8604962fa2d16220da65cee62c80a9961f89d30fef2510c8d73e9abede77",
+  "hostAsset": {
+    "repository": "logseq/logseq",
+    "tag": "2.0.2",
+    "sourceCommit": "533ac4382a7b69baa98de3a973bff90305b212dc",
+    "publishedAt": "2026-10-07T14:18:57Z",
+    "checkedOn": "2026-11-04",
+    "channel": "latest non-prerelease DB desktop release",
+    "releaseUrl": "https://github.com/logseq/logseq/releases/tag/2.0.2",
+    "asset": "Logseq-linux-x86_64-2.0.2.AppImage",
+    "url": "https://github.com/logseq/logseq/releases/download/2.0.2/Logseq-linux-x86_64-2.0.2.AppImage",
+    "sha256": "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"
+  },
+  "harnessHashes": {
+    "package.json": "31dea69b55f4b2de46cf4c2af5609d39ea4ee2cda9891c8ca0c7c3617422498b",
+    "package-lock.json": "db1a1a73bf53a1ad6726b7a000e9fb45f7b451e745685687b6fffbc801c2f90e",
+    "runtime.mjs": "4cf5ef215db8f3d1c61b92582eca9b10beae5279ba998a4061335c8113897e91",
+    "host.mjs": "ecf9de354d5bbf33fc204197e3ccb1fd018ad5a5958fa0cb782e8c26b5ab2616",
+    "cli.mjs": "75582084e186cce83287300aa203dd22b7d29056c044c37c15e05455a5809b08",
+    "logseq-release.json": "b7c96d8b3d813b14de90d8167ba387e958b959180f86bd75822275bd85946294",
+    "input-baseline.json": "5736c3eee8a15e38252fbfbf2485f85768f81f4c8a629d2afc602711b8bffe91",
+    "seed.mjs": "fc2368a5099a0081b678ce7424445dc632625e125d2d6f8f03116004dceface7",
+    "assets.mjs": "e46b4c2f2b0ba6549bc215ab676385051913bfb4ce8a36c62549cabcf893b3c1",
+    "probe.mjs": "c8bdac678b225ee69d5a659f368bb69fb9bb9ab536815a592feb4725d93dd5d7",
+    "native-schema.mjs": "f75c4849aa8ccb18039e9c97b0b7f42f07468aa7d8ff888ce9750e75ed2b4980",
+    "fixture-graph.mjs": "e9ba9d13bae5581ea69367153d776e41f8b76df97d61688535c64c9e0d8b4f40",
+    "native-media.mjs": "a34d07076e26c2d7bc7774732b539c335204cf1a103f5445bcfa7c3375cf86b3",
+    "fixtures.mjs": "8a2548cb1d2ed5f54b061af3928c36b88bab7eb896c7f8fc897554b53cea1609",
+    "native-negative.mjs": "c3dd3eeae3cab84ba4ebf37efe0cf466664432d5fb063f1897a65827342ac782",
+    "authoring-proof.mjs": "68cf568270ccdcc2eeba74b495db39ab5157df6ae1f2acfb709e4de054f22cc9",
+    "source-proof.mjs": "9d92e399e42342cbed39fd646dd2f7962745c208ed02468c6f9d04075027c5c0",
+    "scope-proof.mjs": "8b333c36452c4d38612bf1e313d1ddca780ea461416dd719da5ae4384aebaf57",
+    "playwright.config.mjs": "616752cab1698919816003dec59fe4cfb0a7d09cb75a42eef0997039689a1276",
+    "specs/native.spec.mjs": "37e442cfc51bf794a3bfc9adc28d06b40367a6477c9717900de2c66379cf58ca"
+  },
+  "profileRoot": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107",
+  "status": "DONE",
+  "host": {
+    "version": "2.0.2",
+    "electron": "42.3.0",
+    "chrome": "148.0.7778.180",
+    "userData": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/electron",
+    "home": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/home"
+  },
+  "graph": "00000000-7994-40a3-92c4-5429f1103a6a",
+  "contractVersion": 3,
+  "schemaVersion": 10,
+  "contractSha256": "ef5c0423073d7b0371df0c4d6ff4767dd2409b9fb0037f91513071ab0580ee3a",
+  "choiceUuid": "54ce769b-8472-5c55-94c7-7abd8b15e274",
+  "propertyUuid": "00000002-1590-9940-8600-000000000000",
+  "propertyIdent": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+  "captures": {
+    "page": {
+      "tags": [
+        {
+          "id": 4
+        },
+        {
+          "id": 194
+        }
+      ],
+      "id": 396,
+      "updated-at": 1793824930302,
+      "name": "publisher m1-01 output presence",
+      "uuid": "6aeb98a1-3d03-4e45-a3f8-a0dd21721286",
+      "created-at": 1793824929369,
+      "content": "Publisher M1-01 Output Presence",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_outputs": [
+        {
+          "id": 200
+        }
+      ],
+      "title": "Publisher M1-01 Output Presence",
+      "full-title": "Publisher M1-01 Output Presence",
+      "refs": [
+        {
+          "id": 4
+        },
+        {
+          "id": 23
+        },
+        {
+          "id": 194
+        },
+        {
+          "id": 197
+        }
+      ]
+    },
+    "disabled": {
+      "parent": {
+        "id": 396
+      },
+      "tags": [
+        {
+          "id": 194
+        }
+      ],
+      "id": 397,
+      "updated-at": 1793824930373,
+      "uuid": "7301ea21-c4c1-5f19-a7e4-05a92879ec28",
+      "created-at": 1793824929644,
+      "content": "M1-01 disabled",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_outputs": [
+        {
+          "id": 200
+        }
+      ],
+      "order": "a0",
+      "title": "M1-01 disabled",
+      "full-title": "M1-01 disabled",
+      "page": {
+        "id": 396
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 194
+        },
+        {
+          "id": 197
+        }
+      ]
+    },
+    "missing": {
+      "parent": {
+        "id": 396
+      },
+      "tags": [
+        {
+          "id": 194
+        }
+      ],
+      "id": 398,
+      "updated-at": 1793824929905,
+      "uuid": "7f109bc1-64f3-50bd-80cf-82141e18f691",
+      "created-at": 1793824929905,
+      "content": "M1-01 missing",
+      "order": "a1",
+      "title": "M1-01 missing",
+      "full-title": "M1-01 missing",
+      "page": {
+        "id": 396
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 194
+        }
+      ]
+    },
+    "nativeEmpty": {
+      "parent": {
+        "id": 396
+      },
+      "tags": [
+        {
+          "id": 194
+        }
+      ],
+      "id": 399,
+      "updated-at": 1793824930130,
+      "uuid": "20a83bda-ef77-51a3-9004-1d894e506052",
+      "created-at": 1793824930130,
+      "content": "M1-01 nativeEmpty",
+      "order": "a2",
+      "title": "M1-01 nativeEmpty",
+      "full-title": "M1-01 nativeEmpty",
+      "page": {
+        "id": 396
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 194
+        }
+      ]
+    }
+  },
+  "checks": {
+    "nativeNoneOnPageAndBlock": true,
+    "noneDistinctFromMissing": true,
+    "nativeEmptyStillAbsent": true,
+    "normalizesToExplicitEmptySet": true,
+    "identityAndExplicitEmptySurviveRestart": true
+  },
+  "beforeRestart": {
+    "page": {
+      "tags": [
+        {
+          "id": 4
+        },
+        {
+          "id": 194
+        }
+      ],
+      "id": 396,
+      "updated-at": 1793824930302,
+      "name": "publisher m1-01 output presence",
+      "uuid": "6aeb98a1-3d03-4e45-a3f8-a0dd21721286",
+      "created-at": 1793824929369,
+      "content": "Publisher M1-01 Output Presence",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_outputs": [
+        {
+          "id": 200
+        }
+      ],
+      "title": "Publisher M1-01 Output Presence",
+      "full-title": "Publisher M1-01 Output Presence",
+      "refs": [
+        {
+          "id": 4
+        },
+        {
+          "id": 23
+        },
+        {
+          "id": 194
+        },
+        {
+          "id": 197
+        }
+      ]
+    },
+    "disabled": {
+      "parent": {
+        "id": 396
+      },
+      "tags": [
+        {
+          "id": 194
+        }
+      ],
+      "id": 397,
+      "updated-at": 1793824930373,
+      "uuid": "7301ea21-c4c1-5f19-a7e4-05a92879ec28",
+      "created-at": 1793824929644,
+      "content": "M1-01 disabled",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_outputs": [
+        {
+          "id": 200
+        }
+      ],
+      "order": "a0",
+      "title": "M1-01 disabled",
+      "full-title": "M1-01 disabled",
+      "page": {
+        "id": 396
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 194
+        },
+        {
+          "id": 197
+        }
+      ]
+    },
+    "missing": {
+      "parent": {
+        "id": 396
+      },
+      "tags": [
+        {
+          "id": 194
+        }
+      ],
+      "id": 398,
+      "updated-at": 1793824929905,
+      "uuid": "7f109bc1-64f3-50bd-80cf-82141e18f691",
+      "created-at": 1793824929905,
+      "content": "M1-01 missing",
+      "order": "a1",
+      "title": "M1-01 missing",
+      "full-title": "M1-01 missing",
+      "page": {
+        "id": 396
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 194
+        }
+      ]
+    },
+    "nativeEmpty": {
+      "parent": {
+        "id": 396
+      },
+      "tags": [
+        {
+          "id": 194
+        }
+      ],
+      "id": 399,
+      "updated-at": 1793824930130,
+      "uuid": "20a83bda-ef77-51a3-9004-1d894e506052",
+      "created-at": 1793824930130,
+      "content": "M1-01 nativeEmpty",
+      "order": "a2",
+      "title": "M1-01 nativeEmpty",
+      "full-title": "M1-01 nativeEmpty",
+      "page": {
+        "id": 396
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 194
+        }
+      ]
+    }
+  },
+  "commands": [
+    "npm run schema:export && npm run build && npm test (extension)",
+    "npm test (isolated e2e)"
+  ],
+  "limitations": [
+    "Draft contract only. Rendering support, M1-06 field/choice coverage and M1-07 freeze remain open. Native [] still means absence; explicit disabling uses the exclusive none choice."
+  ],
+  "harnessSnapshot": {
+    "path": "docs/migration/evidence/M0-ENV/harness-0a9f8604962fa2d1-c9f3044d24ce.tar.gz",
+    "sha256": "d8e21019c0fd0485815f2ef30c3e54b18398efc11b4f470c722b9030831b0f67",
+    "files": 21,
+    "allHarnessHashesVerifiedFromArchive": true
+  }
+}

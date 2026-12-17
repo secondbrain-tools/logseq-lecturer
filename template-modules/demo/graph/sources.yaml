@@ -1,0 +1,125 @@
+# Source records that the Lectures cite. A Source is a page or a block with
+# the type Source; its contributors are child blocks with the type Source
+# Contributor. The records describe real works.
+- page: Logseq documentation
+  id: source-logseq-docs
+  type: source
+  set:
+    source_type: webpage
+    source_citation_key: logseq-docs
+    source_original_title: Logseq documentation
+    source_url: https://docs.logseq.com/
+    source_accessed: "2026-12-12"
+    source_issued_year: 2026
+  children:
+    - source-contributor: Logseq
+      set: { contributor_role: author, contributor_organization: Logseq }
+
+- page: reveal.js
+  id: source-reveal
+  type: source
+  set:
+    source_type: misc
+    source_citation_key: revealjs
+    source_original_title: "reveal.js: the HTML presentation framework"
+    source_url: https://revealjs.com/
+    source_accessed: "2026-12-12"
+    source_issued_year: 2025
+  children:
+    - source-contributor: Hakim El Hattab
+      set: { contributor_role: author, contributor_given: Hakim, contributor_family: El Hattab }
+
+- page: Literate programming
+  id: source-knuth
+  type: source
+  set:
+    source_type: article
+    source_citation_key: knuth1984
+    source_original_title: Literate programming
+    source_container: The Computer Journal
+    source_volume: "27"
+    source_issue: "2"
+    source_pages: 97-111
+    source_doi: 10.1093/comjnl/27.2.97
+    source_issued_year: 1984
+    source_issued_month: 5
+    source_issued_day: 1
+  children:
+    - source-contributor: Donald E. Knuth
+      set: { contributor_role: author, contributor_given: Donald E., contributor_family: Knuth }
+
+- page: The visual display of quantitative information
+  id: source-tufte
+  type: source
+  set:
+    source_type: book
+    source_citation_key: tufte2001
+    source_original_title: The visual display of quantitative information
+    source_publisher: Graphics Press
+    source_edition: "2"
+    source_isbn: 978-0-9613921-4-7
+    source_issued_year: 2001
+  children:
+    - source-contributor: Edward R. Tufte
+      set: { contributor_role: author, contributor_given: Edward R., contributor_family: Tufte }
+
+- page: Die neue Typographie
+  id: source-tschichold
+  type: source
+  set:
+    source_type: book
+    source_citation_key: tschichold1928
+    source_original_title: Die neue Typographie
+    source_translated_title: The new typography
+    source_publisher: Verlag des Bildungsverbandes der Deutschen Buchdrucker
+    source_issued_year: 1928
+  children:
+    - source-contributor: Jan Tschichold
+      set: { contributor_role: author, contributor_given: Jan, contributor_family: Tschichold }
+
+- page: "User interface: a personal view"
+  id: source-kay
+  type: source
+  set:
+    source_type: chapter
+    source_citation_key: kay1990
+    source_original_title: "User interface: a personal view"
+    source_container: The art of human-computer interface design
+    source_publisher: Addison-Wesley
+    source_pages: 191-207
+    source_issued_year: 1990
+  children:
+    - source-contributor: Alan Kay
+      set: { contributor_role: author, contributor_given: Alan, contributor_family: Kay }
+    - source-contributor: Brenda Laurel
+      set: { contributor_role: editor, contributor_given: Brenda, contributor_family: Laurel }
+
+- page: A research center for augmenting human intellect
+  id: source-engelbart
+  type: source
+  set:
+    source_type: proceedings
+    source_citation_key: engelbart1968
+    source_original_title: A research center for augmenting human intellect
+    source_container: Proceedings of the AFIPS Fall Joint Computer Conference
+    source_pages: 395-410
+    source_doi: 10.1145/1476589.1476645
+    source_issued_year: 1968
+  children:
+    - source-contributor: Douglas C. Engelbart
+      set: { contributor_role: author, contributor_given: Douglas C., contributor_family: Engelbart }
+    - source-contributor: William K. English
+      set: { contributor_role: author, contributor_given: William K., contributor_family: English }
+
+- page: Typst
+  id: source-typst
+  type: source
+  set:
+    source_type: webpage
+    source_citation_key: typst
+    source_original_title: Typst
+    source_url: https://typst.app/
+    source_accessed: "2026-12-17"
+  children:
+    - source-contributor: Typst
+      set: { contributor_role: author, contributor_organization: Typst }

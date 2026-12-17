@@ -1,0 +1,1416 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 18,
+  "types": [],
+  "fields": [
+    {
+      "key": "presentation_media_size",
+      "apiKey": "logseq_lecturer_presentation_media_size",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "media.size",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "fit"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.size"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "fit",
+          "uuid": "16073916-c7b7-59a6-99c8-b711d10448fb",
+          "label": "Fit to slide",
+          "help": "Fit to slide — Fit to slide starts at the preferred height and gives up height before the text on a full slide is made smaller. Fill free space also grows into free height. Fixed size uses the width and height you set. Original size uses the size of the file. All sizes stay within the column.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "fill",
+          "uuid": "313d59ab-b3df-5179-97ca-70100014337a",
+          "label": "Fill free space",
+          "help": "Fill free space — Fit to slide starts at the preferred height and gives up height before the text on a full slide is made smaller. Fill free space also grows into free height. Fixed size uses the width and height you set. Original size uses the size of the file. All sizes stay within the column.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "fixed",
+          "uuid": "edd9ca68-2935-52af-8e41-3071e0860583",
+          "label": "Fixed size",
+          "help": "Fixed size — Fit to slide starts at the preferred height and gives up height before the text on a full slide is made smaller. Fill free space also grows into free height. Fixed size uses the width and height you set. Original size uses the size of the file. All sizes stay within the column.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "original",
+          "uuid": "0fcd120e-5b74-5002-856c-7482262c34a5",
+          "label": "Original size",
+          "help": "Original size — Fit to slide starts at the preferred height and gives up height before the text on a full slide is made smaller. Fill free space also grows into free height. Fixed size uses the width and height you set. Original size uses the size of the file. All sizes stay within the column.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "help": "Fit to slide starts at the preferred height and gives up height before the text on a full slide is made smaller. Fill free space also grows into free height. Fixed size uses the width and height you set. Original size uses the size of the file. All sizes stay within the column.",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "document_media_size",
+      "apiKey": "logseq_lecturer_document_media_size",
+      "type": "default",
+      "cardinality": "one",
+      "target": "document",
+      "path": "media.size",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "text"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.size"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "text",
+          "uuid": "3b494cfd-96e8-588a-b443-bd907898d972",
+          "label": "Text width",
+          "help": "Text width — Text width fills the text column up to the maximum height. Original size uses the size of the file. Fixed size uses the width and height you set.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "original",
+          "uuid": "8d566e54-0e51-5d36-a610-f02fa269cadc",
+          "label": "Original size",
+          "help": "Original size — Text width fills the text column up to the maximum height. Original size uses the size of the file. Fixed size uses the width and height you set.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "fixed",
+          "uuid": "152218d1-31d7-5a6a-82d5-7a32c1488d6d",
+          "label": "Fixed size",
+          "help": "Fixed size — Text width fills the text column up to the maximum height. Original size uses the size of the file. Fixed size uses the width and height you set.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "help": "Text width fills the text column up to the maximum height. Original size uses the size of the file. Fixed size uses the width and height you set.",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "presentation_media_preferred_height",
+      "apiKey": "logseq_lecturer_presentation_media_preferred_height",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "media.preferredHeight",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": "length",
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "any": [
+            {
+              "property": "presentation_media_size",
+              "exists": false
+            },
+            {
+              "property": "presentation_media_size",
+              "equals": "fit"
+            },
+            {
+              "property": "presentation_media_size",
+              "equals": "fill"
+            }
+          ]
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.preferredHeight"
+        },
+        "units": "target-qualified-length"
+      },
+      "validation": "length",
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "showWhen": {
+          "any": [
+            {
+              "property": "presentation_media_size",
+              "exists": false
+            },
+            {
+              "property": "presentation_media_size",
+              "equals": "fit"
+            },
+            {
+              "property": "presentation_media_size",
+              "equals": "fill"
+            }
+          ]
+        },
+        "help": "The height at which the medium starts before it adapts to the slide, for example 300px or 12em. Default: set by the template (500px in Suite Default).",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "document_media_max_height",
+      "apiKey": "logseq_lecturer_document_media_max_height",
+      "type": "default",
+      "cardinality": "one",
+      "target": "document",
+      "path": "media.maxHeight",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": "length",
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "document"
+        ],
+        "activation": {
+          "any": [
+            {
+              "property": "document_media_size",
+              "exists": false
+            },
+            {
+              "property": "document_media_size",
+              "equals": "text"
+            }
+          ]
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.maxHeight"
+        },
+        "units": "target-qualified-length"
+      },
+      "validation": "length",
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "showWhen": {
+          "any": [
+            {
+              "property": "document_media_size",
+              "exists": false
+            },
+            {
+              "property": "document_media_size",
+              "equals": "text"
+            }
+          ]
+        },
+        "help": "The largest height at Text width, for example 80mm or 40%. Percentages refer to the page body height. Default: set by the template (50% in Suite Default).",
+        "glyph": "image"
+      }
+    }
+  ],
+  "extendFields": [],
+  "reviseFields": [
+    {
+      "key": "media_fit",
+      "apiKey": "logseq_lecturer_media_fit",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "media.fit",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "any": [
+            {
+              "all": [
+                {
+                  "property": "presentation_media_size",
+                  "equals": "fixed"
+                },
+                {
+                  "property": "presentation_media_width",
+                  "exists": true
+                },
+                {
+                  "property": "presentation_media_height",
+                  "exists": true
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "property": "document_media_size",
+                  "equals": "fixed"
+                },
+                {
+                  "property": "document_media_width",
+                  "exists": true
+                },
+                {
+                  "property": "document_media_height",
+                  "exists": true
+                }
+              ]
+            }
+          ]
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "contain"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.fit"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "contain",
+          "uuid": "0e1117b5-1207-5ca0-8f8a-487313f22301",
+          "label": "Show whole image",
+          "help": "Show whole image — Applies when Fixed size has both width and height and the frame has other proportions than the picture. Show whole image keeps the picture complete; Fill frame and crop edges fills the frame and cuts off the edges.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "cover",
+          "uuid": "95aabd36-245d-5626-bbda-811224a8e49d",
+          "label": "Fill frame and crop edges",
+          "help": "Fill frame and crop edges — Applies when Fixed size has both width and height and the frame has other proportions than the picture. Show whole image keeps the picture complete; Fill frame and crop edges fills the frame and cuts off the edges.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "natural",
+          "uuid": "37a816aa-e2a6-51e5-8c8d-d7014710393a",
+          "label": "Natural (retired)",
+          "help": "Compatibility value retained for existing content. Its earlier interpretation is preserved until an explicit migration.",
+          "legacy": true,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "showWhen": {
+          "any": [
+            {
+              "all": [
+                {
+                  "property": "presentation_media_size",
+                  "equals": "fixed"
+                },
+                {
+                  "property": "presentation_media_width",
+                  "exists": true
+                },
+                {
+                  "property": "presentation_media_height",
+                  "exists": true
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "property": "document_media_size",
+                  "equals": "fixed"
+                },
+                {
+                  "property": "document_media_width",
+                  "exists": true
+                },
+                {
+                  "property": "document_media_height",
+                  "exists": true
+                }
+              ]
+            }
+          ]
+        },
+        "help": "Applies when Fixed size has both width and height and the frame has other proportions than the picture. Show whole image keeps the picture complete; Fill frame and crop edges fills the frame and cuts off the edges.",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "media_width",
+      "apiKey": "logseq_lecturer_media_width",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "media.width",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": "length",
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.width"
+        },
+        "units": "target-qualified-length"
+      },
+      "validation": "length",
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "glyph": "image",
+        "help": "Set media width as a length, for example 80%, 12cm or 2rem. Leave unset to follow the applicable default."
+      }
+    },
+    {
+      "key": "media_height",
+      "apiKey": "logseq_lecturer_media_height",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "media.height",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": "length",
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.height"
+        },
+        "units": "target-qualified-length"
+      },
+      "validation": "length",
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "glyph": "image",
+        "help": "Set media height as a length, for example 80%, 12cm or 2rem. Leave unset to follow the applicable default."
+      }
+    },
+    {
+      "key": "presentation_media_autoscale",
+      "apiKey": "logseq_lecturer_presentation_media_autoscale",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "media.autoscale",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.autoscale"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "off",
+          "uuid": "08488650-fcea-5fca-b7e9-d3efb75611ff",
+          "label": "Off",
+          "help": "Off — media autoscale. Control the media frame; the asset source and alternative text remain in the content.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "shrink",
+          "uuid": "103db90d-18df-502f-99f0-aca4e6cf611f",
+          "label": "Shrink first",
+          "help": "Shrink first — media autoscale. Control the media frame; the asset source and alternative text remain in the content.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "fill",
+          "uuid": "67d47a2d-f524-5aac-a17a-61b7cc401e0c",
+          "label": "Fill space",
+          "help": "Fill space — media autoscale. Control the media frame; the asset source and alternative text remain in the content.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "glyph": "image",
+        "help": "media autoscale. Control the media frame; the asset source and alternative text remain in the content."
+      }
+    },
+    {
+      "key": "presentation_media_min_height",
+      "apiKey": "logseq_lecturer_presentation_media_min_height",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "media.minHeight",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": "length",
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "any": [
+            {
+              "property": "presentation_media_size",
+              "exists": false
+            },
+            {
+              "property": "presentation_media_size",
+              "equals": "fit"
+            },
+            {
+              "property": "presentation_media_size",
+              "equals": "fill"
+            }
+          ]
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.minHeight"
+        },
+        "units": "target-qualified-length"
+      },
+      "validation": "length",
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "showWhen": {
+          "any": [
+            {
+              "property": "presentation_media_size",
+              "exists": false
+            },
+            {
+              "property": "presentation_media_size",
+              "equals": "fit"
+            },
+            {
+              "property": "presentation_media_size",
+              "equals": "fill"
+            }
+          ]
+        },
+        "help": "The smallest height the medium may use on a full slide, for example 6em or 30%. Percentages refer to the available content height. Default: 25%.",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "presentation_media_width",
+      "apiKey": "logseq_lecturer_presentation_media_width",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "media.width",
+      "legacy": [
+        "p.width"
+      ],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": "length",
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "presentation_media_size",
+          "equals": "fixed"
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.width"
+        },
+        "units": "target-qualified-length"
+      },
+      "validation": "length",
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "showWhen": {
+          "property": "presentation_media_size",
+          "equals": "fixed"
+        },
+        "help": "The width of a Fixed size. With only one of width and height set, the other follows the picture's proportions.",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "presentation_media_height",
+      "apiKey": "logseq_lecturer_presentation_media_height",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "media.height",
+      "legacy": [
+        "p.height"
+      ],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": "length",
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "presentation_media_size",
+          "equals": "fixed"
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.height"
+        },
+        "units": "target-qualified-length"
+      },
+      "validation": "length",
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "showWhen": {
+          "property": "presentation_media_size",
+          "equals": "fixed"
+        },
+        "help": "The height of a Fixed size. With only one of width and height set, the other follows the picture's proportions.",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "document_media_width",
+      "apiKey": "logseq_lecturer_document_media_width",
+      "type": "default",
+      "cardinality": "one",
+      "target": "document",
+      "path": "media.width",
+      "legacy": [
+        "d.width"
+      ],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": "length",
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "document"
+        ],
+        "activation": {
+          "property": "document_media_size",
+          "equals": "fixed"
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.width"
+        },
+        "units": "target-qualified-length"
+      },
+      "validation": "length",
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "showWhen": {
+          "property": "document_media_size",
+          "equals": "fixed"
+        },
+        "help": "The width of a Fixed size. With only one of width and height set, the other follows the picture's proportions.",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "document_media_height",
+      "apiKey": "logseq_lecturer_document_media_height",
+      "type": "default",
+      "cardinality": "one",
+      "target": "document",
+      "path": "media.height",
+      "legacy": [
+        "d.height"
+      ],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": "length",
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "document"
+        ],
+        "activation": {
+          "property": "document_media_size",
+          "equals": "fixed"
+        },
+        "contentKinds": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "media.height"
+        },
+        "units": "target-qualified-length"
+      },
+      "validation": "length",
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Media",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "image",
+          "video",
+          "diagram"
+        ],
+        "showWhen": {
+          "property": "document_media_size",
+          "equals": "fixed"
+        },
+        "help": "The height of a Fixed size. With only one of width and height set, the other follows the picture's proportions.",
+        "glyph": "image"
+      }
+    }
+  ],
+  "producerProjections": {
+    "schema-manifest.json": "8511b54bd0ee19ffb6fe83cf9c6b2e051cc939c5f071f065f9196dbce358bf9b",
+    "authoring-contract.json": "104efadd1691954f747af440a4e729236b8c7794f0c055f2d8e76b07554aedae",
+    "source-record-contract.json": "0ff50c9981301e0a7cab167e89b4659d2b999b18791f40c7754f3637f039571e"
+  },
+  "candidateProducerProjections": {
+    "schema-manifest.json": "8511b54bd0ee19ffb6fe83cf9c6b2e051cc939c5f071f065f9196dbce358bf9b",
+    "authoring-contract.json": "104efadd1691954f747af440a4e729236b8c7794f0c055f2d8e76b07554aedae",
+    "source-record-contract.json": "0ff50c9981301e0a7cab167e89b4659d2b999b18791f40c7754f3637f039571e"
+  }
+}

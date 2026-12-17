@@ -1,0 +1,94 @@
+/** topic-band-table
+ * This creates stronger horizontal grouping. It works especially well in row mode.
+ * stronger row grouping, good for dense row tables
+ * Usage:
+ * <table class="topic-band-table is-column-table">
+ * <table class="topic-band-table is-row-table">
+ */
+
+slide-deck .reveal table.topic-band-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 1.5rem auto);
+
+    color: var(--suite-text);
+
+    --topic-column-gap: 0.9rem;
+    --row-column-gap: 0;
+    --row-gap: 0.45rem;
+    --row-label-width: 38%;
+
+    --topic-band-bg: color-mix(in srgb, var(--suite-text) 6%, var(--suite-background));
+    --topic-band-bg-strong: color-mix(in srgb, var(--suite-text) 6%, var(--suite-background));
+    --topic-band-border: color-mix(in srgb, var(--suite-text) 6%, var(--suite-background));
+    --topic-band-radius: 12px;
+
+    --topic-th-padding: 0.8rem 1rem;
+    --topic-td-padding: 0.8rem 1rem;
+}
+
+slide-deck .reveal table.topic-band-table th,
+slide-deck .reveal table.topic-band-table td {
+    border: none;
+    text-align: left;
+    vertical-align: top;
+
+    color: var(--suite-text);
+    background: var(--topic-band-bg);
+    box-shadow: inset 0 0 0 1px var(--topic-band-border);
+}
+
+slide-deck .reveal table.topic-band-table th {
+    padding: var(--topic-th-padding);
+
+    font-size: 0.92em;
+    font-weight: 780;
+    line-height: 1.25;
+
+    color: var(--suite-text);
+    background: var(--topic-band-bg-strong);
+}
+
+slide-deck .reveal table.topic-band-table td {
+    padding: var(--topic-td-padding);
+}
+
+slide-deck .reveal table.topic-band-table.is-column-table th,
+slide-deck .reveal table.topic-band-table.is-col-table th {
+    border-top: 4px solid var(--suite-accent);
+    border-radius: var(--topic-band-radius) var(--topic-band-radius) 0 0;
+}
+
+slide-deck .reveal table.topic-band-table.is-column-table td,
+slide-deck .reveal table.topic-band-table.is-col-table td {
+    border-radius: 0 0 var(--topic-band-radius) var(--topic-band-radius);
+}
+
+slide-deck .reveal table.topic-band-table.is-row-table th {
+    width: var(--row-label-width);
+
+    border-left: 4px solid var(--suite-accent);
+    border-radius: var(--topic-band-radius) 0 0 var(--topic-band-radius);
+}
+
+slide-deck .reveal table.topic-band-table.is-row-table td {
+    border-radius: 0 var(--topic-band-radius) var(--topic-band-radius) 0;
+}
+
+slide-deck .reveal table.topic-band-table.compact {
+    --topic-th-padding: 0.6rem 0.85rem;
+    --topic-td-padding: 0.6rem 0.85rem;
+    --row-gap: 0.3rem;
+}
+
+/* Images before the title sit outside the highlighted band. This applies
+   both to a leading image column and to an image row above column titles.
+   Empty image cells likewise have no decoration or reserved padding. */
+slide-deck .reveal table.topic-band-table.has-table-images.images-before-title > tbody > tr > .table-image-cell,
+slide-deck .reveal table.topic-band-table.has-table-images.images-before-title > thead > .table-image-row > td {
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}

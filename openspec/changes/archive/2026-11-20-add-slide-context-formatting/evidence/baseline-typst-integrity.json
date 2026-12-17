@@ -1,0 +1,12 @@
+{
+  "path": "apps/publisher/app/typst-packages/preview/jogs/0.2.4/license.html",
+  "manifestExpected": "2ed30acaf1fa9138c59287b59bdddf91c2a2638cd55305790e124f7a660935de",
+  "actual": "ff22a08aa2fa1cce7106604e6175dba617e354b224a0a976c7a567f39ddab289",
+  "head": "ff22a08aa2fa1cce7106604e6175dba617e354b224a0a976c7a567f39ddab289",
+  "observedFailure": "TYPST_PACKAGE_INTEGRITY_ERROR \u2192 CSL_FORMAT_FAILED in tests/native/test_backgrounds.py::test_native_snapshot_and_generation_capture_attached_background_without_a_path_property; pytest -x stopped after 18 passes and this failure.",
+  "laterConcurrentResolution": {
+    "actual": "2ed30acaf1fa9138c59287b59bdddf91c2a2638cd55305790e124f7a660935de",
+    "matchesManifest": true,
+    "note": "The owning parallel work restored the pinned bytes. The subsequent complete Python run no longer fails on this integrity check."
+  }
+}

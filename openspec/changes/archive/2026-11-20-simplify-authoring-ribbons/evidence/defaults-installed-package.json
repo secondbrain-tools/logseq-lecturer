@@ -1,0 +1,9 @@
+{
+  "wheel": "logseq_publisher-0.9.0-py3-none-any.whl",
+  "sha256": "9d5261bbad5442f728fcf479e08efe84b88d36f5502164ee097e7481520ebeb0",
+  "matchedApplicationFiles": 492,
+  "installedAndCheckoutBytesEqual": true,
+  "runtime": "/tmp/neutral-runtime/bin/python",
+  "installedSite": "/tmp/neutral-runtime/lib/python3.13/site-packages",
+  "separateCompilerUsesInstalledRuntime": true
+}

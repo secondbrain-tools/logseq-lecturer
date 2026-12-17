@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="448" viewBox="0 0 448 448" font-family="DejaVu Sans, sans-serif" font-size="24" text-anchor="middle" fill="#12343b">
+  <title>Two independent dice have 36 ordered outcomes. Six give seven.</title>
+  <g transform="translate(32 96)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#ffc561"/><text y="9">1</text></g>
+  <g transform="translate(32 160)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#ffc561"/><text y="9">2</text></g>
+  <g transform="translate(32 224)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#ffc561"/><text y="9">3</text></g>
+  <g transform="translate(32 288)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#ffc561"/><text y="9">4</text></g>
+  <g transform="translate(32 352)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#ffc561"/><text y="9">5</text></g>
+  <g transform="translate(32 416)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#ffc561"/><text y="9">6</text></g>
+  <g transform="translate(96 32)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#ffc561"/><text y="9">1</text></g>
+  <g transform="translate(96 96)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">2</text></g>
+  <g transform="translate(96 160)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">3</text></g>
+  <g transform="translate(96 224)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">4</text></g>
+  <g transform="translate(96 288)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">5</text></g>
+  <g transform="translate(96 352)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">6</text></g>
+  <g transform="translate(96 416)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#0a6c74"/><text y="9" fill="white" font-weight="bold">7</text></g>
+  <g transform="translate(160 32)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#ffc561"/><text y="9">2</text></g>
+  <g transform="translate(160 96)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">3</text></g>
+  <g transform="translate(160 160)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">4</text></g>
+  <g transform="translate(160 224)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">5</text></g>
+  <g transform="translate(160 288)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">6</text></g>
+  <g transform="translate(160 352)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#0a6c74"/><text y="9" fill="white" font-weight="bold">7</text></g>
+  <g transform="translate(160 416)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">8</text></g>
+  <g transform="translate(224 32)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#ffc561"/><text y="9">3</text></g>
+  <g transform="translate(224 96)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">4</text></g>
+  <g transform="translate(224 160)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">5</text></g>
+  <g transform="translate(224 224)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">6</text></g>
+  <g transform="translate(224 288)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#0a6c74"/><text y="9" fill="white" font-weight="bold">7</text></g>
+  <g transform="translate(224 352)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">8</text></g>
+  <g transform="translate(224 416)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">9</text></g>
+  <g transform="translate(288 32)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#ffc561"/><text y="9">4</text></g>
+  <g transform="translate(288 96)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">5</text></g>
+  <g transform="translate(288 160)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">6</text></g>
+  <g transform="translate(288 224)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#0a6c74"/><text y="9" fill="white" font-weight="bold">7</text></g>
+  <g transform="translate(288 288)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">8</text></g>
+  <g transform="translate(288 352)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">9</text></g>
+  <g transform="translate(288 416)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">10</text></g>
+  <g transform="translate(352 32)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#ffc561"/><text y="9">5</text></g>
+  <g transform="translate(352 96)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">6</text></g>
+  <g transform="translate(352 160)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#0a6c74"/><text y="9" fill="white" font-weight="bold">7</text></g>
+  <g transform="translate(352 224)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">8</text></g>
+  <g transform="translate(352 288)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">9</text></g>
+  <g transform="translate(352 352)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">10</text></g>
+  <g transform="translate(352 416)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">11</text></g>
+  <g transform="translate(416 32)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#ffc561"/><text y="9">6</text></g>
+  <g transform="translate(416 96)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#0a6c74"/><text y="9" fill="white" font-weight="bold">7</text></g>
+  <g transform="translate(416 160)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">8</text></g>
+  <g transform="translate(416 224)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">9</text></g>
+  <g transform="translate(416 288)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">10</text></g>
+  <g transform="translate(416 352)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">11</text></g>
+  <g transform="translate(416 416)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e1f1ed"/><text y="9">12</text></g>
+</svg>

@@ -1,0 +1,1229 @@
+{
+  "variant": "small",
+  "mode": "history",
+  "coldPaint": {
+    "count": 1,
+    "errors": 0,
+    "median": 669,
+    "p90": 669
+  },
+  "warmPaint": {
+    "count": 5,
+    "errors": 0,
+    "median": 418,
+    "p90": 445
+  },
+  "warmOpen": {
+    "count": 5,
+    "errors": 0,
+    "median": 42,
+    "p90": 54
+  },
+  "editCommitToReady": {
+    "count": 3,
+    "errors": 0,
+    "median": 138.50390625,
+    "p90": 172.822509765625
+  },
+  "editTotal": {
+    "count": 3,
+    "errors": 0,
+    "median": 1720.8749364484102,
+    "p90": 1927.8729262498673
+  },
+  "raw": {
+    "variant": "small",
+    "mode": "history",
+    "cold": [
+      {
+        "open": 63,
+        "ready": 634.5,
+        "paint": 669,
+        "modelRequestsBeforePaint": 0,
+        "readyAt": 1796397020137.5,
+        "paintAt": 1796397020172,
+        "slide": {
+          "h": 0,
+          "v": 0
+        },
+        "frameResponseEnd": 25.5,
+        "frameInteractive": 545.9000000059605,
+        "resources": [
+          {
+            "path": "resources/native.css",
+            "start": 47.69999998807907,
+            "end": 113,
+            "transferBytes": 7114
+          },
+          {
+            "path": "resources/tables-combined.css",
+            "start": 48,
+            "end": 69.30000001192093,
+            "transferBytes": 30500
+          },
+          {
+            "path": "reveal-theme/white.css",
+            "start": 48.19999998807907,
+            "end": 120.5,
+            "transferBytes": 7412
+          },
+          {
+            "path": "template/theme.css",
+            "start": 48.30000001192093,
+            "end": 88.40000000596046,
+            "transferBytes": 1779
+          },
+          {
+            "path": "template/layout-combined.css",
+            "start": 48.400000005960464,
+            "end": 128.40000000596046,
+            "transferBytes": 51700
+          },
+          {
+            "path": "template/native-adapter.css",
+            "start": 48.5,
+            "end": 157.90000000596046,
+            "transferBytes": 6034
+          },
+          {
+            "path": "runtime/reveal.css",
+            "start": 48.599999994039536,
+            "end": 168.69999998807907,
+            "transferBytes": 52579
+          },
+          {
+            "path": "runtime/highlight.css",
+            "start": 48.69999998807907,
+            "end": 205.19999998807907,
+            "transferBytes": 1787
+          },
+          {
+            "path": "runtime/native-runtime.css",
+            "start": 48.80000001192093,
+            "end": 156,
+            "transferBytes": 2461
+          },
+          {
+            "path": "assets/a3ddde277d24c767cf92bc0c94b6af6a36652e760d3096aea896f111b356aafa.png",
+            "start": 48.900000005960464,
+            "end": 233.5,
+            "transferBytes": 370
+          },
+          {
+            "path": "template/layout.js",
+            "start": 49.099999994039536,
+            "end": 183.09999999403954,
+            "transferBytes": 1871
+          },
+          {
+            "path": "runtime/reveal.js",
+            "start": 49.19999998807907,
+            "end": 300.19999998807907,
+            "transferBytes": 107985
+          },
+          {
+            "path": "runtime/native-session.js",
+            "start": 49.30000001192093,
+            "end": 272,
+            "transferBytes": 2703
+          },
+          {
+            "path": "runtime/native-runtime.js",
+            "start": 49.30000001192093,
+            "end": 319.30000001192093,
+            "transferBytes": 18845
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro.css",
+            "start": 134.30000001192093,
+            "end": 298.59999999403954,
+            "transferBytes": 1757
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibold.woff",
+            "start": 319.30000001192093,
+            "end": 527.5,
+            "transferBytes": 115948
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-regular.woff",
+            "start": 319.5,
+            "end": 525,
+            "transferBytes": 114624
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-italic.woff",
+            "start": 319.69999998807907,
+            "end": 530.3000000119209,
+            "transferBytes": 98856
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibolditalic.woff",
+            "start": 319.80000001192093,
+            "end": 529,
+            "transferBytes": 99116
+          }
+        ]
+      }
+    ],
+    "warm": [
+      {
+        "open": 36,
+        "ready": 347.10009765625,
+        "paint": 382,
+        "modelRequestsBeforePaint": 0,
+        "readyAt": 1796397021220.1,
+        "paintAt": 1796397021255,
+        "slide": {
+          "h": 0,
+          "v": 0
+        },
+        "frameResponseEnd": 4.199999988079071,
+        "frameInteractive": 283.69999998807907,
+        "resources": [
+          {
+            "path": "resources/native.css",
+            "start": 20.599999994039536,
+            "end": 30,
+            "transferBytes": 0
+          },
+          {
+            "path": "resources/tables-combined.css",
+            "start": 21,
+            "end": 43.29999998211861,
+            "transferBytes": 0
+          },
+          {
+            "path": "reveal-theme/white.css",
+            "start": 21.099999994039536,
+            "end": 58.19999998807907,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/theme.css",
+            "start": 21.19999998807907,
+            "end": 71.2999999821186,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout-combined.css",
+            "start": 21.299999982118607,
+            "end": 89.39999997615814,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/native-adapter.css",
+            "start": 21.69999998807907,
+            "end": 93.89999997615814,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.css",
+            "start": 21.899999976158142,
+            "end": 107.39999997615814,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/highlight.css",
+            "start": 21.899999976158142,
+            "end": 122.2999999821186,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.css",
+            "start": 22,
+            "end": 135.39999997615814,
+            "transferBytes": 0
+          },
+          {
+            "path": "assets/a3ddde277d24c767cf92bc0c94b6af6a36652e760d3096aea896f111b356aafa.png",
+            "start": 22.099999994039536,
+            "end": 193.59999999403954,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout.js",
+            "start": 22.19999998807907,
+            "end": 138.59999999403954,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-session.js",
+            "start": 22.399999976158142,
+            "end": 160.69999998807907,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.js",
+            "start": 22.399999976158142,
+            "end": 219.2999999821186,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.js",
+            "start": 22.5,
+            "end": 196.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro.css",
+            "start": 119.7999999821186,
+            "end": 156.2999999821186,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibold.woff",
+            "start": 175.2999999821186,
+            "end": 253.7999999821186,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-regular.woff",
+            "start": 175.59999999403954,
+            "end": 255.69999998807907,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-italic.woff",
+            "start": 175.7999999821186,
+            "end": 257.7999999821186,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibolditalic.woff",
+            "start": 175.89999997615814,
+            "end": 264.7999999821186,
+            "transferBytes": 0
+          }
+        ]
+      },
+      {
+        "open": 51,
+        "ready": 400.39990234375,
+        "paint": 435,
+        "modelRequestsBeforePaint": 0,
+        "readyAt": 1796397021720.4,
+        "paintAt": 1796397021755,
+        "slide": {
+          "h": 0,
+          "v": 0
+        },
+        "frameResponseEnd": 4.5,
+        "frameInteractive": 335.09999999403954,
+        "resources": [
+          {
+            "path": "resources/native.css",
+            "start": 19,
+            "end": 34,
+            "transferBytes": 0
+          },
+          {
+            "path": "resources/tables-combined.css",
+            "start": 19.299999982118607,
+            "end": 43.69999998807907,
+            "transferBytes": 0
+          },
+          {
+            "path": "reveal-theme/white.css",
+            "start": 19.400000005960464,
+            "end": 56.79999998211861,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/theme.css",
+            "start": 19.5,
+            "end": 74.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout-combined.css",
+            "start": 19.69999998807907,
+            "end": 107.59999999403954,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/native-adapter.css",
+            "start": 19.69999998807907,
+            "end": 112.09999999403954,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.css",
+            "start": 19.799999982118607,
+            "end": 124.09999999403954,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/highlight.css",
+            "start": 20,
+            "end": 138.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.css",
+            "start": 20,
+            "end": 156.69999998807907,
+            "transferBytes": 0
+          },
+          {
+            "path": "assets/a3ddde277d24c767cf92bc0c94b6af6a36652e760d3096aea896f111b356aafa.png",
+            "start": 20.19999998807907,
+            "end": 207.59999999403954,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout.js",
+            "start": 20.299999982118607,
+            "end": 163.2999999821186,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.js",
+            "start": 20.400000005960464,
+            "end": 257.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-session.js",
+            "start": 20.5,
+            "end": 208.40000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.js",
+            "start": 20.599999994039536,
+            "end": 234.40000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro.css",
+            "start": 96.59999999403954,
+            "end": 198.7999999821186,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibold.woff",
+            "start": 220.7999999821186,
+            "end": 292.40000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-regular.woff",
+            "start": 221,
+            "end": 295.90000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-italic.woff",
+            "start": 221.09999999403954,
+            "end": 300.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibolditalic.woff",
+            "start": 221.19999998807907,
+            "end": 304.69999998807907,
+            "transferBytes": 0
+          }
+        ]
+      },
+      {
+        "open": 42,
+        "ready": 391.699951171875,
+        "paint": 413,
+        "modelRequestsBeforePaint": 0,
+        "readyAt": 1796397022220.7,
+        "paintAt": 1796397022242,
+        "slide": {
+          "h": 0,
+          "v": 0
+        },
+        "frameResponseEnd": 7.9000000059604645,
+        "frameInteractive": 309.5,
+        "resources": [
+          {
+            "path": "resources/native.css",
+            "start": 21.599999994039536,
+            "end": 35.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "resources/tables-combined.css",
+            "start": 22,
+            "end": 48.400000005960464,
+            "transferBytes": 0
+          },
+          {
+            "path": "reveal-theme/white.css",
+            "start": 22.099999994039536,
+            "end": 65.2000000178814,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/theme.css",
+            "start": 22.200000017881393,
+            "end": 80.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout-combined.css",
+            "start": 22.30000001192093,
+            "end": 100.40000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/native-adapter.css",
+            "start": 22.400000005960464,
+            "end": 103.90000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.css",
+            "start": 22.599999994039536,
+            "end": 116.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/highlight.css",
+            "start": 22.599999994039536,
+            "end": 127.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.css",
+            "start": 22.700000017881393,
+            "end": 141.2000000178814,
+            "transferBytes": 0
+          },
+          {
+            "path": "assets/a3ddde277d24c767cf92bc0c94b6af6a36652e760d3096aea896f111b356aafa.png",
+            "start": 22.80000001192093,
+            "end": 176.59999999403954,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout.js",
+            "start": 22.900000005960464,
+            "end": 145.2000000178814,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.js",
+            "start": 23.099999994039536,
+            "end": 220.40000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-session.js",
+            "start": 23.200000017881393,
+            "end": 177.90000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.js",
+            "start": 23.200000017881393,
+            "end": 194.2000000178814,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro.css",
+            "start": 156.30000001192093,
+            "end": 173.7000000178814,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibold.woff",
+            "start": 182.59999999403954,
+            "end": 254.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-regular.woff",
+            "start": 182.80000001192093,
+            "end": 257.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-italic.woff",
+            "start": 183,
+            "end": 260.30000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibolditalic.woff",
+            "start": 183,
+            "end": 263.2000000178814,
+            "transferBytes": 0
+          }
+        ]
+      },
+      {
+        "open": 38,
+        "ready": 379.699951171875,
+        "paint": 418,
+        "modelRequestsBeforePaint": 0,
+        "readyAt": 1796397022683.7,
+        "paintAt": 1796397022722,
+        "slide": {
+          "h": 0,
+          "v": 0
+        },
+        "frameResponseEnd": 4.4000000059604645,
+        "frameInteractive": 319.80000001192093,
+        "resources": [
+          {
+            "path": "resources/native.css",
+            "start": 27.5,
+            "end": 38.10000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "resources/tables-combined.css",
+            "start": 27.80000001192093,
+            "end": 48.60000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "reveal-theme/white.css",
+            "start": 27.900000005960464,
+            "end": 59.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/theme.css",
+            "start": 28,
+            "end": 68.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout-combined.css",
+            "start": 28.200000017881393,
+            "end": 94.10000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/native-adapter.css",
+            "start": 28.30000001192093,
+            "end": 100.10000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.css",
+            "start": 28.400000005960464,
+            "end": 110.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/highlight.css",
+            "start": 28.600000023841858,
+            "end": 126,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.css",
+            "start": 28.600000023841858,
+            "end": 142,
+            "transferBytes": 0
+          },
+          {
+            "path": "assets/a3ddde277d24c767cf92bc0c94b6af6a36652e760d3096aea896f111b356aafa.png",
+            "start": 28.80000001192093,
+            "end": 187.30000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout.js",
+            "start": 29,
+            "end": 145.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.js",
+            "start": 29.100000023841858,
+            "end": 235.2000000178814,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-session.js",
+            "start": 29.30000001192093,
+            "end": 188.40000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.js",
+            "start": 29.400000005960464,
+            "end": 216.10000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro.css",
+            "start": 162.7000000178814,
+            "end": 183.10000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibold.woff",
+            "start": 190.30000001192093,
+            "end": 271.10000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-regular.woff",
+            "start": 190.5,
+            "end": 275.90000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-italic.woff",
+            "start": 190.60000002384186,
+            "end": 277.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibolditalic.woff",
+            "start": 190.7000000178814,
+            "end": 279.5,
+            "transferBytes": 0
+          }
+        ]
+      },
+      {
+        "open": 54,
+        "ready": 416.39990234375,
+        "paint": 445,
+        "modelRequestsBeforePaint": 0,
+        "readyAt": 1796397023226.4,
+        "paintAt": 1796397023255,
+        "slide": {
+          "h": 0,
+          "v": 0
+        },
+        "frameResponseEnd": 7.4000000059604645,
+        "frameInteractive": 340.90000000596046,
+        "resources": [
+          {
+            "path": "resources/native.css",
+            "start": 29,
+            "end": 43,
+            "transferBytes": 0
+          },
+          {
+            "path": "resources/tables-combined.css",
+            "start": 29.200000017881393,
+            "end": 55.20000001788139,
+            "transferBytes": 0
+          },
+          {
+            "path": "reveal-theme/white.css",
+            "start": 29.200000017881393,
+            "end": 68.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/theme.css",
+            "start": 29.30000001192093,
+            "end": 83.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout-combined.css",
+            "start": 29.5,
+            "end": 106.2000000178814,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/native-adapter.css",
+            "start": 29.700000017881393,
+            "end": 112.30000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.css",
+            "start": 29.700000017881393,
+            "end": 133,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/highlight.css",
+            "start": 30.099999994039536,
+            "end": 154,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.css",
+            "start": 30.200000017881393,
+            "end": 169.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "assets/a3ddde277d24c767cf92bc0c94b6af6a36652e760d3096aea896f111b356aafa.png",
+            "start": 30.30000001192093,
+            "end": 236.2000000178814,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout.js",
+            "start": 30.400000005960464,
+            "end": 174.7000000178814,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-session.js",
+            "start": 30.599999994039536,
+            "end": 203.2000000178814,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.js",
+            "start": 30.599999994039536,
+            "end": 264.30000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.js",
+            "start": 30.700000017881393,
+            "end": 237.40000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro.css",
+            "start": 154.80000001192093,
+            "end": 198.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibold.woff",
+            "start": 208,
+            "end": 299.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-regular.woff",
+            "start": 208.2000000178814,
+            "end": 308.2000000178814,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-italic.woff",
+            "start": 208.40000000596046,
+            "end": 310.30000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibolditalic.woff",
+            "start": 208.5,
+            "end": 313.59999999403954,
+            "transferBytes": 0
+          }
+        ]
+      }
+    ],
+    "edits": [
+      {
+        "commitToReady": 172.822509765625,
+        "driverAckSeconds": 1.5097867050208151,
+        "total": 1682.6092147864401,
+        "readyAt": 1796397025761.1,
+        "paintAt": 1796397025788,
+        "slide": {
+          "h": 1,
+          "v": 0
+        },
+        "frameResponseEnd": 50.10000002384186,
+        "frameInteractive": 134.10000002384186,
+        "resources": [
+          {
+            "path": "resources/native.css",
+            "start": 50.60000002384186,
+            "end": 50.60000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "resources/tables-combined.css",
+            "start": 50.70000001788139,
+            "end": 50.70000001788139,
+            "transferBytes": 0
+          },
+          {
+            "path": "reveal-theme/white.css",
+            "start": 50.900000005960464,
+            "end": 50.900000005960464,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/theme.css",
+            "start": 50.900000005960464,
+            "end": 50.900000005960464,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout-combined.css",
+            "start": 51.10000002384186,
+            "end": 51.10000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/native-adapter.css",
+            "start": 51.20000001788139,
+            "end": 51.20000001788139,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.css",
+            "start": 51.20000001788139,
+            "end": 51.20000001788139,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/highlight.css",
+            "start": 51.30000001192093,
+            "end": 51.30000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.css",
+            "start": 51.400000005960464,
+            "end": 51.400000005960464,
+            "transferBytes": 0
+          },
+          {
+            "path": "assets/a3ddde277d24c767cf92bc0c94b6af6a36652e760d3096aea896f111b356aafa.png",
+            "start": 51.5,
+            "end": 51.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout.js",
+            "start": 51.70000001788139,
+            "end": 51.70000001788139,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.js",
+            "start": 51.70000001788139,
+            "end": 51.70000001788139,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-session.js",
+            "start": 51.80000001192093,
+            "end": 51.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.js",
+            "start": 52,
+            "end": 52,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro.css",
+            "start": 77.90000000596046,
+            "end": 77.90000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-regular.woff",
+            "start": 88,
+            "end": 88,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-italic.woff",
+            "start": 88.10000002384186,
+            "end": 88.10000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibold.woff",
+            "start": 88.30000001192093,
+            "end": 88.30000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibolditalic.woff",
+            "start": 88.40000000596046,
+            "end": 88.40000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/highlight.js",
+            "start": 103.60000002384186,
+            "end": 103.60000002384186,
+            "transferBytes": 0
+          }
+        ]
+      },
+      {
+        "commitToReady": 136.3896484375,
+        "driverAckSeconds": 1.5844852880109102,
+        "total": 1720.8749364484102,
+        "readyAt": 1796397027711,
+        "paintAt": 1796397027755,
+        "slide": {
+          "h": 1,
+          "v": 0
+        },
+        "frameResponseEnd": 53.10000002384186,
+        "frameInteractive": 109.80000001192093,
+        "resources": [
+          {
+            "path": "resources/native.css",
+            "start": 53.70000001788139,
+            "end": 53.70000001788139,
+            "transferBytes": 0
+          },
+          {
+            "path": "resources/tables-combined.css",
+            "start": 53.900000005960464,
+            "end": 53.900000005960464,
+            "transferBytes": 0
+          },
+          {
+            "path": "reveal-theme/white.css",
+            "start": 54,
+            "end": 54,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/theme.css",
+            "start": 54.10000002384186,
+            "end": 54.10000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout-combined.css",
+            "start": 54.20000001788139,
+            "end": 54.20000001788139,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/native-adapter.css",
+            "start": 54.30000001192093,
+            "end": 54.30000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.css",
+            "start": 54.400000005960464,
+            "end": 54.400000005960464,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/highlight.css",
+            "start": 54.5,
+            "end": 54.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.css",
+            "start": 54.60000002384186,
+            "end": 54.60000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "assets/a3ddde277d24c767cf92bc0c94b6af6a36652e760d3096aea896f111b356aafa.png",
+            "start": 54.70000001788139,
+            "end": 54.70000001788139,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout.js",
+            "start": 54.80000001192093,
+            "end": 54.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.js",
+            "start": 54.900000005960464,
+            "end": 54.900000005960464,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-session.js",
+            "start": 55,
+            "end": 55,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.js",
+            "start": 55.10000002384186,
+            "end": 55.10000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro.css",
+            "start": 79.30000001192093,
+            "end": 79.30000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-regular.woff",
+            "start": 83.40000000596046,
+            "end": 83.40000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-italic.woff",
+            "start": 83.60000002384186,
+            "end": 83.60000002384186,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibold.woff",
+            "start": 83.7000000178814,
+            "end": 83.7000000178814,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibolditalic.woff",
+            "start": 83.80000001192093,
+            "end": 83.80000001192093,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/highlight.js",
+            "start": 95.10000002384186,
+            "end": 95.10000002384186,
+            "transferBytes": 0
+          }
+        ]
+      },
+      {
+        "commitToReady": 138.50390625,
+        "driverAckSeconds": 1.7893690199998673,
+        "total": 1927.8729262498673,
+        "readyAt": 1796397029704.2,
+        "paintAt": 1796397029739,
+        "slide": {
+          "h": 1,
+          "v": 0
+        },
+        "frameResponseEnd": 50.099999994039536,
+        "frameInteractive": 98.40000000596046,
+        "resources": [
+          {
+            "path": "resources/native.css",
+            "start": 50.900000005960464,
+            "end": 50.900000005960464,
+            "transferBytes": 0
+          },
+          {
+            "path": "resources/tables-combined.css",
+            "start": 50.900000005960464,
+            "end": 50.900000005960464,
+            "transferBytes": 0
+          },
+          {
+            "path": "reveal-theme/white.css",
+            "start": 51.099999994039536,
+            "end": 51.099999994039536,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/theme.css",
+            "start": 51.099999994039536,
+            "end": 51.099999994039536,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout-combined.css",
+            "start": 51.19999998807907,
+            "end": 51.19999998807907,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/native-adapter.css",
+            "start": 51.19999998807907,
+            "end": 51.19999998807907,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.css",
+            "start": 51.19999998807907,
+            "end": 51.19999998807907,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/highlight.css",
+            "start": 51.29999998211861,
+            "end": 51.29999998211861,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.css",
+            "start": 51.400000005960464,
+            "end": 51.400000005960464,
+            "transferBytes": 0
+          },
+          {
+            "path": "assets/a3ddde277d24c767cf92bc0c94b6af6a36652e760d3096aea896f111b356aafa.png",
+            "start": 51.400000005960464,
+            "end": 51.400000005960464,
+            "transferBytes": 0
+          },
+          {
+            "path": "template/layout.js",
+            "start": 51.5,
+            "end": 51.5,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/reveal.js",
+            "start": 51.599999994039536,
+            "end": 51.599999994039536,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-session.js",
+            "start": 51.599999994039536,
+            "end": 51.599999994039536,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/native-runtime.js",
+            "start": 51.599999994039536,
+            "end": 51.599999994039536,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro.css",
+            "start": 70.7999999821186,
+            "end": 70.7999999821186,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-regular.woff",
+            "start": 74.7999999821186,
+            "end": 74.7999999821186,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-italic.woff",
+            "start": 74.90000000596046,
+            "end": 74.90000000596046,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibold.woff",
+            "start": 75,
+            "end": 75,
+            "transferBytes": 0
+          },
+          {
+            "path": "source-sans-pro/source-sans-pro-semibolditalic.woff",
+            "start": 75,
+            "end": 75,
+            "transferBytes": 0
+          },
+          {
+            "path": "runtime/highlight.js",
+            "start": 85.19999998807907,
+            "end": 85.19999998807907,
+            "transferBytes": 0
+          }
+        ]
+      }
+    ]
+  }
+}

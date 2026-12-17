@@ -1,0 +1,20 @@
+{
+  ".pi/lambda/.gitignore": "17cd2f2b900b6355e38ba575b86e44f9f4e4fcaa6934a3702b4887247137837b",
+  ".pi/lambda/logs/2026-11-19T11-40-33.448Z-plan.log": "4a46df33544211245e60b2fccbd357c8255b20528f4977e5b6d7daf555469d9c",
+  ".pi/lambda/logs/debug.log": "33654cead74918e2b37ffd5bb73cf3e99efd378438bbabeae653e0ff31d3b996",
+  ".pi/lambda/run-presence-versions/run-presence-1.json": "cb80ac5420ee48b580d87ba72c1497d63c0f00671cdcd4738f9e129eafd5009b",
+  "openspec/catalog.json": "660519e8657e4be163356a42df7239d85a3c3d1381274d485d5b30c2f6dc7143",
+  "openspec/schemas/ddd+arc42+user-doc/templates/catalog.json": "f1e08cec437a1eb5c22ebbc2df11d083d3deac13c9265216ff35ec285782c6ee",
+  "openspec/schemas/ddd+arc42+user-doc/templates/domain-model.md": "c620c8b6309d6f1a19a8ad662f69dc1bd536e02e33d662caa7f490898e2185ae",
+  "openspec/specs/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "openspec/specs/suite-distribution/architecture/ADR-suite-002.md": "cb75cca9c54dcbee36ecdd30721056a9d7bf911bf9894550ecf59b91e899f2ad",
+  "openspec/specs/suite-distribution/spec.md": "6f37b3ab596ce5f416b3bba08238bf2975967e2b4cd6ac26fcf8d7687bad67e5",
+  "openspec/specs/suite-foundation/architecture/ADR-suite-001.md": "06e7895b977b69d0afae38514925d21db16f4ec566673cceea78f5e60a7d7ec9",
+  "openspec/specs/suite-foundation/architecture/implementation-map.md": "39db8f3b9a59eb008835ab7ea5d26c4b3b4d7f1a5611346cdb4bba7580873213",
+  "openspec/specs/suite-foundation/domain-model.md": "de2392150bc0b7b49ee9bff5f07a7f349c9ca480f2a14ff9b2f1abf63a1e2b16",
+  "openspec/specs/suite-foundation/spec.md": "7975de75a956b270e6dc73ae043c0c0cd34d172696aedb6fb5d24e72730616ce",
+  "openspec/specs/suite-release-ci/spec.md": "03c78bb27e19f38a8bc463e4bf31a187e9d172fa9b55fe4b2bbb48a6d1edded8",
+  "openspec/system-architecture/adr-suite-001.md": "349838c777649d2aa43b6b24aac95f89ceaf282fa2dfe984c595e19ee2e3e862",
+  "openspec/system-architecture/adr-suite-002.md": "adaa1931457625c2b2f9db1a177d7ae4d2a4ef95df409bb20ca493797af3545d",
+  "openspec/system-architecture/domain-model.md": "c2b76078c1fa79bbe94627899bf25d440b239f352e7c266c08e10002e94c6b0c"
+}

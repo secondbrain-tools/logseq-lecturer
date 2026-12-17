@@ -1,0 +1,138 @@
+# Chapter 2: from the installed programs to the first generated Presentation.
+# A Slide with a screenshot has a narrow column of short text and a wide column
+# with the picture, so that the picture stays readable at the size of the Slide.
+- chapter: Set up
+  id: setup
+  children:
+    - slide: Two programs, one connection
+      id: setup-overview
+      set: { slide_layout: columns, layout_gap: large }
+      children:
+        - block: In Logseq
+          set: { view: card, tone: info }
+          children:
+            - text: Logseq 2.x with a DB graph.
+            - text: The **Lecturer** plugin.
+            - text: The Lecturer types in the graph, installed by **Setup**.
+        - block: Beside Logseq
+          set: { view: card, tone: success }
+          children:
+            - text: The **Logseq Lecturer** app.
+            - text: Logseq's HTTP API, switched on, with a token.
+            - text: The address and the token in the app's **Settings**.
+
+    - slide: Load the plugin
+      id: setup-plugin
+      children:
+        - table: Three steps
+          set: { table_orientation: rows, view: table-step, table_label_width: narrow }
+          children:
+            - group: Build
+              children:
+                - text: "`npm run build` writes `dist/logseq-lecturer-plugin.zip`. Extract the file."
+            - group: Load
+              children:
+                - text: "Enable developer mode in Logseq and load the extracted folder, the one that contains `package.json`."
+            - group: Open
+              children:
+                - text: Click **Lecturer** in Logseq's toolbar. The panel opens with **Setup**.
+        - image: screenshots/plugin-toolbar.png
+          id: fig-toolbar
+          alt: The right end of Logseq's toolbar; the Lecturer button is the second symbol from the left
+          set:
+            figure_caption: The right end of Logseq's toolbar. The Lecturer button is the second symbol from the left.
+            figure_label: fig-toolbar
+            figure_reference: the toolbar figure
+            presentation_media_size: original
+            media_border: standard
+            media_shadow: none
+
+    - slide: Setup reviews before it writes
+      id: setup-review
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: medium }
+      children:
+        - group: What Setup does
+          children:
+            - text: Setup names the status of the open graph.
+            - text: "**Review and install** lists the changes. Nothing is written yet."
+            - text: "**Install now** writes the types and their fields."
+        - image: screenshots/plugin-setup-review.png
+          id: fig-setup-review
+          alt: The Setup tab of the Lecturer panel with the list of changes and the button Install now
+          set:
+            figure_caption: Setup after Review and install. Click the picture to enlarge it.
+            figure_label: fig-setup-review
+            figure_reference: the review figure
+            presentation_media_size: fill
+            lightbox: true
+            media_shadow: standard
+
+    - slide: The installation shows its progress
+      id: setup-progress
+      set: { slide_layout: columns, layout_gap: medium }
+      children:
+        - group: During the installation
+          children:
+            - image: screenshots/plugin-setup-progress.png
+              alt: The Setup tab with a progress bar and the name of the current step
+              set: { presentation_media_size: fit, lightbox: true, media_border: standard }
+            - text: In a new graph the installation takes several minutes. Keep Logseq open until the bar is full.
+        - group: Afterwards
+          children:
+            - image: screenshots/plugin-setup-installed.png
+              alt: The Setup tab with the status Up to date
+              set: { presentation_media_size: fit, lightbox: true, media_border: standard }
+            - text: Setup reads **Up to date**. After an update of the plugin it offers **Review and update** in the same way.
+
+    - slide: Connect the app
+      id: setup-connect
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: medium }
+      children:
+        - group: Four steps
+          children:
+            - text: "**1** Open a DB graph in Logseq."
+            - text: "**2** Enable Logseq's HTTP API server and create a token."
+            - text: "**3** Enter both under **File › Settings… › Connection**."
+            - text: "**4** Choose **Logseq › Refresh** (F5)."
+        - image: screenshots/app-settings-connection.png
+          id: fig-connection
+          alt: The Settings window of the app with the page Connection, the server address and the hidden token
+          set:
+            figure_caption: Settings, page Connection. The token stays hidden until you check Show.
+            figure_label: fig-connection
+            figure_reference: the connection figure
+            presentation_media_size: fill
+            lightbox: true
+
+    - slide: The app explains the connection itself
+      id: setup-help
+      set: { slide_layout: split-x, layout_ratio: one-two, layout_gap: large }
+      children:
+        - group: Where to find it
+          children:
+            - text: "**Help › Set up the Logseq HTTP API…** shows the four steps."
+            - text: While the app is not connected, the Lecture list offers **How to connect…**.
+            - text: "The header then reads **Logseq: connected**."
+        - image: screenshots/app-http-api-help.png
+          alt: The help window of the app with the four numbered steps of the connection
+          set: { presentation_media_size: fixed, presentation_media_width: 22em, media_shadow: standard, media_border: none }
+
+    - slide: The first Presentation
+      id: setup-first
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: medium }
+      children:
+        - group: In the app
+          children:
+            - text: "**1** Check a Lecture in the list."
+            - text: "**2** Choose the **Output folder** and the **Outputs**."
+            - text: "**3** Click **Generate** (Ctrl+Enter)."
+            - text: "**4** Open it with **Preview** (Ctrl+P)."
+        - image: screenshots/app-publish.png
+          id: fig-publish
+          alt: The Publish tab of the app with the list of Lectures, the outputs, the output folder and the button Generate
+          set:
+            figure_caption: The Publish tab with the tour selected.
+            figure_label: fig-publish
+            figure_reference: the Publish figure
+            presentation_media_size: fill
+            lightbox: true

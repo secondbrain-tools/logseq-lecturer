@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "inputFingerprint": "0a9f8604962fa2d16220da65cee62c80a9961f89d30fef2510c8d73e9abede77",
+  "fixture": {
+    "path": "tests/fixtures/logseq2/sources/222f2a68bb4edfcb91720013f08be9813c75a80aa4372b6fb0d206dc583fed85/native.json",
+    "sha256": "222f2a68bb4edfcb91720013f08be9813c75a80aa4372b6fb0d206dc583fed85"
+  }
+}

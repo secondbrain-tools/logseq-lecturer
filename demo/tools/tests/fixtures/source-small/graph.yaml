@@ -1,0 +1,6 @@
+# Smallest complete Demo graph source for the tests of source.mjs.
+name: Source Fixture
+namespace: 0b0f0d6e-52a5-4c8e-9a43-2f1c5a3f7d10
+pages:
+  - profile.yaml
+  - tour.yaml

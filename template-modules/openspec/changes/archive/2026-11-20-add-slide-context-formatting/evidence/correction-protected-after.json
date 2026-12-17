@@ -1,0 +1,5 @@
+{
+  "changed": [],
+  "comparedFiles": 15,
+  "conclusion": "Protected spec/model/ADR/catalog/producer projection paths unchanged by the correction."
+}

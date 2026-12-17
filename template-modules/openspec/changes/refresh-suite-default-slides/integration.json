@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "change": "refresh-suite-default-slides",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "0e5b3beadf437aa93812be1c423f9ba204976ab39b6f06256cb2c787b9986064"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "9f27daafb769c77f6a8b8f9e0fbc970662c30304ffdc7da086e1cd5fe069b5f5"
+    },
+    {
+      "path": "design.md",
+      "sha256": "079212d5e12f9132214d26a8aae85f636f45714e87decff1a79271e2059ec6d7"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "14fa892b9377dfd14755085f865b84bc72e3c2606d59c4631f99303b5370b8bc"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "58bdf4ed1c90c05dcb41fbbe222968806a089f43d8011de0572f7830307ea083"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "2834f24c18ded8f22a0815c8942106c6fd1dc328b53a04eda4058b9a0e065f55"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "1485af6584955a21aeb2e043bc8756d0188ecc97b4423a3de938162d4cb99af0"
+    },
+    {
+      "path": "specs/neutral-default-theme/spec.md",
+      "sha256": "cfcb7aa190bbe76383e61598b06cbc0233dac2fc944221282886bf5c70dfde59"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "8c22238c88f13b7f2e387d60abd3463ae55ae2cfaeb8de517592737fc9c6ef93"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "34979690132fd95849afae8a55542634044db8cfe7d20800c03b706e4881ab48"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/neutral-default-theme/spec.md",
+        "target": "openspec/specs/neutral-default-theme/spec.md",
+        "sha256": "70a0a48f610649d06fc96da182a089b21f7282194a461a94b33926b150827475"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The change has no separate protected companion publication in the approved mapping.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "The proposal and Apply handoff require checking the maintainer's own Themes with the generated Presentation. Completion of that external-catalog check has not been confirmed.",
+    "files": [],
+    "references": []
+  }
+}

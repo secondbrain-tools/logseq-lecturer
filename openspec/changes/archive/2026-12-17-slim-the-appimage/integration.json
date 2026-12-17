@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "change": "slim-the-appimage",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "e52c11230be94e82f376979cfec3ebe2f67bb4f9668890f83e8bbecbb6e59535"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "bcf931aae730ceb2694bc7ce48094b3e857b8a2768c5f29eaeb4f84896fa32a7"
+    },
+    {
+      "path": "design.md",
+      "sha256": "c0b9bc0058cfc0f4a0735ccd98951d6df5d926bd935c95fd6369e6bbb12821ec"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "f2a482ff9853288c1c77dfb5e2bbb16a1d2cbd84b3c3f95c40f2cd5d3a1b3642"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "a3c382227368a9a0f6246d721ef868b11b5be0cbbe90b1309b90591e73bfd111"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "5ac20100ced3fcbf5fe7391b21296e2e187ebe0cca14dc0604bf54f16d6bc2f5"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "a7dd2fa8557a41e0d1e12e793f0f61ad2788a7b30534ac0ec55dbd6a4ee7f4f9"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "d29d68d1e168e4e4c462ee2ea8be6ef76fc88192cdc3f3d3d8f4752aff7ddbbf"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "14adfe79f080b6727510911804f4fb9fdc1528a5dc52f1561dc57d33546c5cce"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "ce5324a810d91447179002520abfe5475ea1f52cfcc3220b39a2894980f664f3"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/suite-distribution/spec.md",
+        "target": "openspec/specs/suite-distribution/spec.md",
+        "sha256": "3dfc57bc6b799b5c86a7600b710b02f6ac8591579354618732ec2ccd735f9ae7"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The change has no separate protected companion publication in the approved mapping.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the mapped consumers, links, symbols and supporting sections against the current baseline.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "9872b274d1f41ab3ac9d208dcb15edc6cf830c78e275790d174f655f64d4a132"
+      },
+      {
+        "path": "user-doc/releases.md",
+        "sha256": "1b494badab87c17a52f4e0012321f2210db4a5a2e03c2910d675480487a9efe1"
+      }
+    ],
+    "references": []
+  }
+}

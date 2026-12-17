@@ -1,0 +1,3161 @@
+{
+  "task": "M0-02",
+  "capturedAt": "2026-11-04T20:40:54.803Z",
+  "inputFingerprint": "0a9f8604962fa2d16220da65cee62c80a9961f89d30fef2510c8d73e9abede77",
+  "hostAsset": {
+    "repository": "logseq/logseq",
+    "tag": "2.0.2",
+    "sourceCommit": "533ac4382a7b69baa98de3a973bff90305b212dc",
+    "publishedAt": "2026-10-07T14:18:57Z",
+    "checkedOn": "2026-11-04",
+    "channel": "latest non-prerelease DB desktop release",
+    "releaseUrl": "https://github.com/logseq/logseq/releases/tag/2.0.2",
+    "asset": "Logseq-linux-x86_64-2.0.2.AppImage",
+    "url": "https://github.com/logseq/logseq/releases/download/2.0.2/Logseq-linux-x86_64-2.0.2.AppImage",
+    "sha256": "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"
+  },
+  "harnessHashes": {
+    "package.json": "31dea69b55f4b2de46cf4c2af5609d39ea4ee2cda9891c8ca0c7c3617422498b",
+    "package-lock.json": "db1a1a73bf53a1ad6726b7a000e9fb45f7b451e745685687b6fffbc801c2f90e",
+    "runtime.mjs": "4cf5ef215db8f3d1c61b92582eca9b10beae5279ba998a4061335c8113897e91",
+    "host.mjs": "ecf9de354d5bbf33fc204197e3ccb1fd018ad5a5958fa0cb782e8c26b5ab2616",
+    "cli.mjs": "75582084e186cce83287300aa203dd22b7d29056c044c37c15e05455a5809b08",
+    "logseq-release.json": "b7c96d8b3d813b14de90d8167ba387e958b959180f86bd75822275bd85946294",
+    "input-baseline.json": "5736c3eee8a15e38252fbfbf2485f85768f81f4c8a629d2afc602711b8bffe91",
+    "seed.mjs": "fc2368a5099a0081b678ce7424445dc632625e125d2d6f8f03116004dceface7",
+    "assets.mjs": "e46b4c2f2b0ba6549bc215ab676385051913bfb4ce8a36c62549cabcf893b3c1",
+    "probe.mjs": "c8bdac678b225ee69d5a659f368bb69fb9bb9ab536815a592feb4725d93dd5d7",
+    "native-schema.mjs": "f75c4849aa8ccb18039e9c97b0b7f42f07468aa7d8ff888ce9750e75ed2b4980",
+    "fixture-graph.mjs": "e9ba9d13bae5581ea69367153d776e41f8b76df97d61688535c64c9e0d8b4f40",
+    "native-media.mjs": "a34d07076e26c2d7bc7774732b539c335204cf1a103f5445bcfa7c3375cf86b3",
+    "fixtures.mjs": "8a2548cb1d2ed5f54b061af3928c36b88bab7eb896c7f8fc897554b53cea1609",
+    "native-negative.mjs": "c3dd3eeae3cab84ba4ebf37efe0cf466664432d5fb063f1897a65827342ac782",
+    "authoring-proof.mjs": "68cf568270ccdcc2eeba74b495db39ab5157df6ae1f2acfb709e4de054f22cc9",
+    "source-proof.mjs": "9d92e399e42342cbed39fd646dd2f7962745c208ed02468c6f9d04075027c5c0",
+    "scope-proof.mjs": "8b333c36452c4d38612bf1e313d1ddca780ea461416dd719da5ae4384aebaf57",
+    "playwright.config.mjs": "616752cab1698919816003dec59fe4cfb0a7d09cb75a42eef0997039689a1276",
+    "specs/native.spec.mjs": "37e442cfc51bf794a3bfc9adc28d06b40367a6477c9717900de2c66379cf58ca"
+  },
+  "profileRoot": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107",
+  "status": "DONE",
+  "host": {
+    "version": "2.0.2",
+    "electron": "42.3.0",
+    "chrome": "148.0.7778.180",
+    "userData": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/electron",
+    "home": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/home"
+  },
+  "extensionBuild": {
+    "version": "0.8.1",
+    "entry": "dist/index.js",
+    "fingerprint": "c78b80f5217e2be0"
+  },
+  "identities": {
+    "graph": "logseq_db_Publisher Migration Test",
+    "pageUuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+    "blockUuid": "6aeb9844-aeef-4478-88b4-cc46340a3fc6",
+    "publicationTagUuid": "48d6a98c-9256-5d1f-b19c-ba8054d7ed02"
+  },
+  "capabilities": {
+    "properties": {
+      "outputs": {
+        "spec": {
+          "key": "outputs",
+          "label": "Outputs",
+          "type": "default",
+          "cardinality": "many",
+          "choices": [
+            {
+              "key": "presentation",
+              "label": "Presentation",
+              "help": "Include in presentation output.",
+              "uuid": "48782dad-6b3f-5b8e-9228-c57aa95a8b6c"
+            },
+            {
+              "key": "document",
+              "label": "Document",
+              "help": "Include in paginated document output.",
+              "uuid": "765309c1-d6b7-5d88-8cd2-e99d67889aaa"
+            },
+            {
+              "key": "none",
+              "label": "No outputs",
+              "help": "Explicitly disables all outputs. Choose this value alone. An unset field uses export defaults.",
+              "uuid": "54ce769b-8472-5c55-94c7-7abd8b15e274"
+            }
+          ],
+          "export": {
+            "path": "publication.outputs",
+            "target": "shared",
+            "legacy": [
+              "publish"
+            ]
+          },
+          "ui": {
+            "hideWhenEmpty": true,
+            "group": "Publication",
+            "order": 10,
+            "inline": true,
+            "glyph": "outputs",
+            "help": "Select targets, or No outputs alone. Clearing every choice removes the local override and uses export defaults."
+          },
+          "exclusiveChoices": [
+            "none"
+          ],
+          "authoring": {
+            "status": "pending-implementation",
+            "targets": [
+              "presentation",
+              "document"
+            ],
+            "activation": {
+              "always": true
+            },
+            "contentKinds": [],
+            "defaultScopes": [],
+            "defaults": {
+              "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+              "native": null,
+              "effective": {
+                "kind": "value",
+                "value": [
+                  "presentation",
+                  "document"
+                ]
+              }
+            },
+            "presence": {
+              "empty": "missing-on-native-host",
+              "inherit": false,
+              "exclusiveChoices": [
+                "none"
+              ]
+            },
+            "assignment": {
+              "kind": "typed-field",
+              "path": "publication.outputs"
+            },
+            "units": "not-applicable"
+          },
+          "apiKey": "logseq_lecturer_outputs"
+        },
+        "property": {
+          "properties": {
+            "tags": [
+              3
+            ],
+            ":logseq.property/hide?": false,
+            ":logseq.property/type": "default"
+          },
+          "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+          "updatedAt": 1793824850597,
+          "index": true,
+          "createdAt": 1793824850597,
+          ":logseq.property/hide?": false,
+          ":logseq.property/type": "default",
+          "tags": [
+            3
+          ],
+          "id": 197,
+          "rawTitle": "logseq_lecturer_outputs",
+          "name": "logseq_lecturer_outputs",
+          "uuid": "00000002-1590-9940-8600-000000000000",
+          "fullTitle": "logseq_lecturer_outputs",
+          "content": "logseq_lecturer_outputs",
+          "order": "a0",
+          "title": "logseq_lecturer_outputs",
+          "type": "default",
+          "cardinality": ":db.cardinality/many",
+          "collapsed?": false,
+          "valueType": ":db.type/ref",
+          "refs": [
+            {
+              "ident": ":logseq.class/Property",
+              "tags": [
+                ":logseq.class/Tag"
+              ],
+              "id": 3,
+              "rawTitle": "Property",
+              "name": "property",
+              "uuid": "00000002-1038-7670-4800-000000000000",
+              "fullTitle": "Property",
+              "content": "Property",
+              "title": "Property",
+              ":logseq.property.class/extends": [
+                {
+                  "ident": ":logseq.class/Root"
+                }
+              ]
+            },
+            {
+              "ident": "tags",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 23,
+              "rawTitle": "Tags",
+              "name": "tags",
+              "uuid": "00000002-1814-9483-4000-000000000000",
+              "fullTitle": "Tags",
+              "content": "Tags",
+              "title": "Tags"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "properties": {},
+            "parentId": 197,
+            "pageId": 197,
+            "updatedAt": 1793824850844,
+            "createdAt": 1793824850844,
+            "parent": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            },
+            "tags": [],
+            "id": 198,
+            "rawTitle": "Presentation",
+            "uuid": "48782dad-6b3f-5b8e-9228-c57aa95a8b6c",
+            "fullTitle": "Presentation",
+            "pageName": "logseq_lecturer_outputs",
+            "content": "Presentation",
+            "order": "a0",
+            "title": "Presentation",
+            "parentUuid": "00000002-1590-9940-8600-000000000000",
+            "page": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            },
+            "collapsed?": false,
+            "pageUuid": "00000002-1590-9940-8600-000000000000"
+          },
+          {
+            "properties": {},
+            "parentId": 197,
+            "pageId": 197,
+            "updatedAt": 1793824851089,
+            "createdAt": 1793824851089,
+            "parent": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            },
+            "tags": [],
+            "id": 199,
+            "rawTitle": "Document",
+            "uuid": "765309c1-d6b7-5d88-8cd2-e99d67889aaa",
+            "fullTitle": "Document",
+            "pageName": "logseq_lecturer_outputs",
+            "content": "Document",
+            "order": "a0",
+            "title": "Document",
+            "parentUuid": "00000002-1590-9940-8600-000000000000",
+            "page": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            },
+            "collapsed?": false,
+            "pageUuid": "00000002-1590-9940-8600-000000000000"
+          },
+          {
+            "properties": {},
+            "parentId": 197,
+            "pageId": 197,
+            "updatedAt": 1793824851305,
+            "createdAt": 1793824851305,
+            "parent": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            },
+            "tags": [],
+            "id": 200,
+            "rawTitle": "No outputs",
+            "uuid": "54ce769b-8472-5c55-94c7-7abd8b15e274",
+            "fullTitle": "No outputs",
+            "pageName": "logseq_lecturer_outputs",
+            "content": "No outputs",
+            "order": "a0",
+            "title": "No outputs",
+            "parentUuid": "00000002-1590-9940-8600-000000000000",
+            "page": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            },
+            "collapsed?": false,
+            "pageUuid": "00000002-1590-9940-8600-000000000000"
+          }
+        ]
+      },
+      "visibility": {
+        "spec": {
+          "key": "visibility",
+          "label": "Visibility",
+          "type": "default",
+          "cardinality": "one",
+          "choices": [
+            {
+              "key": "show",
+              "label": "Show",
+              "help": "Show \u2014 Show = both outputs; Presentation = presentation only; Document = document only; Hidden = neither. Export exclusion never hides content while authoring.",
+              "uuid": "1ac8caac-870f-5ede-8fec-172d55dae1ea"
+            },
+            {
+              "key": "presentation",
+              "label": "Presentation",
+              "help": "Presentation \u2014 Show = both outputs; Presentation = presentation only; Document = document only; Hidden = neither. Export exclusion never hides content while authoring.",
+              "uuid": "8c371c08-378a-54d6-9f11-cda79e96d9f1"
+            },
+            {
+              "key": "document",
+              "label": "Document",
+              "help": "Document \u2014 Show = both outputs; Presentation = presentation only; Document = document only; Hidden = neither. Export exclusion never hides content while authoring.",
+              "uuid": "b36ed480-0849-5838-99af-ec3a430f7ef8"
+            },
+            {
+              "key": "hidden",
+              "label": "Hidden",
+              "help": "Hidden \u2014 Show = both outputs; Presentation = presentation only; Document = document only; Hidden = neither. Export exclusion never hides content while authoring.",
+              "uuid": "428d9104-6e26-5920-8128-b8dc9e57a050"
+            }
+          ],
+          "export": {
+            "path": "visibility",
+            "target": "shared",
+            "legacy": [
+              "p.hidden",
+              "d.hidden",
+              "b.hidden"
+            ]
+          },
+          "ui": {
+            "hideWhenEmpty": true,
+            "group": "General",
+            "emptyLabel": "Use parent setting",
+            "help": "Show = both outputs; Presentation = presentation only; Document = document only; Hidden = neither. Export exclusion never hides content while authoring.",
+            "order": 90,
+            "inline": false,
+            "glyph": "eye"
+          },
+          "authoring": {
+            "status": "pending-implementation",
+            "targets": [
+              "presentation",
+              "document"
+            ],
+            "activation": {
+              "always": true
+            },
+            "contentKinds": [],
+            "defaultScopes": [],
+            "defaults": {
+              "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+              "native": null,
+              "effective": {
+                "kind": "value",
+                "value": "show"
+              }
+            },
+            "presence": {
+              "empty": "missing-on-native-host",
+              "inherit": false,
+              "exclusiveChoices": []
+            },
+            "assignment": {
+              "kind": "typed-field",
+              "path": "visibility"
+            },
+            "units": "not-applicable"
+          },
+          "apiKey": "logseq_lecturer_visibility"
+        },
+        "property": {
+          "properties": {
+            "tags": [
+              3
+            ],
+            ":logseq.property/hide?": false,
+            ":logseq.property/type": "default"
+          },
+          "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_visibility",
+          "updatedAt": 1793824851553,
+          "index": true,
+          "createdAt": 1793824851553,
+          ":logseq.property/hide?": false,
+          ":logseq.property/type": "default",
+          "tags": [
+            3
+          ],
+          "id": 201,
+          "rawTitle": "logseq_lecturer_visibility",
+          "name": "logseq_lecturer_visibility",
+          "uuid": "00000002-2089-9221-0000-000000000000",
+          "fullTitle": "logseq_lecturer_visibility",
+          "content": "logseq_lecturer_visibility",
+          "order": "a1",
+          "title": "logseq_lecturer_visibility",
+          "type": "default",
+          "cardinality": ":db.cardinality/one",
+          "collapsed?": false,
+          "valueType": ":db.type/ref",
+          "refs": [
+            {
+              "ident": ":logseq.class/Property",
+              "tags": [
+                ":logseq.class/Tag"
+              ],
+              "id": 3,
+              "rawTitle": "Property",
+              "name": "property",
+              "uuid": "00000002-1038-7670-4800-000000000000",
+              "fullTitle": "Property",
+              "content": "Property",
+              "title": "Property",
+              ":logseq.property.class/extends": [
+                {
+                  "ident": ":logseq.class/Root"
+                }
+              ]
+            },
+            {
+              "ident": "tags",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 23,
+              "rawTitle": "Tags",
+              "name": "tags",
+              "uuid": "00000002-1814-9483-4000-000000000000",
+              "fullTitle": "Tags",
+              "content": "Tags",
+              "title": "Tags"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "properties": {},
+            "parentId": 201,
+            "pageId": 201,
+            "updatedAt": 1793824851738,
+            "createdAt": 1793824851738,
+            "parent": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_visibility",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 201,
+              "rawTitle": "logseq_lecturer_visibility",
+              "name": "logseq_lecturer_visibility",
+              "uuid": "00000002-2089-9221-0000-000000000000",
+              "fullTitle": "logseq_lecturer_visibility",
+              "content": "logseq_lecturer_visibility",
+              "title": "logseq_lecturer_visibility"
+            },
+            "tags": [],
+            "id": 202,
+            "rawTitle": "Show",
+            "uuid": "1ac8caac-870f-5ede-8fec-172d55dae1ea",
+            "fullTitle": "Show",
+            "pageName": "logseq_lecturer_visibility",
+            "content": "Show",
+            "order": "a0",
+            "title": "Show",
+            "parentUuid": "00000002-2089-9221-0000-000000000000",
+            "page": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_visibility",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 201,
+              "rawTitle": "logseq_lecturer_visibility",
+              "name": "logseq_lecturer_visibility",
+              "uuid": "00000002-2089-9221-0000-000000000000",
+              "fullTitle": "logseq_lecturer_visibility",
+              "content": "logseq_lecturer_visibility",
+              "title": "logseq_lecturer_visibility"
+            },
+            "collapsed?": false,
+            "pageUuid": "00000002-2089-9221-0000-000000000000"
+          },
+          {
+            "properties": {},
+            "parentId": 201,
+            "pageId": 201,
+            "updatedAt": 1793824851948,
+            "createdAt": 1793824851948,
+            "parent": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_visibility",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 201,
+              "rawTitle": "logseq_lecturer_visibility",
+              "name": "logseq_lecturer_visibility",
+              "uuid": "00000002-2089-9221-0000-000000000000",
+              "fullTitle": "logseq_lecturer_visibility",
+              "content": "logseq_lecturer_visibility",
+              "title": "logseq_lecturer_visibility"
+            },
+            "tags": [],
+            "id": 203,
+            "rawTitle": "Presentation",
+            "uuid": "8c371c08-378a-54d6-9f11-cda79e96d9f1",
+            "fullTitle": "Presentation",
+            "pageName": "logseq_lecturer_visibility",
+            "content": "Presentation",
+            "order": "a0",
+            "title": "Presentation",
+            "parentUuid": "00000002-2089-9221-0000-000000000000",
+            "page": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_visibility",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 201,
+              "rawTitle": "logseq_lecturer_visibility",
+              "name": "logseq_lecturer_visibility",
+              "uuid": "00000002-2089-9221-0000-000000000000",
+              "fullTitle": "logseq_lecturer_visibility",
+              "content": "logseq_lecturer_visibility",
+              "title": "logseq_lecturer_visibility"
+            },
+            "collapsed?": false,
+            "pageUuid": "00000002-2089-9221-0000-000000000000"
+          },
+          {
+            "properties": {},
+            "parentId": 201,
+            "pageId": 201,
+            "updatedAt": 1793824852144,
+            "createdAt": 1793824852144,
+            "parent": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_visibility",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 201,
+              "rawTitle": "logseq_lecturer_visibility",
+              "name": "logseq_lecturer_visibility",
+              "uuid": "00000002-2089-9221-0000-000000000000",
+              "fullTitle": "logseq_lecturer_visibility",
+              "content": "logseq_lecturer_visibility",
+              "title": "logseq_lecturer_visibility"
+            },
+            "tags": [],
+            "id": 204,
+            "rawTitle": "Document",
+            "uuid": "b36ed480-0849-5838-99af-ec3a430f7ef8",
+            "fullTitle": "Document",
+            "pageName": "logseq_lecturer_visibility",
+            "content": "Document",
+            "order": "a0",
+            "title": "Document",
+            "parentUuid": "00000002-2089-9221-0000-000000000000",
+            "page": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_visibility",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 201,
+              "rawTitle": "logseq_lecturer_visibility",
+              "name": "logseq_lecturer_visibility",
+              "uuid": "00000002-2089-9221-0000-000000000000",
+              "fullTitle": "logseq_lecturer_visibility",
+              "content": "logseq_lecturer_visibility",
+              "title": "logseq_lecturer_visibility"
+            },
+            "collapsed?": false,
+            "pageUuid": "00000002-2089-9221-0000-000000000000"
+          },
+          {
+            "properties": {},
+            "parentId": 201,
+            "pageId": 201,
+            "updatedAt": 1793824852347,
+            "createdAt": 1793824852347,
+            "parent": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_visibility",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 201,
+              "rawTitle": "logseq_lecturer_visibility",
+              "name": "logseq_lecturer_visibility",
+              "uuid": "00000002-2089-9221-0000-000000000000",
+              "fullTitle": "logseq_lecturer_visibility",
+              "content": "logseq_lecturer_visibility",
+              "title": "logseq_lecturer_visibility"
+            },
+            "tags": [],
+            "id": 205,
+            "rawTitle": "Hidden",
+            "uuid": "428d9104-6e26-5920-8128-b8dc9e57a050",
+            "fullTitle": "Hidden",
+            "pageName": "logseq_lecturer_visibility",
+            "content": "Hidden",
+            "order": "a0",
+            "title": "Hidden",
+            "parentUuid": "00000002-2089-9221-0000-000000000000",
+            "page": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_visibility",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 201,
+              "rawTitle": "logseq_lecturer_visibility",
+              "name": "logseq_lecturer_visibility",
+              "uuid": "00000002-2089-9221-0000-000000000000",
+              "fullTitle": "logseq_lecturer_visibility",
+              "content": "logseq_lecturer_visibility",
+              "title": "logseq_lecturer_visibility"
+            },
+            "collapsed?": false,
+            "pageUuid": "00000002-2089-9221-0000-000000000000"
+          }
+        ]
+      },
+      "reveal_step": {
+        "spec": {
+          "key": "reveal_step",
+          "label": "Reveal step",
+          "type": "number",
+          "cardinality": "one",
+          "integer": true,
+          "min": 0,
+          "ui": {
+            "hideWhenEmpty": true,
+            "group": "Animation",
+            "showWhen": {
+              "any": [
+                {
+                  "property": "reveal_effect",
+                  "equals": "fade-in"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "fade-up"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "zoom-in"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "fade-in-then-out"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "fade-out"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "fade-down"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "fade-left"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "fade-right"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "fade-in-then-semi-out"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "grow"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "shrink"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "strike"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "highlight-red"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "highlight-green"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "highlight-blue"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "highlight-current-red"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "highlight-current-green"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "highlight-current-blue"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "semi-fade-out"
+                },
+                {
+                  "property": "reveal_effect",
+                  "equals": "custom"
+                }
+              ]
+            },
+            "order": 31,
+            "inline": true,
+            "glyph": "step",
+            "help": "Zero-based presentation fragment index. Blocks with the same index reveal together; an unset index follows the normal sequence."
+          },
+          "export": {
+            "path": "reveal.step",
+            "target": "presentation",
+            "legacy": [
+              "p.fragment-index",
+              "p.fragment-order",
+              "p.fragmentOrder"
+            ]
+          },
+          "authoring": {
+            "status": "pending-implementation",
+            "targets": [
+              "presentation"
+            ],
+            "activation": {
+              "property": "reveal_effect",
+              "notOneOf": [
+                "immediate"
+              ]
+            },
+            "contentKinds": [],
+            "defaultScopes": [],
+            "defaults": {
+              "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+              "native": null,
+              "effective": {
+                "kind": "unset"
+              }
+            },
+            "presence": {
+              "empty": "missing-on-native-host",
+              "inherit": false,
+              "exclusiveChoices": []
+            },
+            "assignment": {
+              "kind": "typed-field",
+              "path": "reveal.step"
+            },
+            "units": "number"
+          },
+          "apiKey": "logseq_lecturer_reveal_step"
+        },
+        "property": {
+          "properties": {
+            "tags": [
+              3
+            ],
+            ":logseq.property/hide?": false,
+            ":logseq.property/type": "number"
+          },
+          "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_reveal_step",
+          "updatedAt": 1793824852569,
+          "index": true,
+          "createdAt": 1793824852569,
+          ":logseq.property/hide?": false,
+          ":logseq.property/type": "number",
+          "tags": [
+            3
+          ],
+          "id": 206,
+          "rawTitle": "logseq_lecturer_reveal_step",
+          "name": "logseq_lecturer_reveal_step",
+          "uuid": "00000002-9341-9139-9000-000000000000",
+          "fullTitle": "logseq_lecturer_reveal_step",
+          "content": "logseq_lecturer_reveal_step",
+          "order": "a2",
+          "title": "logseq_lecturer_reveal_step",
+          "type": "number",
+          "cardinality": ":db.cardinality/one",
+          "collapsed?": false,
+          "valueType": ":db.type/ref",
+          "refs": [
+            {
+              "ident": ":logseq.class/Property",
+              "tags": [
+                ":logseq.class/Tag"
+              ],
+              "id": 3,
+              "rawTitle": "Property",
+              "name": "property",
+              "uuid": "00000002-1038-7670-4800-000000000000",
+              "fullTitle": "Property",
+              "content": "Property",
+              "title": "Property",
+              ":logseq.property.class/extends": [
+                {
+                  "ident": ":logseq.class/Root"
+                }
+              ]
+            },
+            {
+              "ident": "tags",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 23,
+              "rawTitle": "Tags",
+              "name": "tags",
+              "uuid": "00000002-1814-9483-4000-000000000000",
+              "fullTitle": "Tags",
+              "content": "Tags",
+              "title": "Tags"
+            }
+          ]
+        },
+        "choices": []
+      },
+      "page_break": {
+        "spec": {
+          "key": "page_break",
+          "label": "Page break before",
+          "type": "checkbox",
+          "cardinality": "one",
+          "export": {
+            "path": "document.pageBreak",
+            "target": "document",
+            "legacy": [
+              "d.pagebreak"
+            ]
+          },
+          "ui": {
+            "hideWhenEmpty": true,
+            "group": "Document",
+            "advanced": true,
+            "order": 70,
+            "inline": false,
+            "glyph": "page-break",
+            "help": "Page break before. Control paginated document formatting."
+          },
+          "authoring": {
+            "status": "pending-implementation",
+            "targets": [
+              "document"
+            ],
+            "activation": {
+              "always": true
+            },
+            "contentKinds": [],
+            "defaultScopes": [],
+            "defaults": {
+              "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+              "native": null,
+              "effective": {
+                "kind": "value",
+                "value": false
+              }
+            },
+            "presence": {
+              "empty": "missing-on-native-host",
+              "inherit": false,
+              "exclusiveChoices": []
+            },
+            "assignment": {
+              "kind": "typed-field",
+              "path": "document.pageBreak"
+            },
+            "units": "not-applicable"
+          },
+          "apiKey": "logseq_lecturer_page_break"
+        },
+        "property": {
+          "properties": {
+            "tags": [
+              3
+            ],
+            ":logseq.property/hide?": false,
+            ":logseq.property/type": "checkbox"
+          },
+          "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_page_break",
+          "updatedAt": 1793824852714,
+          "index": true,
+          "createdAt": 1793824852714,
+          ":logseq.property/hide?": false,
+          ":logseq.property/type": "checkbox",
+          "tags": [
+            3
+          ],
+          "id": 207,
+          "rawTitle": "logseq_lecturer_page_break",
+          "name": "logseq_lecturer_page_break",
+          "uuid": "00000002-4220-3127-0000-000000000000",
+          "fullTitle": "logseq_lecturer_page_break",
+          "content": "logseq_lecturer_page_break",
+          "order": "a3",
+          "title": "logseq_lecturer_page_break",
+          "type": "checkbox",
+          "cardinality": ":db.cardinality/one",
+          "collapsed?": false,
+          "refs": [
+            {
+              "ident": ":logseq.class/Property",
+              "tags": [
+                ":logseq.class/Tag"
+              ],
+              "id": 3,
+              "rawTitle": "Property",
+              "name": "property",
+              "uuid": "00000002-1038-7670-4800-000000000000",
+              "fullTitle": "Property",
+              "content": "Property",
+              "title": "Property",
+              ":logseq.property.class/extends": [
+                {
+                  "ident": ":logseq.class/Root"
+                }
+              ]
+            },
+            {
+              "ident": "tags",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 23,
+              "rawTitle": "Tags",
+              "name": "tags",
+              "uuid": "00000002-1814-9483-4000-000000000000",
+              "fullTitle": "Tags",
+              "content": "Tags",
+              "title": "Tags"
+            }
+          ]
+        },
+        "choices": []
+      }
+    },
+    "referenceUuid": "6aeb9855-716e-4134-b04f-dca903199067",
+    "targetUuid": "6aeb9855-033a-48aa-afa4-7a7afe715b43",
+    "targetId": 209,
+    "blockId": 196,
+    "emptyOutputs": {
+      "error": null,
+      "raw": {
+        "properties": {
+          "tags": [
+            {
+              "ident": ":plugin.class.logseq-lecturer/llPublication",
+              "tags": [
+                ":logseq.class/Tag"
+              ],
+              "id": 194,
+              "rawTitle": "ll.Publication",
+              "name": "lp.publication",
+              "uuid": "48d6a98c-9256-5d1f-b19c-ba8054d7ed02",
+              "fullTitle": "ll.Publication",
+              "content": "ll.Publication",
+              "title": "ll.Publication",
+              ":logseq.property.class/extends": [
+                {
+                  "ident": ":logseq.class/Root"
+                }
+              ]
+            }
+          ],
+          ":plugin.property.logseq-lecturer/logseq_lecturer_page_break": false,
+          ":plugin.property.logseq-lecturer/logseq_lecturer_reveal_step": {
+            "id": 208,
+            "uuid": "6aeb9854-31e1-4673-ac3a-dcca7aee1751",
+            ":logseq.property/value": 0
+          }
+        },
+        "parentId": 195,
+        "pageId": 195,
+        "updatedAt": 1793824853024,
+        ":plugin.property.logseq-lecturer/logseq_lecturer_page_break": false,
+        "createdAt": 1793824836951,
+        "parent": {
+          "id": 195,
+          "tags": [
+            ":logseq.class/Page",
+            ":plugin.class.logseq-lecturer/llPublication"
+          ],
+          "uuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+          "title": "Publisher E2E Identity",
+          "rawTitle": "Publisher E2E Identity",
+          "name": "publisher e2e identity",
+          "content": "Publisher E2E Identity",
+          "fullTitle": "Publisher E2E Identity"
+        },
+        ":plugin.property.logseq-lecturer/logseq_lecturer_reveal_step": {
+          "id": 208,
+          "uuid": "6aeb9854-31e1-4673-ac3a-dcca7aee1751",
+          ":logseq.property/value": 0
+        },
+        "children": [],
+        "tags": [
+          {
+            "ident": ":plugin.class.logseq-lecturer/llPublication",
+            "tags": [
+              ":logseq.class/Tag"
+            ],
+            "id": 194,
+            "rawTitle": "ll.Publication",
+            "name": "lp.publication",
+            "uuid": "48d6a98c-9256-5d1f-b19c-ba8054d7ed02",
+            "fullTitle": "ll.Publication",
+            "content": "ll.Publication",
+            "title": "ll.Publication",
+            ":logseq.property.class/extends": [
+              {
+                "ident": ":logseq.class/Root"
+              }
+            ]
+          }
+        ],
+        "id": 196,
+        "rawTitle": "Publisher E2E block publication",
+        "uuid": "6aeb9844-aeef-4478-88b4-cc46340a3fc6",
+        "fullTitle": "Publisher E2E block publication",
+        "pageName": "publisher e2e identity",
+        "content": "Publisher E2E block publication",
+        "order": "a0",
+        "title": "Publisher E2E block publication",
+        "parentUuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+        "page": {
+          "id": 195,
+          "tags": [
+            ":logseq.class/Page",
+            ":plugin.class.logseq-lecturer/llPublication"
+          ],
+          "uuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+          "title": "Publisher E2E Identity",
+          "rawTitle": "Publisher E2E Identity",
+          "name": "publisher e2e identity",
+          "content": "Publisher E2E Identity",
+          "fullTitle": "Publisher E2E Identity"
+        },
+        "collapsed?": false,
+        "pageUuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+        "refs": [
+          {
+            "id": 23
+          },
+          {
+            "id": 194
+          },
+          {
+            "id": 206
+          },
+          {
+            "id": 207
+          }
+        ]
+      }
+    },
+    "revisions": {
+      "before": 1793824853273,
+      "after": 1793824853520
+    }
+  },
+  "assets": {
+    "assets": {
+      "sample.png": {
+        "storedPath": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/home/logseq/graphs/Publisher Migration Test/assets/storages/logseq-lecturer/sample.png",
+        "relative": "../assets/storages/logseq-lecturer/sample.png",
+        "url": "assets:///home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/home/logseq/graphs/Publisher%20Migration%20Test/assets/storages/logseq-lecturer/sample.png",
+        "sha256": "a3ddde277d24c767cf92bc0c94b6af6a36652e760d3096aea896f111b356aafa",
+        "bytes": 70
+      },
+      "sample.mp4": {
+        "storedPath": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/home/logseq/graphs/Publisher Migration Test/assets/storages/logseq-lecturer/sample.mp4",
+        "relative": "../assets/storages/logseq-lecturer/sample.mp4",
+        "url": "assets:///home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/home/logseq/graphs/Publisher%20Migration%20Test/assets/storages/logseq-lecturer/sample.mp4",
+        "sha256": "07c138ad004a8bf2b6abfa46601174cadbde1b348aba88a90ab110efed785ca6",
+        "bytes": 970
+      },
+      "sample.drawio": {
+        "storedPath": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/home/logseq/graphs/Publisher Migration Test/assets/storages/logseq-lecturer/sample.drawio",
+        "relative": "../assets/storages/logseq-lecturer/sample.drawio",
+        "url": "assets:///home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/home/logseq/graphs/Publisher%20Migration%20Test/assets/storages/logseq-lecturer/sample.drawio",
+        "sha256": "c90a00fc41671e11ab46e2de719f25de28d66b3110e5f5cf7045cea3d667dcf8",
+        "bytes": 291
+      }
+    },
+    "setup": "Official SDK Assets.makeSandboxStorage; no direct graph filesystem writes",
+    "acquisition": "Read-only local filesystem, rooted in the real host-reported graph path",
+    "mediaTools": {
+      "ffmpeg": "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers"
+    },
+    "limitations": [
+      "These are real host-owned byte fixtures; native Asset entity and content reference capture remains part of M0-03."
+    ]
+  },
+  "sdk": {
+    "graph": {
+      "url": "logseq_db_Publisher Migration Test",
+      "name": "logseq_db_Publisher Migration Test",
+      "path": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/home/logseq/graphs/Publisher Migration Test"
+    },
+    "page": {
+      "properties": {
+        "tags": [
+          4,
+          194
+        ],
+        ":plugin.property.logseq-lecturer/logseq_lecturer_outputs": [
+          198,
+          199
+        ]
+      },
+      "updatedAt": 1793824853656,
+      "createdAt": 1793824836772,
+      "tags": [
+        4,
+        194
+      ],
+      "id": 195,
+      "rawTitle": "Publisher E2E Identity",
+      "name": "publisher e2e identity",
+      "uuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+      "fullTitle": "Publisher E2E Identity",
+      "content": "Publisher E2E Identity",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_outputs": [
+        198,
+        199
+      ],
+      "title": "Publisher E2E Identity",
+      "collapsed?": false,
+      "refs": [
+        {
+          "ident": ":logseq.class/Page",
+          "tags": [
+            ":logseq.class/Tag"
+          ],
+          "id": 4,
+          "rawTitle": "Page",
+          "name": "page",
+          "uuid": "00000002-1484-3403-2900-000000000000",
+          "fullTitle": "Page",
+          "content": "Page",
+          "title": "Page",
+          ":logseq.property.class/extends": [
+            {
+              "ident": ":logseq.class/Root"
+            }
+          ]
+        },
+        {
+          "ident": "tags",
+          "tags": [
+            ":logseq.class/Property"
+          ],
+          "id": 23,
+          "rawTitle": "Tags",
+          "name": "tags",
+          "uuid": "00000002-1814-9483-4000-000000000000",
+          "fullTitle": "Tags",
+          "content": "Tags",
+          "title": "Tags"
+        },
+        {
+          "ident": ":plugin.class.logseq-lecturer/llPublication",
+          "tags": [
+            ":logseq.class/Tag"
+          ],
+          "id": 194,
+          "rawTitle": "ll.Publication",
+          "name": "lp.publication",
+          "uuid": "48d6a98c-9256-5d1f-b19c-ba8054d7ed02",
+          "fullTitle": "ll.Publication",
+          "content": "ll.Publication",
+          "title": "ll.Publication",
+          ":logseq.property.class/extends": [
+            {
+              "ident": ":logseq.class/Root"
+            }
+          ]
+        },
+        {
+          "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+          "tags": [
+            ":logseq.class/Property"
+          ],
+          "id": 197,
+          "rawTitle": "logseq_lecturer_outputs",
+          "name": "logseq_lecturer_outputs",
+          "uuid": "00000002-1590-9940-8600-000000000000",
+          "fullTitle": "logseq_lecturer_outputs",
+          "content": "logseq_lecturer_outputs",
+          "title": "logseq_lecturer_outputs"
+        }
+      ]
+    },
+    "block": {
+      "properties": {
+        "tags": [
+          {
+            "ident": ":plugin.class.logseq-lecturer/llPublication",
+            "tags": [
+              ":logseq.class/Tag"
+            ],
+            "id": 194,
+            "rawTitle": "ll.Publication",
+            "name": "lp.publication",
+            "uuid": "48d6a98c-9256-5d1f-b19c-ba8054d7ed02",
+            "fullTitle": "ll.Publication",
+            "content": "ll.Publication",
+            "title": "ll.Publication",
+            ":logseq.property.class/extends": [
+              {
+                "ident": ":logseq.class/Root"
+              }
+            ]
+          }
+        ],
+        ":plugin.property.logseq-lecturer/logseq_lecturer_page_break": false,
+        ":plugin.property.logseq-lecturer/logseq_lecturer_reveal_step": {
+          "id": 208,
+          "uuid": "6aeb9854-31e1-4673-ac3a-dcca7aee1751",
+          ":logseq.property/value": 0
+        }
+      },
+      "parentId": 195,
+      "pageId": 195,
+      "updatedAt": 1793824853024,
+      ":plugin.property.logseq-lecturer/logseq_lecturer_page_break": false,
+      "createdAt": 1793824836951,
+      "parent": {
+        "id": 195,
+        "tags": [
+          ":logseq.class/Page",
+          ":plugin.class.logseq-lecturer/llPublication"
+        ],
+        "uuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+        "title": "Publisher E2E Identity",
+        "rawTitle": "Publisher E2E Identity",
+        "name": "publisher e2e identity",
+        "content": "Publisher E2E Identity",
+        "fullTitle": "Publisher E2E Identity"
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_reveal_step": {
+        "id": 208,
+        "uuid": "6aeb9854-31e1-4673-ac3a-dcca7aee1751",
+        ":logseq.property/value": 0
+      },
+      "children": [],
+      "tags": [
+        {
+          "ident": ":plugin.class.logseq-lecturer/llPublication",
+          "tags": [
+            ":logseq.class/Tag"
+          ],
+          "id": 194,
+          "rawTitle": "ll.Publication",
+          "name": "lp.publication",
+          "uuid": "48d6a98c-9256-5d1f-b19c-ba8054d7ed02",
+          "fullTitle": "ll.Publication",
+          "content": "ll.Publication",
+          "title": "ll.Publication",
+          ":logseq.property.class/extends": [
+            {
+              "ident": ":logseq.class/Root"
+            }
+          ]
+        }
+      ],
+      "id": 196,
+      "rawTitle": "Publisher E2E block publication",
+      "uuid": "6aeb9844-aeef-4478-88b4-cc46340a3fc6",
+      "fullTitle": "Publisher E2E block publication",
+      "pageName": "publisher e2e identity",
+      "content": "Publisher E2E block publication",
+      "order": "a0",
+      "title": "Publisher E2E block publication",
+      "parentUuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+      "page": {
+        "id": 195,
+        "tags": [
+          ":logseq.class/Page",
+          ":plugin.class.logseq-lecturer/llPublication"
+        ],
+        "uuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+        "title": "Publisher E2E Identity",
+        "rawTitle": "Publisher E2E Identity",
+        "name": "publisher e2e identity",
+        "content": "Publisher E2E Identity",
+        "fullTitle": "Publisher E2E Identity"
+      },
+      "collapsed?": false,
+      "pageUuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 194
+        },
+        {
+          "id": 206
+        },
+        {
+          "id": 207
+        }
+      ]
+    },
+    "tree": [
+      {
+        "updatedAt": 1793824853024,
+        ":plugin.property.logseq-lecturer/logseq_lecturer_page_break": false,
+        "createdAt": 1793824836951,
+        "parent": {
+          "id": 195
+        },
+        ":plugin.property.logseq-lecturer/logseq_lecturer_reveal_step": {
+          "id": 208
+        },
+        "children": [],
+        "tags": [
+          {
+            "id": 194
+          }
+        ],
+        "id": 196,
+        "level": 1,
+        "uuid": "6aeb9844-aeef-4478-88b4-cc46340a3fc6",
+        "fullTitle": "Publisher E2E block publication",
+        "content": "Publisher E2E block publication",
+        "order": "a0",
+        "title": "Publisher E2E block publication",
+        "page": {
+          "id": 195
+        },
+        "refs": [
+          {
+            "id": 23
+          },
+          {
+            "id": 194
+          },
+          {
+            "id": 206
+          },
+          {
+            "id": 207
+          }
+        ]
+      },
+      {
+        "updatedAt": 1793824853655,
+        "createdAt": 1793824853273,
+        "parent": {
+          "id": 195
+        },
+        "children": [],
+        "id": 210,
+        "level": 1,
+        "uuid": "6aeb9855-716e-4134-b04f-dca903199067",
+        "fullTitle": "Outside reference [[6aeb9855-033a-48aa-afa4-7a7afe715b43]] and block [[6aeb9844-aeef-4478-88b4-cc46340a3fc6]]",
+        "content": "Outside reference [[6aeb9855-033a-48aa-afa4-7a7afe715b43]] and block [[6aeb9844-aeef-4478-88b4-cc46340a3fc6]]",
+        "order": "a1",
+        "title": "Outside reference [[6aeb9855-033a-48aa-afa4-7a7afe715b43]] and block [[6aeb9844-aeef-4478-88b4-cc46340a3fc6]]",
+        "page": {
+          "id": 195
+        },
+        "refs": [
+          {
+            "id": 196
+          },
+          {
+            "id": 209
+          }
+        ]
+      }
+    ]
+  },
+  "http": {
+    "connected": true,
+    "observations": {
+      "serverStart": {
+        "requested": true
+      },
+      "unauthorized": {
+        "status": 401,
+        "body": {
+          "statusCode": 401,
+          "error": "Unauthorized",
+          "message": "Cannot read properties of undefined (reading 'replace')"
+        }
+      },
+      "wrongToken": {
+        "status": 401,
+        "body": {
+          "statusCode": 401,
+          "error": "Unauthorized",
+          "message": "Access Denied!"
+        }
+      },
+      "logseq.App.getAppInfo": {
+        "status": 200,
+        "body": {
+          "version": "2.0.2",
+          "supportDb": true
+        }
+      },
+      "logseq.App.checkCurrentIsDbGraph": {
+        "status": 200,
+        "body": true
+      },
+      "logseq.App.getCurrentGraph": {
+        "status": 200,
+        "body": {
+          "url": "logseq_db_Publisher Migration Test",
+          "name": "logseq_db_Publisher Migration Test",
+          "path": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/home/logseq/graphs/Publisher Migration Test"
+        }
+      },
+      "logseq.DB.datascriptQuery": {
+        "status": 200,
+        "body": [
+          [
+            {
+              "ident": ":logseq.class/Page",
+              "tags": [
+                {
+                  "id": 2
+                }
+              ],
+              "id": 4,
+              "updated-at": 1793824835537,
+              "name": "page",
+              "uuid": "00000002-1484-3403-2900-000000000000",
+              ":logseq.property/built-in?": true,
+              "created-at": 1793824835537,
+              "content": "Page",
+              "title": "Page",
+              "full-title": "Page",
+              ":logseq.property.class/extends": [
+                {
+                  "id": 1
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "nativeGraphIdentity": {
+        "status": 200,
+        "body": [
+          [
+            {
+              "id": 12,
+              "ident": ":logseq.kv/local-graph-uuid",
+              ":kv/value": "00000000-7994-40a3-92c4-5429f1103a6a"
+            }
+          ]
+        ]
+      },
+      "logseq.Editor.getPage": {
+        "status": 200,
+        "body": {
+          "properties": {
+            "tags": [
+              4,
+              194
+            ],
+            ":plugin.property.logseq-lecturer/logseq_lecturer_outputs": [
+              198,
+              199
+            ]
+          },
+          "updatedAt": 1793824853656,
+          "createdAt": 1793824836772,
+          "tags": [
+            4,
+            194
+          ],
+          "id": 195,
+          "rawTitle": "Publisher E2E Identity",
+          "name": "publisher e2e identity",
+          "uuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+          "fullTitle": "Publisher E2E Identity",
+          "content": "Publisher E2E Identity",
+          ":plugin.property.logseq-lecturer/logseq_lecturer_outputs": [
+            198,
+            199
+          ],
+          "title": "Publisher E2E Identity",
+          "collapsed?": false,
+          "refs": [
+            {
+              "ident": ":logseq.class/Page",
+              "tags": [
+                ":logseq.class/Tag"
+              ],
+              "id": 4,
+              "rawTitle": "Page",
+              "name": "page",
+              "uuid": "00000002-1484-3403-2900-000000000000",
+              "fullTitle": "Page",
+              "content": "Page",
+              "title": "Page",
+              ":logseq.property.class/extends": [
+                {
+                  "ident": ":logseq.class/Root"
+                }
+              ]
+            },
+            {
+              "ident": "tags",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 23,
+              "rawTitle": "Tags",
+              "name": "tags",
+              "uuid": "00000002-1814-9483-4000-000000000000",
+              "fullTitle": "Tags",
+              "content": "Tags",
+              "title": "Tags"
+            },
+            {
+              "ident": ":plugin.class.logseq-lecturer/llPublication",
+              "tags": [
+                ":logseq.class/Tag"
+              ],
+              "id": 194,
+              "rawTitle": "ll.Publication",
+              "name": "lp.publication",
+              "uuid": "48d6a98c-9256-5d1f-b19c-ba8054d7ed02",
+              "fullTitle": "ll.Publication",
+              "content": "ll.Publication",
+              "title": "ll.Publication",
+              ":logseq.property.class/extends": [
+                {
+                  "ident": ":logseq.class/Root"
+                }
+              ]
+            },
+            {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            }
+          ]
+        }
+      },
+      "logseq.Editor.getBlock": {
+        "status": 200,
+        "body": {
+          "properties": {
+            "tags": [
+              {
+                "ident": ":plugin.class.logseq-lecturer/llPublication",
+                "tags": [
+                  ":logseq.class/Tag"
+                ],
+                "id": 194,
+                "rawTitle": "ll.Publication",
+                "name": "lp.publication",
+                "uuid": "48d6a98c-9256-5d1f-b19c-ba8054d7ed02",
+                "fullTitle": "ll.Publication",
+                "content": "ll.Publication",
+                "title": "ll.Publication",
+                ":logseq.property.class/extends": [
+                  {
+                    "ident": ":logseq.class/Root"
+                  }
+                ]
+              }
+            ],
+            ":plugin.property.logseq-lecturer/logseq_lecturer_page_break": false,
+            ":plugin.property.logseq-lecturer/logseq_lecturer_reveal_step": {
+              "id": 208,
+              "uuid": "6aeb9854-31e1-4673-ac3a-dcca7aee1751",
+              ":logseq.property/value": 0
+            }
+          },
+          "parentId": 195,
+          "pageId": 195,
+          "updatedAt": 1793824853024,
+          ":plugin.property.logseq-lecturer/logseq_lecturer_page_break": false,
+          "createdAt": 1793824836951,
+          "parent": {
+            "id": 195,
+            "tags": [
+              ":logseq.class/Page",
+              ":plugin.class.logseq-lecturer/llPublication"
+            ],
+            "uuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+            "title": "Publisher E2E Identity",
+            "rawTitle": "Publisher E2E Identity",
+            "name": "publisher e2e identity",
+            "content": "Publisher E2E Identity",
+            "fullTitle": "Publisher E2E Identity"
+          },
+          ":plugin.property.logseq-lecturer/logseq_lecturer_reveal_step": {
+            "id": 208,
+            "uuid": "6aeb9854-31e1-4673-ac3a-dcca7aee1751",
+            ":logseq.property/value": 0
+          },
+          "children": [],
+          "tags": [
+            {
+              "ident": ":plugin.class.logseq-lecturer/llPublication",
+              "tags": [
+                ":logseq.class/Tag"
+              ],
+              "id": 194,
+              "rawTitle": "ll.Publication",
+              "name": "lp.publication",
+              "uuid": "48d6a98c-9256-5d1f-b19c-ba8054d7ed02",
+              "fullTitle": "ll.Publication",
+              "content": "ll.Publication",
+              "title": "ll.Publication",
+              ":logseq.property.class/extends": [
+                {
+                  "ident": ":logseq.class/Root"
+                }
+              ]
+            }
+          ],
+          "id": 196,
+          "rawTitle": "Publisher E2E block publication",
+          "uuid": "6aeb9844-aeef-4478-88b4-cc46340a3fc6",
+          "fullTitle": "Publisher E2E block publication",
+          "pageName": "publisher e2e identity",
+          "content": "Publisher E2E block publication",
+          "order": "a0",
+          "title": "Publisher E2E block publication",
+          "parentUuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+          "page": {
+            "id": 195,
+            "tags": [
+              ":logseq.class/Page",
+              ":plugin.class.logseq-lecturer/llPublication"
+            ],
+            "uuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+            "title": "Publisher E2E Identity",
+            "rawTitle": "Publisher E2E Identity",
+            "name": "publisher e2e identity",
+            "content": "Publisher E2E Identity",
+            "fullTitle": "Publisher E2E Identity"
+          },
+          "collapsed?": false,
+          "pageUuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+          "refs": [
+            {
+              "id": 23
+            },
+            {
+              "id": 194
+            },
+            {
+              "id": 206
+            },
+            {
+              "id": 207
+            }
+          ]
+        }
+      },
+      "logseq.Editor.getPageBlocksTree": {
+        "status": 200,
+        "body": [
+          {
+            "updatedAt": 1793824853024,
+            ":plugin.property.logseq-lecturer/logseq_lecturer_page_break": false,
+            "createdAt": 1793824836951,
+            "parent": {
+              "id": 195
+            },
+            ":plugin.property.logseq-lecturer/logseq_lecturer_reveal_step": {
+              "id": 208
+            },
+            "children": [],
+            "tags": [
+              {
+                "id": 194
+              }
+            ],
+            "id": 196,
+            "level": 1,
+            "uuid": "6aeb9844-aeef-4478-88b4-cc46340a3fc6",
+            "fullTitle": "Publisher E2E block publication",
+            "content": "Publisher E2E block publication",
+            "order": "a0",
+            "title": "Publisher E2E block publication",
+            "page": {
+              "id": 195
+            },
+            "refs": [
+              {
+                "id": 23
+              },
+              {
+                "id": 194
+              },
+              {
+                "id": 206
+              },
+              {
+                "id": 207
+              }
+            ]
+          },
+          {
+            "updatedAt": 1793824853655,
+            "createdAt": 1793824853273,
+            "parent": {
+              "id": 195
+            },
+            "children": [],
+            "id": 210,
+            "level": 1,
+            "uuid": "6aeb9855-716e-4134-b04f-dca903199067",
+            "fullTitle": "Outside reference [[6aeb9855-033a-48aa-afa4-7a7afe715b43]] and block [[6aeb9844-aeef-4478-88b4-cc46340a3fc6]]",
+            "content": "Outside reference [[6aeb9855-033a-48aa-afa4-7a7afe715b43]] and block [[6aeb9844-aeef-4478-88b4-cc46340a3fc6]]",
+            "order": "a1",
+            "title": "Outside reference [[6aeb9855-033a-48aa-afa4-7a7afe715b43]] and block [[6aeb9844-aeef-4478-88b4-cc46340a3fc6]]",
+            "page": {
+              "id": 195
+            },
+            "refs": [
+              {
+                "id": 196
+              },
+              {
+                "id": 209
+              }
+            ]
+          }
+        ]
+      },
+      "logseq.Editor.getTag": {
+        "status": 200,
+        "body": {
+          "properties": {
+            "tags": [
+              2
+            ],
+            ":logseq.property.class/extends": [
+              1
+            ],
+            ":logseq.property.class/enable-bidirectional?": false
+          },
+          "ident": ":plugin.class.logseq-lecturer/llPublication",
+          "updatedAt": 1793824836665,
+          "createdAt": 1793824836663,
+          "tags": [
+            2
+          ],
+          "id": 194,
+          "rawTitle": "ll.Publication",
+          "name": "lp.publication",
+          "uuid": "48d6a98c-9256-5d1f-b19c-ba8054d7ed02",
+          "fullTitle": "ll.Publication",
+          "content": "ll.Publication",
+          "title": "ll.Publication",
+          ":logseq.property.class/extends": [
+            1
+          ],
+          "collapsed?": false,
+          "refs": [
+            {
+              "ident": ":logseq.class/Root",
+              "tags": [
+                ":logseq.class/Tag"
+              ],
+              "id": 1,
+              "rawTitle": "Root Tag",
+              "name": "root tag",
+              "uuid": "00000002-2737-8382-7000-000000000000",
+              "fullTitle": "Root Tag",
+              "content": "Root Tag",
+              "title": "Root Tag"
+            },
+            {
+              "ident": ":logseq.class/Tag",
+              "tags": [
+                ":logseq.class/Tag"
+              ],
+              "id": 2,
+              "rawTitle": "Tag",
+              "name": "tag",
+              "uuid": "00000002-5389-0208-3000-000000000000",
+              "fullTitle": "Tag",
+              "content": "Tag",
+              "title": "Tag",
+              ":logseq.property.class/extends": [
+                {
+                  "ident": ":logseq.class/Root"
+                }
+              ]
+            },
+            {
+              "ident": "tags",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 23,
+              "rawTitle": "Tags",
+              "name": "tags",
+              "uuid": "00000002-1814-9483-4000-000000000000",
+              "fullTitle": "Tags",
+              "content": "Tags",
+              "title": "Tags"
+            },
+            {
+              "ident": ":logseq.property.class/extends",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 40,
+              "rawTitle": "Extends",
+              "name": "extends",
+              "uuid": "00000002-7475-9380-3000-000000000000",
+              "fullTitle": "Extends",
+              "content": "Extends",
+              "title": "Extends"
+            }
+          ]
+        }
+      },
+      "logseq.Editor.getProperty": {
+        "status": 200,
+        "body": null
+      },
+      "referenceBlock": {
+        "status": 200,
+        "body": {
+          "properties": {},
+          "parentId": 195,
+          "pageId": 195,
+          "updatedAt": 1793824853655,
+          "createdAt": 1793824853273,
+          "parent": {
+            "id": 195,
+            "tags": [
+              ":logseq.class/Page",
+              ":plugin.class.logseq-lecturer/llPublication"
+            ],
+            "uuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+            "title": "Publisher E2E Identity",
+            "rawTitle": "Publisher E2E Identity",
+            "name": "publisher e2e identity",
+            "content": "Publisher E2E Identity",
+            "fullTitle": "Publisher E2E Identity"
+          },
+          "children": [],
+          "tags": [],
+          "id": 210,
+          "rawTitle": "Outside reference [[6aeb9855-033a-48aa-afa4-7a7afe715b43]] and block [[6aeb9844-aeef-4478-88b4-cc46340a3fc6]]",
+          "uuid": "6aeb9855-716e-4134-b04f-dca903199067",
+          "fullTitle": "Outside reference [[Publisher E2E Reference Target]] and block [[Publisher E2E block publication]]",
+          "pageName": "publisher e2e identity",
+          "content": "Outside reference [[6aeb9855-033a-48aa-afa4-7a7afe715b43]] and block [[6aeb9844-aeef-4478-88b4-cc46340a3fc6]]",
+          "order": "a1",
+          "title": "Outside reference [[6aeb9855-033a-48aa-afa4-7a7afe715b43]] and block [[6aeb9844-aeef-4478-88b4-cc46340a3fc6]]",
+          "parentUuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+          "page": {
+            "id": 195,
+            "tags": [
+              ":logseq.class/Page",
+              ":plugin.class.logseq-lecturer/llPublication"
+            ],
+            "uuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+            "title": "Publisher E2E Identity",
+            "rawTitle": "Publisher E2E Identity",
+            "name": "publisher e2e identity",
+            "content": "Publisher E2E Identity",
+            "fullTitle": "Publisher E2E Identity"
+          },
+          "collapsed?": false,
+          "pageUuid": "6aeb9844-d56c-4a16-a7a8-68c6f9ee518d",
+          "refs": [
+            {
+              "id": 196
+            },
+            {
+              "id": 209
+            }
+          ]
+        }
+      },
+      "logseq.Editor.getAllTags": {
+        "status": 200,
+        "body": [
+          {
+            "ident": ":logseq.class/Template",
+            "updatedAt": 1793824835538,
+            "createdAt": 1793824835538,
+            "tags": [
+              2
+            ],
+            "id": 5,
+            "name": "template",
+            "uuid": "00000002-1720-8548-4600-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Template",
+            "content": "Template",
+            "title": "Template",
+            ":logseq.property.class/extends": [
+              1
+            ],
+            ":logseq.property.class/properties": [
+              166
+            ]
+          },
+          {
+            "ident": ":logseq.class/Task",
+            "updatedAt": 1793824835538,
+            "createdAt": 1793824835538,
+            "tags": [
+              2
+            ],
+            "id": 170,
+            "name": "task",
+            "uuid": "00000002-1282-1814-5700-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Task",
+            "content": "Task",
+            "title": "Task",
+            ":logseq.property.class/extends": [
+              1
+            ],
+            ":logseq.property.class/properties": [
+              75,
+              82,
+              87,
+              89
+            ]
+          },
+          {
+            "ident": ":logseq.class/Comments",
+            "updatedAt": 1793824835538,
+            ":logseq.property/icon": {
+              "type": "tablerIcon",
+              "id": "message-circle"
+            },
+            "createdAt": 1793824835538,
+            "tags": [
+              2
+            ],
+            "id": 171,
+            "name": "comments",
+            "uuid": "00000002-2556-9161-5000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Comments",
+            "content": "Comments",
+            "title": "Comments",
+            ":logseq.property.class/extends": [
+              1
+            ],
+            ":logseq.property.class/hide-from-node": true,
+            ":logseq.property.class/properties": [
+              69
+            ]
+          },
+          {
+            "ident": ":logseq.class/Comment",
+            "updatedAt": 1793824835538,
+            "createdAt": 1793824835538,
+            "tags": [
+              2
+            ],
+            "id": 172,
+            "name": "comment",
+            "uuid": "00000002-1323-0695-4000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Comment",
+            "content": "Comment",
+            "title": "Comment",
+            ":logseq.property.class/extends": [
+              1
+            ],
+            ":logseq.property.class/hide-from-node": true
+          },
+          {
+            "ident": ":logseq.class/Query",
+            "updatedAt": 1793824835538,
+            ":logseq.property/icon": {
+              "type": "tablerIcon",
+              "id": "search"
+            },
+            "createdAt": 1793824835538,
+            "tags": [
+              2
+            ],
+            "id": 173,
+            "name": "query",
+            "uuid": "00000002-2324-8016-6000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Query",
+            "content": "Query",
+            "title": "Query",
+            ":logseq.property.class/extends": [
+              1
+            ],
+            ":logseq.property.class/properties": [
+              49
+            ]
+          },
+          {
+            "ident": ":logseq.class/Card",
+            "updatedAt": 1793824835538,
+            "createdAt": 1793824835538,
+            "tags": [
+              2
+            ],
+            "id": 174,
+            "name": "card",
+            "uuid": "00000002-1358-2811-0900-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Card",
+            "content": "Card",
+            "title": "Card",
+            ":logseq.property.class/extends": [
+              1
+            ],
+            ":logseq.property.class/properties": [
+              144,
+              145
+            ]
+          },
+          {
+            "ident": ":logseq.class/Cards",
+            "updatedAt": 1793824835538,
+            ":logseq.property/icon": {
+              "type": "tablerIcon",
+              "id": "search"
+            },
+            "createdAt": 1793824835538,
+            "tags": [
+              2
+            ],
+            "id": 175,
+            "name": "cards",
+            "uuid": "00000002-1284-2651-6700-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Cards",
+            "content": "Cards",
+            "title": "Cards",
+            ":logseq.property.class/extends": [
+              173
+            ]
+          },
+          {
+            "ident": ":logseq.class/Code-block",
+            "updatedAt": 1793824835538,
+            "createdAt": 1793824835538,
+            "tags": [
+              2
+            ],
+            "id": 177,
+            "name": "code",
+            "uuid": "00000002-1454-9866-4100-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Code",
+            "content": "Code",
+            "title": "Code",
+            ":logseq.property.class/extends": [
+              1
+            ],
+            ":logseq.property.class/hide-from-node": true,
+            ":logseq.property.class/properties": [
+              35,
+              37
+            ]
+          },
+          {
+            "ident": ":logseq.class/Quote-block",
+            "updatedAt": 1793824835538,
+            "createdAt": 1793824835538,
+            "tags": [
+              2
+            ],
+            "id": 178,
+            "name": "quote",
+            "uuid": "00000002-1176-1666-1700-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Quote",
+            "content": "Quote",
+            "title": "Quote",
+            ":logseq.property.class/extends": [
+              1
+            ],
+            ":logseq.property.class/hide-from-node": true,
+            ":logseq.property.class/properties": [
+              35
+            ]
+          },
+          {
+            "ident": ":logseq.class/Math-block",
+            "updatedAt": 1793824835538,
+            "createdAt": 1793824835538,
+            "tags": [
+              2
+            ],
+            "id": 179,
+            "name": "math",
+            "uuid": "00000002-2038-9631-2100-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Math",
+            "content": "Math",
+            "title": "Math",
+            ":logseq.property.class/extends": [
+              1
+            ],
+            ":logseq.property.class/hide-from-node": true,
+            ":logseq.property.class/properties": [
+              35
+            ]
+          },
+          {
+            "ident": ":plugin.class.logseq-lecturer/llPublication",
+            "updatedAt": 1793824836665,
+            "createdAt": 1793824836663,
+            "tags": [
+              2
+            ],
+            "id": 194,
+            "name": "lp.publication",
+            "uuid": "48d6a98c-9256-5d1f-b19c-ba8054d7ed02",
+            "fullTitle": "ll.Publication",
+            "content": "ll.Publication",
+            "title": "ll.Publication",
+            ":logseq.property.class/extends": [
+              1
+            ],
+            "refs": [
+              {
+                "id": 1
+              },
+              {
+                "id": 2
+              },
+              {
+                "id": 23
+              },
+              {
+                "id": 40
+              }
+            ]
+          }
+        ]
+      },
+      "logseq.Editor.getAllProperties": {
+        "status": 200,
+        "body": [
+          {
+            "ident": ":logseq.property.agent/session-id",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide?": true,
+            ":logseq.property/type": "string",
+            "tags": [
+              3
+            ],
+            "id": 163,
+            "rawTitle": "Agent Session ID",
+            ":logseq.property/description": 164,
+            "name": "agent session id",
+            "uuid": "00000002-1783-0312-6200-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Agent Session ID",
+            "content": "Agent Session ID",
+            "order": "b1Q",
+            "title": "Agent Session ID",
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": "alias",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "page",
+            "tags": [
+              3
+            ],
+            "id": 22,
+            "rawTitle": "Alias",
+            "name": "alias",
+            "uuid": "00000002-2112-6446-9900-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Alias",
+            "content": "Alias",
+            "order": "a9",
+            "title": "Alias",
+            "cardinality": ":db.cardinality/many",
+            ":logseq.property/view-context": "page"
+          },
+          {
+            "ident": ":logseq.property/template-applied-to",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "class",
+            "tags": [
+              3
+            ],
+            "id": 166,
+            "rawTitle": "Apply template to tags",
+            "name": "apply template to tags",
+            "uuid": "00000002-4291-2432-2000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Apply template to tags",
+            "content": "Apply template to tags",
+            "order": "b1T",
+            "title": "Apply template to tags",
+            "cardinality": ":db.cardinality/many"
+          },
+          {
+            "ident": ":logseq.property/assignee",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide-empty-value": true,
+            ":logseq.property/type": "node",
+            ":logseq.property/classes": [
+              4
+            ],
+            "tags": [
+              3
+            ],
+            "id": 107,
+            "rawTitle": "Assignee",
+            "name": "assignee",
+            "uuid": "00000002-2190-1503-4000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Assignee",
+            "content": "Assignee",
+            "order": "b0W",
+            "title": "Assignee",
+            ":logseq.property/ui-position": "blockBelow",
+            "cardinality": ":db.cardinality/many"
+          },
+          {
+            "ident": ":logseq.property.class/bidirectional-property-title",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "string",
+            "tags": [
+              3
+            ],
+            "id": 43,
+            "rawTitle": "Bidirectional property title",
+            "name": "bidirectional property title",
+            "uuid": "00000002-6050-5418-7000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Bidirectional property title",
+            "content": "Bidirectional property title",
+            "order": "aU",
+            "title": "Bidirectional property title",
+            "cardinality": ":db.cardinality/one",
+            ":logseq.property/view-context": "class"
+          },
+          {
+            "ident": ":logseq.property/deadline",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide-empty-value": true,
+            ":logseq.property/type": "datetime",
+            "tags": [
+              3
+            ],
+            "id": 87,
+            "rawTitle": "Deadline",
+            ":logseq.property/description": 88,
+            "name": "deadline",
+            "uuid": "00000002-1685-9016-0400-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Deadline",
+            "content": "Deadline",
+            "order": "b0C",
+            "title": "Deadline",
+            ":logseq.property/ui-position": "blockBelow",
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": ":logseq.property/description",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "default",
+            "tags": [
+              3
+            ],
+            "id": 36,
+            "rawTitle": "Description",
+            "name": "description",
+            "uuid": "00000002-3362-3620-0000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Description",
+            "content": "Description",
+            "order": "aN",
+            "title": "Description",
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": ":logseq.property.class/enable-bidirectional?",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "checkbox",
+            "tags": [
+              3
+            ],
+            "id": 44,
+            "rawTitle": "Enable bidirectional properties",
+            ":logseq.property/description": 45,
+            "name": "enable bidirectional properties",
+            "uuid": "00000002-2917-8613-8000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Enable bidirectional properties",
+            "content": "Enable bidirectional properties",
+            "order": "aV",
+            "title": "Enable bidirectional properties",
+            "cardinality": ":db.cardinality/one",
+            ":logseq.property/view-context": "class"
+          },
+          {
+            "ident": ":logseq.property/enable-history?",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "checkbox",
+            "tags": [
+              3
+            ],
+            "id": 149,
+            "rawTitle": "Enable property history",
+            ":logseq.property/description": 150,
+            "name": "enable property history",
+            "uuid": "00000002-8058-5960-2000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Enable property history",
+            "content": "Enable property history",
+            "order": "b1C",
+            "title": "Enable property history",
+            "cardinality": ":db.cardinality/one",
+            ":logseq.property/view-context": "property"
+          },
+          {
+            "ident": ":logseq.property/exclude-from-graph-view",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide?": true,
+            ":logseq.property/type": "checkbox",
+            "tags": [
+              3
+            ],
+            "id": 111,
+            "rawTitle": "Excluded from Graph view?",
+            "name": "excluded from graph view?",
+            "uuid": "00000002-4524-3306-5000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Excluded from Graph view?",
+            "content": "Excluded from Graph view?",
+            "order": "b0a",
+            "title": "Excluded from Graph view?",
+            "cardinality": ":db.cardinality/one",
+            ":logseq.property/view-context": "page"
+          },
+          {
+            "ident": ":logseq.property.class/extends",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "class",
+            "tags": [
+              3
+            ],
+            "id": 40,
+            "rawTitle": "Extends",
+            ":logseq.property/description": 41,
+            "name": "extends",
+            "uuid": "00000002-7475-9380-3000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Extends",
+            "content": "Extends",
+            "order": "aR",
+            "title": "Extends",
+            "cardinality": ":db.cardinality/many",
+            ":logseq.property/view-context": "class"
+          },
+          {
+            "ident": ":logseq.property.asset/external-url",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide?": false,
+            ":logseq.property/type": "string",
+            "tags": [
+              3
+            ],
+            "id": 133,
+            "rawTitle": "External URL",
+            "name": "external url",
+            "uuid": "00000002-1364-7751-6300-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "External URL",
+            "content": "External URL",
+            "order": "b0w",
+            "title": "External URL",
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": ":logseq.property/hide-empty-value",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "checkbox",
+            "tags": [
+              3
+            ],
+            "id": 46,
+            "rawTitle": "Hide empty value",
+            ":logseq.property/description": 47,
+            "name": "hide empty value",
+            "uuid": "00000002-2062-3258-9900-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Hide empty value",
+            "content": "Hide empty value",
+            "order": "aX",
+            "title": "Hide empty value",
+            "cardinality": ":db.cardinality/one",
+            ":logseq.property/view-context": "property"
+          },
+          {
+            "ident": ":logseq.property.class/hide-from-node",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "checkbox",
+            "tags": [
+              3
+            ],
+            "id": 48,
+            "rawTitle": "Hide from Node",
+            "name": "hide from node",
+            "uuid": "00000002-2610-3727-0000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Hide from Node",
+            "content": "Hide from Node",
+            "order": "aZ",
+            "title": "Hide from Node",
+            "cardinality": ":db.cardinality/one",
+            ":logseq.property/view-context": "class"
+          },
+          {
+            "ident": ":logseq.property/icon",
+            ":logseq.property/type": "map",
+            "tags": [
+              3
+            ],
+            "id": 108,
+            "rawTitle": "Icon",
+            "name": "icon",
+            "uuid": "00000002-5891-2328-5000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Icon",
+            "content": "Icon",
+            "order": "b0X",
+            "title": "Icon",
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": ":logseq.property/page-tags",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "page",
+            "tags": [
+              3
+            ],
+            "id": 50,
+            "rawTitle": "Page Tags",
+            ":logseq.property/description": 51,
+            "name": "page tags",
+            "uuid": "00000002-2133-5311-8500-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Page Tags",
+            "content": "Page Tags",
+            "order": "ab",
+            "title": "Page Tags",
+            "cardinality": ":db.cardinality/many",
+            ":logseq.property/view-context": "page"
+          },
+          {
+            "ident": ":logseq.property/priority",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide-empty-value": true,
+            ":logseq.property/type": "default",
+            ":property/closed-values": [
+              83,
+              84,
+              85,
+              86
+            ],
+            "tags": [
+              3
+            ],
+            "id": 82,
+            "rawTitle": "Priority",
+            "name": "priority",
+            "uuid": "00000002-2392-2841-1000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Priority",
+            "content": "Priority",
+            "order": "b07",
+            "title": "Priority",
+            ":logseq.property/ui-position": "blockLeft",
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": ":logseq.property.publish/published-url",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "url",
+            "tags": [
+              3
+            ],
+            "id": 110,
+            "rawTitle": "Published URL",
+            "name": "published url",
+            "uuid": "00000002-2045-1825-0100-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Published URL",
+            "content": "Published URL",
+            "order": "b0Z",
+            "title": "Published URL",
+            "cardinality": ":db.cardinality/one",
+            ":logseq.property/view-context": "page"
+          },
+          {
+            "ident": ":logseq.property/publishing-public?",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide?": true,
+            ":logseq.property/type": "checkbox",
+            "tags": [
+              3
+            ],
+            "id": 109,
+            "rawTitle": "Publishing Public?",
+            "name": "publishing public?",
+            "uuid": "00000002-1094-6579-3900-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Publishing Public?",
+            "content": "Publishing Public?",
+            "order": "b0Y",
+            "title": "Publishing Public?",
+            "cardinality": ":db.cardinality/one",
+            ":logseq.property/view-context": "page"
+          },
+          {
+            "ident": ":logseq.property/query",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide?": true,
+            ":logseq.property/type": "default",
+            "tags": [
+              3
+            ],
+            "id": 49,
+            "rawTitle": "Query",
+            "name": "query",
+            "uuid": "00000002-9741-4126-0000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Query",
+            "content": "Query",
+            "order": "aa",
+            "title": "Query",
+            "cardinality": ":db.cardinality/one",
+            ":logseq.property/view-context": "block"
+          },
+          {
+            "ident": ":logseq.property/scheduled",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide-empty-value": true,
+            ":logseq.property/type": "datetime",
+            "tags": [
+              3
+            ],
+            "id": 89,
+            "rawTitle": "Scheduled",
+            ":logseq.property/description": 90,
+            "name": "scheduled",
+            "uuid": "00000002-1644-5209-4300-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Scheduled",
+            "content": "Scheduled",
+            "order": "b0E",
+            "title": "Scheduled",
+            ":logseq.property/ui-position": "blockBelow",
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": ":logseq.property/status",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide-empty-value": true,
+            ":logseq.property/type": "default",
+            ":property/closed-values": [
+              76,
+              77,
+              78,
+              79,
+              80,
+              81
+            ],
+            "tags": [
+              3
+            ],
+            "id": 75,
+            "rawTitle": "Status",
+            "name": "status",
+            "uuid": "00000002-9072-1685-3000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Status",
+            "content": "Status",
+            "order": "b00",
+            "title": "Status",
+            ":logseq.property/ui-position": "blockLeft",
+            ":logseq.property/default-value": 77,
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": ":logseq.property.class/properties",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "property",
+            "tags": [
+              3
+            ],
+            "id": 42,
+            "rawTitle": "Tag Properties",
+            "name": "tag properties",
+            "uuid": "00000002-2123-7120-5000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Tag Properties",
+            "content": "Tag Properties",
+            "order": "aT",
+            "title": "Tag Properties",
+            "cardinality": ":db.cardinality/many",
+            ":logseq.property/view-context": "never"
+          },
+          {
+            "ident": "tags",
+            ":logseq.property/public?": true,
+            ":logseq.property/type": "class",
+            "tags": [
+              3
+            ],
+            "id": 23,
+            "rawTitle": "Tags",
+            "name": "tags",
+            "uuid": "00000002-1814-9483-4000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "Tags",
+            "content": "Tags",
+            "order": "aA",
+            "title": "Tags",
+            "cardinality": ":db.cardinality/many"
+          },
+          {
+            "ident": ":logseq.property.user/avatar",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide?": false,
+            ":logseq.property/type": "string",
+            "tags": [
+              3
+            ],
+            "id": 148,
+            "rawTitle": "User Avatar",
+            "name": "user avatar",
+            "uuid": "00000002-4165-4885-8000-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "User Avatar",
+            "content": "User Avatar",
+            "order": "b1B",
+            "title": "User Avatar",
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": ":logseq.property.user/email",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide?": false,
+            ":logseq.property/type": "string",
+            "tags": [
+              3
+            ],
+            "id": 147,
+            "rawTitle": "User Email",
+            "name": "user email",
+            "uuid": "00000002-1655-2060-6300-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "User Email",
+            "content": "User Email",
+            "order": "b1A",
+            "title": "User Email",
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": ":logseq.property.user/name",
+            ":logseq.property/public?": true,
+            ":logseq.property/hide?": false,
+            ":logseq.property/type": "string",
+            "tags": [
+              3
+            ],
+            "id": 146,
+            "rawTitle": "User Name",
+            "name": "user name",
+            "uuid": "00000002-1360-0260-1600-000000000000",
+            ":logseq.property/built-in?": true,
+            "fullTitle": "User Name",
+            "content": "User Name",
+            "order": "b19",
+            "title": "User Name",
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+            ":logseq.property/hide?": false,
+            ":logseq.property/type": "default",
+            ":property/closed-values": [
+              198,
+              199,
+              200
+            ],
+            "tags": [
+              3
+            ],
+            "id": 197,
+            "rawTitle": "logseq_lecturer_outputs",
+            "name": "logseq_lecturer_outputs",
+            "uuid": "00000002-1590-9940-8600-000000000000",
+            "fullTitle": "logseq_lecturer_outputs",
+            "content": "logseq_lecturer_outputs",
+            "order": "a0",
+            "title": "logseq_lecturer_outputs",
+            "cardinality": ":db.cardinality/many"
+          },
+          {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_page_break",
+            ":logseq.property/hide?": false,
+            ":logseq.property/type": "checkbox",
+            "tags": [
+              3
+            ],
+            "id": 207,
+            "rawTitle": "logseq_lecturer_page_break",
+            "name": "logseq_lecturer_page_break",
+            "uuid": "00000002-4220-3127-0000-000000000000",
+            "fullTitle": "logseq_lecturer_page_break",
+            "content": "logseq_lecturer_page_break",
+            "order": "a3",
+            "title": "logseq_lecturer_page_break",
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_reveal_step",
+            ":logseq.property/hide?": false,
+            ":logseq.property/type": "number",
+            "tags": [
+              3
+            ],
+            "id": 206,
+            "rawTitle": "logseq_lecturer_reveal_step",
+            "name": "logseq_lecturer_reveal_step",
+            "uuid": "00000002-9341-9139-9000-000000000000",
+            "fullTitle": "logseq_lecturer_reveal_step",
+            "content": "logseq_lecturer_reveal_step",
+            "order": "a2",
+            "title": "logseq_lecturer_reveal_step",
+            "cardinality": ":db.cardinality/one"
+          },
+          {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_visibility",
+            ":logseq.property/hide?": false,
+            ":logseq.property/type": "default",
+            ":property/closed-values": [
+              202,
+              203,
+              204,
+              205
+            ],
+            "tags": [
+              3
+            ],
+            "id": 201,
+            "rawTitle": "logseq_lecturer_visibility",
+            "name": "logseq_lecturer_visibility",
+            "uuid": "00000002-2089-9221-0000-000000000000",
+            "fullTitle": "logseq_lecturer_visibility",
+            "content": "logseq_lecturer_visibility",
+            "order": "a1",
+            "title": "logseq_lecturer_visibility",
+            "cardinality": ":db.cardinality/one"
+          }
+        ]
+      },
+      "logseq.Assets.makeUrl": {
+        "status": 200,
+        "body": "assets:///home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/home/logseq/graphs/Publisher%20Migration%20Test/assets/storages/logseq-lecturer/sample.png"
+      },
+      "choice.48782dad-6b3f-5b8e-9228-c57aa95a8b6c": {
+        "status": 200,
+        "body": {
+          "properties": {
+            ":logseq.property/created-from-property": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            }
+          },
+          "parentId": 197,
+          "pageId": 197,
+          "updatedAt": 1793824850964,
+          "createdAt": 1793824850844,
+          "parent": {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+            "tags": [
+              ":logseq.class/Property"
+            ],
+            "id": 197,
+            "rawTitle": "logseq_lecturer_outputs",
+            "name": "logseq_lecturer_outputs",
+            "uuid": "00000002-1590-9940-8600-000000000000",
+            "fullTitle": "logseq_lecturer_outputs",
+            "content": "logseq_lecturer_outputs",
+            "title": "logseq_lecturer_outputs"
+          },
+          "children": [],
+          "tags": [],
+          "id": 198,
+          "rawTitle": "Presentation",
+          "uuid": "48782dad-6b3f-5b8e-9228-c57aa95a8b6c",
+          "fullTitle": "Presentation",
+          "pageName": "logseq_lecturer_outputs",
+          "content": "Presentation",
+          "order": "a0",
+          "title": "Presentation",
+          "parentUuid": "00000002-1590-9940-8600-000000000000",
+          "page": {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+            "tags": [
+              ":logseq.class/Property"
+            ],
+            "id": 197,
+            "rawTitle": "logseq_lecturer_outputs",
+            "name": "logseq_lecturer_outputs",
+            "uuid": "00000002-1590-9940-8600-000000000000",
+            "fullTitle": "logseq_lecturer_outputs",
+            "content": "logseq_lecturer_outputs",
+            "title": "logseq_lecturer_outputs"
+          },
+          "collapsed?": false,
+          "pageUuid": "00000002-1590-9940-8600-000000000000",
+          "closedValueProperty": [
+            {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            }
+          ],
+          ":logseq.property/created-from-property": {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+            "tags": [
+              ":logseq.class/Property"
+            ],
+            "id": 197,
+            "rawTitle": "logseq_lecturer_outputs",
+            "name": "logseq_lecturer_outputs",
+            "uuid": "00000002-1590-9940-8600-000000000000",
+            "fullTitle": "logseq_lecturer_outputs",
+            "content": "logseq_lecturer_outputs",
+            "title": "logseq_lecturer_outputs"
+          }
+        }
+      },
+      "choice.765309c1-d6b7-5d88-8cd2-e99d67889aaa": {
+        "status": 200,
+        "body": {
+          "properties": {
+            ":logseq.property/created-from-property": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            }
+          },
+          "parentId": 197,
+          "pageId": 197,
+          "updatedAt": 1793824851198,
+          "createdAt": 1793824851089,
+          "parent": {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+            "tags": [
+              ":logseq.class/Property"
+            ],
+            "id": 197,
+            "rawTitle": "logseq_lecturer_outputs",
+            "name": "logseq_lecturer_outputs",
+            "uuid": "00000002-1590-9940-8600-000000000000",
+            "fullTitle": "logseq_lecturer_outputs",
+            "content": "logseq_lecturer_outputs",
+            "title": "logseq_lecturer_outputs"
+          },
+          "children": [],
+          "tags": [],
+          "id": 199,
+          "rawTitle": "Document",
+          "uuid": "765309c1-d6b7-5d88-8cd2-e99d67889aaa",
+          "fullTitle": "Document",
+          "pageName": "logseq_lecturer_outputs",
+          "content": "Document",
+          "order": "a0",
+          "title": "Document",
+          "parentUuid": "00000002-1590-9940-8600-000000000000",
+          "page": {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+            "tags": [
+              ":logseq.class/Property"
+            ],
+            "id": 197,
+            "rawTitle": "logseq_lecturer_outputs",
+            "name": "logseq_lecturer_outputs",
+            "uuid": "00000002-1590-9940-8600-000000000000",
+            "fullTitle": "logseq_lecturer_outputs",
+            "content": "logseq_lecturer_outputs",
+            "title": "logseq_lecturer_outputs"
+          },
+          "collapsed?": false,
+          "pageUuid": "00000002-1590-9940-8600-000000000000",
+          "closedValueProperty": [
+            {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            }
+          ],
+          ":logseq.property/created-from-property": {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+            "tags": [
+              ":logseq.class/Property"
+            ],
+            "id": 197,
+            "rawTitle": "logseq_lecturer_outputs",
+            "name": "logseq_lecturer_outputs",
+            "uuid": "00000002-1590-9940-8600-000000000000",
+            "fullTitle": "logseq_lecturer_outputs",
+            "content": "logseq_lecturer_outputs",
+            "title": "logseq_lecturer_outputs"
+          }
+        }
+      },
+      "choice.54ce769b-8472-5c55-94c7-7abd8b15e274": {
+        "status": 200,
+        "body": {
+          "properties": {
+            ":logseq.property/created-from-property": {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            }
+          },
+          "parentId": 197,
+          "pageId": 197,
+          "updatedAt": 1793824851419,
+          "createdAt": 1793824851305,
+          "parent": {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+            "tags": [
+              ":logseq.class/Property"
+            ],
+            "id": 197,
+            "rawTitle": "logseq_lecturer_outputs",
+            "name": "logseq_lecturer_outputs",
+            "uuid": "00000002-1590-9940-8600-000000000000",
+            "fullTitle": "logseq_lecturer_outputs",
+            "content": "logseq_lecturer_outputs",
+            "title": "logseq_lecturer_outputs"
+          },
+          "children": [],
+          "tags": [],
+          "id": 200,
+          "rawTitle": "No outputs",
+          "uuid": "54ce769b-8472-5c55-94c7-7abd8b15e274",
+          "fullTitle": "No outputs",
+          "pageName": "logseq_lecturer_outputs",
+          "content": "No outputs",
+          "order": "a0",
+          "title": "No outputs",
+          "parentUuid": "00000002-1590-9940-8600-000000000000",
+          "page": {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+            "tags": [
+              ":logseq.class/Property"
+            ],
+            "id": 197,
+            "rawTitle": "logseq_lecturer_outputs",
+            "name": "logseq_lecturer_outputs",
+            "uuid": "00000002-1590-9940-8600-000000000000",
+            "fullTitle": "logseq_lecturer_outputs",
+            "content": "logseq_lecturer_outputs",
+            "title": "logseq_lecturer_outputs"
+          },
+          "collapsed?": false,
+          "pageUuid": "00000002-1590-9940-8600-000000000000",
+          "closedValueProperty": [
+            {
+              "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+              "tags": [
+                ":logseq.class/Property"
+              ],
+              "id": 197,
+              "rawTitle": "logseq_lecturer_outputs",
+              "name": "logseq_lecturer_outputs",
+              "uuid": "00000002-1590-9940-8600-000000000000",
+              "fullTitle": "logseq_lecturer_outputs",
+              "content": "logseq_lecturer_outputs",
+              "title": "logseq_lecturer_outputs"
+            }
+          ],
+          ":logseq.property/created-from-property": {
+            "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_outputs",
+            "tags": [
+              ":logseq.class/Property"
+            ],
+            "id": 197,
+            "rawTitle": "logseq_lecturer_outputs",
+            "name": "logseq_lecturer_outputs",
+            "uuid": "00000002-1590-9940-8600-000000000000",
+            "fullTitle": "logseq_lecturer_outputs",
+            "content": "logseq_lecturer_outputs",
+            "title": "logseq_lecturer_outputs"
+          }
+        }
+      },
+      "unknownMethod": {
+        "status": 500,
+        "body": {
+          "error": "Cannot read properties of undefined (reading 'apply')"
+        }
+      }
+    }
+  },
+  "checks": {
+    "nativeHttp": true,
+    "authenticated": true,
+    "nativeDb": true,
+    "pageAndBlock": true,
+    "nativeChoices": true,
+    "nativeReferences": true,
+    "explicitFalseAndZero": true,
+    "ordering": true,
+    "entityRevisionChange": true,
+    "actualAssetBytes": true
+  },
+  "fixtureHashes": {
+    "sdk": "78080132f101df5cb29eb7966ca5dadb33d9bcb58d63b270017db9eaef704877",
+    "http": "9d1a2f078b50661ee93170abcac53d34161f3948527c6f5d55be843645cc5e89"
+  },
+  "productionTransport": {
+    "kind": "authenticated native Logseq HTTP /api",
+    "discovery": "DB.datascriptQuery using permanent native tag UUIDs",
+    "assets": "Read-only local filesystem under the canonical host-reported graph path; snapshot hashing required",
+    "graphIdentity": "Native :logseq.kv/local-graph-uuid; canonical path and native graph URL are provenance only",
+    "nativeGraphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+    "sessionIdentity": "Publisher-owned session epoch, refreshed and graph-revalidated on connect/reconnect",
+    "sdkBridge": false
+  },
+  "limitations": [
+    "HTTP is request/response; live change monitoring and stale-session rejection still require M0-06.",
+    "Native empty-output presence and bibliographic source mapping remain contract/fixture gates.",
+    "No native Asset entity or export/conversion feasibility is claimed by storage-byte fixtures."
+  ],
+  "harnessSnapshot": {
+    "path": "docs/migration/evidence/M0-ENV/harness-0a9f8604962fa2d1-c9f3044d24ce.tar.gz",
+    "sha256": "d8e21019c0fd0485815f2ef30c3e54b18398efc11b4f470c722b9030831b0f67",
+    "files": 21,
+    "allHarnessHashesVerifiedFromArchive": true
+  }
+}

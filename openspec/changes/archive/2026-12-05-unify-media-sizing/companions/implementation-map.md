@@ -1,0 +1,16 @@
+# Implementation map section: Fit slide content and Media size
+
+Target: `openspec/specs/suite-foundation/architecture/implementation-map.md`. This replaces the section *Fit slide content and Media autoscale* that `add-slide-media-autoscale` proposes, after *App Component placement and mounting*. Integration publishes it. Apply does not edit the maintained file.
+
+## Fit slide content and Media size
+
+| Process | Owning boundary | Binding |
+| --- | --- | --- |
+| Edit publication | Authoring | `config/design-schema.js` defines `presentation_media_size` (`media.size`), `presentation_media_preferred_height`, `presentation_media_min_height`, `document_media_size` (`media.size`), `document_media_max_height` and the Fixed size dimensions `{presentation,document}_media_{width,height}`, and relabels `media_fit` as *Cropping*. `config/authoring-semantics.js` (schema version 18) gives the defaults `fit` and `text` and the activations, including the per-output complete Fixed size frame for cropping. `config/authoring-scope.js` retires `media_width`, `media_height` and `presentation_media_autoscale`; the `natural` choice is legacy. `src/ribbon-model.js::ribbonPlacement` puts media fields into Presentation, Shared and Document columns. The packaged [Media sizing extension](../../../../apps/publisher/app/contracts/media-sizing-authoring-extension.json) adds the new fields and revises the changed ones. |
+| Contract revision | Authoring → Publishing | `app.contracts.extensions.extend_authoring` applies `reviseFields` after additions (ADR-suite-011); `scripts/contracts-check.mjs` compares the final field state with the producer projection. |
+| Publish generation | Publishing HTML adapter | `app.renderer.block_renderer.BlockRenderer.media_size` validates the Presentation values (`MEDIA_SIZE_INVALID`, `MEDIA_PREFERRED_HEIGHT_INVALID`, `MEDIA_MIN_HEIGHT_INVALID`, `MEDIA_WIDTH_INVALID`, `MEDIA_HEIGHT_INVALID`, `MEDIA_FIT_INVALID`) and emits the frame style and `data-pub-media-size` / `data-pub-min-height`. `resources/native.css` declares `--pub-media-preferred-height`. `app.media.diagrams.animated_svg` fills its wrapper. |
+| Publish generation | Publishing Typst adapter | `app.renderer.typst_renderer.DocumentRenderer.media_size` measures the picture in Typst (`layout`, `measure`) for Text width and Original size, applies the maximum height (default 50 % of the body height, `MEDIA_MAX_HEIGHT_INVALID`) and the Fixed size dimensions and cropping. |
+| Fit slide content | Reveal browser runtime | `content-fit.js::autoscaleMedia` handles `[data-pub-media-size]`: the start height is limited by the column width at the picture's ratio (`maximumHeight`), and `distribute` shares free height among Fill free space media up to those maxima. The rest of the process is unchanged from `add-slide-media-autoscale`. |
+| Plan output | Publishing planning | Retired inputs are reported by `app.authoring.native_adapter` (`RETIRED_INPUT`, `RETIRED_CHOICE`) and skipped by the resolver and planner. |
+
+Checks: `apps/publisher/tests/native/test_media_sizing.py` (including compiled Typst frames), `test_contract_revisions.py`, `test_native_adapter.py`, `content_fit.test.cjs`, `tests/e2e/production-specs/content-fit.spec.mjs`, and the plugin tests `design-authoring.test.js`, `ribbon-organization.test.js` and `slide-context-ui-smoke.mjs`.

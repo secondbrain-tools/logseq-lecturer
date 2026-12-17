@@ -1,0 +1,49 @@
+
+> publisher-extension-native-e2e@0.1.0 test
+> playwright test --grep Ribbon
+
+
+Running 2 tests using 1 worker
+
+(node:718519) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:718519) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 specs/ribbon-profile.spec.mjs:12:1 › Ribbon DesignProfile procedure assigns, exports and resets local overrides (4.7m)
+(node:730323) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:730323) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 specs/ribbon.spec.mjs:8:1 › Ribbon header and detail edits persist through the native guarded editor (1.8m)
+
+
+  1) specs/ribbon-profile.spec.mjs:12:1 › Ribbon DesignProfile procedure assigns, exports and resets local overrides 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('.ls-block[blockid="6b0045d0-344f-4c55-aa2a-b0cc4d4e2964"]').first().locator(':scope > .lp-outline-controls').locator('[data-lp-field=view] select')
+    Expected: [32m"plain"[39m
+    Received: [31m""[39m
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - Expect "toHaveValue" with timeout 15000ms[22m
+    [2m  - waiting for locator('.ls-block[blockid="6b0045d0-344f-4c55-aa2a-b0cc4d4e2964"]').first().locator(':scope > .lp-outline-controls').locator('[data-lp-field=view] select')[22m
+    [2m    18 × locator resolved to <select aria-label="View" aria-describedby="lp-help-description-27 lp-value-state-41">…</select>[22m
+    [2m       - unexpected value ""[22m
+
+
+      33 |   const readRef=async()=>{const r=await call(frame,'DB','datascriptQuery',`[:find (pull ?e [*]) :in $ :where [?e :block/uuid #uuid "${entityUuid(pub)}"]]`);return referenceIds(attr(r[0][0],property.ident??attr(property,'db/ident')));};
+      34 |   await expect.poll(readRef).toContain(entityId(profile));await frame.evaluate(()=>window.logseq.hideMainUI());
+    > 35 |   const over=controls(override);await over.locator('[data-lp-tab=appearance]').click();const view=over.locator('[data-lp-field=view] select');await view.selectOption('plain');await expect(view).toBeEnabled();await expect(view).toHaveValue('plain');
+         |                                                                                                                                                                                                                                    ^
+      36 |   // The documented unset type is a normal fallback, never a write on opening.
+      37 |   const type=controls(slide).locator('[data-lp-field=slide_type] select');await expect(type).toHaveValue('standard');await expect(controls(slide).locator('[data-lp-field=slide_type]')).toHaveAttribute('data-lp-value-state','unset');
+      38 |   const exportResults=[];
+        at withHost.name (/home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/e2e/specs/ribbon-profile.spec.mjs:35:228)
+        at withHost (/home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/e2e/runtime.mjs:226:12)
+        at /home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/e2e/specs/ribbon-profile.spec.mjs:13:2
+
+  1 failed
+    specs/ribbon-profile.spec.mjs:12:1 › Ribbon DesignProfile procedure assigns, exports and resets local overrides 
+  1 passed (6.7m)

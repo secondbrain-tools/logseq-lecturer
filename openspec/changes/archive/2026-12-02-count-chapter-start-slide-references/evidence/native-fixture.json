@@ -1,0 +1,65 @@
+{
+  "hostVersion": "2.0.2",
+  "baselinePluginBuild": "3cd044f0ccf4b119",
+  "baselineAuthoredSequence": {
+    "Intro": "S1",
+    "Goals": "S2",
+    "Components": "S3",
+    "Interfaces": "S4"
+  },
+  "candidatePluginBuild": "46e001c4e98adac2",
+  "nativeReadback": [
+    {
+      "step": "Readable Design profile requests roadmap",
+      "methodsAnnotation": "S3",
+      "firstMethodsSlide": "S4"
+    },
+    {
+      "step": "Referenced node lacks Design profile tag",
+      "methodsAnnotation": "unresolved",
+      "firstMethodsSlide": "S2"
+    },
+    {
+      "step": "Profile tag restored",
+      "methodsAnnotation": "S3"
+    },
+    {
+      "step": "Methods local mode Off while the Publication requests Both",
+      "methodsAnnotation": null,
+      "firstMethodsSlide": "S3"
+    },
+    {
+      "step": "Placed roadmap supplies just one requested list",
+      "methodsAnnotation": "S3"
+    },
+    {
+      "step": "Placed Both supplies both requested lists",
+      "methodsAnnotation": null,
+      "firstMethodsSlide": "S3"
+    },
+    {
+      "step": "Document-only authored Slide precedes Methods",
+      "documentOnlySlide": "S3",
+      "firstMethodsSlide": "S4"
+    }
+  ],
+  "diagnosticReferenceByTarget": {
+    "presentation": "S4",
+    "document": "S4"
+  },
+  "methodsExport": {
+    "presentationSha256": "3d856ac631951e7fbc06bb34ae85874d8cdd72be6109980e13eb0091b3a570c2",
+    "generationId": "0509e822-4291-475b-bddb-d6edd93795ca",
+    "publicationUuid": "6b100ad4-b26f-4c70-bca6-3cb3f6fae874",
+    "footer": "3 / 5",
+    "slideReference": "S4"
+  },
+  "desktopPresetExport": {
+    "presentationSha256": "28d28fb0d94d296a35a6d9fba785b4a81cd0229a06b9edea0ba8332d16dbf506",
+    "generationId": "8e56a808-0421-4139-9589-ce13f0c5c305",
+    "publicationUuid": "6b100b03-d46a-4e08-b4d4-1833cc1ce1b0",
+    "preset": "reference-override",
+    "footer": "2 / 2",
+    "slideReference": "S1"
+  }
+}

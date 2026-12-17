@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "change": "refine-content-ribbons",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "d698587ef4952ed7db9c0fe3a112305e6780804ad022224b07ae60ad55cbf8b3"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "eadd79016bda9c9a7eec89d2d1dbf1f89e8e369e1be1b2648bb5f5f510ecd917"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "6e5e67b52eb9d535b62adb5d2c05555a40a7e7265e8803f4dc85a3eb0204da4b"
+    },
+    {
+      "path": "design.md",
+      "sha256": "d4270bbe00e8d829e46bf76a8107824e070881847aa5c42de9406cdf561bf75c"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "e14409a711c6353d03265fb61e233aacc8dab8406dc032a39ddc3fce8e2fd1fa"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "ccf2a08ce23f2352f20128db01fe3e3e7c547eee9b8796761672015be96e81b6"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "e06fc718ac5f3ca36a4e4adacfc855abcf57d90732c74ab0414dabe7ca942378"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "d74f5076a8fb3d33fcc7da64406f326598c0effad908a23bbe5a6b378afb3cf4"
+    },
+    {
+      "path": "specs/presentation-contents/spec.md",
+      "sha256": "d98df9ee4a78c0d94fc46a86d9057738c875eeb5d44d2508dbb1b84c65cb49fd"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "79d645d9ab1e4d47df8f6639e42d3d65fe3f69b80bf01fa8c385b6f3722fd268"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "04c74f388a3d1c45ea0b3f579331dba3087b1ec3579e0c8f947dccad7b9e991f"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "a0cd0f376bbb1b449d9045be3d38b0f8c5af427e0ece371a8fb037820242b15d"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "da7ebe9eec7be39d6520eb7f4c7850c10a57a38d2eba2a73019afef2ed4c5a22"
+      },
+      {
+        "source": "specs/presentation-contents/spec.md",
+        "target": "openspec/specs/presentation-contents/spec.md",
+        "sha256": "7b14cc2b511696a572553be177531f081a44c9fa846f559ee06806ac1283abcb"
+      },
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "9b76804dc000e9807088a64290d0dabb1e9b6d3e1858ddfc5b32eafb94a0190a"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Published the mapped content in the maintained targets and reviewed dependencies.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "e87df2acb3015ab43eb1892e285e3dcb534df9537007bb9b36ec686e1ae5d6c4"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the mapped consumers, links, symbols and supporting sections against the current baseline.",
+    "files": [
+      {
+        "path": "contracts/README.md",
+        "sha256": "93db605aeee7fc70d68cf22299f3e67faaea0548bb6823bc0fc0abde99369419"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "9872b274d1f41ab3ac9d208dcb15edc6cf830c78e275790d174f655f64d4a132"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "8ceddcb7f510da14d586476ccbf1a7814f6e95fc8fa23ee584ddbf471a1747a6"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      }
+    ],
+    "references": [
+      "apps/lecturer-app/app/contracts/compatibility-retirement-authoring-extension.json"
+    ]
+  }
+}

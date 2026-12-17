@@ -1,0 +1,371 @@
+# A carrier page. A Lecture does not have to be a page: each child block of
+# this page with the type Lecture is a Lecture of its own.
+page: Handouts
+id: handouts
+children:
+  - text: The blocks below are Lectures. Select one and open its ribbon.
+  - publication: Cheat sheet
+    id: cheat-sheet
+    set:
+      outputs: [document]
+      structure: chapters
+      design_profile: "@profile-handout"
+      subtitle: Logseq Lecturer at a glance
+      author: The Logseq Lecturer project
+      date_mode: custom
+      date_label: Winter term 2026/27
+      document_contents: true
+      document_contents_depth: 1
+      # Set here: a value on the Design profile does not reach the PDF (todo.md A13).
+      document_heading_numbering: sections
+      bibliography_enabled: true
+      chapter_start_mode: "off"
+      plugins: []
+      runtimes_remove: [code-server]
+    children:
+      # The cheat sheet: a Document with two text columns. It uses the settings that
+      # only a PDF has: breaks, blocks across all columns, document layouts and sizes.
+      # Its first Slide is a standard Slide: the plugin makes the first Slide of a
+      # Lecture a Title Slide, and a Title Slide is not printed in the PDF.
+      - chapter: The outline
+        id: sheet-outline
+        children:
+          - slide: Types
+            id: sheet-types
+            set: { slide_type: standard }
+            children:
+              - block: A type is a Logseq tag that the Lecturer plugin installs. This block runs across both text columns.
+                set: { all_columns: true, document_view: plain }
+              - table: Structure
+                set: { table_orientation: rows, document_view: table-plain, table_label_width: wide }
+                children:
+                  - group: Lecture
+                    children:
+                      - text: One Presentation and one PDF. A page or a block.
+                  - group: Chapter
+                    children:
+                      - text: A heading in the PDF and a part of the roadmap.
+                  - group: Slide
+                    children:
+                      - text: One Slide. A section in the PDF.
+              - table: Content
+                set: { table_orientation: rows, document_view: table-band, table_label_width: narrow }
+                children:
+                  - group: Block
+                    children:
+                      - text: Text with a view and a tone.
+                  - group: Group
+                    children:
+                      - text: Several blocks as one cell of a layout.
+                  - group: Table
+                    children:
+                      - text: An outline printed as a table.
+                  - group: Quote
+                    children:
+                      - text: A quotation with an attribution.
+              - table: Generated
+                set: { table_orientation: rows, document_view: table-panel, table_label_width: wide }
+                children:
+                  - group: Contents
+                    children:
+                      - text: A roadmap or a table of contents.
+                  - group: Bibliography
+                    children:
+                      - text: The list of cited Sources.
+                  - group: Output Note
+                    children:
+                      - text: A note for the speaker or for the reader.
+
+          - slide: Where a value comes from
+            id: sheet-defaults
+            children:
+              - text: "A setting that you leave empty follows the next level. [[@sheet-fig-defaults]] lists the levels."
+              - block:
+                id: sheet-fig-defaults
+                diagram: diagrams/defaults.svg
+                alt: Six nested bars from the value on the element down to the built-in fallback
+                set: { figure_caption: The first level that has a value wins. This figure runs across both columns., figure_label: sheet-fig-defaults, figure_all_columns: true, document_media_size: text, document_media_max_height: 36mm }
+              # A layout across both text columns: it stands where the outline has it,
+              # between the figure above and the text columns of the next page.
+              - group: Two rules, side by side across both columns
+                id: sheet-rules
+                set: { all_columns: true, document_layout: columns }
+                children:
+                  - block: Set a value on the Design profile if every Lecture should use it.
+                    set: { document_view: callout, document_tone: success }
+                  - block: Set a value on a block only if this block differs.
+                    set: { document_view: callout, document_tone: warning }
+
+      - chapter: Settings you use most
+        id: sheet-settings
+        set: { page_break: true }
+        children:
+          - slide: By tab of the ribbon
+            id: sheet-settings-tables
+            children:
+              - table: Layout
+                set: { document_view: table-lane }
+                children:
+                  - group: Arrange
+                    children:
+                      - text: Flow, stack, columns, rows, splits
+                  - group: Size
+                    children:
+                      - text: Ratio, tracks, gap
+              - table: Look
+                set: { document_view: table-card }
+                children:
+                  - group: View
+                    children:
+                      - text: Plain, card, callout, statement, hero
+                  - group: Tone
+                    children:
+                      - text: Neutral to important
+              - table: Media
+                set: { document_view: table-showcase, table_columns: equal }
+                children:
+                  - group: On a Slide
+                    children:
+                      - text: Fit, fill, fixed, original
+                  - group: In the PDF
+                    children:
+                      - text: Text width, original, fixed
+              - table: Animation
+                set: { document_view: table-step }
+                children:
+                  - group: Reveal
+                    children:
+                      - text: An effect per block
+                  - group: Sequence
+                    children:
+                      - text: Children as Slides or overlays
+                  - group: Transition
+                    children:
+                      - text: Between Slides
+              - table: Visibility
+                set: { document_view: table-tag, table_orientation: rows, table_label_width: wide }
+                children:
+                  - group: Show
+                    children:
+                      - text: Both outputs
+                  - group: Presentation
+                    children:
+                      - text: Slides only
+                  - group: Document
+                    children:
+                      - text: PDF only
+                  - group: Hidden
+                    children:
+                      - text: Neither
+              - table: Tables
+                set: { document_view: table-outline, table_orientation: rows, table_label_width: wide }
+                children:
+                  - group: Orientation
+                    children:
+                      - text: Columns or rows
+                  - group: View
+                    children:
+                      - text: Nine table views
+
+          - slide: Breaks
+            id: sheet-break-slide
+            set: { column_break: true }
+            children:
+              - block: A PDF with two text columns fills the left column first. This Slide starts a new column, and its Chapter starts a new page.
+                set: { document_view: callout, document_tone: info }
+
+      - chapter: Pictures, code and layouts
+        id: sheet-breaks
+        children:
+          - slide: Picture sizes
+            id: sheet-pictures
+            children:
+              - image: images/wide.png
+                alt: A wide coloured strip
+                set: { document_media_size: text }
+              - text: Text width fills the column.
+              - image: images/mark.png
+                alt: A round mark in teal and white
+                set: { document_media_size: fixed, document_media_width: 12mm, media_align: center }
+              - text: Fixed, 12 mm wide, centred.
+
+          - slide: Code that breaks
+            id: sheet-code
+            children:
+              - text: "Long code may continue in the next column. This block may break at the lines 3 and 6."
+              - code: |
+                  # settings.yaml of the Logseq Lecturer app
+                  output-dir: ~/Lecturer
+                  logseq:
+                    url: http://127.0.0.1:12315
+                    token: ""
+                  output-layout:
+                    include-graph-name: false
+                lang: yaml
+                set: { code_break_lines: "3|6", code_line_numbers: true }
+              - text: "Sources: text and program in one document [[@source-knuth]]; typography that serves the content [[@source-tschichold]]."
+
+          - slide: Contents
+            id: sheet-references
+            children:
+              - contents: On this sheet
+                id: sheet-contents
+                set: { contents_scope: publication, contents_outputs: document, toc_depth: 1, presentation_contents_mode: "off" }
+          # A Slide with one text column runs across the page where it stands. It holds
+          # the layouts as Groups, because a layout needs the width of the page.
+          - slide: Layouts in one column
+            id: sheet-one-column
+            set: { document_columns: 1 }
+            children:
+              - text: This Slide sets one text column for itself. It runs across the page where it stands, and the two text columns end above it. Use it for layouts, wide tables and long code.
+              - code: |
+                  logseq-lecturer check "Logseq Lecturer tour" --strict
+                  logseq-lecturer generate "Logseq Lecturer tour" --output-dir out
+                lang: bash
+                set: { code_break_lines: "false", code_line_numbers: true }
+              - group: Columns with tracks
+                id: sheet-tracks
+                set: { document_layout: columns, document_layout_ratio: custom, document_column_tracks: "1fr 2fr 1fr", document_layout_gap: custom, document_layout_gap_custom: 6mm, document_placement: stretch }
+                children:
+                  - block: 1fr
+                    set: { document_view: card }
+                  - block: 2fr. This Group places its three children in tracks of its own, with a gap of 6 mm.
+                    set: { document_view: card, document_tone: neutral }
+                  - block: 1fr
+                    set: { document_view: card }
+
+              - group: Rows and placement
+                id: sheet-rows
+                set: { document_layout: rows, document_row_tracks: "auto auto", document_layout_gap: none, document_placement: center }
+                children:
+                  - block: First row, centred.
+                    set: { document_view: statement, document_tone: important }
+                  - block: Second row. The gap between the rows is None.
+                    set: { document_view: hero, document_tone: danger }
+
+              - group: Two halves
+                id: sheet-split
+                set: { document_layout: split-x, document_layout_ratio: two-one, document_layout_gap: large, document_placement: end }
+                children:
+                  - block: Side by side gives the first half twice the width here.
+                    set: { document_view: card }
+                  - block: Second half.
+                    set: { document_view: card }
+
+              - group: Other layouts
+                id: sheet-other-layouts
+                set: { document_layout: columns }
+                children:
+                  - group: Flow
+                    set: { document_layout: flow }
+                    children:
+                      - text: Flow prints the children one after another.
+                  - group: Stack
+                    set: { document_layout: stack }
+                    children:
+                      - text: Stack shares one area on a Slide.
+                  - group: Top and bottom
+                    set: { document_layout: split-y, document_layout_ratio: equal, document_layout_gap: medium }
+                    children:
+                      - text: Top and bottom has an upper part
+                      - text: and a lower part.
+
+              - group: One layout for both outputs
+                id: sheet-shared
+                set: { layout_common: columns, shared_layout_ratio: custom, shared_column_tracks: "2fr 1fr 1fr", shared_layout_gap: custom, shared_layout_gap_custom: 1.5em, shared_placement: stretch }
+                children:
+                  - block: A layout set for both outputs takes tracks and a gap as well.
+                    set: { document_view: card }
+                  - group: A stack
+                    set: { layout_common: stack }
+                    children:
+                      - text: Its children share one area on a Slide.
+                  - group: A centered stack
+                    set: { layout_common: centered-stack }
+                    children:
+                      - text: The PDF prints it in reading order.
+
+              - group: Shared rows and splits
+                id: sheet-shared-more
+                set: { layout_common: flow }
+                children:
+                  - group: Split left and right
+                    set: { layout_common: split-x, shared_layout_ratio: equal, shared_layout_gap: small, shared_placement: end }
+                    children:
+                      - group: Rows
+                        set: { layout_common: rows, shared_row_tracks: "auto auto", shared_layout_gap: none, shared_placement: center }
+                        children:
+                          - text: A shared layout of rows,
+                          - text: centred, without a gap.
+                      - group: Split top and bottom
+                        set: { layout_common: split-y, shared_layout_ratio: one-two, shared_layout_gap: medium }
+                        children:
+                          - text: Upper part
+                          - text: Lower part
+
+              # The list of Sources closes the sheet, at the full width of the page.
+              - bibliography: References
+                id: sheet-bibliography
+                set: { bibliography_scope: publication }
+  - publication: Lightning talk
+    id: lightning
+    set:
+      outputs: [presentation]
+      structure: flat
+      design_profile: "@profile-demo"
+      subtitle: Three Slides without Chapters
+      author: The Logseq Lecturer project
+      date_mode: none
+      # Without a date the left side of the default footer would be empty.
+      footer_left: "{author}"
+      footer_center: "{title}"
+      footer_right: "Slide {slide} of {slides}"
+      numbering: none
+      bibliography_enabled: true
+      citation_style: numeric
+      slide_bibliography: true
+      slide_bibliography_style: minimal
+      document_contents: false
+      auto_animate: false
+      plugins: [revealjs, laserpointer]
+      plugins_add: [scalemenu]
+      runtimes: []
+    children:
+      # A flat Lecture: its Slides are direct children, without Chapters. It
+      # generates a Presentation only and prints no date.
+      - slide: Lightning talk
+        id: lightning-title
+        set: { slide_type: title, title_slide_style: plain }
+
+      - slide: A Lecture can be a block
+        id: lightning-block
+        set: { slide_type: standard, slide_layout: columns }
+        children:
+          - block: Flat
+            set: { view: card }
+            children:
+              - text: This Lecture is a block on the page Handouts.
+              - text: Its Slides are direct children; it has no Chapters.
+          - block: Short
+            set: { view: card, tone: success }
+            children:
+              - text: It generates a Presentation only and prints no date.
+              - text: Its title Slide uses the plain style.
+
+      - slide: Old ideas
+        id: lightning-sources
+        set: { slide_bibliography: false }
+        children:
+          - text: "Working in an outline is older than the personal computer [[@source-engelbart]]. Showing data without decoration is a design principle of its own [[@source-tufte]]."
+          - text: This Lecture marks citations with numbers. The list below is a Bibliography block for this Slide.
+          - bibliography: Sources of this Slide
+            id: lightning-bibliography
+            set: { bibliography_scope: slide }
+
+      - slide: One more thing
+        id: lightning-end
+        set: { slide_layout: centered-stack, slide_bibliography_style: title-first-minimal }
+        children:
+          - quote: The best way to predict the future is to invent it.
+            set: { quote_author: Alan Kay }
+          - text: "On interfaces as a medium, see [[@source-kay]]. The Lecture lists the sources of each Slide by itself; this Slide prints them title first."

@@ -1,0 +1,1330 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 27,
+  "types": [],
+  "fields": [
+    {
+      "key": "theme_tip",
+      "apiKey": "logseq_lecturer_theme_tip",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "theme.tones.tip",
+      "legacy": [],
+      "allowedTypes": [
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "theme.tones.tip"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Theme",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "profile",
+        "help": "Theme tip color. Define a reusable design token; interpretation belongs to the selected template."
+      }
+    },
+    {
+      "key": "theme_question",
+      "apiKey": "logseq_lecturer_theme_question",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "theme.tones.question",
+      "legacy": [],
+      "allowedTypes": [
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "theme.tones.question"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Theme",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "profile",
+        "help": "Theme question color. Define a reusable design token; interpretation belongs to the selected template."
+      }
+    },
+    {
+      "key": "theme_exercise",
+      "apiKey": "logseq_lecturer_theme_exercise",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "theme.tones.exercise",
+      "legacy": [],
+      "allowedTypes": [
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "theme.tones.exercise"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Theme",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "profile",
+        "help": "Theme exercise color. Define a reusable design token; interpretation belongs to the selected template."
+      }
+    },
+    {
+      "key": "theme_solution",
+      "apiKey": "logseq_lecturer_theme_solution",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "theme.tones.solution",
+      "legacy": [],
+      "allowedTypes": [
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "theme.tones.solution"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Theme",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "profile",
+        "help": "Theme solution color. Define a reusable design token; interpretation belongs to the selected template."
+      }
+    },
+    {
+      "key": "theme_definition",
+      "apiKey": "logseq_lecturer_theme_definition",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "theme.tones.definition",
+      "legacy": [],
+      "allowedTypes": [
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "theme.tones.definition"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Theme",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "profile",
+        "help": "Theme definition color. Define a reusable design token; interpretation belongs to the selected template."
+      }
+    },
+    {
+      "key": "theme_example",
+      "apiKey": "logseq_lecturer_theme_example",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "theme.tones.example",
+      "legacy": [],
+      "allowedTypes": [
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "theme.tones.example"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Theme",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "profile",
+        "help": "Theme example color. Define a reusable design token; interpretation belongs to the selected template."
+      }
+    },
+    {
+      "key": "theme_summary",
+      "apiKey": "logseq_lecturer_theme_summary",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "theme.tones.summary",
+      "legacy": [],
+      "allowedTypes": [
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "theme.tones.summary"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Theme",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "profile",
+        "help": "Theme summary color. Define a reusable design token; interpretation belongs to the selected template."
+      }
+    }
+  ],
+  "extendFields": [],
+  "reviseFields": [
+    {
+      "key": "tone",
+      "apiKey": "logseq_lecturer_tone",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "appearance.tone",
+      "legacy": [
+        "block.tone.*"
+      ],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "neutral"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "appearance.tone"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "neutral",
+          "uuid": "c5691c04-7f2f-53a9-a0a8-7e9affb3553d",
+          "label": "Neutral",
+          "help": "Use neutral styling without a semantic emphasis.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "info",
+          "uuid": "e49b7f2e-05fc-5ae1-8749-d757a390496d",
+          "label": "Info",
+          "help": "Mark explanatory or supporting information.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "success",
+          "uuid": "6bf14f53-9006-59bc-9526-28b3ec95d90e",
+          "label": "Success",
+          "help": "Mark a positive result or successful outcome.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "warning",
+          "uuid": "afac4b01-c19e-5a46-befe-b1fc4529b7d6",
+          "label": "Warning",
+          "help": "Draw attention to a caution or potential problem.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "danger",
+          "uuid": "57987a08-0832-5f55-83b8-ea71f1b5e466",
+          "label": "Danger",
+          "help": "Mark a serious problem or failure.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "important",
+          "uuid": "9c5d2dc6-fb6e-5490-855f-2c8156180718",
+          "label": "Important",
+          "help": "Emphasize a key point or takeaway.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "tip",
+          "uuid": "4d0142ee-c703-5e36-aaa6-b95c2a9f3dc9",
+          "label": "Tip",
+          "help": "Offer practical advice.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "question",
+          "uuid": "8909c00e-5eef-56ac-bc20-04ec42c22418",
+          "label": "Question",
+          "help": "Invite a response.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "exercise",
+          "uuid": "30750648-138d-557b-b2a6-a1ef0b2f6c18",
+          "label": "Exercise",
+          "help": "Give the audience a task.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "solution",
+          "uuid": "0c85040c-1a1d-5fc7-9a78-367995333481",
+          "label": "Solution",
+          "help": "Present an answer or worked solution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "definition",
+          "uuid": "2c25c4c2-34e2-5dd3-98d8-941c5674be7c",
+          "label": "Definition",
+          "help": "Explain the meaning of a term.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "example",
+          "uuid": "224e19a1-980d-5731-9b7e-e61b128ebeea",
+          "label": "Example",
+          "help": "Illustrate a concept.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "summary",
+          "uuid": "615c1f23-e0ba-5643-bea3-5f6108bbefa4",
+          "label": "Summary",
+          "help": "Recap the main points.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "caution",
+          "uuid": "c41e9445-89b4-54fa-af49-581da609c1c3",
+          "label": "Caution",
+          "help": "Compatibility value retained for existing content. Its earlier interpretation is preserved until an explicit migration.",
+          "legacy": true,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "failure",
+          "uuid": "78628a50-0a84-56de-8d10-a374b589a478",
+          "label": "Failure",
+          "help": "Compatibility value retained for existing content. Its earlier interpretation is preserved until an explicit migration.",
+          "legacy": true,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Appearance",
+        "order": 22,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "inlineTypes": [
+          "block"
+        ],
+        "help": "Optional emphasis such as information, success or warning. Independent of View.",
+        "glyph": "block"
+      }
+    },
+    {
+      "key": "presentation_tone",
+      "apiKey": "logseq_lecturer_presentation_tone",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "appearance.tone",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "appearance.tone"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "neutral",
+          "uuid": "f46429a4-85f8-5b36-968b-f475134c98c6",
+          "label": "Neutral",
+          "help": "Use neutral styling without a semantic emphasis.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "info",
+          "uuid": "c14464d2-0d18-5287-b59c-d9a6c0dc8bda",
+          "label": "Info",
+          "help": "Mark explanatory or supporting information.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "success",
+          "uuid": "d5f09e14-b293-51c0-a05f-e5e56ae80039",
+          "label": "Success",
+          "help": "Mark a positive result or successful outcome.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "warning",
+          "uuid": "50be6bce-4f59-5089-bf69-df545542d625",
+          "label": "Warning",
+          "help": "Draw attention to a caution or potential problem.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "danger",
+          "uuid": "a644374c-21cf-58a3-b07f-da6ee8066904",
+          "label": "Danger",
+          "help": "Mark a serious problem or failure.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "important",
+          "uuid": "cb42bd58-6cee-507e-9fed-56ccc1033fa9",
+          "label": "Important",
+          "help": "Emphasize a key point or takeaway.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "tip",
+          "uuid": "58be2015-b288-5330-b3ad-cba2300a4bae",
+          "label": "Tip",
+          "help": "Offer practical advice.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "question",
+          "uuid": "3d0d9307-7072-5855-b118-76b7ccf27410",
+          "label": "Question",
+          "help": "Invite a response.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "exercise",
+          "uuid": "4849950c-d944-5955-98cf-34820c745530",
+          "label": "Exercise",
+          "help": "Give the audience a task.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "solution",
+          "uuid": "46bc42b6-d8b6-5072-9f31-0cca9dc152f9",
+          "label": "Solution",
+          "help": "Present an answer or worked solution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "definition",
+          "uuid": "ea98de21-0a18-5c67-8ac8-3cf0a4f03c3b",
+          "label": "Definition",
+          "help": "Explain the meaning of a term.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "example",
+          "uuid": "3eec397f-ea3d-5aac-9901-f30f7f48aab0",
+          "label": "Example",
+          "help": "Illustrate a concept.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "summary",
+          "uuid": "2c7a5482-c62f-597a-926c-969713e8038f",
+          "label": "Summary",
+          "help": "Recap the main points.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "caution",
+          "uuid": "74031903-a2a7-5143-be26-58ca518fb74a",
+          "label": "Caution",
+          "help": "Compatibility value retained for existing content. Its earlier interpretation is preserved until an explicit migration.",
+          "legacy": true,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "failure",
+          "uuid": "4a97f8f2-8c45-5d9a-80ce-496a95d93272",
+          "label": "Failure",
+          "help": "Compatibility value retained for existing content. Its earlier interpretation is preserved until an explicit migration.",
+          "legacy": true,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Output overrides",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "outputs",
+        "help": "tone. Set a local value; leave it unset to use the applicable default."
+      }
+    },
+    {
+      "key": "document_tone",
+      "apiKey": "logseq_lecturer_document_tone",
+      "type": "default",
+      "cardinality": "one",
+      "target": "document",
+      "path": "appearance.tone",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "appearance.tone"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "neutral",
+          "uuid": "b092d780-74d4-5124-94ab-8a73bd026f3c",
+          "label": "Neutral",
+          "help": "Use neutral styling without a semantic emphasis.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "info",
+          "uuid": "2426ec65-26ab-59be-9d9d-1b0540533681",
+          "label": "Info",
+          "help": "Mark explanatory or supporting information.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "success",
+          "uuid": "46f7ab60-4d5f-50fc-97ae-32e56eb95069",
+          "label": "Success",
+          "help": "Mark a positive result or successful outcome.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "warning",
+          "uuid": "b9cc5613-a4b6-5eba-bfc1-34046a2816c7",
+          "label": "Warning",
+          "help": "Draw attention to a caution or potential problem.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "danger",
+          "uuid": "232267b9-e5b7-5862-9b21-82861c43d6ff",
+          "label": "Danger",
+          "help": "Mark a serious problem or failure.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "important",
+          "uuid": "d60f5845-1370-59cf-a3bf-0c178f32a995",
+          "label": "Important",
+          "help": "Emphasize a key point or takeaway.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "tip",
+          "uuid": "fe93d170-ecb7-5e8a-b18c-18a6ceb1c4bc",
+          "label": "Tip",
+          "help": "Offer practical advice.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "question",
+          "uuid": "853f4f01-82f5-5e29-9f39-fb0ad28e95ba",
+          "label": "Question",
+          "help": "Invite a response.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "exercise",
+          "uuid": "1e1e0412-7733-569d-a2a0-ab195c037cd1",
+          "label": "Exercise",
+          "help": "Give the audience a task.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "solution",
+          "uuid": "1b497d0c-cdc5-58dd-bcfb-789826c45a0e",
+          "label": "Solution",
+          "help": "Present an answer or worked solution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "definition",
+          "uuid": "653d72d7-b019-5606-8070-a65763efffa6",
+          "label": "Definition",
+          "help": "Explain the meaning of a term.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "example",
+          "uuid": "305495c0-4f61-59cf-ac7d-cb78edd47de5",
+          "label": "Example",
+          "help": "Illustrate a concept.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "summary",
+          "uuid": "153ec598-621b-5213-986f-4c6ebe884206",
+          "label": "Summary",
+          "help": "Recap the main points.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "caution",
+          "uuid": "892b2e21-8654-5af5-86e1-dd983d47b448",
+          "label": "Caution",
+          "help": "Compatibility value retained for existing content. Its earlier interpretation is preserved until an explicit migration.",
+          "legacy": true,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "failure",
+          "uuid": "c0514112-1a37-52eb-a25a-0f9eda14e30c",
+          "label": "Failure",
+          "help": "Compatibility value retained for existing content. Its earlier interpretation is preserved until an explicit migration.",
+          "legacy": true,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Output overrides",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "outputs",
+        "help": "tone. Set a local value; leave it unset to use the applicable default."
+      }
+    },
+    {
+      "key": "default_block_tone",
+      "apiKey": "logseq_lecturer_default_block_tone",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "defaults.block.tone",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "defaults.block.tone"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "neutral",
+          "uuid": "c58e857b-1335-56a2-a3cd-feb1cd395eb4",
+          "label": "Neutral",
+          "help": "Use neutral styling without a semantic emphasis.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "info",
+          "uuid": "737c68de-c6b5-51da-a429-c0f11671ed84",
+          "label": "Info",
+          "help": "Mark explanatory or supporting information.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "success",
+          "uuid": "1daa04eb-3f79-5a01-ae5f-ed90ece2f9a9",
+          "label": "Success",
+          "help": "Mark a positive result or successful outcome.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "warning",
+          "uuid": "b7f06d03-0360-5d18-816a-c1648a1677f3",
+          "label": "Warning",
+          "help": "Draw attention to a caution or potential problem.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "danger",
+          "uuid": "1749c47a-5919-5eef-b153-094b89b1074b",
+          "label": "Danger",
+          "help": "Mark a serious problem or failure.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "important",
+          "uuid": "2798a4cf-831a-5351-94c7-914030ad9d65",
+          "label": "Important",
+          "help": "Emphasize a key point or takeaway.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "tip",
+          "uuid": "e613c27f-4d67-54d1-a5c8-5a9b1d2e6aa3",
+          "label": "Tip",
+          "help": "Offer practical advice.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "question",
+          "uuid": "6e8590a7-e3f2-5bda-a024-8583fe7fefea",
+          "label": "Question",
+          "help": "Invite a response.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "exercise",
+          "uuid": "02e3487c-9efc-516f-982c-4d4370070fd9",
+          "label": "Exercise",
+          "help": "Give the audience a task.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "solution",
+          "uuid": "f0c45cc5-851c-5109-9149-51919450a072",
+          "label": "Solution",
+          "help": "Present an answer or worked solution.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "definition",
+          "uuid": "a817cb1f-8a98-5975-9965-1478a5acf5dd",
+          "label": "Definition",
+          "help": "Explain the meaning of a term.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "example",
+          "uuid": "950c0b4e-71f3-5161-a8b2-6951fa1ee608",
+          "label": "Example",
+          "help": "Illustrate a concept.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "summary",
+          "uuid": "35752393-5d79-54f4-ace3-f255e0bd787b",
+          "label": "Summary",
+          "help": "Recap the main points.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Design defaults",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "profile",
+        "help": "Set the reusable default block tone for descendants of the matching content type. Local fields override this design default; Start values instead write local values."
+      }
+    }
+  ],
+  "producerProjections": {
+    "schema-manifest.json": "de73867bf1efad8f00523147bcc4241bca2b2b47d8c5fa63f100590fc3e6a8e5",
+    "authoring-contract.json": "0056bab315ce5775d8a927839e5b3c23ec1f8191f7bd97864355f126bd6a0b0f",
+    "source-record-contract.json": "0b2d6385ec81a4ac279a8915334e47f3ca887cccaa5a80535d3f184fdfebb6b2"
+  },
+  "candidateProducerProjections": {
+    "schema-manifest.json": "de73867bf1efad8f00523147bcc4241bca2b2b47d8c5fa63f100590fc3e6a8e5",
+    "authoring-contract.json": "0056bab315ce5775d8a927839e5b3c23ec1f8191f7bd97864355f126bd6a0b0f",
+    "source-record-contract.json": "0b2d6385ec81a4ac279a8915334e47f3ca887cccaa5a80535d3f184fdfebb6b2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "revealVersion": "5.1.0",
+  "source": "Repository-vendored reveal.js 5.1.0 distribution; official tag license",
+  "license": "MIT",
+  "sha256": {
+    "reveal.js": "bdc99754f36fb1c2da172679fe50ad255a069dfaa5f52efa69bc4dd22ed9a17f",
+    "reveal.css": "9cbc5082797d938f0ee780328790a131ae3d7bc5c09c176e77927c174f29e60a",
+    "highlight.js": "3d58fbfb3fb64e4c2c1c0288347ab4174847b281538fe93f056e90b9b5a608ca",
+    "REVEAL-LICENSE.txt": "34014800f4126ac2525e224166f099f26628612e95c41f76d70841b63138c989",
+    "highlight.css": "f7dd521a579d8e92380787b98fc2dc49425b05b00ce7117697ef973f95e50300",
+    "HIGHLIGHT-LICENSE.txt": "6c081431591d9df696c82dc598fe1423765b8a299b200ed00b281afd0f64c490"
+  },
+  "highlightVersion": "11.9.0"
+}

@@ -1,0 +1,18 @@
+
+> publisher-extension-native-e2e@0.1.0 test
+> playwright test --grep contextual code
+
+
+Running 1 test using 1 worker
+
+(node:184814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:184814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS native contextual write/read-back: 6b000b13-c61d-4e54-9105-ff9ccfedf426
+PASS native contextual write/read-back: 6b000b14-6263-4e73-b94c-e57364e03cae
+PASS installed export: passed
+PASS reparenting removed the stale Publisher editor without saving its draft
+  ✓  1 specs/slide-context-formatting.spec.mjs:13:1 › contextual code formatting saves untagged direct and nested Slide content in the native host (57.1s)
+
+  1 passed (59.0s)

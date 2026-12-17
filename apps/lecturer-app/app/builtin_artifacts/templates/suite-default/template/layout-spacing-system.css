@@ -1,0 +1,164 @@
+/* ------------------------------------------------- */
+/* Presentation Layout System */
+/* ------------------------------------------------- */
+
+slide-deck .reveal .slides .slide-layout {
+}
+
+slide-deck .reveal .slides section[data-layout] {
+    /* Reveal writes display:block inline during its layout pass; layout slides
+       need flex so the inner .slide-layout can receive bounded height. */
+    display: flex !important;
+    flex-direction: column;
+}
+
+slide-deck .reveal .slides section[data-layout] > .slide-layout {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+slide-deck .reveal .slides .slide-layout[data-layout="stack"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slide-layout-gap, 1rem);
+}
+
+/* A compact group: only the OUTER spacers grow, never the content cells.
+   Use sibling margins instead of gap so spacers add no extra inner gaps. */
+slide-deck .reveal .slides .slide-layout[data-layout="centered-stack"] {
+    display: flex;
+    flex-direction: column;
+}
+
+slide-deck .reveal .slides .slide-layout[data-layout="centered-stack"]::before,
+slide-deck .reveal .slides .slide-layout[data-layout="centered-stack"]::after {
+    content: "";
+    min-height: 0;
+    flex-basis: 0;
+    flex-shrink: 0;
+}
+
+slide-deck .reveal .slides .slide-layout[data-layout="centered-stack"]::before {
+    flex-grow: var(--slide-layout-space-before, 40);
+}
+
+slide-deck .reveal .slides .slide-layout[data-layout="centered-stack"]::after {
+    flex-grow: var(--slide-layout-space-after, 60);
+}
+
+slide-deck .reveal .slides .slide-layout[data-layout="centered-stack"] > .slide-layout-cell {
+    display: flow-root;
+    flex: 0 0 auto;
+}
+
+slide-deck .reveal .slides .slide-layout[data-layout="centered-stack"] > .slide-layout-cell + .slide-layout-cell {
+    margin-top: var(--slide-layout-gap, 1rem);
+}
+
+/* Remove default outer content margins; explicit inline p.margin still wins. */
+slide-deck .reveal .slides .slide-layout[data-layout="centered-stack"] > .slide-layout-cell > :first-child {
+    margin-top: 0;
+}
+
+slide-deck .reveal .slides .slide-layout[data-layout="centered-stack"] > .slide-layout-cell > :last-child {
+    margin-bottom: 0;
+}
+
+slide-deck .reveal .slides .slide-layout[data-layout="rows"] {
+    display: grid;
+    grid-template-rows: var(
+        --slide-layout-rows,
+        repeat(var(--slide-layout-count), 1fr)
+    );
+    gap: var(--slide-layout-gap, 1rem);
+}
+
+slide-deck .reveal .slides .slide-layout[data-layout="columns"] {
+    display: grid;
+    grid-template-columns: var(
+        --slide-layout-columns,
+        repeat(var(--slide-layout-count), 1fr)
+    );
+    gap: var(--slide-layout-gap, 1rem);
+}
+
+slide-deck .reveal .slides .slide-layout-cell {
+    min-width: 0;
+}
+
+slide-deck .reveal .slides .slide-layout-cell:has(> img.r-stretch),
+slide-deck .reveal .slides .slide-layout-cell:has(> video.r-stretch) {
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+slide-deck .reveal .slides .slide-layout-cell > img.r-stretch,
+slide-deck .reveal .slides .slide-layout-cell > video.r-stretch {
+    position: absolute;
+    inset: var(--slide-layout-media-inset, 0);
+    width: calc(
+        100% - var(--slide-layout-media-inset, 0) -
+            var(--slide-layout-media-inset, 0)
+    );
+    height: calc(
+        100% - var(--slide-layout-media-inset, 0) -
+            var(--slide-layout-media-inset, 0)
+    );
+    object-fit: var(--slide-layout-media-fit, contain);
+    display: block;
+    margin: 0;
+}
+
+/* Compact cells have intrinsic height, unlike the bounded grid cells above. */
+slide-deck .reveal .slides .slide-layout[data-layout="centered-stack"] > .slide-layout-cell > img.r-stretch,
+slide-deck .reveal .slides .slide-layout[data-layout="centered-stack"] > .slide-layout-cell > video.r-stretch {
+    position: static;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+}
+
+slide-deck
+    .reveal
+    .slides
+    .slide-layout[data-layout-place="center"]
+    > .slide-layout-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+slide-deck
+    .reveal
+    .slides
+    .slide-layout[data-layout-place="start"]
+    > .slide-layout-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+slide-deck
+    .reveal
+    .slides
+    .slide-layout[data-layout-place="end"]
+    > .slide-layout-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+slide-deck
+    .reveal
+    .slides
+    .slide-layout[data-layout-place="stretch"]
+    > .slide-layout-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+}

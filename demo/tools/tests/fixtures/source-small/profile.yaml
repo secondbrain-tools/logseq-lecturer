@@ -1,0 +1,6 @@
+page: Fixture profile
+id: profile
+type: design-profile
+set:
+  default_block_view: card
+  theme_accent: "#005f73"

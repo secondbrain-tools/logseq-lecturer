@@ -1,0 +1,34 @@
+{
+  "provenance": "synthetic preflight vectors derived from observed native block/link; not live host captures",
+  "expectedPolicy": "Native embeds are unsupported initially, including self, repeated and cyclic forms; preflight must terminate without expansion.",
+  "cases": {
+    "selfEmbed": [
+      {
+        "id": 900001,
+        "uuid": "aaee7ac9-56c9-59ad-8e48-4795bfeefc4c",
+        "title": "",
+        "link": {
+          "id": 900001
+        }
+      }
+    ],
+    "cyclicEmbeds": [
+      {
+        "id": 900002,
+        "uuid": "db9a0d89-3184-55ba-82db-20135fb6231d",
+        "title": "",
+        "link": {
+          "id": 900003
+        }
+      },
+      {
+        "id": 900003,
+        "uuid": "d9222ef0-8f33-51b2-a3be-294bdc9d6574",
+        "title": "",
+        "link": {
+          "id": 900002
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+
+> publisher-extension-native-e2e@0.1.0 test
+> playwright test --grep contextual code
+
+
+Running 1 test using 1 worker
+
+(node:178804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:178804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS native contextual write/read-back: 6b000aa1-628e-46bd-8e60-259e0b22b4f3
+PASS native contextual write/read-back: 6b000aa2-22f8-44cf-bdf6-af58bf93ba1f
+PASS installed export: passed

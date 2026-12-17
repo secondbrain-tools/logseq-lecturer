@@ -1,0 +1,145 @@
+name: Release candidate qualification
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+# scripts/release.py qualifies the wheel on Python 3.13.18, the interpreter of the
+# AppImage. No uv release lists the Xft-enabled python-build-standalone 20261208 builds yet
+# (ADR-suite-013). uv installs them from this hash-pinned list instead.
+env:
+  UV_PYTHON_DOWNLOADS_JSON_URL: ${{ github.workspace }}/scripts/uv-python-downloads.json
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y squashfs-tools python3-jsonschema
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.8.17'
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm run setup
+      - run: npm run check && npm run migration:check && npm test
+      - run: npx --no-install openspec validate --all --strict
+      - run: sh scripts/book.sh build
+      - run: npm run build
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run test:ribbon --workspace logseq-plugin-lecturer
+      - run: npm run build:appimage
+      - run: npm run release:candidate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+  installed:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y squashfs-tools python3-jsonschema
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.8.17'
+      - run: sudo apt-get update && sudo apt-get install -y xvfb poppler-utils
+      - run: sudo apt-get install -y libfuse2 || sudo apt-get install -y libfuse2t64
+      - name: Enable FUSE on the hosted runner
+        run: |
+          if ! test -c /dev/fuse; then sudo modprobe fuse; fi
+          test -c /dev/fuse
+          sudo chown "$(id -u):$(id -g)" /dev/fuse
+      - run: npm run setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate
+          path: dist/
+      - run: chmod +x dist/*.AppImage
+      - run: xvfb-run -a npm run release:qualify
+        env:
+          SUITE_PLATFORM: ${{ matrix.os }}
+          SUITE_REQUIRE_MOUNT: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qualification-${{ matrix.os }}
+          path: build/qualification/*.json
+          if-no-files-found: error
+  native:
+    needs: build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y squashfs-tools python3-jsonschema
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.8.17'
+      # The production content-fit specs generate their video fixtures with FFmpeg.
+      - run: sudo apt-get update && sudo apt-get install -y xvfb poppler-utils ffmpeg
+      - run: npm run setup
+      - run: npx --no-install playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate
+          path: dist/
+      - run: chmod +x dist/*.AppImage
+      - run: xvfb-run -a npm --prefix apps/lecturer-plugin/tests/e2e test -- --grep 'Ribbon|contextual code formatting|Publication pages keep their editor'
+      - run: xvfb-run -a python3 scripts/release.py native
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qualification-native
+          path: |
+            build/qualification/
+            apps/lecturer-plugin/output/playwright/native/
+          if-no-files-found: warn
+  verified-bundle:
+    needs: [build, installed, native]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y squashfs-tools python3-jsonschema
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate
+          path: dist/
+      # The installed receipts are single files at the root of their artifacts.
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: qualification-ubuntu-*
+          path: build/qualification/
+          merge-multiple: true
+      # The native artifact keeps its repository-relative paths.
+      - uses: actions/download-artifact@v4
+        with:
+          name: qualification-native
+          path: .
+      - run: python3 scripts/release.py assemble
+      - run: python3 scripts/release.py check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-release
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30

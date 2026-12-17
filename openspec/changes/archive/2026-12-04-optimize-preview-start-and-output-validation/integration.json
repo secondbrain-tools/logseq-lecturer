@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "change": "optimize-preview-start-and-output-validation",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "1db0b434054e02e9484370d92fc63af11878633d65a06e926274342e4305dded"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "415337362e94f783132d50cadb0ca767fb8f1fcccfd184a6ce4dca131dbf2775"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "345ce622325ddf1d43cad9299f1dd912f02b739df4c8f31a3d1985a0dbd8cc0b"
+    },
+    {
+      "path": "design.md",
+      "sha256": "7c8b43a4a71192e2f86d293d1fe6ad2961530e9687ecef7bf637497dadfb0fb4"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "9e2e26e673cdd54c35a70ceac5ba611d1d4f7dbda41bb47bcf0b510a9c216c59"
+    },
+    {
+      "path": "evidence/baseline-direct-combined.json",
+      "sha256": "4149c24d0ea8606a34f97cc27b88aac7f11870da2edd49259918dc9f50e10964"
+    },
+    {
+      "path": "evidence/baseline-direct-heavy-browser.json",
+      "sha256": "baec3d9810760871c2c6444c02532b1e4b71215599d9f5612c8d32328cf3f9d2"
+    },
+    {
+      "path": "evidence/baseline-direct-heavy-io.json",
+      "sha256": "b20ef227487ee24720b321a1844969c21a01097c8b8ced9e989045481e007e90"
+    },
+    {
+      "path": "evidence/baseline-direct-heavy.json",
+      "sha256": "2d9a881339e940cdd2824b7437d1f52deaac7b74d9763cf79c181338c7b50527"
+    },
+    {
+      "path": "evidence/baseline-direct-small-browser.json",
+      "sha256": "2aa224fa7ee39f0a6679c239e292ec29c34ab997ea71ed65b533297640f7ea52"
+    },
+    {
+      "path": "evidence/baseline-direct-small.json",
+      "sha256": "19046b5a06d07bc66d96340d8d85faa1fbd3e9695e99b775a0937d39d1d5c850"
+    },
+    {
+      "path": "evidence/baseline-history-combined.json",
+      "sha256": "8e85fcaeaedc53bba9b38a22c6b20a3206d26ffd36897599e8f269aebf1c2136"
+    },
+    {
+      "path": "evidence/baseline-history-heavy-browser.json",
+      "sha256": "96fb7dfac28e0a85c5ed8ce421e708d9ff32f8ed0f7c4d7f8ee93e1150af6290"
+    },
+    {
+      "path": "evidence/baseline-history-heavy.json",
+      "sha256": "e8b76d7e680070b37f1dd0bb667cf09545e9a43c69c63448b6331f2d594caac3"
+    },
+    {
+      "path": "evidence/baseline-history-small-browser.json",
+      "sha256": "3d10bc9769a2138103823d476f37e177b12aa27541c2b35abf3d518eeca7eb00"
+    },
+    {
+      "path": "evidence/baseline-history-small.json",
+      "sha256": "1989ceed5f950473c39b7fd94e0b8bb92251f6f243782fbf2ea999a0b0503338"
+    },
+    {
+      "path": "evidence/candidate-browser-driver-smoke.json",
+      "sha256": "39fa2dc7eddae53e124c7ad2afd8e08f9329d29d2df54be299611f4565fd5146"
+    },
+    {
+      "path": "evidence/candidate-cold-driver-smoke.json",
+      "sha256": "57971bfa82f1f0404df9dfac44a0979abfd1c97926bd263cb6a5282c07f80e55"
+    },
+    {
+      "path": "evidence/candidate-direct-combined.json",
+      "sha256": "4093703210aa31002c20b6e5016cf38f1dfc0a7e3d494c189832a340ae7a5fe0"
+    },
+    {
+      "path": "evidence/candidate-direct-heavy-browser.json",
+      "sha256": "fd653d6683b9f12b4f1cd1655f396b9fede62102bcef701e231ba1e363403990"
+    },
+    {
+      "path": "evidence/candidate-direct-heavy-io.json",
+      "sha256": "f0ac4c6c8ad619c52176357c216d3b4f33a0445abc87d22fb6cd54067146d045"
+    },
+    {
+      "path": "evidence/candidate-direct-heavy.json",
+      "sha256": "ab93fc42667c49e53f1765426b5d3b3c6b235eefb95b88e08d1354cdfcd6c638"
+    },
+    {
+      "path": "evidence/candidate-direct-small-browser.json",
+      "sha256": "2e5add943a349515018eac9dba47c7094e2df2b8673036d078916ca2b058a867"
+    },
+    {
+      "path": "evidence/candidate-direct-small.json",
+      "sha256": "3ef1634595ad0a9423bd1328234def55e8869d9c81f75fbf562b54c30c11f515"
+    },
+    {
+      "path": "evidence/candidate-history-combined.json",
+      "sha256": "f0e3ae237b13fb10b6ba5e102f5824bcd2eeb0f8e03a36aa8fa5b5a41a76cf8f"
+    },
+    {
+      "path": "evidence/candidate-history-heavy-browser.json",
+      "sha256": "9cbbb71efcb76fa658cc37a92951c56b0204d52ef2a8dc320a1fddaf3030fce7"
+    },
+    {
+      "path": "evidence/candidate-history-heavy.json",
+      "sha256": "5b2c9ad2013898ed811e9395c31e0c3256609a7281dbb42862ab1785fa2053aa"
+    },
+    {
+      "path": "evidence/candidate-history-small-browser.json",
+      "sha256": "f2502c10f2f68d8b1dc0666f55578849e00b7040a9845f01cf14ed3ac95f1ccd"
+    },
+    {
+      "path": "evidence/candidate-history-small.json",
+      "sha256": "fc0b083681347004c48c30f17241cab68224aa22092928d3b666955db62a9baf"
+    },
+    {
+      "path": "evidence/installed-export-summary.json",
+      "sha256": "291dc6e766eebbb1316f35d124f890d1dd2a262e9592005d9e2f1c030412bd98"
+    },
+    {
+      "path": "evidence/installed-watcher-summary.json",
+      "sha256": "d37c75b48cf38c4c767d6439201204bb8f3184ef819d504a581a827cb7fede9b"
+    },
+    {
+      "path": "evidence/protected-f127ade.sha256",
+      "sha256": "9d260c5240f233b9588b1b815784c5c40a5e6979a2e08f9f48a7609e4136974b"
+    },
+    {
+      "path": "evidence/template-qualification/templates.json",
+      "sha256": "9993f59040cb52d10881b3daa13a8fef449d714054665772d87c8884308cb5ed"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "ed7e2bc6417b06adceb3ef53b8cfbe2f2efce89a8b739cddb9ce3ee4d4f74359"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "9992757ab8b393b0d4276b1e1126913d5b896039df3152c6cd48eee05a97e6cb"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "9ef6db4afadab28ee4b2108908a3866d1bbe1dd05b9d56825ed2d348704016e2"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "bf089e0f345969c4592694c9b15a9a5805bdd4f746861111875e31b3088f3afe"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "5577eb506e0d91f3e60e9efd406f396b26c17bab43a06a6162ff92a2e4b0662a"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Both direct-output requirements and all retained scenarios match the reviewed suite foundation merge.",
+    "files": [
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "51440854921c4b5046c3dbfa4ba2c1df19871127ca96f9b1cd8307c0b93b6b4e"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Published the reviewed Preview, validation and App Component startup bindings in the maintained implementation map.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "f6e2938055079e43e7301787c1f606e2738f13ad7b3531c8cdc9c577835dff0a"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed and fingerprinted the maintained baseline, contracts, catalogs, documentation and migration evidence. Verification records the reconciliation of the active performance overlay and the reference-anchor checks.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "b48bade096f19310126c31b873106d54c6878d092baadf8fcf05bf395d3864b0"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "f6e2938055079e43e7301787c1f606e2738f13ad7b3531c8cdc9c577835dff0a"
+      },
+      {
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": "7c14a97b0cc4df09bd81697b4d61837897bf0e6538dfb5c59331f8b52093af44"
+      },
+      {
+        "path": "openspec/system-architecture/quality-requirements.md",
+        "sha256": "0f2c9eb5559d9981f29ad2b8c726a317468e5fa3b5e7cce057ab043d451053f3"
+      },
+      {
+        "path": "apps/publisher/contracts/drafts/artifact-lifecycle-contract.json",
+        "sha256": "0f647b237a6d0701b355dd3196c16b114b7403e922b6707b0f00b871f0aff7d1"
+      },
+      {
+        "path": "apps/publisher/README.md",
+        "sha256": "5942a2823f3af54f2cb23af6533e520083eff153ebd61b9038a742a515e094bf"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "b4f436cb12078bfca599047a9c4346cae3585dcc2eae1f8fab0ba572a06a6b83"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "a45f97fe6bfd6bb500a4a3f717b0fc1d7b75ed410fc03c158b3bd347f839130e"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "51440854921c4b5046c3dbfa4ba2c1df19871127ca96f9b1cd8307c0b93b6b4e"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/system-architecture/glossary.md"
+    ]
+  }
+}

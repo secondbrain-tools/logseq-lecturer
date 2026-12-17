@@ -1,0 +1,6 @@
+Using Python 3.13.7 environment at: /tmp/neutral-runtime
+Resolved 12 packages in 64ms
+Prepared 1 package in 407ms
+Uninstalled 1 package in 203ms
+Installed 1 package in 61ms
+ ~ logseq-publisher==0.9.0 (from file:///tmp/neutral-wheel/logseq_publisher-0.9.0-py3-none-any.whl)

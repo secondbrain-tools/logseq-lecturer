@@ -1,0 +1,112 @@
+# What the Demo graph does not show, and why. The coverage test of the
+# repository fails for every type, implemented field and current choice of the
+# authoring contract that is neither used in an outline file nor listed here,
+# and for every entry here that the contract no longer has or the source uses.
+types:
+  callout: A legacy type. A Block with the view Callout and a tone replaces it.
+  question: A legacy type. A Block with a view and a tone replaces it.
+  exercise: A legacy type. A Block with a view and a tone replaces it.
+  browser-pane: A Browser Pane shows a page from a server that runs beside the Presentation. The Demo graph has to generate and open from files alone.
+  logo: &logo The tour shows the look of the bundled Theme, which has no logo. The user guide describes how to add one.
+
+fields:
+  browser_url: A setting of the Browser Pane type, which the Demo graph leaves out.
+  domain_preset: A setting of the Browser Pane type, which the Demo graph leaves out.
+  project_directory: A setting of the Browser Pane type, which the Demo graph leaves out.
+  port: A setting of the Browser Pane type, which the Demo graph leaves out.
+  icon: A setting of the Browser Pane type, which the Demo graph leaves out.
+  drawio_steps: &drawio A Draw.io diagram needs the Draw.io desktop program in the version the app requires on the machine that generates. The Demo graph has to generate with the app and FFmpeg alone; its diagrams are SVG files.
+  drawio_viewport: *drawio
+  drawio_padding: *drawio
+  drawio_max_scale: *drawio
+  drawio_min_scale: *drawio
+  drawio_duration: *drawio
+  drawio_easing: *drawio
+  preset_id: The built-in catalog contains no Preset. The field selects one from a separate catalog.
+  theme_extensions: The field replaces a Theme token of Suite Default for one Design profile. The Demo graph shows the tokens of the bundled Theme as they are.
+  runtimes_add: The only built-in Runtime is part of the default composition, so adding it changes nothing.
+  bibliography_style_custom: A custom reference style needs a style file, and the Demo graph carries none.
+  chapter_start_variant: The short tour has no automatic Chapter openings. The reference tour uses standard openings.
+  logo_use: *logo
+  logo_slides: *logo
+
+choices:
+  asset_mode:
+    copy: &assets The choice changes how the files of a generation are stored and not what a reader sees. The tour sets Auto.
+    symlink: *assets
+    hybrid: *assets
+  bibliography_style:
+    custom: A custom reference style needs a style file, and the Demo graph carries none.
+    mla: &styles The tour prints its references in the APA style and the cheat sheet in the IEEE style. The other styles change only the formatting of that list.
+    harvard: *styles
+    chicago-author-date: *styles
+  date_format:
+    numeric: &dates The Demo profile writes the tour's date in the long English form. Suite Default writes the numeric form when no format is chosen, and the other forms differ only in the order and language of the same parts.
+    iso: *dates
+    long-de: *dates
+    month-year-de: *dates
+    month-year-en: *dates
+  date_mode:
+    generation: The plugin writes this start value itself. The Demo graph fixes its dates so that its outputs do not change from day to day.
+  outputs:
+    none: A Lecture without outputs generates nothing that the Demo graph could show.
+  numbering:
+    alpha: The Design profile of the cheat sheet sets Roman numerals. Letters differ only in the numeral.
+  default_block_view:
+    statement: &default A default takes the same choices as the setting it presets. The tour shows every choice on a block and one default on a Design profile and on a Chapter.
+    hero: *default
+    callout: *default
+  default_block_tone:
+    info: *default
+    success: *default
+    warning: *default
+    danger: *default
+    important: *default
+    tip: *default
+    question: *default
+    exercise: *default
+    solution: *default
+    definition: *default
+    example: *default
+    summary: *default
+  presentation_tone: &perOutputTones
+    tip: &sharedTone Chapter 5 shows this Tone on a shared Block. The per-output example demonstrates independent overrides with the original six Tones.
+    question: *sharedTone
+    exercise: *sharedTone
+    solution: *sharedTone
+    definition: *sharedTone
+    example: *sharedTone
+    summary: *sharedTone
+  document_tone: *perOutputTones
+  default_table_view:
+    table-panel: *default
+    table-lane: *default
+    table-card: *default
+    table-showcase: *default
+    table-step: *default
+    table-tag: *default
+    table-outline: *default
+  default_slide_layout:
+    stack: *default
+    columns: *default
+    rows: *default
+    split-x: *default
+    split-y: *default
+    centered-stack: *default
+  default_block_layout:
+    stack: *default
+    columns: *default
+    rows: *default
+    split-x: *default
+    split-y: *default
+    centered-stack: *default
+  presentation_view:
+    table-plain: &perOutput The view for one output takes the same choices as View. Chapter 6 of the tour shows the nine table views with View, and the cheat sheet shows them with the view for the PDF.
+    table-band: *perOutput
+    table-panel: *perOutput
+    table-lane: *perOutput
+    table-card: *perOutput
+    table-showcase: *perOutput
+    table-step: *perOutput
+    table-tag: *perOutput
+    table-outline: *perOutput

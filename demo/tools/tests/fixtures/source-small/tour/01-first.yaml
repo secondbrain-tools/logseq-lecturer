@@ -1,0 +1,25 @@
+- chapter: First chapter
+  id: first
+  children:
+    - slide: Columns
+      id: columns
+      set: { slide_layout: columns, layout_ratio: one-two }
+      children:
+        - block: A card that refers to [[@picture]]
+          set: { view: card, tone: info }
+        - image: images/dot.png
+          id: picture
+          alt: One dot
+          set: { presentation_media_size: fixed, presentation_media_width: 12em }
+        - code: |
+            print("hello")
+          lang: python
+          set: { code_line_numbers: true, code_highlights: "1" }
+        - text: Plain text needs no type.
+    - slide: The same picture again
+      id: again
+      children:
+        - image: images/dot.png
+          id: picture-again
+          alt: The dot once more
+          set: { presentation_media_size: fit }

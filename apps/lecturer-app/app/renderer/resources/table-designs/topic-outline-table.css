@@ -1,0 +1,66 @@
+/** topic-outline-table
+ *
+ * Usage:
+ * <table class="topic-outline-table is-column-table">
+ * <table class="topic-outline-table is-row-table">
+ */
+
+table.pub-table.topic-outline-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 1.6rem auto);
+
+    color: #2a3a49;
+
+    --topic-column-gap: 1.2rem;
+    --row-column-gap: 1rem;
+    --row-gap: 0.45rem;
+    --row-label-width: 38%;
+
+    --topic-border: rgb(42 58 73 / 0.16);
+    --topic-muted-bg: rgb(42 58 73 / 0.035);
+
+    --topic-th-padding: 0.75rem 0.9rem;
+    --topic-td-padding: 0.75rem 0.95rem;
+}
+
+table.pub-table.topic-outline-table th,
+table.pub-table.topic-outline-table td {
+    border: none;
+    text-align: left;
+    vertical-align: top;
+    background: transparent;
+    color: #2a3a49;
+}
+
+table.pub-table.topic-outline-table th {
+    padding: var(--topic-th-padding);
+
+    font-size: 0.92em;
+    font-weight: 780;
+    line-height: 1.25;
+
+    border-bottom: 3px solid var(--brand-red);
+}
+
+table.pub-table.topic-outline-table td {
+    padding: var(--topic-td-padding);
+
+    background: var(--topic-muted-bg);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px var(--topic-border);
+}
+
+table.pub-table.topic-outline-table.is-row-table th {
+    width: var(--row-label-width);
+    border-bottom: none;
+    border-left: 4px solid var(--brand-red);
+    border-radius: 8px 0 0 8px;
+    background: transparent;
+}
+
+table.pub-table.topic-outline-table.compact {
+    --topic-th-padding: 0.55rem 0.75rem;
+    --topic-td-padding: 0.6rem 0.8rem;
+    --row-gap: 0.3rem;
+}

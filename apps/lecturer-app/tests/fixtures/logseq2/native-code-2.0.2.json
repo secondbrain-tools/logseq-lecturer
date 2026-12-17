@@ -1,0 +1,64 @@
+{
+  "hostVersion": "2.0.2",
+  "inputFingerprint": "0a9f8604962fa2d16220da65cee62c80a9961f89d30fef2510c8d73e9abede77",
+  "graphUuid": "00000000-4f8c-4a40-97c9-b0b70b1f7dae",
+  "raw": {
+    "parent": {
+      "id": 332
+    },
+    ":plugin.property.logseq-lecturer/logseq_lecturer_reveal_step": {
+      "id": 337
+    },
+    "tags": [
+      {
+        "id": 177
+      }
+    ],
+    "id": 336,
+    ":plugin.property.logseq-lecturer/logseq_lecturer_code_break_lines": {
+      "id": 370
+    },
+    "updated-at": 1793842382021,
+    "uuid": "5d1ad878-30fd-55ed-8902-2281f7586939",
+    ":logseq.property.code/lang": "python",
+    "created-at": 1793842164746,
+    "content": "```python\nNATIVE_CODE_1 = 1\nNATIVE_CODE_2 = 2\nNATIVE_CODE_3 = 3\nNATIVE_CODE_4 = 4\n```",
+    "order": "a1",
+    "title": "```python\nNATIVE_CODE_1 = 1\nNATIVE_CODE_2 = 2\nNATIVE_CODE_3 = 3\nNATIVE_CODE_4 = 4\n```",
+    ":plugin.property.logseq-lecturer/logseq_lecturer_code_line_numbers": false,
+    "full-title": "```python\nNATIVE_CODE_1 = 1\nNATIVE_CODE_2 = 2\nNATIVE_CODE_3 = 3\nNATIVE_CODE_4 = 4\n```",
+    ":plugin.property.logseq-lecturer/logseq_lecturer_reveal_effect": {
+      "id": 276
+    },
+    "page": {
+      "id": 327
+    },
+    ":logseq.property.node/display-type": "code",
+    ":plugin.property.logseq-lecturer/logseq_lecturer_code_highlights": {
+      "id": 369
+    },
+    "refs": [
+      {
+        "id": 23
+      },
+      {
+        "id": 177
+      },
+      {
+        "id": 274
+      },
+      {
+        "id": 296
+      },
+      {
+        "id": 300
+      },
+      {
+        "id": 301
+      },
+      {
+        "id": 302
+      }
+    ]
+  }
+}

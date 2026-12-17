@@ -1,0 +1,14 @@
+{
+  "version": "0.9.0",
+  "schemaVersion": 16,
+  "pluginBuild": "9572182ea79c96b7",
+  "pluginBundleSha256": "5e179b9c6c3aab8c125f302f17fe63fec459ad2ba080f94e99911191e0c1db36",
+  "pluginZipSha256": "b6408b183ca463bab574db7024bf98609112561b76250f45062233ddeff266ef",
+  "publisherWheel": "logseq_publisher-0.9.0-py3-none-any.whl",
+  "publisherWheelSha256": "909e07892fdf305e1d5d6436ff5ad016acb9c1e1723436b9cfde830621afbb3b",
+  "contractManifestSha256": "706acb111ff177f19ed7b38a25a402b14eca3f17ea72baef3af92cbccfbea0ac",
+  "producerSchemaSha256": "e41de8c7b6eb0f609c02e90a9b730414113a883e2dc99902f6ad6bb19634bdb8",
+  "qualificationManifestSha256": "2ce65ac2818add748b91253fb174a719a202eca2609d8cdcb2768542859c3bfb",
+  "qualificationReceipt": "presentation-contents-a6682ef913655091.json",
+  "qualificationReceiptSha256": "a6682ef913655091249463df4aa8bc7e87def5091924d2cf8fadb27ba631a9d7"
+}

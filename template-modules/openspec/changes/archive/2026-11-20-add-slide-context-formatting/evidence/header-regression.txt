@@ -1,0 +1,4 @@
+PASS: styled labels, stored values and buttons share a header above the block; empty summaries reserve no row
+PASS: native class replacement and header removal/remount keep exactly one heading in the same frame
+PASS: edit mode expands fields beneath the header and returns to a compact empty header
+PASS: narrow layout fits; label visibility and CSS-only fallback restore correctly

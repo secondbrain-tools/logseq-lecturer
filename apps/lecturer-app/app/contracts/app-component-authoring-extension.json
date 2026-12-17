@@ -1,0 +1,823 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 14,
+  "types": [
+    {
+      "key": "app-component",
+      "uuid": "5c03d039-850e-5372-91a4-49d46481cd9e",
+      "legacy": false,
+      "abstract": false,
+      "parents": [
+        "block"
+      ],
+      "contexts": [
+        "slide"
+      ],
+      "contextPolicy": "nearest structure ancestor; ordinary content containers are transparent",
+      "nativeObjects": [
+        "page",
+        "block"
+      ],
+      "initialValues": {},
+      "properties": [
+        "block_type",
+        "visibility",
+        "reveal_effect",
+        "reveal_step",
+        "child_reveal",
+        "view",
+        "tone",
+        "presentation_view",
+        "presentation_tone",
+        "document_view",
+        "document_tone",
+        "slide_layout",
+        "placement",
+        "column_tracks",
+        "row_tracks",
+        "layout_common",
+        "document_layout",
+        "layout_gap",
+        "layout_gap_custom",
+        "layout_ratio",
+        "shared_layout_gap",
+        "shared_layout_gap_custom",
+        "shared_layout_ratio",
+        "shared_column_tracks",
+        "shared_row_tracks",
+        "shared_placement",
+        "document_layout_gap",
+        "document_layout_gap_custom",
+        "document_layout_ratio",
+        "document_column_tracks",
+        "document_row_tracks",
+        "document_placement",
+        "layout_position",
+        "halign",
+        "valign",
+        "reveal_custom",
+        "sequence_mode",
+        "advance_mode",
+        "advance_interval",
+        "animation_duration",
+        "presentation_media_size",
+        "document_media_size",
+        "presentation_media_preferred_height",
+        "presentation_media_min_height",
+        "document_media_max_height",
+        "presentation_media_width",
+        "presentation_media_height",
+        "document_media_width",
+        "document_media_height",
+        "media_fit",
+        "media_align",
+        "media_shadow",
+        "media_border",
+        "media_width",
+        "media_height",
+        "presentation_media_autoscale",
+        "media_shadow_custom",
+        "media_border_custom",
+        "media_blend",
+        "lightbox",
+        "video_loop",
+        "code_line_numbers",
+        "code_highlights",
+        "code_width",
+        "code_max_height",
+        "code_break_lines",
+        "figure_caption",
+        "figure_label",
+        "figure_reference",
+        "figure_all_columns",
+        "drawio_steps",
+        "drawio_viewport",
+        "drawio_padding",
+        "drawio_max_scale",
+        "drawio_min_scale",
+        "drawio_duration",
+        "drawio_easing",
+        "page_break",
+        "document_columns",
+        "column_break",
+        "all_columns",
+        "presentation_bullets",
+        "document_bullets",
+        "font_scale",
+        "font_size",
+        "margin",
+        "margin_top",
+        "margin_right",
+        "margin_bottom",
+        "margin_left",
+        "padding",
+        "padding_top",
+        "padding_right",
+        "padding_bottom",
+        "padding_left",
+        "block_background",
+        "position",
+        "float_position",
+        "legacy_column_width",
+        "app_component_app_id",
+        "app_component_id"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "key": "app_component_app_id",
+      "apiKey": "logseq_lecturer_app_component_app_id",
+      "type": "default",
+      "cardinality": "one",
+      "path": "appComponent.appId",
+      "target": "presentation",
+      "legacy": [],
+      "allowedTypes": [
+        "app-component"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "appComponent.appId"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": false,
+        "group": "Content",
+        "order": 70,
+        "inline": false,
+        "glyph": "plug",
+        "help": "App ID. Set a local value; leave it unset to use the applicable default."
+      }
+    },
+    {
+      "key": "app_component_id",
+      "apiKey": "logseq_lecturer_app_component_id",
+      "type": "default",
+      "cardinality": "one",
+      "path": "appComponent.id",
+      "target": "presentation",
+      "legacy": [],
+      "allowedTypes": [
+        "app-component"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "appComponent.id"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": false,
+        "group": "Content",
+        "order": 70,
+        "inline": false,
+        "glyph": "block",
+        "help": "Component ID. Set a local value; leave it unset to use the applicable default."
+      }
+    }
+  ],
+  "extendFields": [
+    {
+      "key": "slide_layout",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "placement",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "column_tracks",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "row_tracks",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "visibility",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "reveal_effect",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "reveal_step",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "child_reveal",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "sequence_mode",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "advance_mode",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "advance_interval",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "animation_duration",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_columns",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "page_break",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "view",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "tone",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "presentation_view",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "presentation_tone",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_view",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_tone",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "layout_common",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_layout",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "layout_gap",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "layout_gap_custom",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "layout_ratio",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "shared_layout_gap",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "shared_layout_gap_custom",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "shared_layout_ratio",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "shared_column_tracks",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "shared_row_tracks",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "shared_placement",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_layout_gap",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_layout_gap_custom",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_layout_ratio",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_column_tracks",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_row_tracks",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_placement",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "layout_position",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "halign",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "valign",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "reveal_custom",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "media_align",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "media_fit",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "media_shadow",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "media_border",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "media_width",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "media_height",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "presentation_media_width",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "presentation_media_height",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_media_width",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_media_height",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "media_shadow_custom",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "media_border_custom",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "media_blend",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "lightbox",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "video_loop",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "code_line_numbers",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "code_highlights",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "code_width",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "code_max_height",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "code_break_lines",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "figure_caption",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "figure_label",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "figure_reference",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "figure_all_columns",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "drawio_steps",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "drawio_viewport",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "drawio_padding",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "drawio_max_scale",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "drawio_min_scale",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "drawio_duration",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "drawio_easing",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "column_break",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "all_columns",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "presentation_bullets",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "document_bullets",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "font_scale",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "font_size",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "margin",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "margin_top",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "margin_right",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "margin_bottom",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "margin_left",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "padding",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "padding_top",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "padding_right",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "padding_bottom",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "padding_left",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "block_background",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "position",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "float_position",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "legacy_column_width",
+      "allowedTypes": [
+        "app-component"
+      ]
+    },
+    {
+      "key": "block_type",
+      "allowedTypes": [
+        "app-component"
+      ],
+      "choices": [
+        {
+          "key": "app-component",
+          "uuid": "78a031d6-4059-5bbe-a2d3-4e9879b401d2",
+          "label": "App Component",
+          "help": "A component from a selected app. Child blocks are static fallback content.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ]
+    }
+  ],
+  "producerProjections": {
+    "schema-manifest.json": "0e4e397eefc63d3f11a2d26b4465a07827fa8a79195b537776ff046737d8fb0b",
+    "authoring-contract.json": "56feda453e3f6f0e33d763eaef2143c1ece54649da78db56de063b7b080fce78",
+    "source-record-contract.json": "126bc460a183767164aa713b4f60792dd57bca91722cc33d83e4b9341b7f8118"
+  }
+}

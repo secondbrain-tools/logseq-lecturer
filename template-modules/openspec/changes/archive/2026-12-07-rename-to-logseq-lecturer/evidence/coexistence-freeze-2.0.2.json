@@ -1,0 +1,43 @@
+{
+  "host": "Logseq 2.0.2 (isolated E2E host)",
+  "date": "2026-12-06",
+  "subject": "Window freeze when the Publisher 0.9 plugin and the Lecturer plugin both show a header on the same block (design, Apply refinement 14)",
+  "firstObservation": {
+    "run": "Migrate from Publisher live test, profile migration-13, with the extended fixture of refinement 13",
+    "migration": "completed with zero differences (5 nodes, 5 tag assignments, 7 values) at 12:57:45Z",
+    "failure": "The Lecturer export after the migration returned NATIVE_TIMEOUT (logseq.App.getAppInfo); the window answered no call after about 12:57:50Z",
+    "end": "The frozen window was ended by hand after 1.3 h; the harness diagnostic had waited on the frozen page"
+  },
+  "reproduction": {
+    "method": "Reopened the migrated graph of profile migration-13 with a browser trace (devtools.timeline, v8, blink, v8.cpu_profiler); temporary probe, not kept in the suite",
+    "steps": [
+      "13:28:47Z ready, only Lecturer loaded: responsive for 20 s",
+      "13:29:10Z Publisher 0.9 and Lecturer loaded: responsive for 20 s on the start page",
+      "13:29:31Z opened the page 'Migration lecture' (blocks tagged in both namespaces)",
+      "13:29:51Z the window no longer answered"
+    ],
+    "trace": {
+      "openSliceAtEnd": "RunMicrotasks, open for 15.3 s",
+      "alternatingCallbacks": [
+        "Publisher 0.9 dist/index.js:5122 (MutationObserver callback of its outline controls)",
+        "Lecturer dist/index.js:5157 (MutationObserver callback of its outline controls)"
+      ],
+      "sampledCallPath": "observer callback -> scheduleDOM -> attachRoot -> Element.prepend, in both plugins",
+      "note": "The Playwright snapshot recorder also observed the mutations (26.5 % of samples); it does not cause the loop"
+    }
+  },
+  "afterFix": {
+    "method": "Same probe on a copy of the same migrated graph with the rebuilt Lecturer plugin",
+    "steps": [
+      "13:35:55Z Publisher 0.9 and Lecturer loaded",
+      "13:36:16Z opened 'Migration lecture': responsive for 40 s",
+      "13:36:57Z Lecturer Setup shown with the migration section open: responsive for 40 s",
+      "13:37:38Z opened 'Migration extras': responsive for 40 s"
+    ],
+    "blockChildren": "section.lp-outline-controls | section.ll-outline-controls | div.block-main-container | div.ls-block-content-indent"
+  },
+  "nativeBlockParts": {
+    "method": "Children of every block element on 'Migration lecture' with only Lecturer loaded",
+    "observed": ["div.block-main-container", "div.ls-block-content-indent", "div.block-children-container"]
+  }
+}

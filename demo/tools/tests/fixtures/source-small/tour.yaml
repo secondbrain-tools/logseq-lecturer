@@ -1,0 +1,9 @@
+page: Fixture tour
+id: tour
+type: publication
+set:
+  outputs: [presentation, document]
+  design_profile: "@profile"
+  publication_date: "2026-12-12"
+include:
+  - tour/01-first.yaml

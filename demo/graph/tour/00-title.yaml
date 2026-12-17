@@ -1,0 +1,11 @@
+# The title Slide. The first Slide of a Lecture is a title Slide; its style
+# comes from the Design profile, and it is part of the Presentation only.
+- slide: Logseq Lecturer tour
+  id: title
+  set: { slide_type: title }
+  children:
+    - slide-background:
+      id: title-background
+      image: images/backdrop.png
+      alt: Bands of teal with three circles
+      set: { background_fit: cover, background_position: center, background_media_opacity: 0.85 }

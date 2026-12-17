@@ -1,0 +1,18 @@
+diff --git a/apps/publisher/app/renderer/resources/runtime/native-runtime.css b/apps/publisher/app/renderer/resources/runtime/native-runtime.css
+index db2b7b3..32ec055 100644
+--- a/apps/publisher/app/renderer/resources/runtime/native-runtime.css
++++ b/apps/publisher/app/renderer/resources/runtime/native-runtime.css
+@@ -13,9 +13,11 @@
+ .pub-reveal .pub-media { max-width:100%; }
+ /* Reveal retains nearby slides in the DOM; forced flex must not expose them. */
+ .pub-reveal:not(.overview) .slides>section:not(.present) { visibility:hidden; }
+-/* Keep the authored layout width while fitting its height below the chrome. */
++/* Keep the authored layout width while fitting its height below the chrome.
++   Scale from the top-left corner so shrunk content stays aligned with the
++   slide title instead of appearing indented. */
+ .pub-reveal .pub-content.pub-fit-content { position:relative; overflow:hidden; }
+-.pub-reveal .pub-fit-content>.pub-children { position:absolute; top:0; left:0; width:100%; height:calc(100% / var(--pub-content-scale,1))!important; transform:scale(var(--pub-content-scale,1)); transform-origin:top center; }
++.pub-reveal .pub-fit-content>.pub-children { position:absolute; top:0; left:0; width:100%; height:calc(100% / var(--pub-content-scale,1))!important; transform:scale(var(--pub-content-scale,1)); transform-origin:top left; }
+ .pub-reveal .pub-fit-content>.pub-children>.pub-cell,
+ .pub-reveal .pub-fit-content>.pub-children[data-layout=flow] { overflow:visible; }
+ 

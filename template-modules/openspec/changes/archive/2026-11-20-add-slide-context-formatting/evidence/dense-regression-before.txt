@@ -1,0 +1,59 @@
+Fixture report: lock type / Group.
+[2026-11-20T08:08:24.687Z] Prepare choice provenance: Block type / Table.
+[2026-11-20T08:08:24.700Z] Prepare choice provenance: Block type / Contents.
+[2026-11-20T08:08:24.721Z] Prepare choice provenance: Block type / Bibliography.
+[2026-11-20T08:08:24.736Z] Prepare choice provenance: Block type / Slide background.
+[2026-11-20T08:08:24.759Z] Prepare choice provenance: Block type / Block background.
+[2026-11-20T08:08:24.790Z] Stored choices verified: Block type: 13/13 (origin + choice links).
+[2026-11-20T08:08:24.808Z] Configure native default: Structure
+[2026-11-20T08:08:24.831Z] Verify stored schema: reread tag-property, parent and choice relationships
+[2026-11-20T08:08:24.853Z] Verified #lp.Node: 0/0 direct tag properties.
+[2026-11-20T08:08:24.869Z] Verified #lp.Structure: 0/0 direct tag properties.
+[2026-11-20T08:08:24.885Z] Verified #lp.Publication: 43/43 direct tag properties.
+[2026-11-20T08:08:24.903Z] Verified #lp.PublicationGroup: 1/1 direct tag properties.
+[2026-11-20T08:08:24.919Z] Verified #lp.Chapter: 16/16 direct tag properties.
+[2026-11-20T08:08:24.947Z] Verified #lp.Slide: 102/102 direct tag properties.
+[2026-11-20T08:08:24.968Z] Verified #lp.Block: 93/93 direct tag properties.
+[2026-11-20T08:08:24.988Z] Verified #lp.Block.Callout: 1/1 direct tag properties.
+[2026-11-20T08:08:25.006Z] Verified #lp.Block.Question: 0/0 direct tag properties.
+[2026-11-20T08:08:25.024Z] Verified #lp.Block.Exercise: 0/0 direct tag properties.
+[2026-11-20T08:08:25.040Z] Verified #lp.Block.Quote: 1/1 direct tag properties.
+[2026-11-20T08:08:25.057Z] Verified #lp.Block.OutputNote: 1/1 direct tag properties.
+[2026-11-20T08:08:25.072Z] Verified #lp.Block.BrowserPane: 5/5 direct tag properties.
+[2026-11-20T08:08:25.083Z] Verified #lp.Configuration: 0/0 direct tag properties.
+[2026-11-20T08:08:25.096Z] Verified #lp.DesignProfile: 48/48 direct tag properties.
+[2026-11-20T08:08:25.113Z] Verified #lp.Block.Group: 4/4 direct tag properties.
+[2026-11-20T08:08:25.135Z] Verified #lp.Block.Table: 14/14 direct tag properties.
+[2026-11-20T08:08:25.151Z] Verified #lp.Block.Contents: 7/7 direct tag properties.
+[2026-11-20T08:08:25.164Z] Verified #lp.Block.Bibliography: 1/1 direct tag properties.
+[2026-11-20T08:08:25.177Z] Verified #lp.Slide.Background: 5/5 direct tag properties.
+[2026-11-20T08:08:25.187Z] Verified #lp.Block.Background: 5/5 direct tag properties.
+[2026-11-20T08:08:25.198Z] Verified #lp.Source: 17/17 direct tag properties.
+[2026-11-20T08:08:25.208Z] Verified #lp.Source.Contributor: 4/4 direct tag properties.
+[2026-11-20T08:08:25.223Z] Stored schema verification passed.
+tags: 23/23
+properties: 219/219
+choices: 407/407
+tagProperties: 368/368
+parents: 22/22
+[2026-11-20T08:08:25.234Z] Installation complete. Stored tag-property assignments were verified. Existing content and custom labels were preserved.
+[2026-11-20T08:08:25.245Z] Native empty Publisher fields are configured to stay hidden. Reload Logseq to refresh its native property display.
+Browser errors: []
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: idle plain/code/media blocks must not each reserve a helper row
+
+11 !== 0
+
+    at file:///home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/tests/slide-context-ui-smoke.mjs:39:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 11,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

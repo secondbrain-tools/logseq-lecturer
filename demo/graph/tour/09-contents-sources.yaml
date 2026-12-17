@@ -1,0 +1,130 @@
+# Chapter 9: what Lecturer writes for you: contents, references and visibility.
+- chapter: Contents and sources
+  id: contents
+  set: { chapter_start_layout: stacked }
+  children:
+    - slide: Chapter openings
+      id: contents-openings
+      children:
+        - text: "Most Chapters of this tour opened with a roadmap. The Lecture sets that as the **Mode** of the chapter-start slide. The Chapter on media chose **Both**."
+        - block: "Modes of a chapter-start slide"
+          set: { view: card }
+          children:
+            - text: "**Off** opens with the first Slide."
+            - text: "**Presentation roadmap** lists all Chapters and marks the current one."
+            - text: "**Chapter contents** lists the Slides of the Chapter."
+            - text: "**Both** shows the two lists."
+        - text: "This Chapter has no opening Slide. It places both lists itself, and a placed list takes the place of the generated one."
+
+    - slide: A contents block where you want it
+      id: contents-placed
+      set: { hide_header: true, slide_layout: columns }
+      children:
+        - contents: The whole tour
+          id: contents-roadmap
+          set:
+            contents_scope: publication
+            contents_outputs: both
+            presentation_contents_mode: roadmap
+            presentation_contents_layout: side-by-side
+            presentation_contents_depth: 1
+            presentation_contents_highlight: true
+            presentation_contents_roadmap_heading: All chapters
+            toc_depth: 1
+            toc_highlight: true
+        - image: images/portrait.png
+          alt: A portrait picture with a yellow circle
+          set: { presentation_media_size: fit }
+
+    - slide: Contents of one Chapter
+      id: contents-chapter
+      children:
+        - contents: This chapter
+          id: contents-chapter-list
+          set:
+            contents_scope: chapter
+            contents_outputs: presentation
+            presentation_contents_mode: chapter-contents
+            presentation_contents_layout: stacked
+            presentation_contents_depth: 2
+            presentation_contents_highlight: false
+            presentation_contents_chapter_contents_heading: Slides of this chapter
+          children:
+            - block-background:
+              image: images/paper.png
+              alt: A light dotted paper texture
+              set: { background_fit: cover, background_media_opacity: 0.18 }
+
+    - slide: Both lists on one Slide
+      id: contents-both
+      set: { hide_header: true }
+      children:
+        - contents: Tour and chapter
+          id: contents-both-lists
+          set:
+            contents_scope: chapter
+            contents_outputs: presentation
+            presentation_contents_mode: both
+            presentation_contents_layout: side-by-side
+            presentation_contents_highlight: true
+            presentation_contents_roadmap_heading: All chapters
+            presentation_contents_chapter_contents_heading: This chapter
+
+    - slide: Citing a source
+      id: contents-citing
+      set: { slide_bibliography: true, slide_bibliography_style: title-first }
+      children:
+        - text: "A **Source** is a page or a block of that type. To cite it, link it in the text."
+        - text: "Logseq keeps the outline [[@source-logseq-docs]], and the slides run on reveal.js [[@source-reveal]]. The idea is old [[@source-knuth]]."
+        - text: "This Slide prints its own references below; that is **On each slide** in the group **Sources**."
+
+    - slide: Referring to figures
+      id: contents-figures
+      set: { slide_layout: columns, layout_ratio: two-one }
+      children:
+        - group: Figure references
+          children:
+            - text: "A picture, diagram or table with a **Reference label** can be linked like a page."
+            - text: "The way from outline to output is shown in [[@fig-pipeline]], and [[@fig-defaults]] shows where a value comes from."
+            - text: "Tables work the same way: see [[@tables-first]]."
+        - image: images/lectern.png
+          id: fig-lectern
+          alt: A lectern with open notes
+          set: { figure_caption: A captioned picture gets a number., figure_label: fig-lectern, figure_reference: the lectern picture, presentation_media_size: fit }
+
+    - slide: Who sees what
+      id: contents-visibility
+      set: { slide_layout: columns, layout_gap: small }
+      children:
+        - block: In both outputs
+          set: { view: card, visibility: show }
+          children:
+            - text: "**Always** is the normal case."
+        - block: On the Slide only
+          set: { view: card, tone: info, visibility: presentation }
+          children:
+            - text: This block is missing in the PDF.
+        - block: In the PDF only
+          set: { view: card, tone: success, visibility: document }
+          children:
+            - text: This block is missing on the Slide.
+        - block: Hidden
+          set: { view: card, tone: danger, visibility: hidden }
+          children:
+            - text: This block is in the outline and in no output.
+
+    - slide: A Slide for the Presentation only
+      id: contents-only-presentation
+      set: { visibility: presentation, slide_layout: centered-stack }
+      children:
+        - block: The PDF skips this Slide.
+          set: { view: statement }
+        - text: "**Visibility** works on Slides and whole Chapters as well as on blocks."
+
+    - slide: References
+      id: contents-references
+      children:
+        - bibliography: Sources of this chapter
+          id: contents-bibliography
+          set: { bibliography_scope: chapter }
+        - text: "A **Bibliography** block lists the cited sources of the Slide, the Chapter or the whole Lecture. The Lecture chooses the citation and the reference style."

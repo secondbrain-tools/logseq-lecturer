@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 24,
+  "types": [],
+  "fields": [],
+  "extendFields": [],
+  "reviseFields": [
+    {
+      "key": "slide_background",
+      "apiKey": "logseq_lecturer_slide_background",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "slide.background",
+      "legacy": [],
+      "allowedTypes": [
+        "slide"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "slide.background"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Slide",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "help": "Solid color of the Slide, for example #e9c46a. An image or video is a separate ll.Slide.Background block inside the Slide. A block surface uses Block background.",
+        "glyph": "slide"
+      }
+    },
+    {
+      "key": "contents_image",
+      "apiKey": "logseq_lecturer_contents_image",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "contents.image",
+      "legacy": [],
+      "allowedTypes": [
+        "contents"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.image"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 35,
+        "inline": true,
+        "help": "Optional image asset path or URL for this Contents block. Use a normal image sibling in a Columns layout for a fully custom TOC slide.",
+        "glyph": "structure"
+      }
+    },
+    {
+      "key": "contents_image_position",
+      "apiKey": "logseq_lecturer_contents_image_position",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "contents.imagePosition",
+      "legacy": [],
+      "allowedTypes": [
+        "contents"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "retired",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "property": "contents_image",
+          "exists": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "right"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.imagePosition"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "left",
+          "uuid": "dfbf8afb-0055-54d4-860b-9175e69268ba",
+          "label": "Image left",
+          "help": "Image left — Where the image appears relative to this explicitly placed TOC.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "right",
+          "uuid": "ef5fb701-5935-5ea3-8cc3-5b8aa43beed3",
+          "label": "Image right",
+          "help": "Image right — Where the image appears relative to this explicitly placed TOC.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "above",
+          "uuid": "4a1ee26f-1c7c-5bc5-bbe0-8a29df802421",
+          "label": "Image above",
+          "help": "Image above — Where the image appears relative to this explicitly placed TOC.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "below",
+          "uuid": "d0a49818-373d-5de7-afce-55e626eabc16",
+          "label": "Image below",
+          "help": "Image below — Where the image appears relative to this explicitly placed TOC.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "background",
+          "uuid": "9ee8b756-da8b-590e-9d0b-bf2bc310b499",
+          "label": "Background image",
+          "help": "Background image — Where the image appears relative to this explicitly placed TOC.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 35,
+        "inline": true,
+        "showWhen": {
+          "property": "contents_image",
+          "exists": true
+        },
+        "help": "Where the image appears relative to this explicitly placed TOC.",
+        "glyph": "structure"
+      }
+    }
+  ],
+  "producerProjections": {
+    "schema-manifest.json": "b0841c369483dde6ba314333090b8908aac15d35e3f68356bb256bfe0989cd25",
+    "authoring-contract.json": "c8538bb907bb30e72301c81bd881d89b6d48b462444369fc18fe220ffc8a6a10",
+    "source-record-contract.json": "5c92f5e08ac51018bdd0c4a8ba31e27fa67449157812613b0a35d12e70a7c8df"
+  }
+}

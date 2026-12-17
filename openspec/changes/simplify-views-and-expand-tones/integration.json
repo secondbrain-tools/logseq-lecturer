@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "change": "simplify-views-and-expand-tones",
+  "evidence": "verification.md",
+  "inputs": [],
+  "requirements": {
+    "status": "pending",
+    "reason": "Reconcile the three deltas after the overlapping ribbon and Suite Default requirements described in impact.md.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "Publish the Authoring model additions and the implementation map with the links identified in companions/publication.md.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Check the catalog, glossary, contract references, rendered books and demonstration after integration.",
+    "files": [],
+    "references": []
+  }
+}

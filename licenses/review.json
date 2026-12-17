@@ -1,0 +1,1504 @@
+[
+  {
+    "changes": "Selected paths recolored for Lecturer.",
+    "compatibility": "compatible",
+    "evidence": "Checked template-modules/tone-icons/LICENSE against 3.35.0 package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/alert-circle.svg": "b6354407e0d1a6b2a37ec0239e1d5d915fc888c4ddd03c9993f64be3fd31df83",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/alert-octagon.svg": "cdcd024c89263d5d0b0c31d0bae7e41735f0d410eba36731f05ae3e16c9008a4",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/alert-triangle.svg": "30d7e3c2a96093b6547c34d13b44eadbb3652f0ca35f87597e86e80244dad845",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/book.svg": "026f0dd075105f40ad4fc779f9f0e25284a780ba6dff11fea969c9888771a193",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/bulb.svg": "123acd6fb23d4db352709be5710200c27071f1da2b82fd6bc9da891adc1217fe",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/circle-check.svg": "b8dd5a1adacb75881618c149cb5ca4b1bcadc65422218c3b561a59477ac744be",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/circle-x.svg": "fa43bcb8692d0ee40ee973ba6251ec6ec9764038ed67eb480efaceff0ee294cf",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/circle.svg": "3c21e486b2b086fac1f4ea511aaae5747c36229d662537c1eb36bd2481027570",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/exclamation-circle.svg": "abb97efb949a2420b3a452f5690e62cecc51144e9aa70c2f08a8909a21cceb6a",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/flask.svg": "16cc2dbd488e60dac98ceb0f578a79b74ebffe7243d4d5675a104b5103c7e973",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/help-circle.svg": "3d96a1d3fd84543ef5b97596cf91abf88d138fb0764a2b53be7edeb8e8f12c78",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/info-circle.svg": "cc158f3f638dda14cb200ae71be610f4dbd68b1d7ff7f3a6a6a8b099e6e5e7e3",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/key.svg": "f5cb5e7bd25843e414435255e599b5b6ce76be7db18edffc264df9e596a618a8",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/list-check.svg": "dc3b63e0e30b097426e31fe5dd33d8f8a3a0b8c1ac5663099124f7830a5c42ea",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/pencil.svg": "f8f593a648f30d874e37669bfe019c5ef27efde69a5a0501afd608f6ae6901d2",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tabler-icons/shield-exclamation.svg": "411270bc22f6186bf69acece52245ca1323e864db1de9902ba8cdc079556a95b",
+      "apps/lecturer-plugin/config/tone-icons.js": "07ad71747d8a7777e04191c378d72bf95bd6855a7622c01fa71c28bff6530c27",
+      "scripts/tone_icons.py": "257d5999c335ce5e7a15e97a066518347abbbb60090041b7ca66c81e370a120c",
+      "template-modules/tone-icons/LICENSE": "5a3b65e1ad6a081759fde376fe14e2cd88552a9ebea89a8168f34eab1e96109f",
+      "template-modules/tone-icons/manifest.json": "0a5015c2a02d0d6a71dca77ecc34c1df45defa49a970e97720d2850d9bd0515d"
+    },
+    "license": "MIT",
+    "name": "Tabler Icons",
+    "notices": [
+      "template-modules/tone-icons/LICENSE"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage",
+      "export",
+      "plugin"
+    ],
+    "url": "https://tabler.io/icons",
+    "version": "3.35.0"
+  },
+  {
+    "changes": "Selected exports bundled and minified. A legacy warning link was removed.",
+    "compatibility": "compatible",
+    "evidence": "Checked apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/three-license.txt against 0.160.0 package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/three-license.txt": "1a3ddc3d420dd577f8fd368ba702f5453fc2ff1703c447c56541fa5890366dcb",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/three.js": "25f49ace5635a43325d7c0c1a65f923d5c98ab45d90ae9c26780836c4101ce5e",
+      "demo/tools/build-three.mjs": "d701f0bb01aa3e274ff9a810b813612a3cb5e6164650b9445d744660dbae6325"
+    },
+    "license": "MIT",
+    "name": "Three.js",
+    "notices": [
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/three-license.txt"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage",
+      "export"
+    ],
+    "url": "https://github.com/mrdoob/three.js/tree/r160",
+    "version": "0.160.0"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/fonts/source-sans-3/OFL.txt against 2010–2022 / bundled digest package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/fonts/source-sans-3/OFL.txt": "db4728023c37bd1db542fd14ff9e4f3bcc23836b8374f6fe1f2351d38c2996d5",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/fonts/source-sans-3/SourceSans3-Bold.ttf": "9214b9d95e4231c609802815c2646c98174e2102d0d37f88978a7f8e71006e6a",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/fonts/source-sans-3/SourceSans3-BoldIt.ttf": "7978291fc1bf314db887e0366853b33c5cf2e964c7b95cfb9ce403a6ec46a842",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/fonts/source-sans-3/SourceSans3-It.ttf": "192afd78f0f54a3c69eaf02d43f4d9a821e9d6110e41d3d25d61a7385cd580e4",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/fonts/source-sans-3/SourceSans3-Regular.ttf": "4644c81b86ec9caaa76b634889968ed3c4f4f52f054855933acc7c2b21e53b0f"
+    },
+    "license": "OFL-1.1",
+    "name": "Source Sans 3",
+    "notices": [
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/fonts/source-sans-3/OFL.txt"
+    ],
+    "obligations": "Include the OFL with font files. Respect the reserved name Source.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage",
+      "export"
+    ],
+    "url": "https://github.com/adobe-fonts/source-sans",
+    "version": "2010–2022 / bundled digest"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/LICENSE against 2010–2012 / bundled digest package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/LICENSE": "bb5f5f9b59ff3ab358efed2c5436e8aa2e12444959c4bde82167b874d5db1b1c",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.eot": "ad4b0799608b5dc860cc3bd7ff4781f2d9e13144e48a2e3d9321ce57c5a12f2a",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.ttf": "d13268affb2204223a1b6b8483afd989a0e2b20bff853eae05fe5d0d32de8ed9",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-italic.woff": "05d3615fdbe7d35c62d6a1308dc48e3985016b69e65926ed37b99fe7e6b297dc",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.eot": "dce8869d25c3abcecb33a3486a3c70bb76aed17c21a74069ee83949b1d209c9b",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.ttf": "c1865d89d798bc2119872b17774361c7406974b9568121a617007e02af344981",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-regular.woff": "d4eaa48ba450f4dd2d024ab5b0e895c73c81475718e5453fd1890254c16b7a57",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.eot": "ebb8918da92bae172dfe322a3947929b3df2330dccc6f13c7d8e8ed3815e1696",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.ttf": "a53e27232eff5f0bc1ba1c0af7e0759f0aaaf5c0636370b4c54f83c4652ba924",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibold.woff": "b0abd2736335424f9fd3eb27974a36d03783b3db141e0801dca7d3a635218b46",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.eot": "dfe0b47abfa0fdb0504d7be14015fa3f1cf9647b97ffd8b3bfcceb25c60f4fa6",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.ttf": "e8ec22b619599ef4088c788ec410ea3e70481acc9ec43cc0a7fcd00da6441646",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.woff": "7225cacc06c2f360367c138daa4ce727c2a0d26e42875b1f9e802f181fdb81c5",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/source-sans-pro.css": "5292b4fb38f4e609bf20cd98b3e5c039dbd7271d1c9174302305fbaaf42035cc"
+    },
+    "license": "OFL-1.1",
+    "name": "Source Sans Pro",
+    "notices": [
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/fonts/source-sans-pro/LICENSE"
+    ],
+    "obligations": "Include the OFL with font files. Respect the reserved name Source.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage",
+      "export"
+    ],
+    "url": "https://github.com/adobe-fonts/source-sans",
+    "version": "2010–2012 / bundled digest"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked apps/lecturer-app/app/fonts/DEJAVU-LICENSE.txt against Bundled digest package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/fonts/DEJAVU-LICENSE.txt": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "apps/lecturer-app/app/fonts/DejaVuSans-Bold.ttf": "d1c3ff99f1e1ce1827a33efd4dad81f40babda06bff9e43bd7591c86662a287b",
+      "apps/lecturer-app/app/fonts/DejaVuSans-BoldOblique.ttf": "0c6513ec0ec9f1ab20911c1bc504d8147181b4a629617a554a4a1e5092217a98",
+      "apps/lecturer-app/app/fonts/DejaVuSans-Oblique.ttf": "407e832b067328af32a4941b1fc96be1affb88a2727cb8a95c752c310018217a",
+      "apps/lecturer-app/app/fonts/DejaVuSans.ttf": "690243adfefe0ce154b547db6205794bd30ac4277275179517a90994f4980648",
+      "apps/lecturer-app/app/fonts/DejaVuSansMono-Bold.ttf": "f8aa70b5d4210d77624f5b5b5cf094fadf9fd019caf5b528fa5af42fc4ac43a5",
+      "apps/lecturer-app/app/fonts/DejaVuSansMono-BoldOblique.ttf": "166f485cb39da15fb04de913e7572a76739ba9580a78ef876f97b593e42fd376",
+      "apps/lecturer-app/app/fonts/DejaVuSansMono-Oblique.ttf": "6df35684aa7ed7060354c946464d6e047a957d307c3aef4c7bc87aee9e33d729",
+      "apps/lecturer-app/app/fonts/DejaVuSansMono.ttf": "39c29931201f08dd89fdba4129c76288e6baeecf7c94fe4f6a757f2b50718b1b",
+      "apps/lecturer-app/app/fonts/manifest.json": "8f4caf3569533764bdcc3dd851dd9c097f25faf8c995937ef10b5cd88c7063ab"
+    },
+    "license": "Bitstream Vera",
+    "name": "DejaVu Sans and Sans Mono",
+    "notices": [
+      "apps/lecturer-app/app/fonts/DEJAVU-LICENSE.txt"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage",
+      "export"
+    ],
+    "url": "https://dejavu-fonts.github.io/",
+    "version": "Bundled digest"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked apps/lecturer-app/app/renderer/resources/runtime/REVEAL-LICENSE.txt against 5.1.0 package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/renderer/resources/runtime/REVEAL-LICENSE.txt": "34014800f4126ac2525e224166f099f26628612e95c41f76d70841b63138c989",
+      "apps/lecturer-app/app/renderer/resources/runtime/reveal.css": "9cbc5082797d938f0ee780328790a131ae3d7bc5c09c176e77927c174f29e60a",
+      "apps/lecturer-app/app/renderer/resources/runtime/reveal.js": "bdc99754f36fb1c2da172679fe50ad255a069dfaa5f52efa69bc4dd22ed9a17f"
+    },
+    "license": "MIT",
+    "name": "reveal.js",
+    "notices": [
+      "apps/lecturer-app/app/renderer/resources/runtime/REVEAL-LICENSE.txt"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage",
+      "export"
+    ],
+    "url": "https://github.com/hakimel/reveal.js",
+    "version": "5.1.0"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked apps/lecturer-app/app/renderer/resources/runtime/HIGHLIGHT-LICENSE.txt against 11.9.0 package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/renderer/resources/runtime/HIGHLIGHT-LICENSE.txt": "6c081431591d9df696c82dc598fe1423765b8a299b200ed00b281afd0f64c490",
+      "apps/lecturer-app/app/renderer/resources/runtime/highlight.css": "f7dd521a579d8e92380787b98fc2dc49425b05b00ce7117697ef973f95e50300",
+      "apps/lecturer-app/app/renderer/resources/runtime/highlight.js": "3d58fbfb3fb64e4c2c1c0288347ab4174847b281538fe93f056e90b9b5a608ca"
+    },
+    "license": "BSD-3-Clause",
+    "name": "highlight.js",
+    "notices": [
+      "apps/lecturer-app/app/renderer/resources/runtime/HIGHLIGHT-LICENSE.txt"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage",
+      "export"
+    ],
+    "url": "https://github.com/highlightjs/highlight.js",
+    "version": "11.9.0"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/LICENSE, licenses/texts/Jogs against 0.2.4 package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/LICENSE": "eb8f1352ffa1cedb20fc9f84ebb470c3a1670684d2bb2e21b7b6cc5384cf754b",
+      "apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/README.md": "105469adaa40bb0bc412a4ff6d580ee3249a2920bc779410cf5d15168799b33d",
+      "apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/jogs.wasm": "9b31510244449a906e8a2f284fcf7a42d14d808e0acd9fdbdf6fb7e92befe1f4",
+      "apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/lib.typ": "b26557086dfe230d3a791283b6efc3aabc0ea5580980e0e355eb89440ab5c8c9",
+      "apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/license.html": "2ed30acaf1fa9138c59287b59bdddf91c2a2638cd55305790e124f7a660935de",
+      "apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/typst.toml": "5319eabf9595b3f3ceb648762d1541f98db72e0278fdef20344e7a1b4706e9cf",
+      "licenses/texts/Jogs": "19e45e1f273bf7d48e786811fac2ac44f20498d18e7b310243578c3736b466da"
+    },
+    "license": "MIT",
+    "name": "jogs",
+    "notices": [
+      "apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/LICENSE",
+      "licenses/texts/Jogs"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage"
+    ],
+    "url": "https://github.com/Enter-tainer/jogs",
+    "version": "0.2.4"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/LICENSE against 0.1.2 package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/LICENSE": "eb8f1352ffa1cedb20fc9f84ebb470c3a1670684d2bb2e21b7b6cc5384cf754b",
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/NOTICE": "8936297ba2339f156060c198a2c38d445f77d60272bb9e9d1d62bdb4e10a11cd",
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/README.md": "2cd6d67382e1cd10ce08d2b036db953856a16b8bfd8b51d41dabf60e410961b9",
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/lib.typ": "1852383d0bdf901a7e39c37de55d7475013ac5b6dd166e327b4666a131f604c8",
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/mj.js": "025e53b5be9a1f6e5be1a5d8e1044b5583fdb8692a29d43ad884430fe9ac59b9",
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/mj.typ": "2f7a02a67e8a386c996d4250957190984703b4d7dbd7e2ec2c69bd23bb645584",
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/typst.toml": "7012519dc3d3cf4a45e7256ee932cba5efc0c117ee919b9c27f19723ac904679"
+    },
+    "license": "MIT",
+    "name": "m-jaxon",
+    "notices": [
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/LICENSE"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage"
+    ],
+    "url": "https://github.com/Enter-tainer/m-jaxon",
+    "version": "0.1.2"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/NOTICE against 3.2.2 package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/NOTICE": "8936297ba2339f156060c198a2c38d445f77d60272bb9e9d1d62bdb4e10a11cd",
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/mj.js": "025e53b5be9a1f6e5be1a5d8e1044b5583fdb8692a29d43ad884430fe9ac59b9"
+    },
+    "license": "Apache-2.0",
+    "name": "mathjax-full",
+    "notices": [
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/NOTICE"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "m-jaxon",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage"
+    ],
+    "url": "https://www.npmjs.com/package/mathjax-full",
+    "version": "3.2.2"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/NOTICE against 4.2.1 package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/NOTICE": "8936297ba2339f156060c198a2c38d445f77d60272bb9e9d1d62bdb4e10a11cd",
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/mj.js": "025e53b5be9a1f6e5be1a5d8e1044b5583fdb8692a29d43ad884430fe9ac59b9"
+    },
+    "license": "Apache-2.0",
+    "name": "mhchemparser",
+    "notices": [
+      "apps/lecturer-app/app/typst-packages/preview/m-jaxon/0.1.2/NOTICE"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "m-jaxon",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage"
+    ],
+    "url": "https://www.npmjs.com/package/mhchemparser",
+    "version": "4.2.1"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked apps/lecturer-app/app/typst-packages/preview/wrap-it/0.1.0/LICENSE against 0.1.0 package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/typst-packages/preview/wrap-it/0.1.0/LICENSE": "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83",
+      "apps/lecturer-app/app/typst-packages/preview/wrap-it/0.1.0/README.md": "6abad6ad67597bb461296264fa03b07d3bf342a86b3742cd55f74527b6122c27",
+      "apps/lecturer-app/app/typst-packages/preview/wrap-it/0.1.0/typst.toml": "6d0e2d76b2390492c3507993d6551e6b65b1d4716aae15f98ef872e3d34f5a64",
+      "apps/lecturer-app/app/typst-packages/preview/wrap-it/0.1.0/wrap-it.typ": "3d80f8ea140849dcbd45c397840ffd7c6cf1187031338c1b24d7f1b90f26b168"
+    },
+    "license": "Unlicense",
+    "name": "wrap-it",
+    "notices": [
+      "apps/lecturer-app/app/typst-packages/preview/wrap-it/0.1.0/LICENSE"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage"
+    ],
+    "url": "https://github.com/ntjess/wrap-it",
+    "version": "0.1.0"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/QuickJS against jogs 0.2.4 package inputs.",
+    "inputs": {
+      "apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/jogs.wasm": "9b31510244449a906e8a2f284fcf7a42d14d808e0acd9fdbdf6fb7e92befe1f4",
+      "licenses/texts/QuickJS": "598fd7fc928e4350abce36e337ba5a1346923c5c692f5be92c3d8e29ddd7c18d"
+    },
+    "license": "MIT",
+    "name": "QuickJS",
+    "notices": [
+      "licenses/texts/QuickJS"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "jogs",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage"
+    ],
+    "url": "https://bellard.org/quickjs/",
+    "version": "jogs 0.2.4"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/Markdown against 3.6 package inputs.",
+    "inputs": {
+      "licenses/texts/Markdown": "7ba4eb6d10b32b2d11dce13821340351cdbbb30ba8ccc67841db2ffd86e79aca",
+      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "python/markdown": "1346fe000b9b27ab0d48eb8a8d160c7065e81a9f2cc5af1d581a2e805a5622be"
+    },
+    "license": "BSD-3-Clause",
+    "name": "Markdown",
+    "notices": [
+      "licenses/texts/Markdown"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "python": true,
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://pypi.org/project/Markdown/3.6/",
+    "version": "3.6"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/certifi, licenses/texts/MPL-2.0 against 2024.7.4 package inputs.",
+    "inputs": {
+      "licenses/texts/MPL-2.0": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "licenses/texts/certifi": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "python/certifi": "d7f9c01d7334bdede04496073f7c37f5139ab769b45bc714603f0c60fd6682b6"
+    },
+    "license": "MPL-2.0",
+    "name": "certifi",
+    "notices": [
+      "licenses/texts/certifi",
+      "licenses/texts/MPL-2.0"
+    ],
+    "obligations": "The MPL-covered certificate bundle and package source are in corresponding-source.tar.xz under third-party/certifi. Retain the MPL and supply any covered changes.",
+    "parent": "requests",
+    "python": true,
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://pypi.org/project/certifi/2024.7.4/",
+    "version": "2024.7.4"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/charset-normalizer against 3.3.2 package inputs.",
+    "inputs": {
+      "licenses/texts/charset-normalizer": "eb31a0c5a4fb09b8a4e32055d25c1e5f9c358a2752fef3cd720213d1ccfee241",
+      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "python/charset-normalizer": "02b24813a5215bcbeaadc4b332f769fb50a97c9ed0d72b9a9c9512af90d33994"
+    },
+    "license": "MIT",
+    "name": "charset-normalizer",
+    "notices": [
+      "licenses/texts/charset-normalizer"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "requests",
+    "python": true,
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://pypi.org/project/charset-normalizer/3.3.2/",
+    "version": "3.3.2"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/idna against 3.7 package inputs.",
+    "inputs": {
+      "licenses/texts/idna": "a59f0b0ef3635874109a4461ca44ff7a70d50696e814767bfaf721d4c9b0db0f",
+      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "python/idna": "0ffe9ddec22530374cf548b118a7430611ae9712c73acb29dc61eb62ef8fde22"
+    },
+    "license": "BSD-3-Clause",
+    "name": "idna",
+    "notices": [
+      "licenses/texts/idna"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "requests",
+    "python": true,
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://pypi.org/project/idna/3.7/",
+    "version": "3.7"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/jeepney against 0.9.0 package inputs.",
+    "inputs": {
+      "licenses/texts/jeepney": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "python/jeepney": "61ff47b4758b83e5a5034e54507456bce3c6b1d6bde4bc8e48df70d388ad3c8e"
+    },
+    "license": "MIT",
+    "name": "jeepney",
+    "notices": [
+      "licenses/texts/jeepney"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "python": true,
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://pypi.org/project/jeepney/0.9.0/",
+    "version": "0.9.0"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "dependencies": [
+      "MarkupSafe"
+    ],
+    "evidence": "Checked licenses/texts/Jinja2 against 3.1.4 package inputs.",
+    "inputs": {
+      "licenses/texts/Jinja2": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "python/jinja2": "78f20c7e88fb0c523de5b0bb82f2d2d7d601770372345d76868e12d7a830cd0a"
+    },
+    "license": "BSD-3-Clause",
+    "name": "Jinja2",
+    "notices": [
+      "licenses/texts/Jinja2"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "python": true,
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://pypi.org/project/Jinja2/3.1.4/",
+    "version": "3.1.4"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/MarkupSafe against 2.1.5 package inputs.",
+    "inputs": {
+      "licenses/texts/MarkupSafe": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea",
+      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "python/markupsafe": "4c8ae40afa541cf82970d24d321c639d492f9985c4bb182c26ba0e6b9cfa03ba"
+    },
+    "license": "BSD-3-Clause",
+    "name": "MarkupSafe",
+    "notices": [
+      "licenses/texts/MarkupSafe"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "python": true,
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://pypi.org/project/MarkupSafe/2.1.5/",
+    "version": "2.1.5"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against 12.0.0 package inputs.",
+    "inputs": {
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052",
+      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "python/pillow": "f9504d372413b73f9f00af213260757307ef65b95e1e35b115438de184a6cb71"
+    },
+    "license": "MIT-CMU",
+    "name": "pillow",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Includes software developed by the Independent JPEG Group and portions of the FreeType project. Preserve the complete codec notices.",
+    "python": true,
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://pypi.org/project/pillow/12.0.0/",
+    "version": "12.0.0"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/PyYAML against 6.0.1 package inputs.",
+    "inputs": {
+      "licenses/texts/PyYAML": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "python/pyyaml": "d4beda550e96b5d21d564788b8f42616700325231d9e83f529514feeaf90bd8c"
+    },
+    "license": "MIT",
+    "name": "PyYAML",
+    "notices": [
+      "licenses/texts/PyYAML"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "python": true,
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://pypi.org/project/PyYAML/6.0.1/",
+    "version": "6.0.1"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/requests against 2.32.3 package inputs.",
+    "inputs": {
+      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/requests": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "python/requests": "3a271783092765539cd9e01885f04a31253717d97727dd087ca8489749d36f66"
+    },
+    "license": "Apache-2.0",
+    "name": "requests",
+    "notices": [
+      "licenses/texts/requests"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "python": true,
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://pypi.org/project/requests/2.32.3/",
+    "version": "2.32.3"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/typst against 0.15.0 package inputs.",
+    "inputs": {
+      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/rust.json": "5fedc78ec79826687f241c1f0b6e1685334ec4221c9440462622fd43b6ff2027",
+      "licenses/texts/typst": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "python/typst": "38051533009144082b93655a9427872c0ae37a63fbba6ce8b3f7d508b0dad808"
+    },
+    "license": "Apache-2.0",
+    "name": "typst",
+    "notices": [
+      "licenses/texts/typst"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "python": true,
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://pypi.org/project/typst/0.15.0/",
+    "version": "0.15.0"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/urllib3 against 2.2.2 package inputs.",
+    "inputs": {
+      "licenses/texts/python-files.json": "6667fffb1de97704f0849ae18003cb64623ec813ad3dbf7cad2ad64e45248bf8",
+      "licenses/texts/urllib3": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "python/urllib3": "d88703586bfe127dad6ab114acbdb3911a3254510dd6c55ad5d003afeb4d1fae"
+    },
+    "license": "MIT",
+    "name": "urllib3",
+    "notices": [
+      "licenses/texts/urllib3"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "requests",
+    "python": true,
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://pypi.org/project/urllib3/2.2.2/",
+    "version": "2.2.2"
+  },
+  {
+    "changes": "Embedded in the stripped runtime. Tk retains symbols.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/CPython against 3.13.18 package inputs.",
+    "inputs": {
+      "licenses/texts/CPython": "78b12c3a81360b357002334f0e70ea0e92eebf7a9b358805c03c48484945f3bb",
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66"
+    },
+    "license": "PSF-2.0",
+    "name": "CPython",
+    "notices": [
+      "licenses/texts/CPython"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://python.org",
+    "version": "3.13.18"
+  },
+  {
+    "changes": "Embedded in the stripped runtime. Tk retains symbols.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/tcl against 9.0.5 package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/tcl": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16"
+    },
+    "license": "TCL",
+    "name": "Tcl",
+    "notices": [
+      "licenses/texts/tcl"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/tcltk/tcl",
+    "version": "9.0.5"
+  },
+  {
+    "changes": "Embedded in the stripped runtime. Tk retains symbols.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/tk against 9.0.5 package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/tk": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198"
+    },
+    "license": "TCL",
+    "name": "Tk",
+    "notices": [
+      "licenses/texts/tk"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/tcltk/tk",
+    "version": "9.0.5"
+  },
+  {
+    "changes": "Embedded in the stripped runtime. Tk retains symbols.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/thread against 3.0.7 package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/thread": "0a03981c40f7813ce6ddbdfce9882020bcfd696ea044b21ef07619ed9b86abae"
+    },
+    "license": "TCL",
+    "name": "Thread",
+    "notices": [
+      "licenses/texts/thread"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/tcltk/thread",
+    "version": "3.0.7"
+  },
+  {
+    "changes": "Embedded in the stripped runtime. Tk retains symbols.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/itcl against 4.3.9 package inputs.",
+    "inputs": {
+      "licenses/texts/itcl": "b61edfaeead97546bc62b1f205b046f2e440b83bfc517bc0932b93bc3d505865",
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66"
+    },
+    "license": "BSD and inherited terms",
+    "name": "Itcl",
+    "notices": [
+      "licenses/texts/itcl"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/tcltk/itcl",
+    "version": "4.3.9"
+  },
+  {
+    "changes": "Embedded in the stripped runtime. Tk retains symbols.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/ncurses against ABI 6 package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/ncurses": "0413b2f4ea863194c174673032f0fca84f1ea1ed4eed6476baea68c075a631ce"
+    },
+    "license": "MIT-style",
+    "name": "ncurses",
+    "notices": [
+      "licenses/texts/ncurses"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://invisible-island.net/ncurses/",
+    "version": "ABI 6"
+  },
+  {
+    "changes": "Embedded in the stripped runtime. Tk retains symbols.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/Apache-2.0 against 3.5.10 package inputs.",
+    "inputs": {
+      "licenses/texts/Apache-2.0": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66"
+    },
+    "license": "Apache-2.0",
+    "name": "OpenSSL (Python)",
+    "notices": [
+      "licenses/texts/Apache-2.0"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "CPython",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://openssl.org",
+    "version": "3.5.10"
+  },
+  {
+    "changes": "Embedded in the stripped runtime. Tk retains symbols.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/Apache-2.0 against 3.6.3 package inputs.",
+    "inputs": {
+      "licenses/texts/Apache-2.0": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66"
+    },
+    "license": "Apache-2.0",
+    "name": "OpenSSL (Typst)",
+    "notices": [
+      "licenses/texts/Apache-2.0"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "typst",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://openssl.org",
+    "version": "3.6.3"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/type2-runtime against dd6cebe package inputs.",
+    "inputs": {
+      "licenses/texts/type2-runtime": "aa154fc9070614bbe7921f89db11efd1dba7a1f3a41685958110e2230f9c0ca1",
+      "scripts/appimage-toolchain.json": "c13614fe89a0981625da37e709f654a1857344294e1292b2ba4ea4d2fe33e1c2"
+    },
+    "license": "MIT",
+    "name": "type2-runtime",
+    "notices": [
+      "licenses/texts/type2-runtime"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/AppImage/type2-runtime/commit/dd6cebe",
+    "version": "dd6cebe"
+  },
+  {
+    "changes": "The AppImage launcher statically links libfuse with the upstream runtime mount.c patch.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/libfuse against 3.15.0 package inputs.",
+    "inputs": {
+      "licenses/texts/libfuse": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+      "scripts/appimage-toolchain.json": "c13614fe89a0981625da37e709f654a1857344294e1292b2ba4ea4d2fe33e1c2"
+    },
+    "license": "LGPL-2.1-only",
+    "name": "libfuse",
+    "notices": [
+      "licenses/texts/libfuse"
+    ],
+    "obligations": "libfuse is covered by LGPL 2.1. See appimage-runtime-source.tar.xz for sources, patches and relinking instructions.",
+    "parent": "type2-runtime",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/libfuse/libfuse",
+    "version": "3.15.0"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/squashfuse against 0.5.2 package inputs.",
+    "inputs": {
+      "licenses/texts/squashfuse": "9e909cc8a8ba27b1a649c964cf9eda37de911f3138c2b64e6d2f01703904ac13",
+      "scripts/appimage-toolchain.json": "c13614fe89a0981625da37e709f654a1857344294e1292b2ba4ea4d2fe33e1c2"
+    },
+    "license": "BSD-2-Clause",
+    "name": "squashfuse",
+    "notices": [
+      "licenses/texts/squashfuse"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "type2-runtime",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/vasi/squashfuse",
+    "version": "0.5.2"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/zlib against 1.3.1 package inputs.",
+    "inputs": {
+      "licenses/texts/zlib": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+      "scripts/appimage-toolchain.json": "c13614fe89a0981625da37e709f654a1857344294e1292b2ba4ea4d2fe33e1c2"
+    },
+    "license": "Zlib",
+    "name": "zlib",
+    "notices": [
+      "licenses/texts/zlib"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "type2-runtime",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://zlib.net",
+    "version": "1.3.1"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/zstd against dd6cebe build package inputs.",
+    "inputs": {
+      "licenses/texts/zstd": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "scripts/appimage-toolchain.json": "c13614fe89a0981625da37e709f654a1857344294e1292b2ba4ea4d2fe33e1c2"
+    },
+    "license": "BSD-3-Clause",
+    "name": "zstd",
+    "notices": [
+      "licenses/texts/zstd"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "type2-runtime",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/facebook/zstd",
+    "version": "dd6cebe build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/musl against dd6cebe build package inputs.",
+    "inputs": {
+      "licenses/texts/musl": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+      "scripts/appimage-toolchain.json": "c13614fe89a0981625da37e709f654a1857344294e1292b2ba4ea4d2fe33e1c2"
+    },
+    "license": "MIT and additional terms",
+    "name": "musl",
+    "notices": [
+      "licenses/texts/musl"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "type2-runtime",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://musl.libc.org",
+    "version": "dd6cebe build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/mimalloc against dd6cebe build package inputs.",
+    "inputs": {
+      "licenses/texts/mimalloc": "82ade5d7d9b029044b5fbbc326207fc47c2d44ee4dd71e8a559c36d728217de9",
+      "scripts/appimage-toolchain.json": "c13614fe89a0981625da37e709f654a1857344294e1292b2ba4ea4d2fe33e1c2"
+    },
+    "license": "MIT",
+    "name": "mimalloc",
+    "notices": [
+      "licenses/texts/mimalloc"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "type2-runtime",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/microsoft/mimalloc",
+    "version": "dd6cebe build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "MIT-style",
+    "name": "libXau",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://gitlab.freedesktop.org/xorg/lib/libxau",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "BSD-2-Clause",
+    "name": "libavif",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/AOMediaCodec/libavif",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "MIT",
+    "name": "libbrotli",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/google/brotli",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "FTL",
+    "name": "libfreetype",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://freetype.org",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "MIT-style",
+    "name": "libharfbuzz",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/harfbuzz/harfbuzz",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "IJG, BSD and Zlib",
+    "name": "libjpeg",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/libjpeg-turbo/libjpeg-turbo",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "MIT",
+    "name": "liblcms2",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://littlecms.com",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "XZ terms",
+    "name": "liblzma",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://tukaani.org/xz/",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "BSD-2-Clause",
+    "name": "libopenjp2",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/uclouvain/openjpeg",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "libpng-2.0",
+    "name": "libpng16",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://libpng.org",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "libtiff",
+    "name": "libtiff",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://libtiff.gitlab.io/libtiff/",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "BSD-3-Clause",
+    "name": "libwebp",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://developers.google.com/speed/webp",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "MIT-style",
+    "name": "libxcb",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://xcb.freedesktop.org",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "changes": "Distributed as supplied.",
+    "compatibility": "compatible",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs.",
+    "inputs": {
+      "licenses/texts/native.json": "ce9297c787b4a8f3c2b51d9a92de0e4a37d8ee62be3b623774b60bc4f1384e66",
+      "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
+    },
+    "license": "BSD-3-Clause",
+    "name": "libzstd",
+    "notices": [
+      "licenses/texts/pillow"
+    ],
+    "obligations": "Keep the license and attribution with redistributed copies.",
+    "parent": "pillow",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "appimage"
+    ],
+    "url": "https://github.com/facebook/zstd",
+    "version": "Pillow 12.0.0 build"
+  },
+  {
+    "evidence": "Excluded from the locked core installation.",
+    "inputs": {
+      "python/bottle": "0da002b90fc33ad791683426ac82ddc77438877e452e8d553e2f60b6276082da",
+      "python/cffi": "11f3ac729aeca3662fb6223842831711428b0b41a2d6ffee2b82bb6308d2e0b7",
+      "python/clr-loader": "953177cb3dbad15992dd933fb89c2ee0b0e0d4f70bc0c4fe4d4faf2d1f10d023",
+      "python/packaging": "332d5c413adfeb65a4b4105f084af170acbb3512d689f0513abdaed2c9995521",
+      "python/proxy-tools": "907d5d04db59aae3351ff3c1538d6e0ac1e669c9a9a0600da36b0a61f1d58b3f",
+      "python/pycparser": "e295cec1fd53c98b668cc273684e81d25950bd082df92b669432228704a0c8ad",
+      "python/pyobjc-core": "a46e9cfb5f1144caaac6fdca2c0ff1164711db588c5f28283e013dd4d230ecca",
+      "python/pyobjc-framework-cocoa": "1ef44d8e7f587c8cdf2b0bebd79f87ee827a2908c62ed96a8f07ecb625bb4643",
+      "python/pyobjc-framework-quartz": "8b6ef4557ed4c984ddc3e36b125086486b00d24fa073e70989d45135a122d265",
+      "python/pyobjc-framework-security": "c473e65e793988fa599da03a6f6d26dc2cb338ed07500df27306c0089cf29f80",
+      "python/pyobjc-framework-uniformtypeidentifiers": "89cf365a1cfacc7237bc7a5d8aae1058c8c47417a631d2b22a90c08303e9efca",
+      "python/pyobjc-framework-webkit": "336ba69aacf83b3f9ba0323aab301d6581d59d1e2b07b8187edc9b0bfcfca54c",
+      "python/pyqt6": "474fdf8a88f7954f8ee76f0f140036c2c3876e3e075164797da225c8fa6d0698",
+      "python/pyqt6-qt6": "6c830e53671256569ee3e386392ab7ecd35b0661213112641d128efbb67f1fcd",
+      "python/pyqt6-sip": "7ac19ed9d50a43c8e122dad200ce85fd223fd755e0ac7bb69d2eb6f6f1e9a882",
+      "python/pyqt6-webengine": "5de1c685df7385b971106c0898782f18cc250f679e8d3e295cd186b36bc4c5f6",
+      "python/pyqt6-webengine-qt6": "72464d5ae43c0cb5df22f614204e82d4bf72881e25d612e2cb8be90eaeecc2c6",
+      "python/pythonnet": "056fbf33918302eb4cfaf95027a9bb3ad3ce3f2e2ca993f27fabe28627510056",
+      "python/pywebview": "84a5f6beaa33ecba84e04023a387b292e25667f1a536ac8367048ae2371c3c80",
+      "python/qtpy": "8b4009cd09f055c17cfd3bb7113e3c068ae11caa4c65f8b89730c63389a81843",
+      "python/typing-extensions": "dad7bad542a48c74d44d15be175d3d1225bdca781536bf0ef2e64fa0cdde36f3"
+    },
+    "name": "Optional viewer",
+    "scope": [
+      "optional"
+    ]
+  },
+  {
+    "evidence": "Excluded from the locked core installation.",
+    "inputs": {
+      "python/build": "7a93232501d5257c31ffd4ac449e9f5412fa900ca3bd3b325abd7fcc4be6dd65",
+      "python/colorama": "70e4d655d3a3772fb9de1b29b957878ded235239272249b57a42ab6c40067b64",
+      "python/iniconfig": "6129fa97d7da93d36d0755ba0ca602bcac55aa7d9f3a67efc37eb91f32b85a5c",
+      "python/nuitka": "b57cf7276f65ba748da8a4153545dccbb012767ae3c597c40465b3fc9d083948",
+      "python/ordered-set": "d14c4e3a40239cbae42e7f5ced0e704e1faca914b817207772f7e752d4796bd6",
+      "python/pluggy": "0bd8d42520f2efa93cc7be9ea4e55e0a5d37f8a21a6ed4b5a341424a4e03b869",
+      "python/pygments": "738b344fcbac4029bf8e1266a17644e241d09d775852d535e7f39df87ae9a678",
+      "python/pyproject-hooks": "79c8d2ce8c3d4dc4921c2f6cd52eeea9d3d8fc2dc492cd11599a92228bbbb9a1",
+      "python/pytest": "05836f90401e2b029faf9a0d3fd65e3eafe2921291950f4c8d73e64c4d2c0b36",
+      "python/ruff": "ddeefdaa62d519e6cebdc1307707cd52306468f6a1f815353f13cf88032873c9",
+      "python/zstandard": "7328f04566946a14110a0566769c4a33914655857d01ad601b48213bab9d0b33"
+    },
+    "name": "Development",
+    "scope": [
+      "test"
+    ]
+  },
+  {
+    "evidence": "The rights holder selected GPL-3.0-only for both first-party products before publication. The npm lock contains development tools. The plugin compiler resolves local sources only. Lecturer assets are checked against the public catalog. Native fingerprints and crate texts are separately inspected as part of the AppImage.",
+    "inputs": {
+      "apps/lecturer-app/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/comparison.js": "37bc01c4a557f0e27ca3d078397f774079da9b3d15afd8dae7f8c46801fb6d21",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/controls.js": "7795749af96993e8dc354309921cc2574f9b3050ddee8f7d6cd985897a2d958a",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/demo.css": "2401121263ef39c433b1cc6907212a0cced648c92757b8c778a8e57473e0a0ce",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/distribution.js": "cdeed1157c2fb55fbd917c16f94b0e0ef9b3395e9db84b5e7466425ce45b9f1d",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/experiment.js": "b53c63b20a9ff3d3499ac4f744264edac89f99cd3d7faab8eb2a756a3995768c",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/include.js": "00ae6b0abdc676f3ad6eb787000a170adf448266081d9ee5f6eab27c25a3173f",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/stacks.js": "a83da3c80b1d696c2de0c7b9e1b4410c4372bd3e478e08980f52bd1a1cd4e1ae",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/tray.js": "8a6b00f57998446e85b55ed1fe185d9ed6a32220cef76fa602c938f525a5bd5b",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/views.js": "2936c0ccbb37a24a47eda2cdad3400d968f424727d1d2a66a76f7e149f116163",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/manifest.yaml": "acd44b5daaa522003013dbb707b1a1beecd23ef3574541610b20304d2e6dc26e",
+      "apps/lecturer-app/app/builtin_artifacts/lecturer-builtin-manifest.json": "b224ce6d45f098c0c6f2a59c4c71fa1e55ee1f471a2a9370e152ab43ffa5f5ea",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/browser-mounter/manifest.yaml": "446150d800ca9b26b60764e1c09323a5c1e1a5eaa9c4fa5b275a290cfcb94b70",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/browser-mounter/native-provider.json": "5afc83ad13d6597c430f318232dd88cd30c129cd2d6243899ceeeeefc87da38a",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/drawio-viewport/manifest.yaml": "b696d591c1389bb89610b663afd17c150bd0c69245f940531e42ef7b2642f642",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/drawio-viewport/native-provider.json": "9eb752468c5f2204c2a00f467d672a48f7f4dda3c0980e5d34b1d4edd5caf936",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/fragment-autoplay/manifest.yaml": "c2254e4151898798c56bf9ed6a747641cd4fffb53e7de2ad78afc22a6aa84aa4",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/fragment-autoplay/native-provider.json": "4a0b79b61c19a72d91dde49cc10feda2f71fd7c154631b9eb1e76eb07a7131e4",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/laserpointer/laserpointer.js": "926906b13d11d0836bc28c704689d144f27efd6e58f55c258a34820aaa1c58d5",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/laserpointer/manifest.yaml": "bed960985a19cb12e759e4e9f9b031b6d8341f32516ed3906e71b1f5000b1d02",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/laserpointer/native-plugin.js": "99814f27c7163e89c3d496c8cf79ba8ee1af17ae9c159e7ce507ed22bb261e60",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/manifest.yaml": "e304349cf5e6c040626597151f02e7f10f73d6ee06b86172c8678532b1e472e2",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/native-plugin.js": "5dfb57e53816cf4c424d213d98e3db3795bb407c0f303d6a8525a43db99a1139",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/rectdraw.js": "cd4a7da4f10dad0efdf699442dd0c8330465a939571e0b169b253588f6a0283d",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/revealjs/manifest.yaml": "3ace58fd5c27622e82d76cb79014b44ae94222ca9753892458820004ba5a24e7",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/revealjs/native-provider.json": "ede9c7ecf1af97ac3ae89a1bf296918e0fe1aa00f2a648594039b05c367917fb",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/scalemenu/manifest.yaml": "e07f886a0015857962c6a89884860e269648f517d940bf1a578a22d30a36aea2",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/scalemenu/native-plugin.js": "0c82fe1cbba6bf96cd946c3fb1d592f01c243575f1bafe9487ec69b8741b6232",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/scalemenu/scalemenu.js": "fff3d446369dd586cfc1eeaf40ec0b75bd3a40feae62f4ea5a588ad49c47a693",
+      "apps/lecturer-app/app/builtin_artifacts/runtimes/code-server/manifest.yaml": "541ad495ab46c807176c1f2ab70bb43f31ecf696bd6ab8e843703617a536efbd",
+      "apps/lecturer-app/app/builtin_artifacts/runtimes/code-server/serve.sh": "35f5e5dcbde8b89ce81afa96505028e186503e28c1f1484edeaf73923166b900",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/README.md": "fad2b871a0a2e3b008a22cf6dad404addf10b530bc7ba5e8c122ee9e475704d8",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/manifest.yaml": "ab26c18c0e4011012d0b600c502306b751ead35167c267a164a80fc7bf5a2816",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/presentation.html": "987d2a3c3a9dffd4c12ffb498238da0719aa19705df4cdbd6b2f8a89f82c123d",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/presentation.typ": "aaf340df3ed0d32ef423b0d133afb0f685356c5ec9bc0dae8b7b112275246adf",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/headings_lists.css": "6129158821693da0353b483df4aebdc08f3296807f50b92c57d057fe9b2aa8b5",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/layout-spacing-system.css": "a1da28f59a60c3e49ffc6842ecfb088911b9b2212f1dd0996d3536d7450b2c5b",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/layout.css": "aa8176b81400dc275c27ca89075dbed1f473dace39444ae9a1c93bb6337c8669",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/layout.js": "30c47ae15a4188afe418bce115024bf915f020b163484bbed38956d74faf3f92",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/native-adapter.css": "26d2597e4eef0824c895ad80a58bd4289d5a0879fe5bcf8d68bf16a8e5715f0d",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/white.css": "5aa3a4e430f08e158a2d4f98a7fc7184f5ef3655942bb53ba86863fc936a2cf0",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/semantic-blocks.css": "2b7d10bd20d457bb4f110bdef37815b03c79c9c72c908c3450fbab7203382216",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/table-designs/table-bullets.css": "1774c5c4268bc3239f3cd4ee09a6ec8e409804d662faa8ad1855a933b651cfda",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/table-designs/topic-band-table.css": "70b7011b40ee225216f35d5f0c62945a210c9f89c8941d46e10d4db28e14cd20",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/table-designs/topic-card-table.css": "7f04e77e8fd3f2f3294f997f9434fd58fc9f2f3ae79d158645f0318ada305674",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/table-designs/topic-lane-table.css": "0f70eac72c8e429ed9697d0111acdeed5ca33ea219ce86b6a8a55fb9aa19d44d",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/table-designs/topic-outline-table.css": "14e9e077cba955adec18a354205ac62e14ef328e635833123c0c7266c8922352",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/table-designs/topic-panel-table.css": "b85873fce438474605e68aadc085b1772b6cd0dab4ead8d42d85b745d9fa54ad",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/table-designs/topic-showcase-table.css": "07eb72ba0e17dcd783ec576e94f8c54b24cbc7ea8e0cd606e93502bdc6428e6e",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/table-designs/topic-step-table.css": "c8b3be0361d68b6423bdfd7b0cad82e3421d53ed71aaf2910fe52fc05b1a2cb1",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/table-designs/topic-tag-table.css": "f114187dfe3ae675151eb17b758728b31c6007fdf9dcde879b049d5761fb1d02",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/tables.css": "9460bf2bc62a28eb89484a48559d3aea13a32481dcf31f5300c0ac7226324de6",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/theme.css": "867be8dfba7b7623180dd2259a894df03ff2728edf90d3e26be447eb0984f15c",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/variables.css": "9b4bdc8675ccd11c51c2e5fbcdfeb55aeca882b222283cc22c9929ab6acf2464",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/theme.typ": "2142a560e95474a2cd052c52accf548d65d567df1d1745cc47b6abe6e2505458",
+      "apps/lecturer-app/app/builtin_artifacts/themes/default/manifest.yaml": "e1067665a80013e4ae3ceb0997266e64b095b1960e10dc0b79492ff5c559988d",
+      "apps/lecturer-app/app/renderer/resources/runtime/content-fit.js": "b3de892243359a9572ad0a2539c804f4509b89c59a5b6d41f54685de25e41c6b",
+      "apps/lecturer-app/app/renderer/resources/runtime/libraries.json": "edbe542df97bcc8497b807cc34c4612b7a70f53e4622bdce381844e132c91c52",
+      "apps/lecturer-app/app/renderer/resources/runtime/native-runtime.css": "13e1902a2449afadf7a90b1d1841824b32b9fe56ba19f2330137767d3fd66b25",
+      "apps/lecturer-app/app/renderer/resources/runtime/native-runtime.js": "c74e5418861fbcceec16e66d5993a4c047f3d4ee4363c18af89e227913ce9a20",
+      "apps/lecturer-app/app/renderer/resources/runtime/native-session.js": "1fb598d2c00b37df7c8f336d9ef2069354cb26876722cc168215cb246d53615e",
+      "apps/lecturer-app/app/typst-packages/manifest.json": "aef4be663d898f73f804d5660e0207de21219a99a686b89b788411e7d21ae666",
+      "apps/lecturer-app/requirements.txt": "a12e0194716faf44ecd51c67fbbfe2320982019cb588d2466da0522ebdeecf69",
+      "apps/lecturer-app/tests/e2e/package.json": "07885726a0096f1b8f52ce792b6589182a0ea21984d4d808113a314378374956",
+      "apps/lecturer-plugin/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "apps/lecturer-plugin/package.json": "3dfdc80dc847c59b43d484ea6cc3848d8a54a9986a9f668b6422716e77c9add4",
+      "apps/lecturer-plugin/tests/e2e/package.json": "60e2700c9a8c38d7feac3f53342de4f09e6721a455c0caaa5b6706fe781ad068",
+      "demo/tools/package.json": "fec533a796aea14c87cd293b2798e32a976f484ee3a33c4e366f0dab6a7b7ee3",
+      "licenses/schema/LICENSE": "6c29f22a4a7385285c6f579ec9f33c5e989f00739d6b257243a0b082ec9447ae",
+      "licenses/schema/bom.json": "3e92dddbc30cf7f6a02b80f0942b1a4cfd4fb1c26f1dfc4310afa9d613cafb93",
+      "licenses/schema/spdx.json": "baa9d3bd1ed57b6751b0887edead6b5063ff53ff7429cf85d476c6c94af0166e",
+      "npm/apps/lecturer-app/tests/e2e": "d41fe72fa8da62c4a000584cdc720ffb88afca9f0e0c2bc8dc9298c6ed539385",
+      "npm/apps/lecturer-plugin": "8ad10b749a81eb1acf030214358438f78a09dd60c532f6cbf2b85884358f5437",
+      "npm/apps/lecturer-plugin/tests/e2e": "677c02db4479ff60450db73a10251d99ca8eafbbaa97d5b115feb25cbf7a1d53",
+      "npm/demo/tools": "cdb4cf0ce176f240c0dd14ffb32264d6b5fb4a5759e0485a71a5dc8d75a5baac",
+      "npm/node_modules/@fission-ai/openspec": "26d7e7ee3bf36fd6507d89034a1160d2e4eaf621de71de1e1c6abddd64d0197e",
+      "npm/node_modules/@inquirer/ansi": "fbad87c041c8a6a53d3cc43a44adf7d44b55cb396d830a5925090b7760b28e1a",
+      "npm/node_modules/@inquirer/checkbox": "f3298a36eab0ca4f828043e03f835d32fe98a28332ec3fdee6530f618c31fe90",
+      "npm/node_modules/@inquirer/confirm": "13be6ee937e40461cde5c4871ab16087f5fef3bdb09044f374c2722b4a4d21ea",
+      "npm/node_modules/@inquirer/core": "598be0c495ae359b6e6a5b6081d28499a64e3906742040248cc286eaac88fa64",
+      "npm/node_modules/@inquirer/editor": "cbd655e14f05606b80f4484432e57fb68aa062322a58bbf5abf93a1f5bee76c8",
+      "npm/node_modules/@inquirer/expand": "2d0e0d749ba6215c1c4478c187f102c3f0ae806bd6467715ed5603a50dc34799",
+      "npm/node_modules/@inquirer/external-editor": "131fbda03707a75a1048fdad0f00b44f95b24498ab9eb51a16f23df35bf2f9c2",
+      "npm/node_modules/@inquirer/figures": "6ea12ab6f4ab419bba6ff5b08d226b46030a61582e005d1ac157fd23a1226110",
+      "npm/node_modules/@inquirer/input": "6e3b9b39f232bf01773d4a13521b3d54effd55020b49b13ab2dc108041b6ddbb",
+      "npm/node_modules/@inquirer/number": "fe1430f49ab59770c3099304bcb5f5705349c788bf23eac4bfe97b8b59147cfd",
+      "npm/node_modules/@inquirer/password": "bb55e1eb70000d4f5331b47e7c151161a0c6ef92a480b9e36f1c315bf4526a4a",
+      "npm/node_modules/@inquirer/prompts": "f5f520b5c784330e3e5e84a50d7aacbd25ff1338a52cd600b7765b6cb28989b8",
+      "npm/node_modules/@inquirer/rawlist": "d8b8bdd27f5def98a3f7dc3ddb08545a2b81da16aee887d23614842b08833051",
+      "npm/node_modules/@inquirer/search": "fe653c56fabbf9ddd7a71cd0c015b8c13a79b0be730820942214a0ea602bd960",
+      "npm/node_modules/@inquirer/select": "37a659d4cb103fc52eda8fe53ed6095257a7a9090449927d6e324717849eb27a",
+      "npm/node_modules/@inquirer/type": "f0d4a74b1a1a99a9548e72bba05e3b640ede5866700622a4bbb527e4f6393e4e",
+      "npm/node_modules/@nodelib/fs.scandir": "8f53211e06523b59d5e3be64dc65ef16b2550c8b8c0358af61fe5684ac76fa61",
+      "npm/node_modules/@nodelib/fs.stat": "3481bd0cecd878e4314744b24d8858cbebbdd2f56ed180091609f0b65b9b5d7a",
+      "npm/node_modules/@nodelib/fs.walk": "93b539a1cdabfdbb471fee086f153976c40f8d28de379c240219e2a018793d49",
+      "npm/node_modules/@playwright/test": "9d97db0e489dcf5b3c1afb8c588b307a70d7b2c70b65915aaafb78945c70a42f",
+      "npm/node_modules/ansi-regex": "d1fca125aa066c0b01b11f464b7d403d57cf4d85d5e29afad8738b17637bda93",
+      "npm/node_modules/braces": "6971eb7cd446f0341d2c9deb7de387efc52fd606fcc042baf0ff3c32b429d5b6",
+      "npm/node_modules/chalk": "baaeba500a3aac0497b1dcf381ae2ce4aebdf702b05276b40406c107bf1b93b2",
+      "npm/node_modules/chardet": "91f7ab1bd935aec0a8edc63cbb21efb4f53975fdaf3114c2277e6a096bc632b3",
+      "npm/node_modules/cli-cursor": "42815068ec0c1556e2bfc3eb6588f71ce09386afe5957e4f05be0d025eca3ef1",
+      "npm/node_modules/cli-spinners": "68f4b10338d86a3022b735c744f4f705ec10e150e081444133129a369d0bec7c",
+      "npm/node_modules/cli-width": "73aee02422632bc024f6c1c488e91090a8d2a0299de95ed2a568d5e6975b79a2",
+      "npm/node_modules/commander": "f415488f207489bba072686f96b2d96a726fce07a8fd4383319cd5885d38e24b",
+      "npm/node_modules/cross-spawn": "f7a9e0c63321e2412fc9c7f9978a953dfde4f72d43f9af1399ca26d0ce677e00",
+      "npm/node_modules/diff": "20eb7173348970292e70e9b84d99fbb385bf679c3788abc21a6a8f7c6310bd52",
+      "npm/node_modules/fast-glob": "8d4bb9def104aaa8fa33b41088d833174156a5258f87c0bbee3e34788964a9cf",
+      "npm/node_modules/fast-string-truncated-width": "4299d3b70a49902eeab7cf247eaacc8be32c86318405a6c23f23d2e9de5fb222",
+      "npm/node_modules/fast-string-width": "bece76a51451f9b44a373d3ad3b8798e6c3104c295fdc566fea99585c0eb2a6e",
+      "npm/node_modules/fast-wrap-ansi": "e37377bf00afd1016879cda3fde6e3baab696265f1a19ee6c51f58646570f8d4",
+      "npm/node_modules/fastq": "1aad8e870621c8a94a617a05ad0d500448e1e9ab408fdc2c4ad161a17f563fb8",
+      "npm/node_modules/fill-range": "62ed098ffe3d54d8adcec1b62808160a3447cc01cf0d612f5234d3e659d6173d",
+      "npm/node_modules/fsevents": "3d7bbd640793d3a6f8ef44a9e5e06c205c6db0dbe763bc93b861dbfd7a3d0ad7",
+      "npm/node_modules/get-east-asian-width": "9a9c6d4350c4d05e1635d60e45874c04783999b18a2c0b752ea337e57e83d308",
+      "npm/node_modules/glob-parent": "4d42666758c8b419e9ce2aed1e5ea1ce9ac287304476b871d3727822ccda71a5",
+      "npm/node_modules/iconv-lite": "cf6c4360fd454ed387cd8fd5ce28f6dceeb535b45b058f7a2116b4bd21051c7f",
+      "npm/node_modules/is-extglob": "d85a664265ed8ca696594cd233729ad63bf01a6b377d0ac813d77aae28cedec8",
+      "npm/node_modules/is-glob": "22e32f251030cfe1345666cec1c387c1e6f36b166aa37c907625a6ee771aa4f0",
+      "npm/node_modules/is-interactive": "50ace1dafb56355abbf4bc3964436d13081ae482863208c842eb7e03b4b72fe0",
+      "npm/node_modules/is-number": "c245dafbf059139d8df57ca1ab32e0e282866b3588a047c533415636181fe0d6",
+      "npm/node_modules/is-unicode-supported": "6365b96e42eab4e8fb02ec748ef344546e504f89ead649dd65989d5b57086ff6",
+      "npm/node_modules/isexe": "17a9cd998ec92dc2b9df0102e650390bd4a5667f6bdc4007e85cd4bc96639562",
+      "npm/node_modules/lecturer-app-native-e2e": "32f3520e5a999e6fe9914a7cefeda180a610e0fc50bd8b0e118386fa2edecb07",
+      "npm/node_modules/lecturer-demo-tools": "c872e387afdd070df9c75558ec6f2a079e59a9efad5b849b8208c5fd4eebbc08",
+      "npm/node_modules/lecturer-plugin-native-e2e": "aada9bb888b690c238942f04431fc1aa4642ef5b0b898a825c6a4dcae7680fec",
+      "npm/node_modules/log-symbols": "cf096058a80799c55505bead49bd06faacc75bbb0a80dd0030ffa53e8e472c37",
+      "npm/node_modules/logseq-plugin-lecturer": "9742643b805d0115cad2da5b3314aad72e05a43d797f5c493e1a45456e753e05",
+      "npm/node_modules/merge2": "60a72178305e015f2c1dd6194808e52b966cb9605cc0036d96c61db7228b85a9",
+      "npm/node_modules/micromatch": "3b47968d0146976f2dafc4aac0557fb8d5e18ebabc4d70651546da9dbbf14ed9",
+      "npm/node_modules/mimic-function": "6f3a3a6df013f63e22c7ac23cae8a6c088bef609d1d5f4f34d963d381d8816c2",
+      "npm/node_modules/mute-stream": "abd703c35728fc283b9b990120d9f8daeebe708aeca1e89a85f58b0865926849",
+      "npm/node_modules/onetime": "ac3aa2e8228561e1fce85d8d84d3b0e0e6a98acfa7baad79ebea3b56f554b8b8",
+      "npm/node_modules/ora": "0c560023125c3d67f3f95a98bcf7c366a124c55b06464cde5808e571850a142c",
+      "npm/node_modules/path-key": "d6b643c90843579ca75a895be79f687429ba2ac981338ab87a7e09d7aaabf37c",
+      "npm/node_modules/picomatch": "c7fe9d01ca551c80f8cf1b59b47d8d36863da44190360e2b1773dd1950b01b9c",
+      "npm/node_modules/playwright": "2156479a74e470140a69990fcdd111edaf7c01e1621158bd6bd93e8dccc7a5a5",
+      "npm/node_modules/playwright-core": "b72e31df9f28ecc38f522f50ada222117881f095a2c08cbc6a54bddc3b0fb508",
+      "npm/node_modules/queue-microtask": "49957c1fc298f9d38994c1850a5ed4581dfa5817032028c8809d440035650578",
+      "npm/node_modules/restore-cursor": "f793bf9ce0bcead75613859878a7adbefb92a8de070644f09e6d74d518438092",
+      "npm/node_modules/reusify": "cde0473995aeb5fa824e61ed7343dc5d96c8a68a2f8fcb0cbf8d9147fc697d24",
+      "npm/node_modules/run-parallel": "ee933564eac68c851142bbe0361429d2af956ad7ed5fc53784e13b2e82b39160",
+      "npm/node_modules/safer-buffer": "2a977c04cd7ddeec16ff26e6854d9a9bceb284a19be76cc8eea883b6ea3f040d",
+      "npm/node_modules/shebang-command": "88b9e7e0fd66a3fd5423d6295bc7cd89848180b796aa7103eef032029b62f3c7",
+      "npm/node_modules/shebang-regex": "421bb2b21684a1c37d50907dc085b2b51b99ebd7793de65dd701ac2af5b0ac9c",
+      "npm/node_modules/signal-exit": "8fc8093a3435b59762155d7e582068e0a94b452e8059a224b167847e9ddf7873",
+      "npm/node_modules/stdin-discarder": "02d4738297cf01c8f1a4cd1f5a3f75139793261da32b43ad17dea6d2fcff11ac",
+      "npm/node_modules/string-width": "ac04c1d3da1358c5a8d07b796c4d7364a2896adf77584ba4c254de87d654106a",
+      "npm/node_modules/strip-ansi": "6d55f5f0fd8e49a95c098170404c534d76e4ec69a3ed82b8f02cdf60f81e22d8",
+      "npm/node_modules/to-regex-range": "56c0aff0f514d6388f7b3ce7078c61b9a41a154ab0b7f752a7417dbeb5629d6b",
+      "npm/node_modules/transit-js": "93fce78badc1572562fa43f677fb1f385d80fe04cb3b12d4d74523bb48feab73",
+      "npm/node_modules/typescript": "6dc991dd9f1cb7ea2724908723093e7d839e4b96fc5414dd61ab1a3d69f0d4cb",
+      "npm/node_modules/which": "76a02c55a23aa945d94f51091a5ce3ea3540d77cb37b973f45b6d66d0905602e",
+      "npm/node_modules/yaml": "16f9abba7c6f169a78eb76a023c9b7529ce7cbb3ce6071f119b2763bc5376a33",
+      "npm/node_modules/yoctocolors": "ec55277a4fda32e06b73f20199cbae93de87426cf4b04bb4ec9e612741a1ef64",
+      "npm/node_modules/zod": "b5fcbc9789a211623ce4cca5c147cd46d6dd5e55af6651ee5c687a5aa1988156",
+      "npm/root": "3273ab1121e5b0a183a80a2d06c4b0d94bbdb462a307362460c52973fca55d68",
+      "package.json": "13d2344e43e6ebeb6fe416f8cb276fa097525fcea69199369a57a54d0b93db67",
+      "pyproject": "a5f4e2484310900da7a1a4fc31d76dfc9b39dda9954175efcf253eb3834f9390",
+      "python/logseq-lecturer": "b0b4d7315da7348f195cb5a8e5c1b5d6e0d0f9eda21851a574f51450b50e14d1"
+    },
+    "name": "Build inputs and first-party assets",
+    "scope": [
+      "build"
+    ]
+  }
+]

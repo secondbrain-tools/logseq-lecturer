@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "change": "add-tray-icon",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "e52c11230be94e82f376979cfec3ebe2f67bb4f9668890f83e8bbecbb6e59535"
+    },
+    {
+      "path": "architectural-decisions/ADR-suite-015.md",
+      "sha256": "e3e6d0871a06d99c4198b00057272e5f65eed12e33f903b7991fbd43b061097c"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "482191f5cbe323adeba4380592459902dd14f250e82c2565c009a591168f7641"
+    },
+    {
+      "path": "design/tray-symbols-draft.svg",
+      "sha256": "311bfb41831ae59741f63f9f4fb1c64f3c986565e48085b2c92d2895604f85e9"
+    },
+    {
+      "path": "design.md",
+      "sha256": "fba250b39d93887c2f80c576ef6aed26de999034821d7c2d775d515450cd43c6"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "675d16242c4834d953742cadf87ab92134649f0e46b0b1a6451fc5b7cbdb956f"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "a3c382227368a9a0f6246d721ef868b11b5be0cbbe90b1309b90591e73bfd111"
+    },
+    {
+      "path": "evidence/tray-review-2026-12-11.md",
+      "sha256": "225c343547153e06e7d9a39445b9f43a59d34f71dc1f3880502e72747d33ade7"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "d1a8ff5f8a2222b76fba0b636ab68aad2b723e4d9c1443baa30d539a88ba77ea"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "080a572565bdb6a29ebbe8f3da220d5e327fc46fc6f0e2daf5960a72229e8d78"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "9156161fdf1ed458552116c93964c4d2660ffb9d739de4202bd818fd57011d02"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "e0c1cce96b56e871e4e73766487f56f3da5a075d7ed2e8d8d87fe39d6c23a90b"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "aa1f61cba81323dde675e7bd538a30636e6db50a5acaac71410974e65006ce4d"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Reviewed requirement and scenario integration against the approved deltas and the shared baseline.",
+    "files": [
+      {
+        "source": "specs/suite-distribution/spec.md",
+        "target": "openspec/specs/suite-distribution/spec.md",
+        "sha256": "3dfc57bc6b799b5c86a7600b710b02f6ac8591579354618732ec2ccd735f9ae7"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Published the mapped content in the maintained targets and reviewed dependencies.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "architectural-decisions/ADR-suite-015.md",
+        "target": "openspec/specs/suite-distribution/architecture/ADR-suite-015.md",
+        "sha256": "e3e6d0871a06d99c4198b00057272e5f65eed12e33f903b7991fbd43b061097c"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the mapped consumers, links, symbols and supporting sections against the current baseline.",
+    "files": [
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "20e8e0fff8f5ff6cad8f2bf56042121adbc87c4fc517213bf5702517bb25c516"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "9872b274d1f41ab3ac9d208dcb15edc6cf830c78e275790d174f655f64d4a132"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "e87df2acb3015ab43eb1892e285e3dcb534df9537007bb9b36ec686e1ae5d6c4"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "63e3354d26cbf9118953a03a40331c76353fb2b632bc04b924419db6b7e4d18d"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-015.md",
+        "sha256": "6e47bd5a927f4fcf5ca54ad6d36c4ed426ef90eebdb14b135595531a4336be1a"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "d17b1c425b5b3aeeecfcfd0ec68ea35495916c174c80627c2b738536d5ce5a71"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-distribution/architecture/ADR-suite-015.md"
+    ]
+  }
+}

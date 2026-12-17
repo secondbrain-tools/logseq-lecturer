@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "change": "fix-legacy-template-startup",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "b992e09a73d9b38eb4910cb18e406441d47dc7ee2676632c8a278824065cbd9b"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "cfe7465f334ceb666ef36fc51dc7b763b00f07d8ecbe9daf91cc893c3de36f88"
+    },
+    {
+      "path": "design.md",
+      "sha256": "31d85ba3a016884036d810469adfc35f51bcd12d1fc8cf98e0c8a705a9b18d77"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "d1ec85efc5b1f6f673fa6629d1d244395fd42db18a01a6a41a16a293f46b7080"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "15d2cd4d4946aa8e930850a8be74e98a11e9ecce45fbbb59efc5fd85076cd870"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "19a563c36e43549952790ab566de47c4f2c079877908280eb75f70bfd72312d0"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "29970a3dce82c90fa448adf3220b36d98b1fa5c7d8390553e7751ed470fff106"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "f8d88f12ae8e012d85a4c95dc39e5d46c7bc8916744f94edc8905bbc31fe521e"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "c74d9bb7a0a9a743f1ccc7ccf3b9934dc1db0fbcb800aa4a89560c4cbdbf4de4"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged both adopted distribution and startup recovery deltas into one maintained capability during user-authorized acceptance integration.",
+    "files": [
+      {
+        "source": "specs/suite-distribution/spec.md",
+        "target": "openspec/specs/suite-distribution/spec.md",
+        "sha256": "6f37b3ab596ce5f416b3bba08238bf2975967e2b4cd6ac26fcf8d7687bad67e5"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "Configuration recovery changes no domain model and requires no new ADR; reuses the maintained foundation/distribution companions.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed user acceptance scope, preserved exact-byte release gates, catalog/decision links and configuration guidance; rendered books and checked links. No automated platform success was inferred from the manual acceptance.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "660519e8657e4be163356a42df7239d85a3c3d1381274d485d5b30c2f6dc7143"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "f048e8cc94bab0f8cdd268d0c5b6fdb5f14eaa399cad87010f6e9cf792e037a3"
+      },
+      {
+        "path": "README.md",
+        "sha256": "7714e8f830647388daa411fc6e8d8ef46903370332acc9016f71f1bc24ebef3b"
+      },
+      {
+        "path": "docs/migration/STATUS.md",
+        "sha256": "67232512d05a84773857356a48aa93137d3927b7dcad91aa8984fc3456930292"
+      },
+      {
+        "path": "docs/migration/verification.md",
+        "sha256": "555e418ad2ac9dc7bf506b2ad4a19e503df39e76b3c47bb5c4de4b0a5ba7f360"
+      },
+      {
+        "path": "docs/migration/manual-acceptance.json",
+        "sha256": "980066cd7a5ab11f8696fe4c79fa30d2d56b61ba479217c1431c1082fb1b4316"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "159c60fff3bb465d76571994d00d1835de8a9e37f341283bb23179d99462826d"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "166307ae08855bb246e4da18672a31b6efbb2de443496d783112fa6e12573987"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-002.md",
+        "sha256": "adaa1931457625c2b2f9db1a177d7ae4d2a4ef95df409bb20ca493797af3545d"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "4850662f42aad80c2f65d3e0e665d03fb7c0570494137009c90ec11c2fd50170"
+      },
+      {
+        "path": "user-doc/releases.md",
+        "sha256": "bf2b7513f4959f2e000dc2337c73238c08fa909584526b77b8602bdcbdc035e5"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-distribution/spec.md",
+      "openspec/specs/suite-distribution/architecture/ADR-suite-002.md",
+      "docs/migration/manual-acceptance.json"
+    ]
+  }
+}

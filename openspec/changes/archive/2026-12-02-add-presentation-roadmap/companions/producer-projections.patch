@@ -1,0 +1,720 @@
+--- a/apps/logseq-plugin/docs/schema-manifest.json
++++ b/apps/logseq-plugin/docs/schema-manifest.json
+@@ -1,6 +1,6 @@
+ {
+   "pluginId": "logseq-publisher",
+-  "version": 15,
++  "version": 16,
+   "properties": [
+     {
+       "key": "outputs",
+@@ -14737,6 +14737,144 @@
+       "apiKey": "logseq_publisher_chapter_start_highlight"
+     },
+     {
++      "key": "chapter_start_roadmap_heading",
++      "label": "Roadmap heading",
++      "type": "default",
++      "cardinality": "one",
++      "export": {
++        "target": "presentation",
++        "path": "contents.chapterStart.roadmapHeading",
++        "legacy": []
++      },
++      "ui": {
++        "hideWhenEmpty": true,
++        "group": "Contents",
++        "order": 33,
++        "inline": true,
++        "trim": true,
++        "showWhen": {
++          "any": [
++            {
++              "property": "chapter_start_mode",
++              "equals": "roadmap"
++            },
++            {
++              "property": "chapter_start_mode",
++              "equals": "both"
++            },
++            {
++              "property": "chapter_start_mode",
++              "exists": false
++            }
++          ]
++        },
++        "help": "Set the heading above this list. Clear the field to use the applicable default heading.",
++        "glyph": "structure"
++      },
++      "authoring": {
++        "status": "implemented",
++        "targets": [
++          "presentation"
++        ],
++        "activation": {
++          "property": "chapter_start_roadmap_heading",
++          "exists": true
++        },
++        "contentKinds": [],
++        "defaultScopes": [
++          "publication",
++          "design-profile"
++        ],
++        "defaults": {
++          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
++          "native": null,
++          "effective": {
++            "kind": "unset"
++          }
++        },
++        "presence": {
++          "empty": "missing-on-native-host",
++          "inherit": false,
++          "exclusiveChoices": []
++        },
++        "assignment": {
++          "kind": "typed-field",
++          "path": "contents.chapterStart.roadmapHeading"
++        },
++        "units": "not-applicable"
++      },
++      "apiKey": "logseq_publisher_chapter_start_roadmap_heading"
++    },
++    {
++      "key": "chapter_start_chapter_contents_heading",
++      "label": "Chapter contents heading",
++      "type": "default",
++      "cardinality": "one",
++      "export": {
++        "target": "presentation",
++        "path": "contents.chapterStart.chapterContentsHeading",
++        "legacy": []
++      },
++      "ui": {
++        "hideWhenEmpty": true,
++        "group": "Contents",
++        "order": 34,
++        "inline": true,
++        "trim": true,
++        "showWhen": {
++          "any": [
++            {
++              "property": "chapter_start_mode",
++              "equals": "chapter-contents"
++            },
++            {
++              "property": "chapter_start_mode",
++              "equals": "both"
++            },
++            {
++              "property": "chapter_start_mode",
++              "exists": false
++            }
++          ]
++        },
++        "help": "Set the heading above this list. Clear the field to use the applicable default heading.",
++        "glyph": "structure"
++      },
++      "authoring": {
++        "status": "implemented",
++        "targets": [
++          "presentation"
++        ],
++        "activation": {
++          "property": "chapter_start_chapter_contents_heading",
++          "exists": true
++        },
++        "contentKinds": [],
++        "defaultScopes": [
++          "publication",
++          "design-profile"
++        ],
++        "defaults": {
++          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
++          "native": null,
++          "effective": {
++            "kind": "unset"
++          }
++        },
++        "presence": {
++          "empty": "missing-on-native-host",
++          "inherit": false,
++          "exclusiveChoices": []
++        },
++        "assignment": {
++          "kind": "typed-field",
++          "path": "contents.chapterStart.chapterContentsHeading"
++        },
++        "units": "not-applicable"
++      },
++      "apiKey": "logseq_publisher_chapter_start_chapter_contents_heading"
++    },
++    {
+       "key": "presentation_contents_mode",
+       "label": "Presentation contents",
+       "type": "default",
+@@ -14942,6 +15080,136 @@
+         "units": "not-applicable"
+       },
+       "apiKey": "logseq_publisher_presentation_contents_highlight"
++    },
++    {
++      "key": "presentation_contents_roadmap_heading",
++      "label": "Roadmap heading",
++      "type": "default",
++      "cardinality": "one",
++      "export": {
++        "target": "presentation",
++        "path": "contents.presentation.roadmapHeading",
++        "legacy": []
++      },
++      "ui": {
++        "hideWhenEmpty": true,
++        "group": "Contents",
++        "order": 33,
++        "inline": true,
++        "trim": true,
++        "showWhen": {
++          "any": [
++            {
++              "property": "presentation_contents_mode",
++              "equals": "roadmap"
++            },
++            {
++              "property": "presentation_contents_mode",
++              "equals": "both"
++            }
++          ]
++        },
++        "help": "Set the heading above this list. Clear the field to use the applicable default heading.",
++        "glyph": "structure"
++      },
++      "authoring": {
++        "status": "implemented",
++        "targets": [
++          "presentation"
++        ],
++        "activation": {
++          "property": "presentation_contents_mode",
++          "oneOf": [
++            "roadmap",
++            "both"
++          ]
++        },
++        "contentKinds": [],
++        "defaultScopes": [],
++        "defaults": {
++          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
++          "native": null,
++          "effective": {
++            "kind": "unset"
++          }
++        },
++        "presence": {
++          "empty": "missing-on-native-host",
++          "inherit": false,
++          "exclusiveChoices": []
++        },
++        "assignment": {
++          "kind": "typed-field",
++          "path": "contents.presentation.roadmapHeading"
++        },
++        "units": "not-applicable"
++      },
++      "apiKey": "logseq_publisher_presentation_contents_roadmap_heading"
++    },
++    {
++      "key": "presentation_contents_chapter_contents_heading",
++      "label": "Chapter contents heading",
++      "type": "default",
++      "cardinality": "one",
++      "export": {
++        "target": "presentation",
++        "path": "contents.presentation.chapterContentsHeading",
++        "legacy": []
++      },
++      "ui": {
++        "hideWhenEmpty": true,
++        "group": "Contents",
++        "order": 34,
++        "inline": true,
++        "trim": true,
++        "showWhen": {
++          "any": [
++            {
++              "property": "presentation_contents_mode",
++              "equals": "chapter-contents"
++            },
++            {
++              "property": "presentation_contents_mode",
++              "equals": "both"
++            }
++          ]
++        },
++        "help": "Set the heading above this list. Clear the field to use the applicable default heading.",
++        "glyph": "structure"
++      },
++      "authoring": {
++        "status": "implemented",
++        "targets": [
++          "presentation"
++        ],
++        "activation": {
++          "property": "presentation_contents_mode",
++          "oneOf": [
++            "chapter-contents",
++            "both"
++          ]
++        },
++        "contentKinds": [],
++        "defaultScopes": [],
++        "defaults": {
++          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
++          "native": null,
++          "effective": {
++            "kind": "unset"
++          }
++        },
++        "presence": {
++          "empty": "missing-on-native-host",
++          "inherit": false,
++          "exclusiveChoices": []
++        },
++        "assignment": {
++          "kind": "typed-field",
++          "path": "contents.presentation.chapterContentsHeading"
++        },
++        "units": "not-applicable"
++      },
++      "apiKey": "logseq_publisher_presentation_contents_chapter_contents_heading"
+     },
+     {
+       "key": "document_heading_numbering",
+@@ -16329,6 +16597,8 @@
+         "chapter_start_mode",
+         "chapter_start_layout",
+         "chapter_start_highlight",
++        "chapter_start_roadmap_heading",
++        "chapter_start_chapter_contents_heading",
+         "numbering",
+         "document_heading_numbering"
+       ],
+@@ -16384,7 +16654,9 @@
+         "chapter_contents_image_position",
+         "chapter_start_mode",
+         "chapter_start_layout",
+-        "chapter_start_highlight"
++        "chapter_start_highlight",
++        "chapter_start_roadmap_heading",
++        "chapter_start_chapter_contents_heading"
+       ],
+       "description": "A section containing slides or document content.",
+       "uuid": "7cb0e4db-49ec-5258-bac2-c5b0eafb512f"
+@@ -16808,6 +17080,8 @@
+         "chapter_start_mode",
+         "chapter_start_layout",
+         "chapter_start_highlight",
++        "chapter_start_roadmap_heading",
++        "chapter_start_chapter_contents_heading",
+         "numbering",
+         "document_heading_numbering"
+       ],
+@@ -16888,7 +17162,9 @@
+         "contents_image_position",
+         "presentation_contents_mode",
+         "presentation_contents_layout",
+-        "presentation_contents_highlight"
++        "presentation_contents_highlight",
++        "presentation_contents_roadmap_heading",
++        "presentation_contents_chapter_contents_heading"
+       ],
+       "description": "A generated table of contents for the current publication.",
+       "uuid": "25aca246-b354-55ec-9e3e-8c5821f47e8c"
+--- a/apps/logseq-plugin/docs/authoring-contract.json
++++ b/apps/logseq-plugin/docs/authoring-contract.json
+@@ -125,7 +125,7 @@
+       "diagnostic": "VIEW_KIND_MISMATCH"
+     }
+   ],
+-  "schemaVersion": 15,
++  "schemaVersion": 16,
+   "types": [
+     {
+       "key": "node",
+@@ -228,6 +228,8 @@
+         "chapter_start_mode",
+         "chapter_start_layout",
+         "chapter_start_highlight",
++        "chapter_start_roadmap_heading",
++        "chapter_start_chapter_contents_heading",
+         "numbering",
+         "document_heading_numbering"
+       ]
+@@ -287,7 +289,9 @@
+         "chapter_contents_image_position",
+         "chapter_start_mode",
+         "chapter_start_layout",
+-        "chapter_start_highlight"
++        "chapter_start_highlight",
++        "chapter_start_roadmap_heading",
++        "chapter_start_chapter_contents_heading"
+       ]
+     },
+     {
+@@ -1425,6 +1429,8 @@
+         "chapter_start_mode",
+         "chapter_start_layout",
+         "chapter_start_highlight",
++        "chapter_start_roadmap_heading",
++        "chapter_start_chapter_contents_heading",
+         "numbering",
+         "document_heading_numbering"
+       ]
+@@ -1795,7 +1801,9 @@
+         "contents_image_position",
+         "presentation_contents_mode",
+         "presentation_contents_layout",
+-        "presentation_contents_highlight"
++        "presentation_contents_highlight",
++        "presentation_contents_roadmap_heading",
++        "presentation_contents_chapter_contents_heading"
+       ]
+     },
+     {
+@@ -21808,6 +21816,168 @@
+       }
+     },
+     {
++      "key": "chapter_start_roadmap_heading",
++      "apiKey": "logseq_publisher_chapter_start_roadmap_heading",
++      "type": "default",
++      "cardinality": "one",
++      "target": "presentation",
++      "path": "contents.chapterStart.roadmapHeading",
++      "legacy": [],
++      "allowedTypes": [
++        "publication",
++        "chapter",
++        "design-profile"
++      ],
++      "constraints": {
++        "min": null,
++        "max": null,
++        "integer": false,
++        "nodeTags": [],
++        "validation": null,
++        "exclusiveChoices": []
++      },
++      "nativeDefaultChoice": null,
++      "initialValues": {},
++      "semantics": {
++        "status": "implemented",
++        "targets": [
++          "presentation"
++        ],
++        "activation": {
++          "property": "chapter_start_roadmap_heading",
++          "exists": true
++        },
++        "contentKinds": [],
++        "defaultScopes": [
++          "publication",
++          "design-profile"
++        ],
++        "defaults": {
++          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
++          "native": null,
++          "effective": {
++            "kind": "unset"
++          }
++        },
++        "presence": {
++          "empty": "missing-on-native-host",
++          "inherit": false,
++          "exclusiveChoices": []
++        },
++        "assignment": {
++          "kind": "typed-field",
++          "path": "contents.chapterStart.roadmapHeading"
++        },
++        "units": "not-applicable"
++      },
++      "ui": {
++        "hideWhenEmpty": true,
++        "group": "Contents",
++        "order": 33,
++        "inline": true,
++        "trim": true,
++        "showWhen": {
++          "any": [
++            {
++              "property": "chapter_start_mode",
++              "equals": "roadmap"
++            },
++            {
++              "property": "chapter_start_mode",
++              "equals": "both"
++            },
++            {
++              "property": "chapter_start_mode",
++              "exists": false
++            }
++          ]
++        },
++        "help": "Set the heading above this list. Clear the field to use the applicable default heading.",
++        "glyph": "structure"
++      }
++    },
++    {
++      "key": "chapter_start_chapter_contents_heading",
++      "apiKey": "logseq_publisher_chapter_start_chapter_contents_heading",
++      "type": "default",
++      "cardinality": "one",
++      "target": "presentation",
++      "path": "contents.chapterStart.chapterContentsHeading",
++      "legacy": [],
++      "allowedTypes": [
++        "publication",
++        "chapter",
++        "design-profile"
++      ],
++      "constraints": {
++        "min": null,
++        "max": null,
++        "integer": false,
++        "nodeTags": [],
++        "validation": null,
++        "exclusiveChoices": []
++      },
++      "nativeDefaultChoice": null,
++      "initialValues": {},
++      "semantics": {
++        "status": "implemented",
++        "targets": [
++          "presentation"
++        ],
++        "activation": {
++          "property": "chapter_start_chapter_contents_heading",
++          "exists": true
++        },
++        "contentKinds": [],
++        "defaultScopes": [
++          "publication",
++          "design-profile"
++        ],
++        "defaults": {
++          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
++          "native": null,
++          "effective": {
++            "kind": "unset"
++          }
++        },
++        "presence": {
++          "empty": "missing-on-native-host",
++          "inherit": false,
++          "exclusiveChoices": []
++        },
++        "assignment": {
++          "kind": "typed-field",
++          "path": "contents.chapterStart.chapterContentsHeading"
++        },
++        "units": "not-applicable"
++      },
++      "ui": {
++        "hideWhenEmpty": true,
++        "group": "Contents",
++        "order": 34,
++        "inline": true,
++        "trim": true,
++        "showWhen": {
++          "any": [
++            {
++              "property": "chapter_start_mode",
++              "equals": "chapter-contents"
++            },
++            {
++              "property": "chapter_start_mode",
++              "equals": "both"
++            },
++            {
++              "property": "chapter_start_mode",
++              "exists": false
++            }
++          ]
++        },
++        "help": "Set the heading above this list. Clear the field to use the applicable default heading.",
++        "glyph": "structure"
++      }
++    },
++    {
+       "key": "presentation_contents_mode",
+       "apiKey": "logseq_publisher_presentation_contents_mode",
+       "type": "default",
+@@ -22069,6 +22239,156 @@
+       }
+     },
+     {
++      "key": "presentation_contents_roadmap_heading",
++      "apiKey": "logseq_publisher_presentation_contents_roadmap_heading",
++      "type": "default",
++      "cardinality": "one",
++      "target": "presentation",
++      "path": "contents.presentation.roadmapHeading",
++      "legacy": [],
++      "allowedTypes": [
++        "contents"
++      ],
++      "constraints": {
++        "min": null,
++        "max": null,
++        "integer": false,
++        "nodeTags": [],
++        "validation": null,
++        "exclusiveChoices": []
++      },
++      "nativeDefaultChoice": null,
++      "initialValues": {},
++      "semantics": {
++        "status": "implemented",
++        "targets": [
++          "presentation"
++        ],
++        "activation": {
++          "property": "presentation_contents_mode",
++          "oneOf": [
++            "roadmap",
++            "both"
++          ]
++        },
++        "contentKinds": [],
++        "defaultScopes": [],
++        "defaults": {
++          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
++          "native": null,
++          "effective": {
++            "kind": "unset"
++          }
++        },
++        "presence": {
++          "empty": "missing-on-native-host",
++          "inherit": false,
++          "exclusiveChoices": []
++        },
++        "assignment": {
++          "kind": "typed-field",
++          "path": "contents.presentation.roadmapHeading"
++        },
++        "units": "not-applicable"
++      },
++      "ui": {
++        "hideWhenEmpty": true,
++        "group": "Contents",
++        "order": 33,
++        "inline": true,
++        "trim": true,
++        "showWhen": {
++          "any": [
++            {
++              "property": "presentation_contents_mode",
++              "equals": "roadmap"
++            },
++            {
++              "property": "presentation_contents_mode",
++              "equals": "both"
++            }
++          ]
++        },
++        "help": "Set the heading above this list. Clear the field to use the applicable default heading.",
++        "glyph": "structure"
++      }
++    },
++    {
++      "key": "presentation_contents_chapter_contents_heading",
++      "apiKey": "logseq_publisher_presentation_contents_chapter_contents_heading",
++      "type": "default",
++      "cardinality": "one",
++      "target": "presentation",
++      "path": "contents.presentation.chapterContentsHeading",
++      "legacy": [],
++      "allowedTypes": [
++        "contents"
++      ],
++      "constraints": {
++        "min": null,
++        "max": null,
++        "integer": false,
++        "nodeTags": [],
++        "validation": null,
++        "exclusiveChoices": []
++      },
++      "nativeDefaultChoice": null,
++      "initialValues": {},
++      "semantics": {
++        "status": "implemented",
++        "targets": [
++          "presentation"
++        ],
++        "activation": {
++          "property": "presentation_contents_mode",
++          "oneOf": [
++            "chapter-contents",
++            "both"
++          ]
++        },
++        "contentKinds": [],
++        "defaultScopes": [],
++        "defaults": {
++          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
++          "native": null,
++          "effective": {
++            "kind": "unset"
++          }
++        },
++        "presence": {
++          "empty": "missing-on-native-host",
++          "inherit": false,
++          "exclusiveChoices": []
++        },
++        "assignment": {
++          "kind": "typed-field",
++          "path": "contents.presentation.chapterContentsHeading"
++        },
++        "units": "not-applicable"
++      },
++      "ui": {
++        "hideWhenEmpty": true,
++        "group": "Contents",
++        "order": 34,
++        "inline": true,
++        "trim": true,
++        "showWhen": {
++          "any": [
++            {
++              "property": "presentation_contents_mode",
++              "equals": "chapter-contents"
++            },
++            {
++              "property": "presentation_contents_mode",
++              "equals": "both"
++            }
++          ]
++        },
++        "help": "Set the heading above this list. Clear the field to use the applicable default heading.",
++        "glyph": "structure"
++      }
++    },
++    {
+       "key": "document_heading_numbering",
+       "apiKey": "logseq_publisher_document_heading_numbering",
+       "type": "default",
+--- a/apps/logseq-plugin/docs/source-record-contract.json
++++ b/apps/logseq-plugin/docs/source-record-contract.json
+@@ -5,7 +5,7 @@
+   "task": "M1-02",
+   "freeze": "M1-07",
+   "exportIntegration": "qualified",
+-  "schemaVersion": 15,
++  "schemaVersion": 16,
+   "sourceTag": {
+     "key": "source",
+     "name": "Source",

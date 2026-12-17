@@ -1,0 +1,3906 @@
+{
+  "provenance": "real isolated native Logseq 2.0.2 HTTP reads; records authored through SDK; no Markdown importer",
+  "inputFingerprint": "0a9f8604962fa2d16220da65cee62c80a9961f89d30fef2510c8d73e9abede77",
+  "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+  "roles": {
+    "library": "6aeb98b4-81fb-4b75-b1f9-ae77bddd95f5",
+    "article": "717c0cdb-5cb6-5200-a47b-5485fa426994",
+    "book": "6aeb98b6-aa8c-4bda-b3af-9e0cbd4a4684",
+    "chapter": "8fd36656-4c8f-548b-b740-c2b126f07067",
+    "proceedings": "f2363fa5-da3a-5add-93df-30118241b009",
+    "webpage": "531d6c4e-7b4f-5db7-8883-bd264ab2a103",
+    "misc": "a2275381-f6d6-5dec-8088-54ddd77e687c",
+    "author.z": "5e59c779-2cb1-5cde-aa67-145fc0f550b9",
+    "editor.z": "4be1d5ef-1007-5bed-9e6c-1ea76a74f43f",
+    "author.org": "5c5391c2-475e-5a50-a3d7-f38c875b83d8",
+    "author.a": "228bb147-f93c-527d-8588-bcad751337ab",
+    "editor.a": "adc9ab00-c932-5c85-a57e-b387b55522bf",
+    "duplicate.a": "17faa709-6cfa-50dd-b0ce-3e7f79f45836",
+    "duplicate.b": "fdd2fdba-ac02-570b-96ce-bdf8e55b4f5d",
+    "incomplete": "bcfd9458-c265-5324-bdde-697a6b522838",
+    "citation.publication": "af16dbce-8346-5937-b72f-a7c487b186e2",
+    "chapter1": "a58f898a-49e8-5267-8e43-50ccebcde99a",
+    "chapter2": "41103538-3963-58f1-a848-bdf26087afe2",
+    "citation.chapter1": "87512053-a311-57d0-8d76-e36f91c8be70",
+    "citation.chapter2": "57410a36-5fe9-5dd3-8033-60941ec1bbf6"
+  },
+  "captures": {
+    "library": {
+      "tags": [
+        {
+          "id": 4
+        }
+      ],
+      "id": 429,
+      "updated-at": 1793824965458,
+      "name": "publisher m1-02 source library",
+      "uuid": "6aeb98b4-81fb-4b75-b1f9-ae77bddd95f5",
+      "created-at": 1793824948964,
+      "content": "Publisher M1-02 Source Library",
+      "title": "Publisher M1-02 Source Library",
+      "full-title": "Publisher M1-02 Source Library",
+      "refs": [
+        {
+          "id": 4
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "article": {
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_edition": {
+        "id": 449
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_original_title": {
+        "id": 444
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_type": {
+        "id": 401
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_issue": {
+        "id": 447
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_volume": {
+        "id": 446
+      },
+      "parent": {
+        "id": 429
+      },
+      "tags": [
+        {
+          "id": 229
+        }
+      ],
+      "id": 430,
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_container": {
+        "id": 432
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_translated_title": {
+        "id": 445
+      },
+      "updated-at": 1793824956622,
+      "uuid": "717c0cdb-5cb6-5200-a47b-5485fa426994",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_citation_key": {
+        "id": 443
+      },
+      "created-at": 1793824949312,
+      "content": "Native source article",
+      "order": "a0",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_pages": {
+        "id": 448
+      },
+      "title": "Native source article",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_doi": {
+        "id": 450
+      },
+      "full-title": "Native source article",
+      "page": {
+        "id": 429
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_issued_year": {
+        "id": 431
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 229
+        },
+        {
+          "id": 400
+        },
+        {
+          "id": 407
+        },
+        {
+          "id": 408
+        },
+        {
+          "id": 409
+        },
+        {
+          "id": 410
+        },
+        {
+          "id": 414
+        },
+        {
+          "id": 416
+        },
+        {
+          "id": 417
+        },
+        {
+          "id": 418
+        },
+        {
+          "id": 419
+        },
+        {
+          "id": 420
+        }
+      ]
+    },
+    "book": {
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_type": {
+        "id": 402
+      },
+      "tags": [
+        {
+          "id": 4
+        },
+        {
+          "id": 229
+        }
+      ],
+      "id": 433,
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_issued_month": {
+        "id": 441
+      },
+      "updated-at": 1793824961179,
+      "name": "publisher m1-02 source book",
+      "uuid": "6aeb98b6-aa8c-4bda-b3af-9e0cbd4a4684",
+      "created-at": 1793824950546,
+      "content": "Publisher M1-02 Source Book",
+      "title": "Publisher M1-02 Source Book",
+      "full-title": "Publisher M1-02 Source Book",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_publisher": {
+        "id": 440
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_issued_year": {
+        "id": 431
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_isbn": {
+        "id": 442
+      },
+      "refs": [
+        {
+          "id": 4
+        },
+        {
+          "id": 23
+        },
+        {
+          "id": 229
+        },
+        {
+          "id": 400
+        },
+        {
+          "id": 410
+        },
+        {
+          "id": 411
+        },
+        {
+          "id": 415
+        },
+        {
+          "id": 421
+        }
+      ]
+    },
+    "chapter": {
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_type": {
+        "id": 403
+      },
+      "parent": {
+        "id": 429
+      },
+      "tags": [
+        {
+          "id": 229
+        }
+      ],
+      "id": 434,
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_container": {
+        "id": 435
+      },
+      "updated-at": 1793824951719,
+      "uuid": "8fd36656-4c8f-548b-b740-c2b126f07067",
+      "created-at": 1793824951248,
+      "content": "Native source chapter",
+      "order": "a1",
+      "title": "Native source chapter",
+      "full-title": "Native source chapter",
+      "page": {
+        "id": 429
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_issued_year": {
+        "id": 431
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 229
+        },
+        {
+          "id": 400
+        },
+        {
+          "id": 410
+        },
+        {
+          "id": 414
+        }
+      ]
+    },
+    "proceedings": {
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_type": {
+        "id": 404
+      },
+      "parent": {
+        "id": 429
+      },
+      "tags": [
+        {
+          "id": 229
+        }
+      ],
+      "id": 436,
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_container": {
+        "id": 437
+      },
+      "updated-at": 1793824952544,
+      "uuid": "f2363fa5-da3a-5add-93df-30118241b009",
+      "created-at": 1793824951841,
+      "content": "Native source proceedings",
+      "order": "a2",
+      "title": "Native source proceedings",
+      "full-title": "Native source proceedings",
+      "page": {
+        "id": 429
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_issued_year": {
+        "id": 431
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 229
+        },
+        {
+          "id": 400
+        },
+        {
+          "id": 410
+        },
+        {
+          "id": 414
+        }
+      ]
+    },
+    "webpage": {
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_type": {
+        "id": 405
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_url": {
+        "id": 451
+      },
+      "parent": {
+        "id": 429
+      },
+      "tags": [
+        {
+          "id": 229
+        }
+      ],
+      "id": 438,
+      "updated-at": 1793824957286,
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_accessed": {
+        "id": 452
+      },
+      "uuid": "531d6c4e-7b4f-5db7-8883-bd264ab2a103",
+      "created-at": 1793824952958,
+      "content": "Native source webpage",
+      "order": "a3",
+      "title": "Native source webpage",
+      "full-title": "Native source webpage",
+      "page": {
+        "id": 429
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_issued_year": {
+        "id": 431
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 229
+        },
+        {
+          "id": 400
+        },
+        {
+          "id": 410
+        },
+        {
+          "id": 413
+        },
+        {
+          "id": 422
+        },
+        {
+          "id": 452
+        }
+      ]
+    },
+    "misc": {
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_type": {
+        "id": 406
+      },
+      "parent": {
+        "id": 429
+      },
+      "tags": [
+        {
+          "id": 229
+        }
+      ],
+      "id": 439,
+      "updated-at": 1793824954474,
+      "uuid": "a2275381-f6d6-5dec-8088-54ddd77e687c",
+      "created-at": 1793824953799,
+      "content": "Native source misc",
+      "order": "a4",
+      "title": "Native source misc",
+      "full-title": "Native source misc",
+      "page": {
+        "id": 429
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_issued_year": {
+        "id": 431
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 229
+        },
+        {
+          "id": 400
+        },
+        {
+          "id": 410
+        }
+      ]
+    },
+    "author.z": {
+      "parent": {
+        "id": 433
+      },
+      "tags": [
+        {
+          "id": 230
+        }
+      ],
+      "id": 454,
+      "updated-at": 1793824958907,
+      "uuid": "5e59c779-2cb1-5cde-aa67-145fc0f550b9",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_family": {
+        "id": 456
+      },
+      "created-at": 1793824957813,
+      "content": "author.z",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_given": {
+        "id": 455
+      },
+      "order": "a0",
+      "title": "author.z",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_role": {
+        "id": 424
+      },
+      "full-title": "author.z",
+      "page": {
+        "id": 433
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 230
+        },
+        {
+          "id": 423
+        },
+        {
+          "id": 426
+        },
+        {
+          "id": 427
+        }
+      ]
+    },
+    "editor.z": {
+      "parent": {
+        "id": 433
+      },
+      "tags": [
+        {
+          "id": 230
+        }
+      ],
+      "id": 457,
+      "updated-at": 1793824959734,
+      "uuid": "4be1d5ef-1007-5bed-9e6c-1ea76a74f43f",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_family": {
+        "id": 458
+      },
+      "created-at": 1793824959112,
+      "content": "editor.z",
+      "order": "a1",
+      "title": "editor.z",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_role": {
+        "id": 425
+      },
+      "full-title": "editor.z",
+      "page": {
+        "id": 433
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 230
+        },
+        {
+          "id": 423
+        },
+        {
+          "id": 427
+        }
+      ]
+    },
+    "author.org": {
+      "parent": {
+        "id": 433
+      },
+      "tags": [
+        {
+          "id": 230
+        }
+      ],
+      "id": 459,
+      "updated-at": 1793824960204,
+      "uuid": "5c5391c2-475e-5a50-a3d7-f38c875b83d8",
+      "created-at": 1793824959917,
+      "content": "author.org",
+      "order": "a2",
+      "title": "author.org",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_role": {
+        "id": 424
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_organization": {
+        "id": 460
+      },
+      "full-title": "author.org",
+      "page": {
+        "id": 433
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 230
+        },
+        {
+          "id": 423
+        },
+        {
+          "id": 428
+        }
+      ]
+    },
+    "author.a": {
+      "parent": {
+        "id": 433
+      },
+      "tags": [
+        {
+          "id": 230
+        }
+      ],
+      "id": 461,
+      "updated-at": 1793824961038,
+      "uuid": "228bb147-f93c-527d-8588-bcad751337ab",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_family": {
+        "id": 463
+      },
+      "created-at": 1793824960675,
+      "content": "author.a",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_given": {
+        "id": 462
+      },
+      "order": "a3",
+      "title": "author.a",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_role": {
+        "id": 424
+      },
+      "full-title": "author.a",
+      "page": {
+        "id": 433
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 230
+        },
+        {
+          "id": 423
+        },
+        {
+          "id": 426
+        },
+        {
+          "id": 427
+        }
+      ]
+    },
+    "editor.a": {
+      "parent": {
+        "id": 433
+      },
+      "tags": [
+        {
+          "id": 230
+        }
+      ],
+      "id": 464,
+      "updated-at": 1793824961627,
+      "uuid": "adc9ab00-c932-5c85-a57e-b387b55522bf",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_family": {
+        "id": 465
+      },
+      "created-at": 1793824961178,
+      "content": "editor.a",
+      "order": "a4",
+      "title": "editor.a",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_role": {
+        "id": 425
+      },
+      "full-title": "editor.a",
+      "page": {
+        "id": 433
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 230
+        },
+        {
+          "id": 423
+        },
+        {
+          "id": 427
+        }
+      ]
+    },
+    "duplicate.a": {
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_type": {
+        "id": 406
+      },
+      "parent": {
+        "id": 429
+      },
+      "tags": [
+        {
+          "id": 229
+        }
+      ],
+      "id": 466,
+      "updated-at": 1793824962474,
+      "uuid": "17faa709-6cfa-50dd-b0ce-3e7f79f45836",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_citation_key": {
+        "id": 467
+      },
+      "created-at": 1793824962085,
+      "content": "duplicate.a",
+      "order": "a5",
+      "title": "duplicate.a",
+      "full-title": "duplicate.a",
+      "page": {
+        "id": 429
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 229
+        },
+        {
+          "id": 400
+        },
+        {
+          "id": 407
+        }
+      ]
+    },
+    "duplicate.b": {
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_type": {
+        "id": 406
+      },
+      "parent": {
+        "id": 429
+      },
+      "tags": [
+        {
+          "id": 229
+        }
+      ],
+      "id": 468,
+      "updated-at": 1793824963372,
+      "uuid": "fdd2fdba-ac02-570b-96ce-bdf8e55b4f5d",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_citation_key": {
+        "id": 469
+      },
+      "created-at": 1793824962648,
+      "content": "duplicate.b",
+      "order": "a6",
+      "title": "duplicate.b",
+      "full-title": "duplicate.b",
+      "page": {
+        "id": 429
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 229
+        },
+        {
+          "id": 400
+        },
+        {
+          "id": 407
+        }
+      ]
+    },
+    "incomplete": {
+      ":plugin.property.logseq-lecturer/logseq_lecturer_source_type": {
+        "id": 401
+      },
+      "parent": {
+        "id": 429
+      },
+      "tags": [
+        {
+          "id": 229
+        }
+      ],
+      "id": 470,
+      "updated-at": 1793824964133,
+      "uuid": "bcfd9458-c265-5324-bdde-697a6b522838",
+      "created-at": 1793824963557,
+      "content": "incomplete",
+      "order": "a7",
+      "title": "incomplete",
+      "full-title": "incomplete",
+      "page": {
+        "id": 429
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 229
+        },
+        {
+          "id": 400
+        }
+      ]
+    },
+    "citation.publication": {
+      "parent": {
+        "id": 429
+      },
+      "tags": [
+        {
+          "id": 194
+        }
+      ],
+      "id": 471,
+      "updated-at": 1793824964295,
+      "uuid": "af16dbce-8346-5937-b72f-a7c487b186e2",
+      "created-at": 1793824964295,
+      "content": "Source citation publication",
+      "order": "a8",
+      "title": "Source citation publication",
+      "full-title": "Source citation publication",
+      "page": {
+        "id": 429
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 194
+        }
+      ]
+    },
+    "chapter1": {
+      "parent": {
+        "id": 471
+      },
+      "tags": [
+        {
+          "id": 214
+        }
+      ],
+      "id": 472,
+      "updated-at": 1793824964479,
+      "uuid": "a58f898a-49e8-5267-8e43-50ccebcde99a",
+      "created-at": 1793824964479,
+      "content": "First citation chapter",
+      "order": "a0",
+      "title": "First citation chapter",
+      "full-title": "First citation chapter",
+      "page": {
+        "id": 429
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 214
+        }
+      ]
+    },
+    "chapter2": {
+      "parent": {
+        "id": 471
+      },
+      "tags": [
+        {
+          "id": 214
+        }
+      ],
+      "id": 473,
+      "updated-at": 1793824964883,
+      "uuid": "41103538-3963-58f1-a848-bdf26087afe2",
+      "created-at": 1793824964883,
+      "content": "Second citation chapter",
+      "order": "a1",
+      "title": "Second citation chapter",
+      "full-title": "Second citation chapter",
+      "page": {
+        "id": 429
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 214
+        }
+      ]
+    },
+    "citation.chapter1": {
+      "parent": {
+        "id": 472
+      },
+      "tags": [
+        {
+          "id": 216
+        }
+      ],
+      "id": 474,
+      "updated-at": 1793824965082,
+      "uuid": "87512053-a311-57d0-8d76-e36f91c8be70",
+      "created-at": 1793824965082,
+      "content": "Repeated citation [[6aeb98b6-aa8c-4bda-b3af-9e0cbd4a4684]]",
+      "order": "a0",
+      "title": "Repeated citation [[6aeb98b6-aa8c-4bda-b3af-9e0cbd4a4684]]",
+      "full-title": "Repeated citation [[6aeb98b6-aa8c-4bda-b3af-9e0cbd4a4684]]",
+      "page": {
+        "id": 429
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 216
+        },
+        {
+          "id": 433
+        }
+      ]
+    },
+    "citation.chapter2": {
+      "parent": {
+        "id": 473
+      },
+      "tags": [
+        {
+          "id": 216
+        }
+      ],
+      "id": 475,
+      "updated-at": 1793824965457,
+      "uuid": "57410a36-5fe9-5dd3-8033-60941ec1bbf6",
+      "created-at": 1793824965457,
+      "content": "Repeated citation [[6aeb98b6-aa8c-4bda-b3af-9e0cbd4a4684]]",
+      "order": "a0",
+      "title": "Repeated citation [[6aeb98b6-aa8c-4bda-b3af-9e0cbd4a4684]]",
+      "full-title": "Repeated citation [[6aeb98b6-aa8c-4bda-b3af-9e0cbd4a4684]]",
+      "page": {
+        "id": 429
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 216
+        },
+        {
+          "id": 433
+        }
+      ]
+    }
+  },
+  "tagDefinitions": {
+    "source": {
+      "ident": ":plugin.class.logseq-lecturer/llSource",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 229,
+      "updated-at": 1793824948719,
+      "name": "lp.source",
+      "uuid": "c04d7151-ee17-59ae-9bbd-158391584f9c",
+      "created-at": 1793824867965,
+      "content": "ll.Source",
+      "title": "ll.Source",
+      "full-title": "ll.Source",
+      ":logseq.property.class/extends": [
+        {
+          "id": 211
+        }
+      ],
+      ":logseq.property.class/properties": [
+        {
+          "id": 400
+        },
+        {
+          "id": 407
+        },
+        {
+          "id": 408
+        },
+        {
+          "id": 409
+        },
+        {
+          "id": 410
+        },
+        {
+          "id": 411
+        },
+        {
+          "id": 412
+        },
+        {
+          "id": 413
+        },
+        {
+          "id": 414
+        },
+        {
+          "id": 415
+        },
+        {
+          "id": 416
+        },
+        {
+          "id": 417
+        },
+        {
+          "id": 418
+        },
+        {
+          "id": 419
+        },
+        {
+          "id": 420
+        },
+        {
+          "id": 421
+        },
+        {
+          "id": 422
+        }
+      ],
+      "refs": [
+        {
+          "id": 2
+        },
+        {
+          "id": 23
+        },
+        {
+          "id": 40
+        },
+        {
+          "id": 42
+        },
+        {
+          "id": 211
+        },
+        {
+          "id": 400
+        },
+        {
+          "id": 407
+        },
+        {
+          "id": 408
+        },
+        {
+          "id": 409
+        },
+        {
+          "id": 410
+        },
+        {
+          "id": 411
+        },
+        {
+          "id": 412
+        },
+        {
+          "id": 413
+        },
+        {
+          "id": 414
+        },
+        {
+          "id": 415
+        },
+        {
+          "id": 416
+        },
+        {
+          "id": 417
+        },
+        {
+          "id": 418
+        },
+        {
+          "id": 419
+        },
+        {
+          "id": 420
+        },
+        {
+          "id": 421
+        },
+        {
+          "id": 422
+        }
+      ]
+    },
+    "source-contributor": {
+      "ident": ":plugin.class.logseq-lecturer/llSourceContributor",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 230,
+      "updated-at": 1793824948880,
+      "name": "lp.source.contributor",
+      "uuid": "80fffff4-b4e2-5531-b555-5a417a233319",
+      "created-at": 1793824868051,
+      "content": "ll.Source.Contributor",
+      "title": "ll.Source.Contributor",
+      "full-title": "ll.Source.Contributor",
+      ":logseq.property.class/extends": [
+        {
+          "id": 211
+        }
+      ],
+      ":logseq.property.class/properties": [
+        {
+          "id": 423
+        },
+        {
+          "id": 426
+        },
+        {
+          "id": 427
+        },
+        {
+          "id": 428
+        }
+      ],
+      "refs": [
+        {
+          "id": 2
+        },
+        {
+          "id": 23
+        },
+        {
+          "id": 40
+        },
+        {
+          "id": 42
+        },
+        {
+          "id": 211
+        },
+        {
+          "id": 423
+        },
+        {
+          "id": 426
+        },
+        {
+          "id": 427
+        },
+        {
+          "id": 428
+        }
+      ]
+    }
+  },
+  "propertyDefinitions": {
+    "source_type": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_type",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 400,
+      "updated-at": 1793824945783,
+      "name": "logseq_lecturer_source_type",
+      "uuid": "00000002-4819-6283-8000-000000000000",
+      "created-at": 1793824944550,
+      "content": "logseq_lecturer_source_type",
+      "order": "a0",
+      "title": "logseq_lecturer_source_type",
+      "full-title": "logseq_lecturer_source_type",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_citation_key": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_citation_key",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 407,
+      "updated-at": 1793824945875,
+      "name": "logseq_lecturer_source_citation_key",
+      "uuid": "00000002-4384-4363-0000-000000000000",
+      "created-at": 1793824945875,
+      "content": "logseq_lecturer_source_citation_key",
+      "order": "a1",
+      "title": "logseq_lecturer_source_citation_key",
+      "full-title": "logseq_lecturer_source_citation_key",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_original_title": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_original_title",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 408,
+      "updated-at": 1793824946026,
+      "name": "logseq_lecturer_source_original_title",
+      "uuid": "00000002-5512-3712-9000-000000000000",
+      "created-at": 1793824946026,
+      "content": "logseq_lecturer_source_original_title",
+      "order": "a2",
+      "title": "logseq_lecturer_source_original_title",
+      "full-title": "logseq_lecturer_source_original_title",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_translated_title": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_translated_title",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 409,
+      "updated-at": 1793824946145,
+      "name": "logseq_lecturer_source_translated_title",
+      "uuid": "00000002-1313-5074-2300-000000000000",
+      "created-at": 1793824946145,
+      "content": "logseq_lecturer_source_translated_title",
+      "order": "a3",
+      "title": "logseq_lecturer_source_translated_title",
+      "full-title": "logseq_lecturer_source_translated_title",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_issued_year": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_issued_year",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "number",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 410,
+      "updated-at": 1793824946260,
+      "name": "logseq_lecturer_source_issued_year",
+      "uuid": "00000002-3034-5817-5000-000000000000",
+      "created-at": 1793824946260,
+      "content": "logseq_lecturer_source_issued_year",
+      "order": "a4",
+      "title": "logseq_lecturer_source_issued_year",
+      "full-title": "logseq_lecturer_source_issued_year",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_issued_month": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_issued_month",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "number",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 411,
+      "updated-at": 1793824946388,
+      "name": "logseq_lecturer_source_issued_month",
+      "uuid": "00000002-1842-4027-2200-000000000000",
+      "created-at": 1793824946388,
+      "content": "logseq_lecturer_source_issued_month",
+      "order": "a5",
+      "title": "logseq_lecturer_source_issued_month",
+      "full-title": "logseq_lecturer_source_issued_month",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_issued_day": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_issued_day",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "number",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 412,
+      "updated-at": 1793824946502,
+      "name": "logseq_lecturer_source_issued_day",
+      "uuid": "00000002-1301-3011-3600-000000000000",
+      "created-at": 1793824946502,
+      "content": "logseq_lecturer_source_issued_day",
+      "order": "a6",
+      "title": "logseq_lecturer_source_issued_day",
+      "full-title": "logseq_lecturer_source_issued_day",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_accessed": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_accessed",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "date",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 413,
+      "updated-at": 1793824946646,
+      "name": "logseq_lecturer_source_accessed",
+      "uuid": "00000002-4719-8849-4000-000000000000",
+      "created-at": 1793824946646,
+      "content": "logseq_lecturer_source_accessed",
+      "order": "a7",
+      "title": "logseq_lecturer_source_accessed",
+      "full-title": "logseq_lecturer_source_accessed",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_container": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_container",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 414,
+      "updated-at": 1793824946748,
+      "name": "logseq_lecturer_source_container",
+      "uuid": "00000002-4233-7093-2000-000000000000",
+      "created-at": 1793824946748,
+      "content": "logseq_lecturer_source_container",
+      "order": "a8",
+      "title": "logseq_lecturer_source_container",
+      "full-title": "logseq_lecturer_source_container",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_publisher": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_publisher",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 415,
+      "updated-at": 1793824946864,
+      "name": "logseq_lecturer_source_publisher",
+      "uuid": "00000002-5584-0325-0000-000000000000",
+      "created-at": 1793824946864,
+      "content": "logseq_lecturer_source_publisher",
+      "order": "a9",
+      "title": "logseq_lecturer_source_publisher",
+      "full-title": "logseq_lecturer_source_publisher",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_volume": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_volume",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 416,
+      "updated-at": 1793824946968,
+      "name": "logseq_lecturer_source_volume",
+      "uuid": "00000002-1280-6179-6700-000000000000",
+      "created-at": 1793824946968,
+      "content": "logseq_lecturer_source_volume",
+      "order": "aA",
+      "title": "logseq_lecturer_source_volume",
+      "full-title": "logseq_lecturer_source_volume",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_issue": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_issue",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 417,
+      "updated-at": 1793824947093,
+      "name": "logseq_lecturer_source_issue",
+      "uuid": "00000002-2111-6411-5900-000000000000",
+      "created-at": 1793824947093,
+      "content": "logseq_lecturer_source_issue",
+      "order": "aB",
+      "title": "logseq_lecturer_source_issue",
+      "full-title": "logseq_lecturer_source_issue",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_pages": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_pages",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 418,
+      "updated-at": 1793824947202,
+      "name": "logseq_lecturer_source_pages",
+      "uuid": "00000002-1943-1520-6200-000000000000",
+      "created-at": 1793824947202,
+      "content": "logseq_lecturer_source_pages",
+      "order": "aC",
+      "title": "logseq_lecturer_source_pages",
+      "full-title": "logseq_lecturer_source_pages",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_edition": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_edition",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 419,
+      "updated-at": 1793824947298,
+      "name": "logseq_lecturer_source_edition",
+      "uuid": "00000002-6638-3754-5000-000000000000",
+      "created-at": 1793824947298,
+      "content": "logseq_lecturer_source_edition",
+      "order": "aD",
+      "title": "logseq_lecturer_source_edition",
+      "full-title": "logseq_lecturer_source_edition",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_doi": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_doi",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 420,
+      "updated-at": 1793824947417,
+      "name": "logseq_lecturer_source_doi",
+      "uuid": "00000002-2370-4512-3000-000000000000",
+      "created-at": 1793824947417,
+      "content": "logseq_lecturer_source_doi",
+      "order": "aE",
+      "title": "logseq_lecturer_source_doi",
+      "full-title": "logseq_lecturer_source_doi",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_isbn": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_isbn",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 421,
+      "updated-at": 1793824947538,
+      "name": "logseq_lecturer_source_isbn",
+      "uuid": "00000002-4706-6608-9000-000000000000",
+      "created-at": 1793824947538,
+      "content": "logseq_lecturer_source_isbn",
+      "order": "aF",
+      "title": "logseq_lecturer_source_isbn",
+      "full-title": "logseq_lecturer_source_isbn",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "source_url": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_source_url",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "url",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 422,
+      "updated-at": 1793824947654,
+      "name": "logseq_lecturer_source_url",
+      "uuid": "00000002-1673-8716-9000-000000000000",
+      "created-at": 1793824947654,
+      "content": "logseq_lecturer_source_url",
+      "order": "aG",
+      "title": "logseq_lecturer_source_url",
+      "full-title": "logseq_lecturer_source_url",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "contributor_role": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_role",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 423,
+      "updated-at": 1793824948224,
+      "name": "logseq_lecturer_contributor_role",
+      "uuid": "00000002-1011-8111-5000-000000000000",
+      "created-at": 1793824947765,
+      "content": "logseq_lecturer_contributor_role",
+      "order": "aH",
+      "title": "logseq_lecturer_contributor_role",
+      "full-title": "logseq_lecturer_contributor_role",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "contributor_given": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_given",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 426,
+      "updated-at": 1793824948276,
+      "name": "logseq_lecturer_contributor_given",
+      "uuid": "00000002-7653-2543-7000-000000000000",
+      "created-at": 1793824948276,
+      "content": "logseq_lecturer_contributor_given",
+      "order": "aI",
+      "title": "logseq_lecturer_contributor_given",
+      "full-title": "logseq_lecturer_contributor_given",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "contributor_family": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_family",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 427,
+      "updated-at": 1793824948400,
+      "name": "logseq_lecturer_contributor_family",
+      "uuid": "00000002-1769-0365-6000-000000000000",
+      "created-at": 1793824948400,
+      "content": "logseq_lecturer_contributor_family",
+      "order": "aJ",
+      "title": "logseq_lecturer_contributor_family",
+      "full-title": "logseq_lecturer_contributor_family",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    },
+    "contributor_organization": {
+      "ident": ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_organization",
+      "index": true,
+      ":logseq.property/hide?": false,
+      ":logseq.property/type": "default",
+      "tags": [
+        {
+          "id": 3
+        }
+      ],
+      "id": 428,
+      "updated-at": 1793824948539,
+      "name": "logseq_lecturer_contributor_organization",
+      "uuid": "00000002-3010-1044-9000-000000000000",
+      "created-at": 1793824948539,
+      "content": "logseq_lecturer_contributor_organization",
+      "order": "aK",
+      "title": "logseq_lecturer_contributor_organization",
+      "full-title": "logseq_lecturer_contributor_organization",
+      "cardinality": ":db.cardinality/one",
+      "valueType": ":db.type/ref",
+      "refs": [
+        {
+          "id": 3
+        },
+        {
+          "id": 23
+        }
+      ]
+    }
+  },
+  "choiceDefinitions": {
+    "bfbe673e-0fcf-5ad7-a5a9-90a7400b2095": {
+      "closed-value-property": [
+        {
+          "id": 400
+        }
+      ],
+      "parent": {
+        "id": 400
+      },
+      "id": 401,
+      "updated-at": 1793824944827,
+      "uuid": "bfbe673e-0fcf-5ad7-a5a9-90a7400b2095",
+      "created-at": 1793824944732,
+      "content": "Article",
+      "order": "a0",
+      "title": "Article",
+      "full-title": "Article",
+      "page": {
+        "id": 400
+      },
+      ":logseq.property/created-from-property": {
+        "id": 400
+      }
+    },
+    "89e220fa-8ce8-5007-a3b3-1ea2681062ba": {
+      "closed-value-property": [
+        {
+          "id": 400
+        }
+      ],
+      "parent": {
+        "id": 400
+      },
+      "id": 402,
+      "updated-at": 1793824944984,
+      "uuid": "89e220fa-8ce8-5007-a3b3-1ea2681062ba",
+      "created-at": 1793824944909,
+      "content": "Book",
+      "order": "a0",
+      "title": "Book",
+      "full-title": "Book",
+      "page": {
+        "id": 400
+      },
+      ":logseq.property/created-from-property": {
+        "id": 400
+      }
+    },
+    "5d349788-e97a-5737-98cb-1f29fed46085": {
+      "closed-value-property": [
+        {
+          "id": 400
+        }
+      ],
+      "parent": {
+        "id": 400
+      },
+      "id": 403,
+      "updated-at": 1793824945144,
+      "uuid": "5d349788-e97a-5737-98cb-1f29fed46085",
+      "created-at": 1793824945073,
+      "content": "Chapter",
+      "order": "a0",
+      "title": "Chapter",
+      "full-title": "Chapter",
+      "page": {
+        "id": 400
+      },
+      ":logseq.property/created-from-property": {
+        "id": 400
+      }
+    },
+    "819756f6-cd22-5f08-a3f6-4166639c8bee": {
+      "closed-value-property": [
+        {
+          "id": 400
+        }
+      ],
+      "parent": {
+        "id": 400
+      },
+      "id": 404,
+      "updated-at": 1793824945334,
+      "uuid": "819756f6-cd22-5f08-a3f6-4166639c8bee",
+      "created-at": 1793824945249,
+      "content": "Proceedings paper",
+      "order": "a0",
+      "title": "Proceedings paper",
+      "full-title": "Proceedings paper",
+      "page": {
+        "id": 400
+      },
+      ":logseq.property/created-from-property": {
+        "id": 400
+      }
+    },
+    "bb1db07f-ee93-5464-b286-0ed04246ded4": {
+      "closed-value-property": [
+        {
+          "id": 400
+        }
+      ],
+      "parent": {
+        "id": 400
+      },
+      "id": 405,
+      "updated-at": 1793824945523,
+      "uuid": "bb1db07f-ee93-5464-b286-0ed04246ded4",
+      "created-at": 1793824945433,
+      "content": "Web resource",
+      "order": "a0",
+      "title": "Web resource",
+      "full-title": "Web resource",
+      "page": {
+        "id": 400
+      },
+      ":logseq.property/created-from-property": {
+        "id": 400
+      }
+    },
+    "55ad5a3a-1c81-5b3f-8253-956d0425562b": {
+      "closed-value-property": [
+        {
+          "id": 400
+        }
+      ],
+      "parent": {
+        "id": 400
+      },
+      "id": 406,
+      "updated-at": 1793824945734,
+      "uuid": "55ad5a3a-1c81-5b3f-8253-956d0425562b",
+      "created-at": 1793824945636,
+      "content": "Miscellaneous item",
+      "order": "a0",
+      "title": "Miscellaneous item",
+      "full-title": "Miscellaneous item",
+      "page": {
+        "id": 400
+      },
+      ":logseq.property/created-from-property": {
+        "id": 400
+      }
+    },
+    "a88c56b0-ff4d-540b-ada2-e75d169c3c49": {
+      "closed-value-property": [
+        {
+          "id": 423
+        }
+      ],
+      "parent": {
+        "id": 423
+      },
+      "id": 424,
+      "updated-at": 1793824947985,
+      "uuid": "a88c56b0-ff4d-540b-ada2-e75d169c3c49",
+      "created-at": 1793824947907,
+      "content": "Author",
+      "order": "a0",
+      "title": "Author",
+      "full-title": "Author",
+      "page": {
+        "id": 423
+      },
+      ":logseq.property/created-from-property": {
+        "id": 423
+      }
+    },
+    "1bf4a746-b428-5101-aaef-dea27ddf9e6f": {
+      "closed-value-property": [
+        {
+          "id": 423
+        }
+      ],
+      "parent": {
+        "id": 423
+      },
+      "id": 425,
+      "updated-at": 1793824948178,
+      "uuid": "1bf4a746-b428-5101-aaef-dea27ddf9e6f",
+      "created-at": 1793824948085,
+      "content": "Editor",
+      "order": "a0",
+      "title": "Editor",
+      "full-title": "Editor",
+      "page": {
+        "id": 423
+      },
+      ":logseq.property/created-from-property": {
+        "id": 423
+      }
+    }
+  },
+  "referencedValues": {
+    "401": {
+      "closed-value-property": [
+        {
+          "id": 400
+        }
+      ],
+      "parent": {
+        "id": 400
+      },
+      "id": 401,
+      "updated-at": 1793824944827,
+      "uuid": "bfbe673e-0fcf-5ad7-a5a9-90a7400b2095",
+      "created-at": 1793824944732,
+      "content": "Article",
+      "order": "a0",
+      "title": "Article",
+      "full-title": "Article",
+      "page": {
+        "id": 400
+      },
+      ":logseq.property/created-from-property": {
+        "id": 400
+      }
+    },
+    "402": {
+      "closed-value-property": [
+        {
+          "id": 400
+        }
+      ],
+      "parent": {
+        "id": 400
+      },
+      "id": 402,
+      "updated-at": 1793824944984,
+      "uuid": "89e220fa-8ce8-5007-a3b3-1ea2681062ba",
+      "created-at": 1793824944909,
+      "content": "Book",
+      "order": "a0",
+      "title": "Book",
+      "full-title": "Book",
+      "page": {
+        "id": 400
+      },
+      ":logseq.property/created-from-property": {
+        "id": 400
+      }
+    },
+    "403": {
+      "closed-value-property": [
+        {
+          "id": 400
+        }
+      ],
+      "parent": {
+        "id": 400
+      },
+      "id": 403,
+      "updated-at": 1793824945144,
+      "uuid": "5d349788-e97a-5737-98cb-1f29fed46085",
+      "created-at": 1793824945073,
+      "content": "Chapter",
+      "order": "a0",
+      "title": "Chapter",
+      "full-title": "Chapter",
+      "page": {
+        "id": 400
+      },
+      ":logseq.property/created-from-property": {
+        "id": 400
+      }
+    },
+    "404": {
+      "closed-value-property": [
+        {
+          "id": 400
+        }
+      ],
+      "parent": {
+        "id": 400
+      },
+      "id": 404,
+      "updated-at": 1793824945334,
+      "uuid": "819756f6-cd22-5f08-a3f6-4166639c8bee",
+      "created-at": 1793824945249,
+      "content": "Proceedings paper",
+      "order": "a0",
+      "title": "Proceedings paper",
+      "full-title": "Proceedings paper",
+      "page": {
+        "id": 400
+      },
+      ":logseq.property/created-from-property": {
+        "id": 400
+      }
+    },
+    "405": {
+      "closed-value-property": [
+        {
+          "id": 400
+        }
+      ],
+      "parent": {
+        "id": 400
+      },
+      "id": 405,
+      "updated-at": 1793824945523,
+      "uuid": "bb1db07f-ee93-5464-b286-0ed04246ded4",
+      "created-at": 1793824945433,
+      "content": "Web resource",
+      "order": "a0",
+      "title": "Web resource",
+      "full-title": "Web resource",
+      "page": {
+        "id": 400
+      },
+      ":logseq.property/created-from-property": {
+        "id": 400
+      }
+    },
+    "406": {
+      "closed-value-property": [
+        {
+          "id": 400
+        }
+      ],
+      "parent": {
+        "id": 400
+      },
+      "id": 406,
+      "updated-at": 1793824945734,
+      "uuid": "55ad5a3a-1c81-5b3f-8253-956d0425562b",
+      "created-at": 1793824945636,
+      "content": "Miscellaneous item",
+      "order": "a0",
+      "title": "Miscellaneous item",
+      "full-title": "Miscellaneous item",
+      "page": {
+        "id": 400
+      },
+      ":logseq.property/created-from-property": {
+        "id": 400
+      }
+    },
+    "424": {
+      "closed-value-property": [
+        {
+          "id": 423
+        }
+      ],
+      "parent": {
+        "id": 423
+      },
+      "id": 424,
+      "updated-at": 1793824947985,
+      "uuid": "a88c56b0-ff4d-540b-ada2-e75d169c3c49",
+      "created-at": 1793824947907,
+      "content": "Author",
+      "order": "a0",
+      "title": "Author",
+      "full-title": "Author",
+      "page": {
+        "id": 423
+      },
+      ":logseq.property/created-from-property": {
+        "id": 423
+      }
+    },
+    "425": {
+      "closed-value-property": [
+        {
+          "id": 423
+        }
+      ],
+      "parent": {
+        "id": 423
+      },
+      "id": 425,
+      "updated-at": 1793824948178,
+      "uuid": "1bf4a746-b428-5101-aaef-dea27ddf9e6f",
+      "created-at": 1793824948085,
+      "content": "Editor",
+      "order": "a0",
+      "title": "Editor",
+      "full-title": "Editor",
+      "page": {
+        "id": 423
+      },
+      ":logseq.property/created-from-property": {
+        "id": 423
+      }
+    },
+    "431": {
+      ":logseq.property/value": 2024,
+      "parent": {
+        "id": 410
+      },
+      "id": 431,
+      "updated-at": 1793824950052,
+      "uuid": "6aeb98b6-652d-4e3c-bd47-57397190b59b",
+      "created-at": 1793824950052,
+      "order": "aL",
+      "page": {
+        "id": 410
+      },
+      "tx-id": 536871775,
+      ":logseq.property/created-from-property": {
+        "id": 410
+      }
+    },
+    "432": {
+      "parent": {
+        "id": 430
+      },
+      "id": 432,
+      "updated-at": 1793824950165,
+      "uuid": "6aeb98b6-6e7c-4244-8905-2d1890164635",
+      "created-at": 1793824950165,
+      "content": "Fixture collected work",
+      "order": "aM",
+      "title": "Fixture collected work",
+      "full-title": "Fixture collected work",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 414
+      }
+    },
+    "435": {
+      "parent": {
+        "id": 434
+      },
+      "id": 435,
+      "updated-at": 1793824951713,
+      "uuid": "6aeb98b7-e309-4341-962b-18007ca90c6a",
+      "created-at": 1793824951713,
+      "content": "Fixture collected work",
+      "order": "aN",
+      "title": "Fixture collected work",
+      "full-title": "Fixture collected work",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 414
+      }
+    },
+    "437": {
+      "parent": {
+        "id": 436
+      },
+      "id": 437,
+      "updated-at": 1793824952538,
+      "uuid": "6aeb98b8-e297-4585-9302-1c312aa77c64",
+      "created-at": 1793824952538,
+      "content": "Fixture collected work",
+      "order": "aO",
+      "title": "Fixture collected work",
+      "full-title": "Fixture collected work",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 414
+      }
+    },
+    "440": {
+      "parent": {
+        "id": 433
+      },
+      "id": 440,
+      "updated-at": 1793824954555,
+      "uuid": "6aeb98ba-b36b-4e9f-8563-ae13364507d6",
+      "created-at": 1793824954555,
+      "content": "Fixture Press",
+      "order": "aP",
+      "title": "Fixture Press",
+      "full-title": "Fixture Press",
+      "page": {
+        "id": 433
+      },
+      ":logseq.property/created-from-property": {
+        "id": 415
+      }
+    },
+    "441": {
+      ":logseq.property/value": 3,
+      "parent": {
+        "id": 411
+      },
+      "id": 441,
+      "updated-at": 1793824954978,
+      "uuid": "6aeb98ba-3961-4ec0-bf1f-64333461ac8b",
+      "created-at": 1793824954978,
+      "order": "aQ",
+      "page": {
+        "id": 411
+      },
+      "tx-id": 536871826,
+      ":logseq.property/created-from-property": {
+        "id": 411
+      }
+    },
+    "442": {
+      "parent": {
+        "id": 433
+      },
+      "id": 442,
+      "updated-at": 1793824955071,
+      "uuid": "6aeb98bb-4828-42ae-8416-2335b9efefac",
+      "created-at": 1793824955071,
+      "content": "978-0-00-000000-2",
+      "order": "aR",
+      "title": "978-0-00-000000-2",
+      "full-title": "978-0-00-000000-2",
+      "page": {
+        "id": 433
+      },
+      ":logseq.property/created-from-property": {
+        "id": 421
+      }
+    },
+    "443": {
+      "parent": {
+        "id": 430
+      },
+      "id": 443,
+      "updated-at": 1793824955173,
+      "uuid": "6aeb98bb-c70e-4c33-86c2-26de36ff6fb9",
+      "created-at": 1793824955173,
+      "content": "fixture_article",
+      "order": "aS",
+      "title": "fixture_article",
+      "full-title": "fixture_article",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 407
+      }
+    },
+    "444": {
+      "parent": {
+        "id": 430
+      },
+      "id": 444,
+      "updated-at": 1793824955260,
+      "uuid": "6aeb98bb-3f1a-4ade-a9a1-3e75ddb75a6d",
+      "created-at": 1793824955260,
+      "content": "Original fixture title",
+      "order": "aT",
+      "title": "Original fixture title",
+      "full-title": "Original fixture title",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 408
+      }
+    },
+    "445": {
+      "parent": {
+        "id": 430
+      },
+      "id": 445,
+      "updated-at": 1793824955628,
+      "uuid": "6aeb98bb-8fbe-4792-a766-dcf6f1b0b75d",
+      "created-at": 1793824955628,
+      "content": "Translated fixture title",
+      "order": "aU",
+      "title": "Translated fixture title",
+      "full-title": "Translated fixture title",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 409
+      }
+    },
+    "446": {
+      "parent": {
+        "id": 430
+      },
+      "id": 446,
+      "updated-at": 1793824955749,
+      "uuid": "6aeb98bb-4fde-4b24-b13a-2037c4523e27",
+      "created-at": 1793824955749,
+      "content": "7",
+      "order": "aV",
+      "title": "7",
+      "full-title": "7",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 416
+      }
+    },
+    "447": {
+      "parent": {
+        "id": 430
+      },
+      "id": 447,
+      "updated-at": 1793824955871,
+      "uuid": "6aeb98bb-bb10-4940-8dd0-c878d9195bec",
+      "created-at": 1793824955871,
+      "content": "2",
+      "order": "aW",
+      "title": "2",
+      "full-title": "2",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 417
+      }
+    },
+    "448": {
+      "parent": {
+        "id": 430
+      },
+      "id": 448,
+      "updated-at": 1793824956364,
+      "uuid": "6aeb98bc-ebb7-4c20-9ad8-58bec0648f60",
+      "created-at": 1793824956364,
+      "content": "10–19",
+      "order": "aX",
+      "title": "10–19",
+      "full-title": "10–19",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 418
+      }
+    },
+    "449": {
+      "parent": {
+        "id": 430
+      },
+      "id": 449,
+      "updated-at": 1793824956506,
+      "uuid": "6aeb98bc-941a-4230-9671-5eede686bf17",
+      "created-at": 1793824956506,
+      "content": "Second",
+      "order": "aY",
+      "title": "Second",
+      "full-title": "Second",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 419
+      }
+    },
+    "450": {
+      "parent": {
+        "id": 430
+      },
+      "id": 450,
+      "updated-at": 1793824956619,
+      "uuid": "6aeb98bc-c664-4f9d-80d4-29f931e8cbab",
+      "created-at": 1793824956619,
+      "content": "10.1234/fixture",
+      "order": "aZ",
+      "title": "10.1234/fixture",
+      "full-title": "10.1234/fixture",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 420
+      }
+    },
+    "451": {
+      "parent": {
+        "id": 438
+      },
+      "id": 451,
+      "updated-at": 1793824957066,
+      "uuid": "6aeb98bd-d141-4f0c-a57e-442ac2177e9a",
+      "created-at": 1793824957066,
+      "content": "https://example.org/source",
+      "order": "aa",
+      "title": "https://example.org/source",
+      "full-title": "https://example.org/source",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 422
+      }
+    },
+    "452": {
+      "tags": [
+        {
+          "id": 168
+        }
+      ],
+      "id": 452,
+      "updated-at": 1793824957184,
+      "name": "apr 5th, 2024",
+      "uuid": "00000001-2024-0405-0000-000000000000",
+      "created-at": 1793824957184,
+      "content": "Apr 5th, 2024",
+      "title": "Apr 5th, 2024",
+      "full-title": "Apr 5th, 2024",
+      "journal-day": 20240405,
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 168
+        }
+      ]
+    },
+    "455": {
+      "parent": {
+        "id": 454
+      },
+      "id": 455,
+      "updated-at": 1793824958770,
+      "uuid": "6aeb98be-3dbf-49cc-a4b6-fa9691366546",
+      "created-at": 1793824958770,
+      "content": "Zed",
+      "order": "ab",
+      "title": "Zed",
+      "full-title": "Zed",
+      "page": {
+        "id": 433
+      },
+      ":logseq.property/created-from-property": {
+        "id": 426
+      }
+    },
+    "456": {
+      "parent": {
+        "id": 454
+      },
+      "id": 456,
+      "updated-at": 1793824958903,
+      "uuid": "6aeb98be-8f2d-4bb6-bb1b-9ffcc846355d",
+      "created-at": 1793824958903,
+      "content": "Zeta",
+      "order": "ac",
+      "title": "Zeta",
+      "full-title": "Zeta",
+      "page": {
+        "id": 433
+      },
+      ":logseq.property/created-from-property": {
+        "id": 427
+      }
+    },
+    "458": {
+      "parent": {
+        "id": 457
+      },
+      "id": 458,
+      "updated-at": 1793824959726,
+      "uuid": "6aeb98bf-eba2-4f3e-aa96-d9e226b7bf2a",
+      "created-at": 1793824959726,
+      "content": "Omega",
+      "order": "ad",
+      "title": "Omega",
+      "full-title": "Omega",
+      "page": {
+        "id": 433
+      },
+      ":logseq.property/created-from-property": {
+        "id": 427
+      }
+    },
+    "460": {
+      "parent": {
+        "id": 459
+      },
+      "id": 460,
+      "updated-at": 1793824960201,
+      "uuid": "6aeb98c0-81f5-4fcc-b6b8-89bde54e08e8",
+      "created-at": 1793824960201,
+      "content": "Fixture Research Group",
+      "order": "ae",
+      "title": "Fixture Research Group",
+      "full-title": "Fixture Research Group",
+      "page": {
+        "id": 433
+      },
+      ":logseq.property/created-from-property": {
+        "id": 428
+      }
+    },
+    "462": {
+      "parent": {
+        "id": 461
+      },
+      "id": 462,
+      "updated-at": 1793824960962,
+      "uuid": "6aeb98c0-7887-435f-b8db-139af00f074f",
+      "created-at": 1793824960962,
+      "content": "Ada",
+      "order": "af",
+      "title": "Ada",
+      "full-title": "Ada",
+      "page": {
+        "id": 433
+      },
+      ":logseq.property/created-from-property": {
+        "id": 426
+      }
+    },
+    "463": {
+      "parent": {
+        "id": 461
+      },
+      "id": 463,
+      "updated-at": 1793824961035,
+      "uuid": "6aeb98c1-55b9-4ef2-96ca-f39ec4c30287",
+      "created-at": 1793824961035,
+      "content": "Alpha",
+      "order": "ag",
+      "title": "Alpha",
+      "full-title": "Alpha",
+      "page": {
+        "id": 433
+      },
+      ":logseq.property/created-from-property": {
+        "id": 427
+      }
+    },
+    "465": {
+      "parent": {
+        "id": 464
+      },
+      "id": 465,
+      "updated-at": 1793824961621,
+      "uuid": "6aeb98c1-8166-4d54-9767-1f5a0248a656",
+      "created-at": 1793824961621,
+      "content": "Alpha",
+      "order": "ah",
+      "title": "Alpha",
+      "full-title": "Alpha",
+      "page": {
+        "id": 433
+      },
+      ":logseq.property/created-from-property": {
+        "id": 427
+      }
+    },
+    "467": {
+      "parent": {
+        "id": 466
+      },
+      "id": 467,
+      "updated-at": 1793824962469,
+      "uuid": "6aeb98c2-5ffb-4171-a385-0979c60c4c91",
+      "created-at": 1793824962469,
+      "content": "duplicate_key",
+      "order": "ai",
+      "title": "duplicate_key",
+      "full-title": "duplicate_key",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 407
+      }
+    },
+    "469": {
+      "parent": {
+        "id": 468
+      },
+      "id": 469,
+      "updated-at": 1793824963367,
+      "uuid": "6aeb98c3-9983-4221-846d-5e78e9d71de8",
+      "created-at": 1793824963367,
+      "content": "duplicate_key",
+      "order": "aj",
+      "title": "duplicate_key",
+      "full-title": "duplicate_key",
+      "page": {
+        "id": 429
+      },
+      ":logseq.property/created-from-property": {
+        "id": 407
+      }
+    }
+  },
+  "bookTree": [
+    {
+      "updatedAt": 1793824958907,
+      "createdAt": 1793824957813,
+      "parent": {
+        "id": 433
+      },
+      "children": [
+        {
+          "updatedAt": 1793824958770,
+          "createdAt": 1793824958770,
+          "parent": {
+            "id": 454
+          },
+          "children": [],
+          "id": 455,
+          "level": 2,
+          "uuid": "6aeb98be-3dbf-49cc-a4b6-fa9691366546",
+          "fullTitle": "Zed",
+          "content": "Zed",
+          "order": "ab",
+          "title": "Zed",
+          "page": {
+            "id": 433
+          },
+          ":logseq.property/created-from-property": {
+            "id": 426
+          }
+        },
+        {
+          "updatedAt": 1793824958903,
+          "createdAt": 1793824958903,
+          "parent": {
+            "id": 454
+          },
+          "children": [],
+          "id": 456,
+          "level": 2,
+          "uuid": "6aeb98be-8f2d-4bb6-bb1b-9ffcc846355d",
+          "fullTitle": "Zeta",
+          "content": "Zeta",
+          "order": "ac",
+          "title": "Zeta",
+          "page": {
+            "id": 433
+          },
+          ":logseq.property/created-from-property": {
+            "id": 427
+          }
+        }
+      ],
+      "tags": [
+        {
+          "id": 230
+        }
+      ],
+      "id": 454,
+      "level": 1,
+      "uuid": "5e59c779-2cb1-5cde-aa67-145fc0f550b9",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_family": {
+        "id": 456
+      },
+      "fullTitle": "author.z",
+      "content": "author.z",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_given": {
+        "id": 455
+      },
+      "order": "a0",
+      "title": "author.z",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_role": {
+        "id": 424
+      },
+      "page": {
+        "id": 433
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 230
+        },
+        {
+          "id": 423
+        },
+        {
+          "id": 426
+        },
+        {
+          "id": 427
+        }
+      ]
+    },
+    {
+      "updatedAt": 1793824959734,
+      "createdAt": 1793824959112,
+      "parent": {
+        "id": 433
+      },
+      "children": [
+        {
+          "updatedAt": 1793824959726,
+          "createdAt": 1793824959726,
+          "parent": {
+            "id": 457
+          },
+          "children": [],
+          "id": 458,
+          "level": 2,
+          "uuid": "6aeb98bf-eba2-4f3e-aa96-d9e226b7bf2a",
+          "fullTitle": "Omega",
+          "content": "Omega",
+          "order": "ad",
+          "title": "Omega",
+          "page": {
+            "id": 433
+          },
+          ":logseq.property/created-from-property": {
+            "id": 427
+          }
+        }
+      ],
+      "tags": [
+        {
+          "id": 230
+        }
+      ],
+      "id": 457,
+      "level": 1,
+      "uuid": "4be1d5ef-1007-5bed-9e6c-1ea76a74f43f",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_family": {
+        "id": 458
+      },
+      "fullTitle": "editor.z",
+      "content": "editor.z",
+      "order": "a1",
+      "title": "editor.z",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_role": {
+        "id": 425
+      },
+      "page": {
+        "id": 433
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 230
+        },
+        {
+          "id": 423
+        },
+        {
+          "id": 427
+        }
+      ]
+    },
+    {
+      "updatedAt": 1793824960204,
+      "createdAt": 1793824959917,
+      "parent": {
+        "id": 433
+      },
+      "children": [
+        {
+          "updatedAt": 1793824960201,
+          "createdAt": 1793824960201,
+          "parent": {
+            "id": 459
+          },
+          "children": [],
+          "id": 460,
+          "level": 2,
+          "uuid": "6aeb98c0-81f5-4fcc-b6b8-89bde54e08e8",
+          "fullTitle": "Fixture Research Group",
+          "content": "Fixture Research Group",
+          "order": "ae",
+          "title": "Fixture Research Group",
+          "page": {
+            "id": 433
+          },
+          ":logseq.property/created-from-property": {
+            "id": 428
+          }
+        }
+      ],
+      "tags": [
+        {
+          "id": 230
+        }
+      ],
+      "id": 459,
+      "level": 1,
+      "uuid": "5c5391c2-475e-5a50-a3d7-f38c875b83d8",
+      "fullTitle": "author.org",
+      "content": "author.org",
+      "order": "a2",
+      "title": "author.org",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_role": {
+        "id": 424
+      },
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_organization": {
+        "id": 460
+      },
+      "page": {
+        "id": 433
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 230
+        },
+        {
+          "id": 423
+        },
+        {
+          "id": 428
+        }
+      ]
+    },
+    {
+      "updatedAt": 1793824961038,
+      "createdAt": 1793824960675,
+      "parent": {
+        "id": 433
+      },
+      "children": [
+        {
+          "updatedAt": 1793824960962,
+          "createdAt": 1793824960962,
+          "parent": {
+            "id": 461
+          },
+          "children": [],
+          "id": 462,
+          "level": 2,
+          "uuid": "6aeb98c0-7887-435f-b8db-139af00f074f",
+          "fullTitle": "Ada",
+          "content": "Ada",
+          "order": "af",
+          "title": "Ada",
+          "page": {
+            "id": 433
+          },
+          ":logseq.property/created-from-property": {
+            "id": 426
+          }
+        },
+        {
+          "updatedAt": 1793824961035,
+          "createdAt": 1793824961035,
+          "parent": {
+            "id": 461
+          },
+          "children": [],
+          "id": 463,
+          "level": 2,
+          "uuid": "6aeb98c1-55b9-4ef2-96ca-f39ec4c30287",
+          "fullTitle": "Alpha",
+          "content": "Alpha",
+          "order": "ag",
+          "title": "Alpha",
+          "page": {
+            "id": 433
+          },
+          ":logseq.property/created-from-property": {
+            "id": 427
+          }
+        }
+      ],
+      "tags": [
+        {
+          "id": 230
+        }
+      ],
+      "id": 461,
+      "level": 1,
+      "uuid": "228bb147-f93c-527d-8588-bcad751337ab",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_family": {
+        "id": 463
+      },
+      "fullTitle": "author.a",
+      "content": "author.a",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_given": {
+        "id": 462
+      },
+      "order": "a3",
+      "title": "author.a",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_role": {
+        "id": 424
+      },
+      "page": {
+        "id": 433
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 230
+        },
+        {
+          "id": 423
+        },
+        {
+          "id": 426
+        },
+        {
+          "id": 427
+        }
+      ]
+    },
+    {
+      "updatedAt": 1793824961627,
+      "createdAt": 1793824961178,
+      "parent": {
+        "id": 433
+      },
+      "children": [
+        {
+          "updatedAt": 1793824961621,
+          "createdAt": 1793824961621,
+          "parent": {
+            "id": 464
+          },
+          "children": [],
+          "id": 465,
+          "level": 2,
+          "uuid": "6aeb98c1-8166-4d54-9767-1f5a0248a656",
+          "fullTitle": "Alpha",
+          "content": "Alpha",
+          "order": "ah",
+          "title": "Alpha",
+          "page": {
+            "id": 433
+          },
+          ":logseq.property/created-from-property": {
+            "id": 427
+          }
+        }
+      ],
+      "tags": [
+        {
+          "id": 230
+        }
+      ],
+      "id": 464,
+      "level": 1,
+      "uuid": "adc9ab00-c932-5c85-a57e-b387b55522bf",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_family": {
+        "id": 465
+      },
+      "fullTitle": "editor.a",
+      "content": "editor.a",
+      "order": "a4",
+      "title": "editor.a",
+      ":plugin.property.logseq-lecturer/logseq_lecturer_contributor_role": {
+        "id": 425
+      },
+      "page": {
+        "id": 433
+      },
+      "refs": [
+        {
+          "id": 23
+        },
+        {
+          "id": 230
+        },
+        {
+          "id": 423
+        },
+        {
+          "id": 427
+        }
+      ]
+    },
+    {
+      "updatedAt": 1793824954555,
+      "createdAt": 1793824954555,
+      "parent": {
+        "id": 433
+      },
+      "children": [],
+      "id": 440,
+      "level": 1,
+      "uuid": "6aeb98ba-b36b-4e9f-8563-ae13364507d6",
+      "fullTitle": "Fixture Press",
+      "content": "Fixture Press",
+      "order": "aP",
+      "title": "Fixture Press",
+      "page": {
+        "id": 433
+      },
+      ":logseq.property/created-from-property": {
+        "id": 415
+      }
+    },
+    {
+      "updatedAt": 1793824955071,
+      "createdAt": 1793824955071,
+      "parent": {
+        "id": 433
+      },
+      "children": [],
+      "id": 442,
+      "level": 1,
+      "uuid": "6aeb98bb-4828-42ae-8416-2335b9efefac",
+      "fullTitle": "978-0-00-000000-2",
+      "content": "978-0-00-000000-2",
+      "order": "aR",
+      "title": "978-0-00-000000-2",
+      "page": {
+        "id": 433
+      },
+      ":logseq.property/created-from-property": {
+        "id": 421
+      }
+    }
+  ],
+  "contributorOrder": [
+    "5e59c779-2cb1-5cde-aa67-145fc0f550b9",
+    "4be1d5ef-1007-5bed-9e6c-1ea76a74f43f",
+    "5c5391c2-475e-5a50-a3d7-f38c875b83d8",
+    "228bb147-f93c-527d-8588-bcad751337ab",
+    "adc9ab00-c932-5c85-a57e-b387b55522bf"
+  ],
+  "decoded": {
+    "article": {
+      "uuid": "717c0cdb-5cb6-5200-a47b-5485fa426994",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "Native source article",
+      "type": "article",
+      "citation_key": "fixture_article",
+      "original_title": "Original fixture title",
+      "translated_title": "Translated fixture title",
+      "issued": {
+        "year": 2024
+      },
+      "container": "Fixture collected work",
+      "volume": "7",
+      "issue": "2",
+      "pages": "10–19",
+      "edition": "Second",
+      "doi": "10.1234/fixture",
+      "contributors": []
+    },
+    "book": {
+      "uuid": "6aeb98b6-aa8c-4bda-b3af-9e0cbd4a4684",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "Publisher M1-02 Source Book",
+      "type": "book",
+      "issued": {
+        "year": 2024,
+        "month": 3
+      },
+      "publisher": "Fixture Press",
+      "isbn": "978-0-00-000000-2",
+      "contributors": [
+        {
+          "uuid": "5e59c779-2cb1-5cde-aa67-145fc0f550b9",
+          "role": "author",
+          "given": "Zed",
+          "family": "Zeta"
+        },
+        {
+          "uuid": "4be1d5ef-1007-5bed-9e6c-1ea76a74f43f",
+          "role": "editor",
+          "family": "Omega"
+        },
+        {
+          "uuid": "5c5391c2-475e-5a50-a3d7-f38c875b83d8",
+          "role": "author",
+          "organization": "Fixture Research Group"
+        },
+        {
+          "uuid": "228bb147-f93c-527d-8588-bcad751337ab",
+          "role": "author",
+          "given": "Ada",
+          "family": "Alpha"
+        },
+        {
+          "uuid": "adc9ab00-c932-5c85-a57e-b387b55522bf",
+          "role": "editor",
+          "family": "Alpha"
+        }
+      ]
+    },
+    "chapter": {
+      "uuid": "8fd36656-4c8f-548b-b740-c2b126f07067",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "Native source chapter",
+      "type": "chapter",
+      "issued": {
+        "year": 2024
+      },
+      "container": "Fixture collected work",
+      "contributors": []
+    },
+    "proceedings": {
+      "uuid": "f2363fa5-da3a-5add-93df-30118241b009",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "Native source proceedings",
+      "type": "proceedings",
+      "issued": {
+        "year": 2024
+      },
+      "container": "Fixture collected work",
+      "contributors": []
+    },
+    "webpage": {
+      "uuid": "531d6c4e-7b4f-5db7-8883-bd264ab2a103",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "Native source webpage",
+      "type": "webpage",
+      "issued": {
+        "year": 2024
+      },
+      "accessed": "2024-04-05",
+      "url": "https://example.org/source",
+      "contributors": []
+    },
+    "misc": {
+      "uuid": "a2275381-f6d6-5dec-8088-54ddd77e687c",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "Native source misc",
+      "type": "misc",
+      "issued": {
+        "year": 2024
+      },
+      "contributors": []
+    },
+    "duplicate.a": {
+      "uuid": "17faa709-6cfa-50dd-b0ce-3e7f79f45836",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "duplicate.a",
+      "type": "misc",
+      "citation_key": "duplicate_key",
+      "contributors": []
+    },
+    "duplicate.b": {
+      "uuid": "fdd2fdba-ac02-570b-96ce-bdf8e55b4f5d",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "duplicate.b",
+      "type": "misc",
+      "citation_key": "duplicate_key",
+      "contributors": []
+    },
+    "incomplete": {
+      "uuid": "bcfd9458-c265-5324-bdde-697a6b522838",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "incomplete",
+      "type": "article",
+      "contributors": []
+    }
+  },
+  "normalized": {
+    "article": {
+      "uuid": "717c0cdb-5cb6-5200-a47b-5485fa426994",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "Native source article",
+      "type": "article",
+      "citation_key": "fixture_article",
+      "original_title": "Original fixture title",
+      "translated_title": "Translated fixture title",
+      "issued": {
+        "year": 2024
+      },
+      "container": "Fixture collected work",
+      "volume": "7",
+      "issue": "2",
+      "pages": "10–19",
+      "edition": "Second",
+      "doi": "10.1234/fixture",
+      "contributors": [],
+      "authors": [],
+      "editors": [],
+      "citationKey": "fixture_article",
+      "identity": {
+        "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+        "sourceUuid": "717c0cdb-5cb6-5200-a47b-5485fa426994"
+      },
+      "warnings": [
+        "SOURCE_ANONYMOUS"
+      ]
+    },
+    "book": {
+      "uuid": "6aeb98b6-aa8c-4bda-b3af-9e0cbd4a4684",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "Publisher M1-02 Source Book",
+      "type": "book",
+      "issued": {
+        "year": 2024,
+        "month": 3
+      },
+      "publisher": "Fixture Press",
+      "isbn": "978-0-00-000000-2",
+      "contributors": [
+        {
+          "uuid": "5e59c779-2cb1-5cde-aa67-145fc0f550b9",
+          "role": "author",
+          "given": "Zed",
+          "family": "Zeta"
+        },
+        {
+          "uuid": "4be1d5ef-1007-5bed-9e6c-1ea76a74f43f",
+          "role": "editor",
+          "family": "Omega"
+        },
+        {
+          "uuid": "5c5391c2-475e-5a50-a3d7-f38c875b83d8",
+          "role": "author",
+          "organization": "Fixture Research Group"
+        },
+        {
+          "uuid": "228bb147-f93c-527d-8588-bcad751337ab",
+          "role": "author",
+          "given": "Ada",
+          "family": "Alpha"
+        },
+        {
+          "uuid": "adc9ab00-c932-5c85-a57e-b387b55522bf",
+          "role": "editor",
+          "family": "Alpha"
+        }
+      ],
+      "authors": [
+        {
+          "uuid": "5e59c779-2cb1-5cde-aa67-145fc0f550b9",
+          "role": "author",
+          "given": "Zed",
+          "family": "Zeta"
+        },
+        {
+          "uuid": "5c5391c2-475e-5a50-a3d7-f38c875b83d8",
+          "role": "author",
+          "organization": "Fixture Research Group"
+        },
+        {
+          "uuid": "228bb147-f93c-527d-8588-bcad751337ab",
+          "role": "author",
+          "given": "Ada",
+          "family": "Alpha"
+        }
+      ],
+      "editors": [
+        {
+          "uuid": "4be1d5ef-1007-5bed-9e6c-1ea76a74f43f",
+          "role": "editor",
+          "family": "Omega"
+        },
+        {
+          "uuid": "adc9ab00-c932-5c85-a57e-b387b55522bf",
+          "role": "editor",
+          "family": "Alpha"
+        }
+      ],
+      "citationKey": "src_6aeb98b6aa8c4bdab3af9e0cbd4a4684",
+      "identity": {
+        "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+        "sourceUuid": "6aeb98b6-aa8c-4bda-b3af-9e0cbd4a4684"
+      },
+      "warnings": []
+    },
+    "chapter": {
+      "uuid": "8fd36656-4c8f-548b-b740-c2b126f07067",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "Native source chapter",
+      "type": "chapter",
+      "issued": {
+        "year": 2024
+      },
+      "container": "Fixture collected work",
+      "contributors": [],
+      "authors": [],
+      "editors": [],
+      "citationKey": "src_8fd366564c8f548bb740c2b126f07067",
+      "identity": {
+        "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+        "sourceUuid": "8fd36656-4c8f-548b-b740-c2b126f07067"
+      },
+      "warnings": [
+        "SOURCE_ANONYMOUS"
+      ]
+    },
+    "proceedings": {
+      "uuid": "f2363fa5-da3a-5add-93df-30118241b009",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "Native source proceedings",
+      "type": "proceedings",
+      "issued": {
+        "year": 2024
+      },
+      "container": "Fixture collected work",
+      "contributors": [],
+      "authors": [],
+      "editors": [],
+      "citationKey": "src_f2363fa5da3a5add93df30118241b009",
+      "identity": {
+        "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+        "sourceUuid": "f2363fa5-da3a-5add-93df-30118241b009"
+      },
+      "warnings": [
+        "SOURCE_ANONYMOUS"
+      ]
+    },
+    "webpage": {
+      "uuid": "531d6c4e-7b4f-5db7-8883-bd264ab2a103",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "Native source webpage",
+      "type": "webpage",
+      "issued": {
+        "year": 2024
+      },
+      "accessed": "2024-04-05",
+      "url": "https://example.org/source",
+      "contributors": [],
+      "authors": [],
+      "editors": [],
+      "citationKey": "src_531d6c4e7b4f5db78883bd264ab2a103",
+      "identity": {
+        "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+        "sourceUuid": "531d6c4e-7b4f-5db7-8883-bd264ab2a103"
+      },
+      "warnings": [
+        "SOURCE_ANONYMOUS"
+      ]
+    },
+    "misc": {
+      "uuid": "a2275381-f6d6-5dec-8088-54ddd77e687c",
+      "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+      "title": "Native source misc",
+      "type": "misc",
+      "issued": {
+        "year": 2024
+      },
+      "contributors": [],
+      "authors": [],
+      "editors": [],
+      "citationKey": "src_a2275381f6d65dec808854ddd77e687c",
+      "identity": {
+        "graphUuid": "00000000-7994-40a3-92c4-5429f1103a6a",
+        "sourceUuid": "a2275381-f6d6-5dec-8088-54ddd77e687c"
+      },
+      "warnings": [
+        "SOURCE_ANONYMOUS"
+      ]
+    }
+  },
+  "nativeClasses": [
+    {
+      "ident": ":logseq.class/Cards",
+      ":logseq.property/icon": {
+        "type": "tabler-icon",
+        "id": "search"
+      },
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 175,
+      "updated-at": 1793824835538,
+      "name": "cards",
+      "uuid": "00000002-1284-2651-6700-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835538,
+      "content": "Cards",
+      "title": "Cards",
+      "full-title": "Cards",
+      ":logseq.property.class/extends": [
+        {
+          "id": 173
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Math-block",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 179,
+      "updated-at": 1793824835538,
+      "name": "math",
+      "uuid": "00000002-2038-9631-2100-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835538,
+      "content": "Math",
+      "title": "Math",
+      "full-title": "Math",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ],
+      ":logseq.property.class/hide-from-node": true,
+      ":logseq.property.class/properties": [
+        {
+          "id": 35
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Whiteboard",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 169,
+      "updated-at": 1793824835537,
+      "name": "whiteboard",
+      "uuid": "00000002-1013-6984-5200-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835537,
+      "content": "Whiteboard",
+      "title": "Whiteboard",
+      "full-title": "Whiteboard",
+      ":logseq.property.class/extends": [
+        {
+          "id": 4
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Query",
+      ":logseq.property/icon": {
+        "type": "tabler-icon",
+        "id": "search"
+      },
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 173,
+      "updated-at": 1793824835538,
+      "name": "query",
+      "uuid": "00000002-2324-8016-6000-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835538,
+      "content": "Query",
+      "title": "Query",
+      "full-title": "Query",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ],
+      ":logseq.property.class/properties": [
+        {
+          "id": 49
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Quote-block",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 178,
+      "updated-at": 1793824835538,
+      "name": "quote",
+      "uuid": "00000002-1176-1666-1700-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835538,
+      "content": "Quote",
+      "title": "Quote",
+      "full-title": "Quote",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ],
+      ":logseq.property.class/hide-from-node": true,
+      ":logseq.property.class/properties": [
+        {
+          "id": 35
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Tag",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 2,
+      "updated-at": 1793824835537,
+      "name": "tag",
+      "uuid": "00000002-5389-0208-3000-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835537,
+      "content": "Tag",
+      "title": "Tag",
+      "full-title": "Tag",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Comment",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 172,
+      "updated-at": 1793824835538,
+      "name": "comment",
+      "uuid": "00000002-1323-0695-4000-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835538,
+      "content": "Comment",
+      "title": "Comment",
+      "full-title": "Comment",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ],
+      ":logseq.property.class/hide-from-node": true
+    },
+    {
+      "ident": ":logseq.class/Template",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 5,
+      "updated-at": 1793824835538,
+      "name": "template",
+      "uuid": "00000002-1720-8548-4600-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835538,
+      "content": "Template",
+      "title": "Template",
+      "full-title": "Template",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ],
+      ":logseq.property.class/properties": [
+        {
+          "id": 166
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Card",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 174,
+      "updated-at": 1793824835538,
+      "name": "card",
+      "uuid": "00000002-1358-2811-0900-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835538,
+      "content": "Card",
+      "title": "Card",
+      "full-title": "Card",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ],
+      ":logseq.property.class/properties": [
+        {
+          "id": 144
+        },
+        {
+          "id": 145
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Task",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 170,
+      "updated-at": 1793824835538,
+      "name": "task",
+      "uuid": "00000002-1282-1814-5700-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835538,
+      "content": "Task",
+      "title": "Task",
+      "full-title": "Task",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ],
+      ":logseq.property.class/properties": [
+        {
+          "id": 75
+        },
+        {
+          "id": 82
+        },
+        {
+          "id": 87
+        },
+        {
+          "id": 89
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Asset",
+      ":logseq.property.view/type": {
+        "id": 115
+      },
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 176,
+      "updated-at": 1793824835538,
+      "name": "asset",
+      "uuid": "00000002-7975-0297-0000-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835538,
+      "content": "Asset",
+      "title": "Asset",
+      "full-title": "Asset",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ],
+      ":logseq.property.class/hide-from-node": true,
+      ":logseq.property.class/properties": [
+        {
+          "id": 132
+        },
+        {
+          "id": 135
+        },
+        {
+          "id": 138
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Comments",
+      ":logseq.property/icon": {
+        "type": "tabler-icon",
+        "id": "message-circle"
+      },
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 171,
+      "updated-at": 1793824835538,
+      "name": "comments",
+      "uuid": "00000002-2556-9161-5000-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835538,
+      "content": "Comments",
+      "title": "Comments",
+      "full-title": "Comments",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ],
+      ":logseq.property.class/hide-from-node": true,
+      ":logseq.property.class/properties": [
+        {
+          "id": 69
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Property",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 3,
+      "updated-at": 1793824835537,
+      "name": "property",
+      "uuid": "00000002-1038-7670-4800-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835537,
+      "content": "Property",
+      "title": "Property",
+      "full-title": "Property",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Root",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 1,
+      "updated-at": 1793824835537,
+      "name": "root tag",
+      "uuid": "00000002-2737-8382-7000-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835537,
+      "content": "Root Tag",
+      "title": "Root Tag",
+      "full-title": "Root Tag"
+    },
+    {
+      "ident": ":logseq.class/Code-block",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 177,
+      "updated-at": 1793824835538,
+      "name": "code",
+      "uuid": "00000002-1454-9866-4100-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835538,
+      "content": "Code",
+      "title": "Code",
+      "full-title": "Code",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ],
+      ":logseq.property.class/hide-from-node": true,
+      ":logseq.property.class/properties": [
+        {
+          "id": 35
+        },
+        {
+          "id": 37
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Pdf-annotation",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 180,
+      "updated-at": 1793824835538,
+      "name": "pdf annotation",
+      "uuid": "00000002-5049-5962-0000-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835538,
+      "content": "PDF Annotation",
+      "title": "PDF Annotation",
+      "full-title": "PDF Annotation",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ],
+      ":logseq.property.class/hide-from-node": true,
+      ":logseq.property.class/properties": [
+        {
+          "id": 54
+        },
+        {
+          "id": 55
+        },
+        {
+          "id": 56
+        },
+        {
+          "id": 57
+        },
+        {
+          "id": 63
+        },
+        {
+          "id": 64
+        },
+        {
+          "id": 65
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Journal",
+      ":logseq.property.journal/title-format": "MMM do, yyyy",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 168,
+      "updated-at": 1793824835537,
+      "name": "journal",
+      "uuid": "00000002-1979-7410-8100-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835537,
+      "content": "Journal",
+      "title": "Journal",
+      "full-title": "Journal",
+      ":logseq.property.class/extends": [
+        {
+          "id": 4
+        }
+      ]
+    },
+    {
+      "ident": ":logseq.class/Page",
+      "tags": [
+        {
+          "id": 2
+        }
+      ],
+      "id": 4,
+      "updated-at": 1793824835537,
+      "name": "page",
+      "uuid": "00000002-1484-3403-2900-000000000000",
+      ":logseq.property/built-in?": true,
+      "created-at": 1793824835537,
+      "content": "Page",
+      "title": "Page",
+      "full-title": "Page",
+      ":logseq.property.class/extends": [
+        {
+          "id": 1
+        }
+      ]
+    }
+  ],
+  "renamedRaw": {
+    ":plugin.property.logseq-lecturer/logseq_lecturer_source_type": {
+      "id": 406
+    },
+    "parent": {
+      "id": 429
+    },
+    "tags": [
+      {
+        "id": 229
+      }
+    ],
+    "id": 439,
+    "updated-at": 1793824968702,
+    "uuid": "a2275381-f6d6-5dec-8088-54ddd77e687c",
+    "created-at": 1793824953799,
+    "content": "Renamed native miscellaneous source",
+    "order": "a4",
+    "title": "Renamed native miscellaneous source",
+    "full-title": "Renamed native miscellaneous source",
+    "page": {
+      "id": 429
+    },
+    ":plugin.property.logseq-lecturer/logseq_lecturer_source_issued_year": {
+      "id": 431
+    },
+    "refs": [
+      {
+        "id": 23
+      },
+      {
+        "id": 229
+      },
+      {
+        "id": 400
+      },
+      {
+        "id": 410
+      }
+    ]
+  },
+  "sourceContractSha256": "8b4b013c7133d30907d2b8df5ac2a8784bcb0c7a250ccd5708a9537380bb3bf9"
+}

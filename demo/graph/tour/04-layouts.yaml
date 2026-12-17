@@ -1,0 +1,228 @@
+# Chapter 4: one Slide per layout. A layout arranges the direct children of a
+# Slide, a Group or a Block; nested Groups carry layouts of their own.
+- chapter: Layouts
+  id: layouts
+  set: { chapter_heading: inherit, repeat_chapter_heading: inherit }
+  children:
+    - slide: Flow
+      id: layouts-flow
+      set: { slide_layout: flow }
+      children:
+        - text: "**Flow** is the layout of a Slide without a layout: the children follow each other in reading order."
+        - block: A block in the flow
+          set: { view: card }
+          children:
+            - text: Blocks, text, pictures and tables take the full width, one below the other.
+        - text: Flow is also what a PDF uses for everything that has no layout of its own.
+
+    - slide: Columns
+      id: layouts-columns
+      set: { slide_layout: columns, layout_ratio: one-two, layout_gap: large }
+      children:
+        - block: The narrow column
+          set: { view: card, tone: info }
+          children:
+            - text: "**Track ratio** 1 : 2 gives the second column twice the width."
+        - group: The wide column
+          children:
+            - text: Each direct child of the Slide becomes one column.
+            - text: A **Group** collects several blocks into one column; this text and the picture below are one Group.
+            - image: images/wide.png
+              alt: A wide coloured strip labelled wide 3 to 1
+              set: { presentation_media_size: fit, presentation_media_preferred_height: 9em }
+
+    - slide: Columns with custom tracks
+      id: layouts-tracks
+      set: { slide_layout: columns, layout_ratio: custom, column_tracks: "1fr 2fr 1fr", layout_gap: custom, layout_gap_custom: 2.5rem }
+      children:
+        - block: 1fr
+          set: { view: card }
+        - block: 2fr
+          set: { view: card, tone: success }
+          children:
+            - text: "**Column tracks** take any list of widths: `1fr 2fr 1fr`, or `12em 1fr`."
+            - text: "**Gap** is a named size; with **Custom** it is a length, here `2.5rem`."
+        - block: 1fr
+          set: { view: card }
+
+    - slide: Rows
+      id: layouts-rows
+      set: { slide_layout: rows, row_tracks: "auto 1fr auto", layout_gap: small }
+      children:
+        - block: A row as high as its content
+          set: { view: card }
+        - block: The row that takes the rest
+          set: { view: card, tone: info }
+          children:
+            - text: "**Rows** divides the height of the Slide. Row tracks `auto 1fr auto` let the middle row grow."
+        - block: Another row as high as its content
+          set: { view: card }
+
+    - slide: Side by side
+      id: layouts-split-x
+      set: { slide_layout: split-x, layout_ratio: two-one, layout_gap: medium }
+      children:
+        - group: Left part
+          children:
+            - text: "**Side by side** has exactly two parts, next to each other."
+            - text: "The ratio 2 : 1 gives the first part twice the width."
+        - image: images/portrait.png
+          alt: A portrait picture with a yellow circle, labelled 2 to 3
+          set: { presentation_media_size: fill }
+
+    - slide: Top and bottom
+      id: layouts-split-y
+      set: { slide_layout: split-y, layout_ratio: equal, layout_gap: none }
+      children:
+        - block: Top part
+          set: { view: card, tone: important }
+          children:
+            - text: "**Top and bottom** has two parts, one above the other. **Gap** is **None** here."
+        - block: Bottom part
+          set: { view: card }
+          children:
+            - text: Rows, Top and bottom, and Centered stack are layouts of the Presentation. The PDF prints their children one after another.
+
+    - slide: Stack
+      id: layouts-stack
+      set: { slide_layout: stack, placement: center }
+      children:
+        - image: images/backdrop.png
+          alt: Bands of teal with three circles
+          set: { presentation_media_size: fill }
+        - block: Children share one area
+          set: { view: hero, halign: center, valign: center }
+          children:
+            - text: "**Stack** places every child in the same area. **Placement** decides where they sit."
+
+    - slide: Centered stack
+      id: layouts-centered
+      set: { slide_layout: centered-stack, layout_position: 30 }
+      children:
+        - block: A short message, placed at 30 % of the height
+          set: { view: statement }
+        - text: "**Centered stack** keeps a narrow stack in the middle. **Stack position (%)** moves it up or down; 50 is the centre."
+
+    - slide: Placement and alignment
+      id: layouts-alignment
+      set: { slide_layout: columns, placement: stretch, layout_gap: small }
+      children:
+        - group: Start
+          set: { slide_layout: rows, placement: start }
+          children:
+            - block: left, top
+              set: { view: card, halign: left, valign: top }
+            - block: stretch
+              set: { view: card, halign: stretch, valign: stretch }
+        - group: Center
+          set: { slide_layout: rows, placement: center }
+          children:
+            - block: center
+              set: { view: card, halign: center, valign: center }
+            - block: inherits
+              set: { view: card, placement: inherit }
+        - group: End
+          set: { slide_layout: rows, placement: end }
+          children:
+            - block: right, bottom
+              set: { view: card, halign: right, valign: bottom }
+            - text: "**Placement** aligns all children of a layout. **Align** places one block in its cell."
+
+    - slide: Nested groups
+      id: layouts-nested
+      set: { slide_layout: rows, layout_ratio: one-two, layout_gap: small }
+      children:
+        - group: Upper row
+          set: { slide_layout: columns, layout_ratio: equal }
+          children:
+            - block: A
+              set: { view: card }
+            - block: B
+              set: { view: card }
+            - block: C
+              set: { view: card }
+        - group: Lower row
+          id: layouts-nested-lower
+          set: { slide_layout: columns, layout_ratio: one-two }
+          children:
+            - block: D
+              set: { view: card, tone: success }
+            - group: E and F
+              set: { slide_layout: rows, layout_gap: small }
+              children:
+                - block: E
+                  set: { view: card }
+                - block: F
+                  set: { view: card }
+
+    - slide: One layout for both outputs
+      id: layouts-shared
+      set: { layout_common: columns, shared_layout_ratio: two-one, shared_layout_gap: large, shared_placement: start }
+      children:
+        - group: Shared
+          children:
+            - text: A layout set with **Layout** in the ribbon applies to the Presentation and to the PDF.
+            - text: This Slide has two columns in both. Open the PDF of this tour to compare.
+        - block: Second column
+          set: { view: card, tone: info }
+          children:
+            - text: Ratio, gap and placement are shared as well.
+
+    - slide: A different layout per output
+      id: layouts-per-output
+      set: { slide_layout: rows, layout_gap: medium, document_layout: columns, document_layout_ratio: one-two, document_layout_gap: small, document_placement: start }
+      children:
+        - block: Rows on the Slide
+          set: { view: card }
+          children:
+            - text: "**Set per output** separates the two layouts. This Slide has rows in the Presentation."
+        - block: Columns in the PDF
+          set: { view: card, tone: success }
+          children:
+            - text: "The PDF shows the same two blocks as columns with the ratio 1 : 2."
+
+    - slide: Without title, header and footer
+      id: layouts-frame
+      set: { hide_title: true, hide_header: true, hide_footer: true, hide_chrome: true, slide_layout: centered-stack }
+      children:
+        - block: This Slide hides its title, the chapter header, the footer and the decoration.
+          set: { view: statement }
+        - text: "The four **Show** toggles of the Slide tab work independently. The title still names the Slide in the outline and in the contents."
+
+    - slide: A bare Slide
+      id: layouts-bare
+      set: { bare: true, slide_layout: stack }
+      children:
+        - image: images/test-card.png
+          alt: A grid of squares labelled A1 to F3
+          set: { presentation_media_size: fill }
+
+    - slide: A Slide that grows
+      id: layouts-expand
+      demonstrates: expanding-slide
+      set: { expand_height: true }
+      children:
+        - text: "With **Expand height** a Slide keeps its text size and becomes scrollable instead of being reduced. Use it for reference material that nobody presents line by line."
+        - block: Layouts of the Presentation
+          set: { view: card }
+          children:
+            - text: Flow follows the reading order.
+            - text: Stack shares one area.
+            - text: Columns places children side by side.
+            - text: Rows places children below each other.
+            - text: Side by side has two parts.
+            - text: Top and bottom has an upper and a lower part.
+            - text: Centered stack keeps a narrow stack in the middle.
+        - block: Settings of a layout
+          set: { view: card }
+          children:
+            - text: Track ratio or custom tracks set the sizes.
+            - text: Gap sets the space between children.
+            - text: Placement aligns all children; Align places one of them.
+            - text: Position moves a Centered stack.
+        - block: Frame of a Slide
+          set: { view: card }
+          children:
+            - text: Title, header, footer and decoration can be hidden one by one.
+            - text: A bare Slide shows its content alone.
+            - text: A Slide that grows keeps its text size.

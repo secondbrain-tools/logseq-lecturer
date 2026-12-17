@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "change": "publish-stable-build-artifacts",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "194a2571d02c15314aad6643bf3de55eefc76db24147725da03dfaf3ae7fb041"
+    },
+    {
+      "path": "architectural-decisions/ADR-suite-004.md",
+      "sha256": "31be4c472e6d19602e7b186eca2800d7084cee65e99a93a2432d2ea5b6470429"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "29954987dd0a2cd94da99f51cc6a7104f8cee3d43661cff09d03992a1a591efc"
+    },
+    {
+      "path": "companions/artifact-lifecycle-current-build.json",
+      "sha256": "10296e17371704371455bf0536cc1cd29af04bc04e47b76dc4178b96282bad7b"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "8aa1df9775e0f3b332824b940d772688cb07ef5f6aa898f4d981d6edba5602b8"
+    },
+    {
+      "path": "design.md",
+      "sha256": "a51c5d32142be4a8da703649824a996a1f2fdfa2f657f09873e78912ea35a6e5"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "3e2a51e118231120626f4d823b9b31b6be648487221ebe84e7de6449d081f0ba"
+    },
+    {
+      "path": "evidence/native-2026-12-01.json",
+      "sha256": "e13cf5458652bf20b3896fdd6d6d268304f1c9d8e34af50dddbe791c1e762e68"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "a826be942628d84e3dbd568087efa239378f4e80719aae79ecae903ea66729ec"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "0250d15828137eec8c460a73a48eeeeddc5e3ffd10700cbc6aace7288992226f"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "ed21f2ccaacc575b054b7644456cb823347b7abd6e90b9f0a33e6fb09d25665d"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "1476a06bed3644a9f7ce11a6f0437d8d6bf739295e51b844c5089127cb3ccaf7"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "f03aaf42e64c1d874582bf044a7aeae4deafc27e613a5f19eba8f18dfeb954f5"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Verified the previously merged requirement and every scenario against the maintained specification.",
+    "files": [
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "ea1cdd734a9713a7705db31b2386d616a746c1c908a5e8c88b49c568a54afe0a"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Reviewed published model, lifecycle draft contract, implementation map and accepted ADR against the maintained implementation.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "domain-model-changes.md",
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "b19bae99e983f93c05750048de63e7d298c6cd308060b472660ea5e9488a32fc"
+      },
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "71bae356374f0b1969492bfa4794f210d6099de74dfaf81e883bf118ea27952a"
+      },
+      {
+        "action": "publish",
+        "source": "companions/artifact-lifecycle-current-build.json",
+        "target": "apps/publisher/contracts/drafts/artifact-lifecycle-contract.json",
+        "sha256": "f5684cd817e19819d373b2a8e5838ea5954676f9271d8fe58c4aeef464d9c903"
+      },
+      {
+        "action": "publish",
+        "source": "architectural-decisions/ADR-suite-004.md",
+        "target": "openspec/specs/suite-foundation/architecture/ADR-suite-004.md",
+        "sha256": "60bad79c37508bbd8cd3b3a8cd70ae05f804c6ce523ecb7a0f7967eb3b8d1a67"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed stable-build ownership, handbook and guide navigation, CLI and configuration consumers, and the final import ledger.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "07dc0ecd31c0c329a849da72b0a4079579d15b5c78f04c9d474d2d47824c5662"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "cd5ce69bb1caa3270bfdf6ac90a992bec6e1e5e6ec32e7c7953835cfd188a9fe"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "46ce6bb44ddb1034481bd83d229eed0f51ac505101a1b4f18498d9eaf8a63d37"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "1e655675ab4620541060ee4a435d31ab4010e34748ccbd522c3cbd98da1cb10d"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-004.md",
+        "sha256": "bbc3fdd48025d2224bb516fc5b9f1aebdda4d75778e167e953cd6cce822d0651"
+      },
+      {
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": "9be00968b29f8284667f8bc3be20965797f16bb00b3d7fcaacec34de4968e8d5"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "0a755dd59344e832eafa91d165ed7b6bf918ab644e03f30ff020f6d05781d122"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "50e1254e18ec18b80608143cdf4400092106b51616abc836e4d1940edaba8064"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "5c216bda45055d10f8a6eaa2a2d6e294f9b38b9c76f4abe8ff9c9cb3afab92cd"
+      },
+      {
+        "path": "user-doc/SUMMARY.md",
+        "sha256": "217da18236a9f87a9a1dc12b3645b637d343d2afe95bd141464b2dbaaf8a3cd5"
+      },
+      {
+        "path": "apps/publisher/README.md",
+        "sha256": "e2feb8dfaf0391969ce7d8b0e54365c95fff59d7c3b7e87d2bf6112bbfbef12d"
+      },
+      {
+        "path": "apps/publisher/docs/native-config.example.yaml",
+        "sha256": "3b9b78c5d1070cc7a8d21938b1104348f4a68b858015ebd4eb0d915f0bd48125"
+      },
+      {
+        "path": "apps/publisher/app/cli.py",
+        "sha256": "e07ef37300e040ac4cbf94858ea39138e13c47ccfa17116ca1d1f431fe194efe"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/spec.md",
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-004.md",
+      "apps/publisher/contracts/drafts/artifact-lifecycle-contract.json"
+    ]
+  }
+}

@@ -1,0 +1,730 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 26,
+  "types": [],
+  "fields": [],
+  "extendFields": [],
+  "reviseFields": [
+    {
+      "key": "slide_layout",
+      "apiKey": "logseq_lecturer_slide_layout",
+      "type": "default",
+      "cardinality": "one",
+      "path": "layout.mode",
+      "target": "presentation",
+      "legacy": [
+        "p.layout"
+      ],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "flow"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "layout.mode"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "flow",
+          "uuid": "562f9803-8593-5b66-b6ab-d19b10095b25",
+          "label": "Flow",
+          "help": "Keep children in normal reading order.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "stack",
+          "uuid": "1649b7f3-6ecd-5efa-9fa9-67689cf3655f",
+          "label": "Stack",
+          "help": "Place children in one shared area; use Placement for alignment.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "columns",
+          "uuid": "11f73218-24e0-50d9-9034-cd80ce49b268",
+          "label": "Columns",
+          "help": "Place direct children next to each other. Each direct child is one column.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "rows",
+          "uuid": "11a753dd-8789-57d4-8ca3-e8e49fb44d1f",
+          "label": "Rows",
+          "help": "Place direct children below each other. Each direct child is one row.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "split-x",
+          "uuid": "f5bc9ffa-12e4-55e4-b7bf-4455331f4c95",
+          "label": "Side by side",
+          "help": "A two-part side-by-side layout, compatible with the existing split layout.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "split-y",
+          "uuid": "70991749-57eb-56e1-8620-320951849829",
+          "label": "Top and bottom",
+          "help": "A two-part top/bottom layout, compatible with the existing split layout.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "centered-stack",
+          "uuid": "4c68aa6b-b537-5a77-a814-2bd07c204828",
+          "label": "Centered stack",
+          "help": "Keep a bounded stack centered at the selected vertical position.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": false,
+        "group": "Layout",
+        "help": "Arrange this node’s direct children in the presentation. Child groups can have their own layouts. This selection does not change document layout.",
+        "contentContainer": true,
+        "inlineTypes": [
+          "slide",
+          "group"
+        ],
+        "order": 10,
+        "inline": true,
+        "glyph": "layout"
+      }
+    },
+    {
+      "key": "layout_common",
+      "apiKey": "logseq_lecturer_layout_common",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "layout.mode",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "flow"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "layout.mode"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "flow",
+          "uuid": "7b892d06-b1a8-5ada-8943-3539a71e335e",
+          "label": "Flow",
+          "help": "Keep children in normal reading order.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "stack",
+          "uuid": "287e7de3-4abd-503c-84eb-2e91c81e152b",
+          "label": "Stack",
+          "help": "Place children in one shared area; use Placement for alignment.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "columns",
+          "uuid": "3dad50f2-a66d-5613-879e-d0b7ad15fc97",
+          "label": "Columns",
+          "help": "Place direct children next to each other. Each direct child is one column.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "rows",
+          "uuid": "2a4c7be7-f451-5a4f-b77b-12d9e64a72d8",
+          "label": "Rows",
+          "help": "Place direct children below each other. Each direct child is one row.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "split-x",
+          "uuid": "6b931d57-709a-5bc0-b43b-9368750dabe2",
+          "label": "Side by side",
+          "help": "A two-part side-by-side layout, compatible with the existing split layout.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "split-y",
+          "uuid": "65543cab-e8e2-5894-8662-abe472b2a1c6",
+          "label": "Top and bottom",
+          "help": "A two-part top/bottom layout, compatible with the existing split layout.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "centered-stack",
+          "uuid": "ee8cd05c-fcd3-5fd6-837d-8877bef70fc7",
+          "label": "Centered stack",
+          "help": "Keep a bounded stack centered at the selected vertical position.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Layout",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "contentContainer": true,
+        "glyph": "layout",
+        "help": "Arrange direct children with a shared layout intention for both outputs. An output-specific layout takes precedence."
+      }
+    },
+    {
+      "key": "document_layout",
+      "apiKey": "logseq_lecturer_document_layout",
+      "type": "default",
+      "cardinality": "one",
+      "target": "document",
+      "path": "layout.mode",
+      "legacy": [],
+      "allowedTypes": [
+        "slide",
+        "block",
+        "callout",
+        "question",
+        "exercise",
+        "quote",
+        "output-note",
+        "browser-pane",
+        "app-component",
+        "group",
+        "table",
+        "contents",
+        "bibliography",
+        "slide-background",
+        "block-background",
+        "logo"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "flow"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "layout.mode"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "flow",
+          "uuid": "b3b295d1-48cd-5185-bac2-5394db0d5301",
+          "label": "Flow",
+          "help": "Keep children in normal reading order.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "stack",
+          "uuid": "0354364d-7d10-5462-9d76-05157a7c935f",
+          "label": "Stack",
+          "help": "Place children in one shared area; use Placement for alignment.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "columns",
+          "uuid": "6a9f2570-bfb9-5f5b-90e0-c3ebb580a975",
+          "label": "Columns",
+          "help": "Place direct children next to each other. Each direct child is one column.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "rows",
+          "uuid": "617d1252-ad4d-5474-9899-485f8ebd86f1",
+          "label": "Rows",
+          "help": "Place direct children below each other. Each direct child is one row.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "split-x",
+          "uuid": "2a0155e1-ed73-5567-9bc8-125663b03233",
+          "label": "Side by side",
+          "help": "A two-part side-by-side layout, compatible with the existing split layout.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "split-y",
+          "uuid": "6ae26aa8-7554-5fc3-9d67-f0071a0e6dc0",
+          "label": "Top and bottom",
+          "help": "A two-part top/bottom layout, compatible with the existing split layout.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Output overrides",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "contentContainer": true,
+        "glyph": "outputs",
+        "help": "Arrange direct children in the document. Independent of the presentation layout; support depends on the eventual document renderer."
+      }
+    },
+    {
+      "key": "default_slide_layout",
+      "apiKey": "logseq_lecturer_default_slide_layout",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "defaults.slide.layout",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "defaults.slide.layout"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "flow",
+          "uuid": "262d769c-cbae-5f66-88a6-db0af194f45f",
+          "label": "Flow",
+          "help": "Keep children in normal reading order.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "stack",
+          "uuid": "e8d66d36-f8a4-5c20-a444-4672019180fd",
+          "label": "Stack",
+          "help": "Place children in one shared area; use Placement for alignment.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "columns",
+          "uuid": "f8117c93-b5e9-589b-8442-7e7687d9fbd5",
+          "label": "Columns",
+          "help": "Place direct children next to each other. Each direct child is one column.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "rows",
+          "uuid": "359d95dc-0bae-5f10-bbee-98dd9e2c2a6b",
+          "label": "Rows",
+          "help": "Place direct children below each other. Each direct child is one row.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "split-x",
+          "uuid": "82d9353d-f5eb-5224-a58b-5f325130f09d",
+          "label": "Side by side",
+          "help": "A two-part side-by-side layout, compatible with the existing split layout.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "split-y",
+          "uuid": "14384635-6194-57e7-9a88-a937233e05ac",
+          "label": "Top and bottom",
+          "help": "A two-part top/bottom layout, compatible with the existing split layout.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "centered-stack",
+          "uuid": "56415e48-491c-57bc-8e37-03e70bf9e8d5",
+          "label": "Centered stack",
+          "help": "Keep a bounded stack centered at the selected vertical position.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Design defaults",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "profile",
+        "help": "Set the reusable default slide layout for descendants of the matching content type. Local fields override this design default; Start values instead write local values."
+      }
+    },
+    {
+      "key": "default_block_layout",
+      "apiKey": "logseq_lecturer_default_block_layout",
+      "type": "default",
+      "cardinality": "one",
+      "target": "shared",
+      "path": "defaults.block.layout",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation",
+          "document"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "defaults.block.layout"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "flow",
+          "uuid": "0f0e7d60-c21b-5613-8835-27f89a2f96d1",
+          "label": "Flow",
+          "help": "Keep children in normal reading order.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "stack",
+          "uuid": "5456418f-efcb-56e5-a948-5653e383778d",
+          "label": "Stack",
+          "help": "Place children in one shared area; use Placement for alignment.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "columns",
+          "uuid": "250dbb37-ce43-5f71-9846-5a8594ebc347",
+          "label": "Columns",
+          "help": "Place direct children next to each other. Each direct child is one column.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "rows",
+          "uuid": "4bc99058-5759-567f-a299-ef50896512c3",
+          "label": "Rows",
+          "help": "Place direct children below each other. Each direct child is one row.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "split-x",
+          "uuid": "bb993898-9ec9-5553-83d8-172f64fbf6ae",
+          "label": "Side by side",
+          "help": "A two-part side-by-side layout, compatible with the existing split layout.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "split-y",
+          "uuid": "e35bd838-15e7-5fe4-9d26-513506b0c2ab",
+          "label": "Top and bottom",
+          "help": "A two-part top/bottom layout, compatible with the existing split layout.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "centered-stack",
+          "uuid": "97846dbb-5df7-57b9-ab9e-65fc5f5d3bb4",
+          "label": "Centered stack",
+          "help": "Keep a bounded stack centered at the selected vertical position.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Design defaults",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "profile",
+        "help": "Set the reusable default block layout for descendants of the matching content type. Local fields override this design default; Start values instead write local values."
+      }
+    }
+  ],
+  "producerProjections": {
+    "schema-manifest.json": "3e7bac6e67a01609edcfc5a747052eaab5bb9f9bc0f4115fea51fb8e0a925880",
+    "authoring-contract.json": "1fdc9ae3b4a09d433c73133796692682ef48d8d68df2bb5b9116bf23e7a98590",
+    "source-record-contract.json": "ddac971a2503e9972d129bddc59a955244456dccfc1ca6914042171f554aed0c"
+  },
+  "candidateProducerProjections": {
+    "schema-manifest.json": "3e7bac6e67a01609edcfc5a747052eaab5bb9f9bc0f4115fea51fb8e0a925880",
+    "authoring-contract.json": "1fdc9ae3b4a09d433c73133796692682ef48d8d68df2bb5b9116bf23e7a98590",
+    "source-record-contract.json": "ddac971a2503e9972d129bddc59a955244456dccfc1ca6914042171f554aed0c"
+  }
+}

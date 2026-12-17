@@ -1,0 +1,65 @@
+/** topic-lane-table
+ *
+ * Usage:
+ * <table class="topic-lane-table is-column-table">
+ * <table class="topic-lane-table is-col-table">
+ * <table class="topic-lane-table is-row-table">
+ * <table class="topic-lane-table is-column-table equal-columns">
+ */
+
+/* Base */
+
+table.pub-table.topic-lane-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 2rem auto);
+
+    color: #2a3a49;
+
+    --topic-column-gap: 1.2rem;
+
+    --topic-th-padding: 0 0 0.6rem;
+    --topic-th-font-size: 1.5em;
+    --topic-th-weight: 800;
+
+    --topic-td-padding: 0.85rem 1rem;
+
+    --topic-lane-background: linear-gradient(
+        180deg,
+        rgb(42 58 73 / 0.055),
+        rgb(42 58 73 / 0.025)
+    );
+
+    --topic-lane-radius: 10px;
+    --topic-lane-border-width: 4px;
+}
+
+table.pub-table.topic-lane-table th,
+table.pub-table.topic-lane-table td {
+    border: none;
+    background: transparent;
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Header */
+
+table.pub-table.topic-lane-table th {
+    padding: var(--topic-th-padding);
+
+    font-size: var(--topic-th-font-size);
+    font-weight: var(--topic-th-weight);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    color: var(--brand-red);
+}
+
+/* Body */
+
+table.pub-table.topic-lane-table td {
+    padding: var(--topic-td-padding);
+
+    background: var(--topic-lane-background);
+    border-left: var(--topic-lane-border-width) solid var(--brand-red);
+    border-radius: var(--topic-lane-radius);
+}

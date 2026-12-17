@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 22,
+  "types": [],
+  "fields": [
+    {
+      "key": "slide_variant",
+      "apiKey": "logseq_lecturer_slide_variant",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "appearance.slideVariant",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "slide",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "appearance.slideVariant"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "standard",
+          "uuid": "7798882f-1dd9-5210-9690-bab813f61767",
+          "label": "Standard",
+          "help": "Standard — Colours of a whole Slide in the Presentation. Inverse swaps the text colour and the background of the Theme, for a Slide that stands out or light text on a dark photo. On a Publication or a Design profile it is the default of all Slides; a Slide can still be Standard. Images, diagrams and code keep their colours, and the PDF does not change.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "inverse",
+          "uuid": "8b9112df-3d60-5eee-9ace-c0eebf491644",
+          "label": "Inverse",
+          "help": "Inverse — Colours of a whole Slide in the Presentation. Inverse swaps the text colour and the background of the Theme, for a Slide that stands out or light text on a dark photo. On a Publication or a Design profile it is the default of all Slides; a Slide can still be Standard. Images, diagrams and code keep their colours, and the PDF does not change.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Slide",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "slide",
+        "help": "Colours of a whole Slide in the Presentation. Inverse swaps the text colour and the background of the Theme, for a Slide that stands out or light text on a dark photo. On a Publication or a Design profile it is the default of all Slides; a Slide can still be Standard. Images, diagrams and code keep their colours, and the PDF does not change."
+      }
+    },
+    {
+      "key": "chapter_start_variant",
+      "apiKey": "logseq_lecturer_chapter_start_variant",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "contents.chapterStart.variant",
+      "legacy": [],
+      "allowedTypes": [
+        "publication",
+        "chapter",
+        "design-profile"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "chapter_start_mode",
+          "oneOf": [
+            "roadmap",
+            "chapter-contents",
+            "both"
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [
+          "publication",
+          "design-profile"
+        ],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "contents.chapterStart.variant"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "standard",
+          "uuid": "6ce5a260-02cc-5f24-b09a-1ef4c080cf8f",
+          "label": "Standard",
+          "help": "Standard — Colours of the generated Chapter-start Slides. Inverse swaps the text colour and the background of the Theme. Clear the value to follow the Publication, its Design profile and then the Slide variant of the Publication.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "inverse",
+          "uuid": "fc6f6b9a-a333-557a-ab7c-7ceb54ce629a",
+          "label": "Inverse",
+          "help": "Inverse — Colours of the generated Chapter-start Slides. Inverse swaps the text colour and the background of the Theme. Clear the value to follow the Publication, its Design profile and then the Slide variant of the Publication.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Contents",
+        "order": 30,
+        "inline": true,
+        "showWhen": {
+          "any": [
+            {
+              "property": "chapter_start_mode",
+              "equals": "roadmap"
+            },
+            {
+              "property": "chapter_start_mode",
+              "equals": "chapter-contents"
+            },
+            {
+              "property": "chapter_start_mode",
+              "equals": "both"
+            },
+            {
+              "property": "chapter_start_mode",
+              "exists": false
+            }
+          ]
+        },
+        "help": "Colours of the generated Chapter-start Slides. Inverse swaps the text colour and the background of the Theme. Clear the value to follow the Publication, its Design profile and then the Slide variant of the Publication.",
+        "glyph": "structure"
+      }
+    }
+  ],
+  "extendFields": [],
+  "reviseFields": [],
+  "producerProjections": {
+    "schema-manifest.json": "d1168f603aeb03a21b670dd38cc7126de037f1f70a975390429c104274f03bb2",
+    "authoring-contract.json": "d4543b940949110505accd1d9f7f8c8bef2372931f2a7e9f2a0a3949d117be0e",
+    "source-record-contract.json": "e0a2a16662feae6574af88c77698bc680e6d2bc74f01e24dc65d20800eb1a5c7"
+  }
+}

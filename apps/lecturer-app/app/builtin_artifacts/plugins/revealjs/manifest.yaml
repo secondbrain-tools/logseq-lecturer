@@ -1,0 +1,6 @@
+id: revealjs
+type: plugin
+name: Reveal.js Shared Assets
+source: .
+
+include-paths: [native-provider.json]

@@ -1,0 +1,5 @@
+## Figure captions per output
+
+During Edit publication the outline and inspector use src/ribbon-linking.js and src/ribbon-model.js for Caption. In apps/lecturer-plugin/src/outline-fields.js, saveRibbonText sequences guarded saveOutlineField calls through the current Logseq gateway. The two native properties presentation_figure_caption and document_figure_caption share figure.caption with figure_caption. The producer definitions live in config/design-schema.js.
+
+During Publish generation, apps/lecturer-app/app/contracts/figure-captions-authoring-extension.json extends the packaged projection. logseq/assets.py captures caption dependencies. authoring/content.py distinguishes links to captioned native assets from media. SettingsResolver resolves the target before TargetPlanner parses the caption and register_figures binds its number and references. The HTML and Typst adapters use the resulting plan. The native slide-context-formatting.spec.mjs installed export and test_slide_context_formatting.py cover these bindings.

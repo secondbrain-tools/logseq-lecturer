@@ -1,0 +1,110 @@
+{
+  "host": {
+    "version": "2.0.2",
+    "electron": "42.3.0",
+    "chrome": "148.0.7778.180",
+    "userData": "/home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/.cache/logseq-e2e/profile-1335725626f6cbfb-abf8fb68c6e8d665-content-only/electron",
+    "home": "/home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/.cache/logseq-e2e/profile-1335725626f6cbfb-abf8fb68c6e8d665-content-only/home"
+  },
+  "build": {
+    "version": "0.9.0",
+    "entry": "dist/index.js",
+    "fingerprint": "abf8fb68c6e8d665"
+  },
+  "observations": [
+    {
+      "uuid": "6b000b13-c61d-4e54-9105-ff9ccfedf426",
+      "raw": {
+        "parent": {
+          "id": 276
+        },
+        "tags": [
+          {
+            "id": 177
+          }
+        ],
+        "id": 278,
+        "updated-at": 1795164952162,
+        "uuid": "6b000b13-c61d-4e54-9105-ff9ccfedf426",
+        ":logseq.property.code/lang": "python",
+        "created-at": 1795164947821,
+        "content": "DIRECT_CONTEXT = 1\nprint(DIRECT_CONTEXT)",
+        "order": "a1",
+        "title": "DIRECT_CONTEXT = 1\nprint(DIRECT_CONTEXT)",
+        ":plugin.property.logseq-publisher/logseq_publisher_code_line_numbers": true,
+        "full-title": "DIRECT_CONTEXT = 1\nprint(DIRECT_CONTEXT)",
+        "page": {
+          "id": 275
+        },
+        ":logseq.property.node/display-type": "code",
+        ":plugin.property.logseq-publisher/logseq_publisher_code_highlights": {
+          "id": 280
+        },
+        "refs": [
+          {
+            "id": 23
+          },
+          {
+            "id": 177
+          },
+          {
+            "id": 206
+          },
+          {
+            "id": 207
+          }
+        ]
+      }
+    },
+    {
+      "uuid": "6b000b14-6263-4e73-b94c-e57364e03cae",
+      "raw": {
+        "parent": {
+          "id": 277
+        },
+        "tags": [
+          {
+            "id": 177
+          }
+        ],
+        "id": 279,
+        "updated-at": 1795164955542,
+        "uuid": "6b000b14-6263-4e73-b94c-e57364e03cae",
+        ":logseq.property.code/lang": "python",
+        "created-at": 1795164948173,
+        "content": "NESTED_CONTEXT = 1\nprint(NESTED_CONTEXT)",
+        "order": "a0",
+        "title": "NESTED_CONTEXT = 1\nprint(NESTED_CONTEXT)",
+        ":plugin.property.logseq-publisher/logseq_publisher_code_line_numbers": true,
+        "full-title": "NESTED_CONTEXT = 1\nprint(NESTED_CONTEXT)",
+        "page": {
+          "id": 275
+        },
+        ":logseq.property.node/display-type": "code",
+        ":plugin.property.logseq-publisher/logseq_publisher_code_highlights": {
+          "id": 281
+        },
+        "refs": [
+          {
+            "id": 23
+          },
+          {
+            "id": 177
+          },
+          {
+            "id": 206
+          },
+          {
+            "id": 207
+          }
+        ]
+      }
+    }
+  ],
+  "movedValue": "2",
+  "installedExport": {
+    "status": "passed",
+    "generationId": "455af7d7-46e7-42ce-8a71-3ff5bd42e5f5",
+    "directory": "/home/st6ka8/Code/logseq-publisher-suite/apps/logseq-plugin/output/playwright/native/contextual-export/3f5055c9a0a99c60cef523cd562ef6c04631d856a13613ab21d328a40c4ee3d2/6b000b11-1267-4a14-ba9b-cfad9e469ecf/generations/455af7d7-46e7-42ce-8a71-3ff5bd42e5f5"
+  }
+}

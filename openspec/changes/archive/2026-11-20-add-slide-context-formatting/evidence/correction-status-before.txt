@@ -1,0 +1,48 @@
+ M AGENTS.md
+ M apps/logseq-plugin/README.md
+ M apps/logseq-plugin/dist/BUILD.json
+ M apps/logseq-plugin/dist/index.js
+ M apps/logseq-plugin/src/content-context.js
+ M apps/logseq-plugin/src/main.js
+ M apps/logseq-plugin/src/outline-controls.js
+ M apps/logseq-plugin/src/outline-fields.js
+ M apps/logseq-plugin/src/ribbon-model.js
+ M apps/logseq-plugin/tests/design-authoring.test.js
+ M apps/logseq-plugin/tests/e2e/README.md
+ M apps/logseq-plugin/tests/e2e/schema-fixture.mjs
+ M apps/logseq-plugin/tests/outline-fields.test.js
+ M apps/logseq-plugin/tests/outline-performance.test.js
+ M apps/publisher/app/builtin_artifacts/publisher-builtin-manifest.json
+ M apps/publisher/app/config.py
+ M apps/publisher/app/native_processor.py
+ M apps/publisher/app/qualifications/manifest.json
+ M apps/publisher/app/template_architecture/capabilities.py
+ M apps/publisher/app/template_architecture/models.py
+ M apps/publisher/app/typst-packages/preview/jogs/0.2.4/license.html
+ M apps/publisher/scripts/migration/proof_templates.py
+ M apps/publisher/tests/native/test_composition.py
+ M docs/migration/destination-changes.json
+ M openspec/system-architecture/building-blocks.md
+ M openspec/system-architecture/runtime.md
+ M scripts/architecture-js.mjs
+ M user-doc/README.md
+ M user-doc/SUMMARY.md
+?? .gitattributes
+?? .pi/
+?? apps/logseq-plugin/src/formatting-context.js
+?? apps/logseq-plugin/src/formatting-presentation.js
+?? apps/logseq-plugin/tests/e2e/installed-export.py
+?? apps/logseq-plugin/tests/e2e/specs/slide-context-formatting.spec.mjs
+?? apps/logseq-plugin/tests/formatting-context.test.js
+?? apps/logseq-plugin/tests/slide-context-ui-smoke.mjs
+?? apps/publisher/app/builtin_artifacts/templates/suite-default/
+?? apps/publisher/app/qualifications/neutral-theme-00286aba22d127a5.json
+?? apps/publisher/scripts/neutral_theme_fixture.py
+?? apps/publisher/template-modules/templates/suite-default/
+?? apps/publisher/tests/e2e/production-specs/neutral-theme.spec.mjs
+?? apps/publisher/tests/native/test_neutral_theme.py
+?? apps/publisher/tests/native/test_slide_context_formatting.py
+?? openspec/changes/add-neutral-default-theme/
+?? openspec/changes/add-slide-context-formatting/
+?? openspec/changes/simplify-authoring-ribbons/
+?? user-doc/themes.md

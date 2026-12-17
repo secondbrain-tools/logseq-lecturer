@@ -1,0 +1,41 @@
+{
+  "fixtureVersion": 1,
+  "capture": "tests/fixtures/logseq2/2.0.2/cad8f945c2e2a026c65164a0cfe7ae12bb5b45a6d3f9acafb0464c8109646a7d",
+  "captureHash": "cad8f945c2e2a026c65164a0cfe7ae12bb5b45a6d3f9acafb0464c8109646a7d",
+  "hashes": {
+    "native.json": "ce5c2b86bb56cebd4bc0c61080e60711d61df300f5a49c25068afcbaa6f59f74",
+    "synthetic-negative.json": "dff9e7aef23a3794543fdda102d8c11c3eca608b7c20c542bfc1a14bb0166aef",
+    "sample.png": "a3ddde277d24c767cf92bc0c94b6af6a36652e760d3096aea896f111b356aafa",
+    "sample.mp4": "07c138ad004a8bf2b6abfa46601174cadbde1b348aba88a90ab110efed785ca6",
+    "sample.drawio": "c90a00fc41671e11ab46e2de719f25de28d66b3110e5f5cf7045cea3d667dcf8"
+  },
+  "host": {
+    "version": "2.0.2",
+    "electron": "42.3.0",
+    "chrome": "148.0.7778.180",
+    "userData": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/electron",
+    "home": "/home/st6ka8/Code/worktrees-Logseq-Publisher/unified-design-concept-bc9a8338/.cache/logseq-e2e/profile-1335725626f6cbfb-0a9f8604962fa2d1-freeze-m107/home"
+  },
+  "inputFingerprint": "0a9f8604962fa2d16220da65cee62c80a9961f89d30fef2510c8d73e9abede77",
+  "coverage": {
+    "nativePublicationPageAndBlock": true,
+    "profile": true,
+    "structure": true,
+    "group": true,
+    "table": true,
+    "nativeAssetsAndBytes": true,
+    "provisionalSourceRecords": true,
+    "ordinaryPageAndBlockReferences": true,
+    "falseZeroMissingAndEmpty": true,
+    "renamedChoiceIdentity": true,
+    "duplicateTitles": true,
+    "hiddenTarget": true,
+    "nativeRepeatedEmbeds": true,
+    "nativeSelfAndCycleLinks": true,
+    "observedSelfAndCycleImportAttempts": true,
+    "nativeDurableGraphUuid": true,
+    "validPluginPropertyDefinitions": true,
+    "syntheticSelfAndCycleNegativeVectors": true,
+    "missingTarget": true
+  }
+}

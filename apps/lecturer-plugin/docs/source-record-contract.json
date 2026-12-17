@@ -1,0 +1,518 @@
+{
+  "pluginId": "logseq-lecturer",
+  "version": 1,
+  "status": "frozen",
+  "task": "M1-02",
+  "freeze": "M1-07",
+  "exportIntegration": "qualified",
+  "schemaVersion": 29,
+  "sourceTag": {
+    "key": "source",
+    "name": "Source",
+    "parents": [
+      "node"
+    ],
+    "contexts": [],
+    "properties": [
+      "source_type",
+      "source_citation_key",
+      "source_original_title",
+      "source_translated_title",
+      "source_issued_year",
+      "source_issued_month",
+      "source_issued_day",
+      "source_accessed",
+      "source_container",
+      "source_publisher",
+      "source_volume",
+      "source_issue",
+      "source_pages",
+      "source_edition",
+      "source_doi",
+      "source_isbn",
+      "source_url"
+    ],
+    "description": "Bibliographic source with its native title and ordered Contributor children. No automatic web metadata acquisition.",
+    "uuid": "c04d7151-ee17-59ae-9bbd-158391584f9c"
+  },
+  "contributorTag": {
+    "key": "source-contributor",
+    "name": "Source.Contributor",
+    "parents": [
+      "node"
+    ],
+    "contexts": [
+      "source"
+    ],
+    "properties": [
+      "contributor_role",
+      "contributor_given",
+      "contributor_family",
+      "contributor_organization"
+    ],
+    "description": "One ordered author or editor child of a Source. Use either family/given or a literal organization name.",
+    "uuid": "80fffff4-b4e2-5531-b555-5a417a233319"
+  },
+  "fields": [
+    {
+      "key": "source_type",
+      "apiKey": "logseq_lecturer_source_type",
+      "type": "default",
+      "cardinality": "one",
+      "path": "type",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": [
+        {
+          "key": "article",
+          "label": "Article",
+          "help": "Article — Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "uuid": "bfbe673e-0fcf-5ad7-a5a9-90a7400b2095"
+        },
+        {
+          "key": "book",
+          "label": "Book",
+          "help": "Book — Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "uuid": "89e220fa-8ce8-5007-a3b3-1ea2681062ba"
+        },
+        {
+          "key": "chapter",
+          "label": "Chapter",
+          "help": "Chapter — Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "uuid": "5d349788-e97a-5737-98cb-1f29fed46085"
+        },
+        {
+          "key": "proceedings",
+          "label": "Proceedings paper",
+          "help": "Proceedings paper — Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "uuid": "819756f6-cd22-5f08-a3f6-4166639c8bee"
+        },
+        {
+          "key": "webpage",
+          "label": "Web resource",
+          "help": "Web resource — Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "uuid": "bb1db07f-ee93-5464-b286-0ed04246ded4"
+        },
+        {
+          "key": "misc",
+          "label": "Miscellaneous item",
+          "help": "Miscellaneous item — Source type for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "uuid": "55ad5a3a-1c81-5b3f-8253-956d0425562b"
+        }
+      ]
+    },
+    {
+      "key": "source_citation_key",
+      "apiKey": "logseq_lecturer_source_citation_key",
+      "type": "default",
+      "cardinality": "one",
+      "path": "citation_key",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "source_original_title",
+      "apiKey": "logseq_lecturer_source_original_title",
+      "type": "default",
+      "cardinality": "one",
+      "path": "original_title",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "source_translated_title",
+      "apiKey": "logseq_lecturer_source_translated_title",
+      "type": "default",
+      "cardinality": "one",
+      "path": "translated_title",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "source_issued_year",
+      "apiKey": "logseq_lecturer_source_issued_year",
+      "type": "number",
+      "cardinality": "one",
+      "path": "issued.year",
+      "min": 1,
+      "max": 9999,
+      "integer": true,
+      "choices": []
+    },
+    {
+      "key": "source_issued_month",
+      "apiKey": "logseq_lecturer_source_issued_month",
+      "type": "number",
+      "cardinality": "one",
+      "path": "issued.month",
+      "min": 1,
+      "max": 12,
+      "integer": true,
+      "choices": []
+    },
+    {
+      "key": "source_issued_day",
+      "apiKey": "logseq_lecturer_source_issued_day",
+      "type": "number",
+      "cardinality": "one",
+      "path": "issued.day",
+      "min": 1,
+      "max": 31,
+      "integer": true,
+      "choices": []
+    },
+    {
+      "key": "source_accessed",
+      "apiKey": "logseq_lecturer_source_accessed",
+      "type": "date",
+      "cardinality": "one",
+      "path": "accessed",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "source_container",
+      "apiKey": "logseq_lecturer_source_container",
+      "type": "default",
+      "cardinality": "one",
+      "path": "container",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "source_publisher",
+      "apiKey": "logseq_lecturer_source_publisher",
+      "type": "default",
+      "cardinality": "one",
+      "path": "publisher",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "source_volume",
+      "apiKey": "logseq_lecturer_source_volume",
+      "type": "default",
+      "cardinality": "one",
+      "path": "volume",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "source_issue",
+      "apiKey": "logseq_lecturer_source_issue",
+      "type": "default",
+      "cardinality": "one",
+      "path": "issue",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "source_pages",
+      "apiKey": "logseq_lecturer_source_pages",
+      "type": "default",
+      "cardinality": "one",
+      "path": "pages",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "source_edition",
+      "apiKey": "logseq_lecturer_source_edition",
+      "type": "default",
+      "cardinality": "one",
+      "path": "edition",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "source_doi",
+      "apiKey": "logseq_lecturer_source_doi",
+      "type": "default",
+      "cardinality": "one",
+      "path": "doi",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "source_isbn",
+      "apiKey": "logseq_lecturer_source_isbn",
+      "type": "default",
+      "cardinality": "one",
+      "path": "isbn",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "source_url",
+      "apiKey": "logseq_lecturer_source_url",
+      "type": "url",
+      "cardinality": "one",
+      "path": "url",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "contributor_role",
+      "apiKey": "logseq_lecturer_contributor_role",
+      "type": "default",
+      "cardinality": "one",
+      "path": "contributor.role",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": [
+        {
+          "key": "author",
+          "label": "Author",
+          "help": "Author — Contributor role for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "uuid": "a88c56b0-ff4d-540b-ada2-e75d169c3c49"
+        },
+        {
+          "key": "editor",
+          "label": "Editor",
+          "help": "Editor — Contributor role for a bibliographic record. This is separate from lecture authors and quotation attribution.",
+          "uuid": "1bf4a746-b428-5101-aaef-dea27ddf9e6f"
+        }
+      ]
+    },
+    {
+      "key": "contributor_given",
+      "apiKey": "logseq_lecturer_contributor_given",
+      "type": "default",
+      "cardinality": "one",
+      "path": "contributor.given",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "contributor_family",
+      "apiKey": "logseq_lecturer_contributor_family",
+      "type": "default",
+      "cardinality": "one",
+      "path": "contributor.family",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    },
+    {
+      "key": "contributor_organization",
+      "apiKey": "logseq_lecturer_contributor_organization",
+      "type": "default",
+      "cardinality": "one",
+      "path": "contributor.organization",
+      "min": null,
+      "max": null,
+      "integer": false,
+      "choices": []
+    }
+  ],
+  "title": {
+    "nativeAttribute": "block/title",
+    "required": true,
+    "originalAndTranslated": "separate optional fields; never replace the cited title automatically"
+  },
+  "identity": [
+    "native graph UUID",
+    "native source UUID"
+  ],
+  "citationKey": {
+    "explicit": "ASCII letter followed by letters/digits/_/-; case-sensitive; unique per publication registry",
+    "derived": "src_ plus full lowercase source UUID without hyphens",
+    "collision": "SOURCE_KEY_COLLISION including authored/derived collisions; never add a counter or use titles",
+    "graphBoundary": "one graph per source registry; cross-graph records fail SOURCE_GRAPH_MISMATCH"
+  },
+  "contributors": {
+    "nativeRelation": "direct children with Source.Contributor tag, ordered by native host child order",
+    "roles": [
+      "author",
+      "editor"
+    ],
+    "names": "family with optional given OR literal organization, never both",
+    "missing": "SOURCE_ANONYMOUS warning; title-based anonymous formatting, never invent a person",
+    "unknownChildren": "ordinary note children are not contributors; fields without the Contributor tag do not create contributors"
+  },
+  "dates": {
+    "issued": "year, optional month, optional day; month requires year, day requires month; calendar validation; preserve precision",
+    "accessed": "optional native Date/journal reference decoded by journal-day, never by display title",
+    "missing": "do not substitute generation date"
+  },
+  "requiredByType": {
+    "article": [
+      "title",
+      "issued.year",
+      "container"
+    ],
+    "book": [
+      "title",
+      "issued.year",
+      "publisher"
+    ],
+    "chapter": [
+      "title",
+      "issued.year",
+      "container"
+    ],
+    "proceedings": [
+      "title",
+      "issued.year",
+      "container"
+    ],
+    "webpage": [
+      "title",
+      "url"
+    ],
+    "misc": [
+      "title"
+    ]
+  },
+  "unknownType": "SOURCE_TYPE_UNKNOWN",
+  "unknownFields": "SOURCE_FIELD_UNKNOWN at the canonical oracle; unrelated native properties are ignored by the declared-field adapter",
+  "diagnostics": [
+    "SOURCE_IDENTITY",
+    "SOURCE_GRAPH_MISMATCH",
+    "SOURCE_KEY_INVALID",
+    "SOURCE_KEY_COLLISION",
+    "SOURCE_TYPE_UNKNOWN",
+    "SOURCE_METADATA_REQUIRED",
+    "SOURCE_DATE_INVALID",
+    "SOURCE_CONTRIBUTOR_INVALID",
+    "SOURCE_DOI_INVALID",
+    "SOURCE_URL_INVALID",
+    "SOURCE_ANONYMOUS"
+  ],
+  "relations": {
+    "citation": "native UUID node reference to Source; repeated references preserve one source identity/marker",
+    "ordinaryWebLink": "not a source record",
+    "publicationAuthor": "separate metadata.author",
+    "quoteAttribution": "separate quote.attribution",
+    "sourceContributors": "ordered source children only"
+  },
+  "styles": {
+    "requiredFields": "requiredByType applies to every supported style; style-specific missing optional fields remain absent",
+    "supportedCandidates": [
+      "ieee",
+      "apa",
+      "mla",
+      "harvard",
+      "chicago-author-date"
+    ],
+    "qualification": "formatting, marker stability and cumulative lists remain M0-05/M9 proofs"
+  },
+  "vectors": [
+    {
+      "name": "partial date retained",
+      "input": {
+        "graphUuid": "00000000-0000-0000-0000-000000000001",
+        "uuid": "00000000-0000-0000-0000-000000000002",
+        "title": "Book",
+        "type": "book",
+        "publisher": "Press",
+        "issued": {
+          "year": 2024,
+          "month": 3
+        }
+      },
+      "expectedIssued": {
+        "year": 2024,
+        "month": 3
+      }
+    },
+    {
+      "name": "missing required metadata",
+      "input": {
+        "graphUuid": "00000000-0000-0000-0000-000000000001",
+        "uuid": "00000000-0000-0000-0000-000000000002",
+        "title": "Article",
+        "type": "article"
+      },
+      "error": "SOURCE_METADATA_REQUIRED"
+    },
+    {
+      "name": "invalid calendar date",
+      "input": {
+        "graphUuid": "00000000-0000-0000-0000-000000000001",
+        "uuid": "00000000-0000-0000-0000-000000000002",
+        "title": "Web",
+        "type": "webpage",
+        "url": "https://example.org",
+        "issued": {
+          "year": 2025,
+          "month": 2,
+          "day": 29
+        }
+      },
+      "error": "SOURCE_DATE_INVALID"
+    },
+    {
+      "name": "day without month",
+      "input": {
+        "graphUuid": "00000000-0000-0000-0000-000000000001",
+        "uuid": "00000000-0000-0000-0000-000000000002",
+        "title": "Misc",
+        "type": "misc",
+        "issued": {
+          "year": 2024,
+          "day": 2
+        }
+      },
+      "error": "SOURCE_DATE_INVALID"
+    },
+    {
+      "name": "given alone is not organization",
+      "input": {
+        "graphUuid": "00000000-0000-0000-0000-000000000001",
+        "uuid": "00000000-0000-0000-0000-000000000002",
+        "title": "Misc",
+        "type": "misc",
+        "contributors": [
+          {
+            "uuid": "00000000-0000-0000-0000-000000000003",
+            "role": "author",
+            "given": "Unknown"
+          }
+        ]
+      },
+      "error": "SOURCE_CONTRIBUTOR_INVALID"
+    },
+    {
+      "name": "web link needs explicit source metadata",
+      "input": {
+        "graphUuid": "00000000-0000-0000-0000-000000000001",
+        "uuid": "00000000-0000-0000-0000-000000000002",
+        "title": "Web",
+        "type": "webpage"
+      },
+      "error": "SOURCE_METADATA_REQUIRED"
+    }
+  ]
+}

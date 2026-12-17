@@ -1,0 +1,1152 @@
+/** topic-outline-table
+ *
+ * Usage:
+ * <table class="topic-outline-table is-column-table">
+ * <table class="topic-outline-table is-row-table">
+ */
+
+table.pub-table.topic-outline-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 1.6rem auto);
+
+    color: #2a3a49;
+
+    --topic-column-gap: 1.2rem;
+    --row-column-gap: 1rem;
+    --row-gap: 0.45rem;
+    --row-label-width: 38%;
+
+    --topic-border: rgb(42 58 73 / 0.16);
+    --topic-muted-bg: rgb(42 58 73 / 0.035);
+
+    --topic-th-padding: 0.75rem 0.9rem;
+    --topic-td-padding: 0.75rem 0.95rem;
+}
+
+table.pub-table.topic-outline-table th,
+table.pub-table.topic-outline-table td {
+    border: none;
+    text-align: left;
+    vertical-align: top;
+    background: transparent;
+    color: #2a3a49;
+}
+
+table.pub-table.topic-outline-table th {
+    padding: var(--topic-th-padding);
+
+    font-size: 0.92em;
+    font-weight: 780;
+    line-height: 1.25;
+
+    border-bottom: 3px solid var(--brand-red);
+}
+
+table.pub-table.topic-outline-table td {
+    padding: var(--topic-td-padding);
+
+    background: var(--topic-muted-bg);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px var(--topic-border);
+}
+
+table.pub-table.topic-outline-table.is-row-table th {
+    width: var(--row-label-width);
+    border-bottom: none;
+    border-left: 4px solid var(--brand-red);
+    border-radius: 8px 0 0 8px;
+    background: transparent;
+}
+
+table.pub-table.topic-outline-table.compact {
+    --topic-th-padding: 0.55rem 0.75rem;
+    --topic-td-padding: 0.6rem 0.8rem;
+    --row-gap: 0.3rem;
+}
+
+/** topic-tag-table
+ * good when the left side is a compact label/category
+ * Usage:
+ * <table class="topic-tag-table is-row-table">
+ */
+
+table.pub-table.topic-tag-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 1.4rem auto);
+
+    --topic-column-gap: 1rem;
+    --row-column-gap: 1rem;
+    --row-gap: 0.45rem;
+    --row-label-width: 34%;
+
+    --topic-tag-bg: rgb(220 20 60 / 0.08);
+    --topic-content-bg: rgb(42 58 73 / 0.035);
+    --topic-border: rgb(42 58 73 / 0.1);
+
+    --topic-th-padding: 0.55rem 0.8rem;
+    --topic-td-padding: 0.7rem 0.95rem;
+}
+
+table.pub-table.topic-tag-table th,
+table.pub-table.topic-tag-table td {
+    border: none;
+    text-align: left;
+    vertical-align: top;
+    color: #2a3a49;
+}
+
+table.pub-table.topic-tag-table th {
+    width: var(--row-label-width);
+    padding: var(--topic-th-padding);
+
+    color: var(--brand-red);
+    background: var(--topic-tag-bg);
+
+    font-size: 0.88em;
+    font-weight: 800;
+    line-height: 1.25;
+
+    border-radius: 999px;
+}
+
+table.pub-table.topic-tag-table td {
+    padding: var(--topic-td-padding);
+
+    background: var(--topic-content-bg);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px var(--topic-border);
+}
+
+table.pub-table.topic-tag-table.compact {
+    --topic-th-padding: 0.45rem 0.7rem;
+    --topic-td-padding: 0.55rem 0.8rem;
+    --row-gap: 0.3rem;
+}
+
+/** topic-step-table
+ *
+ * good when the rows are numbered criteria
+ */
+
+table.pub-table.topic-step-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 1.5rem auto);
+
+    counter-reset: topic-step;
+
+    --topic-column-gap: 1rem;
+    --row-column-gap: 1rem;
+    --row-gap: 0.5rem;
+    --row-label-width: 40%;
+
+    --topic-step-bg: rgb(42 58 73 / 0.04);
+    --topic-step-border: rgb(42 58 73 / 0.1);
+    --topic-step-radius: 12px;
+
+    --topic-th-padding: 0.75rem 0.9rem;
+    --topic-td-padding: 0.75rem 1rem;
+}
+
+table.pub-table.topic-step-table tr {
+    counter-increment: topic-step;
+}
+
+table.pub-table.topic-step-table th,
+table.pub-table.topic-step-table td {
+    border: none;
+    text-align: left;
+    vertical-align: top;
+
+    color: #2a3a49;
+    background: var(--topic-step-bg);
+    border-radius: var(--topic-step-radius);
+    box-shadow: inset 0 0 0 1px var(--topic-step-border);
+}
+
+table.pub-table.topic-step-table th {
+    padding: var(--topic-th-padding);
+
+    font-size: 0.92em;
+    font-weight: 780;
+    line-height: 1.25;
+}
+
+table.pub-table.topic-step-table th::before {
+    content: counter(topic-step);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 1.7rem;
+    height: 1.7rem;
+    margin-right: 0.55rem;
+
+    color: white;
+    background: var(--brand-red);
+    border-radius: 999px;
+
+    font-size: 0.78em;
+    font-weight: 800;
+}
+
+table.pub-table.topic-step-table td {
+    padding: var(--topic-td-padding);
+    background: white;
+}
+
+table.pub-table.topic-step-table.is-row-table th {
+    width: var(--row-label-width);
+}
+
+table.pub-table.topic-step-table.compact {
+    --topic-th-padding: 0.6rem 0.8rem;
+    --topic-td-padding: 0.6rem 0.85rem;
+    --row-gap: 0.35rem;
+}
+
+/***** table bullets: default for all reveal tables except .default-bullets *****/
+
+table.pub-table:not(.default-bullets) ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+}
+
+table.pub-table:not(.default-bullets) ul li {
+    position: relative;
+    padding-left: 1.1em;
+    margin: 0.35em 0;
+    line-height: 1.35;
+}
+
+table.pub-table:not(.default-bullets) ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+
+    width: 0.38em;
+    height: 0.38em;
+
+    background: var(--brand-red);
+    border-radius: 50%;
+}
+
+table.pub-table:not(.default-bullets) ul ul {
+    margin-top: 0.25em;
+}
+
+table.pub-table:not(.default-bullets) ul ul > li::before {
+    content: "";
+    top: 0.65em;
+
+    width: 0.55em;
+    height: 0.12em;
+
+    background: var(--brand-red);
+    border-radius: 999px;
+}
+
+/** topic-band-table
+ * This creates stronger horizontal grouping. It works especially well in row mode.
+ * stronger row grouping, good for dense row tables
+ * Usage:
+ * <table class="topic-band-table is-column-table">
+ * <table class="topic-band-table is-row-table">
+ */
+
+table.pub-table.topic-band-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 1.5rem auto);
+
+    color: #2a3a49;
+
+    --topic-column-gap: 0.9rem;
+    --row-column-gap: 0;
+    --row-gap: 0.45rem;
+    --row-label-width: 38%;
+
+    --topic-band-bg: rgb(42 58 73 / 0.04);
+    --topic-band-bg-strong: rgb(42 58 73 / 0.065);
+    --topic-band-border: rgb(42 58 73 / 0.1);
+    --topic-band-radius: 12px;
+
+    --topic-th-padding: 0.8rem 1rem;
+    --topic-td-padding: 0.8rem 1rem;
+}
+
+table.pub-table.topic-band-table th,
+table.pub-table.topic-band-table td {
+    border: none;
+    text-align: left;
+    vertical-align: top;
+
+    color: #2a3a49;
+    background: var(--topic-band-bg);
+    box-shadow: inset 0 0 0 1px var(--topic-band-border);
+}
+
+table.pub-table.topic-band-table th {
+    padding: var(--topic-th-padding);
+
+    font-size: 0.92em;
+    font-weight: 780;
+    line-height: 1.25;
+
+    color: #2a3a49;
+    background: var(--topic-band-bg-strong);
+}
+
+table.pub-table.topic-band-table td {
+    padding: var(--topic-td-padding);
+}
+
+table.pub-table.topic-band-table.is-column-table th,
+table.pub-table.topic-band-table.is-col-table th {
+    border-top: 4px solid var(--brand-red);
+    border-radius: var(--topic-band-radius) var(--topic-band-radius) 0 0;
+}
+
+table.pub-table.topic-band-table.is-column-table td,
+table.pub-table.topic-band-table.is-col-table td {
+    border-radius: 0 0 var(--topic-band-radius) var(--topic-band-radius);
+}
+
+table.pub-table.topic-band-table.is-row-table th {
+    width: var(--row-label-width);
+
+    border-left: 4px solid var(--brand-red);
+    border-radius: var(--topic-band-radius) 0 0 var(--topic-band-radius);
+}
+
+table.pub-table.topic-band-table.is-row-table td {
+    border-radius: 0 var(--topic-band-radius) var(--topic-band-radius) 0;
+}
+
+table.pub-table.topic-band-table.compact {
+    --topic-th-padding: 0.6rem 0.85rem;
+    --topic-td-padding: 0.6rem 0.85rem;
+    --row-gap: 0.3rem;
+}
+
+/* Images before the title sit outside the highlighted band. This applies
+   both to a leading image column and to an image row above column titles.
+   Empty image cells likewise have no decoration or reserved padding. */
+table.pub-table.topic-band-table.has-table-images.images-before-title > tbody > tr > .table-image-cell,
+table.pub-table.topic-band-table.has-table-images.images-before-title > thead > .table-image-row > td {
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/** topic-panel-table
+ *
+ * Usage:
+ * <table class="topic-panel-table is-column-table">
+ * <table class="topic-panel-table is-col-table">
+ * <table class="topic-panel-table is-row-table">
+ */
+
+/* Base */
+
+table.pub-table.topic-panel-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 2rem auto);
+
+    color: #2a3a49;
+
+    --topic-column-gap: 0.9rem;
+
+    --topic-th-padding: 0.7rem 0.9rem 0.3rem;
+    --topic-th-font-size: 0.95em;
+    --topic-th-weight: 750;
+
+    --topic-td-padding: 0.9rem 1rem;
+    --topic-td-background: rgb(42 58 73 / 0.045);
+    --topic-td-radius: 12px;
+    --topic-td-shadow: inset 0 0 0 1px rgb(42 58 73 / 0.08);
+}
+
+table.pub-table.topic-panel-table th,
+table.pub-table.topic-panel-table td {
+    border: none;
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Header */
+
+table.pub-table.topic-panel-table th {
+    padding: var(--topic-th-padding);
+
+    font-weight: var(--topic-th-weight);
+    font-size: var(--topic-th-font-size);
+    line-height: 1.25;
+    color: #2a3a49;
+
+    background: transparent;
+}
+
+table.pub-table.topic-panel-table th::after {
+    content: "";
+    display: block;
+
+    width: 2.5rem;
+    height: 3px;
+    margin-top: 0.35rem;
+
+    background: var(--brand-red);
+    border-radius: 999px;
+}
+
+/* Body */
+
+table.pub-table.topic-panel-table td {
+    padding: var(--topic-td-padding);
+
+    background: var(--topic-td-background);
+    border-radius: var(--topic-td-radius);
+
+    box-shadow: var(--topic-td-shadow);
+}
+
+/* Row-specific interpretation */
+
+table.pub-table.topic-panel-table.is-row-table {
+    --row-label-width: 40%;
+    --row-gap: 0.55rem;
+    --row-table-margin: 1.2rem auto;
+
+    --topic-th-padding: 0.75rem 1.2rem 0.75rem 0;
+    --topic-th-font-size: 0.92em;
+
+    --topic-td-padding: 0.75rem 1rem;
+}
+
+table.pub-table.topic-panel-table.is-row-table th::after {
+    width: 2.4rem;
+    margin-top: 0.45rem;
+}
+
+/* Compact variant */
+
+table.pub-table.topic-panel-table.compact {
+    --topic-table-margin: 1rem auto;
+
+    --topic-th-padding: 0.45rem 0.9rem 0.2rem;
+    --topic-td-padding: 0.65rem 0.85rem;
+}
+
+table.pub-table.topic-panel-table.is-row-table.compact {
+    --row-gap: 0.35rem;
+
+    --topic-th-padding: 0.55rem 1.2rem 0.55rem 0;
+    --topic-td-padding: 0.6rem 0.85rem;
+}
+
+/** topic-lane-table
+ *
+ * Usage:
+ * <table class="topic-lane-table is-column-table">
+ * <table class="topic-lane-table is-col-table">
+ * <table class="topic-lane-table is-row-table">
+ * <table class="topic-lane-table is-column-table equal-columns">
+ */
+
+/* Base */
+
+table.pub-table.topic-lane-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 2rem auto);
+
+    color: #2a3a49;
+
+    --topic-column-gap: 1.2rem;
+
+    --topic-th-padding: 0 0 0.6rem;
+    --topic-th-font-size: 1.5em;
+    --topic-th-weight: 800;
+
+    --topic-td-padding: 0.85rem 1rem;
+
+    --topic-lane-background: linear-gradient(
+        180deg,
+        rgb(42 58 73 / 0.055),
+        rgb(42 58 73 / 0.025)
+    );
+
+    --topic-lane-radius: 10px;
+    --topic-lane-border-width: 4px;
+}
+
+table.pub-table.topic-lane-table th,
+table.pub-table.topic-lane-table td {
+    border: none;
+    background: transparent;
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Header */
+
+table.pub-table.topic-lane-table th {
+    padding: var(--topic-th-padding);
+
+    font-size: var(--topic-th-font-size);
+    font-weight: var(--topic-th-weight);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    color: var(--brand-red);
+}
+
+/* Body */
+
+table.pub-table.topic-lane-table td {
+    padding: var(--topic-td-padding);
+
+    background: var(--topic-lane-background);
+    border-left: var(--topic-lane-border-width) solid var(--brand-red);
+    border-radius: var(--topic-lane-radius);
+}
+
+/** topic-card-table
+ *
+ * Usage:
+ * <table class="topic-card-table is-column-table">
+ * <table class="topic-card-table is-col-table">
+ * <table class="topic-card-table is-row-table">
+ * <table class="topic-card-table is-column-table equal-columns">
+ */
+
+/* Base */
+
+table.pub-table.topic-card-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 2rem auto);
+
+    color: #2a3a49;
+
+    --topic-column-gap: 1rem;
+
+    --topic-card-radius: 14px;
+    --topic-card-bg: rgb(42 58 73 / 0.045);
+    --topic-card-bg-strong: rgb(42 58 73 / 0.065);
+    --topic-card-border: rgb(42 58 73 / 0.1);
+    --topic-card-shadow: 0 5px 14px rgb(0 0 0 / 0.07);
+
+    --topic-th-padding: 0.85rem 1rem;
+    --topic-th-font-size: 0.9em;
+    --topic-th-weight: 780;
+
+    --topic-td-padding: 0.85rem 1rem;
+}
+
+table.pub-table.topic-card-table th,
+table.pub-table.topic-card-table td {
+    border: none;
+    text-align: left;
+    vertical-align: top;
+
+    color: #2a3a49;
+    background: var(--topic-card-bg);
+
+    border-radius: var(--topic-card-radius);
+    box-shadow:
+        inset 0 0 0 1px var(--topic-card-border),
+        var(--topic-card-shadow);
+}
+
+/* Header / label cells */
+
+table.pub-table.topic-card-table th {
+    padding: var(--topic-th-padding);
+
+    font-size: var(--topic-th-font-size);
+    font-weight: var(--topic-th-weight);
+    line-height: 1.25;
+
+    color: #2a3a49;
+    background: var(--topic-card-bg-strong);
+
+    border-top: 4px solid var(--brand-red);
+}
+
+/* Body cells */
+
+table.pub-table.topic-card-table td {
+    padding: var(--topic-td-padding);
+
+    color: #2a3a49;
+    background: var(--topic-card-bg);
+}
+
+/* Column mode */
+
+table.pub-table.topic-card-table.is-column-table,
+table.pub-table.topic-card-table.is-col-table {
+    --topic-column-gap: 1rem;
+
+    border-spacing: var(--topic-column-gap) 0.45rem;
+}
+
+/* Row mode */
+
+table.pub-table.topic-card-table.is-row-table {
+    --row-label-width: 36%;
+    --row-gap: 0.55rem;
+    --row-column-gap: 0.7rem;
+    --row-table-margin: 1.2rem auto;
+
+    border-spacing: var(--row-column-gap) var(--row-gap);
+}
+
+table.pub-table.topic-card-table.is-row-table th {
+    width: var(--row-label-width);
+
+    border-top: none;
+    border-left: 4px solid var(--brand-red);
+}
+
+/* Compact variant */
+
+table.pub-table.topic-card-table.compact {
+    --topic-table-margin: 1rem auto;
+
+    --topic-th-padding: 0.65rem 0.85rem;
+    --topic-td-padding: 0.65rem 0.85rem;
+}
+
+table.pub-table.topic-card-table.is-row-table.compact {
+    --row-gap: 0.4rem;
+    --row-column-gap: 0.6rem;
+}
+
+/** topic-showcase-table
+ *
+ * Usage:
+ * <table class="topic-showcase-table is-column-table">
+ * <table class="topic-showcase-table is-col-table">
+ * <table class="topic-showcase-table is-row-table">
+ * <table class="topic-showcase-table is-column-table equal-columns">
+ */
+
+/* Base */
+
+table.pub-table.topic-showcase-table {
+    width: var(--table-width, 100%);
+    border: none;
+    margin: var(--topic-table-margin, 2.2rem auto);
+
+    color: #2a3a49;
+
+    --topic-column-gap: 1rem;
+
+    --topic-th-padding: 0.85rem 1rem;
+    --topic-th-font-size: 1em;
+    --topic-th-weight: 750;
+
+    --topic-td-padding: 1rem 1.1rem;
+
+    --topic-showcase-radius: 14px;
+    --topic-showcase-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
+    /* Image variants cast one shadow from the whole card silhouette.
+       Set to none to disable, or customize the drop-shadow here. */
+    --topic-showcase-card-filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.12));
+}
+
+table.pub-table.topic-showcase-table th,
+table.pub-table.topic-showcase-table td {
+    border: none;
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Header */
+
+table.pub-table.topic-showcase-table th {
+    padding: var(--topic-th-padding);
+
+    color: white;
+    background: var(--brand-red);
+
+    font-size: var(--topic-th-font-size);
+    font-weight: var(--topic-th-weight);
+    line-height: 1.25;
+
+    border-radius: var(--topic-showcase-radius) var(--topic-showcase-radius) 0 0;
+}
+
+/* Body */
+
+table.pub-table.topic-showcase-table td {
+    padding: var(--topic-td-padding);
+
+    color: #2a3a49;
+    background: white;
+
+    border-radius: 0 0 var(--topic-showcase-radius) var(--topic-showcase-radius);
+    box-shadow: var(--topic-showcase-shadow);
+}
+
+/* Opt-in image rows form one continuous card per column. The image row
+   can be above the header, below it, or at the end of the body.
+   A table-level drop-shadow follows the opaque header/body silhouettes,
+   including each column separately across the transparent column gaps.
+   Unlike per-cell box-shadows, it produces no internal shadow seams. */
+
+table.pub-table.topic-showcase-table.has-table-images {
+    background: transparent;
+    filter: var(--topic-showcase-card-filter);
+}
+
+table.pub-table.topic-showcase-table.has-table-images th,
+table.pub-table.topic-showcase-table.has-table-images td {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Only the actual final body row closes the card (including images-bottom).
+   In images-after-title, the image row is normally an intermediate row. */
+table.pub-table.topic-showcase-table.has-table-images > tbody > tr:last-child > td {
+    border-radius: 0 0 var(--topic-showcase-radius) var(--topic-showcase-radius);
+}
+
+table.pub-table.topic-showcase-table.has-table-images:not(.images-before-title) > thead > tr:first-child > th {
+    border-radius: var(--topic-showcase-radius) var(--topic-showcase-radius) 0 0;
+}
+
+table.pub-table.topic-showcase-table.has-table-images.images-before-title > thead > .table-image-row > td {
+    border-radius: var(--topic-showcase-radius) var(--topic-showcase-radius) 0 0;
+}
+
+/* Row-based interpretation */
+
+table.pub-table.topic-showcase-table.is-row-table {
+    --row-label-width: 34%;
+    --row-gap: 0.65rem;
+    --row-table-margin: 1.2rem auto;
+
+    --topic-th-padding: 0.85rem 1rem;
+    --topic-th-font-size: 0.92em;
+
+    --topic-td-padding: 0.85rem 1.1rem;
+}
+
+table.pub-table.topic-showcase-table.is-row-table th {
+    width: var(--row-label-width);
+
+    border-radius: var(--topic-showcase-radius) 0 0 var(--topic-showcase-radius);
+}
+
+table.pub-table.topic-showcase-table.is-row-table td {
+    border-radius: 0 var(--topic-showcase-radius) var(--topic-showcase-radius) 0;
+    box-shadow: var(--topic-showcase-shadow);
+}
+
+/* Compact variant */
+
+table.pub-table.topic-showcase-table.compact {
+    --topic-table-margin: 1.2rem auto;
+
+    --topic-th-padding: 0.65rem 0.9rem;
+    --topic-td-padding: 0.75rem 0.95rem;
+}
+
+table.pub-table.topic-showcase-table.is-row-table.compact {
+    --row-gap: 0.4rem;
+
+    --topic-th-padding: 0.65rem 0.85rem;
+    --topic-td-padding: 0.65rem 0.9rem;
+}
+
+/* Softer row variant */
+
+table.pub-table.topic-showcase-table.is-row-table.soft-labels th {
+    color: var(--brand-red);
+    background: rgb(42 58 73 / 0.055);
+    border-left: 4px solid var(--brand-red);
+}
+
+table.pub-table.topic-showcase-table.is-row-table.soft-labels td {
+    box-shadow:
+        inset 0 0 0 1px rgb(42 58 73 / 0.08),
+        var(--topic-showcase-shadow);
+}
+
+/* Image columns form one continuous card per row, in any image position.
+   Keep only the vertical gap; the existing table filter shadows each row's
+   silhouette without internal cell shadows (including soft-labels). */
+table.pub-table.topic-showcase-table.is-row-table.has-table-images.has-table-image-column {
+    border-spacing: 0 var(--row-gap, 0.65rem);
+}
+
+/* Also overrides the column-image final-body-row rounding. Leave the soft
+   label's red border on th, even when an image cell comes before it. */
+table.pub-table.topic-showcase-table.is-row-table.has-table-images.has-table-image-column > tbody > tr > :is(th, td) {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+table.pub-table.topic-showcase-table.is-row-table.has-table-images.has-table-image-column > tbody > tr > :is(th, td):first-child {
+    border-top-left-radius: var(--topic-showcase-radius);
+    border-bottom-left-radius: var(--topic-showcase-radius);
+}
+
+table.pub-table.topic-showcase-table.is-row-table.has-table-images.has-table-image-column > tbody > tr > :is(th, td):last-child {
+    border-top-right-radius: var(--topic-showcase-radius);
+    border-bottom-right-radius: var(--topic-showcase-radius);
+}
+
+
+
+/**
+ table classes
+
+ required mode: is-column-table/is-col-table or is-row-table
+
+ additonal modifiers:
+  - reset to default bullets:  .default-bullets
+
+  is-full-width ,  is-readable-width,  is-medium-width,  is-narrow-width , is-fit-width
+**/
+
+/***** column-table mode *****/
+
+table.pub-table.is-column-table,
+table.pub-table.is-col-table {
+    border-collapse: separate;
+    border-spacing: var(--column-gap, var(--topic-column-gap, 0.9rem)) 0;
+}
+
+/***** opt-in aligned image rows (column-first outline tables) *****/
+
+table.pub-table.has-table-images .table-image-slot {
+    height: var(--table-image-height, 8rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+/* Images may arrive inside paragraphs, links, fragments or figure wrappers.
+   Bound those wrappers too, without replacing inline p.width / p.height. */
+table.pub-table.has-table-images .table-image-slot :where(div, p, figure, a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    max-width: 100%;
+    max-height: var(--table-image-height, 8rem);
+    margin: 0;
+    gap: 0.5rem;
+}
+
+table.pub-table.has-table-images .table-image-slot img {
+    display: block;
+    flex-shrink: 1;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: var(--table-image-height, 8rem);
+    margin: 0;
+    object-fit: contain;
+}
+
+/***** row-table mode *****/
+
+table.pub-table.is-row-table {
+    border-collapse: separate;
+    border-spacing: var(--row-column-gap, 0) var(--row-gap, 0.55rem);
+    margin: var(--row-table-margin, 1.2rem auto);
+}
+
+table.pub-table.is-row-table th {
+    width: var(--row-label-width, 38%);
+    vertical-align: top;
+}
+
+table.pub-table.is-row-table td {
+    vertical-align: top;
+}
+
+table.pub-table.is-row-table th,
+table.pub-table.is-row-table td {
+    text-align: left;
+}
+
+/***** opt-in image columns (row-first outline tables) *****/
+
+table.pub-table.is-row-table.has-table-image-column {
+    table-layout: auto;
+    width: var(--table-width, 100%);
+}
+
+/* Colgroup order follows the selected image position. Keep columns transparent
+   so they do not fill the gaps between separate row cards. */
+table.pub-table.is-row-table.has-table-image-column > colgroup > col {
+    background: transparent;
+}
+
+/* A zero preferred column width asks automatic table layout to shrink this
+   column to its content, not to reserve an arbitrary default width. The slot
+   below supplies the image's intrinsic width (or an explicit CSS override). */
+table.pub-table.is-row-table.has-table-image-column > colgroup > .table-image-column {
+    width: 0;
+}
+
+table.pub-table.is-row-table.has-table-image-column > colgroup > .table-label-column {
+    width: var(--row-label-width, 38%);
+}
+
+/* Let the colgroup own label sizing. Long text must wrap without forcing
+   extra space in the image column. */
+table.pub-table.is-row-table.has-table-image-column > tbody > tr > th,
+table.pub-table.is-row-table.has-table-image-column > tbody > tr > td {
+    width: auto;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+table.pub-table.is-row-table.has-table-image-column > tbody > tr > .table-image-cell {
+    vertical-align: middle;
+}
+
+/* Row tables align images through a shared column, not a fixed-height row.
+   Small images and empty slots must not impose the column-table slot height.
+   --table-image-height remains an upper bound for large images.
+   Width also follows the images; --table-image-width optionally sizes the
+   image area explicitly, excluding the enclosing cell's padding. */
+table.pub-table.is-row-table.has-table-image-column .table-image-slot {
+    width: var(--table-image-width, max-content);
+    margin-inline: auto;
+    height: auto;
+    max-height: var(--table-image-height, 8rem);
+    max-width: 100%;
+}
+
+/* Reveal's automatic stretch dimensions are not a user sizing request.
+   Let unsized images keep their aspect ratio in the content-sized column. */
+table.pub-table.is-row-table.has-table-image-column .table-image-slot img.r-stretch {
+    width: auto !important;
+    height: auto !important;
+}
+
+/***** equal column utilities *****/
+
+table.pub-table.equal-columns {
+    table-layout: fixed;
+    --column-gap: 2rem;
+}
+
+table.pub-table.equal-columns th,
+table.pub-table.equal-columns td {
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/* fallback if equal-columns is used without is-column-table / is-col-table */
+table.pub-table.equal-columns:not(.is-row-table) {
+    border-collapse: separate;
+    border-spacing: var(--column-gap, 2rem) 0;
+}
+
+/***** larger column gap *****/
+
+slide-deck .reveal .larger-gap table.equal-columns,
+table.pub-table.equal-columns.larger-gap {
+    --column-gap: 4rem;
+}
+
+/** table width utilities **/
+/***** table width utilities *****/
+
+table.pub-table.is-full-width {
+    --table-width: 100%;
+}
+
+table.pub-table.is-readable-width {
+    --table-width: min(100%, 82rem);
+    margin-inline: auto;
+}
+
+table.pub-table.is-medium-width {
+    --table-width: min(100%, 60rem);
+    margin-inline: auto;
+}
+
+table.pub-table.is-narrow-width {
+    --table-width: min(100%, 48rem);
+    margin-inline: auto;
+}
+
+table.pub-table.is-fit-width {
+    --table-width: auto;
+    margin-inline: auto;
+}
+
+/***** row utilities *****/
+
+/* larger vertical gap between rows */
+slide-deck .reveal .larger-row-gap table.is-row-table,
+table.pub-table.is-row-table.larger-row-gap {
+    --row-gap: 0.9rem;
+}
+
+/* smaller vertical gap between rows */
+slide-deck .reveal .compact-row-gap table.is-row-table,
+table.pub-table.is-row-table.compact-row-gap {
+    --row-gap: 0.35rem;
+}
+
+/* wider label column in row mode */
+table.pub-table.is-row-table.wide-row-labels {
+    --row-label-width: 44%;
+}
+
+/* narrower label column in row mode */
+table.pub-table.is-row-table.narrow-row-labels {
+    --row-label-width: 30%;
+}
+
+/***** bullets old *****/
+/*
+table.pub-table.topic-card-table ul,
+table.pub-table.topic-card-table ul,
+table.pub-table.topic-panel-table ul,
+table.pub-table.topic-lane-table ul,
+table.pub-table.topic-showcase-table ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+}
+
+table.pub-table.topic-band-table li,
+table.pub-table.topic-card-table li,
+table.pub-table.topic-panel-table li,
+table.pub-table.topic-lane-table li,
+table.pub-table.topic-showcase-table li {
+    position: relative;
+    padding-left: 1.1em;
+    margin: 0.4em 0;
+    line-height: 1.35;
+}
+
+table.pub-table.topic-band-table ul > li::before,
+table.pub-table.topic-card-table ul > li::before,
+table.pub-table.topic-panel-table ul > li::before,
+table.pub-table.topic-lane-table ul > li::before,
+table.pub-table.topic-showcase-table ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+
+    width: 0.38em;
+    height: 0.38em;
+
+    background: var(--brand-red);
+    border-radius: 50%;
+}
+
+table.pub-table.topic-band-table ul ul > li::before,
+table.pub-table.topic-card-table ul ul > li::before,
+table.pub-table.topic-panel-table ul ul > li::before,
+table.pub-table.topic-lane-table ul ul > li::before,
+table.pub-table.topic-showcase-table ul ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+
+    width: 0.55em;
+    height: 0.12em;
+
+    background: var(--brand-red);
+    border-radius: 999px;
+}
+*/
+/** small dash marker **/
+/**
+
+table.pub-table.topic-card-table ul > li::before,
+table.pub-table.topic-panel-table ul > li::before,
+table.pub-table.topic-lane-table ul > li::before,
+table.pub-table.topic-showcase-table ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+
+    width: 0.55em;
+    height: 0.12em;
+
+    background: var(--brand-red);
+    border-radius: 999px;
+}
+**/
+
+/** checkstyle marker **/
+
+/**
+table.pub-table.topic-card-table li::before,
+table.pub-table.topic-panel-table li::before,
+table.pub-table.topic-lane-table li::before,
+table.pub-table.topic-showcase-table li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    color: var(--brand-red);
+    font-weight: 800;
+    font-size: 0.85em;
+}
+**/
+
+/* Native ownership and boundedness, independent of slide-deck's shadow DOM. */
+.pub-table-block { margin:0; max-width:100%; min-width:0; }
+.pub-table-block>figcaption { font-weight:bold; margin-bottom:.6rem; }
+table.pub-table { --brand-red:var(--pub-accent); border-collapse:separate; max-width:100%; color:inherit; }
+table.pub-table th,table.pub-table td { vertical-align:top; min-width:0; overflow-wrap:anywhere; padding:.5rem; }
+/* Plain tables are one closed grid without gaps. Template layout rules (for example
+   `slide-deck .reveal table.equal-columns:not(.is-row-table)`) set column/row gaps
+   and outrank any reasonable selector here, hence !important on the spacing.
+   Each cell paints only its right and bottom rule and the table paints the top and
+   left edge, so no rule depends on collapsed-border resolution.
+   Content fitting scales the slide body with transform:scale(--pub-content-scale).
+   A 1px rule then shrinks below one device pixel and GPU rasterisation can drop it
+   after a slide transition; the rule width compensates the scale, rounded up to whole
+   pixels (1px unscaled, 2px at a 0.69 scale). */
+table.pub-table[data-view=plain] {
+    --pub-table-rule: max(1px, round(up, calc(1px / var(--pub-content-scale, 1)), 1px)) solid #aeb7c2;
+    border-collapse:separate !important; border-spacing:0 !important;
+    border-top:var(--pub-table-rule); border-left:var(--pub-table-rule);
+}
+table.pub-table[data-view=plain] th,table.pub-table[data-view=plain] td { border:0; border-right:var(--pub-table-rule); border-bottom:var(--pub-table-rule); }
+/* Reveal themes drop the last row's bottom rule (`.reveal table tbody tr:last-child td`);
+   plain tables keep a closed frame, so restore it with higher specificity. */
+table.pub-table[data-view=plain] tbody tr:last-child th,table.pub-table[data-view=plain] tbody tr:last-child td { border-bottom:var(--pub-table-rule); }
+table.pub-table .pub-node { font-size:inherit; }
+table.pub-table .pub-table-fragment+.pub-table-fragment { margin-top:.45rem; }
+table.pub-table .table-image-slot { max-width:100%; max-height:9rem; overflow:auto; display:flex; align-items:center; justify-content:center; }
+table.pub-table .table-image-slot img,table.pub-table .table-image-slot svg { max-width:100%; max-height:8rem; object-fit:contain; }
+table.pub-table .pub-table-images td { background:transparent; }
+table.pub-table.topic-step-table.is-column-table thead tr { counter-reset:pub-column-step; }
+table.pub-table.topic-step-table.is-column-table thead th::before { counter-increment:pub-column-step; content:counter(pub-column-step); }
+/* Native figures own both image and caption. Legacy horizontal flex rules
+   otherwise let captions consume the full width of a narrow image column. */
+table.pub-table.has-table-images .table-image-slot { display:block; height:auto; max-height:none; }
+table.pub-table.has-table-images .table-image-slot :where(.pub-node,.pub-body,.pub-image,.pub-part) { display:block; width:100%; max-height:none; }
+table.pub-table.has-table-images .table-image-slot img { flex:none; }

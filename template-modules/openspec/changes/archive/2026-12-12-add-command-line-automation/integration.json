@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "change": "add-command-line-automation",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "f34db638925afdc7b5608a268585d3609c3a05c2b4fe840e3737493f769dfd70"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "e4f8819a3f15c325ca21d0f80c9db83764da059816ba2a7178d36ecef611b3e0"
+    },
+    {
+      "path": "architectural-decisions/ADR-suite-014.md",
+      "sha256": "2c539cb64ff0767c83fb74c7f850da1f2dc15dec3f6779bb3fb70e7acffa7839"
+    },
+    {
+      "path": "companions/artifact-lifecycle-contract.md",
+      "sha256": "420623df301ce4bbf46789eb38f08e5d418ea505a82656144c08cccfe970909e"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "824afec70ab3b0b77f1b2017b8aff694f55950f03de17f04ac695cc718e430e9"
+    },
+    {
+      "path": "design.md",
+      "sha256": "df760a29b2592ea5a91f2c3c8d7de920073f9b479a09ea6c9b7575fe34595225"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "2e5a02becb0f5639b89935c71c3c21fc09900bbf333eb1e24de6937f660f66b3"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "a3c382227368a9a0f6246d721ef868b11b5be0cbbe90b1309b90591e73bfd111"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "13cd96a99c93263dc36e5f59037cb93a2d8e0b2227144aa590273e4154a37256"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "b1a3d602185c9801b78578b20e807753767ce4dec19fca6098e98cf842b37562"
+    },
+    {
+      "path": "specs/command-line-automation/spec.md",
+      "sha256": "99c2ab355caed5c3a092196de13a1afea9f85f084a946ede0c59d5b38534485e"
+    },
+    {
+      "path": "specs/presentation-selection/spec.md",
+      "sha256": "16b7e76e413aa1ac81c2b8545840367e71ccc222d23ef6a9350c236bc933a0ec"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "1ff4ead36c4841c442ef41a8f3eb9a0930f18d60a46cf4ff748947878505b843"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "62aaa9108ce485510e2e043f615a7a55e855d2ebd15d4a3650c5c0cb73a89b68"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "788dae1316640e920b4e50bc8dcbacf1d29e8043df78c6ae858a4893701910d4"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Three deltas merged by hand on 2026-12-12 (new command-line-automation spec, presentation-selection requirement replaced, suite-foundation requirement appended); see verification.md, Integration record.",
+    "files": [
+      {
+        "source": "specs/command-line-automation/spec.md",
+        "target": "openspec/specs/command-line-automation/spec.md",
+        "sha256": "3b9f0e2f3471dff3923c63e41a9d25260ee2dd279cce0a0b63ddbda299962cb6"
+      },
+      {
+        "source": "specs/presentation-selection/spec.md",
+        "target": "openspec/specs/presentation-selection/spec.md",
+        "sha256": "fdc690f236d44e9cbab639c524405df0d959af9f949ffbaaf0762140837073d9"
+      },
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "00dd00389e9b1b0c9e0d1628e0ccf81eff7558438611796133fe6df0147d1c2a"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Model and glossary entries, ADR-suite-014 (Accepted 2026-12-12), the implementation map and the lifecycle contract clauses published from the change-local drafts on 2026-12-12.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "domain-model-changes.md",
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "37fbb92aa5b4f49c65ae41d90c88550c513eeeb9798bf6676d205b7bb9fef528"
+      },
+      {
+        "action": "publish",
+        "source": "domain-model-changes.md",
+        "target": "openspec/system-architecture/glossary.md",
+        "sha256": "31777dbc98c2f2f521774eb8aefa7c938691831d57e28ea96b638224a7ce0c4b"
+      },
+      {
+        "action": "publish",
+        "source": "architectural-decisions/ADR-suite-014.md",
+        "target": "openspec/specs/suite-foundation/architecture/ADR-suite-014.md",
+        "sha256": "4141cb3c52a8d2e6eacf3eb65ccc58634c241b30748a18f2a1888cd8e79d07df"
+      },
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "653fd1d5a02fc99445454bdb78016f5b966e71f6b4c7a1992fe520639d9aa123"
+      },
+      {
+        "action": "publish",
+        "source": "companions/artifact-lifecycle-contract.md",
+        "target": "apps/lecturer-app/contracts/drafts/artifact-lifecycle-contract.json",
+        "sha256": "49da4318d44c4f391d3dbb46c45c0783dee9d6c6bf177682ab02689063b6401f"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Catalog entry and ADR registration, handbook ADR page, index and navigation, building-blocks link (the rebased remember-list-grouping delta is recorded in verification.md, since the receipt cannot point into changes) and the imported-file record reconciled; validate --all --strict, books, docs-check and npm run check pass.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "a12cf3bba0de3315ebfcce23dbf5bde752252c41e7da21dab3c5341dc4943bec"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-014.md",
+        "sha256": "5d1d164ca9c8fa22df5625bcd62a26a0385b00f303c18af5fd2fd891132da539"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "d5e413ca2104a3528c46f7bcb1bfee7e24642d01edd1e3adb3647d54047d2455"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "a980d1bced40c3a87d401449c641f4a580522f96ec9a404c2a4d22a96ab7b389"
+      },
+      {
+        "path": "openspec/system-architecture/building-blocks.md",
+        "sha256": "0ecd1a43203b98f8ff439a598988a40979102aaf3dcdae14b6ba7d06eeed6ce9"
+      },
+      {
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": "0ffb0e462c6d8f764793c47d28311b71d4dace4cb887ff5928424bfe18b0613b"
+      },
+      {
+        "path": "docs/migration/destination-changes.json",
+        "sha256": "450ec1a3465d61d7a5e2b526d6907bb982f258887f701f07a5791baa92a4b308"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/architecture/ADR-suite-014.md",
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/system-architecture/glossary.md",
+      "openspec/specs/command-line-automation/spec.md",
+      "user-doc/command-line.md"
+    ]
+  }
+}

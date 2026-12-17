@@ -1,0 +1,1370 @@
+{
+  "version": 1,
+  "id": "media-backgrounds-v1",
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 12,
+  "types": [
+    {
+      "key": "slide-background",
+      "uuid": "69b76fe2-4146-5c86-94c4-ce8f2c08e55c",
+      "legacy": false,
+      "abstract": false,
+      "parents": [
+        "block"
+      ],
+      "contexts": [
+        "slide"
+      ],
+      "contextPolicy": "nearest structure ancestor; ordinary content containers are transparent",
+      "nativeObjects": [
+        "page",
+        "block"
+      ],
+      "initialValues": {},
+      "properties": [
+        "block_type",
+        "visibility",
+        "reveal_effect",
+        "reveal_step",
+        "child_reveal",
+        "view",
+        "tone",
+        "presentation_view",
+        "presentation_tone",
+        "document_view",
+        "document_tone",
+        "slide_layout",
+        "placement",
+        "column_tracks",
+        "row_tracks",
+        "layout_common",
+        "document_layout",
+        "layout_gap",
+        "layout_gap_custom",
+        "layout_ratio",
+        "shared_layout_gap",
+        "shared_layout_gap_custom",
+        "shared_layout_ratio",
+        "shared_column_tracks",
+        "shared_row_tracks",
+        "shared_placement",
+        "document_layout_gap",
+        "document_layout_gap_custom",
+        "document_layout_ratio",
+        "document_column_tracks",
+        "document_row_tracks",
+        "document_placement",
+        "layout_position",
+        "halign",
+        "valign",
+        "reveal_custom",
+        "sequence_mode",
+        "advance_mode",
+        "advance_interval",
+        "animation_duration",
+        "media_align",
+        "media_fit",
+        "media_shadow",
+        "media_border",
+        "media_width",
+        "media_height",
+        "presentation_media_width",
+        "presentation_media_height",
+        "document_media_width",
+        "document_media_height",
+        "media_shadow_custom",
+        "media_border_custom",
+        "media_blend",
+        "lightbox",
+        "video_loop",
+        "code_line_numbers",
+        "code_highlights",
+        "code_width",
+        "code_max_height",
+        "code_break_lines",
+        "figure_caption",
+        "figure_label",
+        "figure_reference",
+        "figure_all_columns",
+        "drawio_steps",
+        "drawio_viewport",
+        "drawio_padding",
+        "drawio_max_scale",
+        "drawio_min_scale",
+        "drawio_duration",
+        "drawio_easing",
+        "page_break",
+        "document_columns",
+        "column_break",
+        "all_columns",
+        "presentation_bullets",
+        "document_bullets",
+        "font_scale",
+        "font_size",
+        "margin",
+        "margin_top",
+        "margin_right",
+        "margin_bottom",
+        "margin_left",
+        "padding",
+        "padding_top",
+        "padding_right",
+        "padding_bottom",
+        "padding_left",
+        "block_background",
+        "position",
+        "float_position",
+        "legacy_column_width",
+        "background_fit",
+        "background_position",
+        "background_media_opacity",
+        "background_video_loop",
+        "background_video_autoplay"
+      ]
+    },
+    {
+      "key": "block-background",
+      "uuid": "67dca215-f153-5496-bfc3-ef719047d197",
+      "legacy": false,
+      "abstract": false,
+      "parents": [
+        "block"
+      ],
+      "contexts": [
+        "slide"
+      ],
+      "contextPolicy": "nearest structure ancestor; ordinary content containers are transparent",
+      "nativeObjects": [
+        "page",
+        "block"
+      ],
+      "initialValues": {},
+      "properties": [
+        "block_type",
+        "visibility",
+        "reveal_effect",
+        "reveal_step",
+        "child_reveal",
+        "view",
+        "tone",
+        "presentation_view",
+        "presentation_tone",
+        "document_view",
+        "document_tone",
+        "slide_layout",
+        "placement",
+        "column_tracks",
+        "row_tracks",
+        "layout_common",
+        "document_layout",
+        "layout_gap",
+        "layout_gap_custom",
+        "layout_ratio",
+        "shared_layout_gap",
+        "shared_layout_gap_custom",
+        "shared_layout_ratio",
+        "shared_column_tracks",
+        "shared_row_tracks",
+        "shared_placement",
+        "document_layout_gap",
+        "document_layout_gap_custom",
+        "document_layout_ratio",
+        "document_column_tracks",
+        "document_row_tracks",
+        "document_placement",
+        "layout_position",
+        "halign",
+        "valign",
+        "reveal_custom",
+        "sequence_mode",
+        "advance_mode",
+        "advance_interval",
+        "animation_duration",
+        "media_align",
+        "media_fit",
+        "media_shadow",
+        "media_border",
+        "media_width",
+        "media_height",
+        "presentation_media_width",
+        "presentation_media_height",
+        "document_media_width",
+        "document_media_height",
+        "media_shadow_custom",
+        "media_border_custom",
+        "media_blend",
+        "lightbox",
+        "video_loop",
+        "code_line_numbers",
+        "code_highlights",
+        "code_width",
+        "code_max_height",
+        "code_break_lines",
+        "figure_caption",
+        "figure_label",
+        "figure_reference",
+        "figure_all_columns",
+        "drawio_steps",
+        "drawio_viewport",
+        "drawio_padding",
+        "drawio_max_scale",
+        "drawio_min_scale",
+        "drawio_duration",
+        "drawio_easing",
+        "page_break",
+        "document_columns",
+        "column_break",
+        "all_columns",
+        "presentation_bullets",
+        "document_bullets",
+        "font_scale",
+        "font_size",
+        "margin",
+        "margin_top",
+        "margin_right",
+        "margin_bottom",
+        "margin_left",
+        "padding",
+        "padding_top",
+        "padding_right",
+        "padding_bottom",
+        "padding_left",
+        "block_background",
+        "position",
+        "float_position",
+        "legacy_column_width",
+        "background_fit",
+        "background_position",
+        "background_media_opacity",
+        "background_video_loop",
+        "background_video_autoplay"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "key": "background_fit",
+      "apiKey": "logseq_lecturer_background_fit",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "background.fit",
+      "legacy": [],
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "cover"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "background.fit"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "cover",
+          "uuid": "8221b7f3-1e3c-5097-80df-a506777796c9",
+          "label": "Cover",
+          "help": "Cover — Cover fills the target and may crop; Contain shows the complete image or video; Auto keeps its natural size.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "contain",
+          "uuid": "89c6e661-baad-5485-80ce-fa048b346bf8",
+          "label": "Contain",
+          "help": "Contain — Cover fills the target and may crop; Contain shows the complete image or video; Auto keeps its natural size.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "auto",
+          "uuid": "6adde2ae-b3d6-5b18-a0c2-99c79547e551",
+          "label": "Auto",
+          "help": "Auto — Cover fills the target and may crop; Contain shows the complete image or video; Auto keeps its natural size.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Background",
+        "order": 10,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "help": "Cover fills the target and may crop; Contain shows the complete image or video; Auto keeps its natural size.",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "background_position",
+      "apiKey": "logseq_lecturer_background_position",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "background.position",
+      "legacy": [],
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": "center"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "background.position"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "center",
+          "uuid": "e29547de-7a12-5ff1-9586-d4094343309a",
+          "label": "Center",
+          "help": "Center — Anchor the background image or video inside its slide or parent block.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "top",
+          "uuid": "849bccbd-3f60-55fe-9ec6-8eb4191eb437",
+          "label": "Top",
+          "help": "Top — Anchor the background image or video inside its slide or parent block.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "bottom",
+          "uuid": "ef793702-0a8e-559d-96c9-6b1aff67a17a",
+          "label": "Bottom",
+          "help": "Bottom — Anchor the background image or video inside its slide or parent block.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "left",
+          "uuid": "ad219f50-4ec1-54a9-9fe4-c62bcb4c22dd",
+          "label": "Left",
+          "help": "Left — Anchor the background image or video inside its slide or parent block.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "right",
+          "uuid": "1de5f8d1-c4d0-55c0-86ed-82fbcfe1dc8b",
+          "label": "Right",
+          "help": "Right — Anchor the background image or video inside its slide or parent block.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "top-left",
+          "uuid": "84e14bcb-0940-509e-abcf-dfe0b6ee53e7",
+          "label": "Top-left",
+          "help": "Top-left — Anchor the background image or video inside its slide or parent block.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "top-right",
+          "uuid": "79069451-4b14-5dc6-addf-8b29d5558ac6",
+          "label": "Top-right",
+          "help": "Top-right — Anchor the background image or video inside its slide or parent block.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "bottom-left",
+          "uuid": "8eded475-d821-5390-b4bc-399007365a0a",
+          "label": "Bottom-left",
+          "help": "Bottom-left — Anchor the background image or video inside its slide or parent block.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "bottom-right",
+          "uuid": "19979834-fd1e-5753-9dd2-5607e7d22111",
+          "label": "Bottom-right",
+          "help": "Bottom-right — Anchor the background image or video inside its slide or parent block.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Background",
+        "order": 11,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "help": "Anchor the background image or video inside its slide or parent block.",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "background_media_opacity",
+      "apiKey": "logseq_lecturer_background_media_opacity",
+      "type": "number",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "background.opacity",
+      "legacy": [],
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": 0,
+        "max": 1,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": 1
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "background.opacity"
+        },
+        "units": "number"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Background",
+        "order": 12,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "help": "Background opacity from 0 (transparent) to 1 (opaque). Content stays fully opaque.",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "background_video_loop",
+      "apiKey": "logseq_lecturer_background_video_loop",
+      "type": "checkbox",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "background.loop",
+      "legacy": [],
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [
+          "video"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": true
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "background.loop"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Background",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "video"
+        ],
+        "help": "Background videos are always muted. Unset means enabled; an explicit No disables this option. Playback pauses when the slide or reveal step is hidden.",
+        "glyph": "image"
+      }
+    },
+    {
+      "key": "background_video_autoplay",
+      "apiKey": "logseq_lecturer_background_video_autoplay",
+      "type": "checkbox",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "background.autoplay",
+      "legacy": [],
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [
+          "video"
+        ],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": true
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "background.autoplay"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Background",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "content": [
+          "video"
+        ],
+        "help": "Background videos are always muted. Unset means enabled; an explicit No disables this option. Playback pauses when the slide or reveal step is hidden.",
+        "glyph": "image"
+      }
+    }
+  ],
+  "extendFields": [
+    {
+      "key": "slide_layout",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "placement",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "column_tracks",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "row_tracks",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "visibility",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "reveal_effect",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "reveal_step",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "child_reveal",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "sequence_mode",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "advance_mode",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "advance_interval",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "animation_duration",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_columns",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "page_break",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "view",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "tone",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "presentation_view",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "presentation_tone",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_view",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_tone",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "layout_common",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_layout",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "layout_gap",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "layout_gap_custom",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "layout_ratio",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "shared_layout_gap",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "shared_layout_gap_custom",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "shared_layout_ratio",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "shared_column_tracks",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "shared_row_tracks",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "shared_placement",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_layout_gap",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_layout_gap_custom",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_layout_ratio",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_column_tracks",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_row_tracks",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_placement",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "layout_position",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "halign",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "valign",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "reveal_custom",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "media_align",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "media_fit",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "media_shadow",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "media_border",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "media_width",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "media_height",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "presentation_media_width",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "presentation_media_height",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_media_width",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_media_height",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "media_shadow_custom",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "media_border_custom",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "media_blend",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "lightbox",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "video_loop",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "code_line_numbers",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "code_highlights",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "code_width",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "code_max_height",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "code_break_lines",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "figure_caption",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "figure_label",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "figure_reference",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "figure_all_columns",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "drawio_steps",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "drawio_viewport",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "drawio_padding",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "drawio_max_scale",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "drawio_min_scale",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "drawio_duration",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "drawio_easing",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "column_break",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "all_columns",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "presentation_bullets",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "document_bullets",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "font_scale",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "font_size",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "margin",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "margin_top",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "margin_right",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "margin_bottom",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "margin_left",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "padding",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "padding_top",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "padding_right",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "padding_bottom",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "padding_left",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "block_background",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "position",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "float_position",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "legacy_column_width",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ]
+    },
+    {
+      "key": "block_type",
+      "allowedTypes": [
+        "slide-background",
+        "block-background"
+      ],
+      "choices": [
+        {
+          "key": "slide-background",
+          "uuid": "2e523d63-c67f-5dfc-9a40-82afc33373e2",
+          "label": "Slide background",
+          "help": "Use this block’s single image or video as the nearest enclosing slide’s background. It is removed from the content layout and omitted from document output.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "block-background",
+          "uuid": "81ed08ae-2f33-5509-938e-ad16a962b057",
+          "label": "Block background",
+          "help": "Use this block’s single image or video as its parent content block’s background. It is removed from the content layout and omitted from document output.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ]
+    }
+  ],
+  "producer": {
+    "extensionBuild": "8a98add31cea48db",
+    "extensionBundleSha256": "a5137bea5787ff3f203475e581ce98417f5dddb6c76917a3b86e68c92fc8415c"
+  },
+  "validation": {
+    "python": "tests/native/test_backgrounds.py",
+    "editor": "tests/backgrounds.test.js",
+    "browser": "tests/backgrounds-browser.mjs",
+    "nativeHostAcceptance": "not claimed by this additive revision"
+  }
+}
