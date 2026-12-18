@@ -2,6 +2,22 @@
 
 ## Current conclusion
 
+The standalone host and the revised guide use the existing App Component interface. The landing page groups Layout and Tone with writing and treats interactive development as optional. The guide keeps the exact selection, fallback and navigation steps together, with the custom App and dice reference in separate sections. Existing chapter anchors remain available.
+
+## Component example checks on 2026-12-18
+
+- The checkout started clean at e1b05cc. The follow-up snapshot is evidence/protected-before-component-example.sha256. The earlier snapshot predates independent baseline work.
+- npm run check and npx --no-install openspec validate --all --strict passed. ./scripts/book.sh build and the configured docs-check.py with and without --source-only passed. The book builder warned about the mdbook-mermaid build version. Source checks cover local links, not external availability.
+- npm test passed 636 plugin and 72 Demo graph tests. The Python run passed 1,351 tests and failed one formula image check because the bundled pdftoppm requires GLIBC 2.38. With /usr/bin first for Poppler, the failed test and all 18 tests in tests/native/test_app_components.py passed, including the new guide example. Pytest warned about cleanup of old temporary directories. npm run test:architecture passed the dependency controls and all 91 script tests.
+- A separate isolated export used the two quick-check listings from user-doc/app-components.md with the native App Component fixture. In Chromium, clicking the question revealed 42, a second placement still displayed the question and returning kept the answer. System pdftotext found “6 × 7 = 42” in the compiled handout. This exercised catalog discovery, export and browser interaction. It did not automate manual entry of a custom catalog through desktop Settings.
+- Chromium inspection covered the landing page, the phone header and the actual controls and histogram. A width sweep of all three views between 320 and 1440 pixels found no horizontal overflow. A hover underline could resemble a second active selection, so only the selected view now has an underline.
+- npm run demo:generate checked and generated four Lectures in isolated Logseq. After interrupted runs, one incremental export reused an older PDF snapshot. website:update-demo rejected it as intended. A clean generation succeeded after a local API disconnect and retry. Two runs of npm run website:update-demo produced the same inventory (SHA-256 7db6d4ddc1103da5359cb1f36d2460d12aa07af48967e374868b0e946b6df32b). Only the PDF and Presentation HTML digests changed. The PDF is marked binary in .gitattributes so Git preserves it and avoids treating its compressed data as text.
+- The demo/tools/deck.mjs helpers visited all 124 Slides in the reference tour and all 18 in the final short tour in Chromium. Only the intentional content fitting example in the long tour scaled down. The final Slide names the standalone App alongside citation 3. Its destination is visible in the sources on Slide 17. System pdftotext confirmed the changed explanation in the six-page PDF. The full demo:check graph mutation suite was not run.
+- npm run website:check passed all four tests and the dependency controls. Chromium exercised the single header row at 320, 375, 571, 768, 1024, 1280 and 1440 pixels. The standalone page loaded without a deck and preserved 100 rolls through Histogram, Summary and Controls. Checks cover its library introduction, heading, HTML before mounting, running JavaScript, local guide link, new slide text and citation destination. The Node-only build links to the guide source. The local site was verified over HTTP. The public route depends on a separate deployment.
+- git diff --check passed. The protected path list and hashes match evidence/protected-before-component-example.sha256. Integration, acceptance and deployment remain separate.
+
+## Earlier guide integration checks
+
 On 2026-12-18, npm run website:check passed all four tests and the JavaScript dependency checks on Linux with Node.js 24.15.0. Chromium opened /docs/ by keyboard and checked the guide heading, footer link, installation links and HTTP responses for updates and releases. Layout checks covered 375, 768, 1024, 1280 and 1440 pixels. The isolated Node build retained its GitHub fallback. The book builder reported a Mermaid version warning and used cached tools. Cloudflare deployment and a cold tool download remain untested.
 
 ## Earlier verification

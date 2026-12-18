@@ -2,6 +2,8 @@
 
 Start with **Logseq Lecturer in 18 slides** to try an interactive lesson. Use **Logseq Lecturer tour** as a longer reference when you want to compare settings. Both include a PDF so you can see what readers get on paper.
 
+To try just the interactive part, [open the standalone dice App](https://logseq-lecturer.pages.dev/examples/dice/). Switch between its three views and expand **How the components mount** to inspect the code. The Presentation mounts those same web components on Slides 3, 4 and 6. See [Add interactive components](app-components.md) to use an existing App or build your own outside Logseq.
+
 If you have the generated files, start below. If you have the source repository, [generate the examples](#generate-the-lectures) first. You can also [create your own presentation](first-lecture.md) without building the demo.
 
 ## Try the short tour

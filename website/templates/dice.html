@@ -1,0 +1,56 @@
+<div class="wrap experiment">
+  {{body}}
+  <div id="example">
+    <div class="component-switch" role="group" aria-label="Dice components">
+      <button value="experiment-controls">Controls</button>
+      <button value="experiment-histogram">Histogram</button>
+      <button value="experiment-summary">Summary</button>
+    </div>
+    <link rel="stylesheet" href="/examples/dice/presentation/apps/lecturer-demo/app/demo.css">
+    <div id="host">Open this page over HTTP with JavaScript enabled to roll the dice.</div>
+    <p class="mount-info">App <code>lecturer-demo</code> · Component <code id="component-id"></code></p>
+  </div>
+
+  <details>
+    <summary>How the components mount</summary>
+    <p>The controls generate rolls, the histogram plots their sums and the summary compares observed and expected values. The App stores the rolls, so removing one view and mounting another keeps the sample intact.</p>
+    <p>Each button’s value is a Component ID from the <a href="https://github.com/secondbrain-tools/logseq-lecturer/blob/main/template-modules/apps/lecturer-demo/manifest.yaml">App manifest</a>. Here’s the HTML before the first mount.</p>
+    <pre><code id="markup"></code></pre>
+    <p>This script initializes the App once and mounts the selected view.</p>
+    <pre><code id="source"></code></pre>
+    <p>Inspect the <a href="/examples/dice/presentation/apps/lecturer-demo/app/include.js">App entry module</a>, <a href="/examples/dice/presentation/apps/lecturer-demo/app/views.js">views</a> and <a href="/examples/dice/presentation/apps/lecturer-demo/app/experiment.js">experiment logic</a>, or read how to <a href="/docs/app-components.html">add your own component</a>.</p>
+  </details>
+</div>
+
+<script type="module" id="mount-example">
+import { initializeApp, mountComponent } from './presentation/apps/lecturer-demo/app/include.js';
+
+const host = document.querySelector('#host');
+const buttons = document.querySelectorAll('.component-switch button');
+let current;
+
+function show(componentId) {
+  current?.setVisible(false);
+  current?.dispose();
+  current = mountComponent({ host, componentId });
+  current.setVisible(true);
+
+  document.querySelector('#component-id').textContent = componentId;
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', button.value === componentId);
+  }
+}
+
+initializeApp();
+for (const button of buttons) {
+  button.onclick = () => {
+    if (button.getAttribute('aria-pressed') !== 'true') show(button.value);
+  };
+}
+show(buttons[0].value);
+</script>
+<script>
+  // Capture the original markup before the deferred module runs.
+  document.querySelector('#markup').textContent = document.querySelector('#example').innerHTML.replace(/^    /gm, '').trim();
+  document.querySelector('#source').textContent = document.querySelector('#mount-example').textContent.trim();
+</script>

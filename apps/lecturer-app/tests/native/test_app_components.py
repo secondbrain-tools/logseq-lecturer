@@ -272,6 +272,27 @@ def test_component_entry_checks_capture_owner_and_reports_placement():
 
 
 # The built-in demonstration App (interactive-app-components, "Supply the built-in demonstration App").
+def test_user_guide_app_mount_entry_is_bundled_only_for_the_presentation(tmp_path):
+    page = (PUBLIC_CATALOG.parent / 'user-doc/app-components.md').read_text()
+    example = page.split('## Build your own App', 1)[1]
+    catalog = tmp_path / 'catalog'
+    app = catalog / 'apps/quick-check'
+    app.mkdir(parents=True)
+    for language, filename in [('yaml', 'manifest.yaml'), ('js', 'include.js')]:
+        code = example.split(f'```{language}\n', 1)[1].split('```', 1)[0]
+        (app / filename).write_text(code)
+
+    with app_component_fixture(tmp_path / 'out', 'quick-check', ('answer',) * 3, roots=(catalog,)) as (processor, identity):
+        result = processor.export(identity, requested=('presentation', 'document'), requests={
+            'presentation': PageHeaderSelection(apps=('quick-check',))})
+    output = result.generation.directory
+    slides = output / 'presentation'
+    assert 'data-app-id="quick-check" data-component-id="answer"' in (slides / 'index.html').read_text()
+    assert (slides / 'apps/quick-check/include.js').read_bytes() == (app / 'include.js').read_bytes()
+    assert 'Static explanation for answer' in (output / 'document/main.typ').read_text()
+    assert not (output / 'document/apps').exists()
+
+
 DEMO_APP = 'lecturer-demo'
 DEMO_COMPONENTS = ('experiment-controls', 'experiment-histogram', 'experiment-summary')
 

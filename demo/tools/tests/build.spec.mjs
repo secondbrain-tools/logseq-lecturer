@@ -297,8 +297,8 @@ test('the short tour carries the first 100 rolls through the lesson', async () =
     expect(await current.locator('img').evaluateAll(images => images.every(img => img.naturalWidth > 0))).toBe(true);
     await show(17);
     const sources = current.locator('.pub-sources');
-    await expect(sources.locator('li')).toHaveCount(2);
-    for (const url of ['https://revealjs.com/', 'https://typst.app/'])
+    await expect(sources.locator('li')).toHaveCount(3);
+    for (const url of ['https://revealjs.com/', 'https://typst.app/', 'https://logseq-lecturer.pages.dev/examples/dice/'])
       await expect(sources.locator(`a[href="${url}"]`)).toHaveCount(1);
     for (const number of [8, 9, 10, 13, 14, 17]) {
       await show(number);

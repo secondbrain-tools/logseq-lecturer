@@ -129,7 +129,7 @@ children:
           - block: This lesson was planned and written in Logseq.
             set: { presentation_view: hero }
           - text: Every slide, question and explanation lives in one outline.
-          - text: Interactive web components were added so you could roll the dice and see your own results.
+          - text: We built the dice App outside Logseq. The Presentation mounts its web components on different slides, all sharing your rolls.
 
       - slide: From a Logseq outline to a slide
         id: short-outline
@@ -326,6 +326,6 @@ children:
         set: { visibility: presentation, transition: slide, slide_layout: centered-stack, slide_variant: inverse, hide_header: true }
         children:
           - text: Organise the lesson into Chapters and Slides in Logseq.
-          - text: For a hands-on experiment, add an interactive component.
+          - text: Place an **App Component** by its App ID and Component ID. Try the standalone dice App [Dice App](https://logseq-lecturer.pages.dev/examples/dice/ "Logseq Lecturer").
           - block: Choose **Slides + PDF** to generate the presentation and handout from the same outline.
             set: { presentation_view: statement }

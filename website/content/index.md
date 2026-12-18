@@ -1,7 +1,7 @@
 intro
 # Turn your Logseq notes into *slides and handouts.*
 
-Write your lesson once in Logseq. Turn the same outline into an interactive HTML presentation and a printable PDF.
+Write your lesson once in Logseq. Logseq Lecturer turns the same outline into an interactive HTML presentation and a printable PDF.
 
 ---
 workflow
@@ -11,19 +11,19 @@ workflow
 outline
 ### Write in Logseq
 
-Use the Lecturer plugin to turn an outline into chapters and slides. Add a question, a diagram or a note just for you.
+Turn your outline into chapters and slides with the Lecturer plugin. Choose a Layout to arrange each slide and a Tone to highlight a question or an example.
 
 ---
 presentation
-### Present in the browser
+### Add interactivity if you like
 
-Choose a design in the desktop app and generate your slides. In the example, roll two dice 100 times and watch the distribution take shape.
+Choose an App or build your own outside Logseq. The presentation mounts its web components wherever you place an App Component block. [Try the standalone dice App](/examples/dice/).
 
 ---
 handout
-### Share a PDF handout
+### Present and share the handout
 
-Give your readers a version made for paper. The same lesson turns the live experiment into a tally exercise with a worked example.
+Generate both outputs in the desktop app. Roll the dice live in your browser and share a PDF with a tally exercise and a worked example.
 
 ---
 start

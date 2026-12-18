@@ -41,9 +41,18 @@ test('a visitor can try the dice, read the handout and find installation',async 
       await Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode()}));
     });
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route+' overflow at '+width);
+    const header = page.getByRole('banner');
+    await expect(header.getByRole('link',{name:'GitHub'})).toBeVisible();
+    await expect(header.getByRole('link',{name:'Logseq Lecturer'})).toBeVisible();
+    const centers = await header.locator('a').evaluateAll(links=>links.map(link=>{
+      const {top,height} = link.getBoundingClientRect();
+      return top+height/2;
+    }));
+    assert.equal(centers.length,5);
+    assert.ok(Math.max(...centers)-Math.min(...centers)<2, 'Single header row at '+width);
     if (process.env.WEBSITE_PREVIEW) await page.screenshot({path:path.join(process.env.WEBSITE_PREVIEW,width+(route==='/'?'home':'guide')+'.png'),fullPage:true});
   };
-  for (const width of [375,768,1024,1280,1440]) {
+  for (const width of [320,375,571,768,1024,1280,1440]) {
     await layout(width,'/installation/');
     await layout(width,'/');
     const guide = page.locator('nav').getByRole('link',{name:'User guide'});
@@ -65,6 +74,35 @@ test('a visitor can try the dice, read the handout and find installation',async 
     await expect(page.locator('article')).toContainText('native DB graph');
     await expect(page.locator('article')).toContainText('F5');
   }
+  for (const width of [320,375,1280]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto(base+'/');
+    await page.getByRole('link',{name:'Try the standalone dice App'}).click();
+    await page.waitForURL(base+'/examples/dice/');
+    await expect(page.getByRole('heading',{level:1})).toHaveText('Interactive Component Example: Dice Experiment');
+    await expect(page.locator('.experiment > p')).toContainText('library of three web components');
+    await page.getByRole('button',{name:'Roll 100',exact:true}).click();
+    assert.equal(await page.evaluate(()=>!!window.LecturerDeck),false);
+    for (const name of ['Histogram','Summary','Controls']) {
+      const button = page.getByRole('button',{name,exact:true});
+      await button.press('Enter');
+      await expect(button).toHaveAttribute('aria-pressed','true');
+      await expect(page.locator('#component-id')).toHaveText('experiment-'+name.toLowerCase());
+      await expect(page.locator('#host .ld-experiment')).toHaveCount(1);
+      await expect(page.locator('#host .ld-'+name.toLowerCase())).toHaveAttribute('data-samples','100');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflow at '+width);
+    }
+    await page.getByText('How the components mount').click();
+    await expect(page.locator('#markup')).toContainText('value="experiment-histogram"');
+    await expect(page.locator('#markup')).not.toContainText('ld-experiment');
+    await expect(page.locator('#source')).toBeVisible();
+    await expect(page.locator('#source')).toHaveText((await page.locator('#mount-example').textContent()).trim());
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Source overflow at '+width);
+  }
+  await page.getByRole('link',{name:'add your own component'}).click();
+  await page.waitForURL(base+'/docs/app-components.html');
+  await expect(page.locator('#build-your-own-app')).toBeVisible();
+  await expect(page.getByRole('link',{name:'Open the standalone dice App'})).toHaveAttribute('href','https://logseq-lecturer.pages.dev/examples/dice/');
   await page.goto(base+'/');
   const guide = page.locator('nav').getByRole('link',{name:'User guide'});
   await guide.focus();
@@ -103,6 +141,11 @@ test('a visitor can try the dice, read the handout and find installation',async 
   await show(4);
   await expect(deck.locator('section.present .ld-histogram')).toHaveAttribute('data-samples','100');
   for(let n=5;n<=18;n++) await show(n);
+  await expect(deck.locator('section.present')).toContainText('Try the standalone dice App');
+  await show(7);
+  await expect(deck.locator('section.present')).toContainText('mounts its web components');
+  await show(17);
+  await expect(deck.locator('section.present .pub-sources a[href="https://logseq-lecturer.pages.dev/examples/dice/"]')).toBeVisible();
   await deck.evaluate(()=>Promise.all([...document.images].map(image=>image.decode())));
   assert.deepEqual(problems,[]);
   assert.equal((await context.request.get(base+'/examples/dice/inventory.json')).status(),404);

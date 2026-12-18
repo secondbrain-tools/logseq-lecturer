@@ -53,3 +53,11 @@ On request the website build SHALL produce a self-contained static site from mai
 #### Scenario: Catch a damaged example
 - **WHEN** a required dice module has been deleted from the stored example
 - **THEN** the build exits unsuccessfully and identifies the missing module
+
+### Requirement: Explore the dice App outside the Presentation
+
+The website SHALL explain optional external component development and mounting and let visitors switch between the three reviewed dice Components in a standalone HTML page, inspect the mounting code and keep the sample across switches.
+
+#### Scenario: Compare one batch across views
+- **WHEN** a visitor opens the standalone example from How it works, rolls 100 times and switches to Histogram and then Summary
+- **THEN** each view reports 100 samples and the visitor can inspect the code that mounted the selected Component without starting a Presentation

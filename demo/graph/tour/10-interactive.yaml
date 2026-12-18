@@ -10,7 +10,7 @@
       children:
         - group: The experiment
           children:
-            - text: An **App Component** block places a running program in a Slide.
+            - text: The Presentation mounts a web component where you place an **App Component** block.
             - text: Choose the number of dice and roll them. Each roll adds the sum of the dice as one sample.
             - text: Then go on. The next Slides show the same samples.
         - app-component: Controls of the experiment
@@ -78,7 +78,7 @@
           set: { view: card }
           children:
             - text: "The Lecture names the App in its list **Apps**: `lecturer-demo`."
-            - text: The App is part of the built-in catalog. It needs no installation.
+            - text: Use a built-in App like this one or develop your own outside Logseq and add its catalog.
         - block: In the Slide
           set: { view: card }
           children:

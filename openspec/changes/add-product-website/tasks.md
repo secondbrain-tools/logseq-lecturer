@@ -19,6 +19,11 @@
 
 - [x] 3.3 Apply the selected shared icon through the suite distribution tooling and verify the native toolbar, tray and packaged assets. Show the complete Logseq window in the first workflow screenshot and verify expandable previews.
 
+## 4. Explain and demonstrate App Components
+
+- [x] 4.1 Generalize the author workflow and update the website, guide and both tours. Refresh the verified example.
+- [x] 4.2 Serve the standalone host and check its actual module, shared samples, source and single-row phone navigation. Review the rendered pages and record results and protected path comparison.
+
 ## Integration handoff
 
 Under separate authorization reconcile the current baseline, integrate the product-website requirements and purpose, explicitly publish the implementation map companion and reconcile supporting sections and dependent references, language mappings, CLI and settings references and any applicable catalog. Use design.md, domain-model-changes.md and architectural-decisions.md for scope. Verify handbook source, links and configured book rendering after publication. Outstanding required publication or acceptance blocks closure. Follow the installed archive guidance and run closure.py before the archive move. Cloudflare deployment and release publication remain separate.

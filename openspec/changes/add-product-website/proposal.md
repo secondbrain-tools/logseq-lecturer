@@ -20,7 +20,7 @@ Suite foundation owns the website as documentation and example tooling. It consu
 
 ### Modified Capabilities
 
-None. The change consumes the introductory lesson from `add-short-demo-tour` without changing the Demo graph.
+The existing Demo graph requirements still apply. Explain external component development and mounting in both tours and the user guide. Let visitors try the same App outside the Presentation and inspect the host code.
 
 ## Decisions and risks
 

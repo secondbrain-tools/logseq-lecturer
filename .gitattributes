@@ -3,3 +3,4 @@ apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/license.html -text white
 
 # The website verifies public example files against SHA-256 digests.
 website/examples/dice/** -text
+website/examples/dice/handout.pdf binary

@@ -110,7 +110,12 @@ body:not(.index) footer { border-top: 1px solid var(--rule) }
   h3::before { display:block }
 }
 @media (max-width: 760px) {
-  header { flex-wrap: wrap; padding-block: 20px; gap: 16px }
+  header { min-height: 68px }
+  header.wrap { width: 94% }
+  header nav { gap: clamp(8px,2.4vw,16px); font-size: .9rem }
+  header nav a { display: flex; align-items: center; min-height: 44px }
+  .git { width: 32px; justify-content: center }
+  .git span { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
   .brand { font-size: 1.15rem }
   .steps { grid-template-columns: 1fr; gap: 42px; margin-block: 30px 44px }
   .steps section { display: block }
@@ -120,9 +125,9 @@ body:not(.index) footer { border-top: 1px solid var(--rule) }
   footer { flex-wrap: wrap }
 }
 @media (max-width: 570px) {
-  header { justify-content: center }
-  nav { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; font-size: .9rem }
-  nav a:nth-child(even) { justify-self: end }
+  header .brand span { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  header .brand img { width: 30px; height: 30px }
+  header nav { font-size: clamp(14px,4.1vw,17px); gap: clamp(8px,3vw,18px) }
   .hero { padding-block: 44px; gap: 32px }
   .intro p { font-size: 1rem; margin-block: 20px 24px }
   .actions a { width: min(100%,310px); font-size: .94rem }
@@ -132,4 +137,29 @@ body:not(.index) footer { border-top: 1px solid var(--rule) }
 }
 @media (prefers-reduced-motion: reduce) {
   .preview .slide { transition: none }
+}
+
+.experiment { margin-block: clamp(28px,4vw,58px); --pub-accent: var(--teal); --pub-text: var(--ink) }
+.experiment h1 { font-size: clamp(36px,4vw,58px) }
+.experiment h1 em { display: block; font: bold 1rem/1.35 Source, sans-serif; letter-spacing: normal; margin-bottom: .35rem }
+.experiment > p,.experiment .mount-info,.experiment details p { margin-top: .8rem; color: var(--text) }
+.component-switch { display: flex; gap: clamp(8px,3vw,38px); margin-block: 1.2rem 0; border-bottom: 1px solid var(--rule) }
+.component-switch button {
+  background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 2px;
+  color: var(--text); font: inherit; font-weight: bold; cursor: pointer;
+}
+.component-switch button:hover { color: var(--teal) }
+.component-switch button[aria-pressed=true] { color: var(--teal); border-color: currentColor }
+#host { padding: clamp(12px,2vw,30px); background: white; border-bottom: 1px solid var(--rule) }
+#host .ld-summary { font-size: 1.1rem }
+.mount-info { font-size: .94rem }
+.experiment details { margin-top: 1.3rem; max-width: 78ch }
+.experiment summary { cursor: pointer; color: var(--teal); font-weight: bold }
+.experiment pre { overflow-wrap: anywhere }
+@media (max-width: 570px) {
+  .experiment { width: 94% }
+  .component-switch { justify-content: space-around; font-size: .92rem }
+  #host { padding-inline: 6px }
+  #host .ld-table { width: 100%; font-size: .8rem }
+  #host .ld-table :is(td,th) { padding-inline: .25em; white-space: normal }
 }

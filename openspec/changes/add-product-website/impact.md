@@ -10,7 +10,7 @@ The working tree at 1bf0c86 includes pending changes. The suite foundation imple
 | --- | --- | --- | --- |
 | product-website/spec.md | Suite foundation serves visitors and maintainers. | Add a contract. | Readers need a working example and maintainers need a repeatable static build. |
 | command-line-automation/spec.md | The refresh tool consumes Generate results. | Reuse unchanged. | The current JSON fields suffice. |
-| demo-graph/spec.md (pending in add-demo-graph and add-short-demo-tour) | The example consumes the separate introductory lesson. | Reuse unchanged. | Its graph and outputs already exist in this checkout. |
+| demo-graph/spec.md (pending in add-demo-graph and add-short-demo-tour) | The example consumes the separate introductory lesson. | Reuse unchanged. | Update explanatory copy in both tours and refresh the paired outputs. The lesson structure stays the same. |
 | interactive-app-components/spec.md | Visitors exercise the shipped App via the browser. | Reuse unchanged. | Its module loading and state stay with the runtime. |
 | authoring-setup/spec.md | The guide describes installation. | Reuse unchanged. | The website never writes a graph. |
 | suite-distribution/spec.md and suite-release-ci/spec.md | Maintainers review exported resources and release links. | Keep product contracts unchanged. | Site checks supplement CI without changing packages or release qualification. |

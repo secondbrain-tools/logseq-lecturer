@@ -3,7 +3,8 @@ import {verifyExample} from './example.mjs';
 const assets = ['style.css','mark.svg','dice.svg','dice-outline.png','dice-handout.png','dice-slide.png',
   'app-license.txt','tabler-license.txt','source-sans-pro-license.txt'];
 const pages = [
-  ['index','index.html','Logseq Lecturer'],
+  ['index','index.html','Logseq Lecturer','home'],
+  ['dice','examples/dice/index.html','Interactive Component Example: Dice Experiment · Logseq Lecturer','dice'],
   ['installation','installation/index.html','Installation · Logseq Lecturer'],
   ['notices','notices/index.html','Notices · Logseq Lecturer'],
   ['404','404.html','Page not found · Logseq Lecturer']
@@ -25,9 +26,9 @@ export async function buildWebsite({read,write,digest,renderPage,reviewed,guide}
   }
   for (const asset of assets) output.set('assets/'+asset,await read('assets/'+asset));
   const template = (await read('templates/page.html')).toString();
-  for (const [name,route,title] of pages) {
+  for (const [name,route,title,layoutFile] of pages) {
     const source = (await read('content/'+name+'.md')).toString();
-    const layout = name === 'index' ? (await read('templates/home.html')).toString() : '<article>{{body}}</article>';
+    const layout = layoutFile ? (await read('templates/'+layoutFile+'.html')).toString() : '<article>{{body}}</article>';
     let html = renderPage({name,title,source,template,layout});
     if (!guide) {
       // The standalone Node build links to the same chapters in the source repository.
