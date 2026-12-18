@@ -16,7 +16,10 @@ To test a marked variant, start again in a fresh directory. Run
 `bash relink.sh --test /absolute/path/to/the/released.AppImage`. Use the
 matching Lecturer image only. This combines the new launcher with a copy of
 the original SquashFS payload and runs its help command through the mount.
-The marker in the log confirms execution of the replacement library.
+Check for CLI help on standard output and the marker in `runtime-build/out/launcher.log`.
+If mounting fails, inspect that log for the FUSE error. A marker alone
+confirms that the replacement library loaded. It does not prove that
+the payload mounted. An extraction-only run cannot qualify a release.
 The original AppImage is preserved. For a normal replacement use the same
 concatenation in relink.sh without the test patch. The payload offset is
 specific to the supplied launcher. Keep the library notices with the result.

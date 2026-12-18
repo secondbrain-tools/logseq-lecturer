@@ -1,10 +1,34 @@
 import copy
 import unittest
 
-from scripts.license_review import review_dependencies
+from scripts.license_review import approval_problems, review_dependencies
 
 
 class ReviewTests(unittest.TestCase):
+    def test_approval_requires_each_condition_independently(self):
+        digest = "a" * 64
+        decision = {
+            "approved": True,
+            "reviewSha256": digest,
+            "nativeEvidence": "evidence.md",
+            "pending": [],
+        }
+        self.assertEqual(approval_problems(decision, digest), [])
+        for field, invalid in {
+            "approved": [False, 1, "true"],
+            "reviewSha256": ["b" * 64],
+            "nativeEvidence": [None, " ", True],
+            "pending": [None, "", ["Verify the launcher"]],
+        }.items():
+            changed = dict(decision, maintainer="legacy")
+            del changed[field]
+            with self.subTest(missing=field):
+                self.assertIn(field, approval_problems(changed, digest)[0])
+            for value in invalid:
+                with self.subTest(field=field, value=value):
+                    changed[field] = value
+                    self.assertIn(field, approval_problems(changed, digest)[0])
+
     def setUp(self):
         self.observed = {"three.js": "a" * 64}
         self.record = {

@@ -1,7 +1,7 @@
 intro
 # Turn your Logseq notes into *slides and handouts.*
 
-Write your lesson once in Logseq. Logseq Lecturer turns the same outline into an interactive HTML presentation and a printable PDF.
+Write your lesson once in Logseq. Logseq Lecturer turns your outline into HTML slides and a printable PDF. Build your own web components so students can explore a concept right on your slides.
 
 ---
 workflow
@@ -15,15 +15,15 @@ Turn your outline into chapters and slides with the Lecturer plugin. Choose a La
 
 ---
 presentation
-### Add interactivity if you like
+### Build an interactive example
 
-Choose an App or build your own outside Logseq. The presentation mounts its web components wherever you place an App Component block. [Try the standalone dice App](/examples/dice/).
+For a hands-on activity, build a web component outside Logseq. The presentation mounts it where you place an App Component block. [Try the standalone dice App](/examples/dice/).
 
 ---
 handout
 ### Present and share the handout
 
-Generate both outputs in the desktop app. Roll the dice live in your browser and share a PDF with a tally exercise and a worked example.
+Generate both outputs in the desktop app. Roll two dice in class to explore why seven is more likely than twelve. Share the worked example as a PDF.
 
 ---
 start

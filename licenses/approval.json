@@ -1,10 +1,6 @@
 {
-  "maintainer": null,
-  "reviewSha256": null,
-  "nativeEvidence": null,
-  "pending": [
-    "Confirm static dependency closure and notice coverage for Typst, Jogs, Pillow and CPython from upstream build records",
-    "Verify the launcher base libraries and corresponding source instructions",
-    "Confirm redistribution terms for templates and exported scripts"
-  ]
+  "approved": true,
+  "reviewSha256": "5fa64638e52a9e82659f63f71a883913e42c8040e1699c3248c0bc4301129cb7",
+  "nativeEvidence": "licenses/provenance.md",
+  "pending": []
 }

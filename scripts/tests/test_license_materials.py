@@ -50,16 +50,60 @@ class DistributionChecks(unittest.TestCase):
                     component["licenses"], [{"license": {"id": "GPL-3.0-only"}}]
                 )
         self.assertIn("certifi", edges["requests"])
+        self.assertTrue(any(ref.startswith("Rust / ") for ref in edges["typst"]))
+        typst = next(c for c in bom["components"] if c["bom-ref"] == "typst")
+        props = {p["name"]: p["value"] for p in typst["properties"]}
+        self.assertEqual(
+            props["lecturer:sbom:site-packages-path"],
+            f"typst-{typst['version']}.dist-info/sboms/typst-py.cyclonedx.json",
+        )
+        self.assertRegex(props["lecturer:sbom:sha256"], r"^[0-9a-f]{64}$")
         self.assertIn("libfuse", edges["type2-runtime"])
         self.assertIn("Tabler Icons", edges["plugin"])
         self.assertNotIn("requests", edges["wheel"])
         self.assertNotIn("PyQt6", str(bom))
         self.assertIn("Three.js", edges["wheel"])
+        assets = "Logseq Lecturer template and export resources"
+        component = next(c for c in bom["components"] if c["bom-ref"] == assets)
+        self.assertEqual(component["licenses"], [{"license": {"id": "MIT"}}])
+        for scope in ("wheel", "sdist", "appimage"):
+            self.assertIn(assets, edges[scope])
+        self.assertNotIn(assets, edges["plugin"])
         self.assertEqual("incomplete", bom["compositions"][0]["aggregate"])
         self.assertEqual(set(edges), {c["bom-ref"] for c in bom["components"]})
         bom["dependencies"][0]["dependsOn"].append("missing")
         with self.assertRaisesRegex(ValueError, "references"):
             materials.validate_sbom(bom)
+
+    def test_package_evidence_rejects_missing_or_changed_upstream_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site-packages"
+            rows = {r["name"]: dict(r) for r in self.rows}
+            report = b'{"components":[{"name":"upstream-only"}]}'
+            rows["typst"]["upstreamSbomSha256"] = inputs.digest(report)
+            files = {
+                site.parent
+                / "LICENSE.txt": (inputs.DATA / "texts/CPython").read_bytes(),
+                site / inputs.typst_sbom_path(rows["typst"]["version"]): report,
+            }
+            for name in ("pillow", "typst"):
+                path = (
+                    site / f"{name}-{rows[name]['version']}.dist-info/licenses/LICENSE"
+                )
+                files[path] = (inputs.DATA / "texts" / name).read_bytes()
+            for path, data in files.items():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+            inputs.check_package_evidence(site, rows.values())
+            for path, data in files.items():
+                with self.subTest(path=path):
+                    path.unlink()
+                    with self.assertRaisesRegex(ValueError, path.name):
+                        inputs.check_package_evidence(site, rows.values())
+                    path.write_bytes(data + b"changed")
+                    with self.assertRaisesRegex(ValueError, path.name):
+                        inputs.check_package_evidence(site, rows.values())
+                    path.write_bytes(data)
 
     def test_escaped_searchable_notices_match_packages(self):
         rows = [dict(r) for r in self.rows]
@@ -73,14 +117,28 @@ class DistributionChecks(unittest.TestCase):
             "certifi", [r["name"] for r in inputs.notice_data(rows, "wheel")]
         )
 
-    def test_review_blocks_when_approval_is_missing_or_stale(self):
-        with patch.object(
-            Path,
-            "read_text",
-            return_value='{"reviewSha256":"old","maintainer":"fixture"}',
-        ):
-            with self.assertRaisesRegex(ValueError, "Release blocked"):
-                materials.require_review()
+    def test_approval_binds_the_decision_to_the_review_without_a_name(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            inputs, "APPROVAL", Path(tmp) / "approval.json"
+        ) as path:
+            decision = {
+                "approved": False,
+                "reviewSha256": inputs.digest(inputs.REVIEW.read_bytes()),
+                "nativeEvidence": "evidence.md",
+                "pending": [],
+            }
+            path.write_text(json.dumps(decision))
+            with self.assertRaisesRegex(ValueError, "approved must be true"):
+                materials.materials(Path(tmp), {"artifacts": self.hashes})
+            decision["approved"] = True
+            path.write_text(json.dumps(decision, indent=2))
+            self.assertEqual(
+                materials.require_review(), inputs.digest(inputs.encode(decision))
+            )
+            decision["pending"].append("Verify the launcher")
+            path.write_text(json.dumps(decision))
+            with self.assertRaisesRegex(ValueError, "pending: Verify the launcher"):
+                materials.materials(Path(tmp), {"artifacts": self.hashes})
 
     def test_added_package_and_replaced_script_report_exact_path(self):
         facts = inputs.collect_inputs()
@@ -107,6 +165,15 @@ class DistributionChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unsafe"):
                 sources.write_sources(archive, {"../secret": b"bad"})
 
+    def test_changed_launcher_rejected_before_extraction(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = Path(tmp) / "changed.AppImage"
+            image.write_bytes(b"unreviewed launcher" + b"hsqs" + b"payload")
+            with patch.object(inputs.subprocess, "run") as extract:
+                with self.assertRaisesRegex(ValueError, "AppImage launcher"):
+                    inputs.inspect_image(image, self.rows)
+                extract.assert_not_called()
+
     def test_changed_runtime_tree_rejected(self):
         with self.assertRaisesRegex(ValueError, "type2-runtime"):
             materials.verify_launcher(
@@ -121,6 +188,9 @@ class DistributionChecks(unittest.TestCase):
         }
         entries["app/licenses/notices.json"] = inputs.digest(inputs.bundled(self.rows))
         inputs.check_entries(entries, self.rows, "wheel")
+        jogs = next(k for k in entries if "/jogs/" in k and k.endswith("license.html"))
+        with self.assertRaisesRegex(ValueError, "jogs/.*/license.html"):
+            inputs.check_entries({**entries, jogs: "0" * 64}, self.rows, "wheel")
         with self.assertRaisesRegex(ValueError, "hidden/library.py"):
             inputs.check_entries(
                 {**entries, "hidden/library.py": "0" * 64}, self.rows, "wheel"

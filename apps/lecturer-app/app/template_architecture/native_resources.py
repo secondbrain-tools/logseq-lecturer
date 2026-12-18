@@ -22,7 +22,7 @@ def core_artifact(target=None):
                'table-view-resource':['tables.css',*[f'table-designs/topic-{view}-table.css' for view in ['band','panel','lane','card','showcase','step','tag','outline']]],
                'table-renderer':'tables.css'}
     return ArtifactManifest('lecturer-native',ArtifactType.APP,name='Lecturer native renderer',source=source,output_root='resources',
-                            resources=roles,include_paths=includes)
+                            resources=roles,include_paths=(*includes, 'LECTURER-LICENSE.txt'))
 
 def font_artifact():
     from app.compiler import font_resources

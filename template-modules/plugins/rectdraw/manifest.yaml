@@ -7,4 +7,4 @@ outputs: [presentation]
 inject:
   html-body-end: [native-plugin.js]
 
-include-paths: [rectdraw.js, native-plugin.js]
+include-paths: [rectdraw.js, native-plugin.js, LICENSE]

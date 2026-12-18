@@ -46,6 +46,9 @@ def test_copy_template_adds_the_root_and_lists_the_copy(tmp_path):
                              config=path)
     assert code == 0 and (target / 'templates/course-look').is_dir() and data['result']['rootAdded']
     assert data['result']['manifest'] == str(target / 'templates/course-look/manifest.yaml')
+    notice = (target / 'templates/course-look/template/LICENSE').read_text()
+    assert 'Logseq Lecturer contributors' in notice and 'Paweł Kuna' in notice
+    assert 'Hakim El Hattab' in notice
     saved = yaml.safe_load(path.read_text())['templates']
     assert saved['root-directories'] == [str(target)] and saved['only-custom-directories'] is False
     listed = [i['id'] for i in run_json('templates', 'list', config=path)[1]['result']['items']]

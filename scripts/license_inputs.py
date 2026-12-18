@@ -11,14 +11,15 @@ from email.parser import BytesHeaderParser
 from pathlib import Path
 
 if __package__:
-    from .license_review import review_dependencies
+    from .license_review import approval_problems, review_dependencies
 else:
-    from license_review import review_dependencies
+    from license_review import approval_problems, review_dependencies
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "apps/lecturer-app"
 DATA = ROOT / "licenses"
 REVIEW = DATA / "review.json"
+APPROVAL = DATA / "approval.json"
 SCOPE = {".whl": "wheel", ".gz": "sdist", ".AppImage": "appimage", ".zip": "plugin"}
 PRODUCT_LICENSE = "GPL-3.0-only"
 
@@ -105,7 +106,7 @@ def collect_inputs():
     for directory in (
         APP / "app/typst-packages",
         APP / "app/fonts",
-        APP / "app/renderer/resources/runtime",
+        APP / "app/renderer/resources",
         APP / "app/builtin_artifacts",
         ROOT / "template-modules/tone-icons",
         DATA / "texts",
@@ -122,19 +123,13 @@ def collect_inputs():
 
 
 def require_review():
-    decision = json.loads((DATA / "approval.json").read_text())
+    decision = json.loads(APPROVAL.read_text())
     review_hash = digest(REVIEW.read_bytes())
-    if (
-        decision.get("reviewSha256") != review_hash
-        or not str(decision.get("maintainer") or "").strip()
-        or decision.get("pending")
-        or not decision.get("nativeEvidence")
-    ):
+    problems = approval_problems(decision, review_hash)
+    if problems:
         raise ValueError(
-            "Release blocked. Reconcile licenses/approval.json for "
-            + review_hash
-            + ": "
-            + ", ".join(decision.get("pending", []))
+            f"Release blocked. Reconcile licenses/approval.json for {review_hash}:\n"
+            + "\n".join(problems)
         )
     return digest(encode(decision))
 
@@ -275,6 +270,29 @@ def compare_files(actual, expected, scope):
         )
 
 
+def typst_sbom_path(version):
+    return f"typst-{version}.dist-info/sboms/typst-py.cyclonedx.json"
+
+
+def check_package_evidence(site, rows):
+    """Verify upstream files outside the installed Python payload inventory."""
+    packages = {r["name"]: r for r in rows}
+    cpython = packages["CPython"]["inputs"]["licenses/texts/CPython"]
+    expected = {site.parent / "LICENSE.txt": cpython}
+    for name in ("pillow", "typst"):
+        row = packages[name]
+        path = site / f"{name}-{row['version']}.dist-info/licenses/LICENSE"
+        expected[path] = row["inputs"]["licenses/texts/" + name]
+    typst = packages["typst"]
+    report = site / typst_sbom_path(typst["version"])
+    expected[report] = typst.get("upstreamSbomSha256")
+    for path, sha in expected.items():
+        if not path.is_file() or path.is_symlink() or digest(path.read_bytes()) != sha:
+            raise ValueError(
+                f"AppImage: review upstream evidence at {path.relative_to(site.parent)}"
+            )
+
+
 def inspect_image(image, rows):
     # Read the SquashFS filesystem without executing a candidate launcher.
     runtime = json.loads((ROOT / "scripts/appimage-toolchain.json").read_text())[
@@ -314,6 +332,7 @@ def inspect_image(image, rows):
             check=True,
         )
         (site,) = root.glob("python/lib/python*/site-packages")
+        check_package_evidence(site, rows)
         (info,) = site.glob("logseq_lecturer-*.dist-info")
         check_app_license(
             (info / "METADATA").read_bytes(), (info / "licenses/LICENSE").read_bytes()

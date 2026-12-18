@@ -17,6 +17,7 @@ if __package__:
         notice_data,
         records,
         require_review,
+        typst_sbom_path,
     )
     from .license_sources import (
         SOURCES,
@@ -37,6 +38,7 @@ else:
         notice_data,
         records,
         require_review,
+        typst_sbom_path,
     )
     from license_sources import (
         SOURCES,
@@ -75,6 +77,8 @@ summary{cursor:pointer;padding:1rem 0}details{border-bottom:1px solid #becacb}
 input{width:100%;padding:.75rem;font:inherit}pre{white-space:pre-wrap;overflow-wrap:anywhere}
 a{color:#006555}</style><h1>Third-party licenses</h1>
 <p>Logseq Lecturer · The desktop app and plugin use GNU GPL version 3 only (GPL-3.0-only).
+Project-owned template and export resources use the MIT License. These terms do
+not license users' lesson content. Third-party resources retain their own terms.
 See corresponding-source.tar.xz for app and plugin sources and the covered certifi files.
 The AppImage launcher uses libfuse under LGPL 2.1. See appimage-runtime-source.tar.xz
 for its sources and relinking instructions.</p>
@@ -100,10 +104,12 @@ for its sources and relinking instructions.</p>
             f"<details><summary>{esc(title)}</summary><p>{esc(', '.join(entry['scope']))} · "
             f'<a href="{esc(entry["url"])}">Project and source</a></p><pre>{esc(body)}</pre></details>'
         )
-    parts.append("""<script>document.getElementById("query").oninput=function(){
+    parts.append(
+        """<script>document.getElementById("query").oninput=function(){
 for(const d of document.querySelectorAll("details"))
 d.hidden=!d.firstElementChild.textContent.toLowerCase().includes(this.value.toLowerCase().trim())
-}</script></html>""")
+}</script></html>"""
+    )
     return "\n".join(parts).encode()
 
 
@@ -138,7 +144,7 @@ def validate_sbom(bom):
         raise ValueError("SBOM references are incomplete or duplicated")
 
 
-def write_sbom(rows, hashes, version, complete=False):
+def write_sbom(rows, hashes, version):
     entries = inventory(rows)
     components = []
     edges = {}
@@ -173,6 +179,19 @@ def write_sbom(rows, hashes, version, complete=False):
         }
         if row.get("python"):
             component["purl"] = f"pkg:pypi/{name.lower()}@{row['version']}"
+        if name == "typst":
+            component["properties"].extend(
+                [
+                    {
+                        "name": "lecturer:sbom:site-packages-path",
+                        "value": typst_sbom_path(row["version"]),
+                    },
+                    {
+                        "name": "lecturer:sbom:sha256",
+                        "value": row["upstreamSbomSha256"],
+                    },
+                ]
+            )
         if name.startswith("Rust / "):
             crate = ref.removeprefix("Rust / ")
             component["purl"] = "pkg:cargo/" + crate
@@ -201,7 +220,8 @@ def write_sbom(rows, hashes, version, complete=False):
         ],
         "compositions": [
             {
-                "aggregate": "complete" if complete else "incomplete",
+                # Package approval does not prove exhaustive native coverage.
+                "aggregate": "incomplete",
                 "assemblies": sorted(SCOPE.values()),
             }
         ],
@@ -253,9 +273,7 @@ def materials(folder, candidate, fetch=None, preview=False):
     approval = None if preview else require_review()
     certifi = inspect_products(folder, candidate["artifacts"], rows)
     reports = {
-        FILES[0]: write_sbom(
-            rows, candidate["artifacts"], candidate["version"], not preview
-        ),
+        FILES[0]: write_sbom(rows, candidate["artifacts"], candidate["version"]),
         FILES[1]: render_notices(rows),
     }
     if fetch:

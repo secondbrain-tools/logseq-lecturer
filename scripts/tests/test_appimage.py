@@ -2,6 +2,27 @@ import hashlib,importlib.util,os,pathlib,subprocess,tempfile,unittest
 p=pathlib.Path(__file__).resolve().parents[1]/'appimage.py';s=importlib.util.spec_from_file_location('appimage',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 
 
+class AppRunTests(unittest.TestCase):
+ def test_relocated_entry_point_preserves_arguments_and_cwd_without_path(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root = pathlib.Path(directory)
+   app = root / 'Lecturer.AppDir'
+   python = app / 'python/bin/python3.13'
+   python.parent.mkdir(parents=True)
+   python.write_text('#!/bin/sh\nprintf "%s\\n" "$PWD" "$@"\n')
+   python.chmod(0o755)
+   m.write_apprun(app)
+   moved = app.rename(root / 'relocated app')
+   args = ['--version', 'a file with spaces', '*', '']
+   for command in [[moved / 'AppRun'], ['relocated app/AppRun'], ['/bin/sh', 'AppRun']]:
+    with self.subTest(command=command):
+     cwd = moved if command[0] == '/bin/sh' else root
+     result = subprocess.run([*command, *args], cwd=cwd, env={'PATH': ''},
+                             check=True, capture_output=True, text=True)
+     self.assertEqual(result.stdout.splitlines(), [str(cwd), '-I', '-m', 'app', *args])
+     self.assertEqual(result.stderr, '')
+
+
 class EmbeddedTkTests(unittest.TestCase):
  def library(self, root, name, content):
   path = root / name
@@ -83,6 +104,18 @@ class SlimAppDirTests(unittest.TestCase):
   remaining = sorted(str(p.relative_to(self.app)) for p in self.app.rglob('*') if p.is_file() or p.is_symlink())
   self.assertEqual(remaining, sorted(kept))
   m.require_slim(self.app)
+
+ def test_removes_berkeley_db_and_keeps_sqlite_and_the_dbm_package(self):
+  backend = self.touch('python/lib/python3.13/lib-dynload/_dbm.cpython-313-x86_64-linux-gnu.so')
+  sqlite = self.touch('python/lib/python3.13/lib-dynload/_sqlite3.cpython-313-x86_64-linux-gnu.so')
+  package = self.touch('python/lib/python3.13/dbm/__init__.py')
+  with self.assertRaisesRegex(ValueError, 'unused part .*lib-dynload/_dbm'):
+   m.require_slim(self.app)
+  m.slim_appdir(self.app)
+  m.require_slim(self.app)
+  self.assertFalse(backend.exists())
+  self.assertTrue(sqlite.exists())
+  self.assertTrue(package.exists())
 
  def test_removes_only_the_optional_markupsafe_binary_without_changing_the_cache(self):
   from scripts.license_inputs import compare_files, installed_payload

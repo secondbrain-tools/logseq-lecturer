@@ -1,4 +1,8 @@
 {
+  "apps/lecturer-demo/app/LICENSE": {
+    "source": "template-modules/apps/lecturer-demo/app/LICENSE",
+    "sha256": "4ba34265bcaecb1837c9a4fe68ce713e384f857df28f68b736de92410d8dbcb8"
+  },
   "apps/lecturer-demo/app/comparison.js": {
     "source": "template-modules/apps/lecturer-demo/app/comparison.js",
     "sha256": "37bc01c4a557f0e27ca3d078397f774079da9b3d15afd8dae7f8c46801fb6d21"
@@ -45,7 +49,7 @@
   },
   "apps/lecturer-demo/manifest.yaml": {
     "source": "template-modules/apps/lecturer-demo/manifest.yaml",
-    "sha256": "acd44b5daaa522003013dbb707b1a1beecd23ef3574541610b20304d2e6dc26e"
+    "sha256": "a4cd22173aee0b7dfd48918f17680d6c0b90e8c424607e3f978f0e33ff8ef13e"
   },
   "plugins/browser-mounter/manifest.yaml": {
     "source": "template-modules/plugins/browser-mounter/manifest.yaml",
@@ -71,21 +75,29 @@
     "source": "template-modules/plugins/fragment-autoplay/native-provider.json",
     "sha256": "4a0b79b61c19a72d91dde49cc10feda2f71fd7c154631b9eb1e76eb07a7131e4"
   },
+  "plugins/laserpointer/LICENSE": {
+    "source": "template-modules/plugins/laserpointer/LICENSE",
+    "sha256": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73"
+  },
   "plugins/laserpointer/laserpointer.js": {
     "source": "template-modules/plugins/laserpointer/laserpointer.js",
     "sha256": "926906b13d11d0836bc28c704689d144f27efd6e58f55c258a34820aaa1c58d5"
   },
   "plugins/laserpointer/manifest.yaml": {
     "source": "template-modules/plugins/laserpointer/manifest.yaml",
-    "sha256": "bed960985a19cb12e759e4e9f9b031b6d8341f32516ed3906e71b1f5000b1d02"
+    "sha256": "ce6cb0ab865a87f8253b14fc7d47dda1122a46fedd51037778fd981d26ab9171"
   },
   "plugins/laserpointer/native-plugin.js": {
     "source": "template-modules/plugins/laserpointer/native-plugin.js",
     "sha256": "99814f27c7163e89c3d496c8cf79ba8ee1af17ae9c159e7ce507ed22bb261e60"
   },
+  "plugins/rectdraw/LICENSE": {
+    "source": "template-modules/plugins/rectdraw/LICENSE",
+    "sha256": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73"
+  },
   "plugins/rectdraw/manifest.yaml": {
     "source": "template-modules/plugins/rectdraw/manifest.yaml",
-    "sha256": "e304349cf5e6c040626597151f02e7f10f73d6ee06b86172c8678532b1e472e2"
+    "sha256": "4a93749852bcb709294adfccbfb48663f19c95bc9f3b2240f284ba9fcbb707be"
   },
   "plugins/rectdraw/native-plugin.js": {
     "source": "template-modules/plugins/rectdraw/native-plugin.js",
@@ -103,9 +115,13 @@
     "source": "template-modules/plugins/revealjs/native-provider.json",
     "sha256": "ede9c7ecf1af97ac3ae89a1bf296918e0fe1aa00f2a648594039b05c367917fb"
   },
+  "plugins/scalemenu/LICENSE": {
+    "source": "template-modules/plugins/scalemenu/LICENSE",
+    "sha256": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73"
+  },
   "plugins/scalemenu/manifest.yaml": {
     "source": "template-modules/plugins/scalemenu/manifest.yaml",
-    "sha256": "e07f886a0015857962c6a89884860e269648f517d940bf1a578a22d30a36aea2"
+    "sha256": "087873007a73c3346d8f1837d9cd0484e61f930243691687aba91de03aa759a8"
   },
   "plugins/scalemenu/native-plugin.js": {
     "source": "template-modules/plugins/scalemenu/native-plugin.js",
@@ -125,11 +141,11 @@
   },
   "templates/suite-default/README.md": {
     "source": "template-modules/templates/suite-default/README.md",
-    "sha256": "fad2b871a0a2e3b008a22cf6dad404addf10b530bc7ba5e8c122ee9e475704d8"
+    "sha256": "9375f609c796e15a8a5a8d11347a23368af24e49b4db00af27f456569926ea3f"
   },
   "templates/suite-default/manifest.yaml": {
     "source": "template-modules/templates/suite-default/manifest.yaml",
-    "sha256": "ab26c18c0e4011012d0b600c502306b751ead35167c267a164a80fc7bf5a2816"
+    "sha256": "f607ec9b897d0a34492111a6a2820afd97128ca07c62e6e8ef654a6c6309c713"
   },
   "templates/suite-default/presentation.html": {
     "source": "template-modules/templates/suite-default/presentation.html",
@@ -138,6 +154,10 @@
   "templates/suite-default/presentation.typ": {
     "source": "template-modules/templates/suite-default/presentation.typ",
     "sha256": "aaf340df3ed0d32ef423b0d133afb0f685356c5ec9bc0dae8b7b112275246adf"
+  },
+  "templates/suite-default/template/LICENSE": {
+    "source": "template-modules/templates/suite-default/template/LICENSE",
+    "sha256": "b0eadc80e5a6569db016e508ec9cc6ec50cad65a7275aefe865088e130176f5c"
   },
   "templates/suite-default/template/fonts/source-sans-3/OFL.txt": {
     "source": "template-modules/templates/suite-default/template/fonts/source-sans-3/OFL.txt",
@@ -358,6 +378,10 @@
   "templates/suite-default/theme.typ": {
     "source": "template-modules/templates/suite-default/theme.typ",
     "sha256": "2142a560e95474a2cd052c52accf548d65d567df1d1745cc47b6abe6e2505458"
+  },
+  "themes/default/LICENSE": {
+    "source": "template-modules/themes/default/LICENSE",
+    "sha256": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73"
   },
   "themes/default/manifest.yaml": {
     "source": "template-modules/themes/default/manifest.yaml",

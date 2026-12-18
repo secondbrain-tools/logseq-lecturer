@@ -13,6 +13,8 @@ The third-party/certifi directory contains the MPL-covered certificate bundle,
 package source and original notice. See licenses/texts/MPL-2.0 for the terms.
 The matching appimage-runtime-source.tar.xz contains the launcher rebuild
 inputs. The desktop app and plugin use GPL-3.0-only. Their LICENSE files
-are in the respective apps directories. To rebuild just the plugin, run
+are in the respective apps directories. The project-owned templates and
+export resources use MIT as described in LICENSES.md. Keep the notices
+in the individual resource directories. To rebuild just the plugin, run
 `npm ci` and `npm run build --workspace logseq-plugin-lecturer` at the
 extracted root. See apps/lecturer-plugin/README.md for installation.

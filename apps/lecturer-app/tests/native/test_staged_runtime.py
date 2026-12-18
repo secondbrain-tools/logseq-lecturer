@@ -81,5 +81,6 @@ def test_document_renderer_also_uses_the_captured_typst_module_and_fonts(tmp_pat
  monkeypatch.setattr(importlib.resources,'files',forbidden)
  result=DocumentRenderer(resource_bundle=bundle).render(p)
  assert result.resources['resources/native.typ']==bundle['resources/native.typ']
+ assert b'Logseq Lecturer contributors' in bundle['resources/LECTURER-LICENSE.txt']
  assert all(data==bundle[path] for path,data in result.resources.items() if path!='resources/theme.json')
  assert json.loads(result.resources['resources/theme.json'])=={'values':{},'extensions':{},'tokens':{}}

@@ -25,21 +25,29 @@ repositories and working FUSE. Use a clean checkout. Inspect the source file
 list before sharing any archive.
 
 1. After both builds, run `python3 scripts/license_inputs.py --products`. Resolve
-   each reported path against the actual upstream package. Recheck native build
-   inputs and the compiler when a stripped library changes. Confirm separately
-   that optional viewers and host tools have the intended scope.
+   each reported path against the actual upstream package. Follow the package
+   review in `LICENSES.md` for Typst, Jogs, Pillow and CPython. Check local
+   modifications and verify the official launcher against its toolchain pin.
+   Alpine packages are needed for the replacement build. The original Alpine
+   package revisions are outside the review. Confirm the scope of optional
+   viewers and host tools.
 2. Run `python3 scripts/release.py license-preview`. The unqualified preview in
    `build/license-preview/` keeps the candidate untouched. The first run downloads
    hash-pinned sources. Compare the offline HTML with the four products and the
-   CycloneDX inventory. Inspect a generated presentation for redistributed notices.
+   CycloneDX inventory. The Typst entry points to the wheel SBOM inside the
+   extracted AppImage. The release inventory marks coverage as incomplete
+   even after approval because native dependencies can be missing from the
+   available reports. Inspect a generated presentation for redistributed notices.
 3. Unpack each source archive into a separate empty directory. Review and follow
    its BUILD.md. The application archive includes the MPL files under
    `third-party/certifi/`. The launcher archive includes libfuse, the upstream
    patch and the replacement procedure. Verify the source matches all changes.
-4. Resolve the outstanding items in `licenses/approval.json` using the repository
-   licensing guide. Do not approve incomplete native provenance or treat the
-   preview as a verified release. Changed inputs require fresh review and
-   changed candidate bytes require new qualification.
+4. Resolve each check listed in `pending` in `licenses/approval.json`. Follow
+   the Release review section of `LICENSES.md` to record the evidence, inventory
+   digest and explicit approval. An empty list alone does not grant approval.
+   Do not approve incomplete native provenance or treat the preview as a verified
+   release. Changed inputs require fresh review and changed candidate bytes
+   require new qualification.
 
 ## Publish manually
 
@@ -49,7 +57,7 @@ Product SemVer is in VERSION. Run version:sync and then regenerate the npm/uv lo
 
 ## Scope of qualification
 
-AppImage embeds CPython 3.13.18 with Tcl/Tk 9 built for Xft font rendering, the DejaVu fonts of the desktop window, Typst and locked Python runtime dependencies. The build stops if the interpreter's Tk lacks Xft. The build leaves out the runtime parts the app does not use: the shared `libpython` library (the interpreter has CPython built in), pip, IDLE, the C headers, the build configuration and the CPython test modules. It strips the symbol tables and debug information from all native files except the Tk libraries, which the Xft check reads. Before packaging, the build checks the result and stops if one of these parts is still present, a native file still carries symbols, or a file still needs `libpython`. Building therefore needs `strip` and `readelf` from GNU binutils. Host display libraries and a browser remain system prerequisites. FFmpeg, Draw.io and Chromium for specialized conversion remain external tools. Terminal terminfo data is excluded from the embedded archive; the GUI/CLI do not provide a terminal emulator.
+AppImage embeds CPython 3.13.18 with Tcl/Tk 9 built for Xft font rendering, the DejaVu fonts of the desktop window, Typst and locked Python runtime dependencies. The build stops if the interpreter's Tk lacks Xft. The build leaves out the runtime parts the app does not use: the shared `libpython` library (the interpreter has CPython built in), pip, IDLE, the C headers, the build configuration, the CPython test modules and the optional `_dbm` extension that embeds Berkeley DB. The build verifies that the embedded interpreter can create and reopen a temporary database using the SQLite backend of Python’s `dbm` package. It strips the symbol tables and debug information from all native files except the Tk libraries, which the Xft check reads. Before packaging, the build checks the result and stops if one of these parts is still present, a native file still carries symbols, or a file still needs `libpython`. Building therefore needs `strip` and `readelf` from GNU binutils. Host display libraries and a browser remain system prerequisites. FFmpeg, Draw.io and Chromium for specialized conversion remain external tools. Terminal terminfo data is excluded from the embedded archive; the GUI/CLI do not provide a terminal emulator.
 
 Mounted AppImage/FUSE behavior is required for release promotion. The installed CI matrix sets SUITE_REQUIRE_MOUNT=1 and installs the FUSE library. A host without /dev/fuse can execute the extracted/AppDir checks without this flag, but the resulting receipt cannot pass release:check. These checks cover Linux. They do not establish Windows or macOS support.
 

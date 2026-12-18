@@ -5,6 +5,13 @@ It retains the layout system without institutional decoration. Both output types
 are supported. The suite's user book contains the theme selection/customization
 procedure in its Themes chapter.
 
+## Reusing this template
+
+The original Suite Default template files use the MIT License. Keep
+[the template license and third-party notices](template/LICENSE) with copies.
+The fonts, Reveal theme and Tabler icons retain their own terms. Your lesson
+content is outside the template license.
+
 ## Customization entry points
 
 - The bundled `default` Theme owns the shared neutral palette. A derived Theme

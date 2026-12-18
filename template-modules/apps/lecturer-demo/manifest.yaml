@@ -17,6 +17,7 @@ inject:
   html-head:
     - app/demo.css
 include-paths:
+  - app/LICENSE
   - app/include.js
   - app/experiment.js
   - app/views.js

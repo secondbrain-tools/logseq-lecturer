@@ -19,6 +19,24 @@ FIELDS = (
 UNKNOWN = {"unknown", "none", "pending", "noassertion", "tbd", "unreviewed"}
 
 
+def approval_problems(decision, review_hash):
+    """Report each condition that prevents release approval."""
+    errors = []
+    if decision.get("approved") is not True:
+        errors.append("approved must be true")
+    if decision.get("reviewSha256") != review_hash:
+        errors.append("reviewSha256 is missing or stale")
+    evidence = decision.get("nativeEvidence")
+    if not isinstance(evidence, str) or not evidence.strip():
+        errors.append("nativeEvidence needs an evidence reference")
+    pending = decision.get("pending")
+    if not isinstance(pending, list):
+        errors.append("pending must be a list")
+    elif pending:
+        errors.extend(f"pending: {item}" for item in pending)
+    return errors
+
+
 def review_dependencies(observed, records, previous=()):
     """Return all discrepancies, including stale entries. Never rewrite a review."""
     errors = []

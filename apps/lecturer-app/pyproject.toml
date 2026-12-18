@@ -39,7 +39,7 @@ namespaces = true
 [tool.setuptools.package-data]
 "app" = ["licenses/notices.json", "fonts/*", "assets/*", "builtin_artifacts/**/*", "builtin_artifacts/**/.*", "typst-packages/**/*", "typst-packages/manifest.json"]
 "app.contracts" = ["*.json", "README.md"]
-"app.renderer" = ["resources/*.css", "resources/*.html", "resources/*.typ", "resources/*.json", "resources/table-designs/*.css", "resources/runtime/*"]
+"app.renderer" = ["resources/LECTURER-LICENSE.txt", "resources/*.css", "resources/*.html", "resources/*.typ", "resources/*.json", "resources/table-designs/*.css", "resources/runtime/*"]
 
 [build-system]
 requires = ["setuptools==80.9.0"]

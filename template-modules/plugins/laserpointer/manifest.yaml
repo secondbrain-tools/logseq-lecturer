@@ -7,4 +7,4 @@ outputs: [presentation]
 inject:
   html-body-end: [native-plugin.js]
 
-include-paths: [laserpointer.js, native-plugin.js]
+include-paths: [laserpointer.js, native-plugin.js, LICENSE]

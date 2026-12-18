@@ -30,6 +30,8 @@ MARKUPSAFE_ACCELERATOR='python/lib/python3.13/site-packages/markupsafe/_speedups
 UNUSED=(MARKUPSAFE_ACCELERATOR,'python/lib/libpython3*.so*','python/include','python/lib/pkgconfig','python/lib/python3.13/config-*','python/bin/python3*-config',
  'python/lib/python3.13/ensurepip','python/lib/python3.13/site-packages/pip','python/lib/python3.13/site-packages/pip-*.dist-info','python/bin/pip*',
  'python/lib/python3.13/idlelib','python/bin/idle*','python/bin/pydoc*',
+ # The pinned CPython build links Berkeley DB into the optional ndbm backend.
+ 'python/lib/python3.13/lib-dynload/_dbm.*so',
  'python/lib/python3.13/lib-dynload/_test*.so','python/lib/python3.13/lib-dynload/_xxtestfuzz*.so','python/lib/python3.13/lib-dynload/xx*.so')
 
 def unused_parts(app):return sorted({p for pattern in UNUSED for p in app.glob(pattern)})
@@ -73,6 +75,19 @@ def require_slim(app):
   if 'Shared library: [libpython' in readelf('-d',p):problems.append(f'libpython needed by {p.relative_to(app)}')
  if problems:raise ValueError('AppDir is not slim: '+'; '.join(problems))
 
+def write_apprun(app):
+ # Use only shell builtins before exec. Offline qualification clears PATH.
+ launcher=app/'AppRun'
+ launcher.write_text("""#!/bin/sh
+case "$0" in
+  */*) HERE=${0%/*} ;;
+  *) HERE=. ;;
+esac
+export PYTHONDONTWRITEBYTECODE=1
+exec "$HERE/python/bin/python3.13" -I -m app "$@"
+""")
+ launcher.chmod(0o755)
+
 def main():
  c=json.loads((R/'scripts/appimage-toolchain.json').read_text());archive=cached(c['python']);tool=cached(c['appimagetool']);tool.chmod(0o755)
  base=R/'build/appimage';base.mkdir(parents=True,exist_ok=True);app=base/'Lecturer.AppDir'
@@ -89,6 +104,16 @@ def main():
  run('uv','pip','install','--python',python,'--no-deps','-r',requirements,wheel[0])
  slim_appdir(app);require_slim(app);require_xft_tk(app/'python/lib')
  run(python,'-I','-B','-c',"""
+import dbm, importlib.util, tempfile
+from pathlib import Path
+assert importlib.util.find_spec('_dbm') is None, 'Unexpected Berkeley DB backend'
+with tempfile.TemporaryDirectory() as tmp:
+ path = str(Path(tmp) / 'probe')
+ with dbm.open(path, 'n') as store:
+  store['probe'] = b'ok'
+ assert dbm.whichdb(path) == 'dbm.sqlite3'
+ with dbm.open(path, 'r') as store:
+  assert store['probe'] == b'ok'
 from jinja2 import Environment
 from markupsafe import escape
 assert escape.__module__ == 'markupsafe._native'
@@ -98,7 +123,7 @@ assert Environment(autoescape=True).from_string('{{ value }}').render(value='<a>
  run('python3',R/'scripts/builtin_inventory.py',catalog)
  from license_inputs import bundled,records
  (catalog.parent/'licenses/runtime.json').write_bytes(bundled(records(),image=True))
- (app/'AppRun').write_text('#!/bin/sh\nHERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"\nexport PYTHONDONTWRITEBYTECODE=1\nexec "$HERE/python/bin/python3.13" -I -m app "$@"\n');(app/'AppRun').chmod(0o755)
+ write_apprun(app)
  (app/'lecturer.desktop').write_text('[Desktop Entry]\nType=Application\nName=Logseq Lecturer\nExec=AppRun\nIcon=lecturer\nCategories=Office;\nTerminal=false\n')
  shutil.copyfile(R/'apps/lecturer-app/app/assets/lecturer.svg',app/'lecturer.svg')
  (app/'.DirIcon').symlink_to('lecturer.svg')

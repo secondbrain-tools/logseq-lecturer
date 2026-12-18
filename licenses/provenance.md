@@ -4,6 +4,24 @@ The first technical inspection used the Linux x86_64 build of 0.10.0. The
 inventory reflects the working catalog including Tabler Icons, the Three.js
 subset and Source Sans 3. It does not certify other platforms.
 
+## Native evidence for 0.10.0
+
+The inspected Linux x86_64 AppImage has SHA-256
+`261e4becf5fb038fb64c54d4c450de884edf6f0fd9e2efbe08c8a28a0c690357`.
+Its 94 native files match `texts/native.json`. The installed CPython, Typst
+and Pillow license files match the recorded texts. The six Jogs files match
+the published package. The Typst wheel SBOM digest is recorded in review.json.
+
+The first 944632 bytes match the official 20251108 x86_64 launcher after
+restoring the 16 zero bytes at offset `0xe3900` that appimagetool populates.
+The normalized launcher SHA-256 is
+`2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d`.
+The matching ELF build ID is `a87aaf5da1bf2ef30becedd1aa58e217818fb503`.
+The launcher has no ELF interpreter or shared library requirements.
+The replacement test still needs a working FUSE mount on each target host.
+The marked replacement loaded during extraction. The local host denied both
+mounts. This evidence covers package inspection only.
+
 ## Recheck the upstream evidence
 
 - Compare the package-specific files under `texts/` with the license files
@@ -15,6 +33,12 @@ subset and Source Sans 3. It does not certify other platforms.
   Use the output after stripping. A local extension build can differ even with
   the same package version. Verify its sources, compiler and linkage before
   updating any fingerprint.
+- The full CPython 3.13.18 build archive for Linux x86_64 (20261208,
+  pgo+lto) identifies the static Berkeley DB library in the `_dbm` entry
+  of `python/PYTHON.json`. The AppImage removes that optional extension.
+  Check that the packed interpreter cannot load `_dbm` and that a fresh
+  database created with `dbm` reopens using `dbm.sqlite3`. Recheck the
+  upstream manifest for other uses of Berkeley DB on interpreter updates.
 - MarkupSafe 2.1.5 can build an optional CPython accelerator with the host
   compiler. The AppImage removes that binary before packing. It keeps the
   upstream Python implementation, C source and license notice. The build
@@ -31,22 +55,24 @@ subset and Source Sans 3. It does not certify other platforms.
 - The [type2-runtime source](https://github.com/AppImage/type2-runtime/tree/dd6cebe)
   identifies the libfuse and squashfuse archive hashes and the mount patch.
   Its Makefile also links mimalloc. The source URLs and digests are in
-  scripts/license_sources.py. Check the precise Alpine base library versions
-  against the original launcher build. The supplied mimalloc, musl, zstd and
-  ncurses notices were collected from upstream projects. Their presence does
-  not establish which patches were used.
-- `texts/rust.json` records 177 versioned crate paths observed in the Typst
-  extension. Check each release at
-  `https://static.crates.io/crates/NAME/NAME-VERSION.crate` against its SHA-256
-  and Cargo.toml. The text table deduplicates license files by their UTF-8
-  digest. Some archives refer to workspace licenses. Review those upstream
-  roots and all additional attribution requirements, including bundled font
-  data. Binary paths can omit compiled dependencies. Reconcile this list
-  with build records before approving it.
-- `texts/Jogs` is a plain-text copy of the bundled Jogs attribution report.
-  Review the QuickJS revision against the WebAssembly build. MathJax and
-  mhchemparser are identified in the m-jaxon NOTICE. Recheck both the
-  packaged files and their generated use.
+  scripts/license_sources.py. For the [20251108 release](https://github.com/AppImage/type2-runtime/releases/tag/20251108),
+  compare the x86_64 runtime and debug file build IDs with `readelf -n`.
+  The matching debug file has SHA-256
+  `1f3c4a8439e344d74b61bfd0610b89e8499453791bbc3c5b4ae38c181fe54942`.
+  Its source paths identify musl 1.2.5. The version functions in the runtime
+  identify zlib 1.3.1, zstd 1.5.6 and mimalloc 2.1.7. The upstream
+  [Dockerfile](https://github.com/AppImage/type2-runtime/blob/dd6cebe/scripts/docker/Dockerfile)
+  uses Alpine 3.21. Its original package revisions and distribution patches
+  remain unverified. A replacement build can resolve different revisions.
+- `texts/rust.json` retains notices for crate paths observed in the Typst
+  extension. The release SBOM also records the location and SHA-256 of the
+  original CycloneDX report under the wheel's dist-info directory. Compare
+  that file directly with the pinned wheel on upgrades. It describes the
+  upstream build and may include code absent from the final extension.
+- Compare all six Jogs files with the published package. Keep its LICENSE
+  and license.html with the WebAssembly module. `texts/Jogs` is the offline
+  plain-text copy of the bundled attribution report. MathJax and mhchemparser
+  are identified in the m-jaxon NOTICE.
 - The vendored [CycloneDX 1.6 schemas](https://github.com/CycloneDX/specification/tree/1.6/schema)
   use the upstream Apache license in schema/LICENSE. The validator resolves
   the SPDX enumeration locally.
@@ -54,6 +80,6 @@ subset and Source Sans 3. It does not certify other platforms.
 ## Review decisions
 
 A technical inspection records observed files and a proposed compatibility
-assessment. A maintainer resolves the outstanding evidence in approval.json
-before a release. Retain the review basis in version control. The preview
-uses an incomplete composition while that review is open.
+assessment. Retain the review basis in version control and follow the
+[release review procedure](../LICENSES.md#release-review) to record the
+decision. The SBOM reports incomplete coverage independently of the approval decision.

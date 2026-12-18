@@ -103,6 +103,7 @@ entrypoints:
   presentation: presentation.html
   document: presentation.typ
 include-paths:
+- template/LICENSE
 - presentation.html
 - presentation.typ
 - template/fonts/source-sans-3/OFL.txt

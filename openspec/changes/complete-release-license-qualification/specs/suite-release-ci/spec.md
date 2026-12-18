@@ -4,11 +4,23 @@
 
 ### Requirement: Establish native provenance before approval
 
-The maintainer SHALL reconcile the distributed component inventory with exact build records for embedded and statically linked libraries, including applied changes, notices and matching source access. Release approval SHALL identify the reviewer, native evidence and current review digest.
+The release review SHALL verify upstream package evidence. For the official AppImage launcher, it SHALL verify the pinned binary against the packaged launcher and retain the upstream revision, known library notices, SBOM entries, libfuse sources, patches and replacement procedure. Reconstructing the original Alpine build environment and its package revisions is outside this review. Release CI SHALL accept the approval record without a maintainer name only when approved is the boolean true, reviewSha256 matches the current inventory, nativeEvidence contains a nonblank evidence reference and pending is an empty list. A name SHALL NOT substitute for approval.
 
-#### Scenario: An extension lacks dependency evidence
-- **WHEN** a Typst extension matches a package version but its linked libraries cannot be established
-- **THEN** the review identifies the unresolved extension and candidate creation remains blocked
+#### Scenario: Reject a replacement of the pinned launcher
+- **WHEN** a byte of the launcher code changes while the SquashFS payload stays intact
+- **THEN** AppImage inspection identifies a launcher mismatch before extracting the payload
+
+#### Scenario: Approve the reviewed inventory
+- **WHEN** licenses/approval.json records explicit approval, the current digest, a native evidence reference and an empty pending list without a maintainer name
+- **THEN** the approval check returns the decision digest for candidate creation
+
+#### Scenario: Complete the checklist before making a decision
+- **WHEN** the evidence reference and digest are current and pending is empty but approved is false
+- **THEN** candidate creation reports the missing approval and stops before inspecting the products
+
+#### Scenario: An upstream notice changes
+- **WHEN** the installed Pillow license changes while the wheel version stays the same
+- **THEN** inspection rejects the AppImage and identifies the Pillow license path
 
 ### Requirement: Prove the production qualification path
 
@@ -21,3 +33,55 @@ Release CI SHALL require a successful mounted replacement launcher test on Ubunt
 #### Scenario: Promote matching materials
 - **WHEN** both mounted jobs and native qualification pass for the approved candidate
 - **THEN** assembly supplies the four products and four companions with matching checksums and the final check leaves every file unchanged without creating a GitHub Release
+
+## MODIFIED Requirements
+
+### Requirement: Review every dependency change
+
+Local and pull request checks SHALL reconcile additions, upgrades, downgrades, replacements, removals and changes in bytes, terms, linkage, patches or scope against the reviewed inventory. Compare inputs and outputs including direct, transitive and optional packages, vendored code, bundles, native and static code, fonts, templates, WebAssembly and exported resources. Classify build, test and host inputs separately and reassess them when shipped. Apply the review units defined in Require evidence for each distributed component.
+
+#### Scenario: An upgrade brings a new transitive library
+- **WHEN** a Requests upgrade adds a package absent from the review
+- **THEN** the pull request check identifies the dependency path and missing review and fails even if the build succeeds
+
+#### Scenario: Replace a vendored file without changing its version
+- **WHEN** the Three.js bundle changes under the same version and only the generated catalog hashes are refreshed
+- **THEN** the check identifies the unreviewed digest and blocks the change until the source, transformation and applicable notices are reviewed
+
+#### Scenario: Reclassify a tool when its code starts shipping
+- **WHEN** code from a package previously confined to tests appears in the plugin bundle
+- **THEN** CI rejects the test-only classification and requests plugin redistribution evidence
+
+#### Scenario: Remove an optional dependency
+- **WHEN** the last use of a library disappears from the resolved inputs and packages
+- **THEN** the check rejects a stale shipped entry and passes after reconciliation removes it from current materials while leaving past releases intact
+
+### Requirement: Require evidence for each distributed component
+
+Review records SHALL identify upstream, version or immutable revision, digest, affected artifacts or outputs, license evidence and chosen terms, modifications, grant compatibility, obligations, fulfillment evidence and reviewer. Unknown or incompatible terms, incomplete coverage and stale or missing evidence SHALL fail with the component or path, affected scope and required correction. Regenerating an inventory SHALL NOT constitute approval.
+
+For Typst, Jogs, Pillow and CPython, the pinned upstream package SHALL be the review unit for internal native dependencies. Verify package identity, shipped bytes, upstream license and notices, local changes and known obligations. Preserve available transitive SBOM information without requiring individual approval of internal libraries or a reconstructed static link graph. Separately installed or vendored components and the launcher retain their own review.
+
+#### Scenario: Retain the upstream Typst inventory
+- **WHEN** the reviewed Typst package includes a wheel SBOM with a crate absent from the local notice index
+- **THEN** the release SBOM identifies the embedded report and its digest, and the extra crate requires no separate approval
+
+#### Scenario: A new font has no redistribution evidence
+- **WHEN** a maintainer adds a font to Suite Default and regenerates the inventory without a license
+- **THEN** the check names the font path and affected template and requests evidence of redistribution rights
+
+### Requirement: Qualify license materials against the candidate
+
+Release CI SHALL verify the suite-distribution materials against all four product files, bind companion hashes before qualification and recheck them read-only before promotion. Reject missing or extra components, failed inspection, unmet obligations, inconsistent notices or sources, invalid SBOM data and changed bytes. Report the discrepancy and withhold the verified bundle. Changed materials SHALL require a fresh candidate and qualification.
+
+#### Scenario: Discover an embedded component outside the lockfile
+- **WHEN** an AppImage launcher build includes libfuse but its reviewed build inputs omit the library
+- **THEN** candidate verification names the launcher and missing provenance and emits no passing candidate
+
+#### Scenario: Detect a changed notice after qualification
+- **WHEN** a downloaded notice file differs by one byte from the qualified candidate
+- **THEN** assembly and the read-only release check reject the old receipts without regenerating the file
+
+#### Scenario: Refuse promotion of an inventory preview
+- **WHEN** a schema-valid inventory exists but the approval record has no explicit approval or native evidence
+- **THEN** candidate creation reports the pending review and refuses promotion

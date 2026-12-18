@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "change": "complete-release-license-qualification",
+  "evidence": "verification.md",
+  "inputs": [],
+  "requirements": {
+    "status": "pending",
+    "reason": "Both deltas await qualification and authorized integration.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "Review the final scope after launcher qualification.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "The implementation map and references await integration.",
+    "files": [],
+    "references": []
+  }
+}

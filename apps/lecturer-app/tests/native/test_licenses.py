@@ -1,4 +1,5 @@
 import json
+import shutil
 import tkinter as tk
 from unittest.mock import Mock, patch
 
@@ -53,10 +54,23 @@ def test_local_search_only_opens_explicit_link():
 def test_presentation_keeps_redistribution_notices(tmp_path):
     from test_app_components import (app_component_fixture, DEMO_APP, DEMO_COMPONENTS,
                                      PageHeaderSelection)
+    plugins = ('laserpointer', 'rectdraw', 'scalemenu')
     with app_component_fixture(tmp_path, DEMO_APP, DEMO_COMPONENTS) as (processor, identity):
         result = processor.export(identity, requested=('presentation',), requests={
-            'presentation': PageHeaderSelection(apps=(DEMO_APP,))})
-    output = result.generation.directory / 'presentation'
+            'presentation': PageHeaderSelection(apps=(DEMO_APP,), plugins_add=plugins)})
+    output = shutil.copytree(result.generation.directory / 'presentation', tmp_path / 'relocated')
+    assert not (output/'LICENSE').exists()
+    template = (output/'template/LICENSE').read_text()
+    assert 'does not license your content' in template
+    assert 'Paweł Kuna' in template and 'Hakim El Hattab' in template
+    for path in ('template/LICENSE', 'resources/LECTURER-LICENSE.txt',
+                 f'apps/{DEMO_APP}/app/LICENSE', *(f'plugin/{p}/LICENSE' for p in plugins)):
+        text = (output/path).read_text()
+        assert 'Copyright (c) 2026 Logseq Lecturer contributors' in text
+        assert 'Permission is hereby granted' in text and 'THE SOFTWARE IS PROVIDED' in text
+    for plugin in plugins:
+        assert (output/f'plugin/{plugin}/{plugin}.js').is_file()
+        assert f'plugin/{plugin}/LICENSE' not in (output/'index.html').read_text()
     assert 'Hakim El Hattab' in (output/'resources/runtime/REVEAL-LICENSE.txt').read_text()
     assert 'Ivan Sagalaev' in (output/'resources/runtime/HIGHLIGHT-LICENSE.txt').read_text()
     assert 'MIT License' in (output/'apps'/DEMO_APP/'app/three-license.txt').read_text()

@@ -165,8 +165,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked apps/lecturer-app/app/renderer/resources/runtime/REVEAL-LICENSE.txt against 5.1.0 package inputs.",
+    "evidence": "The Reveal runtime and Suite Default white.css match the 5.1.0 distribution files. Both the template and runtime carry the Reveal MIT notice.",
     "inputs": {
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/white.css": "5aa3a4e430f08e158a2d4f98a7fc7184f5ef3655942bb53ba86863fc936a2cf0",
       "apps/lecturer-app/app/renderer/resources/runtime/REVEAL-LICENSE.txt": "34014800f4126ac2525e224166f099f26628612e95c41f76d70841b63138c989",
       "apps/lecturer-app/app/renderer/resources/runtime/reveal.css": "9cbc5082797d938f0ee780328790a131ae3d7bc5c09c176e77927c174f29e60a",
       "apps/lecturer-app/app/renderer/resources/runtime/reveal.js": "bdc99754f36fb1c2da172679fe50ad255a069dfaa5f52efa69bc4dd22ed9a17f"
@@ -215,7 +216,7 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/LICENSE, licenses/texts/Jogs against 0.2.4 package inputs.",
+    "evidence": "All six files match the published 0.2.4 package. The package retains LICENSE and license.html alongside jogs.wasm. The plain-text attribution report accompanies the offline notices.",
     "inputs": {
       "apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/LICENSE": "eb8f1352ffa1cedb20fc9f84ebb470c3a1670684d2bb2e21b7b6cc5384cf754b",
       "apps/lecturer-app/app/typst-packages/preview/jogs/0.2.4/README.md": "105469adaa40bb0bc412a4ff6d580ee3249a2920bc779410cf5d15168799b33d",
@@ -538,7 +539,7 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against 12.0.0 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "The pinned 12.0.0 wheel supplies the matching license and combined codec notices. All 26 stripped native files match the AppImage inventory.",
     "inputs": {
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052",
       "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
@@ -607,7 +608,7 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/typst against 0.15.0 package inputs. The shared python-files.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "The pinned 0.15.0 wheel supplies the matching Apache-2.0 text and CycloneDX report. The stripped extension matches the native inventory. Retain the wheel report alongside existing crate notices.",
     "inputs": {
       "licenses/texts/python-files.json": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493",
       "licenses/texts/rust.json": "5fedc78ec79826687f241c1f0b6e1685334ec4221c9440462622fd43b6ff2027",
@@ -625,6 +626,7 @@
     "scope": [
       "appimage"
     ],
+    "upstreamSbomSha256": "5d6dbdfcc668a014a3d9fa62051bf0b8f6be6023d62384ee80958e34af957dda",
     "url": "https://pypi.org/project/typst/0.15.0/",
     "version": "0.15.0"
   },
@@ -653,12 +655,12 @@
     "version": "2.2.2"
   },
   {
-    "changes": "Embedded in the stripped runtime. Tk retains symbols.",
+    "changes": "The stripped runtime omits the optional _dbm extension linked to Berkeley DB. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/CPython against 3.13.18 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "The 3.13.18 standalone distribution dated 20261208 supplies the matching LICENSE.txt. The AppImage retains 67 matching native files after stripping with the Tk exception. It omits the optional Berkeley DB extension and retains the SQLite backend.",
     "inputs": {
       "licenses/texts/CPython": "78b12c3a81360b357002334f0e70ea0e92eebf7a9b358805c03c48484945f3bb",
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854"
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc"
     },
     "license": "PSF-2.0",
     "name": "CPython",
@@ -676,9 +678,9 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/tcl against 9.0.5 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/tcl against 9.0.5 package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/tcl": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16"
     },
     "license": "TCL",
@@ -697,9 +699,9 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/tk against 9.0.5 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/tk against 9.0.5 package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/tk": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198"
     },
     "license": "TCL",
@@ -718,9 +720,9 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/thread against 3.0.7 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/thread against 3.0.7 package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/thread": "0a03981c40f7813ce6ddbdfce9882020bcfd696ea044b21ef07619ed9b86abae"
     },
     "license": "TCL",
@@ -739,10 +741,10 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/itcl against 4.3.9 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/itcl against 4.3.9 package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
       "licenses/texts/itcl": "b61edfaeead97546bc62b1f205b046f2e440b83bfc517bc0932b93bc3d505865",
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854"
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc"
     },
     "license": "BSD and inherited terms",
     "name": "Itcl",
@@ -760,9 +762,9 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/ncurses against ABI 6 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/ncurses against ABI 6 package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/ncurses": "0413b2f4ea863194c174673032f0fca84f1ea1ed4eed6476baea68c075a631ce"
     },
     "license": "MIT-style",
@@ -781,10 +783,10 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/Apache-2.0 against 3.5.10 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/Apache-2.0 against 3.5.10 package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
       "licenses/texts/Apache-2.0": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854"
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc"
     },
     "license": "Apache-2.0",
     "name": "OpenSSL (Python)",
@@ -803,10 +805,10 @@
   {
     "changes": "Embedded in the stripped runtime. Tk retains symbols.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/Apache-2.0 against 3.6.3 package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/Apache-2.0 against 3.6.3 package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
       "licenses/texts/Apache-2.0": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854"
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc"
     },
     "license": "Apache-2.0",
     "name": "OpenSSL (Typst)",
@@ -825,7 +827,7 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/type2-runtime against dd6cebe package inputs.",
+    "evidence": "The packaged launcher matches the pinned 20251108 x86_64 binary after normalizing the appimagetool digest field. The source archive includes revision dd6cebe, the libfuse mount patch and the replacement procedure. See licenses/provenance.md for the binary comparison and build limitations.",
     "inputs": {
       "licenses/texts/type2-runtime": "aa154fc9070614bbe7921f89db11efd1dba7a1f3a41685958110e2230f9c0ca1",
       "scripts/appimage-toolchain.json": "c13614fe89a0981625da37e709f654a1857344294e1292b2ba4ea4d2fe33e1c2"
@@ -890,7 +892,7 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/zlib against 1.3.1 package inputs.",
+    "evidence": "zlibVersion points to 1.3.1 in the pinned launcher. The notice matches the versioned upstream text. The exact Alpine package revision remains unverified.",
     "inputs": {
       "licenses/texts/zlib": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
       "scripts/appimage-toolchain.json": "c13614fe89a0981625da37e709f654a1857344294e1292b2ba4ea4d2fe33e1c2"
@@ -912,7 +914,7 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/zstd against dd6cebe build package inputs.",
+    "evidence": "ZSTD_versionString points to 1.5.6 in the pinned launcher. The notice matches the versioned upstream text. The exact Alpine package revision remains unverified.",
     "inputs": {
       "licenses/texts/zstd": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
       "scripts/appimage-toolchain.json": "c13614fe89a0981625da37e709f654a1857344294e1292b2ba4ea4d2fe33e1c2"
@@ -929,14 +931,14 @@
       "appimage"
     ],
     "url": "https://github.com/facebook/zstd",
-    "version": "dd6cebe build"
+    "version": "1.5.6"
   },
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/musl against dd6cebe build package inputs.",
+    "evidence": "The matching runtime debug file records the musl-1.2.5 source path. The notice matches the versioned upstream text. The exact Alpine package revision remains unverified.",
     "inputs": {
-      "licenses/texts/musl": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+      "licenses/texts/musl": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
       "scripts/appimage-toolchain.json": "c13614fe89a0981625da37e709f654a1857344294e1292b2ba4ea4d2fe33e1c2"
     },
     "license": "MIT and additional terms",
@@ -951,14 +953,14 @@
       "appimage"
     ],
     "url": "https://musl.libc.org",
-    "version": "dd6cebe build"
+    "version": "1.2.5"
   },
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/mimalloc against dd6cebe build package inputs.",
+    "evidence": "mi_version returns 217, matching MI_MALLOC_VERSION in the v2.1.7 header. The notice matches the versioned upstream text. The exact Alpine package revision remains unverified.",
     "inputs": {
-      "licenses/texts/mimalloc": "82ade5d7d9b029044b5fbbc326207fc47c2d44ee4dd71e8a559c36d728217de9",
+      "licenses/texts/mimalloc": "19c99805e7a44a34b297a75d1edea9985e300066dfc024d5c99d4236d4573b5d",
       "scripts/appimage-toolchain.json": "c13614fe89a0981625da37e709f654a1857344294e1292b2ba4ea4d2fe33e1c2"
     },
     "license": "MIT",
@@ -973,14 +975,14 @@
       "appimage"
     ],
     "url": "https://github.com/microsoft/mimalloc",
-    "version": "dd6cebe build"
+    "version": "2.1.7"
   },
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "MIT-style",
@@ -1000,9 +1002,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "BSD-2-Clause",
@@ -1022,9 +1024,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "MIT",
@@ -1044,9 +1046,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "FTL",
@@ -1066,9 +1068,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "MIT-style",
@@ -1088,9 +1090,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "IJG, BSD and Zlib",
@@ -1110,9 +1112,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "MIT",
@@ -1132,9 +1134,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "XZ terms",
@@ -1154,9 +1156,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "BSD-2-Clause",
@@ -1176,9 +1178,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "libpng-2.0",
@@ -1198,9 +1200,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "libtiff",
@@ -1220,9 +1222,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "BSD-3-Clause",
@@ -1242,9 +1244,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "MIT-style",
@@ -1264,9 +1266,9 @@
   {
     "changes": "Distributed as supplied.",
     "compatibility": "compatible",
-    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. The shared native.json inventory omits only the MarkupSafe accelerator. This component retains its recorded bytes.",
+    "evidence": "Checked licenses/texts/pillow against Pillow 12.0.0 build package inputs. Removing _dbm from the shared native.json inventory left this component’s fingerprints unchanged.",
     "inputs": {
-      "licenses/texts/native.json": "f93ac2ca61b62f4d240bc66fc837816e23ae9c80ddc7c758d4f364a60794d854",
+      "licenses/texts/native.json": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc",
       "licenses/texts/pillow": "30178bf7aff9f8dc82afed35086cd378a9064e77fcb4380485f38b5da3377052"
     },
     "license": "BSD-3-Clause",
@@ -1334,9 +1336,11 @@
     ]
   },
   {
-    "evidence": "The rights holder selected GPL-3.0-only for both first-party products before publication. The npm lock contains development tools. The plugin compiler resolves local sources only. Lecturer assets are checked against the public catalog. Native fingerprints and crate texts are separately inspected as part of the AppImage.",
+    "changes": "Project-owned files distributed with the built-in catalog and renderer.",
+    "compatibility": "compatible",
+    "evidence": "The project owner selected MIT for Suite Default, the default theme, the Lecturer demo, laserpointer, rectdraw, scalemenu and the exported renderer resources. The scoped notices exclude user content and preserve third-party terms.",
     "inputs": {
-      "apps/lecturer-app/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/LICENSE": "4ba34265bcaecb1837c9a4fe68ce713e384f857df28f68b736de92410d8dbcb8",
       "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/comparison.js": "37bc01c4a557f0e27ca3d078397f774079da9b3d15afd8dae7f8c46801fb6d21",
       "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/controls.js": "7795749af96993e8dc354309921cc2574f9b3050ddee8f7d6cd985897a2d958a",
       "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/demo.css": "2401121263ef39c433b1cc6907212a0cced648c92757b8c778a8e57473e0a0ce",
@@ -1346,37 +1350,29 @@
       "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/stacks.js": "a83da3c80b1d696c2de0c7b9e1b4410c4372bd3e478e08980f52bd1a1cd4e1ae",
       "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/tray.js": "8a6b00f57998446e85b55ed1fe185d9ed6a32220cef76fa602c938f525a5bd5b",
       "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/views.js": "2936c0ccbb37a24a47eda2cdad3400d968f424727d1d2a66a76f7e149f116163",
-      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/manifest.yaml": "acd44b5daaa522003013dbb707b1a1beecd23ef3574541610b20304d2e6dc26e",
-      "apps/lecturer-app/app/builtin_artifacts/lecturer-builtin-manifest.json": "b224ce6d45f098c0c6f2a59c4c71fa1e55ee1f471a2a9370e152ab43ffa5f5ea",
-      "apps/lecturer-app/app/builtin_artifacts/plugins/browser-mounter/manifest.yaml": "446150d800ca9b26b60764e1c09323a5c1e1a5eaa9c4fa5b275a290cfcb94b70",
-      "apps/lecturer-app/app/builtin_artifacts/plugins/browser-mounter/native-provider.json": "5afc83ad13d6597c430f318232dd88cd30c129cd2d6243899ceeeeefc87da38a",
-      "apps/lecturer-app/app/builtin_artifacts/plugins/drawio-viewport/manifest.yaml": "b696d591c1389bb89610b663afd17c150bd0c69245f940531e42ef7b2642f642",
-      "apps/lecturer-app/app/builtin_artifacts/plugins/drawio-viewport/native-provider.json": "9eb752468c5f2204c2a00f467d672a48f7f4dda3c0980e5d34b1d4edd5caf936",
-      "apps/lecturer-app/app/builtin_artifacts/plugins/fragment-autoplay/manifest.yaml": "c2254e4151898798c56bf9ed6a747641cd4fffb53e7de2ad78afc22a6aa84aa4",
-      "apps/lecturer-app/app/builtin_artifacts/plugins/fragment-autoplay/native-provider.json": "4a0b79b61c19a72d91dde49cc10feda2f71fd7c154631b9eb1e76eb07a7131e4",
+      "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/manifest.yaml": "a4cd22173aee0b7dfd48918f17680d6c0b90e8c424607e3f978f0e33ff8ef13e",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/laserpointer/LICENSE": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73",
       "apps/lecturer-app/app/builtin_artifacts/plugins/laserpointer/laserpointer.js": "926906b13d11d0836bc28c704689d144f27efd6e58f55c258a34820aaa1c58d5",
-      "apps/lecturer-app/app/builtin_artifacts/plugins/laserpointer/manifest.yaml": "bed960985a19cb12e759e4e9f9b031b6d8341f32516ed3906e71b1f5000b1d02",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/laserpointer/manifest.yaml": "ce6cb0ab865a87f8253b14fc7d47dda1122a46fedd51037778fd981d26ab9171",
       "apps/lecturer-app/app/builtin_artifacts/plugins/laserpointer/native-plugin.js": "99814f27c7163e89c3d496c8cf79ba8ee1af17ae9c159e7ce507ed22bb261e60",
-      "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/manifest.yaml": "e304349cf5e6c040626597151f02e7f10f73d6ee06b86172c8678532b1e472e2",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/LICENSE": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/manifest.yaml": "4a93749852bcb709294adfccbfb48663f19c95bc9f3b2240f284ba9fcbb707be",
       "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/native-plugin.js": "5dfb57e53816cf4c424d213d98e3db3795bb407c0f303d6a8525a43db99a1139",
       "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/rectdraw.js": "cd4a7da4f10dad0efdf699442dd0c8330465a939571e0b169b253588f6a0283d",
-      "apps/lecturer-app/app/builtin_artifacts/plugins/revealjs/manifest.yaml": "3ace58fd5c27622e82d76cb79014b44ae94222ca9753892458820004ba5a24e7",
-      "apps/lecturer-app/app/builtin_artifacts/plugins/revealjs/native-provider.json": "ede9c7ecf1af97ac3ae89a1bf296918e0fe1aa00f2a648594039b05c367917fb",
-      "apps/lecturer-app/app/builtin_artifacts/plugins/scalemenu/manifest.yaml": "e07f886a0015857962c6a89884860e269648f517d940bf1a578a22d30a36aea2",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/scalemenu/LICENSE": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/scalemenu/manifest.yaml": "087873007a73c3346d8f1837d9cd0484e61f930243691687aba91de03aa759a8",
       "apps/lecturer-app/app/builtin_artifacts/plugins/scalemenu/native-plugin.js": "0c82fe1cbba6bf96cd946c3fb1d592f01c243575f1bafe9487ec69b8741b6232",
       "apps/lecturer-app/app/builtin_artifacts/plugins/scalemenu/scalemenu.js": "fff3d446369dd586cfc1eeaf40ec0b75bd3a40feae62f4ea5a588ad49c47a693",
-      "apps/lecturer-app/app/builtin_artifacts/runtimes/code-server/manifest.yaml": "541ad495ab46c807176c1f2ab70bb43f31ecf696bd6ab8e843703617a536efbd",
-      "apps/lecturer-app/app/builtin_artifacts/runtimes/code-server/serve.sh": "35f5e5dcbde8b89ce81afa96505028e186503e28c1f1484edeaf73923166b900",
-      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/README.md": "fad2b871a0a2e3b008a22cf6dad404addf10b530bc7ba5e8c122ee9e475704d8",
-      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/manifest.yaml": "ab26c18c0e4011012d0b600c502306b751ead35167c267a164a80fc7bf5a2816",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/README.md": "9375f609c796e15a8a5a8d11347a23368af24e49b4db00af27f456569926ea3f",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/manifest.yaml": "f607ec9b897d0a34492111a6a2820afd97128ca07c62e6e8ef654a6c6309c713",
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/presentation.html": "987d2a3c3a9dffd4c12ffb498238da0719aa19705df4cdbd6b2f8a89f82c123d",
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/presentation.typ": "aaf340df3ed0d32ef423b0d133afb0f685356c5ec9bc0dae8b7b112275246adf",
+      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/LICENSE": "b0eadc80e5a6569db016e508ec9cc6ec50cad65a7275aefe865088e130176f5c",
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/headings_lists.css": "6129158821693da0353b483df4aebdc08f3296807f50b92c57d057fe9b2aa8b5",
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/layout-spacing-system.css": "a1da28f59a60c3e49ffc6842ecfb088911b9b2212f1dd0996d3536d7450b2c5b",
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/layout.css": "aa8176b81400dc275c27ca89075dbed1f473dace39444ae9a1c93bb6337c8669",
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/layout.js": "30c47ae15a4188afe418bce115024bf915f020b163484bbed38956d74faf3f92",
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/native-adapter.css": "26d2597e4eef0824c895ad80a58bd4289d5a0879fe5bcf8d68bf16a8e5715f0d",
-      "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/white.css": "5aa3a4e430f08e158a2d4f98a7fc7184f5ef3655942bb53ba86863fc936a2cf0",
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/semantic-blocks.css": "2b7d10bd20d457bb4f110bdef37815b03c79c9c72c908c3450fbab7203382216",
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/table-designs/table-bullets.css": "1774c5c4268bc3239f3cd4ee09a6ec8e409804d662faa8ad1855a933b651cfda",
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/table-designs/topic-band-table.css": "70b7011b40ee225216f35d5f0c62945a210c9f89c8941d46e10d4db28e14cd20",
@@ -1391,12 +1387,60 @@
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/theme.css": "867be8dfba7b7623180dd2259a894df03ff2728edf90d3e26be447eb0984f15c",
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/variables.css": "9b4bdc8675ccd11c51c2e5fbcdfeb55aeca882b222283cc22c9929ab6acf2464",
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/theme.typ": "2142a560e95474a2cd052c52accf548d65d567df1d1745cc47b6abe6e2505458",
+      "apps/lecturer-app/app/builtin_artifacts/themes/default/LICENSE": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73",
       "apps/lecturer-app/app/builtin_artifacts/themes/default/manifest.yaml": "e1067665a80013e4ae3ceb0997266e64b095b1960e10dc0b79492ff5c559988d",
+      "apps/lecturer-app/app/renderer/resources/LECTURER-LICENSE.txt": "1d5af224b8904e292f4d99a1ca8108f5bed33f23baa07d238c091ee80a07ea9c",
+      "apps/lecturer-app/app/renderer/resources/native.css": "6dbabaa1594f66f9403665cb3e1d33c92a44c2023b0bfd6ca7dcbc3978c70159",
+      "apps/lecturer-app/app/renderer/resources/native.typ": "c468d6ef739c02570081d8411216c599980091d8edac84ce941d69dace339de0",
+      "apps/lecturer-app/app/renderer/resources/presentation-base.html": "60c430eb82ec0304b943ca7295cc85b04ae580e460faa80740281a27e8f12ae4",
       "apps/lecturer-app/app/renderer/resources/runtime/content-fit.js": "b3de892243359a9572ad0a2539c804f4509b89c59a5b6d41f54685de25e41c6b",
-      "apps/lecturer-app/app/renderer/resources/runtime/libraries.json": "edbe542df97bcc8497b807cc34c4612b7a70f53e4622bdce381844e132c91c52",
       "apps/lecturer-app/app/renderer/resources/runtime/native-runtime.css": "13e1902a2449afadf7a90b1d1841824b32b9fe56ba19f2330137767d3fd66b25",
       "apps/lecturer-app/app/renderer/resources/runtime/native-runtime.js": "c74e5418861fbcceec16e66d5993a4c047f3d4ee4363c18af89e227913ce9a20",
       "apps/lecturer-app/app/renderer/resources/runtime/native-session.js": "1fb598d2c00b37df7c8f336d9ef2069354cb26876722cc168215cb246d53615e",
+      "apps/lecturer-app/app/renderer/resources/table-designs/table-bullets.css": "f4e15e2d4cbfc2e5fa182be36f21b334659d846de760d72dcaf19f9c80e37e28",
+      "apps/lecturer-app/app/renderer/resources/table-designs/topic-band-table.css": "17349c31a25af48555c1e5f5ccba792748638bf4d20a0229f641165dcff75bfe",
+      "apps/lecturer-app/app/renderer/resources/table-designs/topic-card-table.css": "7e1f3d0f58fd25c07b0760bac66a05c90833821ebf039268a5b6200db49d390f",
+      "apps/lecturer-app/app/renderer/resources/table-designs/topic-lane-table.css": "4e5aa991577c52f03844c05b9d86bad3c6cb73e2a4e13cabbb6c6d0414efd8c0",
+      "apps/lecturer-app/app/renderer/resources/table-designs/topic-outline-table.css": "9521de6bc1244c71d7c8b8ebfaca024badff173b00694e6781b14a56bea81f60",
+      "apps/lecturer-app/app/renderer/resources/table-designs/topic-panel-table.css": "1db9ac0900b1ea80ea48ade9b6be419f32a3d053129b6b837738c25fc4c9dbdf",
+      "apps/lecturer-app/app/renderer/resources/table-designs/topic-showcase-table.css": "c791f6e009cb194458b52d32197a4795fe8d67390333222b56da406019ebc096",
+      "apps/lecturer-app/app/renderer/resources/table-designs/topic-step-table.css": "7baf6728b52d346a39a4106c915b428ec370e87e41dbd1843c2f4024d728f643",
+      "apps/lecturer-app/app/renderer/resources/table-designs/topic-tag-table.css": "4f61121c702cefbef011f21deddb9ed81a0ad25fb6cc81a45269027354401ba1",
+      "apps/lecturer-app/app/renderer/resources/tables.css": "8b374bc6f84901898a55187dc3463bb0e425075b8343032bcf83e8b9f56403b5"
+    },
+    "license": "MIT",
+    "name": "Logseq Lecturer template and export resources",
+    "notices": [
+      "apps/lecturer-app/app/renderer/resources/LECTURER-LICENSE.txt"
+    ],
+    "obligations": "Keep the MIT notice with copies of these resources.",
+    "reviewer": "Codex technical inspection",
+    "scope": [
+      "wheel",
+      "sdist",
+      "appimage",
+      "export"
+    ],
+    "url": "https://github.com/secondbrain-tools/logseq-lecturer",
+    "version": "0.10.0"
+  },
+  {
+    "evidence": "The desktop app and Logseq plugin retain GPL-3.0-only. The build configuration packages the renderer notice. The new catalog digest includes the component notices. Reusable export files have their own MIT record.",
+    "inputs": {
+      "apps/lecturer-app/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "apps/lecturer-app/app/builtin_artifacts/lecturer-builtin-manifest.json": "2780f2f54ffebc81188cd9fdfe3d31f60deebeff57dea7e3b81b13afc54e6d69",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/browser-mounter/manifest.yaml": "446150d800ca9b26b60764e1c09323a5c1e1a5eaa9c4fa5b275a290cfcb94b70",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/browser-mounter/native-provider.json": "5afc83ad13d6597c430f318232dd88cd30c129cd2d6243899ceeeeefc87da38a",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/drawio-viewport/manifest.yaml": "b696d591c1389bb89610b663afd17c150bd0c69245f940531e42ef7b2642f642",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/drawio-viewport/native-provider.json": "9eb752468c5f2204c2a00f467d672a48f7f4dda3c0980e5d34b1d4edd5caf936",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/fragment-autoplay/manifest.yaml": "c2254e4151898798c56bf9ed6a747641cd4fffb53e7de2ad78afc22a6aa84aa4",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/fragment-autoplay/native-provider.json": "4a0b79b61c19a72d91dde49cc10feda2f71fd7c154631b9eb1e76eb07a7131e4",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/revealjs/manifest.yaml": "3ace58fd5c27622e82d76cb79014b44ae94222ca9753892458820004ba5a24e7",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/revealjs/native-provider.json": "ede9c7ecf1af97ac3ae89a1bf296918e0fe1aa00f2a648594039b05c367917fb",
+      "apps/lecturer-app/app/builtin_artifacts/runtimes/code-server/manifest.yaml": "541ad495ab46c807176c1f2ab70bb43f31ecf696bd6ab8e843703617a536efbd",
+      "apps/lecturer-app/app/builtin_artifacts/runtimes/code-server/serve.sh": "35f5e5dcbde8b89ce81afa96505028e186503e28c1f1484edeaf73923166b900",
+      "apps/lecturer-app/app/renderer/resources/compiler.json": "415e42c27723e638b4c25c19ebb5029e3d000062a373060be0823d2fdbea8cca",
+      "apps/lecturer-app/app/renderer/resources/runtime/libraries.json": "edbe542df97bcc8497b807cc34c4612b7a70f53e4622bdce381844e132c91c52",
       "apps/lecturer-app/app/typst-packages/manifest.json": "aef4be663d898f73f804d5660e0207de21219a99a686b89b788411e7d21ae666",
       "apps/lecturer-app/requirements.txt": "a12e0194716faf44ecd51c67fbbfe2320982019cb588d2466da0522ebdeecf69",
       "apps/lecturer-app/tests/e2e/package.json": "07885726a0096f1b8f52ce792b6589182a0ea21984d4d808113a314378374956",
@@ -1493,7 +1537,7 @@
       "npm/node_modules/zod": "b5fcbc9789a211623ce4cca5c147cd46d6dd5e55af6651ee5c687a5aa1988156",
       "npm/root": "3273ab1121e5b0a183a80a2d06c4b0d94bbdb462a307362460c52973fca55d68",
       "package.json": "13d2344e43e6ebeb6fe416f8cb276fa097525fcea69199369a57a54d0b93db67",
-      "pyproject": "a5f4e2484310900da7a1a4fc31d76dfc9b39dda9954175efcf253eb3834f9390",
+      "pyproject": "7178b549d8edb1e6ecf3950cbefd134a75b10e8b435093eb4a832dd0ea968789",
       "python/logseq-lecturer": "b0b4d7315da7348f195cb5a8e5c1b5d6e0d0f9eda21851a574f51450b50e14d1"
     },
     "name": "Build inputs and first-party assets",
