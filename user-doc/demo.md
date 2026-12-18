@@ -2,7 +2,7 @@
 
 Start with **Logseq Lecturer in 18 slides** to try an interactive lesson. Use **Logseq Lecturer tour** as a longer reference when you want to compare settings. Both include a PDF so you can see what readers get on paper.
 
-If you have the generated files, start below. If you have the source repository, [generate the examples](#generate-the-lectures) first. To make your own lesson without building the demo, try [Two dice](first-lecture.md).
+If you have the generated files, start below. If you have the source repository, [generate the examples](#generate-the-lectures) first. You can also [create your own presentation](first-lecture.md) without building the demo.
 
 ## Try the short tour
 

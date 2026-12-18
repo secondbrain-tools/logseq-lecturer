@@ -1,13 +1,25 @@
-# Make your first slides and handout
+# Create your own presentation and handout
 
-Ask a question on screen and give readers the answer in a PDF. You will write the question once. A setting on the answer controls who sees it.
+Think of a question you’d like to ask your audience. You’ll put it on a slide, then add an explanation that readers can see in the PDF handout. Both come from the same Logseq page.
 
-Start in the [connected practice graph](install.md). The example uses the standard `ll.` prefix. If your graph uses a different prefix, use it for all four tags.
+Use your own topic throughout or follow **Two dice**, the example in the screenshots. You can decide what to write as you go.
+
+| What you’ll write | Two dice example |
+| --- | --- |
+| A title for the presentation | Two dice |
+| A chapter heading for the first part of your talk | Predictions |
+| A title for your first slide | Which sum is most likely? |
+| A prompt for your audience | Roll two dice. Would you choose 6, 7 or 8? |
+| An explanation for the handout | Seven has six possible pairs. Six and eight each have five. |
 
 ## Turn a Logseq page into a Lecture
 
-1. In Logseq, open Search, type `Two dice` and choose the option to create a page with that name.
-2. Click the **page title**. At the end, type a space and `#ll.Lec`. Select the existing **ll.Lecture** suggestion. Do this on the title itself, above the first bullet.
+Start in the [graph you connected to the desktop app](install.md#connect-the-desktop-app). In Lecturer, a **Lecture** holds your slides and the settings for both files. You’ll use tags to tell Lecturer which parts of your outline are chapters, slides and individual blocks.
+
+The tags below use the standard `ll.` prefix. If your graph uses a different prefix, use it for all four tags.
+
+1. In Logseq, open Search and type **your presentation title**. Choose the option to create a page with that name.
+2. Click the **page title** above the first bullet. At the end of the title, type a space and `#ll.Lec`. Select the existing **ll.Lecture** suggestion.
 
 <!-- Capture: tag-search. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Crop 770x265+29+78. -->
 <figure style="break-inside: avoid; margin-inline: 0">
@@ -16,12 +28,12 @@ Start in the [connected practice graph](install.md). The example uses the standa
 
 <figcaption>
 
-*The example shows the tag menu on a practice page. On Two dice, choose the same existing tag. Skip New tag.*
+*Choose ll.Lecture from the list. “New tag” would create a separate tag.*
 
 </figcaption>
 </figure>
 
-If the suggestion is missing, [check the graph and its setup](troubleshooting.md#my-lecture-is-missing). Click outside the title. Look for **LECTURE** above **Two dice**.
+Click outside the title. You should see **LECTURE** above your page title. If the tag was missing from the list, [check the graph and its setup](troubleshooting.md#my-lecture-is-missing).
 
 3. Choose the pencil **Edit properties** beside the Lecture. The strip of settings that opens is the **ribbon**. It changes depending on what you select.
 4. On the **Lecture** tab, check that **Outputs** shows **Both** and **Structure** shows **Chapters and slides**. Select the missing output if necessary. These choices save as you make them. Use the check mark to finish.
@@ -40,13 +52,15 @@ If the suggestion is missing, [check the graph and its setup](troubleshooting.md
 
 ## Put a question inside a Slide
 
-In Logseq, each bullet is a block. Press **Enter** at the end of a block to start the next one. Press **Tab** at the start of the new block to move it inside the preceding block. **Shift+Tab** moves it back out. To add a tag, type a space and `#` followed by the name, then select the existing suggestion.
+Each bullet in Logseq is a block. Indentation tells Lecturer what belongs together. A Slide sits inside a Chapter, and the text you want to show sits inside the Slide.
 
-1. In the first bullet, write **Predictions** and add `#ll.Chapter`.
-2. Press **Enter**, then **Tab**. Write **Which sum is most likely?** and add `#ll.Slide`.
-3. Open the Slide's pencil. Check **Slide type**. If it says **Title**, choose **Standard**. Check **Visibility** is **Always**. A Title Slide normally appears only on screen. Finish editing the ribbon.
-4. At the end of the Slide text, press **Enter**, then **Tab**. Write **Roll two dice. Would you choose 6, 7 or 8?** Leave this as ordinary text.
-5. Press **Enter** once. At the same level as the question, write **Seven has six possible pairs. Six and eight each have five.** Give this line the `#ll.Block` tag.
+1. **Name your first chapter.** In the first bullet, write a heading for this part of your talk. Type a space and `#ll.Chapter`, then select the existing tag.
+2. **Add a slide.** At the end of the chapter heading, press **Enter**, then **Tab**. Write your slide title and add `#ll.Slide`.
+3. **Include the slide in both files.** Open the Slide’s pencil. If **Slide type** says **Title**, choose **Standard**. A Title Slide normally appears only on screen. Check that **Visibility** says **Always**, then use the check mark to finish.
+4. **Ask your question.** At the end of the slide title, press **Enter**, then **Tab**. Write the prompt your audience should see. Leave it as ordinary text.
+5. **Add your explanation.** Press **Enter** once so the new bullet lines up with the prompt. Write your answer or a short explanation and add `#ll.Block`. This tag gives the answer its own ribbon.
+
+If a bullet is too far to the right, press **Shift+Tab** at the start of the line to move it back one level.
 
 ## Keep the answer in the handout
 
@@ -64,7 +78,7 @@ Open **Edit properties** beside the **answer**. In the Block ribbon, under **Vis
 </figcaption>
 </figure>
 
-Check the indentation before switching programs. **Predictions** contains one Slide. The Slide contains two blocks at the same level.
+Before switching programs, check your outline. The slide title should sit one level below the chapter heading. The prompt and answer should line up one level below the slide title.
 
 <!-- Capture: outline. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Crop 945x307+8+262. -->
 <figure style="break-inside: avoid; margin-inline: 0">
@@ -73,16 +87,17 @@ Check the indentation before switching programs. **Predictions** contains one Sl
 
 <figcaption>
 
-*If the question also disappears from the slides, check the Visibility on the Slide and Chapter.*
+*In Two dice, the slide sits under Predictions. Only the answer is marked Document only.*
 
 </figcaption>
 </figure>
 
 ## Generate both files
 
-1. Switch to **Logseq Lecturer**. On **Publish**, choose **Presentation** under **Lecture type**. Check the box beside **Two dice**. If it is missing, choose **Refresh**.
-2. Under **Outputs**, choose **Slides + PDF**.
-3. Beside **Output folder**, choose **Change…** and select a folder for the lesson, or keep the suggested folder.
+1. Switch to **Logseq Lecturer**. On **Publish**, choose **Presentation** under **Lecture type**. If your title is missing, choose **Refresh**.
+2. Check the box beside **your presentation title**. For this exercise, leave the other boxes unchecked so you can preview your slides.
+3. Under **Outputs**, choose **Slides + PDF**.
+4. Beside **Output folder**, choose **Change…** and select a folder for your files, or keep the suggested folder.
 
 <!-- Capture: generate. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Full view. -->
 <figure style="break-inside: avoid; margin-inline: 0">
@@ -91,16 +106,16 @@ Check the indentation before switching programs. **Predictions** contains one Sl
 
 <figcaption>
 
-*Check the lesson and destination before creating the files.*
+*The checked row shows the title you gave your Logseq page. Here it is Two dice.*
 
 </figcaption>
 </figure>
 
-4. Choose **Generate** or press **Ctrl+Enter**. Wait for the status line to report the result. If it reports a problem, [open the details](troubleshooting.md#read-and-resolve-export-problems).
+5. Choose **Generate** or press **Ctrl+Enter**. Wait for the status line to report the result. If it reports a problem, [open the details](troubleshooting.md#read-and-resolve-export-problems).
 
 ## Compare the two versions
 
-With **Two dice** still checked, choose **Preview**. Find **Which sum is most likely?** in the browser.
+With your presentation still checked, choose **Preview**. In the browser, find your slide title. You should see your prompt. The answer should stay hidden so your audience can think about the question.
 
 <!-- Capture: deck. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Full view. -->
 <figure style="break-inside: avoid; margin-inline: 0">
@@ -109,12 +124,12 @@ With **Two dice** still checked, choose **Preview**. Find **Which sum is most li
 
 <figcaption>
 
-*Give the audience time to make a prediction.*
+*In the example, the audience sees the three choices and can make a prediction.*
 
 </figcaption>
 </figure>
 
-Return to **Publish** in the desktop app and choose **Open PDF**. Find the same question under **Predictions**.
+Return to **Publish** in the desktop app and choose **Open PDF**. Find your chapter heading. Under the same slide title, you should now see both the prompt and your explanation.
 
 <!-- Capture: pdf. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Crop 800x198+83+354. -->
 <figure style="break-inside: avoid; margin-inline: 0">
@@ -128,10 +143,16 @@ Return to **Publish** in the desktop app and choose **Open PDF**. Find the same 
 </figcaption>
 </figure>
 
-If the question is missing, check the Slide type and the [visibility of the Slide and Chapter](ribbons.md#choose-where-content-appears). If you cannot open a file, [check the output and selection](troubleshooting.md).
+If your answer appears on screen, check that **Document only** is set on the answer block. If the question is missing, check the Slide type and the [visibility of the Slide and Chapter](ribbons.md#choose-where-content-appears). If you cannot open a file, [check the output and selection](troubleshooting.md).
 
 ## Try one edit
 
-In Logseq, change “Roll two dice” to “Roll two fair dice”. Generate **Slides + PDF** again. Reopen the PDF and check the slide. Both should say “fair dice”. The answer should still appear only in the handout.
+In Logseq, change a few words in your prompt. For example, change “Roll two dice” to “Roll two fair dice”. Generate **Slides + PDF** again. Check the slide and reopen the handout. Both should show your new wording. Only the handout should include the answer.
+
+## Add your next slide
+
+1. At the end of your answer, press **Enter**, then **Shift+Tab** once. Check that the new bullet lines up with your first slide title.
+2. Write the next slide title and add `#ll.Slide`. In **Two dice**, you might ask “What happens if we roll 100 times?”
+3. Press **Enter**, then **Tab** to add content inside the new Slide. Generate again and check that you can advance from the first slide to the second in **Preview**.
 
 Next, [give a question a frame and a symbol](ribbons.md#try-a-change-and-undo-it), [find your saved files](files.md) or [try the interactive dice](demo.md#try-the-short-tour).

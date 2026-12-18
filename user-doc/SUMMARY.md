@@ -5,7 +5,7 @@
 # Get started
 
 - [Install and connect](install.md)
-- [Make your first slides and handout](first-lecture.md)
+- [Create your own presentation and handout](first-lecture.md)
 - [Explore the demo lessons](demo.md)
 
 # Write and design

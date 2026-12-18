@@ -4,7 +4,7 @@ A **ribbon** is the strip of settings above the item you are editing in Logseq. 
 
 ## Open the settings
 
-In the [Two dice lesson](first-lecture.md), find **Which sum is most likely?** Choose the pencil **Edit properties** beside the Slide. If the ribbon is already open, start with the heading.
+In Logseq, find a Slide in [your presentation](first-lecture.md). In the **Two dice** example, this is **Which sum is most likely?** Choose the pencil **Edit properties** beside your Slide. If the ribbon is already open, start with the heading.
 
 <!-- Capture: slide-ribbon. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Full view. -->
 <figure style="break-inside: avoid; margin-inline: 0">

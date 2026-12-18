@@ -1,0 +1,5 @@
+/* Keep the edge of a white screenshot visible on the page, including in print. */
+main .checkbox-label > img[src^="images/"] {
+    box-sizing: border-box;
+    border: 1px solid #c5c9ce;
+}

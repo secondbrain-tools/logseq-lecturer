@@ -6,9 +6,17 @@ The English [guide](../../../user-doc/README.md) and its 27 screenshots are impl
 
 ## Checked basis
 
+The 18 December 2026 follow-up started from a clean `ff91da1`. A reader reported that a white slide was difficult to distinguish from the page and asked to create a presentation on a topic of their own. The [first lesson](../../../user-doc/first-lecture.md) now uses Two dice as an optional example. The [user book configuration](../../../book.user-doc.toml) loads a [screenshot stylesheet](../../../user-doc/screenshots.css). The original PNG files and the architecture book are unchanged. The protected file list and all 82 digests matched before and after the follow-up.
+
 Apply started on 17 December 2026 at `fddc8bf` with the untracked planning change already present. The earlier review describes `0281fc2`. The intervening AppImage and license changes were left in place. The user guide describes version 0.10.0, plugin build `e028c4a841be5825` and schema 29. Screenshots use Linux, Logseq 2.0.2 DB, English, light mode and normal display scale. The authoring surface includes the applied [Lecture naming change](../rename-publication-to-lecture/domain-model-changes.md).
 
-## Results
+### Follow-up checks on 18 December
+
+Rebuilt both books and repeated the source, rendered link and strict OpenSpec checks. All passed. In Chromium, the 27 inline images in the combined guide had a one-pixel border in screen and print styles. The enlarged slide retained its existing zoom treatment. Checked the comparison in light and Coal themes and the introduction at 360 px without horizontal overflow. The local website copy included the stylesheet. The first website run with a different browser build reported a favicon request failure. The SVG returned HTTP 200 on inspection. All four tests in `npm run website:check` passed with the project's Chromium.
+
+Created **Light and shadows** in the isolated Practice graph using the native Logseq API. Generated slides and a PDF with the installed command line, then revised the prompt and added a second Slide under the same Chapter. Automated checks against both HTML files and extracted PDF text confirmed the correct prompt, the explanation only in each handout and the second Slide only in the revised outputs. This exercised the resulting outline and export. The new keystroke sequence was not independently tested with a reader.
+
+## Initial results on 17 December
 
 | Check | Method | Result |
 | --- | --- | --- |

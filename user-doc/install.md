@@ -151,4 +151,4 @@ The app connects automatically. To check now, choose **Logseq › Refresh** or p
 </figcaption>
 </figure>
 
-[Make your first slides and handout](first-lecture.md) or [check a connection problem](troubleshooting.md#the-app-cannot-connect).
+[Create your own presentation and handout](first-lecture.md) or [check a connection problem](troubleshooting.md#the-app-cannot-connect).

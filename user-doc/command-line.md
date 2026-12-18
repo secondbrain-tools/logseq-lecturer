@@ -2,7 +2,7 @@
 
 Use `logseq-lecturer` in a terminal, script or scheduled job. With no command it opens the desktop app. If you installed the wheel in the [project environment](install.md#start-the-desktop-app), use `.venv/bin/logseq-lecturer` in place of `logseq-lecturer` from the project folder.
 
-To repeat the [Two dice lesson](first-lecture.md) with a connected app, run the first three commands. Check the result before generating. The command name `publications` still lists Lectures.
+To export [your presentation](first-lecture.md) with a connected app, run the first three commands. Replace `"Two dice"` in both examples with your Lecture title in quotes. Check the result before generating. The command name `publications` still lists Lectures.
 
 ```sh
 logseq-lecturer status

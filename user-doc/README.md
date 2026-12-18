@@ -10,7 +10,9 @@ Write your lesson in Logseq with the **Lecturer** plugin. Use the **Logseq Lectu
 
 ## First export
 
-[Make your first slides and handout](first-lecture.md) with a short lesson about two dice. You will create one Slide, choose where the answer appears and check both files. To explore a larger working example, [try the demo lessons](demo.md).
+[Create your own presentation and handout](first-lecture.md). Use a topic you plan to teach or follow the **Two dice** example. You’ll write one outline, choose what to include in the handout and check both files.
+
+To explore a larger working example, [try the demo lessons](demo.md).
 
 ## Edit lecture settings
 

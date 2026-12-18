@@ -24,6 +24,7 @@ The [design](design.md) is the single page, screenshot and verification map. See
 - [x] 4.1 Run the available V1–V5 checks, resolve review findings and record limitations.
 - [ ] 4.1a Finish the remaining manual V4 checks and run V6 with independent readers. Record wrong turns, corrections and retests in verification.md.
 - [x] 4.2 Compare the protected snapshot and prior work. Record commands, revisions, results, reader feedback, outstanding issues and limits in `verification.md`. Prepare `integration.json` with pending states. Retain only useful evidence and the actual reader-facing images at their mapped destinations.
+- [x] 4.3 Address the reader's screenshot feedback. Frame inline screenshots in the user book, make Two dice optional and verify a different topic through a second Slide and a revised handout.
 
 ## Integration handoff
 
