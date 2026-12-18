@@ -31,7 +31,7 @@
     "openspec:close": "python3 scripts/close_change.py",
     "check:clean": "python3 scripts/clean_checkout.py",
     "website:update-demo": "npm --prefix website run update-demo",
-    "website:build": "npm --prefix website run build",
+    "website:build": "sh scripts/book.sh build -b user-doc && npm --prefix website run build -- --with-guide",
     "website:check": "npm run website:build && npm --prefix website test && node scripts/architecture-js.mjs",
     "demo:graph": "npm run graph --workspace lecturer-demo-tools",
     "demo:open": "npm run open --workspace lecturer-demo-tools",

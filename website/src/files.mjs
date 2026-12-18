@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {existsSync} from 'node:fs';
-import {lstat, mkdir, mkdtemp, readFile, rename, rm, writeFile} from 'node:fs/promises';
+import {lstat, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {safePath} from './example.mjs';
 
@@ -14,6 +14,17 @@ export async function readInside(root,relative) {
     if ((await lstat(current)).isSymbolicLink()) throw Error('Unexpected symbolic link: ' + current);
   }
   return readFile(current);
+}
+
+export async function readGuide(root) {
+  const files = new Map();
+  for (const entry of await readdir(root,{recursive:true,withFileTypes:true})) {
+    if (!entry.isFile()) continue;
+    const name = path.relative(root,path.join(entry.parentPath,entry.name)).split(path.sep).join('/');
+    if (name === '404.html' || name === '.nojekyll' || name.endsWith('.md')) continue;
+    files.set(name,await readInside(root,name));
+  }
+  return files;
 }
 
 // Stage on the destination filesystem. Recover an interrupted first rename.

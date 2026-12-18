@@ -4,7 +4,7 @@ Logseq Lecturer has two parts. The **Lecturer plugin** adds editing tools to Log
 
 This guide builds both parts from source. Use a native DB graph in **Logseq 2.x**. File-based Markdown graphs are unsupported.
 
-**Already using Lecturer?** Back up your graph before making changes. Update both parts together and follow the [upgrade instructions](https://github.com/secondbrain-tools/logseq-lecturer/blob/main/user-doc/README.md#install-and-connect) before changing any tags.
+**Already using Lecturer?** Back up your graph before making changes. Update both parts together and follow the [upgrade instructions](/docs/updates.html) before changing any tags.
 
 ## 1. Build both parts
 
@@ -17,7 +17,7 @@ npm run setup
 npm run build
 ```
 
-Look in `dist/` for the plugin ZIP and the desktop app wheel. These are local builds. See the [release guide](https://github.com/secondbrain-tools/logseq-lecturer/blob/main/user-doc/releases.md) for the status checks used for distributed packages.
+Look in `dist/` for the plugin ZIP and the desktop app wheel. These are local builds. See the [release guide](/docs/releases.html) for the status checks used for distributed packages.
 
 ## 2. Add the plugin to Logseq
 
@@ -45,4 +45,4 @@ Enter the endpoint and token in **File › Settings… › Connection**. Keep th
 
 Choose **Logseq › Refresh** or press **F5**. Check the connection result in the status line. If the app still says it is disconnected, check that the server is running and that the endpoint and token match.
 
-[Continue to the user guide](https://github.com/secondbrain-tools/logseq-lecturer/tree/main/user-doc)
+[Continue to the user guide](/docs/)

@@ -1,15 +1,17 @@
 # Maintain the Logseq Lecturer website
 
-The website is a standalone static build. A clean checkout contains the reviewed dice example, so editing the website does not require the desktop app, Logseq, Python or a running graph. The generated directory is disposable.
+The Pages build serves the website and the user guide together. A clean checkout contains the reviewed dice example. The build does not require the desktop app, Logseq or a running graph. The generated directory is disposable.
 
 ## Build and preview
 
-From the repository root with Node.js 24.15.0 and npm, run
+From the repository root with Node.js 24.15.0, npm, a POSIX shell and Python 3.11 or later, run the following commands. The book builder needs network access to resolve and download its tools.
 
 ```sh
 npm ci --prefix website --ignore-scripts
 npm run website:build
 ```
+
+The root build renders the configured user guide and stages its HTML and assets under `website/dist/docs/`. For a Node-only preview, run `npm --prefix website run build` instead of the second command. That build links to the guide sources on GitHub.
 
 Serve the output over HTTP at the domain root. For example, with Python available for a local preview, run
 
@@ -17,7 +19,7 @@ Serve the output over HTTP at the domain root. For example, with Python availabl
 python3 -m http.server 8080 --bind 127.0.0.1 --directory website/dist
 ```
 
-Open [the local site](http://127.0.0.1:8080/). Open the presentation from the landing page. Advance to Slide three, roll 100 times and check the histogram on Slide four. Download the PDF separately. Opening the HTML directly from disk can prevent module loading.
+Open [the local site](http://127.0.0.1:8080/). Follow User guide to /docs/ in the combined build. Return to the landing page and open the presentation. Advance to Slide three, roll 100 times and check the histogram on Slide four. Download the PDF separately. Opening the HTML directly from disk can prevent module loading.
 
 Edit the copy in `content/`. The first line of each Markdown section in `index.md` names its slot in `templates/home.html`. Use a line containing only three hyphens between sections. The shared shell is in `templates/page.html`. Keep navigation and output paths in sync with `src/site.mjs`. The app and guide release lifecycle is independent of this website.
 
@@ -54,9 +56,9 @@ Use the repository's [Git integration](https://developers.cloudflare.com/pages/g
 | --- | --- |
 | Production branch | `main` |
 | Framework preset | None |
-| Root directory | `website` |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
+| Root directory | Repository root |
+| Build command | `npm ci --prefix website && npm run website:build` |
+| Build output directory | `website/dist` |
 | Environment variable | `NODE_VERSION=24.15.0` |
 
-Keep automatic dependency installation enabled. Use only the site output as the public root. No API token, Functions, redirects to the desktop app or automatic graph generation are needed. Check /, /installation/, /notices/, /examples/dice/presentation/ and /examples/dice/handout.pdf on the authorized preview. Check that unknown URLs return 404, that the public guide links resolve and that the [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) are still met. The suite workflow runs checks only. It never uploads the site.
+Use only the site output as the public root. No API token, Functions, redirects to the desktop app or automatic graph generation are needed. Check /, /docs/, /installation/, /notices/, /examples/dice/presentation/ and /examples/dice/handout.pdf on the authorized preview. Check that unknown URLs return 404, that the public guide links resolve and that the [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) are still met. The suite workflow runs checks only. It never uploads the site.

@@ -9,7 +9,7 @@ const pages = [
   ['404','404.html','Page not found · Logseq Lecturer']
 ];
 
-export async function buildWebsite({read,write,digest,renderPage,reviewed}) {
+export async function buildWebsite({read,write,digest,renderPage,reviewed,guide}) {
   const files = new Map();
   const base = 'examples/dice/';
   const inventory = JSON.parse(await read(base+'inventory.json'));
@@ -20,12 +20,22 @@ export async function buildWebsite({read,write,digest,renderPage,reviewed}) {
   }
   verifyExample(files,reviewed);
   const output = new Map([...files].map(([file,bytes]) => [base+file,bytes]));
+  if (guide) {
+    for (const [file,bytes] of guide) output.set('docs/'+file,bytes);
+  }
   for (const asset of assets) output.set('assets/'+asset,await read('assets/'+asset));
   const template = (await read('templates/page.html')).toString();
   for (const [name,route,title] of pages) {
     const source = (await read('content/'+name+'.md')).toString();
     const layout = name === 'index' ? (await read('templates/home.html')).toString() : '<article>{{body}}</article>';
-    output.set(route,renderPage({name,title,source,template,layout}));
+    let html = renderPage({name,title,source,template,layout});
+    if (!guide) {
+      // The standalone Node build links to the same chapters in the source repository.
+      const sourceRoot = 'https://github.com/secondbrain-tools/logseq-lecturer/blob/main/user-doc/';
+      html = html.replace(/href="\/docs\/(?:([a-z-]+)\.html)?"/g,
+        (_,chapter) => 'href="'+sourceRoot+(chapter || 'README')+'.md"');
+    }
+    output.set(route,html);
   }
   for (const [,route] of pages) {
     const html = output.get(route);

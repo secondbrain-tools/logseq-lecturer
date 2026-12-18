@@ -46,6 +46,9 @@ test('a visitor can try the dice, read the handout and find installation',async 
   for (const width of [375,768,1024,1280,1440]) {
     await layout(width,'/installation/');
     await layout(width,'/');
+    const guide = page.locator('nav').getByRole('link',{name:'User guide'});
+    await expect(guide).toHaveAttribute('href','/docs/');
+    await expect(page.locator('footer a[href="/docs/"]')).toBeVisible();
     const zoom = page.getByRole('button',{name:'Enlarge Logseq screenshot'});
     await zoom.click();
     const image = page.locator('#outline-view img');
@@ -63,6 +66,17 @@ test('a visitor can try the dice, read the handout and find installation',async 
     await expect(page.locator('article')).toContainText('F5');
   }
   await page.goto(base+'/');
+  const guide = page.locator('nav').getByRole('link',{name:'User guide'});
+  await guide.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(base+'/docs/');
+  await expect(page.locator('main h1').first()).toContainText('Logseq Lecturer user guide');
+  await page.goto(base+'/installation/');
+  for (const [label,target] of [['upgrade instructions','updates.html'],['release guide','releases.html'],['Continue to the user guide','']]) {
+    const link = page.getByRole('link',{name:label,exact:true});
+    await expect(link).toHaveAttribute('href','/docs/'+target);
+    assert.equal((await context.request.get(base+'/docs/'+target)).status(),200);
+  }
   await page.getByText('Licenses').click();
   for (const link of await page.locator('article a[href^="/"]').all()) {
     const response = await context.request.get(base+await link.getAttribute('href'));

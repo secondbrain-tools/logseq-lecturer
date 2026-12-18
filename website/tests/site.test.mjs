@@ -27,6 +27,8 @@ test('standalone build is reproducible and rejects a missing or corrupted module
   };
   build();
   const first = await inventory();
+  const home = await readFile(path.join(cwd,'dist/index.html'),'utf8');
+  assert.ok(home.includes('href="https://github.com/secondbrain-tools/logseq-lecturer/blob/main/user-doc/README.md">User guide</a>'));
   assert.ok(first['installation/index.html'] && first['examples/dice/presentation/index.html']);
   build();
   assert.deepEqual(await inventory(),first);

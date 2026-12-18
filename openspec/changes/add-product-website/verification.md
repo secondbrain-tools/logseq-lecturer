@@ -2,6 +2,10 @@
 
 ## Current conclusion
 
+On 2026-12-18, npm run website:check passed all four tests and the JavaScript dependency checks on Linux with Node.js 24.15.0. Chromium opened /docs/ by keyboard and checked the guide heading, footer link, installation links and HTTP responses for updates and releases. Layout checks covered 375, 768, 1024, 1280 and 1440 pixels. The isolated Node build retained its GitHub fallback. The book builder reported a Mermaid version warning and used cached tools. Cloudflare deployment and a cold tool download remain untested.
+
+## Earlier verification
+
 The local static build, refresh and browser checks passed on 2026-12-17 with Node.js 24.15.0 on Linux. The working tree began at 1bf0c86 with pending product, demo and licensing changes. The example uses the new short-tour export. The website, plugin and desktop app share the stacked slides and outline from variant C. The website preview shows the actual Logseq window.
 
 ## Integration status
