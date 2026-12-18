@@ -1,4 +1,6 @@
-# Release procedure
+# Release procedure for maintainers
+
+To install Lecturer for your own lessons, follow [Install and connect](install.md). This chapter covers the checks and manual actions for distributing the plugin and desktop app.
 
 ## Ownership
 
@@ -49,7 +51,7 @@ Product SemVer is in VERSION. Run version:sync and then regenerate the npm/uv lo
 
 AppImage embeds CPython 3.13.18 with Tcl/Tk 9 built for Xft font rendering, the DejaVu fonts of the desktop window, Typst and locked Python runtime dependencies. The build stops if the interpreter's Tk lacks Xft. The build leaves out the runtime parts the app does not use: the shared `libpython` library (the interpreter has CPython built in), pip, IDLE, the C headers, the build configuration and the CPython test modules. It strips the symbol tables and debug information from all native files except the Tk libraries, which the Xft check reads. Before packaging, the build checks the result and stops if one of these parts is still present, a native file still carries symbols, or a file still needs `libpython`. Building therefore needs `strip` and `readelf` from GNU binutils. Host display libraries and a browser remain system prerequisites. FFmpeg, Draw.io and Chromium for specialized conversion remain external tools. Terminal terminfo data is excluded from the embedded archive; the GUI/CLI do not provide a terminal emulator.
 
-Mounted AppImage/FUSE behavior is required for release promotion. The installed CI matrix sets SUITE_REQUIRE_MOUNT=1 and installs the FUSE library. A host without /dev/fuse can execute the extracted/AppDir checks without this flag, but the resulting receipt cannot pass release:check. This execution environment lacks /dev/fuse, so its otherwise passing Ubuntu receipts do not authorize a final release. No Windows/macOS support is inferred.
+Mounted AppImage/FUSE behavior is required for release promotion. The installed CI matrix sets SUITE_REQUIRE_MOUNT=1 and installs the FUSE library. A host without /dev/fuse can execute the extracted/AppDir checks without this flag, but the resulting receipt cannot pass release:check. These checks cover Linux. They do not establish Windows or macOS support.
 
 Apply and integration are separate. Requirement deltas, models, ADRs and catalog are reconciled only during the authorized integration phase. closure.py checks receipts before archive. A successful package build or documentation render does not establish OpenSpec acceptance or a public release.
 

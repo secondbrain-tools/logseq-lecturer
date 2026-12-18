@@ -8,9 +8,8 @@ import {showField} from '../ribbon-ui.mjs';
 import definition from '../../../config/schema.js';
 import {resolveSchema,entityUuid,entityId,referenceIds,attr} from '../../../src/model.js';
 
-/** Follows the user guide procedures "Edit publication settings" and "Size images and
- * other media" (user-doc/README.md) through the controls they name, and reads every
- * result back from the native DB. */
+/** Follows the ribbon procedures in user-doc/edit.md, user-doc/ribbons.md and
+ * user-doc/media.md and reads the results back from the native DB. */
 const FIELDS=['slide_layout','layout_common','document_layout','halign','valign','hide_title','hide_header','hide_footer',
   'tone','presentation_tone','document_tone','view','presentation_view','document_view','presentation_bullets','document_bullets',
   'transition','margin_right','presentation_media_size','document_media_size','presentation_media_width','presentation_media_height',
@@ -43,7 +42,7 @@ test('README procedures: edit publication settings and size an image in the nati
   const stored=(node,key,value)=>expect.poll(()=>decoded(node,key),{timeout:15_000}).toEqual(value);
   const steps=[];const step=s=>{steps.push(s);console.log('PROCEDURE:',s);};
 
-  // Edit publication settings.
+  // Edit Slide and Block settings.
   const s=controlsOf(slide);await s.locator('[data-ll-tab]').first().waitFor();
   const tabs=(await s.locator('[data-ll-tab]').allInnerTexts()).map(t=>t.trim().split(/\s/)[0]);
   expect(tabs.filter(t=>['Slide','Design','Animation','More'].includes(t)).slice(0,3)).toEqual(['Slide','Design','Animation']);

@@ -7,7 +7,7 @@ This is the native DB migration release candidate. It reads native entities, typ
 ## Requirements
 
 - Linux (the qualified desktop/package platform), Python 3.13 or newer and the dependencies pinned in `uv.lock`.
-- Logseq **2.0.2**, the latest official desktop release checked on 2026-11-05. GitHub labels this DB release “Beta Testing”. The harness pins the AppImage hash in `tests/e2e/logseq-release.json`. Version 2.0.1 is not accepted.
+- Use Logseq **2.x** with a native DB graph. The app checks the numeric version, graph identity and required API reads when it connects. The end-to-end harness pins the Logseq **2.0.2** AppImage hash in `tests/e2e/logseq-release.json`.
 - The Lecturer extension matching the packaged contract/build fingerprint.
 - Logseq's HTTP API enabled, with a token and an open DB graph.
 

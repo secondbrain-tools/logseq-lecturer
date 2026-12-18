@@ -1,6 +1,10 @@
-# Presentation roadmap and Chapter contents
+# Add a roadmap or table of contents
 
-The Presentation roadmap links to the first exported Slide in each Chapter. Chapter contents links to the included Slide titles in one Chapter. You can generate either list or place both together. Use a matching plugin and the Lecturer app and install the additive schema update in **Setup** before editing. See **Updates** in the User guide for the installation procedure. If you edit in the inspector, save your changes before generating.
+- [Open each Chapter with a roadmap](#open-chapters-with-a-roadmap) to link to the first exported Slide of each Chapter.
+- [Place a list on a Slide](#place-lists-on-an-authored-slide) to choose exactly where it appears. Chapter contents lists the included Slide titles within one Chapter.
+- [Set up the PDF table of contents](#set-up-the-document-table-of-contents) to help readers find a section on paper.
+
+If the controls are missing, [check the installation](updates.md). In the inspector, save your changes before generating.
 
 ## Open Chapters with a roadmap
 
@@ -18,7 +22,7 @@ If no presentation chapter-start mode applies, no automatic opening slide is gen
 2. To name lists on a Contents block, use the same fields under **Placed presentation contents**. A field appears when the chosen mode includes its list. Changing the mode preserves a heading while its field is hidden. Clearing the block's heading restores the Lecture or Design profile heading, or the built-in heading when no default is configured.
 3. Generate the presentation and navigate into and out of a generated Contents slide. It uses the same transition as a standard Slide at that location. To change the inherited effect, use **Transition** on the Design profile. A Contents block inside a Slide moves with that Slide.
 
-To open a Chapter on a dark Slide, set **Variant** in the same group to **Inverse**; see "Show a Slide in inverse colours" in the user guide.
+To open a Chapter on a dark Slide, set **Variant** in the same group to **Inverse**. See [inverse colours](edit.md#show-a-slide-in-inverse-colours).
 
 ## Set up the document table of contents
 

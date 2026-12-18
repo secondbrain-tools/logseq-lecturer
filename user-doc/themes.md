@@ -1,4 +1,49 @@
-# Themes
+# Choose and customize a Theme
+
+A Theme sets the colours and typography of the generated files. To change only the desktop windows, use [Appearance](updates.md#choose-the-desktop-appearance).
+
+## Choose a Theme in the Lecturer app
+
+1. On **Publish**, find **Look**. Choose **Slides theme** for the presentation and **PDF theme** for the handout. Each list shows compatible Themes.
+2. Choose **Slides + PDF** and **Generate**. Compare the slide in Preview with the printed page in **Open PDF**.
+3. To follow the Lecture again, select **From Logseq (default)** in the list you changed. **Reset to Logseq** clears both Theme overrides and the **App preset** override. These choices also affect automatic updates.
+
+<!-- Capture: generate. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Crop 882x118+9+347. -->
+<figure style="break-inside: avoid; margin-inline: 0">
+
+![The Look group shows Slides theme, PDF theme and App preset all set to From Logseq (default).](images/theme-choices.png)
+
+<figcaption>
+
+*Choose a Theme for each output here or leave the choices in Logseq.*
+
+</figcaption>
+</figure>
+
+If a Slides theme supports both outputs, **Use the same theme for the PDF** locks the PDF choice to it. Turning the option off restores the Logseq PDF choice. Under **Advanced**, you can change the template for each output.
+
+If the inherited Logseq Theme only supports one target, choose a compatible
+desktop override for the other target before exporting both together.
+
+For different designs, try `esslingen-presentation` for slides and `hs-esslingen` for the PDF. The presentation includes Banner styling. For the earlier Standard Vscode heading style, choose `legacy-typst-headings` for the PDF. Chapter headings have a thick red rule and section headings a thin blue-gray rule.
+
+**App preset** selects a bundle of apps, plugins and runtimes. Enable the local catalog for local choices such as LLM Explainer and ANN Demonstrator. See [App Components](app-components.md).
+
+### Choose a Zukunftsspender presentation design
+
+Enable the app-local catalog at `apps/lecturer-app/template-modules/` alongside
+the catalog that supplies `suite-default`. As the **Slides theme** under
+**Look**, choose one of these Theme IDs.
+
+| Theme ID | Appearance |
+| --- | --- |
+| `zukunftsspender-presentation` | A pale background and deep teal headings inspired by the website palette. |
+| `zukunftsspender-presentation-seal` | Cream background, burgundy headings and the round seal in the top-right corner. |
+| `zukunftsspender-presentation-toucan` | Ivory background, olive headings and the toucan artwork in the top-right corner. |
+
+The two branded designs show their artwork on Title Slides and on slides
+with decoration enabled. For a combined export, choose `zukunftsspender`
+as the **PDF theme** to use the separate Typst PDF design.
 
 ## Choose a starting design
 
@@ -19,121 +64,19 @@ Existing explicit selections retain their precedence.
 Upgrading does not rewrite saved explicit defaults. If your configuration still
 sets `standard-vscode`, select `suite-default` explicitly or change
 `templates.default-template` in the Lecturer app's configuration. The
-built-in catalog or one of your template folders must contain the selected template
-and its dependencies; an unknown ID is an error. For configuration problems, use the Configuration recovery section in the
-User guide, available from the book navigation.
-
-## Choose a Theme in the Lecturer app
-
-In the Lecturer app, choose a Reveal Theme as the **Slides theme** and a
-Typst PDF Theme as the **PDF theme** under **Look** on the Publish tab. Each
-list shows Themes that support its output. Use **App preset** to choose a
-bundle of apps, plugins and runtimes. Enable the local catalog to see its entries.
-The `esslingen-presentation` Theme supplies Banner styling in Reveal.
-The local LLM Explainer and ANN Demonstrator presets make their demos
-available to [App Component blocks](app-components.md).
-
-Choose `legacy-typst-headings` as the **PDF theme** for the former
-Standard Vscode heading style. The PDF uses larger chapter headings with a thick
-red rule and section headings with a thin blue-gray rule.
-
-For a combined export, select `esslingen-presentation` as the Slides theme and
-`hs-esslingen` as the PDF theme. When the chosen Slides theme also supports the
-PDF, turn on **Use the same theme for the PDF** to apply it to both outputs; the
-PDF theme list is then locked to that Theme. Turning the option off returns the
-PDF theme to the Logseq selection.
-
-Choose **From Logseq (default)** in any list to use the native value for that
-field. **Reset to Logseq** clears both Theme overrides and the App preset
-override. These choices also apply to **Auto-generate on change**. Open
-**Advanced** to choose a different Slides or PDF template for an output.
-If the inherited Logseq Theme only supports one target, choose a compatible
-desktop override for the other target before exporting both together.
-
-### Choose a Zukunftsspender presentation design
-
-Enable the app-local catalog at `apps/lecturer-app/template-modules/` alongside
-the catalog that supplies `suite-default`. As the **Slides theme** under
-**Look**, choose one of these Theme IDs.
-
-| Theme ID | Appearance |
-| --- | --- |
-| `zukunftsspender-presentation` | A pale background and deep teal headings inspired by the website palette. |
-| `zukunftsspender-presentation-seal` | Cream background, burgundy headings and the round seal in the top-right corner. |
-| `zukunftsspender-presentation-toucan` | Ivory background, olive headings and the toucan artwork in the top-right corner. |
-
-The two branded designs show their artwork on Title Slides and on slides
-with decoration enabled. For a combined export, choose `zukunftsspender`
-as the **PDF theme** to use the separate Typst PDF design.
+built-in catalog or one of your template folders must contain the selected template and its dependencies. Check an unknown ID in [configuration recovery](troubleshooting.md#configuration-recovery).
 
 ## Number headings in a PDF
 
-In the Logseq lecture ribbon, open **Document → Headings** and set
-**Numbering**. Choose **Chapters only** for `1`, `2`, or **Chapters + sections**
-for `1`, `1.1`, `2`, `2.1`. Choose **None** to turn numbering off. An unset
-lecture value follows the Design profile when set, and otherwise defaults
-to no numbering.
-
-Under **Contents → Document table of contents**, set **Depth** to `1` for a chapter-only
-table of contents or `2` to also list sections under chapters. The PDF contents
-uses the same numbers as the headings. The separate **Chapter numbering**
-control under **Contents** applies to presentations.
+[Choose chapter or section numbering](handout.md#number-headings-in-a-pdf) in the Lecture's Document tab.
 
 ## Set text columns and wide elements in a PDF
 
-A PDF prints its text in one column, or in two columns that the reader follows
-from the left to the right. In the Logseq lecture ribbon, open
-**Document → Page and columns** and set **Columns** to `2` for two text columns.
-The title of the lecture stands above both. These columns are the text
-columns of the page. The tracks of a layout are set separately, with
-**Layout**.
-
-A wide table, a layout with several tracks or a large figure often needs the
-whole width of the page. Select the element, open its **More** tab and use
-**Page flow**:
-
-- **Span columns** prints the element across both text columns. For a figure
-  with a caption, **Across document columns** in the caption settings does the
-  same.
-- **Columns** with the value `1` on a Slide or a Group prints that element and
-  everything inside it in one column across the page. The value `2` does the
-  opposite in a PDF with one text column: only this element is printed in two
-  columns.
-- **Column break before** starts the next text column with the element.
-- **Page break before** starts a new page with the element.
-
-An element across the columns stands where the outline has it. The text columns
-end above it and continue below it on the same page; it starts no new page. The
-text directly above it is divided between both columns, so that both end at
-about the same height.
-
-Three limits apply:
-
-- The text above the element is divided only when it fits on the rest of its
-  page. A longer text fills the left column first, continues in the right
-  column and on the next page, and the element follows where the text ends. The
-  right column can then stay partly empty above the element. Set **Page break
-  before** on the first element of that text if it fits on one page: it is then
-  divided on the new page.
-- In a PDF with several elements across the columns, the app decides from an
-  earlier layout of the pages whether a text fits on the rest of its page, and
-  it corrects that decision twice at most. A text that would fit can therefore
-  stay undivided, or a divided text can start on the next page and leave the
-  rest of its page empty. This happens more often the more such elements follow
-  each other. The order of the content is not affected. **Page break before** on
-  the first element of a text gives that text a fixed starting point.
-- Inside a table cell an element keeps the width of its cell. A layout with
-  tracks, a list with bullets and a framed element such as a card are printed
-  as plain flow when an element inside them has **Span columns**, a **Columns**
-  value, a page break or a column break: the children then follow one below the
-  other. The app reports this as a notice that names the element.
-
-A text that contains a **Column break before** is not divided: its columns end
-where you set the break.
+[Arrange columns, figures and page breaks](handout.md#set-text-columns-and-wide-elements-in-a-pdf) before you adjust the template.
 
 ## Change colors through a Design profile
 
-Use the existing Design profile referenced by the lecture. Its theme fields
+Use the [Design profile](defaults.md) assigned to the Lecture. Its theme fields
 can override the template palette without changing template files. For example,
 set Theme accent to `#245b78`, Theme text to `#20252b` and Theme background to
 `#fafafa`, then generate a new output. The presentation and document use the

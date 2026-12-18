@@ -1,31 +1,8 @@
-# Demo graph
+# Explore the demo lessons
 
-The repository contains a complete example: a Logseq graph whose Lectures explain Logseq Lecturer and use nearly every setting while they do so. Build it to see what a setting looks like in the Presentation and in the PDF, and to look at the blocks behind a Slide.
+Start with **Logseq Lecturer in 18 slides** to try an interactive lesson. Use **Logseq Lecturer tour** as a longer reference when you want to compare settings. Both include a PDF so you can see what readers get on paper.
 
-This page is for readers who have a checkout of the repository. You need Node.js 24, the Python environment of the Lecturer app (`uv sync --frozen` in `apps/lecturer-app`), a built plugin (`npm run build`) and a graphical session. FFmpeg is needed for the Slides with video.
-
-## Generate the Lectures
-
-Run the command in the root of the repository:
-
-```sh
-npm run demo:generate
-```
-
-The command starts a Logseq of its own, separate from your Logseq and your graphs. It builds the graph "Lecturer Demo" from the files in `demo/graph/`, checks its Lectures and generates them. The first run installs the Lecturer types into the new graph and takes about twelve minutes; later runs take a few minutes. A Logseq window is open during that time. Leave it alone until the command ends.
-
-The command prints the folder of each Lecture:
-
-| Lecture | Open |
-| --- | --- |
-| Logseq Lecturer in 18 slides | `output/demo/builds/logseq-lecturer-in-18-slides/presentation/index.html` and `document/Logseq Lecturer in 18 slides.pdf` |
-| Logseq Lecturer tour | `output/demo/builds/logseq-lecturer-tour/presentation/index.html` and `document/Logseq Lecturer tour.pdf` |
-| Cheat sheet | `output/demo/builds/cheat-sheet/document/Cheat sheet.pdf` |
-| Lightning talk | `output/demo/builds/lightning-talk/presentation/index.html` |
-
-The app keeps one folder for each Lecture of each graph. After the graph was built anew in another profile, the names end in `_2`; remove `output/demo` to get the names of the table again.
-
-The generation reports no problem. It prints how many notices say that the PDF shows a feature of the Presentation in another form, for example a video as one frame.
+If you have the generated files, start below. If you have the source repository, [generate the examples](#generate-the-lectures) first. To make your own lesson without building the demo, try [Two dice](first-lecture.md).
 
 ## Try the short tour
 
@@ -35,7 +12,9 @@ Use **Preview** in the app or serve the generated `presentation` directory over 
 python3 -m http.server 8000 --bind 127.0.0.1 --directory output/demo/builds/logseq-lecturer-in-18-slides/presentation
 ```
 
-Start with **Logseq Lecturer in 18 slides**. On Slide 3, leave two dice selected and press **Roll 100**. Watch each pair land above its sum. You can add up to 300 samples in a run. On Slide 4, select a bar and turn on **Expected** to compare it with fair dice. Use **Replay** to revisit the same rolls. Slide 6 shows the mean of those same rolls. Stay in the same browser window. Reloading clears your sample.
+Keep the same browser window open. Reloading clears your sample.
+
+On Slide 3, leave two dice selected and press **Roll 100**. Watch each pair land above its sum. You can add up to 300 samples in a run. On Slide 4, select a bar and turn on **Expected** to compare it with fair dice. Use **Replay** to revisit the same rolls. Slide 6 shows the mean of those same rolls.
 
 On Slide 8, advance once to compare the same Logseq outline with and without the plugin’s inline controls. Click either image to enlarge it. On Slide 12, advance once to move the highlight from the Python function to the lines that count sevens. Slide 13 compares a screenshot of the live chart with the accompanying PDF. Its chart uses a prepared set of 300 rolls, so everyone reading the handout can check the same calculation.
 
@@ -58,9 +37,36 @@ For the full collection of settings, open **Logseq Lecturer tour**. Its Chapter 
 | 11 Generate and present | The Publish tab, a run, Problems and Artifacts, Preview and Present, keys, the command line |
 | 12 Closing | What the PDF keeps and replaces, and the sources of the tour |
 
-The Cheat sheet shows the settings that concern the PDF on three pages: two text columns, breaks, numbered headings, the table of contents and document layouts. Its first page holds a text, a figure and a layout that run across both text columns where they stand. The last Slide sets one text column for itself and holds the document layouts; it starts on the second page, below the two text columns. The Lightning talk is a Presentation without Chapters.
+The three-page **Cheat sheet** shows PDF columns, breaks, numbered headings, the table of contents and document layouts. On the first page, look for items that span both columns. The last Slide switches back to one column on page two. **Lightning talk** shows a presentation without Chapters.
+
+## Generate the Lectures
+
+To build the examples, you need a checkout of the repository, Node.js 24, the Python environment of the Lecturer app (`uv sync --frozen` in `apps/lecturer-app`), a built plugin (`npm run build`) and a graphical session. FFmpeg is needed for the Slides with video.
+
+In the root of the repository, run the following command.
+
+```sh
+npm run demo:generate
+```
+
+The command starts a Logseq of its own, separate from your Logseq and your graphs. It builds the graph "Lecturer Demo" from the files in `demo/graph/`, checks its Lectures and generates them. The first run installs the Lecturer types into the new graph and takes about twelve minutes. Later runs take a few minutes. A Logseq window is open during that time. Leave it alone until the command ends.
+
+The command prints the actual folder for each Lecture. The table shows typical paths.
+
+| Lecture | Open |
+| --- | --- |
+| Logseq Lecturer in 18 slides | `output/demo/builds/logseq-lecturer-in-18-slides/presentation/index.html` and `document/Logseq Lecturer in 18 slides.pdf` |
+| Logseq Lecturer tour | `output/demo/builds/logseq-lecturer-tour/presentation/index.html` and `document/Logseq Lecturer tour.pdf` |
+| Cheat sheet | `output/demo/builds/cheat-sheet/document/Cheat sheet.pdf` |
+| Lightning talk | `output/demo/builds/lightning-talk/presentation/index.html` |
+
+If you build the graph in another profile, the folder name may end in `_2`. Use the path the command prints. Keep any earlier builds you need.
+
+A notice can explain how the PDF represents a slide feature, such as a single frame for a video. Check any reported problems before using the files.
 
 ## Look at the graph in Logseq
+
+**Stay on the page and scroll.** Opening a Chapter, Slide or another typed block as a separate view by clicking its bullet can make Logseq stop responding. Use the pencil beside the block to inspect its ribbon.
 
 ```sh
 npm run demo:open
@@ -70,10 +76,8 @@ The command brings the graph up to date and leaves its Logseq open on the page "
 
 To inspect the shorter example, use Logseq's page search to open **Logseq Lecturer in 18 slides**. Its outline is in `demo/graph/short-tour.yaml`.
 
-> **Warning:** Do not open a Chapter, a Slide or another typed block as a view of its own (a click on its bullet). Logseq then stops responding (`todo.md`, entry P2). Stay on the page and scroll.
-
-Your own Logseq is not involved. Copying the graph into your own Logseq has not been tried.
+The command uses an isolated profile. Copying this graph to a personal Logseq profile has not been tested.
 
 ## Change the graph
 
-The source of the graph is in `demo/graph/`; `demo/README.md` describes its format and the other commands, among them `npm run demo:screenshots`, which takes the pictures of the plugin and the app again after the product has changed. Edit a file, run `npm run demo:generate` again and reload the Presentation. `npm test` tells you when an entry uses a setting that does not exist.
+Edit the source in `demo/graph/`. The repository's `demo/README.md` describes the format and the screenshot command `npm run demo:screenshots`. Run `npm run demo:generate` again and reload the presentation. Use `npm test` to check for unknown settings.

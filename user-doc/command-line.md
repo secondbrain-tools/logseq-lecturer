@@ -1,15 +1,30 @@
 # Command line
 
-The `logseq-lecturer` command does what the Lecturer app does, without a window. Use it on a server, in a script or in a scheduled job. Without a command, `logseq-lecturer` starts the desktop app.
+Use `logseq-lecturer` in a terminal, script or scheduled job. With no command it opens the desktop app. If you installed the wheel in the [project environment](install.md#start-the-desktop-app), use `.venv/bin/logseq-lecturer` in place of `logseq-lecturer` from the project folder.
+
+To repeat the [Two dice lesson](first-lecture.md) with a connected app, run the first three commands. Check the result before generating. The command name `publications` still lists Lectures.
+
+```sh
+logseq-lecturer status
+logseq-lecturer publications list
+logseq-lecturer check "Two dice"
+```
+
+When you are ready to update both outputs, run the following command.
+
+```sh
+logseq-lecturer generate "Two dice" --outputs both
+```
 
 ## Connect
 
 The command line uses the settings of the desktop app. If you have already connected the Lecturer app to Logseq, no further setup is needed. To use another settings file, pass `--config FILE` or set `LOGSEQ_LECTURER_CONFIG`. A settings file named this way must exist.
 
-On a server, keep the token out of the settings file and the command line. Put it in an environment variable:
+On a server, keep the token out of the settings file and the command line. For an interactive Bash session, read it without showing it or saving it in shell history. Use the address of your local server.
 
 ```sh
-export LOGSEQ_API_TOKEN='your-local-logseq-token'
+read -rs -p "Logseq token " LOGSEQ_API_TOKEN
+export LOGSEQ_API_TOKEN
 logseq-lecturer --endpoint http://127.0.0.1:12315/api status
 ```
 
@@ -25,13 +40,22 @@ logseq-lecturer groups list
 
 The lists contain the same Lectures and Lecture Groups as the desktop list. `--type document` lists documents instead of presentations, `--search TEXT` filters by title, and `--by-parent` groups the rows by parent page as the desktop view does.
 
-Wherever a command takes a Lecture, you can name it by:
+You can identify a Lecture in three ways.
 
-- its title, for example `Intro` (case and extra spaces are ignored);
-- its parent path, for example `"Software Design/Intro"`;
+- its title, for example `Intro` (case and extra spaces are ignored).
+- its parent path, for example `"Software Design/Intro"`.
 - its UUID or its key `GRAPH_UUID/PUBLICATION_UUID` from `publications list --format json`.
 
 If a title is used more than once, the command stops with exit code 4 and lists the candidates with their parent paths. Use the parent path or the key instead. Parts of titles are never matched.
+
+## Check without writing
+
+```sh
+logseq-lecturer check --group "Semester 1"
+logseq-lecturer check Intro --strict
+```
+
+Check reads the Lectures and reports problems without writing to the output folder. It exits with code 1 if there is an error. With `--strict`, warnings fail too. Check does not run Typst or the presentation renderer, so a problem that only these find is reported by Generate.
 
 ## Generate
 
@@ -63,15 +87,6 @@ logseq-lecturer generate Intro --into /srv/www/intro
 - Lecturer keeps its bookkeeping in a hidden `.lecturer` folder inside the destination. Do not delete it while you still want updates in that folder.
 - `--into` takes exactly one Lecture, and cannot be combined with `--output-dir` or with generation history.
 
-## Check without writing
-
-```sh
-logseq-lecturer check --group "Semester 1"
-logseq-lecturer check Intro --strict
-```
-
-Check reads the Lectures and reports problems without writing to the output folder. It exits with code 1 if there is an error. With `--strict`, warnings fail too. Check does not run Typst or the presentation renderer, so a problem that only these find is reported by Generate.
-
 ## Follow changes and Preview
 
 ```sh
@@ -83,9 +98,16 @@ logseq-lecturer preview Intro --open
 
 ## Outputs and cleanup
 
+**Check the dry run first.** Collection deletes older versions and unused cache files. Keep a separate copy of anything you need to retain.
+
 ```sh
 logseq-lecturer outputs list
 logseq-lecturer outputs collect --dry-run
+```
+
+Only run the next command if you want to delete the listed files.
+
+```sh
 logseq-lecturer outputs collect
 ```
 
@@ -146,3 +168,5 @@ The commands `export` and `collect` of earlier versions are replaced. Run with t
 | `export … --targets document` | `generate … --outputs document` |
 | `export … --templates DIR` | `settings set templates.root-directories '["DIR"]'`, and `settings set templates.only-custom-directories true` to leave the built-in catalog out |
 | `collect --artifact-root R` | `outputs collect --artifact-root R` |
+
+For a custom template catalog, see [Select an independent theme](themes.md#select-an-independent-theme).
