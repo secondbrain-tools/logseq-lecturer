@@ -34,6 +34,7 @@
 
 - [x] 6.1 Measure small text edits, reuse rendered source and unchanged resources during staging, and verify exact delivery identity, repair and independent installed copies.
 - [x] 6.2 Measure persistent plain text updates in Chromium. Verify Reveal identity, runtime session rebinding and fallback to navigation. Keep installed qualification under 4.2.
+- [x] 6.3 Capture the original deck without a duplicate HTML request. Exercise edits within existing emphasis, structural fallback and both publication modes.
 
 ## Integration handoff
 

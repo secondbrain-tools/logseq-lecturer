@@ -235,6 +235,7 @@ test('Plain edits keep Reveal and rebind the session while structural edits relo
  try{
   const page=await browser.newPage();
   let revision=1;
+  const requests=[];
   await page.route('**/events/**',route=>route.fulfill({contentType:'text/event-stream',body:': connected\n\n'}));
   await page.route('**/api/publication/**',route=>route.fulfill({json:{
    available:true,revision,signature:String(revision),url:'/deck.html?d='+uuid(revision)}}));
@@ -242,7 +243,10 @@ test('Plain edits keep Reveal and rebind the session while structural edits relo
    generationId:route.request().url().split('/').pop(),state:'active',expiresAt:Date.now()/1000+60}}));
   await page.route('**/deck.html*',route=>{
    const generationId=new URL(route.request().url()).searchParams.get('d');
-   const text=generationId===uuid(1)?'Old':generationId===uuid(2)?'New':'<strong>Bold</strong>';
+   requests.push(generationId);
+   const text=['Old','New','<strong>Bold</strong>','<strong>Changed</strong>',
+    'A <strong>Changed</strong> line','<strong>Changed</strong>',
+    '<strong class="new-style">Changed</strong>'][Number(generationId.slice(-2))-1];
    return route.fulfill({contentType:'text/html',body:`<!doctype html>
     <html data-lecturer-context='${JSON.stringify({...context,generationId})}'>
     <head><link rel="stylesheet" href="resources/runtime/reveal.css"></head>
@@ -267,13 +271,41 @@ test('Plain edits keep Reveal and rebind the session while structural edits relo
   await page.evaluate(()=>reconcile());
   await ready(2);
   expect(await retained()).toBe(true);
+  expect(requests).toEqual([uuid(1),uuid(2)]);
   await expect(page.frameLocator('iframe').locator('.pub-body')).toHaveText('New');
   await expect(page).toHaveURL(server.url+'/index.html#/2/0');
   revision=3;
   await page.evaluate(()=>reconcile());
   await ready(3);
   expect(await retained()).toBe(false);
-  await expect(page.frameLocator('iframe').locator('.pub-body strong')).toHaveText('Bold');
+  const strong=page.frameLocator('iframe').locator('.pub-body strong');
+  await expect(strong).toHaveText('Bold');
+  await page.evaluate(()=>{
+   const win=document.querySelector('iframe').contentWindow;
+   window.original=win.LecturerDeck;
+   window.emphasis=win.document.querySelector('.pub-body strong');
+   window.originalText=window.emphasis.firstChild;
+  });
+  revision=4;
+  await page.evaluate(()=>reconcile());
+  await ready(4);
+  expect(await retained()).toBe(true);
+  await expect(strong).toHaveText('Changed');
+  expect(await page.evaluate(()=>window.emphasis.isConnected&&window.originalText===window.emphasis.firstChild)).toBe(true);
+  for(const [id,expected] of [[5,'A Changed line'],[6,'Changed']]){
+   revision=id;
+   await page.evaluate(()=>reconcile());
+   await ready(id);
+   expect(await retained()).toBe(true);
+   await expect(page.frameLocator('iframe').locator('.pub-body')).toHaveText(expected);
+   expect(await page.evaluate(()=>window.emphasis.isConnected)).toBe(true);
+  }
+  expect(requests.slice(-3)).toEqual([uuid(4),uuid(5),uuid(6)]);
+  revision=7;
+  await page.evaluate(()=>reconcile());
+  await ready(7);
+  expect(await retained()).toBe(false);
+  await expect(strong).toHaveClass('new-style');
   await expect(page).toHaveURL(server.url+'/index.html#/2/0');
  }finally{await browser.close();await server.close()}
 });

@@ -1338,7 +1338,7 @@
   {
     "changes": "Project-owned files distributed with the built-in catalog and renderer.",
     "compatibility": "compatible",
-    "evidence": "The project owner selected MIT for Suite Default, the default theme, the Lecturer demo, laserpointer, rectdraw, scalemenu and the exported renderer resources. The scoped notices exclude user content and preserve third-party terms. Technical inspection of native-session.js found only project code for rebinding the session during Preview. It adds no external code or new distribution scope. The existing LECTURER-LICENSE.txt covers the exported runtime.",
+    "evidence": "The project owner selected MIT for Suite Default, the default theme, the Lecturer demo, laserpointer, rectdraw, scalemenu and the exported renderer resources. The scoped notices exclude user content and preserve third-party terms. Technical inspection of native-session.js found only project code for rebinding the session during Preview. It adds no external code or new distribution scope. The existing LECTURER-LICENSE.txt covers the exported runtime. The project-owned native-runtime.js signals the containing Preview frame before starting Reveal. This uses browser events and adds no third-party input.",
     "inputs": {
       "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/LICENSE": "4ba34265bcaecb1837c9a4fe68ce713e384f857df28f68b736de92410d8dbcb8",
       "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/comparison.js": "37bc01c4a557f0e27ca3d078397f774079da9b3d15afd8dae7f8c46801fb6d21",
@@ -1395,7 +1395,7 @@
       "apps/lecturer-app/app/renderer/resources/presentation-base.html": "60c430eb82ec0304b943ca7295cc85b04ae580e460faa80740281a27e8f12ae4",
       "apps/lecturer-app/app/renderer/resources/runtime/content-fit.js": "b3de892243359a9572ad0a2539c804f4509b89c59a5b6d41f54685de25e41c6b",
       "apps/lecturer-app/app/renderer/resources/runtime/native-runtime.css": "13e1902a2449afadf7a90b1d1841824b32b9fe56ba19f2330137767d3fd66b25",
-      "apps/lecturer-app/app/renderer/resources/runtime/native-runtime.js": "c74e5418861fbcceec16e66d5993a4c047f3d4ee4363c18af89e227913ce9a20",
+      "apps/lecturer-app/app/renderer/resources/runtime/native-runtime.js": "90ea416273cec31e007ca0cac2eeff843ae9345b7b7c682be5fd3efb8eaa86db",
       "apps/lecturer-app/app/renderer/resources/runtime/native-session.js": "15f7ff384b5597f9a9fd7a5923f66c6eb544c6cfa7d7c1d70f19f6bd216cfa0d",
       "apps/lecturer-app/app/renderer/resources/table-designs/table-bullets.css": "f4e15e2d4cbfc2e5fa182be36f21b334659d846de760d72dcaf19f9c80e37e28",
       "apps/lecturer-app/app/renderer/resources/table-designs/topic-band-table.css": "17349c31a25af48555c1e5f5ccba792748638bf4d20a0229f641165dcff75bfe",

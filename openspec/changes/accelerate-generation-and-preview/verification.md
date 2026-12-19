@@ -8,6 +8,27 @@ The [follow-up verification](../archive/2026-12-04-optimize-preview-start-and-ou
 
 The December 19 measurements support incremental Direct Output staging and persistent text updates for compatible decks. They do not establish the one-second end-to-end budget. Generation History still spends most of the time exporting, and its slow browser samples warrant further investigation.
 
+## Persistent Preview follow-up on 2026-12-19
+
+Task 6.3 ran over `c355b55` with the same small fixture, environment and two `--compare-reloads` commands recorded below. A compatible live Preview now captures the authored document before Reveal moves slides. This removes the second initial HTML request observed in the earlier design. It retains one inert document and adds synchronous cloning before Reveal starts. The effect on large-deck opening time remains unmeasured.
+
+The Chromium regression counted one initial deck request and one request per compatible revision. Editing text inside existing bold markup kept the same text node, Reveal instance, slide and fragment. Adding and removing surrounding text preserved the inline element. Introducing bold markup or changing its class triggered navigation. Older runtimes without the snapshot signal also use navigation.
+
+Each cell gives median / p90 milliseconds from 20 samples. All 80 edits passed the text and instance checks. In-place updates reached readiness sooner in 17 of 20 adjacent pairs in each mode.
+
+| Mode and timing boundary | Forced reload | Persistent update |
+| --- | ---: | ---: |
+| Direct, commit to ready | 90 / 158 | 58 / 85 |
+| Direct, commit through two animation frames | 127 / 209 | 95 / 123 |
+| Direct, fixture edit to ready | 1072 / 1410 | 940 / 1649 |
+| History, commit to ready | 192 / 362 | 150 / 250 |
+| History, commit through two animation frames | 235 / 414 | 170 / 263 |
+| History, fixture edit to ready | 1669 / 3590 | 1782 / 3394 |
+
+These comparisons isolate the browser path within each run. They do not measure the effect of the snapshot change alone. Export times varied between edits. History took longer overall in the persistent group despite faster browser updates. Task 4.2 remains open for installed desktop and watcher qualification.
+
+The five Playwright cases in `preview-status.spec.mjs` passed. The app command `.venv/bin/python -m pytest -q tests/native/test_preview.py tests/native/test_presentation_opening.py tests/native/test_app_components.py` passed 37 tests. The project check with `UV_NO_SYNC=1`, architecture checks with 103 orchestration tests, strict OpenSpec validation and protected snapshot comparison passed. The runtime inventory includes the new browser event. Package approval remains pending.
+
 ## Text edit measurements on 2026-12-19
 
 Tasks 6.1 and 6.2 used an isolated worktree over `1f0b823` on Linux 6.8 x86-64, CPython 3.13.18 and headless Playwright Chromium build 1208. The small synthetic fixture used the native fixture transport and real filesystem. Other work was running on the machine. All table entries are median / p90 in milliseconds for 20 warm observations per cell with zero sample errors. The two experiments ran separately.

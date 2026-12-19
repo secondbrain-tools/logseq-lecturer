@@ -62,22 +62,71 @@ window.addEventListener('hashchange',()=>{
 });
 // Keep one inert source document. The live DOM has already been changed by Reveal.
 let source=null;
+function compatible(doc){
+  if(!doc.querySelector('slide-deck')||doc.querySelector(
+      '.pub-app-component,[data-browser-node],[data-sequence],iframe,base,template'))return false;
+  const scripts=['template/layout.js','resources/runtime/reveal.js','resources/runtime/native-session.js',
+                 'resources/runtime/content-fit.js','resources/runtime/native-runtime.js'];
+  return [...doc.scripts].every(s=>s.type==='application/json'||scripts.includes(s.getAttribute('src')));
+}
+function endsWithRuntime(doc){
+  const last=doc.body?.lastElementChild;
+  return last?.matches('script[src="resources/runtime/native-runtime.js"]')&&
+    (!last.nextSibling||(!last.nextSibling.nextSibling&&last.nextSibling.nodeType===3&&!last.nextSibling.data.trim()));
+}
+frame.addEventListener('lecturer-before-reveal',()=>{
+  const doc=frame.contentDocument;
+  source=null;
+  if(context.generationId||!doc||!endsWithRuntime(doc)||!compatible(doc))return;
+  source=doc.cloneNode(true);
+  // A fast session response can arrive while the parser loads the runtime.
+  delete source.documentElement.dataset.lecturerSession;
+});
 async function readSource(url){
   const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
   if(!response.ok)return null;
   const doc=new DOMParser().parseFromString(await response.text(),'text/html');
-  if(!doc.querySelector('slide-deck')||doc.querySelector(
-      '.pub-app-component,[data-browser-node],[data-sequence],iframe,base,template'))return null;
-  const scripts=['template/layout.js','resources/runtime/reveal.js','resources/runtime/native-session.js',
-                 'resources/runtime/content-fit.js','resources/runtime/native-runtime.js'];
-  if([...doc.scripts].some(s=>s.type!=='application/json'&&!scripts.includes(s.getAttribute('src'))))return null;
+  if(!endsWithRuntime(doc)||!compatible(doc))return null;
+  // The parser had not yet consumed the final whitespace at snapshot time.
+  doc.body.lastElementChild.nextSibling?.remove();
   return doc;
+}
+
+// Collect text replacements only after checking every attribute and inline element.
+// Existing links, media and interactive nodes must be identical.
+function collectText(target,after,changes){
+  if(!target.cloneNode(false).isEqualNode(after.cloneNode(false)))return false;
+  let current=target.firstChild;
+  for(const node of after.childNodes){
+    if(node.nodeType===3){
+      const anchor=current;
+      if(anchor?.nodeType===3){
+        if(anchor.data!==node.data)changes.push(()=>{anchor.data=node.data;});
+        current=anchor.nextSibling;
+      }else{
+        changes.push(()=>target.insertBefore(target.ownerDocument.createTextNode(node.data),anchor));
+      }
+      continue;
+    }
+    if(current?.nodeType===3){
+      const removed=current;
+      changes.push(()=>removed.remove());
+      current=current.nextSibling;
+    }
+    if(node.nodeType!==1||current?.nodeType!==1)return false;
+    if(!current.isEqualNode(node)&&
+       (!node.matches('strong,em,del,s,p')||!collectText(current,node,changes)))return false;
+    current=current.nextSibling;
+  }
+  if(current){
+    if(current.nodeType!==3||current.nextSibling)return false;
+    changes.push(()=>current.remove());
+  }
+  return true;
 }
 
 function textChanges(previous,next,live){
   const changes=[];
-  // Only direct text nodes of ordinary blocks may differ. Keep citations
-  // and other inline elements intact, including their event handlers.
   for(const body of next.querySelectorAll('.pub-node[data-kind="block"][id] > .pub-body')){
     const id=body.parentElement.id;
     const find=doc=>doc.getElementById(id)?.querySelector(':scope > .pub-body');
@@ -86,18 +135,11 @@ function textChanges(previous,next,live){
     if(before.isEqualNode(body))continue;
     const target=find(live);
     if(!target?.isEqualNode(before)||!target.closest('section.pub-slide'))return null;
-    const structure=node=>{
-      const copy=node.cloneNode(true);
-      for(const child of [...copy.childNodes])if(child.nodeType===3)child.remove();
-      return copy;
-    };
-    if([...body.childNodes].some(node=>node.nodeType!==3&&node.nodeType!==1)||
-       !structure(before).isEqualNode(structure(body)))return null;
-    changes.push({target,body,before});
+    if(!collectText(target,body,changes))return null;
+    before.replaceWith(body.cloneNode(true));
   }
   if(!changes.length)return null;
-  // Compare the entire document after substituting just those bodies and the delivery ID.
-  for(const {body,before} of changes)before.replaceWith(body.cloneNode(true));
+  // All other content must match, with the sole exception of the delivery ID.
   previous.documentElement.dataset.lecturerContext=next.documentElement.dataset.lecturerContext;
   return previous.isEqualNode(next)?changes:null;
 }
@@ -106,8 +148,7 @@ async function patchText(url){
   const win=frame.contentWindow,deck=win.LecturerDeck;
   if(!source||!deck?.isReady()||!win.LecturerSession?.rebind||
      new URL(url,location.href).pathname!==win.location.pathname)return false;
-  const previous=await source;
-  if(!previous)return false;
+  const previous=source;
   const next=await readSource(url);
   if(!next||win.LecturerDeck!==deck||stopped)return false;
   const live=win.document;
@@ -119,12 +160,8 @@ async function patchText(url){
   win.history.replaceState(win.history.state,'',url+win.location.hash);
   live.documentElement.dataset.lecturerContext=raw;
   win.LecturerSession.rebind(delivery);
-  for(const {target,body} of changes){
-    const elements=[...target.children];
-    target.replaceChildren(...[...body.childNodes].map(node=>
-      node.nodeType===3?live.createTextNode(node.data):elements.shift()));
-  }
-  source=Promise.resolve(next);
+  for(const change of changes)change();
+  source=next;
   deck.layout();
   win.dispatchEvent(new win.CustomEvent('lecturer-preview-updated'));
   return true;
@@ -132,9 +169,8 @@ async function patchText(url){
 
 frame.addEventListener('load',()=>{
   const win=frame.contentWindow;
-  source=!context.generationId&&win.LecturerSession?.rebind&&win.document.querySelector('slide-deck')&&
-    !win.document.querySelector('.pub-app-component,[data-browser-node],[data-sequence],iframe,base,template')
-    ?readSource(win.location.href).catch(()=>null):null;
+  // Later parser output or a different runtime invalidates the early snapshot.
+  if(!win.LecturerSession?.rebind||!endsWithRuntime(win.document))source=null;
   const deck=frame.contentWindow?.LecturerDeck;
   if(!deck)return;
   for(const event of ['ready','slidechanged','fragmentshown','fragmenthidden'])deck.on(event,()=>syncSlideHash(deck));
