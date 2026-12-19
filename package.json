@@ -43,8 +43,5 @@
     "demo:generate": "npm run generate --workspace lecturer-demo-tools",
     "demo:check": "npm run check --workspace lecturer-demo-tools",
     "demo:screenshots": "npm run screenshots --workspace lecturer-demo-tools --"
-  },
-  "logseq": {
-    "id": "_60ptoavoy"
   }
 }

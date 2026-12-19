@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "change": "complete-release-license-qualification",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "7b2d893d2ccffafe468a3f327c29229c524ca09046db64bc1a3b9fb5480fba27"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "1fa72f07e766322dbfa807fb3aeb3dd6c5d5f2c355028a8168791a14556b59b7"
+    },
+    {
+      "path": "design.md",
+      "sha256": "78ab0337843252b8d928da621417775f0b1a77b3e7995cbc869ae2181a58a365"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "77d0015b18bccf799fdf508f77f16f672efec9201512cf293d7a63673eed0aaa"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "a040fe366a482ad415dd8b0061a0db1f94b0f5b3194368905a641ca51eb25498"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "5517aaf12bf5cbad00f9fb0aa07fac179578e29156f1471db17a4de4b9de8edf"
+    },
+    {
+      "path": "protected.sha256",
+      "sha256": "bd329975c743a6f7c90c29b597663cdff241f991c5cb3d83984bd26e8e8a804a"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "fa92d510f391f6443f622bbf0ffa49ab977b8223e37eabfebba0acad0b7eaf65"
+    },
+    {
+      "path": "specs/suite-release-ci/spec.md",
+      "sha256": "0f1459c9dd7ba6e91165dfe8680296a9fad0f633c81ee8541cd9eb74652becfd"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "a8f068770a8294ff56c0da130347f04cb84d8a5fe913319ae8d4fc973040b77b"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "106a7eebc328e7949473e5c202c936c830e9c3da2f2df8ac9a21b7e5157df4aa"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Distribution and Release CI incorporate the approved inventory, source delivery and production qualification changes. The final hashes include the coordinated MarkupSafe and draft workflow deltas.",
+    "files": [
+      {
+        "source": "specs/suite-distribution/spec.md",
+        "target": "openspec/specs/suite-distribution/spec.md",
+        "sha256": "f9a87f6ff4cb59f1246e6f751164650524d68e178ff904d2158662e7d4de40b1"
+      },
+      {
+        "source": "specs/suite-release-ci/spec.md",
+        "target": "openspec/specs/suite-release-ci/spec.md",
+        "sha256": "c0adaa3b5c8f48bf627733b0aea83e7655682296d8ae50cc3340a796e91ede8d"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The existing product models, contracts and decisions still apply. The mapped implementation and deployment documentation is reconciled in place.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Review covered the approval adapter, source delivery, operator and recipient instructions and the published candidate. Both capabilities already have catalog entries and unchanged ownership.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "9872b274d1f41ab3ac9d208dcb15edc6cf830c78e275790d174f655f64d4a132"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "1798817a952640098e57d81be0a264cfe872e46d8b6be1e02f43ea354a103752"
+      },
+      {
+        "path": "contracts/README.md",
+        "sha256": "2bf5a63523b7d0ef324d569a0180c6835bfd6097a4595864dbe76a755b429a5a"
+      },
+      {
+        "path": "openspec/system-architecture/deployment.md",
+        "sha256": "b6e5f8d058a14bf798df69bd8ee6de70aef36b70fc4cf8b30884c6caf990dcb3"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "LICENSES.md",
+        "sha256": "e6166f671bb3e68a1395cff2af3456b5f9b229c53b8224cc28e475ec4e95de7f"
+      },
+      {
+        "path": "licenses/provenance.md",
+        "sha256": "0d406586a50b50cd1f50f6d35c22ffe0d96555f99f1f20479f10f2687e074b2a"
+      },
+      {
+        "path": "licenses/runtime-build.md",
+        "sha256": "f54c3af5dfdaf1f316601a73629b6ff3c53f78f29dd2669b328cb7049820d393"
+      },
+      {
+        "path": "licenses/source-build.md",
+        "sha256": "70043a89715ab45b04e0b3403cc24477c8f651afd3933620732b10106fd52e4b"
+      },
+      {
+        "path": "licenses/review.json",
+        "sha256": "b14013dbea6f2d286e289c1a85dd1e39fca363cede8bc63c5fc3f8ed1509915b"
+      },
+      {
+        "path": "licenses/approval.json",
+        "sha256": "190689970ab532776d475aed0358f859aa16641044c02d0830ef8a394cbaeca7"
+      },
+      {
+        "path": "user-doc/updates.md",
+        "sha256": "c175f2eef5392e11a0ff84a3fdb8b44baa7e7b0406a760f3950d686d6af4d162"
+      },
+      {
+        "path": "user-doc/releases.md",
+        "sha256": "7eab7d1141283eee308f8d6fc120eb61354c7720ce4da928d7fbdb37ba1e28e2"
+      }
+    ],
+    "references": [
+      "scripts/license_inputs.py",
+      "scripts/license_review.py",
+      "scripts/license_materials.py",
+      "scripts/license_sources.py",
+      "scripts/release.py",
+      "scripts/appimage.py",
+      "scripts/tests/test_license_materials.py",
+      "scripts/tests/test_release.py",
+      "licenses/relink.sh",
+      ".github/workflows/release.yml"
+    ]
+  }
+}

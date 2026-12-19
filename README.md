@@ -13,6 +13,12 @@ Logseq Lecturer has two parts that work together with a native DB graph in Logse
 
 ![The two-dice lesson in Logseq with the Lecturer toolbar and slide settings open](website/assets/dice-outline.png)
 
+## Install Lecturer
+
+For Linux x86-64, download `logseq-lecturer-plugin.zip` and the desktop AppImage from the [same release](https://github.com/secondbrain-tools/logseq-lecturer/releases/latest). Follow [Install and connect](user-doc/install.md) to load the plugin, prepare your DB graph and connect the app.
+
+If you find **Lecturer** in the Logseq Marketplace, you can install the plugin there and skip the ZIP. You still need the [matching desktop app](https://github.com/secondbrain-tools/logseq-lecturer/releases) to generate slides and PDF handouts.
+
 ## How it works
 
 Organize your outline into Chapters and Slides in Logseq. Choose what appears on screen, what goes in the handout and what stays private. In the desktop app, select your Lecture and click **Generate**.

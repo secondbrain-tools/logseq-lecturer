@@ -11,14 +11,14 @@
 
 ## 2. Mounted launcher
 
-- [ ] 2.1 Complete predecessor task 2.4. Verify the delivered launcher sources and instructions, rebuild with a marked libfuse in isolation and demonstrate successful mounted startup with the unchanged payload on both target platforms.
+- [x] 2.1 Complete predecessor task 2.4. Verify the delivered launcher sources and instructions, rebuild with a marked libfuse in isolation and demonstrate successful mounted startup with the unchanged payload on both target platforms.
 
 ## 3. Production verification and evidence
 
 - [x] 3.0 Fix the relocated AppRun failure with an empty PATH. Check argument forwarding and the working directory, rebuild the AppImage and candidate and repeat local installed qualification.
-- [ ] 3.1 Complete predecessor task 3.2. Exercise production candidate creation, installed and native jobs, receipt rejection, assembly, checksums and read-only verification as described in design.md. Test changed companions after qualification. Check instructions and books, record evidence and limitations in verification.md and prepare integration.json. Leave publication manual.
+- [x] 3.1 Complete predecessor task 3.2. Exercise production candidate creation, installed and native jobs, receipt rejection, assembly, checksums and read-only verification as described in design.md. Test changed companions after qualification. Check instructions and books, record evidence and limitations in verification.md and prepare integration.json. Leave publication manual.
 - [x] 3.2 Deliver one corresponding source archive. Verify matching launcher inputs, the updated embedded notice, stale asset rejection, the nested rebuild procedure and local installed qualification.
 
-## Integration handoff - not executed by Apply
+## Integration handoff
 
-Reconcile both deltas and any mapped companion changes against the latest baseline with separate authorization. Review affected references and the catalog and run the closure helper before archiving.
+The owner authorized synchronization and archival after the 0.10.0 release. The [verification record](verification.md) documents the review against the [design](design.md). The [integration receipt](integration.json) records the final targets and checksums. Run the closure gate before moving the change.

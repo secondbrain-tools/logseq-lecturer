@@ -2,6 +2,18 @@
 
 ## Current conclusion
 
+Release 0.10.0 completed the prepared-version path, including GitHub draft creation. The owner separately authorized publication. The release CI requirements now cover both local preparation and the post-verification draft job.
+
+## Integration on 2026-12-19
+
+The first release had no pending fragments or previous version tag. The approved changelog was committed on main. `npm run release -- --current` pushed main and v0.10.0 together at `71a4df3e885c828fece692ffc1c57fa41bab5ee2`. The [suite checks](https://github.com/secondbrain-tools/logseq-lecturer/actions/runs/50474246205) and [tag workflow](https://github.com/secondbrain-tools/logseq-lecturer/actions/runs/50474246461) passed. The [draft job](https://github.com/secondbrain-tools/logseq-lecturer/actions/runs/50474246461/job/155746297093) used the verified bundle. Its notes matched the first changelog section. All ten downloads matched the CI files byte for byte. The [published release](https://github.com/secondbrain-tools/logseq-lecturer/releases/tag/v0.10.0) retained these digests. The public plugin, source archive and checksum downloads were verified again after publication.
+
+The baseline snapshot matched before integration. The license qualification delta was merged first. Review of the workflow confirmed that the final checker reads the existing bundle, only a tag push can start the draft job and only that job has write permission. Manual dispatch was checked through its guard. The mixed bump path was exercised locally as recorded below. Neither path publishes automatically.
+
+The release policy in openspec/README.md and the suite-foundation implementation map now agree with the deployment view and contributor and maintainer guides. The catalog links the existing owner and map. No API, model, ADR, glossary or translation was added. The command names, adapter functions and Markdown targets were checked against the repository. `npm run check`, 103 architecture and script tests, strict change validation, both book builds and source and rendered link checks passed. The rendered pages show the version command, draft boundary and manual publication step.
+
+## Earlier local assessment on 2026-12-18
+
 Local preparation, tag selection, draft command construction and installed qualification passed for the reviewed changes. The product checkout remains at 0.10.0. No release commit, tag, remote update or GitHub draft was made for this repository. The mounted Ubuntu matrix, native Logseq qualification and actual GitHub permissions and upload remain unverified for this change. The release workflow enforces these qualification jobs before the draft. Integration and publication remain pending.
 
 ## Checks on 2026-12-18

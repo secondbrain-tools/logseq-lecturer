@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "change": "omit-appimage-markupsafe-accelerator",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "b4bf5354340da1b547f4b3e4e43385bd3840d8ee54ada880c1e034e1e3660a8b"
+    },
+    {
+      "path": "design.md",
+      "sha256": "893bca96af9d785446bf39aa1ba9870b26d949fd1307638398fc838e2fbaf209"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "5cd0beadeac315e61665e65a65cac34a244791dd5ddabb4954d5bee63a8dd477"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "8cb0bc334bbc0ed98251bacc13a7988097d5098a7f399aea4c6a9789d2fe0023"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "a5225117c8d8e5300a411ed06201ef5ae92e2cdb8356e13f92a3274438bf811c"
+    },
+    {
+      "path": "protected.sha256",
+      "sha256": "76f29bc843c41cf772c79b643ed94a89909188086cd01dc1f0547b28f3cc1f7d"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "2af5a0fd99df362c3d964f48c68beecf3adcff27805d164fd37d0b796ead8328"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "cdc693672db3f5aa975d87d578dd731888ad247bb1552c77742f992761e1d663"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "0be9d640e37d438764f7636639af71bdf7d2e667f118bd0ebbec93bce60231c6"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "The distribution spec includes the MarkupSafe fallback and its two scenarios.",
+    "files": [
+      {
+        "source": "specs/suite-distribution/spec.md",
+        "target": "openspec/specs/suite-distribution/spec.md",
+        "sha256": "f9a87f6ff4cb59f1246e6f751164650524d68e178ff904d2158662e7d4de40b1"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The existing AppDir boundary covers the packaging detail. No standalone model, contract, architecture view or decision needs publication.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "The implementation map and provenance describe the omission and embedded autoescaping check. The current inventory and catalog match that scope.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "9872b274d1f41ab3ac9d208dcb15edc6cf830c78e275790d174f655f64d4a132"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "1798817a952640098e57d81be0a264cfe872e46d8b6be1e02f43ea354a103752"
+      },
+      {
+        "path": "contracts/README.md",
+        "sha256": "2bf5a63523b7d0ef324d569a0180c6835bfd6097a4595864dbe76a755b429a5a"
+      },
+      {
+        "path": "licenses/provenance.md",
+        "sha256": "0d406586a50b50cd1f50f6d35c22ffe0d96555f99f1f20479f10f2687e074b2a"
+      },
+      {
+        "path": "licenses/texts/native.json",
+        "sha256": "a55b8c4c17cc5d5e76bbc2deaebea44a16b82b8116195483ae187dcd4706eabc"
+      },
+      {
+        "path": "licenses/texts/python-files.json",
+        "sha256": "645d8f8e6aa0b2c7f6cff4dd8a3ad612557e0009283f345b00f3c1eda10ee493"
+      },
+      {
+        "path": "user-doc/releases.md",
+        "sha256": "7eab7d1141283eee308f8d6fc120eb61354c7720ce4da928d7fbdb37ba1e28e2"
+      }
+    ],
+    "references": [
+      "scripts/appimage.py",
+      "scripts/license_inputs.py",
+      "scripts/tests/test_appimage.py",
+      "licenses/review.json",
+      "licenses/approval.json"
+    ]
+  }
+}

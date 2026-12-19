@@ -2,11 +2,17 @@
 
 Logseq Lecturer has two parts. The **Lecturer plugin** adds editing tools to Logseq. The **Logseq Lecturer desktop app** reads the open graph and generates the presentation and PDF.
 
-This guide builds both parts from source. Use a native DB graph in **Logseq 2.x**. File-based Markdown graphs are unsupported.
+Use a native DB graph in **Logseq 2.x**. File-based Markdown graphs are unsupported.
 
 **Already using Lecturer?** Back up your graph before making changes. Update both parts together and follow the [upgrade instructions](/docs/updates.html) before changing any tags.
 
-## 1. Build both parts
+## Install from a release
+
+On Linux x86-64, download `logseq-lecturer-plugin.zip` and the AppImage from the [same release](https://github.com/secondbrain-tools/logseq-lecturer/releases/latest). Follow [Install and connect](/docs/install.html) to load the plugin, prepare your graph and start the app.
+
+If **Lecturer** appears in the Logseq Marketplace, you can install the plugin there and skip the ZIP. Download the [matching desktop app](https://github.com/secondbrain-tools/logseq-lecturer/releases) separately.
+
+## 1. Build both parts from source
 
 Start with Git, Node.js 24.15.0, npm, uv and Python 3.13. In a terminal on Linux, run the following commands together.
 

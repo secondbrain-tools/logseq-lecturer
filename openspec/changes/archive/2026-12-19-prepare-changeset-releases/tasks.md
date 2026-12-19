@@ -7,4 +7,4 @@
 
 ## Integration handoff
 
-Reconcile the prerequisite change, baseline requirements and dependent references with separate authorization.
+The owner authorized synchronization and archival after the 0.10.0 release. The [verification record](verification.md) documents the review against the [design](design.md). The [integration receipt](integration.json) records the final targets and checksums. Run the closure gate before moving the change.

@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "change": "prepare-changeset-releases",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "bfad313f2d9014d6206005620466573fa6b303e10efa83d8c99bf75bfab8f8ec"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "20cf69575e0a9d797afa56f66b699aef0a998c8310be14c14a7ef01f65af1f37"
+    },
+    {
+      "path": "design.md",
+      "sha256": "819213b4b11b96e26e3af316a62a31d02d043f5b1534e2155512cc2e894c6b87"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "f799d28923e0a8a251c135a0eb0fbfb11d605a90a2fa8f858212e4d78a8a9de0"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "45f273b30486eeabf0affabcc81e29b14867556d2ab3dc3c17f6a2a5feb38db1"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "5ef2ef50121ea46fc76fb9dfce8661aa88917580228ae3469e1fec536380ca78"
+    },
+    {
+      "path": "protected.sha256",
+      "sha256": "bd329975c743a6f7c90c29b597663cdff241f991c5cb3d83984bd26e8e8a804a"
+    },
+    {
+      "path": "specs/suite-release-ci/spec.md",
+      "sha256": "32bbefdcdc31c8d09df24d61981fa6d3b9db2e3cfea131eaa8a53ee8b5d18aac"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "6d3424e142cadd52e1fe6a2064c5f680e375cec717d4367aadc94171bfcb26ee"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "7609b065ac91750a4a0d22be9e3f18ddb7f571572ccef48b50fc3ea117528258"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "The Release CI spec integrates version preparation and the unpublished draft step after the prerequisite qualification delta.",
+    "files": [
+      {
+        "source": "specs/suite-release-ci/spec.md",
+        "target": "openspec/specs/suite-release-ci/spec.md",
+        "sha256": "c0adaa3b5c8f48bf627733b0aea83e7655682296d8ae50cc3340a796e91ede8d"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "No standalone model, contract or decision changes. The release policy and implementation map are maintained references reconciled in place.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "The release policy, implementation map and guides distinguish the qualification jobs, tag-only draft creation and the manual publication decision. The existing catalog maps Release CI to the implementation map.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "9872b274d1f41ab3ac9d208dcb15edc6cf830c78e275790d174f655f64d4a132"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "1798817a952640098e57d81be0a264cfe872e46d8b6be1e02f43ea354a103752"
+      },
+      {
+        "path": "contracts/README.md",
+        "sha256": "2bf5a63523b7d0ef324d569a0180c6835bfd6097a4595864dbe76a755b429a5a"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "0cbaf0a213a91544eda20a345eee2fc4355b79f462ade3fd37f6cba99398126b"
+      },
+      {
+        "path": "openspec/system-architecture/deployment.md",
+        "sha256": "b6e5f8d058a14bf798df69bd8ee6de70aef36b70fc4cf8b30884c6caf990dcb3"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "README.md",
+        "sha256": "3bf1e1f982d615d02b12ca21a67ba4deb274d06b8e8ac67ad1afc0a683336fe5"
+      },
+      {
+        "path": "DEVELOPMENT.md",
+        "sha256": "6780d43d6e49c27a10dd27e81b598ebe0efce0421eee991d66cb16d58bdec66a"
+      },
+      {
+        "path": ".changeset/README.md",
+        "sha256": "a28fdae096d6a2a8fe19d0b8cf9dae3183e3f4007e44460a9fc03f0c8ba50a65"
+      },
+      {
+        "path": "user-doc/releases.md",
+        "sha256": "7eab7d1141283eee308f8d6fc120eb61354c7720ce4da928d7fbdb37ba1e28e2"
+      }
+    ],
+    "references": [
+      ".changeset/config.json",
+      "package.json",
+      "CHANGELOG.md",
+      "scripts/prepare_release.py",
+      "scripts/release_policy.py",
+      "scripts/suite.py",
+      "scripts/tests/test_release_preparation.py",
+      ".github/workflows/release.yml"
+    ]
+  }
+}

@@ -88,7 +88,7 @@ Current user-facing text SHALL use Publisher only for the earlier product in mig
 
 ### Requirement: Name the Lecturer release assets
 
-The four product assets SHALL be named `logseq-lecturer-plugin.zip`, `Logseq-Lecturer-<version>-x86_64.AppImage`, `logseq_lecturer-<version>-py3-none-any.whl` and `logseq_lecturer-<version>.tar.gz`. Distribution SHALL also supply `sbom.cdx.json`, `THIRD-PARTY-NOTICES.html`, `corresponding-source.tar.xz` and `appimage-runtime-source.tar.xz`. The release checker SHALL reject missing, extra or renamed assets. Existing candidate, manifest and checksum metadata remain separate.
+The four product assets SHALL be named `logseq-lecturer-plugin.zip`, `Logseq-Lecturer-<version>-x86_64.AppImage`, `logseq_lecturer-<version>-py3-none-any.whl` and `logseq_lecturer-<version>.tar.gz`. Distribution SHALL also supply `sbom.cdx.json`, `THIRD-PARTY-NOTICES.html` and `corresponding-source.tar.xz`. The release checker SHALL reject missing, extra or renamed assets. Existing candidate, manifest and checksum metadata remain separate.
 
 #### Scenario: Reject a release with an old asset name
 
@@ -96,8 +96,12 @@ The four product assets SHALL be named `logseq-lecturer-plugin.zip`, `Logseq-Lec
 - **THEN** the release checker rejects the candidate before qualification
 
 #### Scenario: Keep one plugin ZIP
-- **WHEN** the runtime sources are supplied as a second ZIP instead of the required tar archive
-- **THEN** the checker rejects the unexpected ZIP and reports the missing runtime archive
+- **WHEN** a release includes a separate launcher ZIP alongside logseq-lecturer-plugin.zip
+- **THEN** the checker rejects the second ZIP before qualification
+
+#### Scenario: Reject the retired standalone archive
+- **WHEN** a candidate also contains appimage-runtime-source.tar.xz
+- **THEN** the checker rejects the unexpected archive before qualification
 
 ### Requirement: Carry machine-local settings across the rename
 
@@ -557,7 +561,8 @@ The AppImage build SHALL remove these parts of the embedded runtime, none of whi
 - pip and ensurepip;
 - IDLE;
 - the C headers and build configuration;
-- the CPython test extension modules.
+- the CPython test extension modules;
+- the optional CPython _dbm extension linked to Berkeley DB.
 
 The build SHALL remove symbol tables and debug information from every native file in the AppDir except the embedded Tk libraries, whose symbols the Xft check inspects. Before packaging, the build SHALL verify the result. It SHALL stop and name the offending paths when a removed part is present, when a native file outside the exception keeps a symbol table, or when any native file requires the CPython shared runtime library. Removing and stripping SHALL NOT change any file outside the AppDir.
 
@@ -572,6 +577,10 @@ The build SHALL remove symbol tables and debug information from every native fil
 #### Scenario: Leave the uv cache untouched
 - **WHEN** an installed native file is hard-linked to a file in the uv cache and the build strips it
 - **THEN** the AppDir file is stripped and the uv cache file keeps its original bytes
+
+#### Scenario: Write a temporary database without Berkeley DB
+- **WHEN** the embedded interpreter opens a new temporary database using Python's dbm module
+- **THEN** _dbm is unavailable and the SQLite backend returns the stored value after reopening the database
 
 ### Requirement: Supply a release inventory
 
@@ -607,11 +616,19 @@ Logseq Lecturer SHALL expose the applicable notices from Help without requiring 
 
 ### Requirement: Deliver matching source and redistribution materials
 
-Distribution SHALL supply the corresponding source of the GPL-covered work, build and installation scripts, and required third-party materials with the candidate. First-party desktop and plugin code SHALL use GPL-3.0-only. Preserve upstream licenses and provide the matching source archive alongside both downloads.
+Distribution SHALL supply the corresponding source of the GPL-covered work, build and installation scripts, and required third-party materials with the candidate. The desktop application and Logseq plugin SHALL use GPL-3.0-only. Project-owned template and export resources, including the laserpointer, rectdraw and scalemenu presentation plugins, SHALL use MIT and carry a scoped notice when copied. This grant excludes user content and third-party resources. Preserve upstream licenses and provide the matching source archive alongside both downloads. The archive SHALL place the launcher replacement materials in appimage-runtime/ beside the application build inputs.
+
+#### Scenario: Retrieve the launcher sources
+- **WHEN** a recipient unpacks corresponding-source.tar.xz
+- **THEN** the root BUILD.md points to appimage-runtime/BUILD.md and the launcher directory contains relink.sh, the LGPL text, type2-runtime with the mount patch and the libfuse and squashfuse sources
 
 #### Scenario: Retrieve the application sources
 - **WHEN** a recipient unpacks the corresponding source archive beside the Python sdist
 - **THEN** the recipient can locate the matching app revision, packaging scripts and pinned inputs needed to build the covered work
+
+#### Scenario: Reuse the template and presentation plugins
+- **WHEN** an author copies Suite Default and shares a presentation using laserpointer, rectdraw and scalemenu
+- **THEN** the copied template includes the MIT grant and the Tabler and Reveal notices, and each plugin directory and the renderer resources carry the MIT terms without assigning a license to the author's slides
 
 ### Requirement: Supply covered MPL files
 
@@ -620,3 +637,25 @@ For MPL 2.0 files, distribution SHALL retain notices, identify covered files and
 #### Scenario: Retrieve a modified MPL file
 - **WHEN** the release includes a locally modified covered certifi file
 - **THEN** the stated source location yields that revision with its changes and MPL notice
+
+### Requirement: Package the Python implementation of MarkupSafe
+
+The Linux AppImage SHALL omit the optional MarkupSafe native accelerator and verify template autoescaping with the bundled Python implementation.
+
+#### Scenario: An installer builds the optional module
+
+- **WHEN** the installed package contains a locally compiled MarkupSafe accelerator
+- **THEN** the staged AppImage uses markupsafe._native and rendering the value `<a>&` with autoescaping produces `&lt;a&gt;&amp;`
+
+#### Scenario: An unexpected native dependency is added
+
+- **WHEN** a second shared object appears next to the MarkupSafe Python files
+- **THEN** the product inspection reports the unexpected file and stops the build
+
+### Requirement: Enable replacement of libfuse in the launcher
+
+For the statically linked LGPL 2.1 libfuse launcher, distribution SHALL provide the license, prominent attribution, exact library sources including changes and sufficient launcher inputs and instructions to relink with a compatible modified library.
+
+#### Scenario: Exercise replacement of the linked library
+- **WHEN** a maintainer follows the delivered instructions with a compatible test modification to libfuse
+- **THEN** the rebuilt launcher demonstrates the modification and can open the test AppImage payload

@@ -2,6 +2,16 @@
 
 ## Current conclusion
 
+The 0.10.0 AppImage passed product inspection and both installed qualifications using the Python implementation of MarkupSafe. The distribution requirement is integrated.
+
+## Integration on 2026-12-19
+
+The [release build](https://github.com/secondbrain-tools/logseq-lecturer/actions/runs/50474246461/job/155741961519) ran the embedded Jinja autoescaping check. Rebuilding the shipped source archive with `npm ci`, `npm run build` and `npm run build:appimage` exercised the same assertions in scripts/appimage.py. The release files and the fresh build separately passed `python3 scripts/license_inputs.py --products` against 58 records. The approval digest covers the final inventory, including the later license and Changesets updates.
+
+The added requirement matches the AppDir removal and isolated interpreter checks. The implementation map and licenses/provenance.md distinguish the build-time omission from dependency changes in the wheel. The existing catalog maps suite-distribution to this implementation map. No domain definition, ADR, contract, glossary or translation changed. The relevant snapshot matched before synchronization. The project checks, 103 architecture and script tests, strict change validation, both books and their local link checks passed. The rendered implementation map describes the fallback. The build checks do not measure its performance.
+
+## Earlier inspection of 0281fc2
+
 The local Linux x86-64 build based on 0281fc2 passes the product inspection that failed in Suite CI run 50151261653. This is a technical check. The maintainer decision and protected integration remain pending.
 
 ## Evidence

@@ -2,6 +2,20 @@
 
 ## Current conclusion
 
+The [published 0.10.0 release](https://github.com/secondbrain-tools/logseq-lecturer/releases/tag/v0.10.0) passed mounted replacement, installed and native qualification. The reviewed inventory and all ten release files matched the verified bundle. The distribution and release CI deltas are integrated. The package-level review retains the documented limits on internal dependencies and the original Alpine build environment.
+
+## Integration on 2026-12-19
+
+The [production workflow](https://github.com/secondbrain-tools/logseq-lecturer/actions/runs/50474246461) qualified commit `71a4df3e885c828fece692ffc1c57fa41bab5ee2`. The candidate SHA-256 was `816a291f4c37a96606db50d5ba75275c6aab34eab105c5b021778ce990231389`. The approved review SHA-256 was `b14013dbea6f2d286e289c1a85dd1e39fca363cede8bc63c5fc3f8ed1509915b`. Earlier candidate digests below refer to distinct builds.
+
+- The [Ubuntu 22.04 job](https://github.com/secondbrain-tools/logseq-lecturer/actions/runs/50474246461/job/155743789021) and [Ubuntu 24.04 job](https://github.com/secondbrain-tools/logseq-lecturer/actions/runs/50474246461/job/155743789031) confirmed the libfuse marker and mounted startup with the unchanged payload. The [native job](https://github.com/secondbrain-tools/logseq-lecturer/actions/runs/50474246461/job/155743788931) passed four plugin scenarios and ten installed scenarios. Each receipt names the same candidate and product hashes.
+- The [verification job](https://github.com/secondbrain-tools/logseq-lecturer/actions/runs/50474246461/job/155746051996) assembled and checked the bundle. In an isolated checkout of the released commit, the three receipts recovered from the manifest passed `npm run release:check`. All ten file hashes were unchanged. A stale digest, a false mount flag and a false replacement flag each failed the receipt check. A modified HTML notice prevented both assembly and read-only verification without being overwritten.
+- The extracted build instructions and launcher script matched the tagged sources. The root and nested BUILD.md files lead to the application and launcher inputs respectively. A fresh extraction built all four products using cached dependencies and toolchain inputs. Both sets passed product inspection. The release files alone carry the production receipts.
+- The protected snapshots matched before integration. The two merged requirement sets cover explicit approval, package-level review, the single source archive, scoped MIT resources, the SQLite fallback and mounted replacement. The published implementation map names the pure approval check and the adapters. The catalog already links the two owners to it. The deployment view, license documentation, update guide and release procedure agree on the asset names and responsibilities. No model, API, ADR, translation or glossary change was necessary.
+- `npm run check`, `npm run test:architecture` (103 tests), strict change validation, the configured book builds and source and HTML link checks passed. Inspection of the rendered implementation map and release procedure confirmed the approval binding and source paths. The Mermaid preprocessor version warning did not prevent rendering.
+
+## Earlier local assessment on 2026-12-18
+
 The MIT grant for the project-owned templates and export resources is implemented. Both products retain GPL-3.0-only. The AppImage omits the Berkeley DB extension. The approval check accepts an explicit decision without a maintainer name. The project owner approved the updated libfuse source location after verification. The local release now provides one corresponding source archive with the launcher in appimage-runtime/. The rebuilt local 0.10.0 candidate passed read-only verification and local installed qualification, including the relocated AppRun with an empty PATH. Mounted Ubuntu qualification and the native suite remain outstanding. No publication or baseline integration took place.
 
 ## Combined source delivery on 2026-12-18

@@ -266,11 +266,24 @@ workflow call `scripts/license_inputs.py:records`. The adapter reads the review,
 base revision and current fingerprints from `collect_inputs`. It passes values
 to `scripts/license_review.py:review_dependencies`. The pure comparison returns
 diagnostics and has no access to Git, files, product code or the network.
-`require_review` checks the maintainer record against the review digest.
+`license_inputs.require_review` passes the approval record and inventory
+digest to `license_review.approval_problems`. That pure check requires
+explicit approval, a matching digest, a native evidence reference and
+an empty pending list. No maintainer identity is required.
+
+Release CI owns version preparation. The root npm scripts call Changesets
+for fragments and status. `scripts/prepare_release.py` binds Git, Changesets,
+the plugin build and the inventory checks to `scripts/release_policy.py`.
+Its pure functions `planned_version` and `release_notes` validate the plan
+and select the matching changelog section. `scripts/suite.py:version`
+synchronizes the shared version and both lockfiles. The release command
+pushes main and its single version tag atomically.
 
 `scripts/suite.py:build` calls `prepare` before Python packaging and uses
 `plugin_license` for the ZIP. `scripts/appimage.py` adds the embedded runtime's
-notice data. In desktop composition, `app.gui.PresentationApp.create_menu`
+notice data. It removes the optional MarkupSafe accelerator and the Berkeley
+DB extension, then checks Jinja autoescaping and the SQLite database backend
+in the embedded interpreter. In desktop composition, `app.gui.PresentationApp.create_menu`
 binds `show_licenses` to `app.ui.licenses.show_licenses`. The latter calls
 `load_notices` and opens `LicenseWindow`. Filtering and selection are local.
 Only `open_project` invokes the browser. Packaged resources form the boundary
@@ -279,7 +292,8 @@ between build tools and desktop code.
 `scripts/release.py:capture` composes `distribution` with
 `scripts/license_materials.py:materials`. It uses
 `license_inputs.inspect_products`, `write_sbom`, `render_notices` and
-`license_sources.build_sources` before recording the candidate.
+`license_sources.build_sources` before recording the candidate. The single
+corresponding source archive includes the launcher inputs under `appimage-runtime/`.
 `verified_candidate` repeats inspection without a fetcher. The installed and
 native jobs bind receipts to the candidate digest. `qualify` runs the
 replacement launcher on mounted runners. `check` uses `check_receipts`
@@ -300,5 +314,10 @@ consistency. `scripts/tests/test_release.py` checks receipt and assembly
 failures. Desktop tests in `apps/lecturer-app/tests/native/test_licenses.py`
 and `scripts/installed_smoke.py` cover recipient access.
 `.github/workflows/release.yml` transfers the candidate to both Ubuntu jobs,
-native qualification and final bundle verification. Unit tests alone cannot
-establish mounted behavior, upstream provenance or maintainer approval.
+native qualification and final bundle verification. On a matching tag push,
+only the subsequent draft job has repository write access. It checks the
+downloaded bundle and passes the files and release notes to the GitHub CLI.
+Manual runs stop at the verified bundle. `scripts/tests/test_release_preparation.py`
+exercises the Changesets CLI, the plugin build, the draft command and
+the release policy dependency boundary. Mounted launcher replacement and
+native Logseq qualification require the production jobs.

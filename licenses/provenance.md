@@ -4,7 +4,17 @@ The first technical inspection used the Linux x86_64 build of 0.10.0. The
 inventory reflects the working catalog including Tabler Icons, the Three.js
 subset and Source Sans 3. It does not certify other platforms.
 
-## Native evidence for 0.10.0
+## Released AppImage for 0.10.0
+
+The [published release](https://github.com/secondbrain-tools/logseq-lecturer/releases/tag/v0.10.0)
+uses the Linux x86_64 AppImage with SHA-256
+`35cde9e8d758105e5bb56982cb52783b65f2d03db06ed167f55aa61ff96c069d`.
+The [qualification run](https://github.com/secondbrain-tools/logseq-lecturer/actions/runs/50474246461)
+verified the replacement launcher with a modified libfuse on Ubuntu 22.04
+and 24.04. Both mounted runs and the native Logseq run refer to the same
+candidate in the published `release-manifest.json`.
+
+## Earlier local inspection for 0.10.0
 
 The inspected Linux x86_64 AppImage has SHA-256
 `261e4becf5fb038fb64c54d4c450de884edf6f0fd9e2efbe08c8a28a0c690357`.
@@ -18,9 +28,8 @@ The normalized launcher SHA-256 is
 `2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d`.
 The matching ELF build ID is `a87aaf5da1bf2ef30becedd1aa58e217818fb503`.
 The launcher has no ELF interpreter or shared library requirements.
-The replacement test still needs a working FUSE mount on each target host.
 The marked replacement loaded during extraction. The local host denied both
-mounts. This evidence covers package inspection only.
+mounts. This earlier evidence covers package inspection only.
 
 ## Recheck the upstream evidence
 

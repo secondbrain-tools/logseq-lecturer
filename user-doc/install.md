@@ -5,7 +5,8 @@ You will use two programs. The **Lecturer plugin** adds editing tools to Logseq.
 Use Logseq **2.x** with a **DB graph**. A graph is the workspace that holds your pages. A file-based Markdown graph cannot be used with Lecturer. The screenshots show Logseq 2.0.2 in English on Linux.
 
 - **Already using Lecturer in this graph?** Back it up and follow [Update an existing graph](updates.md) before changing any tags.
-- **Have matching packages?** Keep the plugin ZIP and the desktop package from the same version. [Load the plugin](#load-the-plugin-in-logseq), then [start the app](#start-the-desktop-app).
+- **Installing on Linux x86-64?** Download `logseq-lecturer-plugin.zip` and the AppImage from the [same release](https://github.com/secondbrain-tools/logseq-lecturer/releases/latest). [Load the plugin](#load-the-plugin-in-logseq), [prepare the graph](#prepare-the-graph) and [start the desktop app](#start-the-desktop-app).
+- **Using the Logseq Marketplace?** Search for **Lecturer**. If it appears, install it and check that it is enabled under **Installed**. Skip the ZIP steps and [prepare the graph](#prepare-the-graph). Download the desktop app separately from the [release matching your plugin version](https://github.com/secondbrain-tools/logseq-lecturer/releases). If Lecturer is missing, use the ZIP above.
 - **Building from source on Linux?** Start below. The [release procedure](releases.md) explains how maintainers check packages before distribution.
 
 ## Build both parts on Linux

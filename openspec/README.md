@@ -15,4 +15,4 @@ Use proposal, impact, domain-model, specs, design, architectural-decisions and t
 
 Run npm run check, npm test and npx --no-install openspec validate --all --strict. Build books with sh scripts/book.sh build and inspect links/rendered output using the selected schema docs-check.py. Run helpers/closure.py before a final archive move; native OpenSpec readiness alone is not a closure hook.
 
-Release CI only produces verified downloadable artifacts. GitHub repository administration, draft creation and publication belong to the maintainer.
+Release CI produces a verified bundle. For a matching version tag push, a separate job creates an unpublished GitHub draft from that bundle. A manual run stops at verification. Maintainers control the repository and publish the reviewed release. See the [release procedure](../user-doc/releases.md) and [Release CI requirements](specs/suite-release-ci/spec.md).
