@@ -112,6 +112,13 @@ class DistributionChecks(unittest.TestCase):
         self.assertIn("&lt;script&gt;", page)
         self.assertNotIn("<script>fail", page)
         self.assertIn("Mozilla Public License", page)
+        self.assertIn("appimage-runtime/BUILD.md", page)
+        self.assertNotIn("appimage-runtime-source.tar.xz", page)
+        image = inputs.bundled(rows, image=True)
+        self.assertIn(
+            b"appimage-runtime/BUILD.md in corresponding-source.tar.xz", image
+        )
+        self.assertNotIn(b"appimage-runtime-source.tar.xz", image)
         self.assertIn("Paweł Kuna", inputs.plugin_license(rows).decode())
         self.assertNotIn(
             "certifi", [r["name"] for r in inputs.notice_data(rows, "wheel")]
@@ -179,6 +186,37 @@ class DistributionChecks(unittest.TestCase):
             materials.verify_launcher(
                 {"type2-runtime/src/runtime/runtime.c": b"changed"}
             )
+
+    def test_single_archive_keeps_launcher_inputs_separate(self):
+        self.assertEqual(
+            materials.FILES,
+            (
+                "sbom.cdx.json",
+                "THIRD-PARTY-NOTICES.html",
+                "corresponding-source.tar.xz",
+            ),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / sources.SOURCE_ARCHIVE
+            sources.write_sources(
+                archive,
+                {
+                    "BUILD.md": b"app",
+                    "licenses/relink.sh": b"project copy",
+                    "appimage-runtime/BUILD.md": b"launcher",
+                    "appimage-runtime/relink.sh": b"nested script",
+                    "appimage-runtime-other/relink.sh": b"wrong prefix",
+                },
+            )
+            self.assertEqual(
+                sources.launcher_files(sources.archive_files(archive)),
+                {"BUILD.md": b"launcher", "relink.sh": b"nested script"},
+            )
+            target = root / "rebuild"
+            with self.assertRaisesRegex(ValueError, "type2-runtime"):
+                materials.prepare_launcher(root, target)
+            self.assertFalse(target.exists())
 
     def test_missing_font_license_rejected(self):
         entries = {

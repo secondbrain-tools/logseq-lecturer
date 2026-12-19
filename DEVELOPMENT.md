@@ -57,7 +57,13 @@ Follow the [dependency review](LICENSES.md#review-a-dependency-change) whenever 
 
 ## Release candidates
 
-After building all four packages, inspect the license preview and obtain maintainer review before running `npm run release:candidate`. The release workflow builds once and qualifies downloaded bytes; it never creates or publishes a GitHub Release. See [the release procedure](user-doc/releases.md). Local installed/native receipts cover the actual built files; missing mounted evidence blocks release:assemble and release:check.
+Add a [Changesets entry](.changeset/README.md) for user-facing changes.
+After building all four packages, inspect the license preview and confirm
+that the current inventory is approved before running `npm run release:candidate`.
+The workflow builds once and qualifies the downloaded files. Both mounted
+Ubuntu runs and the native tests must pass before assembly. A verified tag
+push creates an unpublished GitHub draft. See [the release procedure](user-doc/releases.md)
+for version preparation, manual qualification and publication.
 
 ## Documentation
 

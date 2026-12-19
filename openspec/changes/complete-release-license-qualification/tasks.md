@@ -17,6 +17,7 @@
 
 - [x] 3.0 Fix the relocated AppRun failure with an empty PATH. Check argument forwarding and the working directory, rebuild the AppImage and candidate and repeat local installed qualification.
 - [ ] 3.1 Complete predecessor task 3.2. Exercise production candidate creation, installed and native jobs, receipt rejection, assembly, checksums and read-only verification as described in design.md. Test changed companions after qualification. Check instructions and books, record evidence and limitations in verification.md and prepare integration.json. Leave publication manual.
+- [x] 3.2 Deliver one corresponding source archive. Verify matching launcher inputs, the updated embedded notice, stale asset rejection, the nested rebuild procedure and local installed qualification.
 
 ## Integration handoff - not executed by Apply
 

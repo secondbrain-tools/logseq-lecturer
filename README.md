@@ -22,3 +22,9 @@ Organize your outline into Chapters and Slides in Logseq. Choose what appears on
 Ask a question on a slide and include the worked solution in the handout. Edit the question once in Logseq to update both versions the next time you generate them.
 
 [Development](DEVELOPMENT.md) · [Third-party licenses](LICENSES.md)
+
+## Contributing release notes
+
+Run `npm run changeset` for user-facing changes. See the
+[Changesets guide](.changeset/README.md), [changelog](CHANGELOG.md) and
+[release procedure](user-doc/releases.md).

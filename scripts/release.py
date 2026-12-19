@@ -105,10 +105,9 @@ def qualify():
   mounted=False
   if os.environ.get('SUITE_REQUIRE_MOUNT')=='1':
    run(image,'--help',cwd=tmp,env={**os.environ,'PYTHONPATH':''},stdout=subprocess.DEVNULL);mounted=True
-   from license_sources import archive_files
+   from license_materials import prepare_launcher
    rebuild=tmp/'launcher'
-   for name,data in archive_files(D/'appimage-runtime-source.tar.xz'):
-    path=rebuild/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
+   prepare_launcher(D,rebuild)
    run('bash','relink.sh','--test',image,cwd=rebuild)
   # AppRun must also locate the embedded interpreter after moving the AppDir.
   moved=tmp/'relocated app';(tmp/'squashfs-root').rename(moved);run(moved/'AppRun','--help',cwd=tmp,stdout=subprocess.DEVNULL)

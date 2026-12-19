@@ -21,6 +21,18 @@ def version(sync=False):
  p=PLUGIN/'src/startup.js';text=p.read_text()
  if sync:p.write_text(re.sub(r'(export const VERSION\s*=\s*)[\'\"][^\'\"]+[\'\"]',lambda m:m[1]+json.dumps(v),text))
  elif not re.search(r'VERSION\s*=\s*[\'\"]'+re.escape(v)+r'[\'\"]',text):raise ValueError('Startup version drift')
+ # Keep dependency resolutions intact when changing only the product version.
+ p=ROOT/'package-lock.json';lock=json.loads(p.read_text())
+ for item in (lock,lock['packages'][''],lock['packages']['apps/lecturer-plugin']):
+  if sync:item['version']=v
+  elif item['version']!=v:raise ValueError('npm lock version drift')
+ if sync:p.write_text(json.dumps(lock,indent=2,ensure_ascii=False)+'\n')
+ p=APP/'uv.lock';text=p.read_text()
+ product=r'(?m)(^name = "logseq-lecturer"\nversion = ")[^"]+(")'
+ updated,count=re.subn(product,lambda m:m[1]+pv+m[2],text)
+ if count!=1:raise ValueError('Expected exactly one Lecturer version in uv.lock')
+ if sync:p.write_text(updated)
+ elif text!=updated:raise ValueError('uv lock version drift')
  return v
 
 def contracts():

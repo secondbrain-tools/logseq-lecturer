@@ -4,18 +4,53 @@ To install Lecturer for your own lessons, follow [Install and connect](install.m
 
 ## Ownership
 
-Maintainers own the GitHub repository, tags, release draft, publication and Marketplace submission. CI has only contents:read and never creates or publishes a GitHub Release. The workflow follows the Doc Agent convention of PR verification and v-prefixed release tags.
+Maintainers control the repository, version tags, publication and Marketplace
+submission. The qualification jobs have read access. Only the final draft job
+can write a GitHub Release, and it leaves the release unpublished.
+
+## Prepare a version and tag
+
+Run `npm run setup` in the repository root. Contributors run
+`npm run changeset` and commit the generated Markdown file with the change.
+Use the plugin workspace for all product changes. The test and demo packages
+keep their own versions. Check the planned bump with `npm run release:status`.
+
+Choose one path from a clean checkout after the dependency review.
+
+- **New version.** On `main`, run `npm run release`. Changesets consumes the
+  fragments and updates the changelog. The command synchronizes `VERSION`,
+  the plugin, Python package and lockfiles, rebuilds the tracked plugin and
+  runs the project checks. It commits the release files, tags the commit and
+  pushes `main` and that tag to `origin` together.
+- **Prepared version.** To separate preparation from pushing, first run
+  `npm run release:version`, inspect the changes and commit them. Once they
+  are on clean `main`, run `npm run release -- --current`. This tags and pushes
+  the existing version without a bump. For example, a prepared 0.10.0 needs
+  a matching first section in `CHANGELOG.md`, no pending fragments and no
+  existing `v0.10.0` tag.
+
+Both push commands require write access. If the atomic push fails, inspect
+the local commit and tag and the remote refs. After resolving the cause,
+retry only the matching refs, for example
+`git push --atomic --no-follow-tags origin HEAD:refs/heads/main refs/tags/v0.10.0` when HEAD
+is the reviewed 0.10.0 commit and the remote tag is absent. Never move a
+published tag. A local preparation failure may leave uncommitted changes.
+Review them before retrying.
 
 ## Build once, verify the same bytes
 
 1. Run `npm run setup`, `npm run check`, `npm test`, and `npx --no-install openspec validate --all --strict`.
 2. Run `npm run build` and `npm run build:appimage`. Tool downloads are SHA-256 pinned in scripts/appimage-toolchain.json. Update pins explicitly; never silently accept replacement bytes from a continuous URL.
-3. Complete the [dependency review](#inspect-dependencies-and-sources). Run `npm run release:candidate` to validate the product files and generate the four companions. The candidate binds the source revision, plugin build, contract manifest, review and approval digests, and all eight file hashes.
+3. Complete the [dependency review](#inspect-dependencies-and-sources). Run `npm run release:candidate` to validate the product files and generate the three companions. The candidate binds the source revision, plugin build, contract manifest, review and approval digests, and all seven file hashes.
 4. Run `SUITE_REQUIRE_MOUNT=1 SUITE_PLATFORM=ubuntu-22.04 npm run release:qualify` on Ubuntu 22.04 and the equivalent on Ubuntu 24.04. Each mounted run uses Docker to rebuild the launcher with a marked libfuse and tests the replacement with the same payload. Use `xvfb-run -a` on headless hosts. Receipts are emitted only after real installed wheel, relocated AppDir, compiler and GUI checks pass.
 5. Run `python3 scripts/release.py native` with DISPLAY and Chromium available (`npx playwright install chromium`). It uses a temporary copy of the harness, extracted plugin ZIP and installed wheel. Production graphs and historical source evidence are untouched.
 6. Collect the three receipts in build/qualification, then run `npm run release:assemble` followed by `npm run release:check`. The check command is read-only; assembly writes the release manifest and checksum file. Changed candidate bytes invalidate every receipt.
 
-The release workflow implements this sequence, passing a single candidate artifact between jobs. Failed or missing Ubuntu/native jobs prevent the verified-release job. CI never rebuilds during qualification or promotion. A v-tag must match VERSION; manual dispatch also produces a candidate, not a release.
+The workflow passes one candidate between jobs. A failed or missing Ubuntu
+or native job prevents assembly. A pushed tag must match `v` followed by
+`VERSION`. After verification the draft job downloads `verified-release`,
+checks its hashes and attaches the files with the matching changelog section.
+A manual workflow run only produces the verified artifact.
 
 ## Inspect dependencies and sources
 
@@ -38,10 +73,11 @@ list before sharing any archive.
    extracted AppImage. The release inventory marks coverage as incomplete
    even after approval because native dependencies can be missing from the
    available reports. Inspect a generated presentation for redistributed notices.
-3. Unpack each source archive into a separate empty directory. Review and follow
-   its BUILD.md. The application archive includes the MPL files under
-   `third-party/certifi/`. The launcher archive includes libfuse, the upstream
-   patch and the replacement procedure. Verify the source matches all changes.
+3. Unpack `corresponding-source.tar.xz` into an empty directory. Follow the
+   root `BUILD.md` for the application and plugin. Check the MPL files under
+   `third-party/certifi/`. Follow `appimage-runtime/BUILD.md` to test the
+   supplied libfuse source, mount patch and replacement procedure. Verify
+   the source matches all changes.
 4. Resolve each check listed in `pending` in `licenses/approval.json`. Follow
    the Release review section of `LICENSES.md` to record the evidence, inventory
    digest and explicit approval. An empty list alone does not grant approval.
@@ -51,9 +87,22 @@ list before sharing any archive.
 
 ## Publish manually
 
-Download the successful verified-release workflow artifact. Unpack it before uploading its individual files to your GitHub Release. Do not attach the workflow's transport ZIP: the only ZIP attached to the release must be logseq-lecturer-plugin.zip. Attach the AppImage, wheel, source tarball, candidate.json, release-manifest.json and SHA256SUMS alongside it. Also attach `sbom.cdx.json`, `THIRD-PARTY-NOTICES.html`, `corresponding-source.tar.xz` and `appimage-runtime-source.tar.xz`. Provide these downloads alongside the binaries at no additional charge. Verify checksums and test the source download links before publishing the draft. GitHub-generated source archives are separate from attached assets.
+Open the draft for the verified tag. Review its notes and check these ten
+attachments against the `verified-release` workflow artifact. If a draft upload
+was interrupted, complete it using only the verified files for that same tag.
+Keep the workflow transport ZIP out of the release.
 
-Product SemVer is in VERSION. Run version:sync and then regenerate the npm/uv locks after a version change. Prerelease Python versions use PEP 440; native schema versions are independent. Build and requalify after changing versions.
+| Contents | Files |
+| --- | --- |
+| Products | `logseq-lecturer-plugin.zip`, the AppImage, the wheel and the Python source tarball |
+| Inventory and sources | `sbom.cdx.json`, `THIRD-PARTY-NOTICES.html` and `corresponding-source.tar.xz` |
+| Verification | `candidate.json`, `release-manifest.json` and `SHA256SUMS` |
+
+Provide the matching source archive alongside the binaries at no additional
+charge. Verify checksums and test source download links before publishing the
+draft. GitHub-generated source archives are separate from these assets.
+
+Publish the draft manually after review. Product versions and native schema versions are independent. Build and requalify after changing versions.
 
 ## Scope of qualification
 

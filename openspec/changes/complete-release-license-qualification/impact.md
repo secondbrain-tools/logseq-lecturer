@@ -6,7 +6,7 @@ The predecessor's verification records successful extraction with a modified lib
 
 ## Owners and consumers
 
-Distribution maintainers use licenses/runtime-build.md and licenses/relink.sh. Release CI consumes the reviewed files through scripts/license_inputs.py and scripts/release.py. Downloaders need sources matching the shipped code.
+Distribution maintainers use licenses/runtime-build.md and licenses/relink.sh. Release CI consumes the reviewed files through scripts/license_inputs.py and scripts/release.py. Downloaders need sources matching the shipped code. The launcher moves into appimage-runtime/ in the shared archive. This changes the embedded libfuse notice, inventory digest, AppImage and candidate. Earlier release files and receipts remain historical.
 
 ## Boundary assessment
 

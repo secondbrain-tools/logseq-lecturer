@@ -9,6 +9,7 @@
     "demo/tools"
   ],
   "devDependencies": {
+    "@changesets/cli": "2.30.0",
     "@fission-ai/openspec": "1.13.2"
   },
   "scripts": {
@@ -20,6 +21,10 @@
     "test:e2e": "python3 scripts/suite.py e2e",
     "build": "python3 scripts/suite.py build",
     "build:appimage": "python3 scripts/suite.py appimage",
+    "changeset": "changeset",
+    "release:status": "changeset status --verbose",
+    "release:version": "python3 scripts/prepare_release.py version",
+    "release": "python3 scripts/prepare_release.py release",
     "release:check": "python3 scripts/suite.py release-check",
     "version:sync": "python3 scripts/suite.py version-sync",
     "contracts:check": "python3 scripts/suite.py contracts-check",

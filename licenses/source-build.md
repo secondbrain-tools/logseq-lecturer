@@ -11,8 +11,11 @@ To install the Python distribution instead, use
 
 The third-party/certifi directory contains the MPL-covered certificate bundle,
 package source and original notice. See licenses/texts/MPL-2.0 for the terms.
-The matching appimage-runtime-source.tar.xz contains the launcher rebuild
-inputs. The desktop app and plugin use GPL-3.0-only. Their LICENSE files
+To rebuild the launcher, follow [appimage-runtime/BUILD.md](appimage-runtime/BUILD.md).
+That directory contains the launcher sources, libfuse, squashfuse, the
+mount patch, the LGPL text and the replacement script.
+
+The desktop app and plugin use GPL-3.0-only. Their LICENSE files
 are in the respective apps directories. The project-owned templates and
 export resources use MIT as described in LICENSES.md. Keep the notices
 in the individual resource directories. To rebuild just the plugin, run

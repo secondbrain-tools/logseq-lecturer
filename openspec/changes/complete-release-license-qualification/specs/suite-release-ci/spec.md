@@ -32,7 +32,7 @@ Release CI SHALL require a successful mounted replacement launcher test on Ubunt
 
 #### Scenario: Promote matching materials
 - **WHEN** both mounted jobs and native qualification pass for the approved candidate
-- **THEN** assembly supplies the four products and four companions with matching checksums and the final check leaves every file unchanged without creating a GitHub Release
+- **THEN** assembly supplies the four products and three companions with matching checksums and the final check leaves every file unchanged without creating a GitHub Release
 
 ## MODIFIED Requirements
 

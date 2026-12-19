@@ -1,0 +1,4 @@
+interface:
+  display_name: "Logseq Lecturer Release"
+  short_description: "Review changes, propose notes and prepare a release draft"
+  default_prompt: "Use $lecturer-release to review Git and OpenSpec changes, propose a version and changelog, then run the approved release through the GitHub draft."

@@ -58,7 +58,7 @@ revisions and distribution patches do not require separate approval.
    cannot establish redistribution permission. Resolve unknown or conflicting
    terms before accepting the change.
 4. Follow the [release procedure](user-doc/releases.md) to inspect the built
-   files and review the source archives. Remove obsolete entries when the last
+   files and review the source archive. Remove obsolete entries when the last
    distributed use disappears. Never rewrite historical release evidence.
 
 For example, if a Requests update adds a new Python dependency, follow the
@@ -86,5 +86,6 @@ The [MPL](https://www.mozilla.org/en-US/MPL/2.0/) applies to covered certifi
 files. Preserve their notices and ship their matching source, including changes.
 The AppImage launcher statically links [libfuse](https://github.com/libfuse/libfuse).
 Keep its LGPL 2.1 text and test the delivered rebuild procedure with a modified
-library. The application source archive and launcher archive serve different
-purposes. Keep both with the download.
+library. Distribute `corresponding-source.tar.xz` alongside the products. Its
+root `BUILD.md` covers the application and plugin. The launcher sources and
+replacement procedure are under `appimage-runtime/`.

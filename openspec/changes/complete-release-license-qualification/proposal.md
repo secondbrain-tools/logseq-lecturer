@@ -6,7 +6,7 @@ The preview produced by review-distributed-dependencies identifies third-party c
 
 ## Scope and acceptance
 
-Carry forward tasks 1.3, 2.4 and 3.2. Establish upstream provenance and rights, prove the modified launcher works through a real mount and verify the same candidate through the production jobs. Keep publication manual. Keep the desktop app and Logseq plugin under GPL-3.0-only. License the project-owned templates and export resources under MIT, including the three presentation plugins. Preserve independent third-party terms and leave user content outside this grant.
+Carry forward tasks 1.3, 2.4 and 3.2. Establish upstream provenance and rights, prove the modified launcher works through a real mount and verify the same candidate through the production jobs. Deliver the launcher and application sources in one corresponding source archive with separate build instructions. Keep publication manual. Keep the desktop app and Logseq plugin under GPL-3.0-only. License the project-owned templates and export resources under MIT, including the three presentation plugins. Preserve independent third-party terms and leave user content outside this grant.
 
 ## Owning contexts and architecture
 

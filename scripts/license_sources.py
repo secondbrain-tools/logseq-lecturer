@@ -9,6 +9,8 @@ if __package__:
 else:
     from license_inputs import ROOT, DATA, digest
 
+SOURCE_ARCHIVE = "corresponding-source.tar.xz"
+LAUNCHER_DIR = "appimage-runtime"
 SOURCES = {
     "runtime.tar.gz": (
         "https://codeload.github.com/AppImage/type2-runtime/tar.gz/dd6cebe",
@@ -58,10 +60,22 @@ def write_sources(path, entries):
             archive.addfile(member, io.BytesIO(data))
 
 
+def launcher_files(entries):
+    """Select only the standalone rebuild inputs from the shared archive."""
+    prefix = LAUNCHER_DIR + "/"
+    return {
+        safe_name(name.removeprefix(prefix)): data
+        for name, data in entries
+        if name.startswith(prefix)
+    }
+
+
 def project_sources():
     # Build inputs only. Never traverse local graphs, working output or private settings.
     files = [
         "VERSION",
+        "CHANGELOG.md",
+        ".changeset/config.json",
         "package.json",
         "package-lock.json",
         "LICENSES.md",
@@ -142,12 +156,12 @@ def build_sources(folder, certifi, fetch):
             "relink.sh": (DATA / "relink.sh").read_bytes(),
         }
     )
-    write_sources(folder / "appimage-runtime-source.tar.xz", launcher)
     app = project_sources()
+    app.update({f"{LAUNCHER_DIR}/{name}": data for name, data in launcher.items()})
     for path, data in archive_files(sources["certifi.tar.gz"]):
         app["third-party/certifi/" + path.partition("/")[2]] = data
     check_certifi(app, certifi)
-    write_sources(folder / "corresponding-source.tar.xz", app)
+    write_sources(folder / SOURCE_ARCHIVE, app)
 
 
 def check_certifi(files, certifi):

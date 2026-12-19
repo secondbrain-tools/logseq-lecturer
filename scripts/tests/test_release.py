@@ -4,6 +4,14 @@ p=pathlib.Path(__file__).resolve().parents[1]/'release.py';s=importlib.util.spec
 XFT_REPORT={'fontSystem':'xft','TkDefaultFont':'DejaVu Sans','TkFixedFont':'DejaVu Sans Mono','userFontFiles':[]}
 def smoke_log(**changes):return 'Installed product smoke passed\nDesktop fonts: '+json.dumps({**XFT_REPORT,**changes})+'\n'
 class ReleaseTests(unittest.TestCase):
+ def test_reject_stale_standalone_launcher_archive(self):
+  from scripts import license_materials
+  with tempfile.TemporaryDirectory() as tmp, patch.dict('sys.modules',{'license_materials':license_materials}):
+   folder=pathlib.Path(tmp)
+   (folder/'appimage-runtime-source.tar.xz').write_bytes(b'old')
+   with self.assertRaisesRegex(ValueError,'Unexpected release assets.*appimage-runtime-source'):
+    m.distribution({'artifacts':{}},folder)
+
  def test_assembly_and_read_only_check_reject_changed_companions(self):
   import sys
   from scripts import license_materials as materials

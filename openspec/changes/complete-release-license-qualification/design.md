@@ -20,11 +20,15 @@ Use the existing unused runtime list and pre-packaging check in scripts/appimage
 
 ## Template and export licensing
 
-The user selected MIT for project-owned template and export files, including laserpointer, rectdraw and scalemenu. Keep the product grants and third-party terms. Use the existing catalog manifests, renderer core artifact and materializer to capture resource-specific notices. Keep the Suite Default notice inside template/ so that it cannot be mistaken for a license for the whole presentation. Carry the original Tabler and Reveal notices with independently copied templates. Record the MIT grant in the reviewed inventory and SBOM and verify the source, packages, copied templates and relocated outputs. Explain the scope in LICENSES.md and the Suite Default README. Review the existing launcher archive on a host with Docker and FUSE, recording the distinction between original and replacement inputs.
+The user selected MIT for project-owned template and export files, including laserpointer, rectdraw and scalemenu. Keep the product grants and third-party terms. Use the existing catalog manifests, renderer core artifact and materializer to capture resource-specific notices. Keep the Suite Default notice inside template/ so that it cannot be mistaken for a license for the whole presentation. Carry the original Tabler and Reveal notices with independently copied templates. Record the MIT grant in the reviewed inventory and SBOM and verify the source, packages, copied templates and relocated outputs. Explain the scope in LICENSES.md and the Suite Default README. Review the launcher directory on a host with Docker and FUSE, recording the distinction between original and replacement inputs.
+
+## Single corresponding source archive
+
+Use scripts/license_sources.py to assemble one archive with the application build inputs at the root and a self-contained appimage-runtime/ directory. Preserve the hash-pinned upstream inputs, launcher patch, license and separate BUILD.md. Use the same path selection for source verification and isolated extraction during mounted qualification. Verify the entire launcher subtree before running its relink.sh. Reject stale extra assets. Update the embedded libfuse notice, review digest and recipient instructions. Rebuild the AppImage and requalify the new candidate. Check both the nested file contents and the rejection of a missing or altered launcher input.
 
 ## Delivery slices and risks
 
-Review the current inventory, rebuild the marked launcher from the delivered runtime archive and run the complete workflow on the same candidate. Use isolated copies for mutations. Rebuild and requalify after any change. Never turn a failed mount into an extraction-only success.
+Review the current inventory, rebuild the marked launcher from the delivered appimage-runtime/ directory and run the complete workflow on the same candidate. Use isolated copies for mutations. Rebuild and requalify after any change. Never turn a failed mount into an extraction-only success.
 
 ## Publication and reconciliation mapping
 
@@ -40,4 +44,4 @@ Check openspec/system-architecture/deployment.md for consistency with the execut
 
 ## User documentation plan
 
-Verify licenses/runtime-build.md from a fresh extraction. Update LICENSES.md for reviewers who record approval. Align licenses/provenance.md and user-doc/releases.md with the record and test the documented conditions against temporary decisions and the unapproved checkout. Correct deviations, check navigation and build both configured books. Keep procedure execution distinct from link checks.
+Verify licenses/source-build.md and licenses/runtime-build.md from a fresh extraction. Check the recipient path in user-doc/updates.md and the asset list in user-doc/releases.md against the candidate. Update LICENSES.md for reviewers who record approval. Align licenses/provenance.md and user-doc/releases.md with the record and test the documented conditions against temporary decisions and the unapproved checkout. Correct deviations, check navigation and build both configured books. Keep procedure execution distinct from link checks.

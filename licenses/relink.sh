@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run in a freshly unpacked appimage-runtime-source directory on Linux x86_64.
+# Run in a freshly unpacked appimage-runtime/ directory on Linux x86_64.
 set -euo pipefail
 test -f type2-runtime/src/runtime/Makefile
 test -f fuse-3.15.0.tar.xz

@@ -70,4 +70,5 @@ resources separately from dependencies supplied by your Python environment.
 
 If the notices cannot be read, reinstall the same version or open
 `THIRD-PARTY-NOTICES.html` from its release. The [release files](releases.md#publish-manually)
-include the matching application and launcher source archives.
+include the application, plugin and launcher sources in `corresponding-source.tar.xz`.
+See `appimage-runtime/BUILD.md` inside the archive for launcher instructions.

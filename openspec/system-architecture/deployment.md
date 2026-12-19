@@ -15,3 +15,13 @@ offline HTML notices, corresponding application source and launcher rebuild
 materials. The mounted Linux checks exercise a replacement libfuse against a
 copy of the payload. See the [implementation map](implementation-map.md) for
 ownership and bindings. Maintainers control publication of the verified set.
+
+## Release drafts
+
+The maintainer pushes a version tag for the prepared suite. Changesets supplies
+the version bump and release notes. The qualification jobs pass the same
+candidate through the installed and native tests. Only a verified tag push
+starts the job with repository write access. That job downloads the verified
+artifact, checks its hashes and creates an unpublished GitHub draft. A manual
+qualification run stops at the downloadable artifact. The maintainer reviews
+the draft and publishes separately.

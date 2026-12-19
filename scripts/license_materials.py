@@ -20,10 +20,12 @@ if __package__:
         typst_sbom_path,
     )
     from .license_sources import (
+        SOURCE_ARCHIVE,
         SOURCES,
         archive_files,
         build_sources,
         check_certifi,
+        launcher_files,
         project_sources,
     )
 else:
@@ -41,18 +43,19 @@ else:
         typst_sbom_path,
     )
     from license_sources import (
+        SOURCE_ARCHIVE,
         SOURCES,
         archive_files,
         build_sources,
         check_certifi,
+        launcher_files,
         project_sources,
     )
 
 FILES = (
     "sbom.cdx.json",
     "THIRD-PARTY-NOTICES.html",
-    "corresponding-source.tar.xz",
-    "appimage-runtime-source.tar.xz",
+    SOURCE_ARCHIVE,
 )
 
 
@@ -79,9 +82,9 @@ a{color:#006555}</style><h1>Third-party licenses</h1>
 <p>Logseq Lecturer · The desktop app and plugin use GNU GPL version 3 only (GPL-3.0-only).
 Project-owned template and export resources use the MIT License. These terms do
 not license users' lesson content. Third-party resources retain their own terms.
-See corresponding-source.tar.xz for app and plugin sources and the covered certifi files.
-The AppImage launcher uses libfuse under LGPL 2.1. See appimage-runtime-source.tar.xz
-for its sources and relinking instructions.</p>
+See corresponding-source.tar.xz for app, plugin and launcher sources and the covered certifi files.
+The AppImage launcher uses libfuse under LGPL 2.1. Open appimage-runtime/BUILD.md
+in that archive for relinking instructions.</p>
 <label>Find a component or license<input type="search" id="query"></label>"""
     ]
     entries = inventory(rows)
@@ -243,29 +246,37 @@ def verify_launcher(launcher):
         != "5cbf7151b8f0841e6963e0120989125bb6801ad36e5fbdb27c7a68af57fd2510"
     ):
         raise ValueError("Launcher source mismatch: type2-runtime")
-    for path, target in [
-        ("BUILD.md", "runtime-build.md"),
-        ("LGPL-2.1.txt", "texts/libfuse"),
-        ("relink.sh", "relink.sh"),
-    ]:
-        if launcher.get(path) != (DATA / target).read_bytes():
+    expected = {
+        "BUILD.md": digest((DATA / "runtime-build.md").read_bytes()),
+        "LGPL-2.1.txt": digest((DATA / "texts/libfuse").read_bytes()),
+        "relink.sh": digest((DATA / "relink.sh").read_bytes()),
+        "fuse-3.15.0.tar.xz": SOURCES["fuse.tar.xz"][1],
+        "squashfuse-0.5.2.tar.gz": SOURCES["squash.tar.gz"][1],
+    }
+    files = {name for name in launcher if not name.startswith("type2-runtime/")}
+    for path in sorted(files | expected.keys()):
+        if path not in files or digest(launcher[path]) != expected.get(path):
             raise ValueError("Launcher source mismatch: " + path)
 
 
 def verify_sources(folder, certifi):
-    source = dict(archive_files(folder / FILES[2]))
+    source = dict(archive_files(folder / SOURCE_ARCHIVE))
     check_certifi(source, certifi)
     for name, data in project_sources().items():
         if source.get(name) != data:
             raise ValueError("Source mismatch: " + name)
-    launcher = dict(archive_files(folder / FILES[3]))
-    for path, key in [
-        ("fuse-3.15.0.tar.xz", "fuse.tar.xz"),
-        ("squashfuse-0.5.2.tar.gz", "squash.tar.gz"),
-    ]:
-        if digest(launcher[path]) != SOURCES[key][1]:
-            raise ValueError("Launcher source mismatch: " + path)
+    verify_launcher(launcher_files(source.items()))
+
+
+def prepare_launcher(folder, target):
+    """Validate the entire launcher subtree before staging a rebuild."""
+    launcher = launcher_files(archive_files(folder / SOURCE_ARCHIVE))
     verify_launcher(launcher)
+    target.mkdir()
+    for name, data in launcher.items():
+        path = target / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
 
 
 def materials(folder, candidate, fetch=None, preview=False):

@@ -29,6 +29,8 @@ def imports(source,module='app.fixture',package=False):
 TK_FREE=('app.application','app.cli')
 def _within(module,roots):return any(module==r or module.startswith(r+'.') for r in roots)
 def forbidden(src,target):
+ if src=='scripts.release_policy' and target!='re':
+  return 'release-policy-outward'
  if src=='scripts.license_review' and target not in ('collections','collections.Counter'):
   return 'release-review-outward'
  a,b=layer(src),layer(target)
@@ -44,7 +46,7 @@ def violations(source,core=False):
  return [m for m in imports(source) if any(m==x or m.startswith(x+'.') for x in FORBIDDEN)] if core else [m for m in imports(source) if 'lecturer-plugin' in m]
 
 def graph(root=ROOT):
- modules={'scripts.license_review':root/'scripts/license_review.py'}
+ modules={f'scripts.{name}':root/f'scripts/{name}.py' for name in ('license_review','release_policy')}
  for p in (root/'apps/lecturer-app/app').rglob('*.py'):
   rel=p.relative_to(root/'apps/lecturer-app').with_suffix('');module='.'.join(rel.parts)
   if p.name=='__init__.py':module=module.removesuffix('.__init__')
