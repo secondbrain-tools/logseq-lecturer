@@ -36,3 +36,11 @@ Update the Runtime view and link interaction budgets from Quality requirements. 
 | --- | --- | --- |
 | Author opening a deck or following automatic changes | `user-doc/README.md`, First export and Preview and troubleshooting | Explain live versus fixed output, copying the stable link and the latest successful revision. Keep existing troubleshooting and navigation together. |
 | CLI operator and template author | `apps/publisher/README.md`, Outputs and preview and benchmarks. `apps/publisher/docs/native-config.example.yaml` and `apps/publisher/docs/modular-templates.md`, watcher settings | Explain preview links and measured workflow. Align examples once effective defaults and input compatibility have been exercised. |
+
+## Slide reference impact
+
+- `apps/lecturer-app/app/native_processor.py` no-impact — The existing plan and target selection determine the same Slide references. Delivery binding and private staging occur after rendering. Neither changes source locations or visibility.
+
+## Session runtime distribution
+
+The existing export resource inventory covers the updated session client. The worktree records the changed fingerprint and leaves release review pending. No third-party inputs, configuration or authoring contracts change.

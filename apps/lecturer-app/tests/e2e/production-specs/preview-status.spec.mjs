@@ -218,3 +218,62 @@ test('Preview reports reduced slide content below problem messages',async()=>{
   expect(await page.frameLocator('iframe').locator('[role=status]').count()).toBe(0);
  }finally{await browser.close();await server.close()}
 });
+
+test('Plain edits keep Reveal and rebind the session while structural edits reload',async()=>{
+ const directory=path.join(root,'output/playwright/PT/preview-text');
+ await fs.mkdir(directory,{recursive:true});
+ const graphKey='a'.repeat(64),uuid=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+ const context={graphKey,publicationUuid:uuid(1)};
+ const shell=execFileSync(path.join(root,'.venv/bin/python'),['-c',
+  "from app.presentation.native_preview import SHELL;print(SHELL)"],{cwd:root,encoding:'utf8'});
+ await fs.writeFile(path.join(directory,'index.html'),shell.replace('CONTEXT',JSON.stringify(context)));
+ const runtime='resources/runtime';
+ await fs.mkdir(path.join(directory,runtime),{recursive:true});
+ for(const name of ['reveal.js','reveal.css','native-runtime.js','native-session.js','content-fit.js'])
+  await fs.copyFile(path.join(root,'app/renderer',runtime,name),path.join(directory,runtime,name));
+ const server=await serveDirectory(directory),browser=await chromium.launch(browserOptions);
+ try{
+  const page=await browser.newPage();
+  let revision=1;
+  await page.route('**/events/**',route=>route.fulfill({contentType:'text/event-stream',body:': connected\n\n'}));
+  await page.route('**/api/publication/**',route=>route.fulfill({json:{
+   available:true,revision,signature:String(revision),url:'/deck.html?d='+uuid(revision)}}));
+  await page.route('**/api/session/**',route=>route.fulfill({json:{...context,
+   generationId:route.request().url().split('/').pop(),state:'active',expiresAt:Date.now()/1000+60}}));
+  await page.route('**/deck.html*',route=>{
+   const generationId=new URL(route.request().url()).searchParams.get('d');
+   const text=generationId===uuid(1)?'Old':generationId===uuid(2)?'New':'<strong>Bold</strong>';
+   return route.fulfill({contentType:'text/html',body:`<!doctype html>
+    <html data-lecturer-context='${JSON.stringify({...context,generationId})}'>
+    <head><link rel="stylesheet" href="resources/runtime/reveal.css"></head>
+    <body><slide-deck><div data-lecturer-deck class="reveal"><div class="slides">
+    <section class="pub-slide" id="one">First</section>
+    <section class="pub-slide" id="two"><div class="pub-content">
+    <div class="pub-node" data-kind="block" id="block"><div class="pub-body">${text}</div></div>
+    <p class="fragment">Step</p></div></section></div></div></slide-deck>
+    ${['reveal','native-session','content-fit','native-runtime'].map(name=>
+      '<script src="resources/runtime/'+name+'.js"></script>').join('')}</body></html>`});
+  });
+  const ready=id=>page.waitForFunction(id=>{
+   const win=document.querySelector('iframe').contentWindow;
+   return win.LecturerDeck?.isReady()&&win.LecturerSession?.context.generationId===id&&
+    win.document.documentElement.dataset.lecturerSession==='ready';
+  },uuid(id));
+  await page.goto(server.url+'/index.html#/2/0');
+  await ready(1);
+  await page.evaluate(()=>{window.original=document.querySelector('iframe').contentWindow.LecturerDeck;});
+  const retained=()=>page.evaluate(()=>window.original===document.querySelector('iframe').contentWindow.LecturerDeck);
+  revision=2;
+  await page.evaluate(()=>reconcile());
+  await ready(2);
+  expect(await retained()).toBe(true);
+  await expect(page.frameLocator('iframe').locator('.pub-body')).toHaveText('New');
+  await expect(page).toHaveURL(server.url+'/index.html#/2/0');
+  revision=3;
+  await page.evaluate(()=>reconcile());
+  await ready(3);
+  expect(await retained()).toBe(false);
+  await expect(page.frameLocator('iframe').locator('.pub-body strong')).toHaveText('Bold');
+  await expect(page).toHaveURL(server.url+'/index.html#/2/0');
+ }finally{await browser.close();await server.close()}
+});

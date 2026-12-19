@@ -6,6 +6,52 @@ The preview and export improvements are implemented, including numbered preview 
 
 The [follow-up verification](../archive/2026-12-04-optimize-preview-start-and-output-validation/verification.md) records installed direct and history exports, an installed History watcher scenario with explicit intervals, and diagnostic timings through the Desktop Preview handler with a substituted browser launcher. The matched fixture timings remain above the warm 250 ms budget. Task 4.2 still owns the installed default-workflow timing and the default-interval source-edit acknowledgement to usable Slide measurement.
 
+The December 19 measurements support incremental Direct Output staging and persistent text updates for compatible decks. They do not establish the one-second end-to-end budget. Generation History still spends most of the time exporting, and its slow browser samples warrant further investigation.
+
+## Text edit measurements on 2026-12-19
+
+Tasks 6.1 and 6.2 used an isolated worktree over `1f0b823` on Linux 6.8 x86-64, CPython 3.13.18 and headless Playwright Chromium build 1208. The small synthetic fixture used the native fixture transport and real filesystem. Other work was running on the machine. All table entries are median / p90 in milliseconds for 20 warm observations per cell with zero sample errors. The two experiments ran separately.
+
+### Incremental generation
+
+| Mode | Baseline export | Candidate export | Faster candidate pairs |
+| --- | ---: | ---: | ---: |
+| Direct Output | 1196 / 1496 | 774 / 1122 | 19 of 20 |
+| Generation History | 1514 / 2357 | 1412 / 2120 | 9 of 20 |
+
+To reproduce, use the same Python environment with the baseline and candidate app roots. Start a separate Python process per revision. In each, create `scripts.benchmark_publisher.PerformanceWorkload('small', None, mode=mode)` for `direct` or `history`, prime with `export()`, then call `text_edit()` and `export(label='export.text-only')` once per pair. Alternate which revision runs first for 20 pairs. The driver checks the rendered marker on each edit.
+
+Direct Output materialization fell from 265 to 40 ms in median. The enclosing publication phase fell from 685 to 255 ms. Each edit replaced one HTML file. Median process write counts fell from 9.20 to 5.26 MB and reads from 44.83 to 38.10 MB. History writes fell from 9.16 to 6.62 MB and reads from 46.70 to 44.16 MB. These are Linux process character counters, not physical storage transfers. History materialization stayed near 220 ms. Its modest difference in median export time was inconsistent across pairs.
+
+### Persistent Preview
+
+From `apps/lecturer-app`, run the comparison once per mode.
+
+```sh
+node scripts/benchmark_preview.mjs --variant small --warm 0 --cold 0 --edits 40 --compare-reloads --mode direct
+node scripts/benchmark_preview.mjs --variant small --warm 0 --cold 0 --edits 40 --compare-reloads --mode history
+```
+
+| Mode and timing boundary | Forced reload | Persistent update |
+| --- | ---: | ---: |
+| Direct, commit to ready | 110 / 180 | 65 / 98 |
+| Direct, commit through two animation frames | 167 / 270 | 99 / 125 |
+| Direct, fixture edit to ready | 1242 / 2023 | 1130 / 1607 |
+| History, commit to ready | 228 / 324 | 184 / 417 |
+| History, commit through two animation frames | 290 / 425 | 208 / 430 |
+| History, fixture edit to ready | 2190 / 2733 | 2274 / 3085 |
+
+The candidate alternated plain edits and forced navigation in one tab per mode. All 80 edits showed the expected text and the expected Reveal instance identity. The driver timestamps commit just after export returns. In-place readiness follows text replacement and layout. The animation-frame estimate adds `paintAt - readyAt` to each `commitToReady` sample. Direct in-place updates beat reload on readiness in 19 pairs and History in 13. History p90 worsened, and the total includes variable export time. Neither run included installed Logseq, a desktop action or default watcher detection and debounce. These measurements do not qualify task 4.2.
+
+Preview reads the initial HTML again after frame load to keep one inert comparison document for eligible live decks. It fetches each candidate HTML and can navigate if comparison fails. This trades an additional read and memory for fewer Reveal restarts. Changed resources, structural changes, App Components, browser panes and unsupported scripts retain navigation. No general preservation of interactive app state is claimed.
+
+### Checks for these edits
+
+- From the app root, `.venv/bin/python -m pytest -q tests/native/test_performance.py tests/native/test_preview.py tests/native/test_presentation_opening.py tests/native/test_app_components.py` passed 67 tests. Pytest reported temporary directory cleanup warnings. The separate `tests/native/test_materialization.py` run passed 13 tests, including private staging and copy fallback.
+- `../../node_modules/.bin/playwright test --config tests/e2e/production.config.mjs preview-status.spec.mjs` passed five tests. The session and structural fallback test controls revision and session responses. The comparison above exercised actual exports and loopback delivery.
+- The initial project and architecture checks flagged the new session script fingerprint. After reviewing the project-owned runtime and refreshing its inventory, `UV_NO_SYNC=1 npm run check` and `npm run test:architecture` passed, including 103 orchestration tests and dependency controls. The inventory change invalidates release approval under LICENSES.md. Native package review remains pending.
+- Strict OpenSpec validation passed. Protected paths matched the worktree snapshot. The full product suite, book builds, installed workflow and heavy and combined benchmarks were outside this focused run.
+
 ## Numbered preview addresses on 2026-12-04
 
 On the working tree over `2eae17b`, the new browser expectation failed with the earlier named-slide address. The updated preview shell passed both Chromium tests with the bundled Reveal runtime. A legacy named link opened the intended slide and normalized to its number. Reload and revision changes retained the requested position and second fragment. Deleting the displayed slide selected the slide that moved into its position, a shorter deck clamped the number to the end, and editing the number in the address navigated the open deck. The browser test controls availability responses and revision data. The separate native tests ran the real loopback service and passed all 16 cases for preview delivery and opening. No installed-host timing measurements were repeated.

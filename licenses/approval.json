@@ -1,6 +1,8 @@
 {
-  "approved": true,
-  "reviewSha256": "b14013dbea6f2d286e289c1a85dd1e39fca363cede8bc63c5fc3f8ed1509915b",
+  "approved": false,
+  "reviewSha256": "4fbf2d554e6583967abca987d166235e2bc50da585d735ad27ff1b8afba039b4",
   "nativeEvidence": "licenses/provenance.md",
-  "pending": []
+  "pending": [
+    "Review native package evidence for the updated Preview session runtime before release."
+  ]
 }

@@ -156,6 +156,20 @@ Slide, records completed resource timings and verifies the expected text in each
 measured edit. It reports driver-to-visible timings and excludes the desktop click,
 native host edit acknowledgement and watcher detection from those fixture timings.
 
+To compare plain text edits with full reloads, run the following command from
+`apps/lecturer-app`. Repeat it with `--mode history` for Generation History.
+
+```sh
+node scripts/benchmark_preview.mjs --variant small --warm 0 --cold 0 --edits 40 --compare-reloads
+```
+
+The driver alternates 20 in-place edits with 20 forced reloads in the same tab.
+It checks the edited text and whether the same Reveal instance survived. Compare
+`comparison.persistent.commitToReady` and `comparison.reload.commitToReady` in
+milliseconds. These times end when the deck reports readiness or finishes
+applying text. They exclude the subsequent paint and the time spent exporting.
+The `total` samples include the fixture export.
+
 List loading runs outside Tk's event loop. Export acquisition confirms metadata
 and asset bytes before accepting a snapshot. Bounded process-local caches reuse
 CSL formatting and target computations by content; reconnects, changed inputs,

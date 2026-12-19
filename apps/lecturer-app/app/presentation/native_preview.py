@@ -60,7 +60,81 @@ window.addEventListener('hashchange',()=>{
   deck.slide(position.index,0,position.fragment??-1);
   syncSlideHash(deck);
 });
+// Keep one inert source document. The live DOM has already been changed by Reveal.
+let source=null;
+async function readSource(url){
+  const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
+  if(!response.ok)return null;
+  const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+  if(!doc.querySelector('slide-deck')||doc.querySelector(
+      '.pub-app-component,[data-browser-node],[data-sequence],iframe,base,template'))return null;
+  const scripts=['template/layout.js','resources/runtime/reveal.js','resources/runtime/native-session.js',
+                 'resources/runtime/content-fit.js','resources/runtime/native-runtime.js'];
+  if([...doc.scripts].some(s=>s.type!=='application/json'&&!scripts.includes(s.getAttribute('src'))))return null;
+  return doc;
+}
+
+function textChanges(previous,next,live){
+  const changes=[];
+  // Only direct text nodes of ordinary blocks may differ. Keep citations
+  // and other inline elements intact, including their event handlers.
+  for(const body of next.querySelectorAll('.pub-node[data-kind="block"][id] > .pub-body')){
+    const id=body.parentElement.id;
+    const find=doc=>doc.getElementById(id)?.querySelector(':scope > .pub-body');
+    const before=find(previous);
+    if(!before)return null;
+    if(before.isEqualNode(body))continue;
+    const target=find(live);
+    if(!target?.isEqualNode(before)||!target.closest('section.pub-slide'))return null;
+    const structure=node=>{
+      const copy=node.cloneNode(true);
+      for(const child of [...copy.childNodes])if(child.nodeType===3)child.remove();
+      return copy;
+    };
+    if([...body.childNodes].some(node=>node.nodeType!==3&&node.nodeType!==1)||
+       !structure(before).isEqualNode(structure(body)))return null;
+    changes.push({target,body,before});
+  }
+  if(!changes.length)return null;
+  // Compare the entire document after substituting just those bodies and the delivery ID.
+  for(const {body,before} of changes)before.replaceWith(body.cloneNode(true));
+  previous.documentElement.dataset.lecturerContext=next.documentElement.dataset.lecturerContext;
+  return previous.isEqualNode(next)?changes:null;
+}
+
+async function patchText(url){
+  const win=frame.contentWindow,deck=win.LecturerDeck;
+  if(!source||!deck?.isReady()||!win.LecturerSession?.rebind||
+     new URL(url,location.href).pathname!==win.location.pathname)return false;
+  const previous=await source;
+  if(!previous)return false;
+  const next=await readSource(url);
+  if(!next||win.LecturerDeck!==deck||stopped)return false;
+  const live=win.document;
+  if(previous.documentElement.dataset.lecturerContext!==live.documentElement.dataset.lecturerContext)return false;
+  const raw=next.documentElement.dataset.lecturerContext,delivery=JSON.parse(raw);
+  if(delivery.graphKey!==context.graphKey||delivery.publicationUuid!==context.publicationUuid)return false;
+  const changes=textChanges(previous,next,live);
+  if(!changes)return false;
+  win.history.replaceState(win.history.state,'',url+win.location.hash);
+  live.documentElement.dataset.lecturerContext=raw;
+  win.LecturerSession.rebind(delivery);
+  for(const {target,body} of changes){
+    const elements=[...target.children];
+    target.replaceChildren(...[...body.childNodes].map(node=>
+      node.nodeType===3?live.createTextNode(node.data):elements.shift()));
+  }
+  source=Promise.resolve(next);
+  deck.layout();
+  win.dispatchEvent(new win.CustomEvent('lecturer-preview-updated'));
+  return true;
+}
+
 frame.addEventListener('load',()=>{
+  const win=frame.contentWindow;
+  source=!context.generationId&&win.LecturerSession?.rebind&&win.document.querySelector('slide-deck')&&
+    !win.document.querySelector('.pub-app-component,[data-browser-node],[data-sequence],iframe,base,template')
+    ?readSource(win.location.href).catch(()=>null):null;
   const deck=frame.contentWindow?.LecturerDeck;
   if(!deck)return;
   for(const event of ['ready','slidechanged','fragmentshown','fragmenthidden'])deck.on(event,()=>syncSlideHash(deck));
@@ -68,24 +142,30 @@ frame.addEventListener('load',()=>{
   frame.contentWindow.addEventListener('lecturer-content-fit',()=>updateFitNotice(deck));
   syncSlideHash(deck);updateFitNotice(deck);
 });
-function showFrame(data){
+async function showFrame(data){
   empty.hidden=true;frame.hidden=false;showStatus('Presentation is out of date',data.freshness==='stale');
-  if(signature!==data.signature){signature=data.signature;frame.src=data.url+presentationHash();}
+  if(signature===data.signature)return;
+  signature=data.signature;
+  if(source){
+    try{if(await patchText(data.url))return;}catch{/* Navigate to the committed revision below. */}
+  }
+  source=null;
+  frame.src=data.url+presentationHash();
 }
-function apply(data){
+async function apply(data){
   document.title=data.title||'Lecture preview';
   // Reject an outdated status result: never move backwards below the shown revision.
   if(typeof data.revision==='number'&&revision!==null&&data.revision<revision)return;
   revision=typeof data.revision==='number'?data.revision:revision;
-  if(!data.available){frame.hidden=true;frame.src='about:blank';empty.hidden=false;signature=null;fitNotice=null;showStatus('Presentation unavailable');return;}
-  showFrame(data);
+  if(!data.available){source=null;frame.hidden=true;frame.src='about:blank';empty.hidden=false;signature=null;fitNotice=null;showStatus('Presentation unavailable');return;}
+  await showFrame(data);
   window.dispatchEvent(new CustomEvent('lecturer-availability',{detail:data}));
 }
 async function reconcile(){if(stopped)return;
   // One active status request per tab; intervening notifications set the pending flag.
   if(reconciling){pending=true;return;}
   reconciling=true;
-  try{const response=await fetch(api,{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw Error('unavailable');apply(await response.json());}
+  try{const response=await fetch(api,{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw Error('unavailable');await apply(await response.json());}
   catch{showStatus('Reconnecting…');}
   finally{reconciling=false;if(pending){pending=false;reconcile();}}
 }

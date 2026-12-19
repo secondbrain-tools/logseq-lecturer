@@ -17,7 +17,7 @@
     },
     {
       "path": "design.md",
-      "sha256": "897f3bea4e1583f6ad759a7284cdf8fa5d8c39f9209e6fdc6ff5f5b8ac683534"
+      "sha256": "4037abdbda4de6bf1bdbaf7b684385e3021ffa94a950b6342db985eda5489823"
     },
     {
       "path": "domain-model-changes.md",
@@ -73,7 +73,7 @@
     },
     {
       "path": "impact.md",
-      "sha256": "33d5627399a51619c61760c5e9f8fbd8e1d753d826955c02d1115dc8b01c08ae"
+      "sha256": "7d41ad1a584f0ff7828b1a4c81daac0534a80dcfa970b1b350f42415374a475e"
     },
     {
       "path": "proposal.md",
@@ -85,11 +85,11 @@
     },
     {
       "path": "tasks.md",
-      "sha256": "568849af99730901647a9a0fc7fb876c08bdaa0472f0f47cc4bace01ff931397"
+      "sha256": "9cac8018bdac20963880ae99f0723b2359ddfb3547e402977d41599d3530c93a"
     },
     {
       "path": "verification.md",
-      "sha256": "fa067a243eb73797fd05d8705cc3239b4cc60624ffa2a87c831dae1c6b65468f"
+      "sha256": "a8a2375b69cc03b3ad25a5a2ff5a8c12ff637f4209f22667db0218e583681f71"
     }
   ],
   "requirements": {
@@ -122,7 +122,7 @@
       {
         "action": "publish",
         "source": "design.md",
-        "target": "apps/publisher/contracts/drafts/artifact-lifecycle-contract.json",
+        "target": "apps/lecturer-app/contracts/drafts/artifact-lifecycle-contract.json",
         "sha256": null
       },
       {
@@ -166,7 +166,7 @@
         "sha256": null
       },
       {
-        "path": "apps/publisher/README.md",
+        "path": "apps/lecturer-app/README.md",
         "sha256": null
       },
       {

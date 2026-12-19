@@ -564,3 +564,29 @@ def test_row_states_of_200_publications_take_under_a_second(tmp_path):
     assert sum(text == 'up to date' for text in states.values()) == 100
     assert sum(text == 'not generated' for text in states.values()) == 100
     assert elapsed < 1.0, elapsed
+
+
+def test_text_edit_renders_once_and_installs_independent_files(native_case):
+    import json
+    from html import unescape
+    from app.renderer.presentation import EMPTY_DELIVERY
+
+    case = native_case
+    processor = NativeProcessor(case.repo, case.directory / 'artifacts',
+                                template_roots=[PUBLIC_CATALOG], output_directory=case.directory / 'output')
+    first = processor.export(case.identity, requested=('presentation',))
+    case.host.by_uuid[case.roles['text']]['title'] += ' ' + EMPTY_DELIVERY
+    with patch.object(processor, '_payload', wraps=processor._payload) as render:
+        edited = processor.export(case.identity, requested=('presentation',))
+    assert sum(call.args[0].plan.target.value == 'presentation' for call in render.call_args_list) == 1
+    assert edited.build.files_written == 1
+    target = edited.generation.manifest['targets']['presentation']
+    assert target['builtGeneration'] != first.generation.manifest['targets']['presentation']['builtGeneration']
+    for dependency in target['dependencies']:
+        path = edited.build.directory / dependency['path']
+        assert dependency['storage'] == 'copy' and not path.is_symlink()
+        assert path.stat().st_nlink == 1
+    html = (edited.build.directory / target['entrypoint']).read_text()
+    context = json.loads(unescape(re.search(r'data-lecturer-context="([^"]+)"', html)[1]))
+    assert context['generationId'] == target['builtGeneration']
+    assert EMPTY_DELIVERY in html.split('<body', 1)[1]

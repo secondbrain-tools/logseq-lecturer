@@ -29,7 +29,7 @@ from app.template_architecture import TemplateCatalog,TemplateCompositionResolve
 from app.template_architecture.input_resources import bind_native_inputs
 from app.template_architecture.materializer import check_declared_resources
 from app.renderer.resource_bundle import snapshot_bundle
-from app.renderer.presentation import PresentationRenderer
+from app.renderer.presentation import EMPTY_DELIVERY, PresentationRenderer, bind_delivery
 from app.renderer.typst_renderer import DocumentRenderer
 from app.renderer.browser import browser_pane,browser_data
 from app.renderer.composition_static import staged_composition
@@ -327,7 +327,7 @@ class NativeProcessor:
         if descriptors!=tools.tool_descriptors(prepared.snapshot.assets,document_svg=prepared.plan.target==Target.DOCUMENT):raise NativeDataError('MEDIA_TOOL_CHANGED')
         observed=ObservedMetadata(metadata)
         with timed_step('Render output source'):
-            payload,entry,renderer_diagnostics=self._payload(prepared,composition,captured,media,files,clock,observed,'00000000-0000-4000-8000-000000000000')
+            payload,entry,renderer_diagnostics=self._payload(prepared,composition,captured,media,files,clock,observed,EMPTY_DELIVERY)
         if prepared.plan.target==Target.DOCUMENT and animated(prepared.plan):renderer_diagnostics=(*renderer_diagnostics,{'code':'DOCUMENT_ANIMATION_STATIC'})
         desired=target_fingerprint(prepared.plan,composition_fingerprint=captured.fingerprint,resources={**{r.relative_path.as_posix():r.sha256 for r in captured.resources},**{k:sha(v) for k,v in payload.items()}},compiler=inputs.compiler if prepared.plan.target==Target.DOCUMENT else None,metadata=metadata,renderer_sha256=inputs.renderer_sha256,rendered_source=payload['main.typ' if prepared.plan.target==Target.DOCUMENT else 'index.html'])
         spec=None
@@ -391,8 +391,10 @@ class NativeProcessor:
         return generated,entry,result.diagnostics
     def _render(self,build,stage,target,clock,job,cancel):
         self._check(job,cancel)
-        if target=='presentation':generated,entry,diagnostics=self._payload(build.prepared,build.composition,build.captured,build.media,build.files,clock,build.metadata,stage.generation_id)
-        else:generated=dict(build.payload);entry='main.pdf'
+        generated = dict(build.payload)
+        entry = 'index.html' if target == 'presentation' else 'main.pdf'
+        if target == 'presentation':
+            generated[entry] = bind_delivery(generated[entry], build.prepared.plan.publication.identity, stage.generation_id)
         complete=build.captured.with_generated(generated)
         if target=='document':
             workspaces=self.root/'.workspaces';workspaces.mkdir(exist_ok=True)
@@ -406,7 +408,7 @@ class NativeProcessor:
             complete=complete.with_generated({'main.pdf':pdf})
         self._check(job,cancel)
         with timed_step('Materialize output files'):
-            materialized=self.materializer.materialize(build.composition,stage.directory/target,snapshot=complete)
+            materialized=self.materializer.materialize(build.composition,stage.directory/target,snapshot=complete, direct_stage=self.direct)
         dependencies=[{'path':target+'/'+f.relative_path.as_posix(),'sha256':f.sha256,'bytes':f.size,'storage':'immutable-cache-link' if f.strategy=='symlink' else 'copy','cacheDigest':f.sha256 if f.strategy=='symlink' else None} for f in materialized.files]
         inputs=[{'kind':d.kind,'identity':d.identity,'sha256':d.sha256} for d in build.prepared.snapshot.dependencies]
         inputs.append({'kind':'composition','identity':'captured-composition','sha256':build.captured.fingerprint})

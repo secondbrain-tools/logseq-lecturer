@@ -30,6 +30,11 @@
 - [x] 5.1 Deliver mapped descriptive handbook and user documentation changes, configuration examples, and the benchmark instructions. Check whole affected units and selected safe procedures. Run `./scripts/book.sh build` and source-only and full `docs-check.py` for the selected schema. See V6 and the design mappings.
 - [x] 5.2 Prepare the protected model, implementation map, lifecycle and ADR publication material in the change. Run the suite, architecture, migration, contract and strict OpenSpec checks. Verify protected snapshots and preserve pre-existing work. Record actual commands, revisions and results in `verification.md` and prepare `integration.json` with pending states and evidence references.
 
+## 6. Measure and improve the edit loop
+
+- [x] 6.1 Measure small text edits, reuse rendered source and unchanged resources during staging, and verify exact delivery identity, repair and independent installed copies.
+- [x] 6.2 Measure persistent plain text updates in Chromium. Verify Reveal identity, runtime session rebinding and fallback to navigation. Keep installed qualification under 4.2.
+
 ## Integration handoff
 
 Separately authorized integration reconciles the latest foundation and stable-build baseline, merges the requirement delta, publishes the mapped companions and checks the dependent definitions, glossary, ADR navigation, API/configuration references and implementation map. Use the [design](design.md), [model assessment](domain-model-changes.md) and [decision map](architectural-decisions.md) as the owners of those mappings. Record actual acceptance and reconciliation in the closure receipt, then run the selected schema's `helpers/closure.py` before the archive move.

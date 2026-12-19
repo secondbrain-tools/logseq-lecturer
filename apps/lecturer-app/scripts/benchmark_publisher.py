@@ -335,6 +335,7 @@ def serve_preview(workload):
                 with state.open('a') as handle:
                     handle.write(json.dumps({'commitAt': time.time(), 'ackSeconds': ack,
                                              'marker': workload.edit_marker, 'seconds': result['seconds'],
+                                             'phases': result['phases'], 'processIo': result['processIo'],
                                              'bytesWritten': result['bytesWritten']}) + '\n')
             sleep(0.2)
     except KeyboardInterrupt:
