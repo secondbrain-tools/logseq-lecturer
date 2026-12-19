@@ -2,7 +2,10 @@
 
 ## 0.10.0
 
-- Generate interactive HTML slides and printable PDF handouts from a Logseq outline.
-- Inspect bundled third-party licenses offline in the desktop app.
-- Reuse the project-owned templates and export resources under MIT. The desktop app and Logseq plugin remain under GPL-3.0-only.
-- Download the application, plugin and AppImage launcher sources together in `corresponding-source.tar.xz`.
+Turn one Logseq outline into interactive HTML slides and printable PDF handouts. Choose what appears on screen and what goes into the handout.
+
+### Licenses and source code
+
+- Browse third-party licenses offline in the desktop app.
+- Reuse project-owned templates and export resources under MIT. The app and plugin remain under GPL-3.0-only.
+- Find the app, plugin and AppImage launcher sources in `corresponding-source.tar.xz`.
