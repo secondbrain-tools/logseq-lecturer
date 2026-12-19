@@ -309,3 +309,63 @@ test('Plain edits keep Reveal and rebind the session while structural edits relo
   await expect(page).toHaveURL(server.url+'/index.html#/2/0');
  }finally{await browser.close();await server.close()}
 });
+
+for(const mode of ['direct','history']){
+ test('Auto Generate shows edited slides before PDF completion in '+mode,async()=>{
+  const browser=await chromium.launch(browserOptions);
+  const child=spawn(path.join(root,'.venv/bin/python'),['tests/e2e/auto_preview.py',mode],{
+   cwd:root,stdio:['pipe','pipe','inherit'],
+  });
+  const exited=once(child,'exit');
+  const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
+  const read=async()=>JSON.parse((await lines.next()).value);
+  try{
+   const page=await browser.newPage();
+   const {url}=await read();
+   await page.goto(url);
+   await page.waitForFunction(()=>document.querySelector('iframe').contentWindow.LecturerDeck?.isReady());
+   await page.evaluate(()=>{
+    const win=document.querySelector('iframe').contentWindow,deck=win.LecturerDeck;
+    const slide=deck.getSlides().find(s=>s.textContent.includes('M9-TEXT-TOKEN'));
+    deck.slide(deck.getIndices(slide).h,0,0);
+   });
+   const visible=page.frameLocator('iframe').locator('section.present .fragment.visible').filter({hasText:'M9-TEXT-TOKEN'}).first();
+   await expect(visible).toBeVisible();
+   const position=page.url();
+   const paint=async marker=>{
+    await page.waitForFunction(marker=>document.querySelector('iframe').contentDocument
+     ?.querySelector('section.present')?.textContent.includes(marker),marker,{timeout:60000});
+    return page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(Date.now())))));
+   };
+   // The compiler barrier proves ordering even on a fast machine. Timing samples are opt-in.
+   const samples=process.env.LECTURER_MEASURE_AUTO_PREVIEW==='1'?['Edit-one','Edit-two','Edit-three']:[];
+   for(const marker of samples){
+    child.stdin.write(marker+'\n');
+    const [at,result]=await Promise.all([paint(marker),read()]);
+    await expect(visible).toContainText(marker);
+    expect(page.url()).toBe(position);
+    console.log(mode,marker,'paint ms',at-result.startMs,'PDF ms',result.pdfMs,'revision',result.revision);
+   }
+   child.stdin.write('pause\n');
+   expect(await read()).toEqual({compiling:true});
+   await paint('pause');
+   await expect(visible).toContainText('pause');
+   expect(page.url()).toBe(position);
+   await page.evaluate(()=>{window.beforePDF=document.querySelector('iframe').contentWindow.LecturerDeck;});
+   let navigations=0;
+   page.on('framenavigated',frame=>{if(frame.parentFrame())navigations++;});
+   child.stdin.write('release\n');
+   const final=await read();
+   await page.evaluate(()=>reconcile());
+   await page.waitForFunction(value=>revision===value,final.revision);
+   expect(await page.evaluate(()=>window.beforePDF===document.querySelector('iframe').contentWindow.LecturerDeck)).toBe(true);
+   await expect(visible).toContainText('pause');
+   expect(page.url()).toBe(position);
+   expect(navigations).toBe(0);
+  }finally{
+   // Stop browser requests before the driver removes the fixture output.
+   try{await browser.close();}finally{child.stdin.end();}
+   expect((await exited)[0]).toBe(0);
+  }
+ });
+}

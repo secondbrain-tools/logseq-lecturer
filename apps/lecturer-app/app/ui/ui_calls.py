@@ -11,7 +11,6 @@ from app.template_architecture import TemplateCatalog, ArtifactType
 from app.application import catalog as catalog_use_cases, generation
 
 from app.artifacts.models import ArtifactStore
-from app.artifacts.filesystem import VerifiedFiles
 from app.performance import ContentCache
 from app.ui.run_progress import RunProgress
 from threading import RLock
@@ -28,7 +27,6 @@ class UiCalls:
         self.last_connection_error=None
         self.logseq_client=self.gateway
         self.build_cache=ContentCache();self._selection_lock=RLock()
-        self.verified_output_files = VerifiedFiles()
         # Composition-owned wakeup source shared across processor instances:
         # in-process preview services register here and receive committed
         # identity+revision notifications after successful pointer replacement.
@@ -134,7 +132,7 @@ class UiCalls:
         active = self.artifact_store.publisher
         if active.root != root or active.build_writer.root.parent != Path(output_directory).absolute():
             self.artifact_store = self._artifact_store(output_directory)
-        return Processor(self.repository,root,template_roots=self.yaml_config.get_template_root_directories(absolute=True),config=self.yaml_config.config,build_cache=self.build_cache,output_directory=output_directory,verified_files=self.verified_output_files)
+        return Processor(self.repository,root,template_roots=self.yaml_config.get_template_root_directories(absolute=True),config=self.yaml_config.config,build_cache=self.build_cache,output_directory=output_directory,verified_files=self.artifact_store.publisher.verified_files)
 
     def logseq_graph_name(self):
         """Best-effort Logseq graph name for deep links; None when unknown."""
@@ -163,7 +161,15 @@ class UiCalls:
     def generate_incremental(self,progress_callback,app_state=None,*,cancel=None,steps=None):
         return self._generate(progress_callback,app_state,cancel=cancel,changed_only=True,steps=steps)
 
-    def _generate(self,progress_callback,app_state=None,*,cancel=None,changed_only=False,steps=None):
+    def generate_automatic(self, progress_callback, app_state, *, cancel, completed):
+        def available(result):
+            completed(result)
+            self._refresh_outputs([result.job.identity], [result])
+        return self._generate(progress_callback, app_state, cancel=cancel, changed_only=True,
+                              on_presentation=available)
+
+    def _generate(self,progress_callback,app_state=None,*,cancel=None,changed_only=False,steps=None,
+                  on_presentation=None):
         """Export the selected Lectures. ``progress_callback(percent, message)`` gets every message with
         the start of the current step as its percent; ``steps`` gets a ``RunStep`` whenever a step begins
         (suite-distribution, "Show the progress of a desktop generation")."""
@@ -174,15 +180,19 @@ class UiCalls:
         request=replace(generation.request_from_state(state,keys),changed_only=changed_only)
         outcomes=generation.generate(request,processor,label=self.selection_label,progress=progress_callback,
                                      run=RunProgress(len(keys),request.outputs),steps=steps,cancel=cancel,
-                                     require_option=lambda key:self._catalog().option(key))
+                                     require_option=lambda key:self._catalog().option(key),on_presentation=on_presentation)
         results=[outcome.result for outcome in outcomes]
         exported=[NativeSelection.identity(outcome.key) for outcome in outcomes]
+        self._refresh_outputs(exported, results)
+        return results
+
+    def _refresh_outputs(self, exported, results):
         if exported:
-            self.artifact_store.refresh_entries(exported)
+            # Preview resolves the committed output independently of the browser index.
             for service in list(self.preview_wakeups):
                 try:service.notify_commit(exported[-1],results[-1].generation.pointer['revision'])
                 except Exception:pass
-        return results
+            self.artifact_store.refresh_entries(exported)
 
     def save_state(self):
         """Save the current AppState to file"""

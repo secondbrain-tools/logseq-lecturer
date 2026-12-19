@@ -92,7 +92,7 @@ def _annotate(error, progress, percent):
 
 
 def generate(request, processor, *, label, progress, run=None, steps=None, cancel=None, keep_going=False,
-             record_failures=False, require_option=None):
+             record_failures=False, require_option=None, on_presentation=None):
     """Export ``request.keys`` in order. ``progress(percent, message)`` gets every message.
 
     A failure is raised, unless ``record_failures`` or ``keep_going`` records it in its outcome.
@@ -122,8 +122,9 @@ def generate(request, processor, *, label, progress, run=None, steps=None, cance
         run.begin(index)
         progress(run.percent, 'Exporting ' + name)
         try:
+            options = {'on_presentation': on_presentation} if on_presentation is not None else {}
             outcome.result = processor.export(identity, requested=request.outputs, requests=requests, cancel=cancel,
-                                              changed_only=request.changed_only, progress=report)
+                                              changed_only=request.changed_only, progress=report, **options)
         except PreflightError as error:
             _annotate(error, progress, run.percent)
             if not record:

@@ -37,6 +37,7 @@ def writable_tree_remove(path):
 class GenerationJob:
     data: object
     placement: tuple | None = None
+    cancel_event: object = None
     def __post_init__(self):
         validate_contract(self.data,'generation-job.schema.json')
         object.__setattr__(self,'data',immutable(dict(self.data)))
@@ -240,7 +241,7 @@ class GenerationPublisher:
         return identity
 
     def begin(self,identity,*,session_epoch,snapshot_id,snapshot_fingerprint,config_fingerprint,
-              enabled=TARGETS,requested=TARGETS,placement=None):
+              enabled=TARGETS,requested=TARGETS,placement=None,predecessor=None,cancel_event=None):
         # Collection cannot race the lifetime of a staged/export job. The
         # kernel releases these shared leases on process interruption.
         lease=(self.root/'.collection.lock').open('a+b');fcntl.flock(lease,fcntl.LOCK_SH)
@@ -249,21 +250,30 @@ class GenerationPublisher:
                 legacy = self._legacy_directory(identity)
                 previous = any((legacy / name).exists() for name in ('current.json', 'control.json', 'generations'))
                 self.locations.reserve(identity, placement, legacy=previous)
-            return self._begin_locked(identity,session_epoch=session_epoch,snapshot_id=snapshot_id,snapshot_fingerprint=snapshot_fingerprint,config_fingerprint=config_fingerprint,enabled=enabled,requested=requested,lease=lease,placement=placement)
+            return self._begin_locked(identity,session_epoch=session_epoch,snapshot_id=snapshot_id,snapshot_fingerprint=snapshot_fingerprint,config_fingerprint=config_fingerprint,enabled=enabled,requested=requested,lease=lease,placement=placement,
+                                      predecessor=predecessor,cancel_event=cancel_event)
         except BaseException:lease.close();raise
 
-    def _begin_locked(self,identity,*,session_epoch,snapshot_id,snapshot_fingerprint,config_fingerprint,enabled,requested,lease,placement):
+    def _begin_locked(self,identity,*,session_epoch,snapshot_id,snapshot_fingerprint,config_fingerprint,enabled,requested,lease,placement,predecessor,cancel_event):
         with self.lock(identity) as root:
             current=self.current(identity)
             control_path=root/'control.json'
             control=json.loads(control_path.read_bytes()) if control_path.exists() else {'sequence':0}
+            # Check and reserve under one lock. A no-op still owns a control job,
+            # even though its manifest belongs to an earlier job.
+            if predecessor is not None:
+                self._check_control(predecessor, control)
+                if predecessor.identity != identity or predecessor.data['hostSessionEpoch'] != session_epoch:
+                    raise NativeDataError('GENERATION_SESSION_CHANGED')
+            if cancel_event is not None and cancel_event.is_set():
+                raise NativeDataError('GENERATION_CANCELLED')
             sequence=control['sequence']+1;job_id=str(uuid4())
             job=GenerationJob({'schemaVersion':1,'jobId':job_id,'graphUuid':identity.graph_uuid,
                 'publicationUuid':identity.publication_uuid,'hostSessionEpoch':native_uuid(session_epoch),
                 'publicationSequence':sequence,'basePointerRevision':current.pointer['revision'] if current else 0,
                 'snapshotId':native_uuid(snapshot_id),'snapshotFingerprint':snapshot_fingerprint,
                 'configFingerprint':config_fingerprint,'enabledTargets':list(enabled),'requestedTargets':list(requested),
-                'state':'queued','diagnostics':[]}, placement)
+                'state':'queued','diagnostics':[]}, placement, cancel_event)
             atomic_json(control_path,{'sequence':sequence,'jobId':job_id,'cancelled':False})
             self._job_locks[job.id]=lease
             self.set_state(job,'queued')
@@ -283,7 +293,7 @@ class GenerationPublisher:
         """Reserve order before expensive preflight, then seal its accepted inputs."""
         with self.lock(job.identity) as root:
             self.check_job(job,root)
-            bound=GenerationJob({**plain(job.data),'snapshotId':native_uuid(snapshot_id),'snapshotFingerprint':snapshot_fingerprint,'configFingerprint':config_fingerprint,'enabledTargets':list(enabled),'requestedTargets':list(requested)}, job.placement)
+            bound=GenerationJob({**plain(job.data),'snapshotId':native_uuid(snapshot_id),'snapshotFingerprint':snapshot_fingerprint,'configFingerprint':config_fingerprint,'enabledTargets':list(enabled),'requestedTargets':list(requested)}, job.placement, job.cancel_event)
             self.set_state(bound,'queued');return bound
 
     def cancel(self,job):
@@ -293,13 +303,17 @@ class GenerationPublisher:
                 control['cancelled']=True;atomic_json(root/'control.json',control)
             self.set_state(job,'cancelled')
 
-    def check_job(self,job,root):
-        control=json.loads((root/'control.json').read_bytes())
+    def _check_control(self,job,control):
         if control['jobId']!=job.id or control['sequence']!=job.data['publicationSequence']:
             raise NativeDataError('GENERATION_SUPERSEDED')
         if control['cancelled']:raise NativeDataError('GENERATION_CANCELLED')
         if self.session_validator is None or not self.session_validator(job.data['hostSessionEpoch'],job.data['graphUuid']):
             raise NativeDataError('GENERATION_SESSION_CHANGED')
+        if job.cancel_event is not None and job.cancel_event.is_set():
+            raise NativeDataError('GENERATION_CANCELLED')
+
+    def check_job(self,job,root):
+        self._check_control(job, json.loads((root/'control.json').read_bytes()))
         # Job currency only depends on the validated pointer's revision. The
         # lifecycle verifies a reused closure and commit verifies the new one.
         current=self.current(job.identity,verify_files=False)

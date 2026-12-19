@@ -100,7 +100,11 @@ class AutoGenerator:
                 if message and not cancel.is_set():
                     self._report('progress',message)
             try:
-                results=self.ui_calls.generate_incremental(progress,app_state=state,cancel=cancel)
+                automatic = getattr(self.ui_calls, 'generate_automatic', None)
+                if automatic is None:
+                    results=self.ui_calls.generate_incremental(progress,app_state=state,cancel=cancel)
+                else:
+                    results=automatic(progress, state, cancel=cancel, completed=self.results.append)
                 if not cancel.is_set():
                     self.results.extend(results)
                     self.last_error=None
