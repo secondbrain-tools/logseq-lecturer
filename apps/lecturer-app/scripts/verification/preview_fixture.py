@@ -14,7 +14,8 @@ def main():
     def render(stage,target):
         prefix=target+'/';entry=prefix+('index.html' if target=='presentation' else 'main.pdf')
         if target=='presentation':
-            data=('<html><body><h1>'+version[0]+'</h1><script src="asset.js"></script></body></html>').encode();deps=[stage.write(entry,data),stage.write(prefix+'asset.js',('window.assetMarker='+json.dumps(version[0])+';').encode())]
+            data=('<html><head><link rel="stylesheet" href="style.css"></head><body><h1>'+version[0]+'</h1><script src="asset.js"></script></body></html>').encode();deps=[stage.write(entry,data),stage.write(prefix+'asset.js',('window.assetMarker='+json.dumps(version[0])+';').encode())]
+            deps.append(stage.write(prefix+'style.css', ('h1{--revision:'+version[0]+'}').encode()))
         else:deps=[stage.write(entry,b'%PDF-1.7\nfixture\n%%EOF')]
         return stage.built_target(target,entry,deps,[{'kind':'node','identity':IDENTITY.key,'sha256':sha(version[0].encode())}],sha(version[0].encode()))
     def publish(command):

@@ -55,6 +55,17 @@ def settings_file(option=None, environ=None):
     return default_file(), False
 
 
+def watcher_ms(config, key):
+    return config.get('watcher', {}).get(key, default_config['watcher'][key])
+
+
+def watcher_form_ms(key, text):
+    try:
+        return clamp_watcher(key, text)
+    except ValueError:
+        return default_config['watcher'][key]
+
+
 def clamp_watcher(key, value):
     """The Auto-generate interval the desktop dialog stores for ``value``."""
     return max(WATCHER_MINIMUMS[key], int(value))

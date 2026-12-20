@@ -6,7 +6,7 @@ The user revised the goal on 2026-12-20 to retain the improvements and report me
 
 ### Findings for closeout on 2026-12-20
 
-The app matches `fe46a76`. It generates the first Presentation for each Lecture in a desktop session, follows commits at numbered slide positions and can apply compatible text edits in place. Structural changes fall back to navigation. Stable-file reuse retains integrity checks and repair. The media cache recovers from empty entries. Combined Auto Generate makes the Presentation available before PDF completion.
+The app used for the consolidated timing comparison matched `fe46a76`. The verification fixes below postdate those measurements. It generates the first Presentation for each Lecture in a desktop session, follows commits at numbered slide positions and can apply compatible text edits in place. Structural changes fall back to navigation. Stable-file reuse retains integrity checks and repair. The media cache recovers from empty entries. Combined Auto Generate makes the Presentation available before PDF completion.
 
 | Warm operation | Median budget | Observed median | Evidence and limits |
 | --- | ---: | ---: | --- |
@@ -32,6 +32,18 @@ The three behavioral requirements preserve the existing first Preview rule, Dire
 On `4dc74f7` with these local changes, `npm run check`, `npm run contracts:check`, `npm run test:architecture` (103 tests), `./scripts/book.sh build` and both source and rendered `docs-check.py` checks passed. The protected baseline matched its pre-integration snapshot. The delivery review checked `UiCalls.generate_for_preview`, `NativePreviewService.notify_commit` and the separate registrations for Direct Output and Generation History.
 
 `UV_NO_SYNC=1 npm test` passed the 636 plugin and 72 demo tests. Pytest reported 1,377 passes, 145 passing subtests and two failures. Tk recorded 781 × 764 instead of the requested 1000 × 820. The bundled `pdftoppm` required unavailable GLIBC 2.38. The ten focused desktop tests passed on rerun. Both failed tests passed together with the system Poppler first on PATH. The final suite stage, `python3 -m unittest discover -s scripts/tests`, passed separately (103 tests). The full invocation did not pass in a single run.
+
+### OpenSpec verification review on 2026-12-20
+
+An independent `verify-change` review of `19cfb61` mapped all 29 tasks and three requirements. It identified six warnings, including two gaps across the 12 scenarios, and an obsolete claim about interaction budgets in the proposal. The proposal now reflects the measurement goal.
+
+- Live Preview accepts the first History revision after two Direct Output commits. The shell still rejects older results in the same mode. The production Chromium test exercises the switch with an open tab.
+- The History reader checks the resolved directory and manifest file version before reuse. Tests exercise corruption and removal after warming the cache. Eight concurrent HTTP reads share one cold manifest parse.
+- History resource registrations are bounded across all digests, including repeated stylesheet changes for one client and Publication. A pin restores its binding after eviction. History entrypoints now use `no-store`, including range requests without the revision query. Stylesheets retain private caching.
+- Watcher intervals now share the configured defaults. The Tk form test saves one invalid field alongside a valid override. The desktop Preview test exercises first generation, reopening and damaged output in both modes.
+- The offline browser test verifies the changed stylesheet URL and computed style while the pin retains the previous style. It also checks stale status without a reload before withdrawal.
+
+Four cache assertions failed before the fixes. After the fixes, the Lecturer app passed 16 tests in `test_preview.py` and the focused Tk form case combined, plus 77 tests across `test_watcher.py`, `test_performance.py`, `test_automatic_publication.py`, `test_ui_pipeline.py` and `test_cli_settings.py`. All seven `preview-status.spec.mjs` cases and the separate `tests/e2e/preview-browser.mjs` run passed in Chromium. `UV_NO_SYNC=1 npm run check`, `npm run test:architecture` (103 tests) and `npm run contracts:check` passed. This review used targeted regression runs. The earlier full suite and installed latency measurements were not repeated.
 
 ## Repeated native queries on 2026-12-20
 

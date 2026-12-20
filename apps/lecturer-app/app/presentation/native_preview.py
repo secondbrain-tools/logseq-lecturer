@@ -17,7 +17,7 @@ SHELL=r'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport"
 const context=CONTEXT,client=context.clientId||crypto.randomUUID(),frame=document.querySelector('iframe'),state=document.getElementById('state'),empty=document.getElementById('empty');
 const api='/api/publication/'+context.graphKey+'/'+context.publicationUuid+'?client='+client+(context.generationId?'&generation='+context.generationId:'');
 history.replaceState(null,'',location.pathname+location.hash);
-let signature=null,revision=null,stopped=false,reconciling=false,pending=false;
+let signature=null,revision=null,mode=null,stopped=false,reconciling=false,pending=false;
 // Problem messages (availability, freshness, connection) take precedence over the
 // slide-content-fitting notice for the displayed Slide.
 const FIT_NOTICE_BELOW=0.95;let problem=null,fitNotice=null;
@@ -189,9 +189,10 @@ async function showFrame(data){
   frame.src=data.url+presentationHash();
 }
 async function apply(data){
+  // Direct publication sequences and History revisions advance independently.
+  if(data.mode===mode&&typeof data.revision==='number'&&revision!==null&&data.revision<revision)return;
+  mode=data.mode;
   document.title=data.title||'Lecture preview';
-  // Reject an outdated status result: never move backwards below the shown revision.
-  if(typeof data.revision==='number'&&revision!==null&&data.revision<revision)return;
   revision=typeof data.revision==='number'?data.revision:revision;
   if(!data.available){source=null;frame.hidden=true;frame.src='about:blank';empty.hidden=false;signature=null;fitNotice=null;showStatus('Presentation unavailable');return;}
   await showFrame(data);
@@ -206,6 +207,7 @@ async function reconcile(){if(stopped)return;
   finally{reconciling=false;if(pending){pending=false;reconcile();}}
 }
 const initial=context.initial;
+mode=initial?.mode;
 if(initial&&initial.available){revision=initial.revision;document.title=initial.title||'Lecture preview';showFrame(initial);}
 else if(initial&&!initial.available){empty.hidden=false;showStatus('Presentation unavailable');revision=initial.revision;}
 else{showStatus('Loading…');}
@@ -307,11 +309,19 @@ class NativePreviewService:
         if generation_id is not None:generation_id=native_uuid(generation_id)
         pointer=self._authoritative_pointer(identity,generation_id)
         if pointer is None:return None
+        directory = self.publisher.generation_directory(identity, pointer['generationId'])
+        try:
+            info = (directory / 'manifest.json').lstat()
+            if not stat.S_ISREG(info.st_mode) or directory.stat().st_mode & 0o222:
+                raise NativeDataError('ARTIFACT_CURRENT_INTEGRITY_ERROR')
+        except OSError as error:
+            raise NativeDataError('ARTIFACT_CURRENT_INTEGRITY_ERROR') from error
+        version = file_version(info)
         cache_key=(identity.key,generation_id)
         with self.lock:
             entry=self.manifest_cache.get(cache_key)
-            if entry is not None and (entry['manifestSha256'],entry['revision'],entry['generationId'])==(
-                    pointer['manifestSha256'],pointer['revision'],pointer['generationId']):
+            if (entry is not None and entry['version'] == version
+                    and entry['view'].directory == directory and entry['view'].pointer == pointer):
                 self.manifest_cache[cache_key]=self.manifest_cache.pop(cache_key)
                 return entry['view']
             waiter=self._parse_waiters.get((cache_key,pointer['manifestSha256']))
@@ -322,9 +332,14 @@ class NativePreviewService:
         try:
             view=self.publisher.generation(identity,generation_id,verify_files=False) if generation_id is not None else self.publisher.current(identity,verify_files=False)
             if view is None:return None
+            # Never associate a raced read with the earlier pointer or file version.
+            if (view.pointer != pointer or view.directory != directory
+                    or info.st_ino <= 0 or info.st_ctime_ns <= 0):
+                return view
+            if file_version((directory / 'manifest.json').lstat()) != version:
+                raise NativeDataError('ARTIFACT_CURRENT_INTEGRITY_ERROR')
             with self.lock:
-                self.manifest_cache[cache_key]={'view':view,'manifestSha256':pointer['manifestSha256'],
-                                                'revision':pointer['revision'],'generationId':pointer['generationId']}
+                self.manifest_cache[cache_key] = {'view': view, 'version': version}
                 self.manifest_cache[cache_key]=self.manifest_cache.pop(cache_key)  # most recently used
                 while len(self.manifest_cache)>self.manifest_capacity:
                     self.manifest_cache.pop(next(iter(self.manifest_cache)))
@@ -346,9 +361,9 @@ class NativePreviewService:
 
     def _register_resource_set(self,client,identity,generation_id,set_digest):
         with self.lock:
-            registrations=self.resource_sets.setdefault((client,compact_uuid(identity.publication_uuid)),{})
-            registrations[set_digest]=(identity,generation_id)
-            # bounded: oldest registration set is evicted wholesale
+            key = (client, compact_uuid(identity.publication_uuid), set_digest)
+            self.resource_sets.pop(key, None)
+            self.resource_sets[key] = (identity, generation_id)
             while len(self.resource_sets)>self.resource_capacity:
                 self.resource_sets.pop(next(iter(self.resource_sets)))
 
@@ -403,9 +418,10 @@ class NativePreviewService:
         if current is None:raise FileNotFoundError()
         record=current.manifest['targets']['presentation'];available=record['status'] in ('fresh','stale')
         data={'title':current.manifest['displayTitle'],'available':available,'revision':current.pointer['revision'],'generationId':current.manifest['generationId']}
+        direct = isinstance(current, DirectOutput)
+        data['mode'] = 'direct' if direct else 'history'
         if not available:return data
         key=(client,client_id,identity.key,current.manifest['generationId'])
-        direct = isinstance(current, DirectOutput)
         if not direct:
             self._keep_view_lease(key, client, client_id, identity, current, generation_id)
         dependency=next(v for v in record['dependencies'] if v['path']==record['entrypoint'])
@@ -622,7 +638,7 @@ class NativePreviewService:
             if match and method=='GET':
                 publication_compact,set_digest,name=match.groups()
                 client,_=self._client(handler)  # retained registrations are per browser session
-                with self.lock:registration=self.resource_sets.get((client,publication_compact),{}).get(set_digest)
+                with self.lock:registration=self.resource_sets.get((client, publication_compact, set_digest))
                 if registration is None:raise FileNotFoundError()
                 identity,registered_generation=registration
                 requested_generation=query.get('g',[None])[0]
@@ -643,7 +659,7 @@ class NativePreviewService:
                 relative(name);declared={d['path']:d for d in record.get('dependencies',())};dependency=declared.get(name)
                 if dependency is None:raise FileNotFoundError()
                 try:
-                    return self._send_resource(handler,generation,name,dependency,cacheable=True)
+                    return self._send_resource(handler, generation, name, dependency, cacheable=name != record['entrypoint'])
                 except NativeDataError:
                     self._invalidate(identity,generation.manifest['generationId']);raise
             match=re.fullmatch(r'/g/([a-f0-9]{64})/([a-f0-9-]{36})/([a-f0-9-]{36})/(.+)',path)

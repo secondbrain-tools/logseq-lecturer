@@ -26,7 +26,7 @@ No new capability is required.
 
 ### Modified capabilities
 
-- `suite-foundation` adds fast unchanged and text-only publishing, automatic update scheduling, live preview behavior and interaction budgets.
+- `suite-foundation` adds fast unchanged and text-only publishing, automatic update scheduling and live preview behavior.
 
 The existing `interactive-app-components` entry points qualify reuse against their exact-byte capture and complete closure requirements.
 

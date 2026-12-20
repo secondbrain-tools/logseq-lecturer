@@ -286,10 +286,14 @@ def test_normal_ui_export_skips_unchanged_outputs_and_rebuilds_edits(native_case
     assert progress[-1]=='Lecture committed'
 
 
-def test_first_preview_generates_html_and_reopening_reuses_it(native_case):
+@pytest.mark.parametrize('history', [False, True], ids=['direct', 'history'])
+def test_first_preview_generates_html_and_reopening_reuses_it(native_case, history):
+    from app.artifacts.publisher import CommittedGeneration
+
     case = native_case
     config = YamlConfig(case.directory / 'config.yaml')
     config.config['templates'].update({'root-directories': [str(PUBLIC_CATALOG)], 'only-custom-directories': True})
+    config.config.setdefault('export', {})['keep-generations'] = history
     state = AppState(
         selected_presentations=[case.identity.key],
         export_directory=str(case.directory / 'output'),
@@ -321,7 +325,14 @@ def test_first_preview_generates_html_and_reopening_reuses_it(native_case):
                 str(call.args[0]).startswith('Preview failed') for call in app.show_status.call_args_list
             ), app.log_text.insert.call_args_list
             current = ui.artifact_store.publisher.published(case.identity)
+            assert isinstance(current, CommittedGeneration) is history
+            if history:
+                current.directory.chmod(0o755)
+                (current.directory / 'presentation').chmod(0o755)
             (current.directory / current.manifest['targets']['presentation']['entrypoint']).unlink()
+            if history:
+                (current.directory / 'presentation').chmod(0o555)
+                current.directory.chmod(0o555)
             PresentationApp.preview_selected_presentation_window(app, state)
             show_error.assert_not_called()
             assert app.show_status.call_args.args[0] == \

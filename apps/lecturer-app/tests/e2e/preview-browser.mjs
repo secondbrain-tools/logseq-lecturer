@@ -21,8 +21,22 @@ try{
  await rpc({op:'publish',mode:'cancelled',version:'cancelled'});await page.waitForTimeout(1000);await pair('A');assert.equal(loads,1);checks.cancelledKeepsA=true;
  const b=await rpc({op:'publish',version:'B'});await pair('B');assert.equal(loads,2);checks.committedB=true;
  const pinned=await rpc({op:'pin',generationId:b.generationId});const pin=await context.newPage();await pin.goto(pinned.url);await pin.frameLocator('iframe').locator('h1').filter({hasText:'B'}).waitFor();assert.equal(await pin.locator('#state').isVisible(),false);checks.pinnedDistinct=true;
- await rpc({op:'publish',mode:'carry',version:'B'});await page.waitForTimeout(1500);await pair('B');assert.equal(loads,2);checks.carriedNoReload=true;
+ const style=tab=>tab.frameLocator('iframe').locator('h1').evaluate(node=>({
+  revision:getComputedStyle(node).getPropertyValue('--revision'),
+  url:node.ownerDocument.querySelector('link[rel=stylesheet]').href,
+ }));
+ const previous=await style(pin);
+ assert.equal(previous.revision,'B');
+ assert.deepEqual(await style(page),previous);
+ await rpc({op:'publish',mode:'carry',version:'stale'});
+ await page.getByText('Presentation is out of date',{exact:true}).waitFor();
+ await pair('B');assert.equal(loads,2);checks.carriedNoReload=true;
  await context.setOffline(true);await rpc({op:'publish',version:'C'});await page.waitForTimeout(600);await context.setOffline(false);await pair('C');checks.reconnectReconciles=true;
+ const updated=await style(page);
+ assert.equal(updated.revision,'C');
+ assert.notEqual(updated.url,previous.url);
+ assert.deepEqual(await style(pin),previous);
+ checks.stylesheetReconciled=true;
  await rpc({op:'publish',mode:'withdraw'});await page.locator('#empty:not([hidden])').waitFor();assert.equal(await page.locator('iframe').getAttribute('src'),'about:blank');assert.equal(await pin.frameLocator('iframe').locator('h1').innerText(),'B');checks.withdrawalAndPinned=true;
  await rpc({op:'publish',version:'D'});await pair('D');checks.reenable=true;
  const after=await rpc({op:'snapshot'});assert.deepEqual(after.generations[ready.generationId],a.generations[ready.generationId]);checks.generationAUnchanged=true;assert(after.leases>=3);checks.previewLeases=true;

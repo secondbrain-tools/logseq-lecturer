@@ -131,7 +131,10 @@ try:
     if sys.stdin.readline().strip() == 'edit':
         publish(direct, True)
         print(json.dumps({'committed': True}), flush=True)
-    sys.stdin.readline()
+    if sys.stdin.readline().strip() == 'history':
+        result = publish(False, False)
+        print(json.dumps({'revision': result.pointer['revision']}), flush=True)
+        sys.stdin.readline()
 finally:
     preview.close()
     writable_tree_remove(root)
@@ -175,6 +178,13 @@ finally:
     expect(await (await page.request.get(newImage)).text()).toBe('edited image');
     expect((await page.request.get(oldImage)).status()).toBe(mode==='direct' ? 404 : 200);
     console.log(`Live Preview ${mode} commit to visible slide and verified resource: ${Math.round(performance.now()-started)} ms`);
+    if(mode==='direct'){
+     // The first History revision follows two higher-sequence Direct publications.
+     child.stdin.write('history\n');
+     expect(JSON.parse((await lines.next()).value).revision).toBe(1);
+     await expect(selected).toHaveAttribute('id','first');
+     expect(page.frames().find(frame=>frame!==page.mainFrame()).url()).toContain('/r/');
+    }
    }finally{
     await page?.close();
     child.stdin.end('\n');

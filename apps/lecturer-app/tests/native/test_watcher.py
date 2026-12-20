@@ -113,10 +113,15 @@ def test_group_membership_add_remove_reorders_tracked_native_identities(tmp_path
         keys[:]=[b];assert a in monitor.check_for_changes() and a not in monitor.tracked_pages
 
 
-def test_watcher_defaults_match_the_prompt_budgets():
-    from app.config import default_config as DEFAULT_CONFIG
-    assert DEFAULT_CONFIG['watcher']['poll-interval-ms']==200
-    assert DEFAULT_CONFIG['watcher']['debounce-delay-ms']==100
+def test_watcher_defaults_and_form_fallbacks_preserve_explicit_intervals():
+    from app.application.settings import watcher_form_ms, watcher_ms
+
+    for key, default, minimum in [('poll-interval-ms', 200, 100), ('debounce-delay-ms', 100, 50)]:
+        assert watcher_ms({}, key) == watcher_ms({'watcher': {}}, key) == default
+        assert watcher_ms({'watcher': {key: 750}}, key) == 750
+        assert watcher_form_ms(key, 'invalid') == watcher_form_ms(key, '') == default
+        assert watcher_form_ms(key, '750') == 750
+        assert watcher_form_ms(key, '1') == minimum
 
 
 def test_runs_report_progress_and_outcome_without_tk():

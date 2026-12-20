@@ -119,29 +119,29 @@ def test_resource_route_integrity_cache_headers_ranges_and_changed_urls(preview)
     base=service.url+context['initial']['url'][:context['initial']['url'].rfind('/')+1]
     entry=service.url+context['initial']['url']
     with http.open(entry) as response:
-        assert response.headers['Cache-Control']=='private, max-age=86400'
+        assert response.headers['Cache-Control']=='no-store'
         assert response.headers['ETag']
         original=response.read()
     name=context['initial']['url'].split('/')[-1].split('?')[0]
     with http.open(Request(base+name,headers={'Range':'bytes=0-5'})) as response:
         assert response.status==206 and response.read()==original[:6]
+        assert response.headers['Cache-Control']=='no-store'
     # Undeclared paths are rejected; only declared resource paths resolve.
     with pytest.raises(HTTPError) as missing:http.open(base+'manifest.json')
     assert missing.value.code==404
     # Concurrent asset requests coalesce manifest validation: one parse, cached reuse.
-    import threading
+    from concurrent.futures import ThreadPoolExecutor
     from unittest.mock import patch
-    parses=[]
-    import os
-    original_current=p.current
-    def counting_current(*args,**kwargs):
-        parses.append(1)
-        return original_current(*args,**kwargs)
-    with patch.object(p,'current',side_effect=counting_current):
-        threads=[Thread(target=lambda: http.open(entry).read()) for _ in range(8)]
-        for thread in threads:thread.start()
-        for thread in threads:thread.join()
-    assert sum(parses)<=2
+
+    def request_entry(_):
+        with http.open(entry) as response:
+            return response.read()
+
+    service._invalidate(IDENTITY, old.manifest['generationId'])
+    with patch.object(p, 'generation', wraps=p.generation) as parse:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            assert list(pool.map(request_entry, range(8))) == [original] * 8
+        parse.assert_called_once()
     # A text-only edit that changes the entrypoint keeps the resource set URL stable.
     with p.stage(begin(p)) as stage:new=stage.commit(fill(stage,html=b'<html>Edited</html>'))
     with http.open(service.url+'/api/publication/'+new.manifest['graphKey']+'/'+IDENTITY.publication_uuid+'?client='+str(uuid4())) as response:
@@ -160,6 +160,60 @@ def test_resource_route_integrity_cache_headers_ranges_and_changed_urls(preview)
     with http.open(pinned) as response:
         pinned_context=json.loads(re.search(rb'const context=(\{.*?\}),client=',response.read(),re.S).group(1))
     assert pinned_context['initial']['url']==context['initial']['url']
+
+
+def test_history_resource_limit_and_pin_recovery_after_missed_updates(preview):
+    publisher, service, _ = preview
+    service.resource_capacity = 2
+    http = opener()
+
+    def stylesheet(shell):
+        with http.open(shell) as response:
+            context = json.loads(re.search(rb'const context=(\{.*?\}),client=', response.read(), re.S).group(1))
+        return service.url + context['initial']['url'].rsplit('/', 1)[0] + '/style.css'
+
+    first = _commit_with_css(publisher, b'body{color:red}')
+    pinned = service.open_pinned(IDENTITY, first.manifest['generationId'])
+    old_url = stylesheet(pinned)
+    for color in (b'blue', b'green'):
+        css = b'body{color:' + color + b'}'
+        _commit_with_css(publisher, css)
+        current_url = stylesheet(service.open_publication(IDENTITY))
+        assert current_url != old_url
+        with http.open(current_url) as response:
+            assert response.headers['Cache-Control'] == 'private, max-age=86400'
+            assert response.read() == css
+
+    with pytest.raises(HTTPError) as evicted:
+        http.open(old_url)
+    assert evicted.value.code == 404
+    assert stylesheet(pinned) == old_url
+    with http.open(old_url) as response:
+        assert response.read() == b'body{color:red}'
+
+
+@pytest.mark.parametrize('damage', ['corrupt', 'remove'])
+def test_cached_history_rechecks_manifest_before_serving(preview, damage):
+    publisher, service, first = preview
+    http = opener()
+    with http.open(service.open_pinned(IDENTITY, first.manifest['generationId'])) as response:
+        context = json.loads(re.search(rb'const context=(\{.*?\}),client=', response.read(), re.S).group(1))
+    entry = service.url + context['initial']['url']
+    with http.open(entry) as response:
+        assert response.read() == b'<html>Complete HTML</html>'
+    commit(publisher)
+    manifest = first.directory / 'manifest.json'
+    if damage == 'corrupt':
+        manifest.chmod(0o600)
+        manifest.write_bytes(b'!' + manifest.read_bytes()[1:])
+        manifest.chmod(0o444)
+    else:
+        first.directory.chmod(0o755)
+        manifest.unlink()
+        first.directory.chmod(0o555)
+    with pytest.raises(HTTPError) as invalid:
+        http.open(entry)
+    assert invalid.value.code in (404, 409)
 
 
 def test_resource_route_rejects_missing_or_mutated_files(preview):
