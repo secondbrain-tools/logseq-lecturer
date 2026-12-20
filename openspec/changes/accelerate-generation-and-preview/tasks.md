@@ -35,6 +35,8 @@
 - [x] 6.1 Measure small text edits, reuse rendered source and unchanged resources during staging, and verify exact delivery identity, repair and independent installed copies.
 - [x] 6.2 Measure persistent plain text updates in Chromium. Verify Reveal identity, runtime session rebinding and fallback to navigation. Keep installed qualification under 4.2.
 - [x] 6.3 Capture the original deck without a duplicate HTML request. Exercise edits within existing emphasis, structural fallback and both publication modes.
+- [x] 6.4 Measure 20 combined edits per watcher configuration with an installed wheel, isolated Logseq, Chromium and Typst. Report phase costs, native readback and ordering limits. Keep the remaining interaction budgets under 4.2.
+- [x] 6.5 Consolidate repeated graph identity checks. Compare installed wheels at fixed watcher intervals and verify graph changes, cancellation, consistency and supersession.
 
 ## Integration handoff
 

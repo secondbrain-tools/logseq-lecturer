@@ -132,3 +132,29 @@ def test_pdf_update_preserves_installed_resource_versions_and_handles_cache_loss
     assert not asset.is_symlink()
     assert not (first.build.directory / missing['path']).is_symlink()
     assert processor.publisher.published(case.identity).pointer == result.generation.pointer
+
+
+@pytest.mark.parametrize('boundary', ['lifecycle', 'install'])
+def test_graph_change_blocks_automatic_publication(lecture, boundary):
+    from app.logseq.gateway import GatewayError
+
+    case, processor = lecture
+    initial = processor.export(case.identity)
+    case.host.by_uuid[case.roles['text']]['title'] += ' Switched.'
+    commits = []
+    processor.publisher.on_commit = commits.append
+
+    def switch_graph():
+        case.host.graph = '10000000-7994-40a3-92c4-5429f1103a6a'
+
+    def progress(message):
+        if boundary == 'lifecycle' and message == 'Publish direct output — started':
+            switch_graph()
+
+    if boundary == 'install':
+        processor.publisher.fault_hook = lambda stage: switch_graph() if stage == 'before-pointer' else None
+
+    with pytest.raises(GatewayError, match='NATIVE_GRAPH_CHANGED'):
+        processor.export(case.identity, changed_only=True, on_presentation=commits.append, progress=progress)
+    assert not commits
+    assert processor.publisher.published(case.identity).pointer == initial.generation.pointer

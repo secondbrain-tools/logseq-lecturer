@@ -476,7 +476,9 @@ class NativeProcessor:
             target: lambda stage, name: self._render(builds[name], stage, name, clock, job, cancel)
             for target in job.data['requestedTargets'] if target in builds
         }
-        self._check(job, cancel)
+        # OutputLifecycle checks the session and job under lock before reuse or rendering.
+        if cancel.is_set():
+            raise NativeDataError('GENERATION_CANCELLED')
         with timed_step('Publish direct output' if self.direct else 'Publish generation'):
             adapter = DirectPublisher(self.publisher, lambda: self._check(job, cancel)) if self.direct else None
             return OutputLifecycle(self.publisher, publication=adapter).publish(

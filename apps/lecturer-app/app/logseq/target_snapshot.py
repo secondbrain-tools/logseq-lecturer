@@ -96,11 +96,13 @@ class TargetSnapshotBuilder:
         self.verify_consistency=verify_consistency;self.fallback_preset=fallback_preset;self.repository=repository;self.compositions=composition_resolver;self.reader=asset_reader or NativeAssetReader();self.materializer=materializer or TemplateMaterializer();self.timeout=timeout;self.max_attempts=max_attempts
     def prepare(self,identity,target,*,request=None,cancel=None,workspace=None,implementation=None):
         deadline=monotonic()+self.timeout;session=self.repository.gateway.session
-        def budget():
+        def budget(*, validate_host=True):
             if monotonic()>=deadline:raise NativeDataError('SNAPSHOT_TIMEOUT',identity.publication_uuid)
-            self.repository.gateway.assert_current(session,cancel=cancel)
+            self.repository.gateway.assert_current(session,cancel=cancel,validate_host=validate_host)
         def acquire():
-            budget();remaining=deadline-monotonic()
+            # capture_once opens a read pass that checks the host on entry and exit.
+            budget(validate_host=False)
+            remaining=deadline-monotonic()
             return SnapshotAcquirer(self.repository,target=target,timeout=max(.01,remaining)).capture_once(identity,session=session,cancel=cancel)
         for attempt in range(self.max_attempts):
             if self.verify_consistency:report_progress(f'{target}: consistency attempt {attempt+1}/{self.max_attempts}')
@@ -121,7 +123,9 @@ class TargetSnapshotBuilder:
             selection=required_assets(plan,metadata,logos)
             if plan.generated.get('citation_order') and not (plan.roots and plan.roots[0].settings.get('sources.enabled')):raise NativeDataError('SOURCES_DISABLED',identity.publication_uuid,target=target)
             with timed_step(target+': capture template resources'):
-                captured=self.materializer.capture(composition);budget()
+                captured=self.materializer.capture(composition)
+                # With no asset requests the next host boundary is target acceptance.
+                budget(validate_host=bool(selection.requests))
             try:
                 with timed_step(f'{target}: read assets ({len(selection.requests)})'):
                     assets=self.reader.capture(metadata.session,selection.requests)
@@ -132,7 +136,7 @@ class TargetSnapshotBuilder:
                 with timed_step(target+': reread document for consistency'):
                     after=acquire()
                 if after.fingerprint!=metadata.fingerprint:continue
-                budget()
+                budget(validate_host=bool(selection.requests))
                 with timed_step(target+': verify asset consistency'):
                     confirmed=self.reader.capture(metadata.session,selection.requests)
                 if [(v.identity,v.sha256) for v in assets]!=[(v.identity,v.sha256) for v in confirmed]:continue

@@ -77,6 +77,30 @@ Method durations overlap because callers await the same inventory promise;
 they must not be added together. Scripted scroll-phase durations include the
 deliberate pauses between scroll steps; use per-block readiness lag for UI speed.
 
+## Installed Auto Generate timings
+
+Run from the plugin root after building the plugin and preparing the pinned host as above. Install the app dependencies in the Lecturer virtual environment and install the matching wheel into a separate temporary directory. Chromium must be available to Playwright. Use a dedicated test profile. The run adds a page to the disposable graph and retains the profile for subsequent runs.
+
+```sh
+site_dir=$(mktemp -d)
+(cd ../lecturer-app && uv build --wheel --out-dir "$site_dir/wheels")
+uv pip install --no-deps --target "$site_dir/site" "$site_dir"/wheels/*.whl
+export LECTURER_CONTEXT_INSTALLED="$site_dir/site"
+export LECTURER_CONTEXT_PYTHON="$(cd ../lecturer-app && pwd)/.venv/bin/python"
+export LOGSEQ_E2E_PROFILE=warm-preview
+node tests/e2e/measure-preview.mjs
+```
+
+The driver edits one text block on the first authored slide of a two-slide Publication. It uses the repository's public template catalog, a temporary output directory and the installed desktop watcher with Slides and PDF enabled. It starts the HTTP API inside the private Logseq profile. The script checks the graph and reads the block back through the SDK. It waits for the visible slide and changed PDF before sending the next edit. No personal graph or desktop settings are needed.
+
+Each batch opens a fresh output directory and Preview tab, generates both outputs and primes one edit. Four batches of ten measured edits run with poll/debounce pairs of 200/100, 500/250, 500/250 and 200/100 ms. This order puts each setting in both halves of the run. Use `--smoke` for one measured edit at the default intervals.
+
+The driver writes `output/playwright/native/preview-workload-samples.json` after each measured edit. Smoke runs use `preview-smoke-samples.json`. Check for all 40 rows before interpreting the full workload. Times are milliseconds. The SDK write starts the clock. Subtract `ack` from `visible` for acknowledgement to visible text after two animation frames. The stages `detect`, `scheduling`, `startToSlides`, `slidesToPdf` and `finalRefresh` sum to `total`. The browser interval `slidesToPaint` overlaps PDF work. The named preparation and build times are nested in those stages. The `requests` count and `http` duration cover the export worker's actual transport calls across both publications, excluding background polling. The subset for DB graph checks and local graph UUID queries appears in `identityRequests` and `identityMs`. The measurements contain no API arguments or credentials.
+
+### Compare installed builds at fixed watcher intervals
+
+To compare builds, install the earlier wheel in a separate directory and set `LECTURER_BASELINE_INSTALLED` to that directory. Keep `LECTURER_CONTEXT_INSTALLED` pointing to the candidate. Run `node tests/e2e/measure-preview.mjs` as above. Both builds use the same public catalog, private graph, Python dependencies, 200 ms poll and 100 ms debounce. The driver runs baseline, candidate, candidate and baseline in batches of ten. It records `variant` on each row in `output/playwright/native/preview-comparison-samples.json`. Keep the two wheel digests with the comparison, especially when they share a version. Clear `LECTURER_BASELINE_INSTALLED` before comparing watcher settings again.
+
 ## User guide procedures
 
 `readme-procedures.spec.mjs` follows the user guide procedures "Edit publication settings" and "Size images and other media" through the controls they name and reads each result back from the native DB. It installs the linked Layout, View, Tone and Bullets fields, which change the Layout control other specs edit, so it runs only in its own profile:

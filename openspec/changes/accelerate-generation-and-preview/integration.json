@@ -17,7 +17,7 @@
     },
     {
       "path": "design.md",
-      "sha256": "6f147f015545b6ff788cf4a83af1cd0bddeba90e24ea31cd9dcff8d760243af7"
+      "sha256": "0dace6c3717c0a1d610a13631ef9022e2e7b2c05be0df31e970a9950ec73b330"
     },
     {
       "path": "domain-model-changes.md",
@@ -64,6 +64,14 @@
       "sha256": "df620dbae561afcf5c17794d7e0d8ab6b833d38e34a52b935f84ad4175d944c0"
     },
     {
+      "path": "evidence/installed-auto-preview-2026-12-19.json",
+      "sha256": "6c8e5cb09b622f48d0d0566ddebea55005b5cbbca405f653f776d07fd31d0acf"
+    },
+    {
+      "path": "evidence/installed-graph-checks-2026-12-19.json",
+      "sha256": "1c7fa65530b8f73f860997a6805d3b38ce1312febbd0612cf8c8efdbaf7fe6ea"
+    },
+    {
       "path": "evidence/protected-snapshot-9487cbf.txt",
       "sha256": "18ef1ecc77de192920295b4f0e0c664286bce016f5bfa01387ed947dabeb318e"
     },
@@ -81,15 +89,15 @@
     },
     {
       "path": "specs/suite-foundation/spec.md",
-      "sha256": "f871494df118477aa3c925d4fdda5fbafe71d288275e87db79890b6aeafea031"
+      "sha256": "4e07991983fee34080df02ebb6cda5723d6fd3808cd44be6ca836ce07677b085"
     },
     {
       "path": "tasks.md",
-      "sha256": "0d45872dee752dac1e08f67969350ccb3d66f57893da5a8567025e28f3a499bb"
+      "sha256": "50589becc22feb7bc3058e3a5223997d07373c165765dfff39eb0525dfae46bc"
     },
     {
       "path": "verification.md",
-      "sha256": "5b00366534bd3f0bab90ac603efba0da3ae6f2a96858e94529cf387d1c467a0c"
+      "sha256": "9798e411f35802635df839a2002577b6df306c50c8064cb39c0da4f73bd33082"
     }
   ],
   "requirements": {

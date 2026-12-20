@@ -94,3 +94,19 @@ The current app root is `apps/lecturer-app`. Publishing retains full capture, fr
 For Follow preview, compare successive committed documents with identical resource addresses. Allow only text edits in ordinary block bodies on a compatible deck. Preserve the running Reveal instance and rebind the runtime session. On uncertainty or a structural change, navigate as before. Check the real delivery path with the small fixture and Chromium. Compare driver export, commit to visible text and total latency independently. The driver excludes watcher detection. No new domain meaning, user controls or acceptance budgets are proposed.
 
 For compatible live decks, the native Reveal bootstrap signals the containing Preview frame before changing the authored tree. The shell can retain an inert copy without fetching the same HTML twice. Check the completed document for additional scripts and content. Restrict changes to text in ordinary block bodies and unchanged inline emphasis. The full document comparison still guards slide structure, resources and delivery. A runtime without the signal uses normal navigation.
+
+## Installed host measurement for task 4.2
+
+The isolated host workload measures the two-target desktop path introduced by [ordered Auto Generate](../refresh-auto-preview-before-pdf/design.md). It exercises V4 and reports the warm combined case separately under V5. It does not replace the required HTML-only or heavy fixture cases. The native plugin harness owns the isolated graph, SDK writes and readback. The installed Lecturer driver owns the watcher, Direct Output, Typst and the live Preview service. The browser samples visible slide text after the SDK edit. No production interface or default changes.
+
+| Audience and need | Target and basis | Checks |
+| --- | --- | --- |
+| Maintainers repeating the installed timings | Document `measure-preview.mjs`, `installed-export.py --watch` and `installed-preview.py` in `apps/lecturer-plugin/tests/e2e/README.md`. Use the host isolation and installed wheel setup in that guide. | Check profile isolation before edits, the installed namespace roots, successful native readback, both publications, changed PDF bytes, the current slide marker, sample counts and phase arithmetic. Review the guide in context and check its local paths. |
+
+## Host identity checks during combined exports
+
+The Publishing capture boundary stays with `NativeRepository.read_pass` and `NativeGateway.read_batch`. Each metadata capture checks the host on entry and successful exit. `TargetSnapshotBuilder.prepare` checks the local deadline, cancellation and session epoch before starting that pass. Preparation still verifies the host before reading requested assets and before returning an accepted target. An empty asset list requires only the local checks at that intermediate step. Consistency rereads use the same boundaries. No graph identity result survives a read pass.
+
+`NativeProcessor._publish_prepared` checks cancellation before entering the publication workflow. `OutputLifecycle.publish` verifies job control, session and base revision under the publication lock before retaining or rendering output. The renderer, Direct Output and Generation History keep their own checks at rendering and commit. The Document continuation still checks its predecessor. A graph change at a required check aborts the operation.
+
+Use the installed comparison in the [native harness guide](../../../apps/lecturer-plugin/tests/e2e/README.md#compare-installed-builds-at-fixed-watcher-intervals) to measure worker requests, graph identity checks and time to visible edits with fixed watcher settings. Exercise assets, consistency, session loss, cancellation and supersession with the native tests. The change reuses existing boundaries, with no new contract or architecture decision.

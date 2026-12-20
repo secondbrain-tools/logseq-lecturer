@@ -4,9 +4,76 @@
 
 The preview and export improvements are implemented, including numbered preview addresses, first-preview Presentation generation and recovery of empty media derivative cache entries. The mandatory interaction budgets and installed-host qualification in task 4.2 remain open. Requirement integration and companion publication remain pending.
 
-The [follow-up verification](../archive/2026-12-04-optimize-preview-start-and-output-validation/verification.md) records installed direct and history exports, an installed History watcher scenario with explicit intervals, and diagnostic timings through the Desktop Preview handler with a substituted browser launcher. The matched fixture timings remain above the warm 250 ms budget. Task 4.2 still owns the installed default-workflow timing and the default-interval source-edit acknowledgement to usable Slide measurement.
+The [follow-up verification](../archive/2026-12-04-optimize-preview-start-and-output-validation/verification.md) records installed direct and history exports, an installed History watcher scenario with explicit intervals, and diagnostic timings through the Desktop Preview handler with a substituted browser launcher. The matched fixture timings remain above the warm 250 ms budget. Task 4.2 still owns installed Tk opening and the default-interval HTML-only edit qualification.
 
-The December 19 measurements support incremental Direct Output staging and persistent text updates for compatible decks. They do not establish the one-second end-to-end budget. Generation History still spends most of the time exporting, and its slow browser samples warrant further investigation.
+The installed build comparison reduced graph identity requests from 54 to 42 per edit at the median. Both build comparisons and watcher experiments used independent batches with variable timings. The measurements support keeping the current watcher defaults. They do not establish the one-second end-to-end budget. Generation History still spends most of the time exporting, and its slow browser samples warrant further investigation.
+
+## Graph checks in installed combined exports on 2026-12-19
+
+This comparison holds polling at 200 ms and debounce at 100 ms. The two installed wheels use the same Logseq instance, Chromium, template catalog and synthetic two-slide Publication. The earlier wheel is `5fc9b0e`. The candidate adds the graph-check changes in `target_snapshot.py` and `native_processor.py`. Both installed source pairs matched the corresponding files before launch. The [comparison data](evidence/installed-graph-checks-2026-12-19.json) include both wheel digests and 40 samples. To reproduce, follow [Compare installed builds](../../../apps/lecturer-plugin/tests/e2e/README.md#compare-installed-builds-at-fixed-watcher-intervals). Both wheels used `uv build --offline --wheel` and separate `uv pip install --offline --no-deps --target` directories.
+
+Each build completed 20 measured edits after priming, with no native readback, publication, PDF or browser failures. Each ten-edit batch began with a fresh worker and browser context. The baseline, candidate, candidate and baseline batches had respective visible medians of 4773, 4204.5, 4060 and 5260.5 ms. One baseline edit (batch index 3, edit 6) took 2631 ms from slide commit to observed paint and appeared 174 ms after worker completion. All candidate edits appeared before PDF commit. All observations are included. Durations are milliseconds. P90 uses nearest rank.
+
+| Measure | Baseline median | Baseline p90 | Candidate median | Candidate p90 |
+| --- | ---: | ---: | ---: | ---: |
+| Graph identity requests | 54.0 | 56.0 | 42.0 | 45.0 |
+| Graph identity transport | 1593.8 | 1971.5 | 1156.8 | 1237.8 |
+| All export worker requests | 64.0 | 66.0 | 52.0 | 55.0 |
+| All export worker transport | 2126.5 | 2648.4 | 1694.9 | 1782.4 |
+| Watcher detection | 724.0 | 947.0 | 757.5 | 919.0 |
+| Settings and both target preparations | 1664.8 | 2214.0 | 1304.4 | 1621.8 |
+| Worker start to slide commit | 3546.0 | 5291.0 | 3006.0 | 3181.0 |
+| Slide commit to visible text | 299.0 | 428.0 | 278.5 | 356.0 |
+| SDK write to visible text | 4960.0 | 6754.0 | 4136.5 | 4264.0 |
+| SDK acknowledgement to visible text | 4767.0 | 6659.0 | 4005.0 | 4081.0 |
+| SDK write to worker completion | 7393.5 | 11256.0 | 6540.5 | 7224.0 |
+
+The median identity request count fell by 12 per edit. Across the two targets, the candidate removed redundant checks before entering metadata read passes, at empty asset lists and before entering the publication workflow. Each full graph check normally requires two requests. Concurrent requests may share an in-flight call. The candidate range of 41–45 identity requests per edit was below the baseline range of 50–58. The worker's remaining ten requests per edit served other purposes. No graph identity cache or timing window was added.
+
+The median visible time decreased by 16.6% and the median two-target completion time decreased by 11.5%. The candidate met the exploratory seven-second completion target at the median. Its visible median exceeded three seconds. Machine timing varied even for unrelated work such as Typst compilation. The request reduction is directly observable, while the exact latency saving may vary. These combined measurements do not establish the HTML-only budget in task 4.2.
+
+The native selection passed 139 tests and 14 subtests with `.venv/bin/python -m pytest -q` under `apps/lecturer-app` for `tests/native/test_{performance,automatic_publication,assets,gateway,snapshot,target_snapshot,generation_publisher,output_lifecycle,watcher,ui_pipeline,repository}.py` using an isolated temporary directory. These tests cover request counts with and without assets and consistency rereads, graph changes before asset access, target acceptance, lifecycle entry and installation, cancellation and supersession. Graph changes were injected in native tests. The installed benchmark stayed in its isolated graph. The comparison driver passed `node --check`. Project checks, frozen contracts and 103 architecture orchestration tests passed. The protected snapshot matched. No full product suite or book rebuild was performed for this focused change.
+
+## Isolated Logseq combined edits on 2026-12-19
+
+Task 4.2 now has installed-host measurements for combined desktop Auto Generate at `5fc9b0e`. All 40 timed edits passed native readback, reached the displayed Slide and produced two commits and a fresh changed PDF. Each edit reached the browser before worker completion. Both settings missed the exploratory three-second Preview and seven-second completion targets. This small, synthetic two-slide Publication in real Logseq does not qualify the HTML-only interaction budget, cold opening, heavy resources or general desktop behavior.
+
+### Results
+
+[Per-edit timings and environment](evidence/installed-auto-preview-2026-12-19.json) retain the batch order for future comparisons. Times below are milliseconds from the SDK write unless another starting point is given. Each column pair covers 20 edits. The median averages the middle two observations. P90 uses the eighteenth sorted observation. Statistics are calculated per measure, so the median stages need not sum to the median total.
+
+| Measure | 200/100 median | 200/100 p90 | 500/250 median | 500/250 p90 |
+| --- | ---: | ---: | ---: | ---: |
+| Visible edit | 6335 | 7754 | 6051 | 6712 |
+| SDK acknowledgement to visible edit | 6159.5 | 7568 | 5820.5 | 6481 |
+| PDF run complete | 10147.5 | 13029 | 10021.5 | 11345 |
+| SDK acknowledgement | 156.5 | 218 | 204 | 242 |
+| Watcher detection | 998.5 | 1271 | 1021 | 1287 |
+| Detection to worker start | 101 | 106 | 250 | 251 |
+| Worker start to slide commit | 4560 | 5752 | 4110 | 4810 |
+| Slide commit to visible text | 373.5 | 1114 | 344.5 | 546 |
+| Slide commit to PDF commit | 4000 | 5312 | 4253 | 4679 |
+| PDF commit to worker completion | 448 | 863 | 515.5 | 947 |
+| Settings and both target preparations | 2062.4 | 2671.2 | 1862.2 | 2158.1 |
+| Both target builds | 287.7 | 361.0 | 224.9 | 403 |
+| Compiler input materialization | 183.9 | 392.1 | 156.1 | 318.7 |
+| Typst compilation | 1001 | 1382.9 | 816.9 | 1197.3 |
+| Worker transport calls (count) | 62.5 | 65 | 65 | 68 |
+| Worker transport duration | 2254.3 | 2947.4 | 2444.3 | 2729 |
+
+The watcher detects the change independently of the SDK acknowledgement. The worker starts after detection and debounce. Settings, preparation and target builds are nested in the first publication. Preparation includes native reads, planning and validation. Browser delivery overlaps Document work. Compiler input materialization and Typst compilation are nested in the second publication. HTTP duration spans both jobs, includes response parsing and excludes independent monitor calls. The remaining time includes job checks, staging, installation, verification and index refresh. It cannot all be attributed to disk I/O.
+
+Keep the watcher defaults. The median visible edit fell by 284 ms in the pooled comparison, but the result reversed across halves. The four successive ten-edit batches had visible medians of 7466, 6371.5, 4980.5 and 4462.5 ms. The two default batches alone differed by more than three seconds. Run order or machine load may explain the apparent improvement.
+
+A separate default-interval diagnostic with the added method counters recorded 53 of 63 export-worker transport calls checking DB graph type or querying the local graph UUID. These calls took 1790.7 of 2380.5 ms of transport time on that one measured edit. This does not imply that all of this time is avoidable. The next experiment should identify duplicate checks within a single read pass and measure their cost while preserving host checks at acquisition and publication boundaries. Verify graph switches, cancellation and supersession before adopting any change.
+
+### Reproduction and limits
+
+The [native harness guide](../../../apps/lecturer-plugin/tests/e2e/README.md#installed-auto-generate-timings) gives the build and execution procedure. This run used Linux x86-64, Node 24.15.0, the cached pinned Logseq 2.0.2 AppImage, Chromium 149.0.7827.55, Python 3.13.18 and Typst 0.15.0. The installed Lecturer 0.10.0 wheel was built offline at the revision above. The driver verified that the application namespace resolved inside the wheel installation. The public catalog came from the same checkout.
+
+The first setup attempt could not connect to Logseq. The harness now explicitly starts the isolated API and checks readiness before launching the watcher. From the plugin root, `node tests/e2e/measure-preview.mjs` ran four fresh watcher processes and browser contexts against the private graph, in 200/100, 500/250, 500/250, 200/100 order. The first generation and one priming edit per batch are excluded. Both intervals were set explicitly. Each write used the native Editor SDK. The browser marker was checked in the current slide after two animation frames using timestamps from the same machine. The run did not simulate keystrokes or measure Tk controls. A separate `--smoke` run verified the graph identity counters after adding them. The 40-row comparison predates those counters.
+
+The native workload and the diagnostic exited successfully. Checks covered all 40 rows, batch order, settings, nonnegative timing data, stage sums and visible edits before worker completion. JavaScript syntax, Python compilation, `UV_NO_SYNC=1 npm run check` and `npm run test:architecture` passed, including 103 orchestration tests. This was a targeted benchmark. The full product suite and book builds were outside this run. The pending integration receipt now also reflects the existing change-local spec file whose recorded digest had drifted before this work. No requirement text changed.
 
 ## Persistent Preview follow-up on 2026-12-19
 

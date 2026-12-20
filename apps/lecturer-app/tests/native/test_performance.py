@@ -590,3 +590,52 @@ def test_text_edit_renders_once_and_installs_independent_files(native_case):
     context = json.loads(unescape(re.search(r'data-lecturer-context="([^"]+)"', html)[1]))
     assert context['generationId'] == target['builtGeneration']
     assert EMPTY_DELIVERY in html.split('<body', 1)[1]
+
+
+def _remove_figure(case):
+    for role in ('figureRef', 'figure'):
+        row = case.host.by_uuid.pop(case.roles[role])
+        case.host.rows.pop(row['id'])
+
+
+@pytest.mark.parametrize('assets,strict,checks', [(False, False, 3), (False, True, 5), (True, False, 4), (True, True, 7)])
+def test_target_checks_graph_at_read_boundaries_asset_reads_and_acceptance(native_case, assets, strict, checks):
+    case = native_case
+    if not assets:
+        _remove_figure(case)
+    builder = TargetSnapshotBuilder(case.repo, case.compositions, verify_consistency=strict)
+    case.host.calls.clear()
+    result = builder.prepare(case.identity, 'presentation')
+    assert bool(result.snapshot.assets) == assets
+    assert case.host.calls.count('logseq.App.checkCurrentIsDbGraph') == checks
+
+
+def test_graph_change_before_asset_capture_prevents_read(native_case):
+    case = native_case
+    builder = TargetSnapshotBuilder(case.repo, case.compositions)
+    capture = builder.materializer.capture
+
+    def switch_graph(*args, **kwargs):
+        result = capture(*args, **kwargs)
+        case.host.graph = '10000000-7994-40a3-92c4-5429f1103a6a'
+        return result
+
+    with patch.object(builder.materializer, 'capture', switch_graph), patch.object(builder.reader, 'capture') as read:
+        with pytest.raises(GatewayError, match='NATIVE_GRAPH_CHANGED'):
+            builder.prepare(case.identity, 'presentation')
+        read.assert_not_called()
+
+
+def test_text_target_rechecks_graph_before_acceptance(native_case):
+    case = native_case
+    _remove_figure(case)
+    builder = TargetSnapshotBuilder(case.repo, case.compositions)
+
+    def switch_graph(session, requests):
+        assert not requests
+        case.host.graph = '10000000-7994-40a3-92c4-5429f1103a6a'
+        return ()
+
+    with patch.object(builder.reader, 'capture', switch_graph):
+        with pytest.raises(GatewayError, match='NATIVE_GRAPH_CHANGED'):
+            builder.prepare(case.identity, 'presentation')
