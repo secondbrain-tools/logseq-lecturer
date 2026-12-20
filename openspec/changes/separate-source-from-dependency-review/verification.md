@@ -2,7 +2,7 @@
 
 ## Conclusion
 
-The dependency comparison accepts the Preview edits without a new inventory. Main at `71a4df3` and this checkout have byte-identical `licenses/review.json` files. The only differences between the recorded fingerprints and the observed files are `native-session.js` and `native-runtime.js`. They rebind the browser session and signal Preview before Reveal starts. Neither edit adds a dependency, changes the license grant or alters native packaging. The original source-only checklist item is therefore resolved. No release approval was granted.
+The dependency comparison accepts the Preview edits without a new inventory. Main at `71a4df3` and this checkout have byte-identical `licenses/review.json` files. The only differences between the recorded fingerprints and the observed files are `native-session.js` and `native-runtime.js`. They rebind the browser session and signal Preview before Reveal starts. Neither edit adds a dependency, changes the license grant or alters native packaging. The original source-only checklist item is therefore resolved. The user subsequently approved reuse of the existing inventory decision. The restored approval record matches main at `71a4df3` byte for byte. The release guard `require_review()` accepted the matching digest, native evidence reference and empty pending list. No release was created.
 
 ## Evidence
 

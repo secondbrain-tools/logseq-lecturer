@@ -45,4 +45,4 @@ Update the Runtime view and describe the measured latency and limits in Quality 
 
 ## Session runtime distribution
 
-The existing export resource inventory covers the updated session client. The worktree records the changed fingerprint and leaves release review pending. No third-party inputs, configuration or authoring contracts change.
+The existing export resource inventory covers the updated session client. The [dependency review](../separate-source-from-dependency-review/verification.md) confirms the unchanged inventory and the approved decision. Package inspection compares the updated scripts with the current source. No third-party inputs, configuration or authoring contracts change.

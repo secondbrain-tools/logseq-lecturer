@@ -1,5 +1,5 @@
 {
-  "approved": false,
+  "approved": true,
   "reviewSha256": "b14013dbea6f2d286e289c1a85dd1e39fca363cede8bc63c5fc3f8ed1509915b",
   "nativeEvidence": "licenses/provenance.md",
   "pending": []
