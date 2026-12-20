@@ -7,7 +7,7 @@ from pathlib import Path
 import platform
 import sys
 from tempfile import TemporaryDirectory
-from threading import current_thread, Event
+from threading import current_thread, Event, local
 from time import time_ns, perf_counter
 from unittest.mock import patch
 from urllib.parse import urlsplit
@@ -19,7 +19,7 @@ from app.artifacts.direct import DirectStage
 from app.artifacts.publisher import GenerationPublisher
 from app.config import YamlConfig
 from app.logseq.gateway import GRAPH_QUERY
-from app.logseq.native import PublicationIdentity
+from app.logseq.native import PublicationIdentity, fingerprint
 from app.presentation.native_preview import NativePreviewService
 from app.state import AppState
 from app.ui.ui_calls import UiCalls
@@ -109,6 +109,54 @@ def profile_render(worker, expected, stats):
         yield
 
 
+class ReadProfile:
+    """Compare completed logical queries. Never supply a result to the exporter."""
+
+    def __init__(self, gateway):
+        self.query = gateway.query
+        self.active = local()
+        self.stages = {}
+
+    @contextmanager
+    def capture(self, stage):
+        rows = []
+        self.active.rows = rows
+        try:
+            yield rows
+        finally:
+            del self.active.rows
+        if stage:
+            self.stages[stage] = rows
+
+    def observe(self, query, **kwargs):
+        rows = getattr(self.active, 'rows', None)
+        if rows is None:
+            return self.query(query, **kwargs)
+        start = perf_counter()
+        result = self.query(query, **kwargs)
+        elapsed = (perf_counter() - start) * 1000
+        key = (result.session.epoch, result.session.graph_uuid, query)
+        rows.append((key, fingerprint(result.value), elapsed))
+        return result
+
+    def summary(self):
+        seen = {}
+        summary = {}
+        for stage in ('poll', 'header', 'presentation'):
+            rows = self.stages[stage]
+            assert rows
+            identical = [ms for key, digest, ms in rows if seen.get(key) == digest]
+            summary[stage] = dict(count=len(rows), ms=round(sum(ms for _, _, ms in rows), 3),
+                                  repeated=sum(key in seen for key, _, _ in rows),
+                                  identical=len(identical), identicalMs=round(sum(identical), 3))
+            seen.update((key, digest) for key, digest, _ in rows)
+        for stage, name in (('poll', 'alsoInPoll'), ('header', 'alsoInHeader')):
+            keys = {key for key, _, _ in self.stages[stage]}
+            summary[name] = sum(key in keys for key, _, _ in self.stages['presentation'])
+        self.stages.clear()
+        return summary
+
+
 def measure(settings):
     with TemporaryDirectory(prefix='installed-preview-') as folder:
         config = YamlConfig(Path(folder) / 'config.yaml')
@@ -191,6 +239,22 @@ def measure(settings):
                 phases.update({key: stats.get(key, 0) - value for key, value in before.items()})
                 stats['slidePhases'] = {key: round(value, 3) for key, value in phases.items()}
 
+        reads = ReadProfile(ui.gateway) if settings.get('profileReads') else None
+        check_for_changes = worker.page_monitor.check_for_changes
+
+        def timed_poll(*args, **kwargs):
+            start = now()
+            if reads:
+                with reads.capture(None) as rows:
+                    changes = check_for_changes(*args, **kwargs)
+                if changes:
+                    reads.stages['poll'] = rows
+                return changes
+            changes = check_for_changes(*args, **kwargs)
+            if changes:
+                stats['pollStart'] = start
+            return changes
+
         def detected(keys):
             stats['detected'] = now()
             changed(keys)
@@ -219,6 +283,11 @@ def measure(settings):
         def timed(label):
             start = perf_counter()
             with step(label), ExitStack() as stack:
+                if reads and current_thread() is worker.thread:
+                    if label == 'Read publication settings':
+                        stack.enter_context(reads.capture('header'))
+                    elif label == 'Prepare presentation':
+                        stack.enter_context(reads.capture('presentation'))
                 if settings.get('profileSlides') and label == 'Publish direct output' and not commits:
                     stack.enter_context(slide_phases())
                 yield
@@ -260,6 +329,10 @@ def measure(settings):
                     published, 'validate_contract', validate_output), patch.object(
                     GenerationPublisher,'notify_commit',on_commit), patch.object(
                     native_processor,'timed_step',timed), patch.object(ui.gateway,'_transport',request):
+                if reads:
+                    stack.enter_context(patch.object(ui.gateway, 'query', reads.observe))
+                if reads or settings.get('profileEvents'):
+                    stack.enter_context(patch.object(worker.page_monitor, 'check_for_changes', timed_poll))
                 if settings.get('renderSlides'):
                     stack.enter_context(profile_render(worker, settings['renderSlides'], stats))
                 worker.enable()
@@ -283,6 +356,8 @@ def measure(settings):
                         probe = None
                     if settings.get('renderSlides'):
                         assert stats['renderedSlides'] == settings['renderSlides']
+                    if reads:
+                        stats['queries'] = reads.summary()
                     previous = data
                     stats['http'] = round(stats['http'], 2)
                     if not html_only:

@@ -18,10 +18,13 @@ if (!site || !python || !process.env.LOGSEQ_E2E_PROFILE) throw Error('Specify an
 const samples = [];
 const baseline = process.env.LECTURER_BASELINE_INSTALLED;
 if (baseline && path.resolve(baseline)===path.resolve(site)) throw Error('Use distinct wheel directories');
+const profileReads = process.argv.includes('--profile-reads');
+const profileEvents = process.argv.includes('--profile-events');
 const compareHttp = process.argv.includes('--compare-http');
 const renderSlides = process.argv.includes('--profile-render') ? (process.argv.includes('--large') ? 30 : 2) : 0;
-if (renderSlides && compareHttp) throw Error('Run renderer and transport experiments separately');
-const htmlOnly = renderSlides > 0 || compareHttp || process.argv.includes('--html-only');
+if ([profileReads,profileEvents,renderSlides,compareHttp].filter(Boolean).length>1)
+  throw Error('Run the read, event, renderer and transport profiles separately');
+const htmlOnly = profileReads || profileEvents || renderSlides > 0 || compareHttp || process.argv.includes('--html-only');
 const smoke = process.argv.includes('--smoke');
 const httpOrder = ['installed','fresh','reuse','reuse','fresh','installed'];
 const profileSlides = process.argv.includes('--profile-slides');
@@ -31,6 +34,8 @@ if (process.argv.includes('--large') && !renderSlides) throw Error('--large requ
 
 function workload() {
   const suffix = smoke ? '-smoke' : '';
+  if (profileReads) return {name:'preview-reads'+suffix, count:smoke ? 1 : 20};
+  if (profileEvents) return {name:'preview-events'+suffix, count:smoke ? 1 : 20};
   if (compareHttp) return {name:'preview-http'+suffix, count:httpOrder.length*(smoke ? 1 : 10)};
   if (htmlOnly) {
     const mode = renderSlides ? 'render-'+renderSlides : 'html';
@@ -75,6 +80,20 @@ await withHost(async context => {
       await insert(following,'A paragraph with **emphasis** and a short example '+i+'.');
     }
   } else await insert(lecture,'Following slide','slide');
+  if (profileEvents) {
+    const id = entityId(await edit('getBlock',block));
+    if (!Number.isInteger(id)) throw Error('Missing fixture block ID');
+    await frame.evaluate(({id,block})=>{
+      const events = [];
+      window.logseq.DB.onChanged(event=>{
+        const matches = event?.blocks?.some(b=>b?.id===id || b?.['db/id']===id ||
+          b?.[':db/id']===id || b?.uuid===block) ||
+          event?.txData?.some(d=>(Array.isArray(d) ? d[0] : d.e)===id);
+        if (matches) events.push(Date.now());
+      });
+      window.previewEditEvents = events;
+    },{id,block});
+  }
   await page.evaluate(()=>window.apis.doAction(['server/do','start']));
   await expect.poll(async()=> {
     const response=await fetch(config.api.url,{
@@ -104,7 +123,7 @@ await withHost(async context => {
       try {
         child.stdin.write(JSON.stringify({installed_site:useBaseline ? baseline : site,api:config.api,graph:nativeGraphUuid,
           publication:entityUuid(lecture),catalog:path.resolve(here,'../../../../template-modules'),
-          htmlOnly,profileSlides,renderSlides,watcher:{poll,debounce}})+'\n');
+          htmlOnly,profileSlides,renderSlides,profileEvents,profileReads,watcher:{poll,debounce}})+'\n');
         const ready = await read();
         Object.assign(metadata,ready.versions);
         await view.goto(ready.url);
@@ -150,6 +169,15 @@ await withHost(async context => {
             sample.ackToReady=readyAt-ack;
             sample.slidesToReady=readyAt-slides;
           } else sample.slidesToPdf=pdf-slides;
+          if (profileEvents) {
+            const events = await frame.evaluate(()=>window.previewEditEvents.splice(0));
+            const matches = events.filter(t=>t>=start && t<=visible);
+            sample.eventCount = matches.length;
+            sample.eventAfterAck = matches.length ? matches[0]-ack : null;
+            sample.pollStartAfterAck = sample.pollStart-ack;
+            sample.pollDuration = detected-sample.pollStart;
+            delete sample.pollStart;
+          }
           if (compareHttp) sample.variant = variant;
           if (baseline && count>1) sample.variant = useBaseline ? 'baseline' : 'candidate';
           const commit = sample.detect + sample.scheduling + sample.startToSlides;

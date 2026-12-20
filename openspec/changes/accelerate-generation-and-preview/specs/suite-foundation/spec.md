@@ -2,13 +2,13 @@
 
 ### Requirement: Follow preview
 
-Publishing SHALL open the selected Publication's latest available committed Presentation by stable live link and follow subsequent committed revisions. A new live link SHALL use a compact identity independent of editable titles. Existing live and pinned links SHALL continue to identify the same Publication or Generation within a running preview service. A pinned preview SHALL continue to show its selected Generation subject to retention and availability. Live preview SHALL show freshness or withdrawal as applicable and recover from a missed notification by resolving the authoritative pointer. A carried Presentation with unchanged HTML identity SHALL remain displayed without navigation.
+Publishing SHALL open the selected Publication's latest available committed Presentation by stable live link and follow subsequent committed revisions. A new live link SHALL use a compact identity independent of editable titles. Existing live and pinned links SHALL continue to identify the same Publication or Generation within a running preview service. A pinned preview SHALL continue to show its selected Generation subject to retention and availability. Live preview SHALL show freshness or withdrawal as applicable and recover from a missed notification by resolving the latest completed output. A carried Presentation with unchanged HTML identity SHALL remain displayed without navigation.
 
 Preview HTML SHALL load resources from its own committed Presentation closure. Reusable resource responses SHALL be scoped to the Publication and the exact resource bytes selected for that Presentation. Availability, runtime session data and HTML revision selection SHALL be resolved independently of the browser's resource cache. Publisher SHALL reject missing, undeclared or altered files when serving them from storage. Opening and following a preview SHALL avoid scanning unrelated Publications, hashing unrequested output files before displaying the first slide, or repeatedly validating the same committed manifest for simultaneous requests. Existing loopback, runtime session, range and retention guarantees SHALL apply to the new delivery route.
 
 Live and pinned preview addresses SHALL identify the displayed slide by its one-based position in the rendered deck, including generated slides, with the Reveal fragment index when visible. Opening a numeric link, reloading it or following a new revision SHALL select that position. If the requested position exceeds the new deck length, Publisher SHALL display the last slide and update the address to that position. A legacy named slide link SHALL open its matching slide when present and then display its position in the address.
 
-Desktop Preview uses the mode selection and Presentation-only request defined by [Follow direct output in Preview](../../../../specs/suite-foundation/spec.md#requirement-follow-direct-output-in-preview). First-Preview eligibility SHALL require exactly one selected Publication, an output directory, an enabled Presentation, and either no completed result or a Presentation status of `not-generated` for the selected output scope. Publisher SHALL use the selected Presentation composition and the existing Publication output policy, and SHALL open the live link after a successful export. If the export or opening fails, Publisher SHALL report the failure and make the Preview action available again. A disabled Presentation or invalid completed output SHALL produce an availability or integrity error. An available completed Presentation SHALL open without invoking an export.
+[Follow direct output in Preview](../../../../specs/suite-foundation/spec.md#requirement-follow-direct-output-in-preview) governs the first Preview of a Publication in a desktop session, subsequent reopening and Presentation-only generation in the selected mode. Desktop Preview SHALL require exactly one selected Publication, an output directory and an enabled Presentation. Publisher SHALL use the selected Presentation composition and output policy, and SHALL open the live link only after any required export succeeds. If the export or opening fails, Publisher SHALL report the failure and make the Preview action available again. A disabled Presentation or invalid completed output SHALL produce an availability or integrity error.
 
 #### Scenario: Open a Presentation for the first time in History mode
 
@@ -84,18 +84,4 @@ When Auto Generate is enabled, Publishing SHALL detect a selected Publication's 
 #### Scenario: Edit again while an automatic update is in flight
 
 - **WHEN** a second text edit is detected while the first edit's export is still pre-commit
-- **THEN** the superseded job emits no preview replacement and the browser advances to a successful Generation with the second edit
-
-### Requirement: Qualify interactive Publishing latency
-
-On the documented local benchmark environment, Publishing SHALL meet the following warm median budgets with automatic updates using the default watcher settings and Chromium already running. Measure desktop Preview action to usable first slide from a warm browser cache, and source edit acknowledgement to updated Reveal readiness for a typical small text edit in a committed HTML-only Presentation. The first budget is 250 ms for both the small fixture and the same fixture with a selected but unused heavy app. The second budget is 1 second for the small fixture. The heavy fixture SHALL have warm median budgets of 1.5 seconds for unchanged Generate and 2.5 seconds for text-only Generate through stable-build completion. The unchanged and edited runs SHALL share a warmed local Publisher session. Report sample counts, medians, p90, errors, and phase breakdowns. Also report cold preview, first generation, and a combined HTML/PDF edit on the same before-and-after workloads.
-
-#### Scenario: Reopen a warm preview for an app-heavy deck
-
-- **WHEN** the already-running browser has cached a qualified heavy fixture's first-slide resources and the author reopens Preview
-- **THEN** the median desktop-action-to-ready-and-painted-slide time is at most 250 ms and the browser transfers no app model bytes before displaying the slide
-
-#### Scenario: Follow ordinary text edits in a small deck
-
-- **WHEN** the benchmark applies successive text edits after the previous revision has settled in the browser
-- **THEN** the median elapsed time from acknowledged edit to the edited Presentation being Reveal-ready is at most 1 second, with the intended text and slide identity visible in every measured revision
+- **THEN** the superseded job emits no preview replacement and the browser advances to the completed Presentation containing the second edit

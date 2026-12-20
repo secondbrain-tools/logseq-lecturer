@@ -2,15 +2,91 @@
 
 ## Current conclusion
 
-The [one-second HTML-only edit target](specs/suite-foundation/spec.md#requirement-qualify-interactive-publishing-latency) remains unmet. Task 4.2 stays open. Keep the existing acceptance criterion and record the measured baseline separately. Requirement integration and companion publication remain pending.
+The user revised the goal on 2026-12-20 to retain the improvements and report measured limits. The original targets were exploratory. Task 4.2 is complete under that decision. The one-second edit target was missed, and the 250 ms Preview target was missed in the handler exercise. The measurements do not establish that either target is impossible. No latency guarantee or follow-up task was adopted. Earlier entries below preserve the goals and assessments at the time of each experiment.
 
-The retained app code matches `fe46a76`. It includes the earlier graph-check consolidation, numbered Preview addresses, first-preview Presentation generation and media cache recovery. The reader cache and reduced renderer checks were removed after their installed comparisons. Neither improved median visible latency. The HTTP probe and slide timers remain confined to the benchmark. The default transport, watcher settings and full slide rendering remain in place.
+### Findings for closeout on 2026-12-20
 
-The [follow-up verification](../archive/2026-12-04-optimize-preview-start-and-output-validation/verification.md) records installed direct and history exports and a desktop handler exercise with a substituted launcher. The matched fixture timings remain above the warm 250 ms budget. Installed Tk opening and the other outstanding interaction checks still require qualification.
+The app matches `fe46a76`. It generates the first Presentation for each Lecture in a desktop session, follows commits at numbered slide positions and can apply compatible text edits in place. Structural changes fall back to navigation. Stable-file reuse retains integrity checks and repair. The media cache recovers from empty entries. Combined Auto Generate makes the Presentation available before PDF completion.
+
+| Warm operation | Median budget | Observed median | Evidence and limits |
+| --- | ---: | ---: | --- |
+| Small HTML-only edit to Reveal readiness | 1,000 ms | 4,076.5 ms | All 60 comparable installed edits missed. P90 was 4,875 ms. |
+| Desktop Preview to visible slide | 250 ms | Small 1,143 ms, heavy 945 ms | Both exceeded the budget in 20 handler runs per fixture with a substituted browser launcher. |
+| Heavy unchanged Generate | 1.5 s | Direct 0.45 s, history 0.74 s | Three warm samples per mode are insufficient for qualification. |
+| Heavy text-only Generate | 2.5 s | Direct 1.02 s, history 1.73 s | Three warm samples per mode are insufficient for qualification. |
+
+The [earlier installed export and desktop measurements](../archive/2026-12-04-optimize-preview-start-and-output-validation/verification.md) used a selected, unused 624 MiB model. No candidate heavy opening requested the model before paint. The [qualification plan](design.md) originally called for matched workloads, at least 20 warm samples per operation and five independent cold runs. The full matched matrix and installed desktop opening with the default browser were never established.
+
+The eight installed datasets dated 2026-12-20 contain 250 edits. All passed a fresh check of phase arithmetic. The [60 comparable edits](#consolidated-edit-latency-review-on-2026-12-20) exclude experimental variants, larger decks and the two later probes. Worker start to Presentation commit alone took 2,968 ms at the median and at least 1,787 ms. The median time outside that interval was 1,157.5 ms. Meeting one second requires improvements across phases.
+
+- Keep the graph checks consolidated. Median graph identity requests fell from 54 to 42 per combined edit. Visible latency fell by 16.6% in that comparison, with timing variation across runs.
+- The reader cache and reduced renderer checks were removed after neither improved median visible latency. Reusing HTTP connections yielded 4,045.5 ms versus 4,042 ms on the installed transport. Unchanged slides accounted for 0.05% of edit time on two slides and 1.53% on 30 slides. Keep the existing transport and full renderer.
+- SDK callbacks preceded acknowledgement on all 20 edits, but 12 detecting polls had already started. The median lead over watcher detection was 827 ms and detection to readiness still took 3,481.5 ms. Three of six export queries repeated earlier reads, accounting for 4.5% of latency at the median. Keep the watcher defaults and independent reads. The probes remain confined to the benchmark.
+
+### Integration review on 2026-12-20
+
+The three behavioral requirements preserve the existing first Preview rule, Direct Output completion, retained pins and automatic update relevance checks. The maintained Follow preview definition and glossary entry already cover the process. The proposed ADR-suite-008 covers resource selection alongside ADR-suite-010. The lifecycle event contract and implementation map need to distinguish an in-place update from navigation. The watcher defaults remain 200 ms and 100 ms with explicit overrides. No configuration key, public payload, translated term or frozen runtime contract changed. The ordered Auto Generate change remains separate.
+
+### Checks on 2026-12-20
+
+On `4dc74f7` with these local changes, `npm run check`, `npm run contracts:check`, `npm run test:architecture` (103 tests), `./scripts/book.sh build` and both source and rendered `docs-check.py` checks passed. The protected baseline matched its pre-integration snapshot. The delivery review checked `UiCalls.generate_for_preview`, `NativePreviewService.notify_commit` and the separate registrations for Direct Output and Generation History.
+
+`UV_NO_SYNC=1 npm test` passed the 636 plugin and 72 demo tests. Pytest reported 1,377 passes, 145 passing subtests and two failures. Tk recorded 781 × 764 instead of the requested 1000 × 820. The bundled `pdftoppm` required unavailable GLIBC 2.38. The ten focused desktop tests passed on rerun. Both failed tests passed together with the system Poppler first on PATH. The final suite stage, `python3 -m unittest discover -s scripts/tests`, passed separately (103 tests). The full invocation did not pass in a single run.
+
+## Repeated native queries on 2026-12-20
+
+The [20 warm HTML-only edits and wheel digest](evidence/installed-query-overlap-2026-12-20.json) use the normal transport and default watcher intervals on `fe46a76`. Follow [Measure repeated native queries](../../../apps/lecturer-plugin/tests/e2e/README.md#measure-repeated-native-queries). Each edit passed native readback, changed HTML, single commit, disabled Document, slide identity and Reveal readiness checks.
+
+The detecting poll made five logical queries per edit. Of the two settings queries, one matched the poll. Of the four Presentation queries, two matched the settings read and one of those also matched the poll. All 60 repeated calls returned the same canonical data as the latest earlier stage for that query, graph and session epoch. The shared query was counted only once per later call.
+
+Durations are milliseconds except for percentages. P90 uses nearest rank. Logical query time includes waits for concurrent callers and excludes the probe's own fingerprint calculation. Graph identity checks are separate. The watcher queries descendants by parent, while the Presentation reads a page outline. Exact query matching excludes common rows fetched through different queries.
+
+| Measure | Median | P90 |
+| --- | ---: | ---: |
+| Queries in the detecting poll | 385.5 | 695.6 |
+| Queries while reading publication settings | 139.7 | 160.8 |
+| Settings queries matching the poll | 65.0 | 71.9 |
+| Queries while preparing the Presentation | 250.5 | 292.6 |
+| Presentation queries matching earlier reads | 124.1 | 152.1 |
+| All later matching queries counted once | 193.4 | 218.8 |
+| Matching queries as a percentage of edit latency | 4.5 | 5.9 |
+| Worker graph identity transport | 877.1 | 999.4 |
+| Acknowledgement to Reveal readiness | 4234.5 | 4938.0 |
+| Edit latency minus matching queries | 4045.6 | 4769.6 |
+
+Even subtracting all matching call time with other work fixed leaves a minimum of 2517.6 ms. Equality after the fact gives no guarantee that the next read will remain fresh. This estimate does not include any savings from changing session checks or restructuring acquisition. No production query was skipped.
+
+A native fixture test ignored an unrelated edit, detected a row moving into and out of the selected Publication and rejected a graph switch. A separate probe control checked reordered object keys, changed array order, the latest prior result, changed epoch and changed graph. These controls are separate from the installed text edits. 42 focused native tests passed across watcher, repository, gateway and automatic publication. `node --check apps/lecturer-plugin/tests/e2e/measure-preview.mjs`, `UV_NO_SYNC=1 npm run check`, `npm run test:architecture`, strict OpenSpec validation, protected snapshot verification and `git diff --check` passed. The full product suite and rendered books were not rerun.
+
+## SDK notification and verified publication investigation on 2026-12-20
+
+The [20 warm edits and wheel digest](evidence/installed-edit-events-2026-12-20.json) use `fe46a76` with the installed transport, watcher defaults and the isolated two-slide HTML-only Publication. Follow [Compare SDK events with watcher detection](../../../apps/lecturer-plugin/tests/e2e/README.md#compare-sdk-events-with-watcher-detection). The passive listener saw one callback mentioning the edited block on every measured edit. Native readback, single commit, fresh HTML, disabled Document, slide identity and Reveal readiness checks all passed. Durations are milliseconds. P90 uses nearest rank. Negative values precede acknowledgement in the driver. Timings overlap.
+
+| First matching SDK event relative to acknowledgement | -23.0 | -7.0 |
+| Detecting poll start relative to acknowledgement | -46.0 | 248.0 |
+| Duration of detecting poll | 802.0 | 930.0 |
+| First matching SDK event to watcher detection | 827.0 | 1039.0 |
+| Acknowledgement to watcher detection | 818.5 | 1007.0 |
+| Detection to worker start | 101.0 | 104.0 |
+| Read publication settings | 304.2 | 349.5 |
+| Prepare Presentation | 797.1 | 917.2 |
+| Publish Presentation | 1680.5 | 1919.3 |
+| Worker start to slide commit | 3097.5 | 3410.0 |
+| Slide commit to Reveal readiness | 277.0 | 331.0 |
+| Acknowledgement to Reveal readiness | 4231.0 | 4734.0 |
+| Detection to Reveal readiness | 3481.5 | 3843.0 |
+
+The callback preceded SDK acknowledgement on all 20 edits. The poll that detected the change had already started by the time of the callback on 12 edits. A wakeup cannot accelerate a check that has already started simply by shortening its sleep. The 827 ms median lead is an observation within the plugin frame relative to the watcher callback. It excludes any delivery cost between processes and does not predict the saving from a wakeup. Even the shortest detection-to-ready time was 3129 ms. These isolated edits do not demonstrate reliable delivery for bursts, graph changes, assets or templates.
+
+**Current boundaries.** Authoring already listens to `DB.onChanged` in the plugin's `src/main.js`. Publishing independently polls through `PageMonitor.check_for_changes`. Its `DependencyProbe.capture_rows` compares a conservative set of rows and files. `AutoGenerator.on_pages_changed` records reasons, coalesces changes and cancels superseded work. The worker reads the Publication header, captures target-specific metadata and verifies the output before Preview follows the commit. The dependency digest cannot stand in for a validated target snapshot. An SDK notification alone cannot establish [a relevant change](../../specs/suite-foundation/spec.md#requirement-start-automatic-updates-only-for-relevant-changes).
+
+**Proposed next experiment.** Instrument the existing installed harness to compare the detecting poll, header read and Presentation capture. Count identical native queries that return identical data within the same graph session and time those reads separately. Retain only aggregate counts and durations. Include unrelated edits, moves and a graph switch as controls. If the overlap is small, stop there. Any later reuse design must demonstrate fresh results across intervening edits and preserve cancellation, session, asset, consistency and commit checks. No plugin-to-desktop protocol or production snapshot reuse is introduced here.
+
+The installed event profile, phase arithmetic, `node --check apps/lecturer-plugin/tests/e2e/measure-preview.mjs`, `UV_NO_SYNC=1 npm run check`, `npm run test:architecture`, strict OpenSpec validation, protected snapshot verification and `git diff --check` passed. The full product suite and rendered books were not rerun.
 
 ## Consolidated edit latency review on 2026-12-20
 
-The six data files below contain 210 measured edits. The table selects 60 warm two-slide HTML-only edits with the same installed wheel, default watcher intervals, normal transport and full renderer. They comprise the [HTML-only run](evidence/installed-html-only-2026-12-20.json), the 20 `installed` rows from the [HTTP comparison](evidence/installed-http-reuse-2026-12-20.json) and the 20 two-slide rows from the [rendering profile](evidence/installed-slide-rendering-2026-12-20.json). The three runs used different instrumentation. Their individual medians were 4122, 4042 and 4058 ms. The pooled figures describe this local workload. They are not a replacement for the separate qualification runs.
+The six earlier data files in this review contain 210 measured edits. The separate SDK notification and query profiles are excluded. The table selects 60 warm two-slide HTML-only edits with the same installed wheel, default watcher intervals, normal transport and full renderer. They comprise the [HTML-only run](evidence/installed-html-only-2026-12-20.json), the 20 `installed` rows from the [HTTP comparison](evidence/installed-http-reuse-2026-12-20.json) and the 20 two-slide rows from the [rendering profile](evidence/installed-slide-rendering-2026-12-20.json). The three runs used different instrumentation. Their individual medians were 4122, 4042 and 4058 ms. The pooled figures describe this local workload. They are not a replacement for the separate qualification runs.
 
 | Interval in milliseconds | Median | Nearest-rank p90 |
 | --- | ---: | ---: |

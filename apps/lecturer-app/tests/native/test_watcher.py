@@ -276,3 +276,37 @@ def test_each_trigger_reports_its_reason():
         assert run_for(lambda:worker.update_monitored_presentations())=='The selection changed'
     finally:
         worker.disable()
+
+
+def test_watcher_ignores_outside_edits_but_detects_moves_and_rejects_graph_switch(tmp_path):
+    from uuid import uuid4
+    import pytest
+    from app.logseq.gateway import GatewayError
+    from app.watcher.page_monitor import PageMonitor
+
+    case = snapshot_fixture.TargetSnapshotTests()
+    case.setUp()
+    try:
+        processor = NativeProcessor(case.repo, tmp_path / 'artifacts', template_roots=[PUBLIC_CATALOG])
+        key = case.identity.key
+        monitor = PageMonitor(SimpleNamespace(selected_keys=lambda: [key], processor=lambda: processor))
+        monitor.keys = [key]
+        row = {'id': max(case.host.rows) + 1, 'uuid': str(uuid4()), 'title': 'Outside'}
+        case.host.rows[row['id']] = row
+        case.host.by_uuid[row['uuid']] = row
+        assert monitor.check_for_changes() == []
+        row['title'] = 'Unrelated edit'
+        assert monitor.check_for_changes() == []
+
+        row['parent'] = case.host.by_uuid[case.roles['text']]['parent']
+        assert monitor.check_for_changes() == [key]
+        assert monitor.changes[key] == (1, False)
+        del row['parent']
+        assert monitor.check_for_changes() == [key]
+        assert monitor.changes[key] == (1, False)
+
+        case.host.graph = str(uuid4())
+        with pytest.raises(GatewayError, match='NATIVE_GRAPH_CHANGED'):
+            monitor.check_for_changes()
+    finally:
+        case.doCleanups()

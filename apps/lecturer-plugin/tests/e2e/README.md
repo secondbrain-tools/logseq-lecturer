@@ -105,6 +105,18 @@ Use the installed environment above with `LECTURER_BASELINE_INSTALLED` unset. Ru
 
 This workload stores Presentation only in the Publication's Outputs property. It checks the installed watcher's 200 ms poll and 100 ms debounce defaults without overriding them. Each edit must produce one commit, a fresh changed HTML file and a disabled Document. The driver checks SDK readback and waits for Reveal to report readiness with the intended text on the original slide. The one-second target applies to the median of `ackToReady`, measured from SDK acknowledgement. The `slidesToReady` interval starts at slide commit. The `visible` timestamp includes two subsequent animation frames and starts at the SDK write. In this mode `finalRefresh` starts at slide commit and there is no `slidesToPdf` interval.
 
+### Compare SDK events with watcher detection
+
+Use the installed HTML-only setup above and run `node tests/e2e/measure-preview.mjs --profile-events`. Check for 20 measured edits after priming in `output/playwright/native/preview-events-samples.json`. Adding `--smoke` records one edit in `preview-events-smoke-samples.json`. Run the HTTP and rendering profiles separately.
+
+The observer counts `DB.onChanged` callbacks mentioning the edited block between the SDK write and the two-frame browser observation. It records no event bodies. `eventCount` may be zero or greater than one. `eventAfterAck` is the first matching callback time relative to SDK acknowledgement, or null if absent. `pollStartAfterAck` is the start of the check that reported the change, relative to the same acknowledgement. Negative values mean the callback or poll started before the SDK promise resolved in the driver. `pollDuration` measures that check through notification of the watcher. All times use the same host clock in milliseconds. This profile leaves polling and generation unchanged and measures no plugin-to-desktop delivery.
+
+### Measure repeated native queries
+
+Use the installed HTML-only setup and run `node tests/e2e/measure-preview.mjs --profile-reads`. Check for 20 measured edits in `output/playwright/native/preview-reads-samples.json`. Adding `--smoke` records one edit in `preview-reads-smoke-samples.json`.
+
+The `queries` object records logical `NativeGateway.query` calls in the poll that detected the edit, the publication settings read and Presentation preparation. Each stage reports `count` and total `ms`. A `repeated` call uses the same query text in the same graph and session epoch as an earlier stage. An `identical` call also matches the latest earlier result after canonical JSON serialization, preserving array order. `identicalMs` sums those later calls once each. The Presentation counts `alsoInPoll` and `alsoInHeader` can overlap. Query times include waiting for shared requests and exclude the probe's fingerprint calculation. Graph identity transport is measured separately by `identityMs`. The output contains no query text, results or fingerprints.
+
 ### Measure unchanged slide rendering
 
 Use the installed HTML-only setup above. Run `node tests/e2e/measure-preview.mjs --profile-render` and repeat with `--large`. Each command primes one edit and records 20 more. Check `output/playwright/native/preview-render-2-samples.json` and `preview-render-30-samples.json` for 20 rows each. The two-slide case uses the ordinary fixture. The 30-slide case adds a short paragraph with emphasis on each subsequent slide. The optional `--smoke` flag writes one edit per run with `-smoke` before `-samples.json`.

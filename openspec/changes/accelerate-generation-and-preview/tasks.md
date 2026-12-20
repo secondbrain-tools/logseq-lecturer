@@ -8,7 +8,7 @@
 
 - [x] 2.1 Through Tk Preview, Artifacts and detached launch, resolve and open the selected committed Presentation without an output-store scan. Add compact live URLs and retain legacy and pinned links. Send a leased initial frame in the shell and exercise isolated opening, unavailable state, and startup request coalescing. See V1–V2.
 - [x] 2.2 Implement bounded validated-manifest and resource lookup reuse in the Publishing delivery adapter. Serve exact revision HTML and reusable Presentation resources under the proposed address scheme. Prove integrity, browser cache hits, changed-resource URLs, range reads, pinned history and relative module loading through V1–V2.
-- [x] 2.3 Measure time to the usable first slide before and after delivery reuse. If required to meet the budget, defer off-slide media or other nonessential startup work while preserving qualified app lifecycle, named-slide navigation and static output. See V2 and V5.
+- [x] 2.3 Measure time to the usable first slide before and after delivery reuse. Assess whether to defer off-slide media or other nonessential startup work while preserving qualified app lifecycle, named-slide navigation and static output. See V2 and V5.
 - [x] 2.4 Expose the Reveal position in the preview shell address. Verify browser reload, fragment navigation, movement across committed revisions, and fallback when a slide is removed. Preserve opening ticket redemption. See V2.
 - [x] 2.5 Generate the selected Presentation on first desktop Preview and open the live link after commit. Verify generation, reuse, and unavailable and failure paths. Update the mapped user guide.
 - [x] 2.6 Display one-based slide numbers in preview addresses. Verify retention across insertion and deletion, fallback at the end of the deck, fragment reload, and existing named links. See V2.
@@ -23,7 +23,7 @@
 ## 4. Schedule and follow automatic updates
 
 - [x] 4.1 Bind the new watcher defaults in the runtime and settings form. Preserve explicit values and latest-edit coalescing. Wake the in-process preview on commit and run the detached recovery path against the authoritative pointer. Prove cancelled work does not replace the open deck, carried HTML stays put, and reconnect uses the latest valid revision. See V2 and V4.
-- [ ] 4.2 Run the candidate performance workload and installed isolated Logseq, Chromium and Typst checks. Compare measured phase costs with the baseline and qualify each specified budget and compatibility scenario. Record actual times, environment, unavailable legs and remaining costs. See V2–V6.
+- [x] 4.2 Compare the installed and fixture measurements with the original targets. Report the observed costs, misses, sample limits and unmeasured scenarios in [verification.md](verification.md). The user revised this goal on 2026-12-20. Completion records the assessment, without certifying a latency threshold.
 
 ## 5. Documentation and evidence
 
@@ -35,7 +35,7 @@
 - [x] 6.1 Measure small text edits, reuse rendered source and unchanged resources during staging, and verify exact delivery identity, repair and independent installed copies.
 - [x] 6.2 Measure persistent plain text updates in Chromium. Verify Reveal identity, runtime session rebinding and fallback to navigation. Keep installed qualification under 4.2.
 - [x] 6.3 Capture the original deck without a duplicate HTML request. Exercise edits within existing emphasis, structural fallback and both publication modes.
-- [x] 6.4 Measure 20 combined edits per watcher configuration with an installed wheel, isolated Logseq, Chromium and Typst. Report phase costs, native readback and ordering limits. Keep the remaining interaction budgets under 4.2.
+- [x] 6.4 Measure 20 combined edits per watcher configuration with an installed wheel, isolated Logseq, Chromium and Typst. Report phase costs, native readback and ordering limits. Record the comparison under 4.2.
 - [x] 6.5 Consolidate repeated graph identity checks. Compare installed wheels at fixed watcher intervals and verify graph changes, cancellation, consistency and supersession.
 - [x] 6.6 Measure repeated Direct Output validation in installed combined exports. Check state changes, store ownership, entrypoint isolation and resource integrity. Report reader costs separately from visible Preview and export completion.
 - [x] 6.7 Profile slide publication on the installed graph-check build without the reader experiment. Measure job checks, Document retention, materialization, validation and stable build installation.
@@ -43,7 +43,9 @@
 - [x] 6.9 Measure 20 warm HTML-only Auto Generate edits in installed Logseq and Chromium at the default watcher intervals. Check the acknowledged edit, committed Presentation and Reveal-ready slide identity. Record the budget miss under 4.2.
 - [x] 6.10 Compare the installed worker transport with fresh and reused loopback HTTP connections across interleaved HTML-only edits. Verify actual connection counts, native readback and Reveal readiness.
 - [x] 6.11 Measure unchanged slide rendering during ordinary HTML-only edits on two-slide and 30-slide Publications. Check slide identities, fragment equality and the potential saving relative to edit latency.
-- [x] 6.12 Consolidate the installed benchmarks and retain the integrity and cancellation tests. Remove the experimental reader cache and renderer check reduction. Reassess the edit latency budget without changing the acceptance criterion.
+- [x] 6.12 Consolidate the installed benchmarks and retain the integrity and cancellation tests. Remove the experimental reader cache and renderer check reduction. Record the edit latency against the original target.
+- [x] 6.13 Compare passive SDK edit notifications with actual watcher detection, identify the remaining verified publication work and assess a possible experiment without changing the production boundary.
+- [x] 6.14 Measure identical native queries and results across the detecting poll, settings read and Presentation preparation. Exercise unrelated edits, moves and a graph switch in the watcher fixture.
 
 ## Integration handoff
 
