@@ -158,3 +158,32 @@ def test_graph_change_blocks_automatic_publication(lecture, boundary):
         processor.export(case.identity, changed_only=True, on_presentation=commits.append, progress=progress)
     assert not commits
     assert processor.publisher.published(case.identity).pointer == initial.generation.pointer
+
+
+@pytest.mark.parametrize('interruption', ['cancel', 'graph'])
+def test_interrupted_delivery_binding_stops_before_materialization(lecture, interruption):
+    from app.logseq.gateway import GatewayError
+    from app.native_processor import bind_delivery
+
+    case, processor = lecture
+    cancel = Event()
+    initial = processor.export(case.identity, requested=('presentation',))
+    case.host.by_uuid[case.roles['text']]['title'] += ' Interrupted.'
+
+    def interrupt(*args):
+        html = bind_delivery(*args)
+        if interruption == 'cancel':
+            cancel.set()
+        else:
+            case.host.graph = '10000000-7994-40a3-92c4-5429f1103a6a'
+        return html
+
+    error, code = ((NativeDataError, 'GENERATION_CANCELLED') if interruption == 'cancel'
+                   else (GatewayError, 'NATIVE_GRAPH_CHANGED'))
+    with patch('app.native_processor.bind_delivery', side_effect=interrupt) as binding, \
+            patch.object(processor.materializer, 'materialize') as materialize:
+        with pytest.raises(error, match=code):
+            processor.export(case.identity, requested=('presentation',), cancel=cancel)
+    binding.assert_called_once()
+    materialize.assert_not_called()
+    assert processor.publisher.published(case.identity).pointer == initial.generation.pointer

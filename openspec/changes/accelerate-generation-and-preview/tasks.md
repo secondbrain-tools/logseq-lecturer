@@ -37,6 +37,13 @@
 - [x] 6.3 Capture the original deck without a duplicate HTML request. Exercise edits within existing emphasis, structural fallback and both publication modes.
 - [x] 6.4 Measure 20 combined edits per watcher configuration with an installed wheel, isolated Logseq, Chromium and Typst. Report phase costs, native readback and ordering limits. Keep the remaining interaction budgets under 4.2.
 - [x] 6.5 Consolidate repeated graph identity checks. Compare installed wheels at fixed watcher intervals and verify graph changes, cancellation, consistency and supersession.
+- [x] 6.6 Measure repeated Direct Output validation in installed combined exports. Check state changes, store ownership, entrypoint isolation and resource integrity. Report reader costs separately from visible Preview and export completion.
+- [x] 6.7 Profile slide publication on the installed graph-check build without the reader experiment. Measure job checks, Document retention, materialization, validation and stable build installation.
+- [x] 6.8 Consolidate Presentation renderer checks experimentally. Verify cancellation, session changes and the Document compiler boundaries. Compare installed wheels without reader reuse.
+- [x] 6.9 Measure 20 warm HTML-only Auto Generate edits in installed Logseq and Chromium at the default watcher intervals. Check the acknowledged edit, committed Presentation and Reveal-ready slide identity. Record the budget miss under 4.2.
+- [x] 6.10 Compare the installed worker transport with fresh and reused loopback HTTP connections across interleaved HTML-only edits. Verify actual connection counts, native readback and Reveal readiness.
+- [x] 6.11 Measure unchanged slide rendering during ordinary HTML-only edits on two-slide and 30-slide Publications. Check slide identities, fragment equality and the potential saving relative to edit latency.
+- [x] 6.12 Consolidate the installed benchmarks and retain the integrity and cancellation tests. Remove the experimental reader cache and renderer check reduction. Reassess the edit latency budget without changing the acceptance criterion.
 
 ## Integration handoff
 

@@ -211,3 +211,47 @@ def test_direct_and_history_share_the_publication_order(direct_setup):
                           display_title='Title', renderers={t: renderer() for t in ('presentation', 'document')})
     assert p.published(IDENTITY).pointer == latest.pointer
     assert previous.directory == latest.build.directory
+
+
+def test_direct_reads_reflect_state_changes_and_keep_entrypoints_local(direct_setup):
+    import os
+
+    publisher, lifecycle = direct_setup
+    first = publish(publisher, lifecycle)
+    original_path = first.build.entrypoints['presentation']
+    current = publisher.direct_current(IDENTITY)
+    current.build.entrypoints.clear()
+    reread = publisher.direct_current(IDENTITY)
+    assert reread.build.entrypoints['presentation'] == original_path
+
+    # The same revision, file size and mtime can describe different bytes.
+    _, state_dir, name = publisher.build_writer._existing(IDENTITY)
+    path = state_dir / name
+    raw = path.read_bytes()
+    before = path.stat()
+    changed = raw.replace(b'"displayTitle":"Title"', b'"displayTitle":"Other"')
+    assert changed != raw
+    path.write_bytes(changed)
+    os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns))
+    updated = publisher.direct_current(IDENTITY)
+    assert updated.manifest['displayTitle'] == 'Other'
+    assert updated.pointer['manifestSha256'] != first.pointer['manifestSha256']
+
+    path.write_bytes(raw.replace(IDENTITY.graph_uuid.encode(), str(uuid4()).encode()))
+    with pytest.raises(NativeDataError, match='ARTIFACT_CURRENT_INTEGRITY_ERROR'):
+        publisher.direct_current(IDENTITY)
+
+
+def test_direct_reads_enforce_store_and_resource_checks(direct_setup, tmp_path):
+    from app.artifacts.published import reader
+
+    publisher, lifecycle = direct_setup
+    first = publish(publisher, lifecycle)
+    assert publisher.published(IDENTITY).pointer == first.pointer
+    foreign = reader(tmp_path / 'other-store', publisher.build_writer.root.parent)
+    with pytest.raises(NativeDataError, match='BUILD_DESTINATION_CONFLICT'):
+        foreign.direct_current(IDENTITY)
+    asset = first.directory / 'presentation/assets/image.png'
+    asset.write_bytes(b'altered image bytes!')
+    with pytest.raises(NativeDataError, match='ARTIFACT_FILE_INTEGRITY_ERROR'):
+        publisher.published(IDENTITY)

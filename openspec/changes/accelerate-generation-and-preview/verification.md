@@ -2,11 +2,196 @@
 
 ## Current conclusion
 
-The preview and export improvements are implemented, including numbered preview addresses, first-preview Presentation generation and recovery of empty media derivative cache entries. The mandatory interaction budgets and installed-host qualification in task 4.2 remain open. Requirement integration and companion publication remain pending.
+The [one-second HTML-only edit target](specs/suite-foundation/spec.md#requirement-qualify-interactive-publishing-latency) remains unmet. Task 4.2 stays open. Keep the existing acceptance criterion and record the measured baseline separately. Requirement integration and companion publication remain pending.
 
-The [follow-up verification](../archive/2026-12-04-optimize-preview-start-and-output-validation/verification.md) records installed direct and history exports, an installed History watcher scenario with explicit intervals, and diagnostic timings through the Desktop Preview handler with a substituted browser launcher. The matched fixture timings remain above the warm 250 ms budget. Task 4.2 still owns installed Tk opening and the default-interval HTML-only edit qualification.
+The retained app code matches `fe46a76`. It includes the earlier graph-check consolidation, numbered Preview addresses, first-preview Presentation generation and media cache recovery. The reader cache and reduced renderer checks were removed after their installed comparisons. Neither improved median visible latency. The HTTP probe and slide timers remain confined to the benchmark. The default transport, watcher settings and full slide rendering remain in place.
 
-The installed build comparison reduced graph identity requests from 54 to 42 per edit at the median. Both build comparisons and watcher experiments used independent batches with variable timings. The measurements support keeping the current watcher defaults. They do not establish the one-second end-to-end budget. Generation History still spends most of the time exporting, and its slow browser samples warrant further investigation.
+The [follow-up verification](../archive/2026-12-04-optimize-preview-start-and-output-validation/verification.md) records installed direct and history exports and a desktop handler exercise with a substituted launcher. The matched fixture timings remain above the warm 250 ms budget. Installed Tk opening and the other outstanding interaction checks still require qualification.
+
+## Consolidated edit latency review on 2026-12-20
+
+The six data files below contain 210 measured edits. The table selects 60 warm two-slide HTML-only edits with the same installed wheel, default watcher intervals, normal transport and full renderer. They comprise the [HTML-only run](evidence/installed-html-only-2026-12-20.json), the 20 `installed` rows from the [HTTP comparison](evidence/installed-http-reuse-2026-12-20.json) and the 20 two-slide rows from the [rendering profile](evidence/installed-slide-rendering-2026-12-20.json). The three runs used different instrumentation. Their individual medians were 4122, 4042 and 4058 ms. The pooled figures describe this local workload. They are not a replacement for the separate qualification runs.
+
+| Interval in milliseconds | Median | Nearest-rank p90 |
+| --- | ---: | ---: |
+| SDK acknowledgement to Reveal readiness | 4076.5 | 4875 |
+| Acknowledgement to watcher detection | 767.5 | 1046 |
+| Detection to worker start | 101 | 103 |
+| Worker start to slide commit | 2968 | 3337 |
+| Slide commit to Reveal readiness | 270.5 | 548 |
+| Time outside the worker start to slide commit interval | 1157.5 | 1642 |
+
+All 60 edits exceeded one second. Even the shortest worker start to commit interval took 1787 ms. Subtracting that interval from each edit leaves a median of 1157.5 ms. Only 15 edits had at most one second outside that interval. This arithmetic holds other timings fixed and cannot predict the effect of a different architecture. Meeting the target on this host would require reducing or overlapping work on both sides of the worker boundary. A future design should measure detection and verified publication together while preserving the rule that Preview follows successful commits.
+
+The consolidated harness checks phase arithmetic before saving each edit. All 210 saved rows passed a separate arithmetic check. An installed `--html-only --profile-slides --smoke` run passed after consolidation. The six native test modules for automatic publication, output lifecycle, generation publishing, watcher, HTTP transport and gateway passed 71 tests and 12 subtests on the restored app. The retained regression tests cover interrupted delivery binding, state changes with restored timestamps, store ownership, entrypoint isolation and damaged resources.
+
+`UV_NO_SYNC=1 npm run check`, `npm run test:architecture` (103 tests), `npx --no-install openspec validate --all --strict`, the protected file comparison and `git diff --check` passed. The full product suite and rendered books were not rerun.
+
+## Unchanged slide rendering on 2026-12-20
+
+The [40 measured edits and wheel digest](evidence/installed-slide-rendering-2026-12-20.json) use the installed `fe46a76` wheel with the normal transport and neither later production experiment. Follow [Measure unchanged slide rendering](../../../apps/lecturer-plugin/tests/e2e/README.md#measure-unchanged-slide-rendering) to repeat the two independent HTML-only runs. The isolated Logseq host used the default 200 ms poll and 100 ms debounce. Each run primed one edit before 20 measured edits. The larger Publication contains a short paragraph with emphasis on each of the 29 following slides.
+
+All 40 edits passed native readback, commit, changed HTML, phase arithmetic and Reveal readiness checks. Every render kept the same ordered authored slide anchors as its predecessor. Only the first authored slide's fragment changed. The other fragments matched exactly before deck assembly. No fragment was reused. Durations are milliseconds except for percentages. P90 uses nearest rank. Renderer times nest inside Build Presentation and slide times nest inside the renderer.
+
+| Measure | 2 slides median | 2 slides p90 | 30 slides median | 30 slides p90 |
+| --- | ---: | ---: | ---: | ---: |
+| SDK acknowledgement to Reveal readiness | 4058.00 | 5086.00 | 3946.50 | 4569.00 |
+| Acknowledgement to watcher detection | 767.50 | 919.00 | 716.50 | 954.00 |
+| Worker start to slide commit | 2971.50 | 3561.00 | 2854.00 | 3289.00 |
+| Slide commit to Reveal readiness | 268.50 | 520.00 | 263.00 | 968.00 |
+| Prepare Presentation | 709.49 | 960.57 | 1060.85 | 1254.20 |
+| Build Presentation | 188.15 | 267.19 | 227.28 | 323.56 |
+| Full Presentation renderer | 64.70 | 85.54 | 105.63 | 144.80 |
+| Edited slide | 3.80 | 5.52 | 2.77 | 3.44 |
+| All unchanged slides | 2.14 | 3.50 | 61.42 | 97.92 |
+| Unchanged slides as a percentage of acknowledged edit latency | 0.05 | 0.08 | 1.53 | 2.28 |
+| Acknowledged edit latency minus unchanged slide time | 4056.12 | 5083.04 | 3883.89 | 4514.37 |
+| Publish Presentation | 1522.07 | 1836.89 | 1095.93 | 1219.59 |
+
+The subtraction uses each edit's own unchanged slide time. It assumes zero lookup and invalidation cost and unchanged time elsewhere. Even under those assumptions every edit exceeded one second. Host timing varied between separate runs. Their total latency difference does not establish a deck-size effect. The results describe simple text slides only. They do not address expensive media, generated slides or the independent heavy resource workload in task 4.2.
+
+Both installed workloads, `node --check apps/lecturer-plugin/tests/e2e/measure-preview.mjs`, `UV_NO_SYNC=1 npm run check`, `npm run test:architecture`, strict OpenSpec validation, protected snapshot verification and `git diff --check` passed. The full product suite and rendered books were not rerun.
+
+## Installed HTTP connection comparison on 2026-12-20
+
+The [60 measured edits and wheel digest](evidence/installed-http-reuse-2026-12-20.json) use the committed `fe46a76` wheel, excluding both later production experiments. Follow [Compare HTTP connection reuse](../../../apps/lecturer-plugin/tests/e2e/README.md#compare-http-connection-reuse). The isolated two-slide HTML-only workload ran with the installed watcher defaults of 200 ms polling and 100 ms debounce. After priming, each of ten sequences used installed, fresh, reuse, reuse, fresh and installed in that order. Each condition contributed 20 edits. The worker transport varied while polling retained the installed client. This run measures successful HTTP requests on loopback. It does not evaluate TLS, idle connections between edits or changes to background polling.
+
+Every edit passed native readback, the one-commit and changed-HTML checks, phase arithmetic and Reveal readiness on the intended slide. All missed one second. The fresh client opened 586 connections for 586 requests. The reuse client sent 590 requests over 20 connections, one per edit. Socket counts were instrumented only for the two test transports. Concurrent read sharing can change the number of worker requests. Durations are milliseconds. P90 uses nearest rank and the intervals overlap.
+
+| Measure | Installed median | Installed p90 | Fresh median | Fresh p90 | Reuse median | Reuse p90 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Worker connections opened | — | — | 29.0 | 32.0 | 1.0 | 1.0 |
+| Worker requests | 30.0 | 31.0 | 29.0 | 32.0 | 30.0 | 31.0 |
+| Worker transport time | 1168.9 | 1308.0 | 1149.5 | 1298.3 | 1124.0 | 1244.9 |
+| Mean transport time per request within each edit | 39.4 | 43.7 | 40.1 | 43.2 | 38.4 | 41.0 |
+| Graph identity calls | 24.0 | 25.0 | 23.0 | 26.0 | 24.0 | 25.0 |
+| Graph identity transport time | 776.4 | 858.9 | 781.7 | 880.4 | 753.7 | 857.0 |
+| Acknowledgement to watcher detection | 714.0 | 1046.0 | 813.5 | 1010.0 | 746.0 | 932.0 |
+| Worker start to slide commit | 2884.0 | 3185.0 | 2980.0 | 3404.0 | 2936.0 | 3177.0 |
+| Publish Presentation | 1566.2 | 1847.0 | 1597.2 | 1898.8 | 1445.7 | 1767.5 |
+| Slide commit to Reveal readiness | 281.5 | 336.0 | 287.0 | 405.0 | 272.5 | 333.0 |
+| SDK acknowledgement to Reveal readiness | 4042.0 | 4502.0 | 4308.0 | 4919.0 | 4045.5 | 4448.0 |
+
+With the same HTTP client, reuse reduced pooled median transport time by 25.5 ms. Comparing the mean of each condition's two observations within each six-edit sequence, reuse had lower transport time than fresh connections in five of ten sequences. It reached Reveal readiness sooner than the installed transport in six of ten. The fixed ordering and variable watcher and publication times limit causal interpretation of end-to-end differences.
+
+The gateway and HTTP transport tests passed (15 tests and 12 subtests). `node --check apps/lecturer-plugin/tests/e2e/measure-preview.mjs`, `UV_NO_SYNC=1 npm run check`, `npm run test:architecture`, strict OpenSpec validation, protected snapshot verification and `git diff --check` passed. The full product suite and rendered books were not rerun.
+
+## Installed HTML-only Auto Generate on 2026-12-20
+
+The [20 warm samples and wheel digest](evidence/installed-html-only-2026-12-20.json) use `fe46a76` without either later experiment. Follow [Measure HTML-only Auto Generate](../../../apps/lecturer-plugin/tests/e2e/README.md#measure-html-only-auto-generate) with `--html-only --profile-slides`. Logseq 2.0.2, Chromium 149.0.7827.55 and Python 3.13.18 ran on the local host with an isolated graph and one two-slide Publication. The installed watcher used its own 200 ms poll and 100 ms debounce defaults. The initial generation and one priming edit are excluded.
+
+All 20 edits passed SDK readback and phase arithmetic. Each produced one commit, fresh changed HTML and a disabled Document. No Document preparation, compilation or PDF publication occurred. Chromium saw the marker on the original current slide with Reveal ready. The next edit waited for worker completion and two animation frames. There were no functional failures. Acknowledgement to readiness ranged from 2539 to 6796 ms. P90 uses nearest rank. Durations are milliseconds and nested measurements overlap.
+
+| Measure | Median | P90 |
+| --- | ---: | ---: |
+| SDK acknowledgement to Reveal readiness | 4122.0 | 5064.0 |
+| SDK acknowledgement to two-frame observation | 4152.5 | 5124.0 |
+| SDK write to acknowledgement | 163.0 | 209.0 |
+| Acknowledgement to watcher detection | 805.5 | 1034.0 |
+| Detection to worker start | 101.0 | 103.0 |
+| Worker start to slide commit | 2998.0 | 3348.0 |
+| Slide commit to Reveal readiness | 281.5 | 1011.0 |
+| Read publication settings | 298.5 | 336.9 |
+| Prepare Presentation | 815.8 | 1026.4 |
+| Build Presentation | 151.2 | 208.7 |
+| Publish Presentation | 1498.2 | 1810.0 |
+| Job checks while publishing | 464.5 | 554.1 |
+| Validate staged candidate | 147.3 | 339.4 |
+| Worker transport calls | 30.0 | 31.0 |
+| Worker transport time | 1215.5 | 1390.0 |
+| Graph identity calls | 24.0 | 25.0 |
+| Graph identity transport time | 858.8 | 943.4 |
+| SDK write to two-frame observation | 4357.5 | 5256.0 |
+| SDK write to worker completion | 4381.0 | 5062.0 |
+
+Even the shortest worker start to slide commit interval took 2072 ms. Faster polling or paint alone cannot meet the one-second target on this workload. Three edits also took over a second from commit to readiness, including edit 3 at 2616 ms, edit 9 at 1011 ms and edit 19 at 2001 ms. All samples are included. The installed run measures a real host with a synthetic Publication. It does not isolate a causal PDF cost across separate runs or qualify the captured fixture, heavy resources or cold opening.
+
+The combined `--smoke` run verified the existing two-commit path with a changed PDF. `node --check apps/lecturer-plugin/tests/e2e/measure-preview.mjs`, `UV_NO_SYNC=1 npm run check`, `npm run test:architecture`, strict OpenSpec validation, protected snapshot verification and `git diff --check` passed. The full product suite and rendered books were not rerun.
+
+## Presentation renderer checks on 2026-12-20
+
+The [40 measured edits and wheel digests](evidence/installed-render-checks-2026-12-20.json) compare `fe46a76` with that revision plus only the `NativeProcessor._render` change. The offline candidate build used an export of the committed app with the modified processor. Every wheel member except `app/native_processor.py` and the generated `RECORD` matched byte for byte. Both builds used the original Direct Output reader and performed seven reader validations on every edit.
+
+Follow [Profile slide publication](../../../apps/lecturer-plugin/tests/e2e/README.md#profile-slide-publication) with both installed directories. Each ten-edit batch began with a fresh worker, browser context and priming edit at 200 ms polling and 100 ms debounce. The two-slide combined export passed native readback, visible marker and changed PDF checks on all 40 measured edits. Each marker appeared before PDF commit. All phase arithmetic matched. Durations are milliseconds. P90 uses nearest rank. Transport is included in job checks and the checks are included in publication.
+
+| Measure | Baseline median | Baseline p90 | Candidate median | Candidate p90 |
+| --- | ---: | ---: | ---: | ---: |
+| Slide publication job checks | 6.0 | 6.0 | 5.0 | 5.0 |
+| Time in those checks | 329.7 | 399.5 | 311.6 | 363.7 |
+| Slide publication transport calls | 11.0 | 12.0 | 9.0 | 10.0 |
+| Slide publication transport time | 284.6 | 317.4 | 262.5 | 325.1 |
+| Slide publication | 1431.2 | 1667.7 | 1504.5 | 2693.1 |
+| PDF publication including Typst | 2154.7 | 2486.4 | 2239.0 | 4300.7 |
+| Graph identity requests for the whole export | 43.0 | 45.0 | 40.5 | 43.0 |
+| Watcher detection | 661.5 | 963.0 | 744.5 | 903.0 |
+| Worker start to slide commit | 3056.5 | 3258.0 | 3149.5 | 4933.0 |
+| Slide commit to visible text | 294.5 | 341.0 | 323.0 | 386.0 |
+| SDK write to visible text | 4194.0 | 4612.0 | 4249.0 | 6141.0 |
+| SDK write to worker completion | 6660.5 | 7248.0 | 6923.0 | 10785.0 |
+
+The baseline, candidate, candidate and baseline batches had respective medians of 4194, 4130, 4487 and 4162 ms to visible text. The corresponding job-check medians were 338.3, 268.6, 317.6 and 324.6 ms. Every baseline edit performed six slide publication checks and every candidate edit performed five. The second candidate batch also had slower PDF completion. Batch variation prevents attributing the end-to-end difference to the renderer change alone. The comparison does not qualify the HTML-only budget in task 4.2.
+
+The new renderer test failed on the baseline wheel at the extra Presentation check, as expected. Using the installed candidate and a separate copy of the committed tests with the updated automatic publication tests, 61 focused native tests passed across automatic publication, generation publishing, output lifecycle, watcher and target snapshots. Cancellation and graph changes during delivery binding stopped publication before materialization and preserved the prior pointer. The Document renderer still checked the job before and after compilation.
+
+`node --check apps/lecturer-plugin/tests/e2e/measure-preview.mjs`, `UV_NO_SYNC=1 npm run check`, `npm run test:architecture`, `npx --no-install openspec validate --all --strict`, the protected file comparison and `git diff --check` passed. The full product suite and rendered books were not rerun.
+
+## Slide publication profile on 2026-12-20
+
+The [ten warm samples and wheel digest](evidence/installed-slide-phases-2026-12-20.json) use the installed `fe46a76` wheel without reader reuse. Follow [Profile slide publication](../../../apps/lecturer-plugin/tests/e2e/README.md#profile-slide-publication) for the single batch with polling at 200 ms and debounce at 100 ms. The two-slide combined workload passed SDK readback, visible marker and changed PDF checks on every edit. Visible text preceded PDF commit in all ten samples. The worker and browser phase arithmetic matched every row.
+
+Durations are milliseconds and p90 uses nearest rank. The rows overlap. Job checks include session verification, and the final check runs inside installation. Worker transport counts exclude calls already in flight on another thread. This instrumented batch has no paired candidate. The difference from earlier independent batches does not establish a speedup.
+
+| Measure | Median | P90 |
+| --- | ---: | ---: |
+| Slide publication | 1493.7 | 1719.1 |
+| Job checks | 338.4 | 390.0 |
+| Logseq transport calls during slide publication | 10.5 | 12.0 |
+| Logseq transport time during slide publication | 274.7 | 348.3 |
+| Verify prior Document | 62.8 | 128.7 |
+| Stage retained Document files | 70.1 | 97.1 |
+| Materialize Presentation files | 103.5 | 148.7 |
+| Validate staged candidate | 235.7 | 343.6 |
+| Prepare stable build | 165.5 | 261.5 |
+| Install stable build | 129.3 | 182.7 |
+| Write rollback journal | 31.6 | 35.2 |
+| Write pending and completed state | 22.8 | 36.9 |
+| Read Direct Output during slide publication | 44.8 | 56.4 |
+| SDK write to visible text | 4273.5 | 4696.0 |
+| SDK write to worker completion | 6706.5 | 7482.0 |
+
+In `NativeProcessor._render`, the Presentation path checks the job before binding the delivery token and again before materialization. The Document path does compiler work between those checks. A future experiment could measure the two Presentation checks individually and determine whether one can use a local cancellation check while retaining session and job verification before materialization and commit. This profile does not establish the saving from removing a check. No production checks changed.
+
+The installed workload, `node --check apps/lecturer-plugin/tests/e2e/measure-preview.mjs`, `UV_NO_SYNC=1 npm run check` and `npm run test:architecture` passed. This diagnostic did not rerun the full product suite or rendered books.
+
+## Direct Output reads in installed combined exports on 2026-12-20
+
+The [40 measured edits and wheel digests](evidence/installed-direct-reads-2026-12-20.json) compare `fe46a76` with the exact-state reader in `current_build.py` and `published.py`. Follow [Compare installed builds](../../../apps/lecturer-plugin/tests/e2e/README.md#compare-installed-builds-at-fixed-watcher-intervals) with separately installed offline wheels. Both builds used the same two-slide Publication, 200 ms polling and 100 ms debounce. Each completed 20 measured edits after priming. Every edit passed native readback, showed the changed text in Chromium before PDF commit and produced a changed, valid PDF.
+
+Durations are milliseconds. P90 uses nearest rank. Reader time sums the export worker's calls per edit. Publication durations include work such as reader calls and PDF compilation, so the rows overlap.
+
+| Measure | Baseline median | Baseline p90 | Candidate median | Candidate p90 |
+| --- | ---: | ---: | ---: | ---: |
+| Direct Output reader calls | 7.0 | 7.0 | 7.0 | 7.0 |
+| Reader manifest validations | 7.0 | 7.0 | 2.0 | 2.0 |
+| Reader time | 189.3 | 245.5 | 89.6 | 109.5 |
+| Slide publication | 2060.0 | 2479.6 | 2035.7 | 2378.1 |
+| PDF publication including Typst | 2745.7 | 3602.4 | 3376.8 | 3667.0 |
+| Typst compilation | 414.4 | 665.7 | 649.0 | 775.0 |
+| Graph identity requests | 42.0 | 45.0 | 42.0 | 43.0 |
+| Graph identity transport | 1255.3 | 1670.1 | 1389.9 | 1572.4 |
+| All export worker requests | 52.0 | 55.0 | 52.0 | 53.0 |
+| All export worker transport | 1824.4 | 2347.8 | 2022.9 | 2225.0 |
+| Watcher detection | 780.0 | 1020.0 | 772.0 | 1037.0 |
+| Settings and both target preparations | 1605.6 | 2199.6 | 1666.4 | 1945.8 |
+| Worker start to slide commit | 4002.0 | 4888.0 | 4235.0 | 4470.0 |
+| Slide commit to visible text | 312.5 | 420.0 | 264.5 | 315.0 |
+| SDK write to visible text | 5211.5 | 6149.0 | 5425.0 | 5856.0 |
+| SDK acknowledgement to visible text | 5009.0 | 6085.0 | 5239.5 | 5666.0 |
+| SDK write to worker completion | 8177.0 | 9879.0 | 8902.0 | 9811.0 |
+
+The four ten-edit batches ran in baseline, candidate, candidate and baseline order. Their median reader times were 173.7, 84.5, 96.1 and 189.3 ms. Each candidate edit avoided five of seven manifest validations. Median times to visible text were 4104, 5446, 5282.5 and 5674.5 ms. Median completion times were 6752.5, 8888.5, 9087 and 9779.5 ms. Both candidate batches fell between the baseline batches for each end-to-end measure. Transport and compiler times also varied. This comparison cannot isolate the reader's effect on end-to-end latency or qualify task 4.2.
+
+The 141 focused native tests passed with `.venv/bin/python -m pytest -q --basetemp=/tmp/speed-run/publication/tests tests/native/test_{output_lifecycle,current_build,explicit_build,automatic_publication,artifact_store,preview,generation_publisher,performance,ui_pipeline,watcher}.py` from `apps/lecturer-app`. These include same-size state changes with restored timestamps, graph and store mismatch, entrypoint isolation and resource corruption. `UV_NO_SYNC=1 npm run check` and `npm run test:architecture` passed, including 103 architecture suite tests. The full product suite and rendered books were not rerun for this experiment.
 
 ## Graph checks in installed combined exports on 2026-12-19
 

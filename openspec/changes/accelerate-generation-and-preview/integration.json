@@ -17,7 +17,7 @@
     },
     {
       "path": "design.md",
-      "sha256": "0dace6c3717c0a1d610a13631ef9022e2e7b2c05be0df31e970a9950ec73b330"
+      "sha256": "3061d3658697965864195f130297b87242b0a6b716432a79c2c57c37410929c4"
     },
     {
       "path": "domain-model-changes.md",
@@ -68,8 +68,32 @@
       "sha256": "6c8e5cb09b622f48d0d0566ddebea55005b5cbbca405f653f776d07fd31d0acf"
     },
     {
+      "path": "evidence/installed-direct-reads-2026-12-20.json",
+      "sha256": "21980feecddef47b2ba498c310d85a1048ee1b9235e9c866cabd9b2b5e8bf16e"
+    },
+    {
       "path": "evidence/installed-graph-checks-2026-12-19.json",
       "sha256": "1c7fa65530b8f73f860997a6805d3b38ce1312febbd0612cf8c8efdbaf7fe6ea"
+    },
+    {
+      "path": "evidence/installed-html-only-2026-12-20.json",
+      "sha256": "32b9085645393e389eb2b1ed8e899b534bae3d8e1982fc476e148a1ba48c8c5e"
+    },
+    {
+      "path": "evidence/installed-http-reuse-2026-12-20.json",
+      "sha256": "994c0bbf87d2b69e63ff1b2162134b38311980e24337cea3a1a0619c13db352b"
+    },
+    {
+      "path": "evidence/installed-render-checks-2026-12-20.json",
+      "sha256": "7a00319fb5bf652d202ba3358bf445a4a90ddb21e5ea86a782086ca4fa513072"
+    },
+    {
+      "path": "evidence/installed-slide-phases-2026-12-20.json",
+      "sha256": "952c0b067c4661c0aac6d55eeff1e4610b34c11d362b628d37ce67278e27a224"
+    },
+    {
+      "path": "evidence/installed-slide-rendering-2026-12-20.json",
+      "sha256": "fe5ba500bed9bc9566262b7b518ee29bf918af0c30ebd0a66659d67b3fe50970"
     },
     {
       "path": "evidence/protected-snapshot-9487cbf.txt",
@@ -93,11 +117,11 @@
     },
     {
       "path": "tasks.md",
-      "sha256": "50589becc22feb7bc3058e3a5223997d07373c165765dfff39eb0525dfae46bc"
+      "sha256": "b531d04282d9d2bf96dd1300940ba68a32b97073653834cbbe79707e35bca8e6"
     },
     {
       "path": "verification.md",
-      "sha256": "9798e411f35802635df839a2002577b6df306c50c8064cb39c0da4f73bd33082"
+      "sha256": "f85363d471c0b31d38617d9d7cd5017c228871b95d25205efaff2a7647d490b2"
     }
   ],
   "requirements": {

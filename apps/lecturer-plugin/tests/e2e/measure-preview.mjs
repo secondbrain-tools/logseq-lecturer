@@ -1,4 +1,4 @@
-/** Isolated Logseq edit to visible Chromium slide and completed Typst PDF. */
+/** Isolated Logseq edit to visible Chromium slide and optional Typst PDF. */
 import { chromium, expect } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -7,9 +7,9 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { withHost, outputRoot, writeJson } from './runtime.mjs';
 import { initializeGraph, call, readyHost } from './host.mjs';
-import { ensureLayoutSchema } from './schema-fixture.mjs';
+import { ensureLayoutSchema, ensureRibbonSchema } from './schema-fixture.mjs';
 import definition from '../../config/schema.js';
-import { resolveSchema, entityUuid } from '../../src/model.js';
+import { resolveSchema, entityUuid, entityId } from '../../src/model.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const python = process.env.LECTURER_CONTEXT_PYTHON;
@@ -18,14 +18,37 @@ if (!site || !python || !process.env.LOGSEQ_E2E_PROFILE) throw Error('Specify an
 const samples = [];
 const baseline = process.env.LECTURER_BASELINE_INSTALLED;
 if (baseline && path.resolve(baseline)===path.resolve(site)) throw Error('Use distinct wheel directories');
-const count = process.argv.includes('--smoke') ? 1 : 10;
-const name = count === 1 ? 'preview-smoke' : baseline ? 'preview-comparison' : 'preview-workload';
+const compareHttp = process.argv.includes('--compare-http');
+const renderSlides = process.argv.includes('--profile-render') ? (process.argv.includes('--large') ? 30 : 2) : 0;
+if (renderSlides && compareHttp) throw Error('Run renderer and transport experiments separately');
+const htmlOnly = renderSlides > 0 || compareHttp || process.argv.includes('--html-only');
+const smoke = process.argv.includes('--smoke');
+const httpOrder = ['installed','fresh','reuse','reuse','fresh','installed'];
+const profileSlides = process.argv.includes('--profile-slides');
+if (htmlOnly && baseline) throw Error('HTML-only timings use one installed wheel');
+if (profileSlides && baseline && smoke) throw Error('Slide comparisons require full batches');
+if (process.argv.includes('--large') && !renderSlides) throw Error('--large requires --profile-render');
+
+function workload() {
+  const suffix = smoke ? '-smoke' : '';
+  if (compareHttp) return {name:'preview-http'+suffix, count:httpOrder.length*(smoke ? 1 : 10)};
+  if (htmlOnly) {
+    const mode = renderSlides ? 'render-'+renderSlides : 'html';
+    return {name:'preview-'+mode+suffix, count:smoke ? 1 : 20};
+  }
+  if (profileSlides) return {name:baseline ? 'preview-slide-comparison' : 'preview-slides'+suffix, count:smoke ? 1 : 10};
+  if (smoke) return {name:'preview-smoke', count:1};
+  return {name:baseline ? 'preview-comparison' : 'preview-workload', count:10};
+}
+
+const {name,count} = workload();
 
 await withHost(async context => {
   const { page, config } = context;
   const initial = await initializeGraph(context);
   const schema = await resolveSchema(definition);
-  await ensureLayoutSchema(initial.frame, schema);
+  if (htmlOnly) await ensureRibbonSchema(initial.frame, schema);
+  else await ensureLayoutSchema(initial.frame, schema);
   await page.reload({waitUntil:'domcontentloaded'});
   const { frame, nativeGraphUuid, host, build } = await readyHost(context);
   if (initial.nativeGraphUuid !== nativeGraphUuid) throw Error('Graph changed');
@@ -38,9 +61,20 @@ await withHost(async context => {
     return row;
   }
   const lecture = await insert(workspace,'Preview timing','publication');
+  if (htmlOnly) {
+    const outputs = schema.properties.find(p=>p.key==='outputs');
+    const choice = outputs.choices.find(c=>c.key==='presentation');
+    const id = entityId(await edit('getBlock',choice.uuid));
+    await edit('upsertBlockProperty',entityUuid(lecture),outputs.apiKey,[id],{entityId:true});
+  }
   const slide = await insert(lecture,'Edit example','slide');
   const block = entityUuid(await insert(slide,'Preview sample initial'));
-  await insert(lecture,'Following slide','slide');
+  if (renderSlides > 2) {
+    for (let i=2;i<=renderSlides;i++) {
+      const following=await insert(lecture,'Example '+i,'slide');
+      await insert(following,'A paragraph with **emphasis** and a short example '+i+'.');
+    }
+  } else await insert(lecture,'Following slide','slide');
   await page.evaluate(()=>window.apis.doAction(['server/do','start']));
   await expect.poll(async()=> {
     const response=await fetch(config.api.url,{
@@ -54,7 +88,7 @@ await withHost(async context => {
   const metadata = {logseq:host.version,chromium:browser.version(),plugin:build.fingerprint};
   const save = () => writeJson(path.join(outputRoot,name+'-samples.json'),{metadata,samples});
   try {
-    const intervals = count===1 ? [200] : baseline ? [200,200,200,200] : [200,500,500,200];
+    const intervals = htmlOnly || (profileSlides && !baseline) || smoke ? [200] : baseline ? [200,200,200,200] : [200,500,500,200];
     for (const [batch,poll] of intervals.entries()) {
       const useBaseline = baseline && count>1 && (batch===0 || batch===3);
       const debounce = poll/2;
@@ -70,35 +104,60 @@ await withHost(async context => {
       try {
         child.stdin.write(JSON.stringify({installed_site:useBaseline ? baseline : site,api:config.api,graph:nativeGraphUuid,
           publication:entityUuid(lecture),catalog:path.resolve(here,'../../../../template-modules'),
-          watcher:{poll,debounce}})+'\n');
+          htmlOnly,profileSlides,renderSlides,watcher:{poll,debounce}})+'\n');
         const ready = await read();
         Object.assign(metadata,ready.versions);
         await view.goto(ready.url);
         await view.waitForFunction(()=>document.querySelector('iframe').contentWindow.LecturerDeck?.isReady());
-        await view.evaluate(()=>{
+        const slideId = await view.evaluate(()=>{
           const deck=document.querySelector('iframe').contentWindow.LecturerDeck;
           const slide=deck.getSlides().find(s=>s.textContent.includes('Preview sample'));
           deck.slide(deck.getIndices(slide).h);
+          return slide.id;
         });
+        if (htmlOnly && !slideId) throw Error('Missing slide identity');
         for(let i=0;i<=count;i++){
           const marker='Preview sample '+batch+'-'+String(i).padStart(3,'0');
-          child.stdin.write('arm\n');
+          const variant = compareHttp && i ? httpOrder[(i-1)%httpOrder.length] : 'installed';
+          child.stdin.write(variant==='installed' ? 'arm\n' : 'arm '+variant+'\n');
           await read();
           const start=Date.now();
           await edit('updateBlock',block,marker);
           const ack=Date.now();
-          const paint=view.waitForFunction(text=>{
-            const slide=document.querySelector('iframe').contentDocument?.querySelector('section.present');
-            return slide?.innerText.includes(text);
-          },marker,{timeout:120000}).then(()=>view.evaluate(()=>new Promise(resolve=>
-            requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(Date.now()))))));
-          const [visible,result,row]=await Promise.all([paint,read(),edit('getBlock',block)]);
+          const paint=view.waitForFunction(({marker,slideId,htmlOnly})=>{
+            const frame=document.querySelector('iframe');
+            const slide=frame.contentDocument?.querySelector('section.present');
+            if (!slide?.innerText.includes(marker)) return false;
+            if (htmlOnly) {
+              const deck=frame.contentWindow.LecturerDeck;
+              if (!deck?.isReady() || deck.getCurrentSlide()!==slide || slide.id!==slideId) return false;
+            }
+            return Date.now();
+          },{marker,slideId,htmlOnly},{timeout:120000}).then(async handle=>{
+            const visible=await view.evaluate(()=>new Promise(resolve=>
+              requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(Date.now())))));
+            const readyAt=await handle.jsonValue();
+            await handle.dispose();
+            return {visible,readyAt};
+          });
+          const [{visible,readyAt},result,row]=await Promise.all([paint,read(),edit('getBlock',block)]);
           if (![row.content,row.title].includes(marker)) throw Error('Native readback mismatch');
           const {detected,started,slides,pdf,finished,...timing}=result;
           const sample={batch,poll,debounce,edit:i,ack:ack-start,detect:detected-start,
             scheduling:started-detected,startToSlides:slides-started,slidesToPaint:visible-slides,
-            visible:visible-start,slidesToPdf:pdf-slides,finalRefresh:finished-pdf,total:finished-start,...timing};
+            visible:visible-start,finalRefresh:finished-(pdf ?? slides),total:finished-start,...timing};
+          if (htmlOnly) {
+            sample.ackToReady=readyAt-ack;
+            sample.slidesToReady=readyAt-slides;
+          } else sample.slidesToPdf=pdf-slides;
+          if (compareHttp) sample.variant = variant;
           if (baseline && count>1) sample.variant = useBaseline ? 'baseline' : 'candidate';
+          const commit = sample.detect + sample.scheduling + sample.startToSlides;
+          if (sample.total !== commit + (sample.slidesToPdf ?? 0) + sample.finalRefresh ||
+              sample.visible !== commit + sample.slidesToPaint ||
+              (htmlOnly && sample.ackToReady !== commit + sample.slidesToReady - sample.ack)) {
+            throw Error('Inconsistent Preview phase timings');
+          }
           console.log(JSON.stringify(sample));
           if(i){samples.push(sample);await save();}
         }
