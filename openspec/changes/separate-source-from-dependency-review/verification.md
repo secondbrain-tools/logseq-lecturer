@@ -1,0 +1,14 @@
+# Verification on 2026-12-20
+
+## Conclusion
+
+The dependency comparison accepts the Preview edits without a new inventory. Main at `71a4df3` and this checkout have byte-identical `licenses/review.json` files. The only differences between the recorded fingerprints and the observed files are `native-session.js` and `native-runtime.js`. They rebind the browser session and signal Preview before Reveal starts. Neither edit adds a dependency, changes the license grant or alters native packaging. The original source-only checklist item is therefore resolved. No release approval was granted.
+
+## Evidence
+
+- Before implementation the new source edit and package tests failed. Afterwards the focused review and material tests passed. Negative cases cover new and missing paths, a changed vendored script, manifests, license texts, changed notice references, stale product bytes and invalid approval decisions.
+- `python3 scripts/license_inputs.py --base 71a4df3e885c828fece692ffc1c57fa41bab5ee2` checked 58 records. The PR workflow uses this command. The inventory and native evidence review remain separate from product qualification.
+- `UV_NO_SYNC=1 npm run check`, `npm run test:architecture` and `UV_NO_SYNC=1 npm run build` passed. The release review graph negative control rejects adapter imports. The package checks used `check_entries` on all 357 wheel entries and 365 source distribution files and `check_plugin_license` on the built ZIP. No AppImage was built or qualified locally.
+- `./scripts/book.sh build` and the selected schema’s source-only and rendered documentation checks passed. The maintainer procedure distinguishes changes to dependencies and license references from rebuilding changed candidate bytes.
+
+Source classification cannot detect third-party code pasted into an existing project file. The maintainer must report such changes. A new source path still requires classification. Publication of the requirement delta remains separate.

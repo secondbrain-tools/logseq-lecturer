@@ -37,6 +37,23 @@ def approval_problems(decision, review_hash):
     return errors
 
 
+def is_project_source(row, path):
+    """Only listed first-party source may vary independently of the review."""
+    return (
+        row["name"] == "Logseq Lecturer template and export resources"
+        and row.get("license") == "MIT"
+        and path in row["inputs"]
+        and path not in row.get("notices", ())
+        and path.startswith(
+            (
+                "apps/lecturer-app/app/renderer/resources/",
+                "apps/lecturer-app/app/builtin_artifacts/",
+            )
+        )
+        and path.endswith((".js", ".css", ".html", ".typ"))
+    )
+
+
 def review_dependencies(observed, records, previous=()):
     """Return all discrepancies, including stale entries. Never rewrite a review."""
     errors = []
@@ -68,7 +85,7 @@ def review_dependencies(observed, records, previous=()):
             covered[path] += 1
             if path not in observed:
                 errors.append(f"{label}: remove stale input {path}")
-            elif observed[path] != digest:
+            elif observed[path] != digest and not is_project_source(row, path):
                 errors.append(f"{label}: review changed bytes or linkage at {path}")
     for path in sorted(observed.keys() - covered.keys()):
         errors.append(f"{path}: classify new dependency and provide review evidence")

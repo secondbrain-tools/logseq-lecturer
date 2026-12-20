@@ -147,6 +147,67 @@ class DistributionChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "pending: Verify the launcher"):
                 materials.materials(Path(tmp), {"artifacts": self.hashes})
 
+    def test_source_edits_keep_review_but_dependencies_and_notices_stay_pinned(self):
+        facts = inputs.collect_inputs()
+        prefix = "apps/lecturer-app/app/"
+        for suffix in (
+            "renderer/resources/runtime/native-session.js",
+            "builtin_artifacts/templates/suite-default/template/layout.css",
+            "builtin_artifacts/templates/suite-default/presentation.html",
+            "builtin_artifacts/templates/suite-default/presentation.typ",
+        ):
+            facts[prefix + suffix] = inputs.digest(b"local edit")
+        self.assertEqual(review_dependencies(facts, self.rows, self.rows), [])
+
+        for suffix in (
+            "renderer/resources/LECTURER-LICENSE.txt",
+            "builtin_artifacts/templates/suite-default/template/LICENSE",
+            "builtin_artifacts/templates/suite-default/manifest.yaml",
+            "builtin_artifacts/apps/lecturer-demo/app/three.js",
+            "renderer/resources/runtime/new.js",
+        ):
+            path = prefix + suffix
+            with self.subTest(path=path):
+                changed = {**facts, path: inputs.digest(b"changed")}
+                self.assertIn(path, str(review_dependencies(changed, self.rows)))
+        missing = prefix + "renderer/resources/runtime/native-session.js"
+        del facts[missing]
+        self.assertIn(missing, str(review_dependencies(facts, self.rows)))
+
+    def test_source_exclusion_does_not_cover_notice_references(self):
+        facts = inputs.collect_inputs()
+        path = "apps/lecturer-app/app/renderer/resources/runtime/native-session.js"
+        row = next(r for r in self.rows if path in r["inputs"])
+        changed = dict(row, notices=[*row["notices"], path])
+        rows = [changed if r is row else r for r in self.rows]
+        facts[path] = inputs.digest(b"changed notice")
+        errors = review_dependencies(facts, rows, self.rows)
+        self.assertIn("update review evidence", str(errors))
+        self.assertIn(path, str(errors))
+
+    def test_package_must_match_live_source_even_when_approval_is_reused(self):
+        resource = "app/renderer/resources/runtime/native-runtime.js"
+        path = "apps/lecturer-app/" + resource
+        row = next(r for r in self.rows if path in r["inputs"])
+        original = (inputs.APP / resource).read_bytes()
+        with tempfile.TemporaryDirectory() as tmp, patch.object(inputs, "ROOT", Path(tmp)):
+            source = Path(tmp) / path
+            source.parent.mkdir(parents=True)
+            source.write_bytes(original + b"\n// project edit")
+            # Restrict the fixture to the source file and its real notice.
+            notice = row["notices"][0]
+            (Path(tmp) / notice).write_bytes((inputs.APP / notice.removeprefix("apps/lecturer-app/")).read_bytes())
+            rows = [dict(row, inputs={k: row["inputs"][k] for k in (path, notice)})]
+            entries = {
+                "app/licenses/notices.json": inputs.digest(inputs.bundled(rows)),
+                "app/renderer/resources/LECTURER-LICENSE.txt": row["inputs"][notice],
+                resource: inputs.digest(source.read_bytes()),
+            }
+            inputs.check_entries(entries, rows, "wheel")
+            entries[resource] = inputs.digest(original)
+            with self.assertRaisesRegex(ValueError, resource):
+                inputs.check_entries(entries, rows, "wheel")
+
     def test_added_package_and_replaced_script_report_exact_path(self):
         facts = inputs.collect_inputs()
         facts["python/unreviewed"] = "8" * 64
