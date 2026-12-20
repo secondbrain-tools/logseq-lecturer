@@ -113,7 +113,7 @@
     },
     {
       "path": "impact.md",
-      "sha256": "399d57438e9e25425297e42c99ffea70fa6e71d95f9df307fea6b0f1391376e8"
+      "sha256": "a217924af50d69712d108e1bb3adc2564e4a27718039f34836943f4f0c9781aa"
     },
     {
       "path": "proposal.md",
@@ -129,7 +129,7 @@
     },
     {
       "path": "verification.md",
-      "sha256": "2070ec0d7106e2d18711e089d7ae05b8e6f0b18cea1648269060728750253f2b"
+      "sha256": "6b876648f24126ecf4208a295d95b78fb23f76b73de480b46e6f1ef17c024dae"
     }
   ],
   "requirements": {

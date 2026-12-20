@@ -39,7 +39,9 @@ Update the Runtime view and describe the measured latency and limits in Quality 
 
 ## Slide reference impact
 
-- `apps/lecturer-app/app/native_processor.py` no-impact — The existing plan and target selection determine the same Slide references. Delivery binding and private staging occur after rendering. Neither changes source locations or visibility.
+- `apps/lecturer-app/app/native_processor.py` no-impact — Preview binds the delivery identity after rendering the Presentation plan. Publishing slides before the PDF preserves Slide selection, reference numbering and source locations.
+- `apps/lecturer-app/app/logseq/target_snapshot.py` no-impact — Consolidating host checks leaves Presentation eligibility and the ordered Slide inputs unchanged. The native read pass still checks the graph on entry and exit.
+- `openspec/changes/accelerate-generation-and-preview/specs/suite-foundation/spec.md` no-impact — Preview links address positions in the rendered Presentation. They do not assign Slide reference numbers or change which Slides are eligible.
 
 ## Session runtime distribution
 

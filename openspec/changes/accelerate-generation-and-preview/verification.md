@@ -45,6 +45,10 @@ An independent `verify-change` review of `19cfb61` mapped all 29 tasks and three
 
 Four cache assertions failed before the fixes. After the fixes, the Lecturer app passed 16 tests in `test_preview.py` and the focused Tk form case combined, plus 77 tests across `test_watcher.py`, `test_performance.py`, `test_automatic_publication.py`, `test_ui_pipeline.py` and `test_cli_settings.py`. All seven `preview-status.spec.mjs` cases and the separate `tests/e2e/preview-browser.mjs` run passed in Chromium. `UV_NO_SYNC=1 npm run check`, `npm run test:architecture` (103 tests) and `npm run contracts:check` passed. This review used targeted regression runs. The earlier full suite and installed latency measurements were not repeated.
 
+### Pull request checks on 2026-12-20
+
+Both Suite CI runs on PR #2 stopped at the Slide reference impact check. The initial explanation used the plural “references”, which the checker did not recognize. The review also needed to cover the snapshot adapter and the foundation delta. The revised assessment covers all three paths relative to `71a4df3`. The separate dependency review checks the updated inventory against the same base.
+
 ## Repeated native queries on 2026-12-20
 
 The [20 warm HTML-only edits and wheel digest](evidence/installed-query-overlap-2026-12-20.json) use the normal transport and default watcher intervals on `fe46a76`. Follow [Measure repeated native queries](../../../apps/lecturer-plugin/tests/e2e/README.md#measure-repeated-native-queries). Each edit passed native readback, changed HTML, single commit, disabled Document, slide identity and Reveal readiness checks.
