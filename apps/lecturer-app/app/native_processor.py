@@ -29,7 +29,7 @@ from app.template_architecture import TemplateCatalog,TemplateCompositionResolve
 from app.template_architecture.input_resources import bind_native_inputs
 from app.template_architecture.materializer import check_declared_resources
 from app.renderer.resource_bundle import snapshot_bundle
-from app.renderer.presentation import PresentationRenderer
+from app.renderer.presentation import EMPTY_DELIVERY, PresentationRenderer, bind_delivery
 from app.renderer.typst_renderer import DocumentRenderer
 from app.renderer.browser import browser_pane,browser_data
 from app.renderer.composition_static import staged_composition
@@ -327,7 +327,7 @@ class NativeProcessor:
         if descriptors!=tools.tool_descriptors(prepared.snapshot.assets,document_svg=prepared.plan.target==Target.DOCUMENT):raise NativeDataError('MEDIA_TOOL_CHANGED')
         observed=ObservedMetadata(metadata)
         with timed_step('Render output source'):
-            payload,entry,renderer_diagnostics=self._payload(prepared,composition,captured,media,files,clock,observed,'00000000-0000-4000-8000-000000000000')
+            payload,entry,renderer_diagnostics=self._payload(prepared,composition,captured,media,files,clock,observed,EMPTY_DELIVERY)
         if prepared.plan.target==Target.DOCUMENT and animated(prepared.plan):renderer_diagnostics=(*renderer_diagnostics,{'code':'DOCUMENT_ANIMATION_STATIC'})
         desired=target_fingerprint(prepared.plan,composition_fingerprint=captured.fingerprint,resources={**{r.relative_path.as_posix():r.sha256 for r in captured.resources},**{k:sha(v) for k,v in payload.items()}},compiler=inputs.compiler if prepared.plan.target==Target.DOCUMENT else None,metadata=metadata,renderer_sha256=inputs.renderer_sha256,rendered_source=payload['main.typ' if prepared.plan.target==Target.DOCUMENT else 'index.html'])
         spec=None
@@ -391,8 +391,10 @@ class NativeProcessor:
         return generated,entry,result.diagnostics
     def _render(self,build,stage,target,clock,job,cancel):
         self._check(job,cancel)
-        if target=='presentation':generated,entry,diagnostics=self._payload(build.prepared,build.composition,build.captured,build.media,build.files,clock,build.metadata,stage.generation_id)
-        else:generated=dict(build.payload);entry='main.pdf'
+        generated = dict(build.payload)
+        entry = 'index.html' if target == 'presentation' else 'main.pdf'
+        if target == 'presentation':
+            generated[entry] = bind_delivery(generated[entry], build.prepared.plan.publication.identity, stage.generation_id)
         complete=build.captured.with_generated(generated)
         if target=='document':
             workspaces=self.root/'.workspaces';workspaces.mkdir(exist_ok=True)
@@ -406,7 +408,7 @@ class NativeProcessor:
             complete=complete.with_generated({'main.pdf':pdf})
         self._check(job,cancel)
         with timed_step('Materialize output files'):
-            materialized=self.materializer.materialize(build.composition,stage.directory/target,snapshot=complete)
+            materialized=self.materializer.materialize(build.composition,stage.directory/target,snapshot=complete, direct_stage=self.direct)
         dependencies=[{'path':target+'/'+f.relative_path.as_posix(),'sha256':f.sha256,'bytes':f.size,'storage':'immutable-cache-link' if f.strategy=='symlink' else 'copy','cacheDigest':f.sha256 if f.strategy=='symlink' else None} for f in materialized.files]
         inputs=[{'kind':d.kind,'identity':d.identity,'sha256':d.sha256} for d in build.prepared.snapshot.dependencies]
         inputs.append({'kind':'composition','identity':'captured-composition','sha256':build.captured.fingerprint})
@@ -463,11 +465,37 @@ class NativeProcessor:
             report.raise_if_errors()
             return report
 
-    def export(self,identity,*,requested=TARGETS,requests=None,cancel=None,clock=None,changed_only=False,progress=None):
+    def export(self,identity,*,requested=TARGETS,requests=None,cancel=None,clock=None,changed_only=False,
+               progress=None,on_presentation=None):
         with export_progress(progress), timed_step('Export'):
-            return self._export(identity,requested=requested,requests=requests,cancel=cancel,clock=clock,changed_only=changed_only)
+            return self._export(identity, requested=requested, requests=requests, cancel=cancel, clock=clock,
+                                changed_only=changed_only, on_presentation=on_presentation)
 
-    def _export(self,identity,*,requested=TARGETS,requests=None,cancel=None,clock=None,changed_only=False):
+    def _publish_prepared(self, job, builds, desired, title, clock, cancel):
+        renderers = {
+            target: lambda stage, name: self._render(builds[name], stage, name, clock, job, cancel)
+            for target in job.data['requestedTargets'] if target in builds
+        }
+        # OutputLifecycle checks the session and job under lock before reuse or rendering.
+        if cancel.is_set():
+            raise NativeDataError('GENERATION_CANCELLED')
+        with timed_step('Publish direct output' if self.direct else 'Publish generation'):
+            adapter = DirectPublisher(self.publisher, lambda: self._check(job, cancel)) if self.direct else None
+            return OutputLifecycle(self.publisher, publication=adapter).publish(
+                job, desired_fingerprints=desired, display_title=title, renderers=renderers,
+                created_at=clock.timestamp.isoformat())
+
+    def _finish_failed_job(self, job, cancel, error):
+        if cancel.is_set() or getattr(error, 'code', None) in ('GENERATION_CANCELLED', 'NATIVE_CANCELLED'):
+            self.publisher.cancel(job)
+        elif getattr(error, 'code', None) == 'GENERATION_SUPERSEDED':
+            self.publisher.set_state(job, 'superseded')
+        else:
+            self.publisher.set_state(job, 'failed', diagnostics=[
+                {'code': getattr(error, 'code', 'PREFLIGHT_OR_GENERATION_FAILED'), 'message': str(error)[:3000]}])
+
+    def _export(self,identity,*,requested=TARGETS,requests=None,cancel=None,clock=None,changed_only=False,
+                on_presentation=None,predecessor=None):
         cancel=JobCancellation(cancel,self.config.get('job-timeout-seconds',300))
         requested=tuple(dict.fromkeys(requested))
         if set(requested)-set(TARGETS):raise NativeDataError('TARGET_REQUEST_INVALID')
@@ -476,13 +504,21 @@ class NativeProcessor:
         with timed_step('Read publication settings'):
             header=SnapshotAcquirer(self.repository,verify_consistency=verify_consistency).acquire_header(identity,cancel=cancel);root=next(v for v in header.entities.values() if v['uuid']==identity.publication_uuid)
         outputs=NativeDecoder(header).field(root,'outputs');enabled=tuple(outputs['value']) if outputs['state']=='value' else TARGETS
-        config_hash=fingerprint({'config':self.config,'requests':model_data(requests or {}),'requested':requested,'contracts':plain(load_contracts()['manifest']['files'])})
+        ordered = on_presentation is not None and set(requested) == set(enabled) == set(TARGETS)
+        if ordered:
+            requested = ('presentation',)
+        def config_digest(targets):
+            return fingerprint({'config':self.config,'requests':model_data(requests or {}),'requested':targets,
+                                'contracts':plain(load_contracts()['manifest']['files'])})
+        config_hash = config_digest(requested)
+        document_hash = config_digest(('document',)) if ordered else None
         writer = self.publisher.build_writer
         allocated = self.publisher.locations.record(identity) is not None and (writer is None or writer.has_allocation(identity))
         ancestors = self.repository.output_ancestry(root, self.hierarchy_depth, session=header.session, cancel=cancel) if self.hierarchy_depth and not allocated else ()
         placement = (self._graph_label() if self.include_graph else None, ancestors, root.get('title', ''))
         if isinstance(writer,ExplicitBuildWriter):writer.claim(identity)
-        job=self.publisher.begin(identity,session_epoch=header.session.epoch,snapshot_id=header.snapshot_id,snapshot_fingerprint=header.fingerprint,config_fingerprint=config_hash,enabled=enabled,requested=requested,placement=placement)
+        job=self.publisher.begin(identity,session_epoch=header.session.epoch,snapshot_id=header.snapshot_id,snapshot_fingerprint=header.fingerprint,config_fingerprint=config_hash,enabled=enabled,requested=requested,placement=placement,
+                                 predecessor=predecessor,cancel_event=cancel)
         diagnostics=[];builds={};desired={t:fingerprint(['disabled',identity.key,t]) for t in TARGETS}
         try:
             self.publisher.set_state(job,'acquiring');self._check(job,cancel)
@@ -533,18 +569,48 @@ class NativeProcessor:
                     )
             accepted_fingerprint=fingerprint({'header':header.fingerprint,'targets':{t:b.prepared.snapshot.fingerprint for t,b in builds.items()}})
             job=self.publisher.bind_snapshot(job,snapshot_id=str(uuid4()),snapshot_fingerprint=accepted_fingerprint,config_fingerprint=config_hash,enabled=enabled,requested=effective)
-            renderers={t:(lambda stage,target,t=t:self._render(builds[t],stage,target,clock,job,cancel)) for t in effective if t in enabled}
-            self._check(job, cancel)
-            with timed_step('Publish direct output' if self.direct else 'Publish generation'):
-                adapter = DirectPublisher(self.publisher, lambda: self._check(job, cancel)) if self.direct else None
-                generation=OutputLifecycle(self.publisher, publication=adapter).publish(job,desired_fingerprints=desired,display_title=(next(iter(builds.values())).prepared.publication.root.title if builds else root.get('title','')),renderers=renderers,created_at=clock.timestamp.isoformat())
-            return ExportResult(generation,job,DiagnosticReport(tuple(diagnostics)),immutable(desired))
+            title = next(iter(builds.values())).prepared.publication.root.title if builds else root.get('title', '')
+            generation = self._publish_prepared(job, builds, desired, title, clock, cancel)
+            first = ExportResult(generation, job, DiagnosticReport(tuple(diagnostics)), immutable(desired))
         except BuildUpdateIncomplete:
             raise
         except BaseException as error:
-            if (cancel is not None and cancel.is_set()) or getattr(error,'code',None) in ('GENERATION_CANCELLED','NATIVE_CANCELLED'):self.publisher.cancel(job)
-            elif getattr(error,'code',None)=='GENERATION_SUPERSEDED':self.publisher.set_state(job,'superseded')
-            else:self.publisher.set_state(job,'failed',diagnostics=[{'code':getattr(error,'code','PREFLIGHT_OR_GENERATION_FAILED'),'message':str(error)[:3000]}])
+            self._finish_failed_job(job, cancel, error)
+            if (ordered and getattr(error, 'code', None) == 'RETAINED_TARGET_UNAVAILABLE'
+                    and error.source_uuid == 'document'):
+                # Repair needs both targets. Fence this retry against a newer request too.
+                return self._export(identity, requested=TARGETS, requests=requests, cancel=cancel,
+                                    clock=clock, changed_only=changed_only, predecessor=job)
+            raise
+
+        if not ordered or 'document' not in enabled or generation.manifest['targets']['document']['status'] == 'fresh':
+            return first
+        on_presentation(first)
+        report_progress('Presentation available. Updating the Document.')
+        try:
+            if 'document' not in builds:
+                # A non-requested target's preparation errors were warnings in the
+                # slide phase. Run Document preflight as required to report them.
+                return self._export(identity, requested=('document',), requests=requests, cancel=cancel,
+                                    clock=clock, changed_only=changed_only, predecessor=job)
+            # Reuse the accepted snapshot, with a new publication sequence and
+            # base revision. Only the new job can publish the PDF.
+            document = self.publisher.begin(
+                identity, session_epoch=header.session.epoch, snapshot_id=job.data['snapshotId'],
+                snapshot_fingerprint=accepted_fingerprint, config_fingerprint=document_hash,
+                enabled=enabled, requested=('document',), placement=placement,
+                predecessor=job, cancel_event=cancel)
+            try:
+                final = self._publish_prepared(document, builds, desired, title, clock, cancel)
+            except BuildUpdateIncomplete:
+                raise
+            except BaseException as error:
+                self._finish_failed_job(document, cancel, error)
+                raise
+            return replace(first, generation=final, job=document)
+        except Exception:
+            if not cancel.is_set():
+                report_progress('Document update failed. The published Presentation remains available.')
             raise
 
 Processor=NativeProcessor

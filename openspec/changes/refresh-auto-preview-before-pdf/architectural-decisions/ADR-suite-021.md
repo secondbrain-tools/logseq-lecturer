@@ -1,4 +1,4 @@
-# ADR-suite-011: Publish the automatic Presentation before the Document
+# ADR-suite-021: Publish the automatic Presentation before the Document
 
 Status: Proposed
 Date: 2026-12-04

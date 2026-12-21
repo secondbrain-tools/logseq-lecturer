@@ -32,6 +32,10 @@ Later previews of the same Lecture open the existing slides unless the selected 
 
 Turning on automatic generation starts one run. After that, a change to a selected Lecture, a page or block it uses, a file or a template can trigger another run. A change to an edit timestamp alone does not. When you restart the app, automatic generation resumes once Generate is ready.
 
+With **Slides + PDF** selected and both outputs enabled, automatic generation updates Preview as soon as the slides are ready. **Open PDF** may still show the previous handout while the new one compiles. Wait for the run to finish before sharing the PDF. If compilation fails, the updated slides stay available. Choose **Show Log**, correct the problem and generate again.
+
+If you [keep generation history](files.md#keep-earlier-versions), an edit that changes both outputs can save two versions. Manual **Generate** still publishes both outputs together.
+
 Each automatic run has its own Log section with the reason. The app normally checks every 200 ms and waits 100 ms after the last edit in a burst. You can change both intervals in Settings. If **Last update failed at** appears, choose **Show Log**. The message remains until a successful automatic run or until you turn the switch off.
 
 ### Return to the same slide

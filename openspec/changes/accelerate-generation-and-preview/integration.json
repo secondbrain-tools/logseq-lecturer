@@ -9,19 +9,19 @@
     },
     {
       "path": "architectural-decisions/ADR-suite-008.md",
-      "sha256": "fd24ae9c5f3a1050c3c8487dd879f80e7105fba5fd11ad7765a98916818f57d2"
+      "sha256": "e8f2a4066697b9b0c9967861f12e1124bb947cf66339611a44c7982b7557b042"
     },
     {
       "path": "architectural-decisions.md",
-      "sha256": "57a47a6ba0b8fb1c04cf257e9beab6fabebe28530b887bd9b50ff59e9afb786b"
+      "sha256": "62c8aa2879ee7c24e91750ad3d1788035b96951a1484234220c7e09b5705ed2d"
     },
     {
       "path": "design.md",
-      "sha256": "897f3bea4e1583f6ad759a7284cdf8fa5d8c39f9209e6fdc6ff5f5b8ac683534"
+      "sha256": "2617161a369291dc5d6744bf403cdfd6f93990a47a1fbedb4bc2ad77111fb7bc"
     },
     {
       "path": "domain-model-changes.md",
-      "sha256": "6da8a60bb8755b759a237cf6534719f2b1a22ea219949a54b6f73d5c97feca83"
+      "sha256": "2d68d00a81a62a96a283c783fa7ac1c40afcd40c1a37cdaf325448e8e51f9a9e"
     },
     {
       "path": "evidence/baseline-combined-python.err",
@@ -64,6 +64,46 @@
       "sha256": "df620dbae561afcf5c17794d7e0d8ab6b833d38e34a52b935f84ad4175d944c0"
     },
     {
+      "path": "evidence/installed-auto-preview-2026-12-19.json",
+      "sha256": "6c8e5cb09b622f48d0d0566ddebea55005b5cbbca405f653f776d07fd31d0acf"
+    },
+    {
+      "path": "evidence/installed-direct-reads-2026-12-20.json",
+      "sha256": "21980feecddef47b2ba498c310d85a1048ee1b9235e9c866cabd9b2b5e8bf16e"
+    },
+    {
+      "path": "evidence/installed-edit-events-2026-12-20.json",
+      "sha256": "d6d1f28f3d9304b5c7a6c2a68b47fd59ea6d36f0fbc9af3f57d9b9b76f469bea"
+    },
+    {
+      "path": "evidence/installed-graph-checks-2026-12-19.json",
+      "sha256": "1c7fa65530b8f73f860997a6805d3b38ce1312febbd0612cf8c8efdbaf7fe6ea"
+    },
+    {
+      "path": "evidence/installed-html-only-2026-12-20.json",
+      "sha256": "32b9085645393e389eb2b1ed8e899b534bae3d8e1982fc476e148a1ba48c8c5e"
+    },
+    {
+      "path": "evidence/installed-http-reuse-2026-12-20.json",
+      "sha256": "994c0bbf87d2b69e63ff1b2162134b38311980e24337cea3a1a0619c13db352b"
+    },
+    {
+      "path": "evidence/installed-query-overlap-2026-12-20.json",
+      "sha256": "dcf8f871b88314b11099fe8925459adf92b5ec905f7a15a706cdee0501fac7ef"
+    },
+    {
+      "path": "evidence/installed-render-checks-2026-12-20.json",
+      "sha256": "7a00319fb5bf652d202ba3358bf445a4a90ddb21e5ea86a782086ca4fa513072"
+    },
+    {
+      "path": "evidence/installed-slide-phases-2026-12-20.json",
+      "sha256": "952c0b067c4661c0aac6d55eeff1e4610b34c11d362b628d37ce67278e27a224"
+    },
+    {
+      "path": "evidence/installed-slide-rendering-2026-12-20.json",
+      "sha256": "fe5ba500bed9bc9566262b7b518ee29bf918af0c30ebd0a66659d67b3fe50970"
+    },
+    {
       "path": "evidence/protected-snapshot-9487cbf.txt",
       "sha256": "18ef1ecc77de192920295b4f0e0c664286bce016f5bfa01387ed947dabeb318e"
     },
@@ -73,28 +113,28 @@
     },
     {
       "path": "impact.md",
-      "sha256": "33d5627399a51619c61760c5e9f8fbd8e1d753d826955c02d1115dc8b01c08ae"
+      "sha256": "464bff5d080fbe7a8e4ecbb45bb647e302e106a43534f1458d9cc0e52cbf95fe"
     },
     {
       "path": "proposal.md",
-      "sha256": "51ceeaadedbfc3758f4c96443d0283e4c8d330a781f3b341407d85566e5e9b10"
+      "sha256": "649a8cb19cadde96ed05dfd5993806f972b5c057a4e1ab03038590e4b5b30d1b"
     },
     {
       "path": "specs/suite-foundation/spec.md",
-      "sha256": "f871494df118477aa3c925d4fdda5fbafe71d288275e87db79890b6aeafea031"
+      "sha256": "eb36eb5a9a01c3db6d31aabad590cb3cea669aaa48dfce2794ffb668c527b1c3"
     },
     {
       "path": "tasks.md",
-      "sha256": "568849af99730901647a9a0fc7fb876c08bdaa0472f0f47cc4bace01ff931397"
+      "sha256": "f141f3afba3478b6fa104ec34bdf23782f72a428b1541fd4ea6d7c6d1dfeb998"
     },
     {
       "path": "verification.md",
-      "sha256": "fa067a243eb73797fd05d8705cc3239b4cc60624ffa2a87c831dae1c6b65468f"
+      "sha256": "6b876648f24126ecf4208a295d95b78fb23f76b73de480b46e6f1ef17c024dae"
     }
   ],
   "requirements": {
     "status": "pending",
-    "reason": "Complete the mandatory latency and installed-host qualification before merging the reviewed requirement delta.",
+    "reason": "The user retired the provisional targets on 2026-12-20. Local publication of the three behavioral requirements awaits authorization.",
     "files": [
       {
         "source": "specs/suite-foundation/spec.md",
@@ -105,11 +145,11 @@
   },
   "companions": {
     "status": "pending",
-    "reason": "Publish the reviewed preview definition, implementation mapping, lifecycle references and preview decision after qualification.",
+    "reason": "Reuse the existing Follow preview definition. Reconcile the implementation map, lifecycle wording and delivery ADR against both publication modes.",
     "files": [
       {
-        "action": "publish",
-        "source": "domain-model-changes.md",
+        "action": "reuse",
+        "source": null,
         "target": "openspec/specs/suite-foundation/domain-model.md",
         "sha256": null
       },
@@ -122,7 +162,7 @@
       {
         "action": "publish",
         "source": "design.md",
-        "target": "apps/publisher/contracts/drafts/artifact-lifecycle-contract.json",
+        "target": "apps/lecturer-app/contracts/drafts/artifact-lifecycle-contract.json",
         "sha256": null
       },
       {
@@ -158,19 +198,35 @@
         "sha256": null
       },
       {
-        "path": "docs/migration/destination-changes.json",
-        "sha256": null
-      },
-      {
         "path": "user-doc/README.md",
         "sha256": null
       },
       {
-        "path": "apps/publisher/README.md",
+        "path": "apps/lecturer-app/README.md",
         "sha256": null
       },
       {
-        "path": "apps/publisher/docs/native-config.example.yaml",
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": null
+      },
+      {
+        "path": "openspec/system-architecture/quality-requirements.md",
+        "sha256": null
+      },
+      {
+        "path": "apps/lecturer-app/app/config.py",
+        "sha256": null
+      },
+      {
+        "path": "user-doc/first-lecture.md",
+        "sha256": null
+      },
+      {
+        "path": "user-doc/present.md",
+        "sha256": null
+      },
+      {
+        "path": "user-doc/troubleshooting.md",
         "sha256": null
       }
     ],

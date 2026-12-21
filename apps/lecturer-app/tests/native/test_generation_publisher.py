@@ -169,3 +169,26 @@ def test_staging_symlink_cannot_materialize_outside_owned_publication(tmp_path):
         with pytest.raises(NativeDataError,match='ARTIFACT_STAGING_SYMLINK'):p.stage(job)
         assert not list(outside.iterdir())
     finally:p.cancel(job)
+
+
+def test_continuation_rejects_replaced_session_before_reserving(tmp_path):
+    p = publisher(tmp_path)
+    job = begin(p)
+    p.set_state(job, 'no-op')
+    p.session_validator = lambda *_: False
+    with pytest.raises(NativeDataError, match='GENERATION_SESSION_CHANGED'):
+        begin(p, predecessor=job)
+    p.session_validator = lambda *_: True
+    next_job = begin(p)
+    assert next_job.data['publicationSequence'] == 2
+    p.cancel(next_job)
+
+
+def test_history_rechecks_watcher_cancellation_before_pointer(tmp_path):
+    from threading import Event
+    cancel = Event()
+    p = publisher(tmp_path, fault_hook=lambda point: cancel.set() if point == 'before-pointer' else None)
+    with pytest.raises(NativeDataError, match='GENERATION_CANCELLED'):
+        with p.stage(begin(p, cancel_event=cancel)) as stage:
+            stage.commit(fill(stage))
+    assert p.current(IDENTITY) is None

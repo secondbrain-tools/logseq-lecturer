@@ -10,3 +10,7 @@ Publishing owns Auto Generate scheduling, the individual publication jobs and Fo
 | Authoring and contracts | Reuse native data, job/manifest shapes and delivery routes. Review the lifecycle contract's description of events and target freshness and reconcile references if the implementation requires it. |
 | Existing work | Review the active `accelerate-generation-and-preview` overlay and capture the outcome in its qualification handoff. Its Task 4.2 remains the owner of the default installed latency budgets. |
 | Documentation | Update the Auto Generate procedure and Runtime view. Prepare the owned implementation-map addition during Apply. |
+
+## Slide reference impact
+
+- `apps/lecturer-app/app/native_processor.py` no-impact — Publication scheduling reuses the accepted Presentation plan. Slide selection, reference numbering, eligibility, Source location binding and visibility remain unchanged.

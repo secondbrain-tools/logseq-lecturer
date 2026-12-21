@@ -11,7 +11,7 @@ Authors should be able to open an existing Presentation immediately and see ordi
 - Reuse validated generation metadata and unchanged Presentation resources. Keep the first slide independent of unused heavy assets while preserving the published closure.
 - Accelerate unchanged and text-only Generate requests and automatic updates. Preserve explicit watcher settings, requested HTML/PDF atomicity, retained targets, build repair, and prior output on failure.
 - Recover empty media derivative cache entries during Publish generation.
-- Qualify warm preview and typical text edits against the budgets and workload defined in the foundation delta. Record cold preview, first generation, and HTML/PDF timings for comparison.
+- Measure Preview, Generate and ordinary text edits. Report phase costs, observed improvements, unsuccessful experiments and measurement limits. On 2026-12-20 the user retired the provisional timing targets as acceptance criteria. The [verification report](verification.md) preserves the targets and outcomes. No latency guarantee or additional qualification task follows from these measurements.
 - Keep native schema, static output layout, installed runtime requirements, and optional app and tool behavior compatible. Deployment and acceptance of other active changes remain separate.
 
 ## Owning contexts and architecture
@@ -26,7 +26,7 @@ No new capability is required.
 
 ### Modified capabilities
 
-- `suite-foundation` adds fast unchanged and text-only publishing, automatic update scheduling, live preview behavior and interaction budgets.
+- `suite-foundation` adds fast unchanged and text-only publishing, automatic update scheduling and live preview behavior.
 
 The existing `interactive-app-components` entry points qualify reuse against their exact-byte capture and complete closure requirements.
 

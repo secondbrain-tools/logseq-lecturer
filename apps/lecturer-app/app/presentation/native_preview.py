@@ -17,7 +17,7 @@ SHELL=r'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport"
 const context=CONTEXT,client=context.clientId||crypto.randomUUID(),frame=document.querySelector('iframe'),state=document.getElementById('state'),empty=document.getElementById('empty');
 const api='/api/publication/'+context.graphKey+'/'+context.publicationUuid+'?client='+client+(context.generationId?'&generation='+context.generationId:'');
 history.replaceState(null,'',location.pathname+location.hash);
-let signature=null,revision=null,stopped=false,reconciling=false,pending=false;
+let signature=null,revision=null,mode=null,stopped=false,reconciling=false,pending=false;
 // Problem messages (availability, freshness, connection) take precedence over the
 // slide-content-fitting notice for the displayed Slide.
 const FIT_NOTICE_BELOW=0.95;let problem=null,fitNotice=null;
@@ -60,7 +60,117 @@ window.addEventListener('hashchange',()=>{
   deck.slide(position.index,0,position.fragment??-1);
   syncSlideHash(deck);
 });
+// Keep one inert source document. The live DOM has already been changed by Reveal.
+let source=null;
+function compatible(doc){
+  if(!doc.querySelector('slide-deck')||doc.querySelector(
+      '.pub-app-component,[data-browser-node],[data-sequence],iframe,base,template'))return false;
+  const scripts=['template/layout.js','resources/runtime/reveal.js','resources/runtime/native-session.js',
+                 'resources/runtime/content-fit.js','resources/runtime/native-runtime.js'];
+  return [...doc.scripts].every(s=>s.type==='application/json'||scripts.includes(s.getAttribute('src')));
+}
+function endsWithRuntime(doc){
+  const last=doc.body?.lastElementChild;
+  return last?.matches('script[src="resources/runtime/native-runtime.js"]')&&
+    (!last.nextSibling||(!last.nextSibling.nextSibling&&last.nextSibling.nodeType===3&&!last.nextSibling.data.trim()));
+}
+frame.addEventListener('lecturer-before-reveal',()=>{
+  const doc=frame.contentDocument;
+  source=null;
+  if(context.generationId||!doc||!endsWithRuntime(doc)||!compatible(doc))return;
+  source=doc.cloneNode(true);
+  // A fast session response can arrive while the parser loads the runtime.
+  delete source.documentElement.dataset.lecturerSession;
+});
+async function readSource(url){
+  const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
+  if(!response.ok)return null;
+  const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+  if(!endsWithRuntime(doc)||!compatible(doc))return null;
+  // The parser had not yet consumed the final whitespace at snapshot time.
+  doc.body.lastElementChild.nextSibling?.remove();
+  return doc;
+}
+
+// Collect text replacements only after checking every attribute and inline element.
+// Existing links, media and interactive nodes must be identical.
+function collectText(target,after,changes){
+  if(!target.cloneNode(false).isEqualNode(after.cloneNode(false)))return false;
+  let current=target.firstChild;
+  for(const node of after.childNodes){
+    if(node.nodeType===3){
+      const anchor=current;
+      if(anchor?.nodeType===3){
+        if(anchor.data!==node.data)changes.push(()=>{anchor.data=node.data;});
+        current=anchor.nextSibling;
+      }else{
+        changes.push(()=>target.insertBefore(target.ownerDocument.createTextNode(node.data),anchor));
+      }
+      continue;
+    }
+    if(current?.nodeType===3){
+      const removed=current;
+      changes.push(()=>removed.remove());
+      current=current.nextSibling;
+    }
+    if(node.nodeType!==1||current?.nodeType!==1)return false;
+    if(!current.isEqualNode(node)&&
+       (!node.matches('strong,em,del,s,p')||!collectText(current,node,changes)))return false;
+    current=current.nextSibling;
+  }
+  if(current){
+    if(current.nodeType!==3||current.nextSibling)return false;
+    changes.push(()=>current.remove());
+  }
+  return true;
+}
+
+function textChanges(previous,next,live){
+  const changes=[];
+  for(const body of next.querySelectorAll('.pub-node[data-kind="block"][id] > .pub-body')){
+    const id=body.parentElement.id;
+    const find=doc=>doc.getElementById(id)?.querySelector(':scope > .pub-body');
+    const before=find(previous);
+    if(!before)return null;
+    if(before.isEqualNode(body))continue;
+    const target=find(live);
+    if(!target?.isEqualNode(before)||!target.closest('section.pub-slide'))return null;
+    if(!collectText(target,body,changes))return null;
+    before.replaceWith(body.cloneNode(true));
+  }
+  if(!changes.length)return null;
+  // All other content must match, with the sole exception of the delivery ID.
+  previous.documentElement.dataset.lecturerContext=next.documentElement.dataset.lecturerContext;
+  return previous.isEqualNode(next)?changes:null;
+}
+
+async function patchText(url){
+  const win=frame.contentWindow,deck=win.LecturerDeck;
+  if(!source||!deck?.isReady()||!win.LecturerSession?.rebind||
+     new URL(url,location.href).pathname!==win.location.pathname)return false;
+  const previous=source;
+  const next=await readSource(url);
+  if(!next||win.LecturerDeck!==deck||stopped)return false;
+  const live=win.document;
+  if(previous.documentElement.dataset.lecturerContext!==live.documentElement.dataset.lecturerContext)return false;
+  const raw=next.documentElement.dataset.lecturerContext,delivery=JSON.parse(raw);
+  if(delivery.graphKey!==context.graphKey||delivery.publicationUuid!==context.publicationUuid)return false;
+  const changes=textChanges(previous,next,live);
+  if(!changes)return false;
+  win.history.replaceState(win.history.state,'',url+win.location.hash);
+  live.documentElement.dataset.lecturerContext=raw;
+  win.LecturerSession.rebind(delivery);
+  for(const change of changes)change();
+  source=next;
+  deck.layout();
+  win.dispatchEvent(new win.CustomEvent('lecturer-preview-updated'));
+  return true;
+}
+
 frame.addEventListener('load',()=>{
+  const win=frame.contentWindow;
+  // Later parser output or a different runtime invalidates the early snapshot.
+  if(!win.LecturerSession?.rebind||!endsWithRuntime(win.document))source=null;
   const deck=frame.contentWindow?.LecturerDeck;
   if(!deck)return;
   for(const event of ['ready','slidechanged','fragmentshown','fragmenthidden'])deck.on(event,()=>syncSlideHash(deck));
@@ -68,28 +178,36 @@ frame.addEventListener('load',()=>{
   frame.contentWindow.addEventListener('lecturer-content-fit',()=>updateFitNotice(deck));
   syncSlideHash(deck);updateFitNotice(deck);
 });
-function showFrame(data){
+async function showFrame(data){
   empty.hidden=true;frame.hidden=false;showStatus('Presentation is out of date',data.freshness==='stale');
-  if(signature!==data.signature){signature=data.signature;frame.src=data.url+presentationHash();}
+  if(signature===data.signature)return;
+  signature=data.signature;
+  if(source){
+    try{if(await patchText(data.url))return;}catch{/* Navigate to the committed revision below. */}
+  }
+  source=null;
+  frame.src=data.url+presentationHash();
 }
-function apply(data){
+async function apply(data){
+  // Direct publication sequences and History revisions advance independently.
+  if(data.mode===mode&&typeof data.revision==='number'&&revision!==null&&data.revision<revision)return;
+  mode=data.mode;
   document.title=data.title||'Lecture preview';
-  // Reject an outdated status result: never move backwards below the shown revision.
-  if(typeof data.revision==='number'&&revision!==null&&data.revision<revision)return;
   revision=typeof data.revision==='number'?data.revision:revision;
-  if(!data.available){frame.hidden=true;frame.src='about:blank';empty.hidden=false;signature=null;fitNotice=null;showStatus('Presentation unavailable');return;}
-  showFrame(data);
+  if(!data.available){source=null;frame.hidden=true;frame.src='about:blank';empty.hidden=false;signature=null;fitNotice=null;showStatus('Presentation unavailable');return;}
+  await showFrame(data);
   window.dispatchEvent(new CustomEvent('lecturer-availability',{detail:data}));
 }
 async function reconcile(){if(stopped)return;
   // One active status request per tab; intervening notifications set the pending flag.
   if(reconciling){pending=true;return;}
   reconciling=true;
-  try{const response=await fetch(api,{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw Error('unavailable');apply(await response.json());}
+  try{const response=await fetch(api,{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw Error('unavailable');await apply(await response.json());}
   catch{showStatus('Reconnecting…');}
   finally{reconciling=false;if(pending){pending=false;reconcile();}}
 }
 const initial=context.initial;
+mode=initial?.mode;
 if(initial&&initial.available){revision=initial.revision;document.title=initial.title||'Lecture preview';showFrame(initial);}
 else if(initial&&!initial.available){empty.hidden=false;showStatus('Presentation unavailable');revision=initial.revision;}
 else{showStatus('Loading…');}
@@ -191,11 +309,19 @@ class NativePreviewService:
         if generation_id is not None:generation_id=native_uuid(generation_id)
         pointer=self._authoritative_pointer(identity,generation_id)
         if pointer is None:return None
+        directory = self.publisher.generation_directory(identity, pointer['generationId'])
+        try:
+            info = (directory / 'manifest.json').lstat()
+            if not stat.S_ISREG(info.st_mode) or directory.stat().st_mode & 0o222:
+                raise NativeDataError('ARTIFACT_CURRENT_INTEGRITY_ERROR')
+        except OSError as error:
+            raise NativeDataError('ARTIFACT_CURRENT_INTEGRITY_ERROR') from error
+        version = file_version(info)
         cache_key=(identity.key,generation_id)
         with self.lock:
             entry=self.manifest_cache.get(cache_key)
-            if entry is not None and (entry['manifestSha256'],entry['revision'],entry['generationId'])==(
-                    pointer['manifestSha256'],pointer['revision'],pointer['generationId']):
+            if (entry is not None and entry['version'] == version
+                    and entry['view'].directory == directory and entry['view'].pointer == pointer):
                 self.manifest_cache[cache_key]=self.manifest_cache.pop(cache_key)
                 return entry['view']
             waiter=self._parse_waiters.get((cache_key,pointer['manifestSha256']))
@@ -206,9 +332,14 @@ class NativePreviewService:
         try:
             view=self.publisher.generation(identity,generation_id,verify_files=False) if generation_id is not None else self.publisher.current(identity,verify_files=False)
             if view is None:return None
+            # Never associate a raced read with the earlier pointer or file version.
+            if (view.pointer != pointer or view.directory != directory
+                    or info.st_ino <= 0 or info.st_ctime_ns <= 0):
+                return view
+            if file_version((directory / 'manifest.json').lstat()) != version:
+                raise NativeDataError('ARTIFACT_CURRENT_INTEGRITY_ERROR')
             with self.lock:
-                self.manifest_cache[cache_key]={'view':view,'manifestSha256':pointer['manifestSha256'],
-                                                'revision':pointer['revision'],'generationId':pointer['generationId']}
+                self.manifest_cache[cache_key] = {'view': view, 'version': version}
                 self.manifest_cache[cache_key]=self.manifest_cache.pop(cache_key)  # most recently used
                 while len(self.manifest_cache)>self.manifest_capacity:
                     self.manifest_cache.pop(next(iter(self.manifest_cache)))
@@ -230,9 +361,9 @@ class NativePreviewService:
 
     def _register_resource_set(self,client,identity,generation_id,set_digest):
         with self.lock:
-            registrations=self.resource_sets.setdefault((client,compact_uuid(identity.publication_uuid)),{})
-            registrations[set_digest]=(identity,generation_id)
-            # bounded: oldest registration set is evicted wholesale
+            key = (client, compact_uuid(identity.publication_uuid), set_digest)
+            self.resource_sets.pop(key, None)
+            self.resource_sets[key] = (identity, generation_id)
             while len(self.resource_sets)>self.resource_capacity:
                 self.resource_sets.pop(next(iter(self.resource_sets)))
 
@@ -287,9 +418,10 @@ class NativePreviewService:
         if current is None:raise FileNotFoundError()
         record=current.manifest['targets']['presentation'];available=record['status'] in ('fresh','stale')
         data={'title':current.manifest['displayTitle'],'available':available,'revision':current.pointer['revision'],'generationId':current.manifest['generationId']}
+        direct = isinstance(current, DirectOutput)
+        data['mode'] = 'direct' if direct else 'history'
         if not available:return data
         key=(client,client_id,identity.key,current.manifest['generationId'])
-        direct = isinstance(current, DirectOutput)
         if not direct:
             self._keep_view_lease(key, client, client_id, identity, current, generation_id)
         dependency=next(v for v in record['dependencies'] if v['path']==record['entrypoint'])
@@ -506,7 +638,7 @@ class NativePreviewService:
             if match and method=='GET':
                 publication_compact,set_digest,name=match.groups()
                 client,_=self._client(handler)  # retained registrations are per browser session
-                with self.lock:registration=self.resource_sets.get((client,publication_compact),{}).get(set_digest)
+                with self.lock:registration=self.resource_sets.get((client, publication_compact, set_digest))
                 if registration is None:raise FileNotFoundError()
                 identity,registered_generation=registration
                 requested_generation=query.get('g',[None])[0]
@@ -527,7 +659,7 @@ class NativePreviewService:
                 relative(name);declared={d['path']:d for d in record.get('dependencies',())};dependency=declared.get(name)
                 if dependency is None:raise FileNotFoundError()
                 try:
-                    return self._send_resource(handler,generation,name,dependency,cacheable=True)
+                    return self._send_resource(handler, generation, name, dependency, cacheable=name != record['entrypoint'])
                 except NativeDataError:
                     self._invalidate(identity,generation.manifest['generationId']);raise
             match=re.fullmatch(r'/g/([a-f0-9]{64})/([a-f0-9-]{36})/([a-f0-9-]{36})/(.+)',path)

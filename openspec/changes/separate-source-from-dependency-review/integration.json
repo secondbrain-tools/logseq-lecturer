@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "change": "separate-source-from-dependency-review",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "c5ba5a33e86db867cfb9534727a87800e08776faaa087da65c1b6f961132887e"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "e778a6bb7a8c4b29032787f669023b429ccbb7c70494f0939eae161e3f0a58fd"
+    },
+    {
+      "path": "design.md",
+      "sha256": "1e56d6c26e88150a1947518909a76e2e655b5fb016625e89e80cf911771229a5"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "8c539e6c3997e16d2cdefcad555c89614b94efa687630b73ea961d65c566dfec"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "81db7c691d800c530a81a7e2e62b99265b5cfab8124c7e3a7d733a7aec68acf2"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "60bace3527ef377683a8d45bae032bd33141c0f8d259fb2185dd713904704bb4"
+    },
+    {
+      "path": "specs/suite-release-ci/spec.md",
+      "sha256": "9b55917f805ab4bc84f9096dc012288ca26870928dfc9f797e65c3f73bc5d80b"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "312f5f2627441e3084a3ab3d11911eba24e6ef26acabaec24ec14761496e57ea"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "5cf5c040fc7c7af79c5bb7cb5913cdc01f6ef58e09e9fae2a37041639ad5dba8"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "Reconcile the dependency review requirement during authorized integration.",
+    "files": [
+      {
+        "source": "specs/suite-release-ci/spec.md",
+        "target": "openspec/specs/suite-release-ci/spec.md",
+        "sha256": null
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The same policy, filesystem adapter, CI wiring and existing terminology apply.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Check release guidance and implementation references at integration.",
+    "files": [
+      {
+        "path": "LICENSES.md",
+        "sha256": null
+      },
+      {
+        "path": "user-doc/releases.md",
+        "sha256": null
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": null
+      },
+      {
+        "path": "DEVELOPMENT.md",
+        "sha256": null
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-release-ci/spec.md"
+    ]
+  }
+}

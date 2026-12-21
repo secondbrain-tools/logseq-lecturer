@@ -2,6 +2,7 @@
 from pathlib import Path
 import os
 import time
+from app.application.settings import watcher_ms
 from threading import Event,Thread
 from app.logseq.native import fingerprint
 from app.artifacts.publisher import file_digest
@@ -59,7 +60,7 @@ class TemplateMonitor:
                     if not stop.is_set() and old is not None and value!=old and self.change_callback:self.change_callback([str(p) for p in self.roots])
                 except Exception as error:
                     if self.error_callback:self.error_callback(error)
-                stop.wait(max(.1,self.config.get('watcher',{}).get('poll-interval-ms',1000)/1000))
+                stop.wait(max(.1,watcher_ms(self.config, 'poll-interval-ms')/1000))
         finally:
             if self.stop is stop:self.is_running=False
     def stop_monitoring(self):

@@ -11,9 +11,9 @@ from email.parser import BytesHeaderParser
 from pathlib import Path
 
 if __package__:
-    from .license_review import approval_problems, review_dependencies
+    from .license_review import approval_problems, is_project_source, review_dependencies
 else:
-    from license_review import approval_problems, review_dependencies
+    from license_review import approval_problems, is_project_source, review_dependencies
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "apps/lecturer-app"
@@ -52,6 +52,11 @@ def encode(value):
     return json.dumps(
         value, sort_keys=True, ensure_ascii=False, separators=(",", ":")
     ).encode()
+
+
+def is_local_metadata(path):
+    # Fontconfig can leave a directory identifier beside the bundled fonts.
+    return "__pycache__" in path.parts or path == APP / "app/fonts/.uuid"
 
 
 def collect_inputs():
@@ -115,9 +120,11 @@ def collect_inputs():
         paths.extend(
             f
             for f in directory.rglob("*")
-            if f.is_file() and "__pycache__" not in f.parts
+            if f.is_file() and not is_local_metadata(f)
         )
     for path in paths:
+        if path.is_symlink():
+            raise ValueError(f"Review linked input {path.relative_to(ROOT)}")
         facts[str(path.relative_to(ROOT))] = digest(path.read_bytes())
     return facts
 
@@ -219,6 +226,10 @@ def check_entries(entries, rows, scope):
     for row in rows:
         for key, value in row["inputs"].items():
             if key.startswith(prefix + "app/"):
+                # The inventory classifies project source. Its build input is
+                # the checked-out file, while dependencies use reviewed bytes.
+                if is_project_source(row, key):
+                    value = digest((ROOT / key).read_bytes())
                 expected[key[len(prefix) :]] = value
     if scope == "appimage":
         expected["app/licenses/runtime.json"] = digest(bundled(rows, True))

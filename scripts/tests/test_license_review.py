@@ -4,6 +4,19 @@ import unittest
 from scripts.license_review import approval_problems, review_dependencies
 
 
+class DevelopmentTests(unittest.TestCase):
+    def test_dev_app_forwards_arguments_without_dependency_review(self):
+        import sys
+        from unittest.mock import patch
+        from scripts import suite
+
+        with patch.dict(sys.modules, {"license_inputs": None}), patch.object(
+            sys, "argv", ["suite.py", "dev-app", "--help"]
+        ), patch.object(suite, "py") as launch:
+            suite.main()
+        launch.assert_called_once_with("-m", "app", "--help")
+
+
 class ReviewTests(unittest.TestCase):
     def test_approval_requires_each_condition_independently(self):
         digest = "a" * 64

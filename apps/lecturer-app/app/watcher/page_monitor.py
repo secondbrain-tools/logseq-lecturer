@@ -1,4 +1,5 @@
 """Content-addressed native dependency polling, including same-address assets."""
+from app.application.settings import watcher_ms
 from threading import Event,Thread
 from app.logseq.selection import NativeSelection
 from app.logseq.native import fingerprint
@@ -139,7 +140,7 @@ class PageMonitor:
                 changed.append(key)
         return changed
     def _run(self,stop):
-        interval=max(.1,self.config.get('watcher',{}).get('poll-interval-ms',1000)/1000)
+        interval=max(.1,watcher_ms(self.config, 'poll-interval-ms')/1000)
         try:
             while not stop.is_set():
                 try:

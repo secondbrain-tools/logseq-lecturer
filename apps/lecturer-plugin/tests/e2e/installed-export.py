@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 import sys
-config = json.load(sys.stdin)
+config = json.loads(sys.stdin.readline()) if '--watch' in sys.argv else json.load(sys.stdin)
 site = Path(config['installed_site']).resolve()
 # Remove this development environment's editable application finder. Keep
 # dependency site-packages; application imports must resolve only from the wheel.
@@ -26,6 +26,11 @@ assert all(Path(p).resolve().is_relative_to(site) for p in app.__path__), list(a
 from app import cli
 assert Path(cli.__file__).resolve().is_relative_to(site), cli.__file__
 from app.cli import main
+if '--watch' in sys.argv:
+    import runpy
+    runpy.run_path(str(Path(__file__).with_name('installed-preview.py')))['measure'](config)
+    raise SystemExit(0)
+
 if config.get('probe'):
     from app.authoring.slide_reference import format_slide_reference
     from app.authoring.native_adapter import NativeAdapter

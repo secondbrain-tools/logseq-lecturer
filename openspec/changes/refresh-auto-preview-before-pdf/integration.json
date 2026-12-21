@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "change": "refresh-auto-preview-before-pdf",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "1db0b434054e02e9484370d92fc63af11878633d65a06e926274342e4305dded"
+    },
+    {
+      "path": "architectural-decisions/ADR-suite-021.md",
+      "sha256": "45f6bb39701828c495d0fa30f36a3edca22ff4642c135dfcacc6f2050f4743c4"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "1bcf5d6f497ff2b049a2b6947a54b6266dc1a3d639b0bbe7db68d8d5d4d64b1b"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "5da7527c672989cacb1d8d2687d13585a46340c35631c42934e0900f21e84860"
+    },
+    {
+      "path": "design.md",
+      "sha256": "539acc0d0258d33f8fd361fedcf234e11ade8be6022428ada7071254ed1233c9"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "625942b38741cdc6b50ff801a72d8e62a572c8b04cb16865e5e96313b75e8cc8"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "ea1dfcdeb12704103f8232969e64ae3e9de88c6aa2cfda02bc6cdf515b9addc9"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "e04744faa3df39de0c90c3d4f7092c8adae7cdbc7be9dd1f5c590954974da0fc"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "40f42fba2d873a0608ecdaa008b8f3bdf18d9540ad9a459f9ba4211fa41e2301"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "e8c4a5a05906a5fb0cf0ab9a528f2f12c38a9bba77838eeea836e7cfcc5836a0"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "30358011d0c2f0e70c394a0f59171a00856ff939103afbe87e1942db103a307b"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "Merge the requirement delta during separately authorized integration.",
+    "files": [
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": null
+      }
+    ]
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "Review the proposed decision and implementation map before separately authorized publication.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": null
+      },
+      {
+        "action": "publish",
+        "source": "architectural-decisions/ADR-suite-021.md",
+        "target": "openspec/specs/suite-foundation/architecture/ADR-suite-021.md",
+        "sha256": null
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Review navigation, the catalog and event contract wording alongside accelerate-generation-and-preview.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": null
+      },
+      {
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": null
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": null
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": null
+      },
+      {
+        "path": "user-doc/present.md",
+        "sha256": null
+      },
+      {
+        "path": "apps/lecturer-app/contracts/drafts/artifact-lifecycle-contract.json",
+        "sha256": null
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/spec.md",
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md"
+    ]
+  }
+}

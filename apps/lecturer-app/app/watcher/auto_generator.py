@@ -1,5 +1,6 @@
 """One debounced worker: dependency changes schedule fresh native exports."""
 from copy import deepcopy
+from app.application.settings import watcher_ms
 from threading import Event,RLock,Thread
 from time import monotonic
 from .page_monitor import PageMonitor
@@ -85,7 +86,7 @@ class AutoGenerator:
         while not stop.is_set():
             self.wake.wait(.25);self.wake.clear()
             with self.lock:
-                revision=self.revision;delay=max(.01,self.yaml_config.config.get('watcher',{}).get('debounce-delay-ms',500)/1000);remaining=delay-(monotonic()-self.pending_at)
+                revision=self.revision;delay=max(.01,watcher_ms(self.yaml_config.config, 'debounce-delay-ms')/1000);remaining=delay-(monotonic()-self.pending_at)
             if revision==done:continue
             if remaining>0:stop.wait(min(.25,remaining));self.wake.set();continue
             if stop.is_set():break
@@ -100,7 +101,11 @@ class AutoGenerator:
                 if message and not cancel.is_set():
                     self._report('progress',message)
             try:
-                results=self.ui_calls.generate_incremental(progress,app_state=state,cancel=cancel)
+                automatic = getattr(self.ui_calls, 'generate_automatic', None)
+                if automatic is None:
+                    results=self.ui_calls.generate_incremental(progress,app_state=state,cancel=cancel)
+                else:
+                    results=automatic(progress, state, cancel=cancel, completed=self.results.append)
                 if not cancel.is_set():
                     self.results.extend(results)
                     self.last_error=None

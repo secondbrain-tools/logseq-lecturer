@@ -141,3 +141,25 @@ def test_preview_generation_reports_its_steps(tmp_path):
     with patches[0],patches[1],patches[2],patches[3],patches[4]:
         ui.generate_for_preview(IDENTITY.key,lambda *_:None,ui.app_state,steps=steps.append)
     assert [s.label for s in steps][-1]=='Writing the output files' and {s.steps for s in steps}=={5}
+
+
+def test_preview_wakes_before_index_refresh_and_verification_is_scoped(tmp_path):
+    config = YamlConfig(tmp_path/'config.yaml')
+    state = AppState(export_directory=str(tmp_path/'out'))
+    ui = UiCalls(config, state)
+    files = ui.artifact_store.publisher.verified_files
+    assert ui.processor().publisher.verified_files is files
+
+    events = []
+    preview = Mock()
+    preview.notify_commit.side_effect = lambda identity, revision: events.append((identity, revision))
+    ui.preview_wakeups.add(preview)
+    result = SimpleNamespace(generation=SimpleNamespace(pointer={'revision': 7}))
+    with patch.object(ui.artifact_store, 'refresh_entries', side_effect=events.append):
+        ui._refresh_outputs([IDENTITY], [result])
+    assert events == [(IDENTITY, 7), [IDENTITY]]
+
+    config.config['artifact-root'] = str(tmp_path/'other')
+    changed = ui.processor()
+    assert changed.publisher.verified_files is ui.artifact_store.publisher.verified_files
+    assert changed.publisher.verified_files is not files

@@ -905,6 +905,24 @@ def _label_texts(widget):
     return [str(w.cget('text')) for w in _descendants(widget) if 'text' in w.keys()]
 
 
+def test_watcher_form_uses_defaults_only_for_missing_or_invalid_fields(app):
+    window, _ = app
+    window.yaml_config.config.pop('watcher', None)
+    editor = window.edit_config('auto-generate')
+    assert editor.poll_interval_entry.get() == '200'
+    assert editor.debounce_delay_entry.get() == '100'
+    editor.poll_interval_entry.delete(0, 'end')
+    editor.poll_interval_entry.insert(0, 'invalid')
+    editor.debounce_delay_entry.delete(0, 'end')
+    editor.debounce_delay_entry.insert(0, '350')
+    with patch.object(window.yaml_config, 'save_config'), patch('app.gui.threading.Thread', SyncThread), \
+            patch.object(window.auto_generator, 'reload_config'), patch.object(window, '_load_selection'):
+        editor.save_and_close()
+    watcher = window.yaml_config.config['watcher']
+    assert watcher['poll-interval-ms'] == 200
+    assert watcher['debounce-delay-ms'] == 350
+
+
 def test_saving_settings_keeps_the_chosen_output_folder(app, tmp_path):
     """Spec scenario "Save another Settings change" (suite-distribution)."""
     window, ui = app

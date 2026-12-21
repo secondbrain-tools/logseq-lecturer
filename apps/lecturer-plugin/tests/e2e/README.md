@@ -77,6 +77,70 @@ Method durations overlap because callers await the same inventory promise;
 they must not be added together. Scripted scroll-phase durations include the
 deliberate pauses between scroll steps; use per-block readiness lag for UI speed.
 
+## Installed Auto Generate timings
+
+Run from the plugin root after building the plugin and preparing the pinned host as above. Install the app dependencies in the Lecturer virtual environment and install the matching wheel into a separate temporary directory. Chromium must be available to Playwright. Use a dedicated test profile. The run adds a page to the disposable graph and retains the profile for subsequent runs.
+
+```sh
+site_dir=$(mktemp -d)
+(cd ../lecturer-app && uv build --wheel --out-dir "$site_dir/wheels")
+uv pip install --no-deps --target "$site_dir/site" "$site_dir"/wheels/*.whl
+export LECTURER_CONTEXT_INSTALLED="$site_dir/site"
+export LECTURER_CONTEXT_PYTHON="$(cd ../lecturer-app && pwd)/.venv/bin/python"
+export LOGSEQ_E2E_PROFILE=warm-preview
+node tests/e2e/measure-preview.mjs
+```
+
+The driver edits one text block on the first authored slide of a two-slide Publication. It uses the repository's public template catalog, a temporary output directory and the installed desktop watcher with Slides and PDF enabled. It starts the HTTP API inside the private Logseq profile. The script checks the graph and reads the block back through the SDK. It waits for the visible slide and changed PDF before sending the next edit. No personal graph or desktop settings are needed.
+
+Each batch opens a fresh output directory and Preview tab, generates both outputs and primes one edit. Four batches of ten measured edits run with poll/debounce pairs of 200/100, 500/250, 500/250 and 200/100 ms. This order puts each setting in both halves of the run. Use `--smoke` for one measured edit at the default intervals.
+
+The driver writes `output/playwright/native/preview-workload-samples.json` after each measured edit. Smoke runs use `preview-smoke-samples.json`. Check for all 40 rows before interpreting the full workload. Times are milliseconds. The SDK write starts the clock. Subtract `ack` from `visible` for acknowledgement to visible text after two animation frames. The stages `detect`, `scheduling`, `startToSlides`, `slidesToPdf` and `finalRefresh` sum to `total`. The browser interval `slidesToPaint` overlaps PDF work. The named preparation and build times are nested in those stages. The `requests` count and `http` duration cover the export worker's actual transport calls across both publications, excluding background polling. The subset for DB graph checks and local graph UUID queries appears in `identityRequests` and `identityMs`. The measurements contain no API arguments or credentials.
+
+The publication counters cover only the export worker. `directReads` counts calls to the Direct Output reader, `directValidations` counts manifest schema validations inside that reader and `directMs` measures its aggregate duration. This excludes separate file verification after the reader returns. `publishSlides` and `publishPdf` measure the two publication calls, including staging and commit. PDF publication includes Typst compilation. Some reader calls occur inside publication, so these times overlap.
+
+### Measure HTML-only Auto Generate
+
+Use the installed environment above with `LECTURER_BASELINE_INSTALLED` unset. Run `node tests/e2e/measure-preview.mjs --html-only --profile-slides` for one priming edit and 20 measured edits. Read `output/playwright/native/preview-html-samples.json` after the command succeeds and check for all 20 rows. Adding `--smoke` writes one measured edit to `preview-html-smoke-samples.json`. Omit `--profile-slides` to skip the nested publication timers.
+
+This workload stores Presentation only in the Publication's Outputs property. It checks the installed watcher's 200 ms poll and 100 ms debounce defaults without overriding them. Each edit must produce one commit, a fresh changed HTML file and a disabled Document. The driver checks SDK readback and waits for Reveal to report readiness with the intended text on the original slide. The one-second target applies to the median of `ackToReady`, measured from SDK acknowledgement. The `slidesToReady` interval starts at slide commit. The `visible` timestamp includes two subsequent animation frames and starts at the SDK write. In this mode `finalRefresh` starts at slide commit and there is no `slidesToPdf` interval.
+
+### Compare SDK events with watcher detection
+
+Use the installed HTML-only setup above and run `node tests/e2e/measure-preview.mjs --profile-events`. Check for 20 measured edits after priming in `output/playwright/native/preview-events-samples.json`. Adding `--smoke` records one edit in `preview-events-smoke-samples.json`. Run the HTTP and rendering profiles separately.
+
+The observer counts `DB.onChanged` callbacks mentioning the edited block between the SDK write and the two-frame browser observation. It records no event bodies. `eventCount` may be zero or greater than one. `eventAfterAck` is the first matching callback time relative to SDK acknowledgement, or null if absent. `pollStartAfterAck` is the start of the check that reported the change, relative to the same acknowledgement. Negative values mean the callback or poll started before the SDK promise resolved in the driver. `pollDuration` measures that check through notification of the watcher. All times use the same host clock in milliseconds. This profile leaves polling and generation unchanged and measures no plugin-to-desktop delivery.
+
+### Measure repeated native queries
+
+Use the installed HTML-only setup and run `node tests/e2e/measure-preview.mjs --profile-reads`. Check for 20 measured edits in `output/playwright/native/preview-reads-samples.json`. Adding `--smoke` records one edit in `preview-reads-smoke-samples.json`.
+
+The `queries` object records logical `NativeGateway.query` calls in the poll that detected the edit, the publication settings read and Presentation preparation. Each stage reports `count` and total `ms`. A `repeated` call uses the same query text in the same graph and session epoch as an earlier stage. An `identical` call also matches the latest earlier result after canonical JSON serialization, preserving array order. `identicalMs` sums those later calls once each. The Presentation counts `alsoInPoll` and `alsoInHeader` can overlap. Query times include waiting for shared requests and exclude the probe's fingerprint calculation. Graph identity transport is measured separately by `identityMs`. The output contains no query text, results or fingerprints.
+
+### Measure unchanged slide rendering
+
+Use the installed HTML-only setup above. Run `node tests/e2e/measure-preview.mjs --profile-render` and repeat with `--large`. Each command primes one edit and records 20 more. Check `output/playwright/native/preview-render-2-samples.json` and `preview-render-30-samples.json` for 20 rows each. The two-slide case uses the ordinary fixture. The 30-slide case adds a short paragraph with emphasis on each subsequent slide. The optional `--smoke` flag writes one edit per run with `-smoke` before `-samples.json`.
+
+Each export still renders the entire Presentation. The probe checks the ordered slide anchors and compares each authored slide's HTML with the preceding render in memory. Only the first slide may differ and it must change. The output records counts and durations without the HTML or anchors. `renderMs` measures the whole Presentation renderer. `changedSlideMs` and `unchangedSlideMs` measure the first authored slide and the combined time inside the remaining authored slide calls. The latter estimates the maximum work a per-slide cache might avoid on these inputs before lookup, invalidation and state restoration costs. It does not measure a cache implementation or include whole-deck assembly, acquisition, publication or Preview delivery.
+
+### Compare HTTP connection reuse
+
+With the same isolated environment and `LECTURER_BASELINE_INSTALLED` unset, run `node tests/e2e/measure-preview.mjs --compare-http`. This uses the HTML-only checks and one installed wheel. One priming edit precedes ten repetitions of the sequence `installed, fresh, reuse, reuse, fresh, installed`. Check for 60 rows in `output/playwright/native/preview-http-samples.json`. Adding `--smoke` records a single six-edit sequence in `preview-http-smoke-samples.json`.
+
+Only the export worker changes transport. Background polling always uses the installed client. The `installed` condition uses the wheel's normal transport. Both `fresh` and `reuse` use the same test-only Python HTTP client with the same JSON requests to the isolated loopback API. The former closes after every request. The latter allows reuse until that edit completes. For both, `connections` counts requests starting without an open socket. Compare those two conditions to estimate the effect of reuse and compare against `installed` to assess the practical benefit. Do not treat this successful-request timing probe as a replacement for production transport error handling.
+
+### Profile slide publication
+
+With the installed environment above, unset `LECTURER_BASELINE_INSTALLED` and run `node tests/e2e/measure-preview.mjs --profile-slides`. This runs one primed batch of ten edits at 200/100 ms and saves `output/playwright/native/preview-slides-samples.json`. Use the full batch for analysis. Adding `--smoke` records just one edit in `preview-slides-smoke-samples.json`.
+
+The first Direct Output publication carries the previous Document while publishing the updated Presentation. In `slidePhases`, `retained` times selection and verification of that Document and `carry` times staging its files. The top-level `materializeSlides` times writing Presentation files. The `validation` field covers the staged manifest and files. The `prepare` and `install` fields measure the stable build writer. Installation includes `journal`, `state` and the final job check. `checkCount` counts calls to `check_job` and `checks` measures their total duration, including session verification. The nested `requests`, `http` and `directMs` cover only the slide publication interval. Each duration includes nested work and excludes time outside its named operation. The counters overlap and do not account for every operation, so do not sum them.
+
+For a paired build comparison, set `LECTURER_BASELINE_INSTALLED` as described below and run `node tests/e2e/measure-preview.mjs --profile-slides` without `--smoke`. This uses the four fixed-interval batches and saves `output/playwright/native/preview-slide-comparison-samples.json`. Compare `slidePhases.checkCount` separately from transport counts because the gateway shares concurrent identical requests.
+
+### Compare installed builds at fixed watcher intervals
+
+To compare builds, install the earlier wheel in a separate directory and set `LECTURER_BASELINE_INSTALLED` to that directory. Keep `LECTURER_CONTEXT_INSTALLED` pointing to the candidate. Run `node tests/e2e/measure-preview.mjs` as above. Both builds use the same public catalog, private graph, Python dependencies, 200 ms poll and 100 ms debounce. The driver runs baseline, candidate, candidate and baseline in batches of ten. It records `variant` on each row in `output/playwright/native/preview-comparison-samples.json`. Keep the two wheel digests with the comparison, especially when they share a version. Clear `LECTURER_BASELINE_INSTALLED` before comparing watcher settings again.
+
 ## User guide procedures
 
 `readme-procedures.spec.mjs` follows the user guide procedures "Edit publication settings" and "Size images and other media" through the controls they name and reads each result back from the native DB. It installs the linked Layout, View, Tone and Bullets fields, which change the Layout control other specs edit, so it runs only in its own profile:

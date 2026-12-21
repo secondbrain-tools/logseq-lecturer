@@ -403,7 +403,7 @@ class TemplateMaterializer:
 
     def materialize(self, composition, output_dir, *, mode=None, publish=False,
                     snapshot: CompositionSnapshot | None = None, generated=None,
-                    _reuse_compile_inputs=False):
+                    _reuse_compile_inputs=False, direct_stage=False):
         if snapshot is not None and generated is not None:
             raise NativeDataError('RESOURCE_SNAPSHOT_ALREADY_CAPTURED')
         snapshot = snapshot or self.capture(composition, generated=generated)
@@ -421,6 +421,10 @@ class TemplateMaterializer:
             if not publish and not self._links_available(output, cache):
                 effective = AssetMode.COPY
                 diagnostics.append('IMMUTABLE_LINK_COPY_FALLBACK')
+        # Direct staging is private. The writer copies changed objects into its
+        # journal and verifies them before installation. No link is published.
+        link_stage = direct_stage and (effective != AssetMode.COPY or
+                                       (requested == AssetMode.COPY and self._links_available(output, cache)))
         files = []
         created = []
         try:
@@ -434,6 +438,8 @@ class TemplateMaterializer:
                     raise NativeDataError('RESOURCE_OUTPUT_SYMLINK')
                 target.parent.mkdir(parents=True, exist_ok=True)
                 strategy = 'copy' if effective == AssetMode.COPY or (effective == AssetMode.HYBRID and resource.generated) else 'symlink'
+                if link_stage and resource.relative_path.as_posix() not in ('index.html', 'main.pdf'):
+                    strategy = 'symlink'
                 if strategy == 'symlink':
                     try:
                         os.symlink(obj, target)

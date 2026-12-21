@@ -179,3 +179,20 @@ def test_private_compiler_inputs_compile_with_regular_links_or_copy_fallback(tmp
 
     with patch('app.template_architecture.materializer.os.link', side_effect=OSError(errno.EXDEV, 'cross-device')):
         assert not materializer._link_compile_input(tmp_path/'source', tmp_path/'destination')
+
+
+@pytest.mark.parametrize('mode', [AssetMode.AUTO, AssetMode.COPY])
+def test_direct_stage_reuses_generated_resources_with_copy_fallback(tmp_path, mode):
+    materializer = TemplateMaterializer(cache_dir=tmp_path / 'cache')
+    selected = composition(tmp_path)
+    snapshot = materializer.capture(selected, generated={'index.html': b'Hello', 'theme.css': b'new css'})
+    for links in (True, False):
+        output = tmp_path / str(links)
+        with patch.object(materializer, '_links_available', return_value=links):
+            materializer.materialize(selected, output, mode=mode, snapshot=snapshot, direct_stage=True)
+        assert not (output / 'index.html').is_symlink()
+        assert (output / 'theme.css').is_symlink() == links
+        assert (output / 'theme.css').read_bytes() == b'new css'
+    # Standalone output still follows the selected asset mode.
+    materializer.materialize(selected, tmp_path / 'ordinary', mode=mode, snapshot=snapshot)
+    assert not (tmp_path / 'ordinary/theme.css').is_symlink()

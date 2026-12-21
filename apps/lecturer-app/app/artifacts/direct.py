@@ -36,8 +36,19 @@ class DirectStage(GenerationStage):
             writable_tree_remove(self.directory)
 
     def copy_retained(self, dependency, source):
-        # The installed file can stay in place when its bytes match. Give
-        # validation a staged name without copying regular retained content.
+        # Hard-linking an installed file changes its ctime twice and invalidates
+        # verification for the next edit. Prefer the same private cache links
+        # used for newly rendered resources. The writer installs regular files.
+        for root in self.publisher.cache_roots:
+            obj = root / 'objects/sha256' / dependency['sha256']
+            try:
+                return self.link(dependency['path'], obj)
+            except NativeDataError as error:
+                if error.code != 'CACHE_INTEGRITY_ERROR':
+                    raise
+            except OSError:
+                # Missing objects and unavailable symlinks use the installed copy.
+                continue
         path = self.directory / dependency['path']
         path.parent.mkdir(parents=True, exist_ok=True)
         try:

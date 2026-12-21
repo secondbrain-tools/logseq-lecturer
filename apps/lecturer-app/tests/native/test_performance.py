@@ -286,10 +286,14 @@ def test_normal_ui_export_skips_unchanged_outputs_and_rebuilds_edits(native_case
     assert progress[-1]=='Lecture committed'
 
 
-def test_first_preview_generates_html_and_reopening_reuses_it(native_case):
+@pytest.mark.parametrize('history', [False, True], ids=['direct', 'history'])
+def test_first_preview_generates_html_and_reopening_reuses_it(native_case, history):
+    from app.artifacts.publisher import CommittedGeneration
+
     case = native_case
     config = YamlConfig(case.directory / 'config.yaml')
     config.config['templates'].update({'root-directories': [str(PUBLIC_CATALOG)], 'only-custom-directories': True})
+    config.config.setdefault('export', {})['keep-generations'] = history
     state = AppState(
         selected_presentations=[case.identity.key],
         export_directory=str(case.directory / 'output'),
@@ -321,7 +325,14 @@ def test_first_preview_generates_html_and_reopening_reuses_it(native_case):
                 str(call.args[0]).startswith('Preview failed') for call in app.show_status.call_args_list
             ), app.log_text.insert.call_args_list
             current = ui.artifact_store.publisher.published(case.identity)
+            assert isinstance(current, CommittedGeneration) is history
+            if history:
+                current.directory.chmod(0o755)
+                (current.directory / 'presentation').chmod(0o755)
             (current.directory / current.manifest['targets']['presentation']['entrypoint']).unlink()
+            if history:
+                (current.directory / 'presentation').chmod(0o555)
+                current.directory.chmod(0o555)
             PresentationApp.preview_selected_presentation_window(app, state)
             show_error.assert_not_called()
             assert app.show_status.call_args.args[0] == \
@@ -564,3 +575,78 @@ def test_row_states_of_200_publications_take_under_a_second(tmp_path):
     assert sum(text == 'up to date' for text in states.values()) == 100
     assert sum(text == 'not generated' for text in states.values()) == 100
     assert elapsed < 1.0, elapsed
+
+
+def test_text_edit_renders_once_and_installs_independent_files(native_case):
+    import json
+    from html import unescape
+    from app.renderer.presentation import EMPTY_DELIVERY
+
+    case = native_case
+    processor = NativeProcessor(case.repo, case.directory / 'artifacts',
+                                template_roots=[PUBLIC_CATALOG], output_directory=case.directory / 'output')
+    first = processor.export(case.identity, requested=('presentation',))
+    case.host.by_uuid[case.roles['text']]['title'] += ' ' + EMPTY_DELIVERY
+    with patch.object(processor, '_payload', wraps=processor._payload) as render:
+        edited = processor.export(case.identity, requested=('presentation',))
+    assert sum(call.args[0].plan.target.value == 'presentation' for call in render.call_args_list) == 1
+    assert edited.build.files_written == 1
+    target = edited.generation.manifest['targets']['presentation']
+    assert target['builtGeneration'] != first.generation.manifest['targets']['presentation']['builtGeneration']
+    for dependency in target['dependencies']:
+        path = edited.build.directory / dependency['path']
+        assert dependency['storage'] == 'copy' and not path.is_symlink()
+        assert path.stat().st_nlink == 1
+    html = (edited.build.directory / target['entrypoint']).read_text()
+    context = json.loads(unescape(re.search(r'data-lecturer-context="([^"]+)"', html)[1]))
+    assert context['generationId'] == target['builtGeneration']
+    assert EMPTY_DELIVERY in html.split('<body', 1)[1]
+
+
+def _remove_figure(case):
+    for role in ('figureRef', 'figure'):
+        row = case.host.by_uuid.pop(case.roles[role])
+        case.host.rows.pop(row['id'])
+
+
+@pytest.mark.parametrize('assets,strict,checks', [(False, False, 3), (False, True, 5), (True, False, 4), (True, True, 7)])
+def test_target_checks_graph_at_read_boundaries_asset_reads_and_acceptance(native_case, assets, strict, checks):
+    case = native_case
+    if not assets:
+        _remove_figure(case)
+    builder = TargetSnapshotBuilder(case.repo, case.compositions, verify_consistency=strict)
+    case.host.calls.clear()
+    result = builder.prepare(case.identity, 'presentation')
+    assert bool(result.snapshot.assets) == assets
+    assert case.host.calls.count('logseq.App.checkCurrentIsDbGraph') == checks
+
+
+def test_graph_change_before_asset_capture_prevents_read(native_case):
+    case = native_case
+    builder = TargetSnapshotBuilder(case.repo, case.compositions)
+    capture = builder.materializer.capture
+
+    def switch_graph(*args, **kwargs):
+        result = capture(*args, **kwargs)
+        case.host.graph = '10000000-7994-40a3-92c4-5429f1103a6a'
+        return result
+
+    with patch.object(builder.materializer, 'capture', switch_graph), patch.object(builder.reader, 'capture') as read:
+        with pytest.raises(GatewayError, match='NATIVE_GRAPH_CHANGED'):
+            builder.prepare(case.identity, 'presentation')
+        read.assert_not_called()
+
+
+def test_text_target_rechecks_graph_before_acceptance(native_case):
+    case = native_case
+    _remove_figure(case)
+    builder = TargetSnapshotBuilder(case.repo, case.compositions)
+
+    def switch_graph(session, requests):
+        assert not requests
+        case.host.graph = '10000000-7994-40a3-92c4-5429f1103a6a'
+        return ()
+
+    with patch.object(builder.reader, 'capture', switch_graph):
+        with pytest.raises(GatewayError, match='NATIVE_GRAPH_CHANGED'):
+            builder.prepare(case.identity, 'presentation')

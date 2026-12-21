@@ -131,7 +131,10 @@ try:
     if sys.stdin.readline().strip() == 'edit':
         publish(direct, True)
         print(json.dumps({'committed': True}), flush=True)
-    sys.stdin.readline()
+    if sys.stdin.readline().strip() == 'history':
+        result = publish(False, False)
+        print(json.dumps({'revision': result.pointer['revision']}), flush=True)
+        sys.stdin.readline()
 finally:
     preview.close()
     writable_tree_remove(root)
@@ -175,6 +178,13 @@ finally:
     expect(await (await page.request.get(newImage)).text()).toBe('edited image');
     expect((await page.request.get(oldImage)).status()).toBe(mode==='direct' ? 404 : 200);
     console.log(`Live Preview ${mode} commit to visible slide and verified resource: ${Math.round(performance.now()-started)} ms`);
+    if(mode==='direct'){
+     // The first History revision follows two higher-sequence Direct publications.
+     child.stdin.write('history\n');
+     expect(JSON.parse((await lines.next()).value).revision).toBe(1);
+     await expect(selected).toHaveAttribute('id','first');
+     expect(page.frames().find(frame=>frame!==page.mainFrame()).url()).toContain('/r/');
+    }
    }finally{
     await page?.close();
     child.stdin.end('\n');
@@ -218,3 +228,154 @@ test('Preview reports reduced slide content below problem messages',async()=>{
   expect(await page.frameLocator('iframe').locator('[role=status]').count()).toBe(0);
  }finally{await browser.close();await server.close()}
 });
+
+test('Plain edits keep Reveal and rebind the session while structural edits reload',async()=>{
+ const directory=path.join(root,'output/playwright/PT/preview-text');
+ await fs.mkdir(directory,{recursive:true});
+ const graphKey='a'.repeat(64),uuid=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+ const context={graphKey,publicationUuid:uuid(1)};
+ const shell=execFileSync(path.join(root,'.venv/bin/python'),['-c',
+  "from app.presentation.native_preview import SHELL;print(SHELL)"],{cwd:root,encoding:'utf8'});
+ await fs.writeFile(path.join(directory,'index.html'),shell.replace('CONTEXT',JSON.stringify(context)));
+ const runtime='resources/runtime';
+ await fs.mkdir(path.join(directory,runtime),{recursive:true});
+ for(const name of ['reveal.js','reveal.css','native-runtime.js','native-session.js','content-fit.js'])
+  await fs.copyFile(path.join(root,'app/renderer',runtime,name),path.join(directory,runtime,name));
+ const server=await serveDirectory(directory),browser=await chromium.launch(browserOptions);
+ try{
+  const page=await browser.newPage();
+  let revision=1;
+  const requests=[];
+  await page.route('**/events/**',route=>route.fulfill({contentType:'text/event-stream',body:': connected\n\n'}));
+  await page.route('**/api/publication/**',route=>route.fulfill({json:{
+   available:true,revision,signature:String(revision),url:'/deck.html?d='+uuid(revision)}}));
+  await page.route('**/api/session/**',route=>route.fulfill({json:{...context,
+   generationId:route.request().url().split('/').pop(),state:'active',expiresAt:Date.now()/1000+60}}));
+  await page.route('**/deck.html*',route=>{
+   const generationId=new URL(route.request().url()).searchParams.get('d');
+   requests.push(generationId);
+   const text=['Old','New','<strong>Bold</strong>','<strong>Changed</strong>',
+    'A <strong>Changed</strong> line','<strong>Changed</strong>',
+    '<strong class="new-style">Changed</strong>'][Number(generationId.slice(-2))-1];
+   return route.fulfill({contentType:'text/html',body:`<!doctype html>
+    <html data-lecturer-context='${JSON.stringify({...context,generationId})}'>
+    <head><link rel="stylesheet" href="resources/runtime/reveal.css"></head>
+    <body><slide-deck><div data-lecturer-deck class="reveal"><div class="slides">
+    <section class="pub-slide" id="one">First</section>
+    <section class="pub-slide" id="two"><div class="pub-content">
+    <div class="pub-node" data-kind="block" id="block"><div class="pub-body">${text}</div></div>
+    <p class="fragment">Step</p></div></section></div></div></slide-deck>
+    ${['reveal','native-session','content-fit','native-runtime'].map(name=>
+      '<script src="resources/runtime/'+name+'.js"></script>').join('')}</body></html>`});
+  });
+  const ready=id=>page.waitForFunction(id=>{
+   const win=document.querySelector('iframe').contentWindow;
+   return win.LecturerDeck?.isReady()&&win.LecturerSession?.context.generationId===id&&
+    win.document.documentElement.dataset.lecturerSession==='ready';
+  },uuid(id));
+  await page.goto(server.url+'/index.html#/2/0');
+  await ready(1);
+  await page.evaluate(()=>{window.original=document.querySelector('iframe').contentWindow.LecturerDeck;});
+  const retained=()=>page.evaluate(()=>window.original===document.querySelector('iframe').contentWindow.LecturerDeck);
+  revision=2;
+  await page.evaluate(()=>reconcile());
+  await ready(2);
+  expect(await retained()).toBe(true);
+  expect(requests).toEqual([uuid(1),uuid(2)]);
+  await expect(page.frameLocator('iframe').locator('.pub-body')).toHaveText('New');
+  await expect(page).toHaveURL(server.url+'/index.html#/2/0');
+  revision=3;
+  await page.evaluate(()=>reconcile());
+  await ready(3);
+  expect(await retained()).toBe(false);
+  const strong=page.frameLocator('iframe').locator('.pub-body strong');
+  await expect(strong).toHaveText('Bold');
+  await page.evaluate(()=>{
+   const win=document.querySelector('iframe').contentWindow;
+   window.original=win.LecturerDeck;
+   window.emphasis=win.document.querySelector('.pub-body strong');
+   window.originalText=window.emphasis.firstChild;
+  });
+  revision=4;
+  await page.evaluate(()=>reconcile());
+  await ready(4);
+  expect(await retained()).toBe(true);
+  await expect(strong).toHaveText('Changed');
+  expect(await page.evaluate(()=>window.emphasis.isConnected&&window.originalText===window.emphasis.firstChild)).toBe(true);
+  for(const [id,expected] of [[5,'A Changed line'],[6,'Changed']]){
+   revision=id;
+   await page.evaluate(()=>reconcile());
+   await ready(id);
+   expect(await retained()).toBe(true);
+   await expect(page.frameLocator('iframe').locator('.pub-body')).toHaveText(expected);
+   expect(await page.evaluate(()=>window.emphasis.isConnected)).toBe(true);
+  }
+  expect(requests.slice(-3)).toEqual([uuid(4),uuid(5),uuid(6)]);
+  revision=7;
+  await page.evaluate(()=>reconcile());
+  await ready(7);
+  expect(await retained()).toBe(false);
+  await expect(strong).toHaveClass('new-style');
+  await expect(page).toHaveURL(server.url+'/index.html#/2/0');
+ }finally{await browser.close();await server.close()}
+});
+
+for(const mode of ['direct','history']){
+ test('Auto Generate shows edited slides before PDF completion in '+mode,async()=>{
+  const browser=await chromium.launch(browserOptions);
+  const child=spawn(path.join(root,'.venv/bin/python'),['tests/e2e/auto_preview.py',mode],{
+   cwd:root,stdio:['pipe','pipe','inherit'],
+  });
+  const exited=once(child,'exit');
+  const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
+  const read=async()=>JSON.parse((await lines.next()).value);
+  try{
+   const page=await browser.newPage();
+   const {url}=await read();
+   await page.goto(url);
+   await page.waitForFunction(()=>document.querySelector('iframe').contentWindow.LecturerDeck?.isReady());
+   await page.evaluate(()=>{
+    const win=document.querySelector('iframe').contentWindow,deck=win.LecturerDeck;
+    const slide=deck.getSlides().find(s=>s.textContent.includes('M9-TEXT-TOKEN'));
+    deck.slide(deck.getIndices(slide).h,0,0);
+   });
+   const visible=page.frameLocator('iframe').locator('section.present .fragment.visible').filter({hasText:'M9-TEXT-TOKEN'}).first();
+   await expect(visible).toBeVisible();
+   const position=page.url();
+   const paint=async marker=>{
+    await page.waitForFunction(marker=>document.querySelector('iframe').contentDocument
+     ?.querySelector('section.present')?.textContent.includes(marker),marker,{timeout:60000});
+    return page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(Date.now())))));
+   };
+   // The compiler barrier proves ordering even on a fast machine. Timing samples are opt-in.
+   const samples=process.env.LECTURER_MEASURE_AUTO_PREVIEW==='1'?['Edit-one','Edit-two','Edit-three']:[];
+   for(const marker of samples){
+    child.stdin.write(marker+'\n');
+    const [at,result]=await Promise.all([paint(marker),read()]);
+    await expect(visible).toContainText(marker);
+    expect(page.url()).toBe(position);
+    console.log(mode,marker,'paint ms',at-result.startMs,'PDF ms',result.pdfMs,'revision',result.revision);
+   }
+   child.stdin.write('pause\n');
+   expect(await read()).toEqual({compiling:true});
+   await paint('pause');
+   await expect(visible).toContainText('pause');
+   expect(page.url()).toBe(position);
+   await page.evaluate(()=>{window.beforePDF=document.querySelector('iframe').contentWindow.LecturerDeck;});
+   let navigations=0;
+   page.on('framenavigated',frame=>{if(frame.parentFrame())navigations++;});
+   child.stdin.write('release\n');
+   const final=await read();
+   await page.evaluate(()=>reconcile());
+   await page.waitForFunction(value=>revision===value,final.revision);
+   expect(await page.evaluate(()=>window.beforePDF===document.querySelector('iframe').contentWindow.LecturerDeck)).toBe(true);
+   await expect(visible).toContainText('pause');
+   expect(page.url()).toBe(position);
+   expect(navigations).toBe(0);
+  }finally{
+   // Stop browser requests before the driver removes the fixture output.
+   try{await browser.close();}finally{child.stdin.end();}
+   expect((await exited)[0]).toBe(0);
+  }
+ });
+}
