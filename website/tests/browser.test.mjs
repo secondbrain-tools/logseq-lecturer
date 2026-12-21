@@ -58,6 +58,16 @@ test('a visitor can try the dice, read the handout and find installation',async 
     const guide = page.locator('nav').getByRole('link',{name:'User guide'});
     await expect(guide).toHaveAttribute('href','/docs/');
     await expect(page.locator('footer a[href="/docs/"]')).toBeVisible();
+    await expect(page.getByRole('link',{name:'Logseq',exact:true})).toHaveAttribute('href','https://logseq.com/');
+    const editor = page.getByRole('button',{name:'Enlarge the Slide ribbon in Logseq'});
+    await editor.focus();
+    await page.keyboard.press('Enter');
+    const ribbon = page.locator('#editor-view img');
+    await expect(ribbon).toBeVisible();
+    await expect(ribbon).toHaveAttribute('src','/assets/dice-ribbon.png');
+    await page.keyboard.press('Escape');
+    await expect(ribbon).toBeHidden();
+    await expect(editor).toBeFocused();
     const zoom = page.getByRole('button',{name:'Enlarge Logseq screenshot'});
     await zoom.click();
     const image = page.locator('#outline-view img');
