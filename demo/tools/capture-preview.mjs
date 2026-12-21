@@ -9,6 +9,7 @@ import { selects } from './manifest.mjs';
  * names an action on the page that runs before the screenshot.
  */
 export const PRESENTATION_SCENES = [
+  { file: 'dice-speaker.png', lecture: 'Logseq Lecturer in 18 slides', slide: 'Imagine teaching a lesson with two dice', speaker: true, scene: 'Speaker view with the voting prompt, the upcoming experiment and notes' },
   { file: 'dice-slide.png', lecture: 'Logseq Lecturer in 18 slides', slide: 'Which sum came up most?', before: 'roll', controls: 'Roll the dice', batches: 1, scene: 'The complete histogram Slide in the short tour after 100 rolls' },
   { file: 'preview-title.png', slide: 'Logseq Lecturer tour', scene: 'The title Slide of the tour' },
   { file: 'preview-slide.png', slide: 'Columns', scene: 'A Slide of the tour with the layout Columns' },
@@ -51,7 +52,26 @@ export async function capturePresentation(publications, { only = null, log = () 
         }
         await show(page, scene.slide);
         await page.mouse.move(2, 2);
-        captures.push({ file: scene.file, scene: scene.scene, surface: 'presentation', data: await page.screenshot() });
+        let target = page;
+        if (scene.speaker) {
+          [target] = await Promise.all([page.waitForEvent('popup', { timeout: 10000 }), page.keyboard.press('s')]);
+          await target.locator('.speaker-controls-notes .value').getByText(/Take a vote/).waitFor({ timeout: 10000 });
+          for (const [id, heading] of [['current-slide', scene.slide], ['upcoming-slide', 'Roll the dice']]) {
+            const frame = target.frameLocator('#' + id + ' iframe');
+            const slide = frame.locator('section.present').filter({ hasText: heading });
+            await slide.waitFor({ timeout: 10000 });
+            if (id === 'upcoming-slide') await slide.getByRole('button', { name: 'Roll 100', exact: true }).waitFor({ timeout: 10000 });
+            await slide.evaluate(async element => {
+              await document.fonts.ready;
+              await Promise.all([...element.querySelectorAll('img')].map(image => image.decode()));
+            });
+          }
+          await target.evaluate(() => document.fonts.ready);
+          // Both previews change slides after the notes window connects.
+          await target.waitForTimeout(1200);
+        }
+        captures.push({ file: scene.file, scene: scene.scene, surface: 'presentation', data: await target.screenshot() });
+        if (scene.speaker) await target.close();
       }
     }, { init: FIXED_RANDOM });
   }

@@ -49,8 +49,14 @@ children:
         id: short-roll
         set: { transition: slide, placement: center, slide_layout: columns, layout_ratio: one-two, layout_gap: large }
         children:
-          - block: Keep **2** dice selected. Press **Roll 100** and watch the pairs stack up. Which sum leads?
-            set: { visibility: presentation, view: statement }
+          - group:
+            set: { visibility: presentation }
+            children:
+              - text: Imagine rolling two dice and adding the spots.
+              - block: Which sum do you think will come up most often?
+                set: { view: card, tone: question }
+              - block: Keep **2** dice selected. Press **Roll** a few times, or press **Roll 100** for 100 rolls at once.
+                set: { view: callout, tone: exercise }
           - app-component: Roll two dice
             set: { app_component_app_id: lecturer-demo, app_component_id: experiment-controls }
             children:
@@ -67,15 +73,14 @@ children:
               # Counts from the prepared run in screenshots/preview-experiment.png.
               - diagram: diagrams/dice-sample.svg
                 alt: In 300 rolls, six occurred 43 times, seven 36 times and eight 42 times
-                set: { document_media_max_height: 48mm, figure_caption: "Prepared example of 300 rolls. Each bar counts one sum." }
-              - text: Six won with 43 rolls. Seven came up 36 times, or 12% of the sample. Would you change your bet?
+                set: { document_media_max_height: 48mm, document_figure_caption: "Prepared example of 300 rolls. Each bar counts one sum." }
+              - text: Six won with 43 rolls. Seven came up 36 times, or 12% of the sample. Does the tallest bar match your guess?
           - group:
             set: { visibility: presentation }
             children:
-              - text: Find the tallest bar.
-              - text: Select **Expected** to compare your rolls with fair dice. Try **Replay**.
-              - block: Would you change your bet?
+              - block: Does the tallest bar match your guess?
                 set: { view: card, tone: question }
+              - text: Select **Expected** to compare your rolls with fair dice. Try **Replay**.
           - output-note: If the histogram is empty, press Roll 100. Select a bar and try the 95% range. A tie is a useful result too.
             set: { note_outputs: [presentation] }
 
@@ -142,15 +147,19 @@ children:
               - block:
                 image: screenshots/dice-native.png
                 alt: The first question in Logseq with native tags and properties
-                set: { visibility: presentation, media_border: standard, lightbox: true, presentation_media_size: fit }
+                set: { media_border: standard, lightbox: true, presentation_media_size: fit, presentation_media_preferred_height: 590px, presentation_figure_caption: Plain Logseq, visibility: presentation }
               - image: screenshots/dice-outline.png
                 alt: The same question with the Lecturer plugin’s compact controls
-                set: { media_border: standard, lightbox: true, presentation_media_size: fit, document_media_max_height: 114mm, document_figure_caption: Slide 2 puts the dice in the first column and the question in the second. }
+                set: { media_border: standard, lightbox: true, presentation_media_size: fit, presentation_media_preferred_height: 590px, presentation_figure_caption: Compact controls, document_media_max_height: 100mm, document_figure_caption: Slide 2 puts the dice in the first column and the question in the second. }
+              - block:
+                image: screenshots/dice-ribbon.png
+                alt: The Slide ribbon opens above the question with the Columns layout selected
+                set: { media_border: standard, lightbox: true, presentation_media_size: fit, presentation_media_preferred_height: 590px, presentation_figure_caption: Slide ribbon, visibility: presentation }
           - group:
             children:
               - text: A **Lecture** contains Chapters. Each Slide gets its content from its child blocks.
               - text: Tags identify the blocks. Properties control how they look.
-              - block: Advance once to see how the plugin groups these settings. The pencil opens the ribbon.
+              - block: Advance twice to see the compact controls and the Slide ribbon.
                 set: { visibility: presentation }
               - block: Click the pencil beside S2 to edit the slide layout in the plugin’s ribbon.
                 set: { visibility: document }
@@ -159,15 +168,21 @@ children:
         id: short-columns
         set: { transition: slide, placement: center, slide_layout: columns, layout_ratio: two-one, layout_gap: large }
         children:
-          - block:
-            image: screenshots/dice-slide.png
-            alt: The full histogram slide with the live chart on the left and prompts on the right
-            set: { presentation_media_size: fit, media_border: standard, visibility: presentation, lightbox: true }
+          - group:
+            set: { visibility: presentation }
+            children:
+              - image: screenshots/dice-slide.png
+                alt: The histogram slide with the live chart on the left and prompts on the right
+                set: { presentation_media_size: fit, presentation_media_preferred_height: 462px, media_border: standard, lightbox: true }
+              - block:
+                image: screenshots/dice-layout.png
+                alt: The Slide ribbon with Layout options open and a 2:1 column ratio selected
+                set: { presentation_media_size: fit, presentation_media_preferred_height: 161px, media_border: standard, lightbox: true, reveal_effect: fade-in }
           - group:
             children:
-              - block: Why is the chart so wide?
+              - block: Lay out your content
                 set: { visibility: presentation, presentation_view: statement }
-              - text: The **Columns** layout is set to **2:1**. The chart gets twice the space of the questions.
+              - text: Choose **Columns**. In **Layout options**, set the ratio to **2:1** to give the chart twice as much space as the prompts.
               - text: A Group keeps the prompts together in the right column.
 
       - slide: Give the lesson a theme
@@ -194,13 +209,14 @@ children:
             set: { presentation_media_size: fit, lightbox: true, visibility: presentation }
           - group:
             children:
-              - text: Students in the back row may struggle to read the grid.
-              - block: The **Image lightbox** is enabled here. Click the grid to enlarge it, then find both ways to roll three.
+              - block: Click the grid to enlarge it. Can you find both ways to roll three?
                 set: { visibility: presentation }
               - block: "Find both ways to roll three in [[@short-grid]]."
                 set: { visibility: document }
-              - block: One plus two and two plus one give the same total.
-                set: { reveal_effect: fade-in, presentation_view: statement }
+              - text: Press **Q** to turn the laser pointer on or off.
+              - text: Press **R**, then drag to draw a rectangle. Press **C** to clear the rectangles.
+              - block: Click to return to the slide. Press **?** for keyboard shortcuts.
+                set: { visibility: presentation }
 
       - slide: Highlight code as you explain it
         id: short-code
@@ -236,7 +252,7 @@ children:
         children:
           - group:
             children:
-              - block: In class, the chart tracks your rolls.
+              - block: In the presentation, a live web component tracks your rolls.
                 set: { presentation_view: statement }
               - block:
                 image: screenshots/dice-slide.png
@@ -244,42 +260,46 @@ children:
                 set: { presentation_media_size: fit, media_border: standard, lightbox: true, visibility: presentation }
           - group:
             children:
-              - block: On paper, everyone sees 300 rolls.
+              - block: On paper, a custom chart shows 300 sample rolls.
                 set: { presentation_view: statement }
               - block:
                 image: images/dice-handout.png
                 alt: Handout excerpt with instructions, the sample chart and its interpretation
                 set: { presentation_media_size: fit, media_border: standard, lightbox: true, visibility: presentation }
 
-      - slide: Who sees the text?
+      - slide: Set content visibility
         id: short-visibility
-        set: { transition: slide, placement: center, slide_layout: columns, layout_ratio: two-one, layout_gap: medium }
+        set: { transition: slide, placement: center, slide_layout: columns, layout_gap: large }
         children:
           - block:
             image: screenshots/dice-source.png
             id: short-histogram-outline
-            alt: Logseq shows the prepared chart inside the App Component and the prompts in a separate Group.
-            set: { media_border: standard, lightbox: true, presentation_media_size: fit, document_media_max_height: 112mm, document_figure_caption: The chart under “Document fallback” replaces the live histogram in print. }
+            alt: The Logseq outline highlights 1. Document fallback, 2. Presentation only and 3. Output Note.
+            set: { media_border: standard, lightbox: true, presentation_media_size: fit, document_media_max_height: 96mm, document_figure_caption: The numbered labels show where each setting applies. }
           - group:
             children:
-              - text: "**Class** · Set a prompt to Presentation only. The class sees “Find the tallest bar.”"
-              - text: "**Speaker** · A speaker note reminds you to try the 95% range."
-              - text: "**Readers** · The chart and explanation under the App Component appear in the handout."
+              - text: "**1. Handout** · Choose **Document only**, or add a chart under **Document fallback** in an App Component."
+              - text: "**2. Presentation** · Set a block or group to **Presentation only** to keep it out of the PDF."
+              - text: "**3. Notes** · Choose **Presentation** for speaker notes, **Document** to print them, or both."
           - output-note: Select a bar and try the 95% range.
             set: { note_outputs: [presentation] }
 
-      - slide: Can a student catch up at home?
-        id: short-reading
-        set: { transition: slide, slide_layout: centered-stack }
+      - slide: Open speaker view
+        id: short-speaker
+        set: { transition: slide, placement: center, slide_layout: columns, layout_ratio: two-one, layout_gap: medium }
         children:
-          - block: The handout includes the sample, the grid and all six ways to make seven.
-            set: { presentation_view: statement }
-          - block: Use the same grid to try a new question.
-            set: { visibility: presentation }
-          - block: How many pairs make nine?
-            set: { presentation_view: hero }
-          - block: Four pairs work — (3, 6), (4, 5), (5, 4) and (6, 3). The probability is 4/36, or 1/9.
-            set: { reveal_effect: fade-in }
+          - block:
+            image: screenshots/dice-speaker.png
+            alt: Speaker view shows the voting slide, the upcoming dice experiment, a timer and the speaker note.
+            set: { visibility: presentation, presentation_media_size: fit, media_border: standard, lightbox: true }
+          - group:
+            children:
+              - block: Press **S** to open speaker view.
+                set: { presentation_view: statement }
+              - text: Find the note for this slide below the timer. The next slide appears above it.
+              - text: Share only the presentation window with your audience.
+          - output-note: Ask the audience what they can see. They should see the slide, not this note.
+            set: { note_outputs: [presentation] }
 
   - chapter: Your first lecture
     id: short-start

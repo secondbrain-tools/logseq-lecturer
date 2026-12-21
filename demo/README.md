@@ -90,9 +90,9 @@ Look at every changed picture before you commit it.
 
 After a source change, generate and read both tour PDFs and the cheat sheet in full. The short tour uses a prepared sample from `preview-experiment.png` in `assets/diagrams/dice-sample.svg`. Check that the counts, the worked mean and the text agree if the sample changes. Live rolls belong to one browser window.
 
-Refresh the short tour’s three Logseq views and its live chart with `npm run demo:screenshots -- --only dice-`. The printed illustration comes directly from the generated PDF. Render the first PDF page and crop from “Roll the dice” through the interpretation below the chart (`dice-handout`). Regenerate and check Slides 8, 9, 13 and 14. These fixed examples allow the comparison to work even when a viewer skips the experiment.
+Refresh the short tour’s five Logseq views, live chart and speaker view with `npm run demo:screenshots -- --only dice-`. The printed illustration comes directly from the generated PDF. Render the first PDF page and crop from “Roll the dice” through the interpretation below the chart (`dice-handout`). The speaker clock and timer vary between captures. Regenerate and check Slides 8, 9, 13, 14 and 15. These fixed examples allow the comparison to work even when a viewer skips the experiment.
 
-The short tour uses one block with `document_figure_caption` when only the handout needs a numbered caption. In the manual overlay, the native screenshot appears only in the Presentation. The compact view is shared with the handout. Check the printed captions and the sources for reveal.js and Typst alongside the links on Slide 17.
+On Slide 8 each screenshot uses `presentation_figure_caption` for the label below the image. Only the compact view appears in the handout, where `document_figure_caption` explains the two columns. Check that the three views are numbered in order and that Slide 9 keeps the chart in place when the ribbon appears. Check the printed captions and the sources for reveal.js and Typst alongside the links on Slide 17.
 
 Three behaviours of the app decide how the cheat sheet is built (`todo.md`, entries A10 to A12):
 

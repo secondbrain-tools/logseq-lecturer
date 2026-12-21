@@ -267,12 +267,17 @@ test('the short tour carries the first 100 rolls through the lesson', async () =
     const position = () => outline.evaluate(image => {
       const frame = image.closest('.pub-overlay').getBoundingClientRect();
       const bounds = image.getBoundingClientRect();
-      return [Math.round(bounds.left - frame.left), Math.round(bounds.top - frame.top)];
+      return [Math.round(bounds.left + bounds.width / 2 - frame.left), Math.round(bounds.top - frame.top)];
     });
     const first = await position();
     await page.evaluate(() => window.LecturerDeck.nextFragment());
     await expect(outline).toHaveAttribute('alt', /compact controls/);
     expect(await position()).toEqual(first);
+    await page.evaluate(() => window.LecturerDeck.nextFragment());
+    await expect(outline).toHaveAttribute('alt', /Slide ribbon/);
+    expect(await position()).toEqual(first);
+    await page.evaluate(() => window.LecturerDeck.prevFragment());
+    await expect(outline).toHaveAttribute('alt', /compact controls/);
     await page.evaluate(() => window.LecturerDeck.prevFragment());
     await expect(outline).toHaveAttribute('alt', /native tags/);
     expect(await position()).toEqual(first);
@@ -302,9 +307,9 @@ test('the short tour carries the first 100 rolls through the lesson', async () =
       await expect(sources.locator(`a[href="${url}"]`)).toHaveCount(1);
     for (const number of [8, 9, 10, 13, 14, 17]) {
       await show(number);
-      await expect(current.locator('figcaption')).toHaveCount(0);
+      await expect(current.locator('figcaption')).toHaveCount(number === 8 ? 3 : 0);
       const screenshots = current.locator('img.pub-media');
-      await expect(screenshots).toHaveCount([8, 13].includes(number) ? 2 : 1);
+      await expect(screenshots).toHaveCount(number === 8 ? 3 : [9, 13].includes(number) ? 2 : 1);
       expect(await screenshots.evaluateAll(images => images.every(img => getComputedStyle(img).borderTopStyle === 'solid'))).toBe(true);
     }
   });

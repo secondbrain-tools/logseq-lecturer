@@ -157,7 +157,10 @@
 
   /** The height at which a medium reaches its column width; Infinity without an intrinsic ratio. */
   function maximumHeight(element) {
-    const proportion = ratio(element), parent = element.parentElement;
+    const proportion = ratio(element);
+    // The lightbox button hugs the image. Its surrounding column limits growth.
+    const wrapper = element.parentElement;
+    const parent = wrapper?.classList.contains('pub-lightbox') ? wrapper.parentElement : wrapper;
     if (!proportion || !parent) return Infinity;
     const style = getComputedStyle(parent);
     const width = parent.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);

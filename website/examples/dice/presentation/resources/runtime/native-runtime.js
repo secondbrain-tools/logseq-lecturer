@@ -67,7 +67,7 @@
     });
     overlays.push({group,cells,controls,spec});
   }
-  const deck=new Reveal(root,{width:options.width,height:options.height,margin:options.margin,controls:options.controls,progress:options.progress,center:false,hash:true,fragmentInURL:true,autoAnimate:false,plugins:typeof RevealHighlight==='undefined'?[]:[RevealHighlight],highlight:{highlightOnLoad:true}});
+  const deck=new Reveal(root,{width:options.width,height:options.height,margin:options.margin,controls:options.controls,progress:options.progress,center:false,hash:true,fragmentInURL:true,autoAnimate:false,plugins:[window.RevealNotes,window.RevealHighlight].filter(Boolean),highlight:{highlightOnLoad:true}});
   window.LecturerDeck=deck;
   // The first slide must not wait for the syntax highlighter: it loads off the
   // critical path once the deck is ready, then decorates the visible code.
@@ -271,7 +271,7 @@
   document.fonts.ready.then(scheduleFit);
   deck.on('resize',scheduleFit);
   deck.on('overviewhidden',scheduleFit);
-  let timer;
+  let timer,activeLightbox;
   const update=()=>{
     clearTimeout(timer);const slide=deck.getCurrentSlide();
     for(const o of overlays){
@@ -302,6 +302,7 @@
       else if(video.paused){video.muted=true;const playing=video.play();if(playing?.catch)playing.catch(()=>{});}
     }
     const active=overlays.find(o=>o.group.closest('section')===slide&&o.spec.automatic&&o.controls.some(c=>!c.classList.contains('visible')));
+    if(activeLightbox)return;
     if(active)timer=setTimeout(()=>deck.nextFragment(),active.spec.intervalMs??1000);
     else if(slide?.dataset.pubAdvanceMs!==undefined)timer=setTimeout(()=>deck.next(),Number(slide.dataset.pubAdvanceMs));
     updateAppComponents(slide);
@@ -329,9 +330,51 @@
   document.addEventListener('click',event=>{
     const lightbox=event.target.closest('.pub-lightbox');
     if(lightbox){
-      const dialog=document.createElement('dialog');dialog.className='pub-lightbox-dialog';
-      const close=document.createElement('button');close.textContent='Close';close.type='button';close.onclick=()=>dialog.close();
-      dialog.append(close,lightbox.querySelector('img').cloneNode(true));dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();return;
+      // Start with the asset alone. Slide fitting, borders and cropping belong to the thumbnail.
+      const slide=lightbox.closest('section.pub-slide');
+      const position=deck.getIndices();
+      const buttonIndex=[...slide.querySelectorAll('.pub-lightbox')].indexOf(lightbox);
+      const source=lightbox.querySelector('img');
+      const image=new Image();
+      image.src=source.currentSrc || source.src;
+      image.alt=source.alt;
+      image.draggable=false;
+      const dialog=document.createElement('dialog');
+      dialog.className='pub-lightbox-dialog';
+      dialog.dataset.rectdrawSurface='';
+      dialog.setAttribute('aria-label',source.alt || 'Enlarged image');
+      const fit=()=>dialog.style.setProperty('--image-ratio',image.naturalWidth/image.naturalHeight);
+      image.addEventListener('load',fit,{once:true});
+      if(image.naturalHeight)fit();
+      dialog.append(image);
+      // The modal is above every body-level overlay, including the optional laser.
+      const laser=document.getElementById('reveal-laserpointer-dot');
+      if(laser)dialog.append(laser);
+      // Keep navigation keys in the modal. Escape still invokes native dismissal.
+      dialog.addEventListener('keydown',key=>key.stopPropagation());
+      dialog.addEventListener('click',click=>{
+        click.stopPropagation();
+        if(!click.defaultPrevented)dialog.close();
+      });
+      dialog.addEventListener('close',()=>{
+        if(laser?.parentNode===dialog)document.body.append(laser);
+        dialog.remove();
+        activeLightbox=null;
+        // Reveal can switch between paged and scrolling views on rotation.
+        const {h,v,f}=deck.getIndices();
+        if(h!==position.h || v!==position.v || f!==position.f)
+          deck.slide(position.h,position.v,position.f);
+        // Leaving scroll view can recreate the slide and its buttons.
+        const opener=lightbox.isConnected ? lightbox :
+          document.getElementById(slide.id)?.querySelectorAll('.pub-lightbox')[buttonIndex];
+        opener?.focus({preventScroll:true});
+        update();
+      },{once:true});
+      clearTimeout(timer);
+      activeLightbox=dialog;
+      document.body.append(dialog);
+      dialog.showModal();
+      return;
     }
     const link=event.target.closest('a[href^="#occ-"]');if(!link)return;
     const target=document.getElementById(link.getAttribute('href').slice(1));

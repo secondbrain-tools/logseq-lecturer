@@ -23,11 +23,13 @@ export const PLUGIN_SCENES = [
   { file: 'plugin-toolbar.png', kind: 'toolbar', scene: 'The Logseq toolbar with the Lecturer button' },
   { file: 'plugin-setup-installed.png', kind: 'panel', tab: 'setup', scene: 'Setup after the installation, with the status Up to date' },
   { file: 'plugin-start-values.png', kind: 'panel', tab: 'defaults', scene: 'The Start values tab of the Lecturer panel' },
-  { file: 'dice-native.png', kind: 'outline', open: 'short-tour', target: 'short-lesson', native: true, clip: { x: 195, y: 67, width: 1000, height: 760 }, scene: 'The first question in Logseq with Lecturer inline controls turned off' },
+  { file: 'dice-native.png', kind: 'outline', open: 'short-tour', target: 'short-lesson', native: true, clip: { x: 195, y: 67, width: 1000, height: 560 }, scene: 'The first question in Logseq without Lecturer styling or inline controls' },
   { file: 'dice-outline.png', kind: 'outline', open: 'short-tour', target: 'short-lesson', clip: { x: 195, y: 67, width: 1000, height: 760 }, scene: 'The first question and its child blocks in the Two dice Chapter' },
-  { file: 'dice-source.png', kind: 'outline', open: 'short-tour', target: 'short-histogram', clip: { x: 223, y: 65, width: 970, height: 740 }, scene: 'The histogram App Component with printable children and Presentation prompts' },
+  { file: 'dice-ribbon.png', kind: 'outline', open: 'short-tour', target: 'short-lesson', edit: 'short-predict', clip: { x: 195, y: 67, width: 1000, height: 760 }, scene: 'The Slide ribbon open above the first question in the Two dice Chapter' },
+  { file: 'dice-source.png', kind: 'outline', open: 'short-tour', target: 'short-histogram', scene: 'Numbered highlights show the Document fallback, Presentation group and Output Note' },
   { file: 'plugin-outline.png', kind: 'outline', open: 'tour', target: 'what', scene: 'The outline of the tour in Logseq, with type labels and set values' },
   { file: 'plugin-type-chooser.png', kind: 'inspector', open: 'tour', target: 'what-write', scene: 'The panel that Lecturer: type and properties opens for a block' },
+  { file: 'dice-layout.png', kind: 'ribbon', open: 'short-tour', target: 'short-histogram', tab: 'Slide', details: ['Layout options'], scene: 'The histogram Slide ribbon with the 2:1 column ratio in Layout options' },
   { file: 'plugin-ribbon-publication.png', kind: 'ribbon', open: 'tour', target: 'tour', tab: 'Lecture', scene: 'The Lecture tab of the Lecture ribbon' },
   { file: 'plugin-ribbon-composition.png', kind: 'ribbon', open: 'tour', target: 'tour', tab: 'Composition', scene: 'The Composition tab of the Lecture ribbon, with the Apps list' },
   { file: 'plugin-ribbon-block-design.png', kind: 'ribbon', open: 'tour', target: 'what-write', tab: 'Design', scene: 'The Design tab of a Block ribbon, with a view and a tone' },
@@ -44,6 +46,42 @@ export const PLUGIN_SCENES = [
 ];
 
 const pause = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+
+// Number the actual controls for the visibility walkthrough. Keep the markers
+// outside the editable outline and remove them before capturing another scene.
+async function captureVisibility(page, slide) {
+  const [component, group, note] = slide.children.map(child =>
+    page.locator(`.ls-block[blockid="${child.uuid}"]`).first());
+  const labels = [component.locator('.ll-document-fallback strong'),
+    group.locator(':scope > .ll-outline-controls .ll-type-label').first(),
+    note.locator(':scope > .ll-outline-controls .ll-type-label').first()];
+  const boxes = await Promise.all(labels.map(label => label.boundingBox()));
+  // The fallback heading spans the full row. Highlight just its text.
+  boxes[0] = await labels[0].evaluate(label => {
+    const range = document.createRange();
+    range.selectNodeContents(label);
+    return range.getBoundingClientRect().toJSON();
+  });
+  const top = await component.boundingBox(), bottom = await note.boundingBox();
+  if (!top || !bottom || boxes.some(box => !box?.width)) throw Error('Missing Logseq visibility labels.');
+  const clip = { x: top.x - 62, y: top.y - 6, width: top.width + 72, height: bottom.y + bottom.height - top.y + 12 };
+  await page.evaluate(boxes => {
+    const layer = document.createElement('div');
+    layer.id = 'demo-visibility-markers';
+    boxes.forEach(({x, y, width, height}, index) => {
+      const frame = document.createElement('div');
+      frame.style.cssText = `position:fixed;z-index:9999;left:${x-8}px;top:${y-1}px;width:${width+16}px;height:${height+2}px;outline:3px solid #08736b;border-radius:4px;pointer-events:none`;
+      const number = document.createElement('span');
+      number.textContent = String(index + 1);
+      number.style.cssText = 'position:absolute;right:calc(100% + 9px);top:50%;transform:translateY(-50%);width:40px;text-align:center;border-radius:50%;font:bold 26px/40px sans-serif;background:#08736b;color:white';
+      frame.append(number);
+      layer.append(frame);
+    });
+    document.body.append(layer);
+  }, boxes);
+  try { return await page.screenshot({clip}); }
+  finally { await page.evaluate(() => document.getElementById('demo-visibility-markers').remove()); }
+}
 
 /** Switches Logseq to the light or the dark theme and returns the theme that is then in use. */
 async function setTheme(page, mode) {
@@ -116,8 +154,11 @@ export async function capturePlugin(host, source, { only = null, log = () => {},
     }
     if (!await block.count()) throw new Error(`${scene.file}: the page "${scene.open}" does not show the entry "${scene.target}".`);
   };
-  const inlineBefore = await frame.evaluate(() => window.logseq.settings?.inlineControls ?? true);
-  const inline = enabled => frame.evaluate(inlineControls => window.logseq.updateSettings({ inlineControls }), enabled);
+  const outlineBefore = await frame.evaluate(() => ({
+    inlineControls: window.logseq.settings?.inlineControls ?? true,
+    enableStyles: window.logseq.settings?.enableStyles ?? true,
+  }));
+  const appearance = settings => frame.evaluate(values => window.logseq.updateSettings(values), settings);
   const compareControls = scenes.some(scene => scene.open === 'short-tour');
   const before = await frame.evaluate(() => window.logseq.settings?.outlineMode ?? 'auto');
   // An error that the plugin reports while the scenes run explains a scene that does not come up.
@@ -144,6 +185,9 @@ export async function capturePlugin(host, source, { only = null, log = () => {},
       const theme = await setTheme(page, scene.dark ? 'dark' : 'light');
       if (theme !== (scene.dark ? 'dark' : 'light')) throw new Error(`Logseq did not switch to the ${scene.dark ? 'dark' : 'light'} theme for ${scene.file}.`);
       let data;
+      if (scene.open === 'short-tour') {
+        await appearance({ inlineControls: !scene.native, enableStyles: !scene.native });
+      }
       if (scene.kind === 'toolbar') {
         await frame.evaluate(() => window.logseq.hideMainUI());
         await open('tour'); opened = null;
@@ -178,7 +222,6 @@ export async function capturePlugin(host, source, { only = null, log = () => {},
       } else if (scene.kind === 'outline') {
         await frame.evaluate(() => window.logseq.hideMainUI());
         await setOutlineMode('auto');
-        if (compareControls) await inline(!scene.native);
         await open(scene.open); opened = null;
         await page.locator('.ls-block[blockid]').first().waitFor({ timeout: 30_000 });
         // The page begins with the Lecture's own values; the scene begins at the first Chapter.
@@ -190,6 +233,11 @@ export async function capturePlugin(host, source, { only = null, log = () => {},
           const reference = page.locator(`.ls-block[blockid="${uuidOf(slide)}"] > .ll-outline-controls .ll-slide-reference`).first();
           await reference.waitFor({ state: scene.native ? 'hidden' : 'visible', timeout: 120_000 });
           await pause(1500);
+          if (scene.edit) {
+            const controls = page.locator(`.ls-block[blockid="${uuidOf(scene.edit)}"] > .ll-outline-controls`).first();
+            if (await controls.getAttribute('data-ll-mode') !== 'edit') await controls.locator('.ll-mode-button').click();
+            await openTab(controls, controls.locator('[data-ll-tab]').filter({ hasText: /^Slide\b/ }).first());
+          }
         }
         for (let attempt = 0; attempt < 4; attempt += 1) {
           const top = (await block.boundingBox()).y;
@@ -201,7 +249,9 @@ export async function capturePlugin(host, source, { only = null, log = () => {},
         if (!scene.native) await page.locator('.ll-slide-reference').first().waitFor({ state: 'visible', timeout: 120_000 });
         await pause(2500);
         await settle();
-        data = await page.screenshot({ clip: scene.clip });
+        data = scene.file === 'dice-source.png'
+          ? await captureVisibility(page, source.byId.get(scene.target))
+          : await page.screenshot({ clip: scene.clip });
       } else if (scene.kind === 'inspector') {
         await frame.evaluate(() => window.logseq.hideMainUI());
         await setOutlineMode('auto');
@@ -324,7 +374,7 @@ export async function capturePlugin(host, source, { only = null, log = () => {},
   } finally {
     page.off('console', onConsole);
     await setTheme(page, 'light').catch(() => {});
-    if (compareControls) await inline(inlineBefore).catch(() => {});
+    if (compareControls) await appearance(outlineBefore).catch(() => {});
     await setOutlineMode(before).catch(() => {});
     await frame.evaluate(() => window.logseq.hideMainUI()).catch(() => {});
   }

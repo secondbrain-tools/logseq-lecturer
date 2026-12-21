@@ -3,7 +3,7 @@ from importlib import resources
 import hashlib,json
 from app.logseq.native import NativeDataError
 
-NAMES=('reveal.js','reveal.css','highlight.js','highlight.css','content-fit.js','native-runtime.js','native-runtime.css','native-session.js','libraries.json','REVEAL-LICENSE.txt','HIGHLIGHT-LICENSE.txt')
+NAMES=('reveal.js','reveal.css','notes.js','MARKED-LICENSE.txt','highlight.js','highlight.css','content-fit.js','native-runtime.js','native-runtime.css','native-session.js','libraries.json','REVEAL-LICENSE.txt','HIGHLIGHT-LICENSE.txt')
 # Lecturer-owned runtime files; the pinned third-party digests in libraries.json exclude them.
 OWNED={'content-fit.js','native-runtime.js','native-runtime.css','native-session.js','libraries.json'}
 
@@ -14,10 +14,10 @@ def runtime_resources(bundle=None):
     manifest=json.loads(result['resources/runtime/libraries.json'])
     if manifest['revealVersion']!='5.1.0' or manifest.get('highlightVersion')!='11.9.0' or set(manifest['sha256'])!=set(NAMES)-OWNED:raise NativeDataError('PRESENTATION_RUNTIME_UNQUALIFIED')
     for name,digest in manifest['sha256'].items():
-        if name not in ('reveal.js','reveal.css','highlight.js','highlight.css','REVEAL-LICENSE.txt','HIGHLIGHT-LICENSE.txt') or hashlib.sha256(result.get('resources/runtime/'+name,b'')).hexdigest()!=digest:raise NativeDataError('PRESENTATION_RUNTIME_HASH_MISMATCH')
+        if name not in ('reveal.js','reveal.css','notes.js','MARKED-LICENSE.txt','highlight.js','highlight.css','REVEAL-LICENSE.txt','HIGHLIGHT-LICENSE.txt') or hashlib.sha256(result.get('resources/runtime/'+name,b'')).hexdigest()!=digest:raise NativeDataError('PRESENTATION_RUNTIME_HASH_MISMATCH')
     return result
 
 def stage_runtime_html(html):
     if html.count('</head>')!=1 or html.count('</body>')!=1:raise NativeDataError('RUNTIME_HTML_BOUNDARY_INVALID')
     html=html.replace('</head>','<link rel="stylesheet" href="resources/runtime/reveal.css"><link rel="stylesheet" href="resources/runtime/highlight.css"><link rel="stylesheet" href="resources/runtime/native-runtime.css"></head>')
-    return html.replace('</body>','<script src="resources/runtime/reveal.js"></script><script src="resources/runtime/native-session.js"></script><script src="resources/runtime/content-fit.js"></script><script src="resources/runtime/native-runtime.js"></script></body>')
+    return html.replace('</body>','<script src="resources/runtime/reveal.js"></script><script src="resources/runtime/notes.js"></script><script src="resources/runtime/native-session.js"></script><script src="resources/runtime/content-fit.js"></script><script src="resources/runtime/native-runtime.js"></script></body>')

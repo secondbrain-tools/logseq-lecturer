@@ -202,10 +202,26 @@ test('the compact outline is shared by the overlay and the handout', async () =>
   const { byId, entries } = await loadSource();
   const views = byId.get('short-outline-views');
   assert.equal(views.set.visibility, undefined);
-  const [native, compact] = views.children;
+  const [native, compact, ribbon] = views.children;
+  assert.equal(views.children.length, 3);
+  assert.equal(ribbon.set.visibility, 'presentation');
+  assert.deepEqual(views.children.map(image => image.content.asset),
+    ['screenshots/dice-native.png', 'screenshots/dice-outline.png', 'screenshots/dice-ribbon.png']);
+  assert.ok(views.children.every(image => image.set.lightbox));
+  assert.deepEqual(views.children.map(image => image.set.presentation_figure_caption),
+    ['Plain Logseq', 'Compact controls', 'Slide ribbon']);
   assert.equal(native.set.visibility, 'presentation');
   assert.equal(compact.set.visibility, undefined);
   assert.ok(compact.set.document_figure_caption);
   assert.equal(compact.set.figure_caption, undefined);
   assert.equal(entries.filter(entry => entry.content?.asset === 'screenshots/dice-outline.png').length, 1);
+});
+
+test('the speaker example keeps the preview and presenter prompt out of the handout', async () => {
+  const { byId } = await loadSource();
+  const [preview, , prompt] = byId.get('short-speaker').children;
+  assert.equal(preview.content.asset, 'screenshots/dice-speaker.png');
+  assert.equal(preview.set.visibility, 'presentation');
+  assert.equal(preview.set.lightbox, true);
+  assert.deepEqual(prompt.set.note_outputs, ['presentation']);
 });

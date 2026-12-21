@@ -1,6 +1,9 @@
 {
-  "approved": true,
-  "reviewSha256": "b14013dbea6f2d286e289c1a85dd1e39fca363cede8bc63c5fc3f8ed1509915b",
+  "approved": false,
+  "reviewSha256": "e1bcee2ce7354a741c27e5585d9a86f393ac21597c691506b4ff0babc0c04c2c",
   "nativeEvidence": "licenses/provenance.md",
-  "pending": []
+  "pending": [
+    "Review the updated Presentation runtime, Rectdraw plugin and built-in catalog before release.",
+    "Review the Reveal speaker plugin and bundled Marked notice before release."
+  ]
 }

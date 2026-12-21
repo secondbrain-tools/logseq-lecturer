@@ -43,7 +43,14 @@ class ResolverTests(unittest.TestCase):
    self.assertEqual(BasicSettings(target).policy(slide,(root,))['visibility'],'presentation')
    self.assertEqual(resolver.policy(replace(slide,fields={'slide_type':f('title'),'visibility':f('show')}),(root,))['visibility'],'show')
    self.assertEqual(SettingsResolver(self.pub(root),target=target,template_defaults={'visibility':'show'}).policy(slide,(root,))['visibility'],'show')
-   self.assertEqual(resolver.policy(replace(slide,fields={}),(root,))['visibility'],'show')
+   configured=SettingsResolver(self.pub(root),target=target,lecturer_defaults={'visibility':'document'})
+   self.assertEqual(configured.policy(slide,(root,))['visibility'],'document')
+   for choice in ('document','hidden','presentation','show'):
+    override=replace(slide,fields={**slide.fields,'visibility':f(choice)})
+    self.assertEqual(configured.policy(override,(root,))['visibility'],choice)
+   self.assertEqual(resolver.policy(replace(slide,fields={'slide_type':f('standard')}),(root,))['visibility'],'show')
+   appearance=SettingsResolver(self.pub(root),target=target,template_defaults={'slide_type':'title'})
+   self.assertEqual(appearance.policy(replace(slide,fields={}),(root,))['visibility'],'show')
 
  def test_target_precedence_controls_activation_and_invalid_inactive_values_are_preserved(self):
   root=ContentNode(P,'publication','Title');block=ContentNode(B,'group','Body',fields={'layout_common':f('columns'),'document_layout':f('flow'),'shared_column_tracks':InvalidField('BAD_TRACKS',Provenance(B,'shared_column_tracks'))})

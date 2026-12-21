@@ -49,9 +49,15 @@ blockquote.pub-node { margin:0; }
 .reveal pre.pub-code > code.hljs:has(~ code.fragment.visible) { visibility:hidden; }
 .pub-code-no-numbers .hljs-ln-numbers { display:none; }
 .pub-code .highlight-line { background:#fff4b8; }
-.pub-lightbox { display:block; width:100%; max-width:100%; border:0; padding:0; background:transparent; cursor:zoom-in; }
-.pub-lightbox-dialog { max-width:95vw; max-height:95vh; padding:1rem; border:1px solid #777; }
-.pub-lightbox-dialog img { max-width:90vw; max-height:85vh; object-fit:contain; }
+.pub-lightbox { display:block; width:fit-content; margin-inline:auto; max-width:100%; border:0; padding:0; background:transparent; cursor:zoom-in; }
+.pub-lightbox > img { display:block; margin:0; }
+.pub-lightbox-dialog {
+  width:min(100vw, calc(100dvh * var(--image-ratio))); aspect-ratio:var(--image-ratio);
+  max-width:none; max-height:none; margin:auto; padding:0; border:0; overflow:hidden;
+  background:transparent; cursor:zoom-out;
+}
+.pub-lightbox-dialog::backdrop { background:rgb(0 0 0 / 85%); }
+.pub-lightbox-dialog img { display:block; width:100%; height:100%; object-fit:contain; }
 .pub-math { display:inline-block; max-width:100%; vertical-align:middle; }
 .pub-math-block { display:block; margin:.6em auto; }
 .pub-diagram { width:100%; height:var(--pub-diagram-height,380px); overflow:hidden; }

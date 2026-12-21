@@ -822,7 +822,6 @@ async function main({ sdk, note }) {
         row.hidden=ribbon.hiddenLinked.has(property.key)||gridShown&&property.key==='valign'||role!=='linear'&&!ribbonState.revealed.has(property.key)&&!fieldIsRelevant(property,liveValues,{showAll:showAllFields});
         help?.update(liveValues[property.key]);
         if(input?.tagName==='SELECT'&&!input.multiple){const empty=[...input.options].find(o=>o.value==='');if(empty)empty.textContent=ribbonEmptyLabel(property,liveValues);}
-        if(property.key==='visibility'&&input?.tagName==='SELECT'){const local=liveValues.visibility;const menu=ribbonSelectState(property,local,liveValues);for(const option of input.options){const choice=property.choices.find(c=>c.key===option.value);if(choice)option.textContent=ribbonChoiceLabel(property,choice.key,choice.label,local,liveValues);}if(local==null)input.value=menu.value;}
         if(property.choices&&input){const allowed=new Set(availableChoices(property,liveValues,liveValues[property.key]).map(c=>c.key));for(const option of input.options)if(option.value){const c=property.choices.find(c=>c.key===option.value);option.hidden=!allowed.has(option.value)&&!option.selected;option.disabled=!c||!inv.choices.has(c.uuid)||option.hidden;}}
       }
       for(const field of rows)field.paint?.(ribbon);
@@ -886,11 +885,14 @@ async function main({ sdk, note }) {
         input = element('select'); input.multiple = p.cardinality === 'many';
         const menu=ribbonSelectState(p,value,liveValues);
         if (!input.multiple&&menu.empty) input.append(new Option(menu.empty.label,menu.empty.key));
+        // Header segments paint their own fallback. Keep the draft empty until an explicit choice.
+        const headerChoice=p.key==='visibility'||p.key==='slide_type';
+        if(headerChoice)input.append(new Option('',''));
         const selected = new Set(Array.isArray(value) ? value : value == null ? [] : [value]);
         for (const c of input.multiple?availableChoices(p,liveValues,value):menu.choices) {
           const choiceEntity = inv.choices.get(c.uuid);
           const option = new Option(ribbonChoiceLabel(p,c.key,choiceEntity ? entityTitle(choiceEntity) : c.label,value,liveValues), c.key);
-          option.disabled = !choiceEntity; option.selected = input.multiple?selected.has(c.key):menu.value===c.key;  input.append(option);
+          option.disabled = !choiceEntity; option.selected = input.multiple?selected.has(c.key):(headerChoice?value:menu.value)===c.key;  input.append(option);
         }
         // Unknown/user-added choices must not disappear merely by opening the inspector.
         const unknown = [...selected].filter(v => !p.choices.some(c => c.key === v));
@@ -1076,7 +1078,18 @@ async function main({ sdk, note }) {
             saveStatus.textContent='Saving…';
             await ribbonSaves.requestSave(ribbonState.drafts,key,pending,write,acknowledge,automatic);
           }else if(clearValue){
-            await ribbonSaves.enqueue(async()=>{const result=await write();if(ribbonState.drafts.get(key)===pending){ribbonState.drafts.delete(key);input.value='';}acknowledge(result);});
+            await ribbonSaves.enqueue(async()=>{
+              const result=await write();
+              if(ribbonState.drafts.get(key)===pending){
+                ribbonState.drafts.delete(key);
+                input.value='';
+                if(key==='visibility'||key==='slide_type'){
+                  liveValues[key]=result.stored;
+                  applyConditions();
+                }
+              }
+              acknowledge(result);
+            });
           }
         }else await mutateSelected(async(uuid,session)=>{
           const latest=await gateway.block(uuid);

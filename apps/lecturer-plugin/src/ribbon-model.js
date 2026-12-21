@@ -163,7 +163,7 @@ export function ribbonEmptyLabel(property,values={}) {
 }
 export function ribbonSelectState(property,value,values={}) {
   const choices=property.choices?availableChoices(property,values,value):[{key:'true',label:'Yes'},{key:'false',label:'No'}];
-  const concrete=property.key==='slide_type'?'standard':property.key==='visibility'?(values.$types?.includes('slide')&&values.slide_type==='title'?'presentation':'show'):null;
+  const concrete=['slide_type','visibility'].includes(property.key)?ribbonFallback(property,values):null;
   const inherited=value==='inherit'&&choices.some(c=>c.key==='inherit');
   return {choices:choices.filter(c=>c.key!=='inherit'||inherited),
     empty:concrete||property.key==='block_type'||inherited?null:{key:'',label:ribbonEmptyLabel(property,values)},
@@ -182,7 +182,7 @@ export function ribbonHelpProperty(property,values={}){
   const defaults=property.key==='slide_type'?'Standard is the normal export fallback. Showing it without a local marker writes nothing; an initialized Title stays local. Explicit template or Lecturer defaults may supply a different unset value. Reset removes the local override.':
     ['block_type','visibility'].includes(property.key)?'':
     'An empty value follows the applicable defaults; this is not an effective-export preview. Depending on this field, declared Chapter or Lecture defaults, the referenced DesignProfile, template/preset settings and Lecturer fallbacks can apply. Ordinary parent local styles are not inherited. As Shared is shown only when a local Shared value is present. A stored Inherit follows the same resolution without being removed until an explicit edit or reset.';
-  if(property.key==='visibility')return {...property,choices:property.choices?.map(c=>({...c,label:VISIBILITY_LABELS[c.key]??c.label})),ui:{...property.ui,emptyLabel:values.$types?.includes('slide')&&values.slide_type==='title'?'Presentation only (default)':'Always (default)',help:'Local export visibility. Presentation only is the normal default for a Title Slide; Always is the normal default for other content. This is not an effective-output preview. Excluded ancestors and disabled lecture outputs still exclude this content; configured template or Lecturer defaults can also apply when unset. Export exclusion does not hide authored content in Logseq.'}};
+  if(property.key==='visibility')return {...property,choices:property.choices?.map(c=>({...c,label:VISIBILITY_LABELS[c.key]??c.label})),ui:{...property.ui,emptyLabel:VISIBILITY_LABELS[ribbonFallback(property,values)]+' (default)',help:'Local export visibility. Presentation only is the normal default for a Title Slide; Always is the normal default for other content. This is not an effective-output preview. Excluded ancestors and disabled lecture outputs still exclude this content; configured template or Lecturer defaults can also apply when unset. Export exclusion does not hide authored content in Logseq.'}};
   return {...property,choices:property.choices?.map(c=>({...c,label:ribbonChoiceLabel(property,c.key,c.label)})),ui:{...property.ui,emptyLabel:property.key==='title_slide_style'?'Inherit':property.key==='slide_type'?'Standard (normal fallback; no local override)':'No local override. Follow the applicable configured defaults.',help:[FIELD_HELP[property.key]??property.ui?.help,defaults].filter(Boolean).join(' ')}};
 }
 export function ribbonModel(schema,model,{active='tag',revealed=new Set(),showAll=false,pending={},split=new Set()}={}) {

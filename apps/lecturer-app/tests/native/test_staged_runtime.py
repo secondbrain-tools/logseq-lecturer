@@ -50,7 +50,7 @@ def test_all_static_runtime_bytes_are_validated_before_atomic_commit(tmp_path):
    manifest=stage.manifest(display_title='Runtime closure',desired_fingerprints={'presentation':FP,'document':FP},targets={'presentation':target,'document':{'status':'disabled','provenance':'none'}})
    committed=stage.commit(manifest)
   hashes={str(p.relative_to(committed.directory)):hashlib.sha256(p.read_bytes()).hexdigest() for p in committed.directory.rglob('*') if p.is_file()}
-  for name in ['reveal.js','highlight.js','native-runtime.js','libraries.json']:
+  for name in ['reveal.js','notes.js','highlight.js','native-runtime.js','libraries.json']:
    assert 'presentation/resources/runtime/'+name in hashes
   assert all(file['sha256']==hashes[file['path']] for file in committed.manifest['targets']['presentation']['dependencies'])
   assert pub.current(committed_identity:=stage.job.identity).directory==committed.directory

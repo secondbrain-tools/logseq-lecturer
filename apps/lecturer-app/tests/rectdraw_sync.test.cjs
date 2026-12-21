@@ -7,8 +7,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const files = [
   '../../template-modules/plugins/rectdraw/rectdraw.js',
-  'lecturer-templates/standard-vscode-app/lib/plugin/rectdraw/rectdraw.js',
-  'lecturer-templates/standard-ann-app/lib/plugin/rectdraw/rectdraw.js',
+  'app/builtin_artifacts/plugins/rectdraw/rectdraw.js',
 ];
 
 function harness(file, rect = { left: 100, top: 50, width: 800, height: 400 }) {
@@ -127,7 +126,7 @@ for (const file of files) {
   });
 }
 
-test('canonical and legacy rectangle plugins remain identical', () => {
+test('canonical and packaged rectangle plugins remain identical', () => {
   const canonical = fs.readFileSync(path.join(root, files[0]), 'utf8');
   for (const file of files.slice(1)) assert.equal(fs.readFileSync(path.join(root, file), 'utf8'), canonical);
 });
