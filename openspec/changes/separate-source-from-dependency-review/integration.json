@@ -13,7 +13,7 @@
     },
     {
       "path": "design.md",
-      "sha256": "6029328e4b09bdb017bb0f46979aad2ba3a99db3b31980812cfa8c881c36f968"
+      "sha256": "1e56d6c26e88150a1947518909a76e2e655b5fb016625e89e80cf911771229a5"
     },
     {
       "path": "domain-model-changes.md",
@@ -33,11 +33,11 @@
     },
     {
       "path": "tasks.md",
-      "sha256": "ebb901d4ec95e132c93190e2127058109a2e5792e33586efa17c465dcef0f327"
+      "sha256": "312f5f2627441e3084a3ab3d11911eba24e6ef26acabaec24ec14761496e57ea"
     },
     {
       "path": "verification.md",
-      "sha256": "0a46109d6e5c29e5a2e194bcb1972c105c1d68c2869122109d7274d114bbdc0b"
+      "sha256": "5cf5c040fc7c7af79c5bb7cb5913cdc01f6ef58e09e9fae2a37041639ad5dba8"
     }
   ],
   "requirements": {
@@ -70,6 +70,10 @@
       },
       {
         "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": null
+      },
+      {
+        "path": "DEVELOPMENT.md",
         "sha256": null
       }
     ],

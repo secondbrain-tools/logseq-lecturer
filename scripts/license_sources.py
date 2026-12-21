@@ -5,9 +5,9 @@ import tarfile
 from pathlib import PurePosixPath
 
 if __package__:
-    from .license_inputs import ROOT, DATA, digest
+    from .license_inputs import ROOT, DATA, digest, is_local_metadata
 else:
-    from license_inputs import ROOT, DATA, digest
+    from license_inputs import ROOT, DATA, digest, is_local_metadata
 
 SOURCE_ARCHIVE = "corresponding-source.tar.xz"
 LAUNCHER_DIR = "appimage-runtime"
@@ -107,7 +107,7 @@ def project_sources():
         for f in (ROOT / directory).rglob("*"):
             if (
                 f.is_file()
-                and "__pycache__" not in f.parts
+                and not is_local_metadata(f)
                 and f.name != "notices.json"
             ):
                 files.append(str(f.relative_to(ROOT)))

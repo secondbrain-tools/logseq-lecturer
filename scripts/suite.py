@@ -62,9 +62,7 @@ def main():
  if cmd=='version-sync':version(True)
  elif cmd=='setup':
   run('npm','ci');run('uv','sync','--frozen','--extra','dev',cwd=APP)
- elif cmd=='dev-app':
-  from license_inputs import prepare
-  prepare();py('-m','app',*sys.argv[2:])
+ elif cmd=='dev-app':py('-m','app',*sys.argv[2:])
  elif cmd=='dev-plugin':run('npm','run','build','--workspace','logseq-plugin-lecturer');print('Load unpacked plugin:',PLUGIN)
  elif cmd=='contracts-check':contracts()
  elif cmd=='docs-check':docs()

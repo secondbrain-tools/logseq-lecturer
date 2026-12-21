@@ -7,3 +7,7 @@ The PR workflow and `scripts/suite.py` already invoke `scripts/license_inputs.py
 ## Documentation and checks
 
 Maintainers use `LICENSES.md` and `user-doc/releases.md` to decide when to update evidence and rebuild. Check their links, render the configured books and run the actual PR comparison. Preserve the deployment view and implementation map because adapter ownership and distribution stay unchanged. Exercise the pure policy, the existing architecture negative control, the two Preview scripts, a template, a changed vendor file, changed notices, missing inputs and stale package bytes.
+
+## Development startup
+
+The suite launcher forwards development arguments directly to the desktop entry point. Build preparation still generates reviewed notices. Explain this distinction in DEVELOPMENT.md and exercise both startup and the PR check. The input scanner and corresponding source collector exclude the local directory identifier at apps/lecturer-app/app/fonts/.uuid. Other hidden files remain subject to the existing checks.

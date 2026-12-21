@@ -6,6 +6,14 @@ The desktop watcher published edited slides before PDF compilation finished in D
 
 The ordered implementation showed edits earlier than combined publication. Reusing verified resources reduced the additional work in Direct Output. The final default sample still took longer to complete both outputs than the original combined baseline. The original interaction budgets remain open in [task 4.2](../accelerate-generation-and-preview/tasks.md). These tests use a fixture graph, not installed Logseq. Publication, integration and release remain pending.
 
+## Desktop progress replay on 2026-12-21
+
+On top of `35637ea`, the Tk regression test failed before the fix with four artifact actions for two progress messages. It now checks that both lines appear in order with zero actions and that completion checks both targets. From `apps/lecturer-app`, `.venv/bin/python -m pytest -q -rs tests/native/test_publish_page.py tests/native/test_tray_window.py tests/native/test_automatic_publication.py tests/native/test_watcher.py -k 'automatic or auto_generate or watcher or tray_window'` passed 61 tests with an isolated temporary base.
+
+One local replay per version used a withdrawn Tk window with a single connected selection and an isolated copy of a 59 MiB Direct Output build. After the start event, dispatching 60 progress events with a Tk update after each took 8.87 seconds with 120 artifact actions before the fix and 0.016 seconds with zero actions afterward. This measures callback work only. It does not establish live edit latency or how much of that work overlapped generation.
+
+The production dependency graphs passed. The checkout failed dependency review because of the existing untracked fonts/.uuid file. In an isolated tracked-source copy with the code and test edits, `npm run test:architecture` passed all graphs and 106 tests.
+
 ## Comparison on 2026-12-19
 
 The baseline was a clean worktree at `ba5f174` with the timing harness added first. Linux x86-64, CPython 3.13.18 and local Playwright Chromium ran the same three successive fixture edits after the initial automatic publication in each mode. The production PageMonitor, default debounce, AutoGenerator, desktop UiCalls, filesystem, loopback Preview service and Typst used synthetic native rows including a visible fragment. Time starts when the fixture row changes. Browser time ends after the edited slide is present and two animation frames elapse. PDF time ends at worker completion, including final artifact refresh. The test verifies actual changed PDF bytes. The browser and worker clocks use the same host clock.

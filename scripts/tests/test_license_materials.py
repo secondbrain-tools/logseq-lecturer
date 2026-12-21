@@ -19,6 +19,12 @@ class DistributionChecks(unittest.TestCase):
             for n in ("test.whl", "test.AppImage", "test.tar.gz", "test.zip")
         }
 
+    def test_only_the_font_directory_identifier_is_local_metadata(self):
+        fonts = inputs.APP / "app/fonts"
+        self.assertTrue(inputs.is_local_metadata(fonts / ".uuid"))
+        for path in (fonts / ".new.ttf", fonts / "new.ttf", fonts.parent / ".uuid"):
+            self.assertFalse(inputs.is_local_metadata(path), path)
+
     def test_first_party_grants_and_plugin_source(self):
         license_text = (inputs.APP / "LICENSE").read_bytes()
         inputs.check_app_license(b"License-Expression: GPL-3.0-only\n", license_text)

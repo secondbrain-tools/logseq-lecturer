@@ -14,6 +14,8 @@ The desktop notifies Preview immediately after a successful result, before refre
 
 Direct Output previously staged retained regular files with hard links. Creating and removing each link changes the installed file's change time, invalidating verification on subsequent reads. After verifying the retained target, Direct Output now prefers a private link to the matching verified immutable cache object. If unavailable, it uses the existing installed file staging path. Installation still produces independent regular files. Generation History retains its existing staging rules.
 
+The Publishing desktop adapter `AutoGenerateUI._show_run_event` appends progress lines to the Log without recalculating action readiness. Status changes and run outcomes still refresh readiness. The artifact reader still verifies actions when invoked.
+
 The watcher comparison uses explicit fixture settings. The active [performance requirements](../accelerate-generation-and-preview/specs/suite-foundation/spec.md) own the defaults.
 
 ## Boundaries and composition

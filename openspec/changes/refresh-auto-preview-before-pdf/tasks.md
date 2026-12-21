@@ -17,6 +17,7 @@
 - [x] 3.1 Measure desktop verification volume and artifact index refresh times. Wake Preview before refreshing the index and share verification records within the selected output scope.
 - [x] 3.2 Preserve installed file versions when carrying a verified target through Direct Output. Exercise cache loss, file integrity, output isolation and Preview ordering.
 - [x] 3.3 Compare the default watcher with explicit 500 ms polling and 250 ms debounce on the same edit sequence. Record the limitations of the measurement.
+- [x] 3.4 Keep desktop progress lines independent of output verification. Check log ordering and the refresh of both actions at completion.
 
 ## Integration handoff
 

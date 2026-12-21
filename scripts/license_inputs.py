@@ -54,6 +54,11 @@ def encode(value):
     ).encode()
 
 
+def is_local_metadata(path):
+    # Fontconfig can leave a directory identifier beside the bundled fonts.
+    return "__pycache__" in path.parts or path == APP / "app/fonts/.uuid"
+
+
 def collect_inputs():
     """Fingerprint locked records separately so diagnostics identify transitive changes."""
     facts = {}
@@ -115,7 +120,7 @@ def collect_inputs():
         paths.extend(
             f
             for f in directory.rglob("*")
-            if f.is_file() and "__pycache__" not in f.parts
+            if f.is_file() and not is_local_metadata(f)
         )
     for path in paths:
         if path.is_symlink():
