@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "change": "default-title-slides-to-presentation",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "194a2571d02c15314aad6643bf3de55eefc76db24147725da03dfaf3ae7fb041"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "b1b5ae833078533d6b5e33f4421fe4c1963b7befd3f0a304c2bec1ca8d3728dd"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "0a197e58134e782d7e1cd422a07ef27562dfba88aedd5f5a3551ae4ff7f9f52f"
+    },
+    {
+      "path": "design.md",
+      "sha256": "4e95ae83572ad9e9308a1252eb9efb34690bb8ce82f0a9b55d600eddc5e855a9"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "a04b5a674619844ca258c1c4affc2d6b18f2a0f987c38f438fc28bde3c4290d6"
+    },
+    {
+      "path": "evidence/protected-before.sha256",
+      "sha256": "a92ac25621ba15d814d6ee0c060e3642e4132e878ac2b3beb2f1712f0d892474"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "670bd754cae80221860f6dfde58e46870690f4039f31b35436805a772ea76dd7"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "6032b1d88d8d8f366cc5877ae1ce32be6dbf9523ed5213433e613be615eb89b1"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "e6715fb32ce7ecaee29322f1b6effc554b3302a2142dc51369ac9ddb2a148746"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "16175da0f744f530d7e3789b3b7f5d87ab2426d8ac4fe1e8af2b2e659addafd8"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "342912aa20013d10d3a315c4443f7ba4f7a358e7e4a9ca61409521e8f1d5dcd6"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "c40022b588dfeb5037c1dbd4b6d25d95e9f20a095e9a7e1e064122f1423e114a"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged the reviewed deltas into the current requirement owners and checked the scenarios against the combined baseline.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "c42791fec115b007d094f556ee9f301542e293371eed67d73ae88e4fccd76ab7"
+      },
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "084306adec513dee276e21b1946c6abd9ea7575485f9984ed57723d3c755464b"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "The two deltas agree on an unset Title Slide, explicit Always and configured precedence. Verified the mapped title_slide_fallback, TargetSnapshotBuilder.prepare and ribbon-model.js bindings. The isolated Logseq read-back and real PDF export checks below cover both sides of the boundary. The model and stored choices are unchanged.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "95fd0056ec37f77648d0202a9139f759d89ab1efac9559e4b5885054596badf6"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed current consumers, translated identifiers, durable paths and generated links. See verification.md for scope and checks.",
+    "files": [
+      {
+        "path": "contracts/README.md",
+        "sha256": "663e185d83dc5ef30c415b426552f5b92dba8e6a11ac48a8d290ddd40779dd28"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "f6d55b5d34637d6cbd153286f023f0defc2b8698d49ebe311b69b237082166d9"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "14ddaa45a0606b82b245c40eb7987427f4636e15a01f77d7b7bd46070f91d225"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "6244ac382b44708223e2158e7f98281d5197e2b403364225483a7b391263cd01"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "8d39071af6be95ab3502c7dc05f85092d5ad43582935e3db3408a3fae82b3129"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "a8f4ad2bf4ece717ef2c8f0aba1de0468bc97b81d399ebc912ea67f0dbedc2b4"
+      },
+      {
+        "path": "user-doc/SUMMARY.md",
+        "sha256": "3fb8bb03affc19b8ddbc949c19cb947b7096bbef4789563d53566f9672d73363"
+      },
+      {
+        "path": "user-doc/defaults.md",
+        "sha256": "9190c959ba9a9b7209429bec45d257dee8b7e5922a7eaf71a5e075c36ecf68b0"
+      },
+      {
+        "path": "user-doc/ribbons.md",
+        "sha256": "72dc935cd21807d2a45282d5540649c9f2b430cbac40bd0de5e957de14727e6f"
+      }
+    ],
+    "references": [
+      "apps/lecturer-app/app/authoring/visibility.py",
+      "apps/lecturer-app/tests/native/test_title_visibility.py",
+      "apps/lecturer-plugin/src/ribbon-model.js",
+      "apps/lecturer-plugin/tests/e2e/specs/ribbon.spec.mjs",
+      "contracts/README.md",
+      "openspec/system-architecture/glossary.md",
+      "user-doc/SUMMARY.md",
+      "user-doc/defaults.md",
+      "user-doc/ribbons.md"
+    ]
+  }
+}

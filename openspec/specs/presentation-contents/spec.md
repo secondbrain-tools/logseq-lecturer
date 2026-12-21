@@ -8,20 +8,20 @@ Publishing derives orientation and slide-title lists from the target plan during
 
 ### Requirement: Select presentation contents at a chapter start
 
-Plan output SHALL accept an optional presentation-only Chapter-start slide choice of Off, Presentation roadmap, Chapter contents, or Both. Chapter overrides Publication and applicable Publication defaults using the existing settings precedence. An explicit Off SHALL suppress generated chapter-start contents while preserving authored slides and placed Contents. An inherited Off SHALL suppress generation unless a Chapter provides a local choice. If no mode resolves, Plan output SHALL generate no automatic chapter-start contents. Retired chapter overview values SHALL take no part in this selection under "Retire the chapter overview inputs". New presentation values SHALL have no effect on the document's main contents or explicit document Contents.
+Plan output SHALL accept an optional presentation-only Chapter-start slide choice of Off, Presentation roadmap, Chapter contents, or Both. Chapter overrides Lecture and applicable Lecture defaults using the existing settings precedence. An explicit Off SHALL suppress generated chapter-start contents while preserving authored slides and placed Contents. An inherited Off SHALL suppress generation unless a Chapter provides a local choice. If no mode resolves, Plan output SHALL generate no automatic chapter-start contents. Retired chapter overview values SHALL take no part in this selection under "Retire the chapter overview inputs". New presentation values SHALL have no effect on the document's main contents or explicit document Contents.
 
 An opted-in automatic slide SHALL appear before the Chapter's ordinary slide content and SHALL require at least one eligible authored Slide in that Chapter.
 
 #### Scenario: Inherit a roadmap and opt out of one chapter
-- **WHEN** a Publication selects Presentation roadmap and Methods selects Off
+- **WHEN** a Lecture selects Presentation roadmap and Methods selects Off
 - **THEN** eligible chapters inherit a roadmap, Methods has no automatic contents slide, and Methods' authored slides remain in place.
 
 #### Scenario: Preserve a local exclusion during adoption
-- **WHEN** a Publication selects Both and Methods still stores the retired Show contents value No with no local mode, and the author then selects Off on Methods
+- **WHEN** a Lecture selects Both and Methods still stores the retired Show contents value No with no local mode, and the author then selects Off on Methods
 - **THEN** before the selection Methods receives the inherited automatic contents slide and generation reports a retired-input warning at Methods; after the selection Methods has no automatic contents slide, and the retired value remains in the graph.
 
-#### Scenario: Open and export a publication saved before the new fields
-- **WHEN** a saved Publication enables automatic contents for both outputs through the retired chapter overview fields and no Chapter-start slide mode resolves
+#### Scenario: Open and export a Lecture saved before the new fields
+- **WHEN** a saved Lecture enables automatic contents for both outputs through the retired chapter overview fields and no Chapter-start slide mode resolves
 - **THEN** no automatic chapter-start contents slide and no chapter-local list is generated in either output, authored Slides and placed Contents keep their positions, and generation reports the retired inputs.
 
 ### Requirement: Use the presentation's chapter order for orientation
@@ -33,7 +33,7 @@ A Presentation roadmap SHALL list Chapters in presentation order, once per Chapt
 - **THEN** it shows Introduction, Methods, Results, marks only Methods current, and selecting Results opens its first eligible authored Slide.
 
 #### Scenario: Distinguish two chapters with the same name
-- **WHEN** a publication contains two Chapters titled Practice and the roadmap is placed in the second
+- **WHEN** a Lecture contains two Chapters titled Practice and the roadmap is placed in the second
 - **THEN** both Practice entries appear in order, only the second is current, and their links open different Slides.
 
 ### Requirement: Curate chapter contents independently of deck membership
@@ -67,7 +67,7 @@ When both lists are present, Publish generation SHALL render them in one placeme
 - **THEN** the Methods chapter-start slide still shows both lists in the presentation.
 
 #### Scenario: Show a roadmap before the first chapter
-- **WHEN** a publication-level Contents block selects Presentation roadmap and is placed before Introduction
+- **WHEN** a Lecture-level Contents block selects Presentation roadmap and is placed before Introduction
 - **THEN** it lists the eligible Chapters without marking one current or suppressing later chapter-start roadmaps.
 
 #### Scenario: Reject a chapter-dependent block without a chapter
@@ -80,10 +80,10 @@ When both lists are present, Publish generation SHALL render them in one placeme
 
 ### Requirement: Set the headings of presentation contents lists
 
-Plan output SHALL resolve a separate plain-text heading for each nonempty list in the selected presentation mode. For automatic contents, a Chapter override SHALL take precedence over the Publication and applicable DesignProfile defaults. A placed Contents block SHALL use a local override or the Publication and applicable DesignProfile defaults for the same list. When no nonblank heading resolves, Publish generation SHALL use Presentation roadmap or Chapter contents, respectively. Publish generation SHALL use the resolved text for the visible heading and the list navigation's accessible name. Headings SHALL preserve entry text, order, destinations and current Chapter marking. Legacy presentation lists and document contents SHALL retain their existing headings.
+Plan output SHALL resolve a separate plain-text heading for each nonempty list in the selected presentation mode. For automatic contents, a Chapter override SHALL take precedence over the Lecture and applicable DesignProfile defaults. A placed Contents block SHALL use a local override or the Lecture and applicable DesignProfile defaults for the same list. When no nonblank heading resolves, Publish generation SHALL use Presentation roadmap or Chapter contents, respectively. Publish generation SHALL use the resolved text for the visible heading and the list navigation's accessible name. Headings SHALL preserve entry text, order, destinations and current Chapter marking. Legacy presentation lists and document contents SHALL retain their existing headings.
 
 #### Scenario: Name each list independently
-- **WHEN** a Publication sets Roadmap and In this chapter as its respective headings, Methods overrides the second heading with In Methods, and Results places a Contents block in Both mode with the local roadmap heading Course outline
+- **WHEN** a Lecture sets Roadmap and In this chapter as its respective headings, Methods overrides the second heading with In Methods, and Results places a Contents block in Both mode with the local roadmap heading Course outline
 - **THEN** Methods' automatic slide shows Roadmap and In Methods, the placed lists in Results are named Course outline and In this chapter, and each accessible navigation name matches the visible heading.
 
 ### Requirement: Apply the effective transition to generated contents slides
@@ -108,18 +108,18 @@ Publish generation SHALL expose mode-selected automatic and standalone Contents 
 
 ### Requirement: Retire the chapter overview inputs
 
-The schema update SHALL retire the chapter overview fields *Show contents* (`chapter_contents`), its *Outputs* (`chapter_contents_outputs`), *Depth* (`chapter_contents_depth`), *Highlight chapter* (`chapter_contents_highlight`), *Image* (`chapter_contents_image`) and *Position* (`chapter_contents_image_position`) on Publications, Chapters and DesignProfiles, using the existing retired-input handling. Stored values SHALL remain in the graph and SHALL NOT be converted. Plan output SHALL ignore them and SHALL report one warning for each stored value at its element. Plan output SHALL produce no automatic chapter-local contents list in the presentation or the document from these values. An automatic Chapter-start slide SHALL show no image from the retired *Image* and *Position* values. The Chapter-start slide modes, placed Contents blocks, and the document's main contents SHALL remain.
+The schema update SHALL retire the chapter overview fields *Show contents* (`chapter_contents`), its *Outputs* (`chapter_contents_outputs`), *Depth* (`chapter_contents_depth`), *Highlight chapter* (`chapter_contents_highlight`), *Image* (`chapter_contents_image`) and *Position* (`chapter_contents_image_position`) on Lectures, Chapters and DesignProfiles, using the existing retired-input handling. Stored values SHALL remain in the graph and SHALL NOT be converted. Plan output SHALL ignore them and SHALL report one warning for each stored value at its element. Plan output SHALL produce no automatic chapter-local contents list in the presentation or the document from these values. An automatic Chapter-start slide SHALL show no image from the retired *Image* and *Position* values. The Chapter-start slide modes, placed Contents blocks, and the document's main contents SHALL remain.
 
-#### Scenario: Export a Publication that enabled chapter overviews
-- **WHEN** a Publication stores Show contents Yes with Outputs for both outputs, no Chapter-start slide mode resolves, and the author exports both outputs
-- **THEN** neither the presentation nor the document contains an automatic chapter-local contents list, generation reports one retired-input warning for each stored chapter overview value at the Publication, and the graph still stores those values.
+#### Scenario: Export a Lecture that enabled chapter overviews
+- **WHEN** a Lecture stores Show contents Yes with Outputs for both outputs, no Chapter-start slide mode resolves, and the author exports both outputs
+- **THEN** neither the presentation nor the document contains an automatic chapter-local contents list, generation reports one retired-input warning for each stored chapter overview value at the Lecture, and the graph still stores those values.
 
 #### Scenario: Open a Chapter-start slide with a stored overview image
 - **WHEN** a Chapter resolves Presentation roadmap and still stores the retired Image `../assets/map.png` with Position Left
 - **THEN** its automatic Chapter-start slide shows the roadmap without an image, generation reports two retired-input warnings at the Chapter, and both values remain in the graph.
 
 #### Scenario: Keep a placed Contents block
-- **WHEN** the same Publication contains a Chapter with an explicitly placed chapter-scoped Contents block
+- **WHEN** the same Lecture contains a Chapter with an explicitly placed chapter-scoped Contents block
 - **THEN** that block still renders its list in its existing outputs, and no retired-input warning is reported for it.
 
 ### Requirement: Retire the image inputs of a placed Contents block

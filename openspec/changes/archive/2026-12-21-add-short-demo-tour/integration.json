@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "change": "add-short-demo-tour",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "0ee2a056d079338effce5b050d928e12af475b77a7acec99bf30880f9b68b0e2"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "74a642ef7c961c4df04d77207529a8f04413e85fa8866599c8ecc1bc93872b03"
+    },
+    {
+      "path": "design.md",
+      "sha256": "838438ff27dbb96376d6009db8c0cd007c0eba533cc0e2d6498cbc16afdbc57e"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "97bff6363065a9179609a040bee11865e20d3bb93d4f07fce0827f3b42d92ea9"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "58bdf4ed1c90c05dcb41fbbe222968806a089f43d8011de0572f7830307ea083"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "5fca1bfe87473a50eb6435f5c8ea1e29ff4689684ebe0217bdab02d19684c2f8"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "d68adfcc58744da8d9be0b5c20b4582a98ed50c2eebb6d78a95ab90421d364c4"
+    },
+    {
+      "path": "specs/demo-graph/spec.md",
+      "sha256": "c14ece2913625a03b7f075691094202f0bb417f98b311bab3a3acd99e839167b"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "e07158f1b79809cdf60509e891c2e8fb1736311f086ddbe9018032af5004b992"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "db9f7b497ddcdba5a2f822bf9d26a4911d546a393afc60df58c3df59d2fc17d1"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged the reviewed deltas into the current requirement owners and checked the scenarios against the combined baseline.",
+    "files": [
+      {
+        "source": "specs/demo-graph/spec.md",
+        "target": "openspec/specs/demo-graph/spec.md",
+        "sha256": "bd22872abcde92738a2da7a7c83691bd53d9d811d2b7eec8ac7a2655c20a801d"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The demonstration uses existing product interfaces. No separate model, contract or decision changes are required.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed current consumers, translated identifiers, durable paths and generated links. See verification.md for scope and checks.",
+    "files": [
+      {
+        "path": "demo/README.md",
+        "sha256": "984b3a1f59efc388fe054dd8ae6feb9014f510cefb4ba0b5b5e105bc875f90fa"
+      },
+      {
+        "path": "demo/graph/group.yaml",
+        "sha256": "d7a9507ea4a9d8367bd39e9c033dbdb480a0a56cf7d02fee1ca742215ba7eca0"
+      },
+      {
+        "path": "demo/graph/short-tour.yaml",
+        "sha256": "e477c7320860d46658d5a0d5df5538e10322b68ae9d66943c4e20c63f937c78c"
+      },
+      {
+        "path": "demo/lessons.md",
+        "sha256": "e1fa9b65134b8a80555fc5773c1b36def3bd2f24c4b93f41ab6b5ee5f85e4ddb"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "f6d55b5d34637d6cbd153286f023f0defc2b8698d49ebe311b69b237082166d9"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "14ddaa45a0606b82b245c40eb7987427f4636e15a01f77d7b7bd46070f91d225"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "95fd0056ec37f77648d0202a9139f759d89ab1efac9559e4b5885054596badf6"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "a8f4ad2bf4ece717ef2c8f0aba1de0468bc97b81d399ebc912ea67f0dbedc2b4"
+      },
+      {
+        "path": "user-doc/SUMMARY.md",
+        "sha256": "3fb8bb03affc19b8ddbc949c19cb947b7096bbef4789563d53566f9672d73363"
+      },
+      {
+        "path": "user-doc/app-components.md",
+        "sha256": "93ccb2de332a8d2839b6b47cb1b4cf1c0b31a3bf79d252f86e994d988d086287"
+      },
+      {
+        "path": "user-doc/first-lecture.md",
+        "sha256": "96846e5287f8914568d383f2c7d5f91aa1f90816c55afda5fa63c08f5a510e8b"
+      },
+      {
+        "path": "user-doc/images/speaker-view.png",
+        "sha256": "ae28ef397c83b13e64a30707396079d194972a210684a62e2e6a63602a683aa9"
+      },
+      {
+        "path": "user-doc/present-live.md",
+        "sha256": "5c524855fb42be2f11c2c65b58de3f1a3c21b2febba92ae5272f88958caf0c0d"
+      },
+      {
+        "path": "user-doc/present.md",
+        "sha256": "2c8c6ee48ec07a5cc1e8860c6e011321a65c4622ec44252b724aa4122ba79a01"
+      },
+      {
+        "path": "user-doc/presentation-contents.md",
+        "sha256": "c3007016e86082030d428f8e8775100a13d787b4aa0f4e46cecab83535344958"
+      },
+      {
+        "path": "website/examples/dice/inventory.json",
+        "sha256": "3f5066ab6ec123f047e40c5a084fa8f431477684aa7c33c563ed5402dcf34df6"
+      }
+    ],
+    "references": [
+      "apps/lecturer-app/app/renderer/resources/runtime/notes.js",
+      "demo/tools/tests/build.spec.mjs",
+      "website/examples/dice/handout.pdf",
+      "website/tests/browser.test.mjs"
+    ]
+  }
+}

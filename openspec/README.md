@@ -4,7 +4,7 @@ The project uses local schema ddd+arc42+user-doc with CLI 1.13.2. See the [imple
 
 ## Maintained sources
 
-- Changes: changes/ contains active work and archives. Foundation, release-CI, distribution/startup, Slide-context formatting and authoring-ribbon requirements are integrated in specs/. The user accepted the delivered plan on 2026-11-19. Per-release platform evidence is still enforced before publication.
+- Changes: changes/ contains active work and archives. The [catalog](catalog.json) lists the integrated requirements in specs/, including the [Demo graph](specs/demo-graph/spec.md) and [product website](specs/product-website/spec.md). The user accepted the delivered plan on 2026-11-19. Per-release platform evidence is still enforced before publication.
 - Architecture: system-architecture/; user procedures: ../user-doc/.
 - Owned contract paths: ../contracts/README.md. Runtime projection files remain packaged in the Lecturer app.
 - Language navigation: system-architecture/glossary.md. No duplicate model definitions are owned by this index.

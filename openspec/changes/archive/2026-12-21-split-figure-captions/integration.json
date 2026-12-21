@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "change": "split-figure-captions",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "7b2d893d2ccffafe468a3f327c29229c524ca09046db64bc1a3b9fb5480fba27"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "a01b9ed5d97cdd0ad07130f98f082c781ebb3be25be202ffaf0caf365fcb873c"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "67a07ce0183fa10ede92be81adc230e5450adbb108bb10534c7c568022724f83"
+    },
+    {
+      "path": "design.md",
+      "sha256": "a73aa82c889a02df1c5a46f1fae62f3431fd7cd0f3842c80bbbe4b7227149042"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "b4bec54007f2ef2a1ae03424108371f48d18050cb2e4b57dfd26b9b4d54a051a"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "b275c7e4bea84140bbd5af06d5f978c15b82cf5f06891b7bdbb9cdda027a8eed"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "c157a8d68155ec7506ad3db2cb9d00b67ea687735142abe86ef4eef06ff864d7"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "168dc4840e947a97c7b540e9823143aa220264c53fd7462c92bf0ed27bf0a944"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "37b559a090ecb215a8a6040b3129d4f8a689880c6dffe8ea2405ceed4bcdb44a"
+    },
+    {
+      "path": "specs/slide-context-formatting/spec.md",
+      "sha256": "6511960b111e24a8ac21b28d0dda5461dea86ad1d9cc938c2a24c8937678c9ca"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "cccff918b64976730a0bb50130175c7209bd181a3979c4a20e725020c9152a42"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "7cb2d572b2e68d710c391abcf817ad01bc491132474dfbb3e7b0150be9b68a0c"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged the reviewed deltas into the current requirement owners and checked the scenarios against the combined baseline.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "c42791fec115b007d094f556ee9f301542e293371eed67d73ae88e4fccd76ab7"
+      },
+      {
+        "source": "specs/slide-context-formatting/spec.md",
+        "target": "openspec/specs/slide-context-formatting/spec.md",
+        "sha256": "7d09b1ee3f70f9bbb1ceab41f0440c1e16be794c05f0fa3954f340e4c418e3c3"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "The two caption fields in schema revision 29 extend existing types through insertProperties. Checked the producer selection, register_figures, native asset link rules and HTML and Typst outputs against the short tour. The compact view shares one image with separate captions. ADR-suite-022 resolves the earlier migration gate through current contracts and dependency checks.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "95fd0056ec37f77648d0202a9139f759d89ab1efac9559e4b5885054596badf6"
+      },
+      {
+        "action": "publish",
+        "source": "design.md",
+        "target": "contracts/README.md",
+        "sha256": "663e185d83dc5ef30c415b426552f5b92dba8e6a11ac48a8d290ddd40779dd28"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed current consumers, translated identifiers, durable paths and generated links. See verification.md for scope and checks.",
+    "files": [
+      {
+        "path": "apps/lecturer-app/app/contracts/figure-captions-authoring-extension.json",
+        "sha256": "a28ba47400fc7bc9a1daf288f4c3f13c5eaaa796158bab6eb27b4f2f52dac7f0"
+      },
+      {
+        "path": "apps/lecturer-app/app/contracts/manifest.json",
+        "sha256": "f59fad09142fc24b8457dd29e5f249d8d321e26cc0c48464c0ff5d35e33178a4"
+      },
+      {
+        "path": "apps/lecturer-plugin/docs/RIBBON.md",
+        "sha256": "d3c7be03382a04e0b279ef8b695bd30488751862bca6c8fc8187907dd68ef6ae"
+      },
+      {
+        "path": "demo/README.md",
+        "sha256": "984b3a1f59efc388fe054dd8ae6feb9014f510cefb4ba0b5b5e105bc875f90fa"
+      },
+      {
+        "path": "demo/graph/short-tour.yaml",
+        "sha256": "e477c7320860d46658d5a0d5df5538e10322b68ae9d66943c4e20c63f937c78c"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "f6d55b5d34637d6cbd153286f023f0defc2b8698d49ebe311b69b237082166d9"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "14ddaa45a0606b82b245c40eb7987427f4636e15a01f77d7b7bd46070f91d225"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/media.md",
+        "sha256": "841cbd36f28ee6f033eaf41c9776cba67c04c13ea4c2da04a7c78339def67e11"
+      }
+    ],
+    "references": [
+      "apps/lecturer-app/app/authoring/figures.py",
+      "apps/lecturer-app/tests/native/test_slide_context_formatting.py",
+      "apps/lecturer-plugin/src/outline-fields.js",
+      "apps/lecturer-plugin/src/ribbon-linking.js"
+    ]
+  }
+}

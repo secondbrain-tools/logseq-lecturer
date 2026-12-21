@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "change": "retire-import-verification",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "4a74c9176459a77330d9d2655256fb7cbbd3f700f9ab36a8aae7b215cb584ea9"
+    },
+    {
+      "path": "companions/retire-import-inventory.md",
+      "sha256": "fda07f44543cc57ebcb3dd63dd1c6ef843815bb4d930b0c67c43efae5861c4bb"
+    },
+    {
+      "path": "design.md",
+      "sha256": "51feff87d5d2118f95a112eced46f29cd9c6c74ad01133a8ea57985b5761d456"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "2277d7dd910d69ce93bda9900eeda6bc28744b81773b24a7e8dfb65281c68196"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "6598200817355ff7f680dfe7778124557b49ddf1baa2006b757bc50d8a01ca10"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "1deb3ec101c822c7ae3dd11ec71f75f8a0872c6fb700e8f67d5b1dfe72a69615"
+    },
+    {
+      "path": "protected.sha256",
+      "sha256": "76f29bc843c41cf772c79b643ed94a89909188086cd01dc1f0547b28f3cc1f7d"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "14a5e833d95a7604a7c4aa411309c916f773dc110792a853e97ca87188a41ca8"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "3fc7673b76834cd8942c7660e85f4bd8900f535f1e4ed783ccbd2d284dcc836e"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "3ad36ceedf398a9ede2b35cd0f25d539a71a8e2b46028b5e5d2f1cd0cd8c81d0"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged the reviewed deltas into the current requirement owners and checked the scenarios against the combined baseline.",
+    "files": [
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "084306adec513dee276e21b1946c6abd9ea7575485f9984ed57723d3c755464b"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "The suite now checks current deployment boundaries, producer bytes, frozen inputs and stale dependency exceptions. ADR-suite-022 replaces only the import accounting obligation of ADR-suite-001. The archived provenance remains historical. The implementation map identifies the current verification scripts and pinned input inventory.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/retire-import-inventory.md",
+        "target": "openspec/specs/suite-foundation/architecture/ADR-suite-022.md",
+        "sha256": "c8b82c3049d261148ac831f270b26632b742f2b48de3498cd2cedae45a9263fe"
+      },
+      {
+        "action": "publish",
+        "source": "architectural-decisions.md",
+        "target": "openspec/specs/suite-foundation/architecture/ADR-suite-001.md",
+        "sha256": "3837b5e4c9c58b1fb39f0873d8f13feeaef2369542a7972001b36b9d092cf002"
+      },
+      {
+        "action": "publish",
+        "source": "design.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "95fd0056ec37f77648d0202a9139f759d89ab1efac9559e4b5885054596badf6"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed current consumers, translated identifiers, durable paths and generated links. See verification.md for scope and checks.",
+    "files": [
+      {
+        "path": "DEVELOPMENT.md",
+        "sha256": "5e863e8233d4112052809e22fe34845eee7c80a01f7ac3d695e9b79bd0aac5e7"
+      },
+      {
+        "path": "apps/lecturer-app/tests/verification-inputs/README.md",
+        "sha256": "5543ae2d73c8bd59b1891839cc11cbf12608cbcb536297e35af8f7d571c380b3"
+      },
+      {
+        "path": "contracts/README.md",
+        "sha256": "663e185d83dc5ef30c415b426552f5b92dba8e6a11ac48a8d290ddd40779dd28"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "f6d55b5d34637d6cbd153286f023f0defc2b8698d49ebe311b69b237082166d9"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "14ddaa45a0606b82b245c40eb7987427f4636e15a01f77d7b7bd46070f91d225"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "6416a1deacfde68fb4f9bd78539c80b1edb73dc978ca9d5d00f9b11de7d36e1f"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-001.md",
+        "sha256": "349838c777649d2aa43b6b24aac95f89ceaf282fa2dfe984c595e19ee2e3e862"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-022.md",
+        "sha256": "6c8466b074bab7c07926097a7680cc3cb58062baf3eaff125f2fbf162e01e135"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "a9cb02f66aae2fa1a61fcc54a281fff40c2f51eac82fc80ed60b818983624323"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/releases.md",
+        "sha256": "7eab7d1141283eee308f8d6fc120eb61354c7720ce4da928d7fbdb37ba1e28e2"
+      }
+    ],
+    "references": [
+      "apps/lecturer-app/scripts/verification/check_integration_matrix.py",
+      "scripts/architecture-exceptions.json",
+      "scripts/architecture.py",
+      "scripts/contracts-check.mjs",
+      "scripts/suite.py"
+    ]
+  }
+}

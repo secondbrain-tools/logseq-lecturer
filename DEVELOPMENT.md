@@ -27,7 +27,7 @@ npm run demo:screenshots   # take the pictures of the plugin and the app again
 npm run demo:check         # native checks of the build, the generation and the demonstration App
 ```
 
-Read [the Demo graph page of the user guide](user-doc/demo.md) and [demo/README.md](demo/README.md).
+Read [the demo walkthrough](demo/lessons.md) and [demo/README.md](demo/README.md).
 
 ## Review Slide reference impact
 

@@ -1,5 +1,9 @@
 # Verification: place-logos-in-template-slots
 
+## Baseline review on 2026-12-21
+
+The verification strategy requires trying the institution's real marks in a Theme and a Design profile. Completion of that check has not been confirmed. The existing requirements and scenarios remain in the merged baseline after the Lecture terminology update. Reviewed the affected requirement headings and mapped documentation against the current contracts, implementation map and rendered books. Refreshed the file fingerprints while keeping reconciliation pending. Repository checks cannot confirm the external result.
+
 ## Integration review, 2026-12-17
 
 The requirements and mapped publications were integrated. Closure remains pending. The verification strategy requires trying the institution's real marks in a Theme and a Design profile. Completion of that check has not been confirmed.

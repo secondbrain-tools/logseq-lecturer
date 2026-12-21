@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "change": "add-demo-graph",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": "architectural-decisions/ADR-suite-017.md",
+      "sha256": "132da86fc2cbda906e79989c28f1f95adee6a5dd0282f1deb4cb921337ce2413"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "f5219691caec39759e4ebcee9658857fdcc4bb1732d7487df4f475a4cb01e1cc"
+    },
+    {
+      "path": "design.md",
+      "sha256": "f05e436bed545a19706d0ad4bafe9d7fa213ab7f13aa6e9244b515dbf456c216"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "e9f4d0242cd736c00ab262b8f6c4e784436c5a94273dc5b25d1edb297b6b933e"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "91e702a868080c87d47681fe91d06e98a32e7a479868bd91b179c04c6576b0ff"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "3a91f665b90a05e519b370250a072d055b799b5cac4839b4d76f92ee8439a3c9"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "77a541ce50afca9f8be7c9181c3a7b1cd9fe07c49b0ff2cefb259cc8dedf7f82"
+    },
+    {
+      "path": "specs/demo-graph/spec.md",
+      "sha256": "34f98fed3d291a135dff945f0de82702dae1c92c59bc02c35ace39db6a205fc8"
+    },
+    {
+      "path": "specs/interactive-app-components/spec.md",
+      "sha256": "99a883c4536149d78ce9a2722481e8ca7afa010e038685389f0ad8be7f6a9f03"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "da8b8e9a5c23e6666d184a171b78d2a16417d36c0e396e0b3ed7493b6dfc6ced"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "82bd35b28838795be155ccde08893e494f38167e1ccaac73c8be6da0dc07bc9c"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged the reviewed deltas into the current requirement owners and checked the scenarios against the combined baseline.",
+    "files": [
+      {
+        "source": "specs/demo-graph/spec.md",
+        "target": "openspec/specs/demo-graph/spec.md",
+        "sha256": "bd22872abcde92738a2da7a7c83691bd53d9d811d2b7eec8ac7a2655c20a801d"
+      },
+      {
+        "source": "specs/interactive-app-components/spec.md",
+        "target": "openspec/specs/interactive-app-components/spec.md",
+        "sha256": "e35c7fb1d26c2239e6be308ae8205be7105956f13daf36ec48eaed2b60ccbf7b"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "ADR-suite-017 records the isolated graph build. The Demo graph and Build the Demo graph have one definition each in the owning specification, included by the handbook and linked from the glossary. The current source has four Lectures and eight Source pages. The generation failure in the original Apply record was resolved by report-only-real-generation-problems. Strict checking now passes without granting an exception. The example walkthrough moved to demo/lessons.md.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "architectural-decisions/ADR-suite-017.md",
+        "target": "openspec/specs/demo-graph/architecture/ADR-suite-017.md",
+        "sha256": "a0d238740748eb46143f385be5a850bce16b03fbb705cf259687c8dfda8c124e"
+      },
+      {
+        "action": "publish",
+        "source": "design.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "95fd0056ec37f77648d0202a9139f759d89ab1efac9559e4b5885054596badf6"
+      },
+      {
+        "action": "publish",
+        "source": "design.md",
+        "target": "openspec/system-architecture/building-blocks.md",
+        "sha256": "eba8e4eff20774812ef906a62a24872209f40a0d5b984913cda490ed3745abe4"
+      },
+      {
+        "action": "publish",
+        "source": "domain-model-changes.md",
+        "target": "openspec/system-architecture/glossary.md",
+        "sha256": "8d39071af6be95ab3502c7dc05f85092d5ad43582935e3db3408a3fae82b3129"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed current consumers, translated identifiers, durable paths and generated links. See verification.md for scope and checks.",
+    "files": [
+      {
+        "path": "DEVELOPMENT.md",
+        "sha256": "5e863e8233d4112052809e22fe34845eee7c80a01f7ac3d695e9b79bd0aac5e7"
+      },
+      {
+        "path": "demo/README.md",
+        "sha256": "984b3a1f59efc388fe054dd8ae6feb9014f510cefb4ba0b5b5e105bc875f90fa"
+      },
+      {
+        "path": "demo/graph/graph.yaml",
+        "sha256": "57fa87b166cf39a4db600693c4115b7e1de877c81c477e5f16edfbfa8202afe7"
+      },
+      {
+        "path": "demo/graph/group.yaml",
+        "sha256": "d7a9507ea4a9d8367bd39e9c033dbdb480a0a56cf7d02fee1ca742215ba7eca0"
+      },
+      {
+        "path": "demo/graph/sources.yaml",
+        "sha256": "c8878311900c14784133b4a0afe4be916fb8058e99c90f18705ef8c2549a320e"
+      },
+      {
+        "path": "demo/lessons.md",
+        "sha256": "e1fa9b65134b8a80555fc5773c1b36def3bd2f24c4b93f41ab6b5ee5f85e4ddb"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "f6d55b5d34637d6cbd153286f023f0defc2b8698d49ebe311b69b237082166d9"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "14ddaa45a0606b82b245c40eb7987427f4636e15a01f77d7b7bd46070f91d225"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "6416a1deacfde68fb4f9bd78539c80b1edb73dc978ca9d5d00f9b11de7d36e1f"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-017.md",
+        "sha256": "4678eadeb1e45f8de035d1450905c8110b0a733bc54ddf34c3b092f47e892296"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "a9cb02f66aae2fa1a61fcc54a281fff40c2f51eac82fc80ed60b818983624323"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "d976043fa719be0690186bf146ef11cbf20cc40c19ce9c8413e1ae7cefd25673"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/app-components.md",
+        "sha256": "93ccb2de332a8d2839b6b47cb1b4cf1c0b31a3bf79d252f86e994d988d086287"
+      }
+    ],
+    "references": [
+      "apps/lecturer-app/tests/native/test_demo_graph_source.py",
+      "demo/tools/build-graph.mjs",
+      "demo/tools/generate.mjs",
+      "demo/tools/host.mjs",
+      "demo/tools/tests/build.spec.mjs"
+    ]
+  }
+}

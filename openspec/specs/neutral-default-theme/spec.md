@@ -8,22 +8,22 @@ Specialize Publishing's existing Plan output and Publish generation processes wi
 
 ### Requirement: Resolve the neutral suite fallback
 
-Publishing SHALL provide the exact template artifact `suite-default` for presentation and document output and use it when neither existing selection precedence nor an explicit Logseq Lecturer default supplies a template. Existing explicit request, publication, Design profile, preset and configured default selections SHALL retain their existing precedence and exact-ID validation. Resolving the fallback SHALL NOT write graph values or migrate saved explicit configuration.
+Publishing SHALL provide the exact template artifact `suite-default` for presentation and document output and use it when neither existing selection precedence nor an explicit Logseq Lecturer default supplies a template. Existing explicit request, Lecture, Design profile, preset and configured default selections SHALL retain their existing precedence and exact-ID validation. Resolving the fallback SHALL NOT write graph values or migrate saved explicit configuration.
 
 #### Scenario: Export without a template choice
-- **WHEN** a publication has no request, publication, Design profile or preset template and Logseq Lecturer uses fresh defaults
+- **WHEN** a Lecture has no request, Lecture, Design profile or preset template and Logseq Lecturer uses fresh defaults
 - **THEN** both requested targets resolve to `suite-default` without creating a template field in the graph
 
 #### Scenario: Keep an explicit existing design
-- **WHEN** a publication explicitly selects an installed or configured `custom-design` while fresh Logseq Lecturer defaults select `suite-default`
+- **WHEN** a Lecture explicitly selects an installed or configured `custom-design` while fresh Logseq Lecturer defaults select `suite-default`
 - **THEN** its output uses `custom-design` with the saved selection intact
 
 #### Scenario: Honor a saved Logseq Lecturer default
-- **WHEN** Logseq Lecturer settings explicitly select `native` as the default and the publication has no overriding selection
+- **WHEN** Logseq Lecturer settings explicitly select `native` as the default and the Lecture has no overriding selection
 - **THEN** presentation output resolves to `native` and the saved default is unchanged
 
 #### Scenario: Reject a missing explicit artifact
-- **WHEN** a publication explicitly names an artifact absent from its configured catalog
+- **WHEN** a Lecture explicitly names an artifact absent from its configured catalog
 - **THEN** export reports the existing unknown-artifact failure rather than substituting `suite-default`
 
 ### Requirement: Render a neutral starting design
@@ -43,7 +43,7 @@ The new template SHALL retain the reference design's supported content, layout, 
 - **THEN** that image renders with its authored settings despite the absence of a template background image
 
 #### Scenario: Compile the neutral document
-- **WHEN** the same publication is exported as a document using fresh appearance defaults
+- **WHEN** the same Lecture is exported as a document using fresh appearance defaults
 - **THEN** a PDF is produced with the authored content, a plain page background and no empty notes column
 
 ### Requirement: Customize appearance through existing boundaries
@@ -64,7 +64,7 @@ The new template SHALL consume existing resolved Design profile theme fields for
 
 ### Requirement: Ship a captured and compatible resource closure
 
-The new template SHALL be discoverable and usable from development and installed built-in catalogs. Its declared closure SHALL contain all runtime-required styles, fonts, scripts and configured assets, and SHALL NOT depend on the reference worktree or mutable sibling-template files at rendering time. Existing designs, IDs, aliases and preset bindings SHALL retain their meaning when the configured catalog supplies their artifacts. Publishing SHALL diagnose an explicitly selected missing design without substituting a different design or rewriting the selection. The public package boundary is owned by suite-distribution. Publication failure SHALL retain the existing generation according to suite-foundation.
+The new template SHALL be discoverable and usable from development and installed built-in catalogs. Its declared closure SHALL contain all runtime-required styles, fonts, scripts and configured assets, and SHALL NOT depend on the reference worktree or mutable sibling-template files at rendering time. Existing designs, IDs, aliases and preset bindings SHALL retain their meaning when the configured catalog supplies their artifacts. Publishing SHALL diagnose an explicitly selected missing design without substituting a different design or rewriting the selection. The public package boundary is owned by suite-distribution. Lecture failure SHALL retain the existing generation according to suite-foundation.
 
 #### Scenario: Render from installed resources
 - **WHEN** an installed Logseq Lecturer resolves `suite-default` without any source checkout present
@@ -108,17 +108,17 @@ Publishing SHALL let a desktop user start Copy template from a bundled template,
 
 ### Requirement: Select and inherit an independent Theme
 
-Publishing SHALL let a Publication or its Design profile select a compatible Theme by exact ID independently of the Template. An explicit output request SHALL take priority over the Publication choice, which SHALL take priority over the Design profile choice and then the Template's declared default Theme. Suite Default SHALL declare the bundled `default` Theme as its default. Existing Templates without Theme support SHALL continue to render when no Theme is selected.
+Publishing SHALL let a Lecture or its Design profile select a compatible Theme by exact ID independently of the Template. An explicit output request SHALL take priority over the Lecture choice, which SHALL take priority over the Design profile choice and then the Template's declared default Theme. Suite Default SHALL declare the bundled `default` Theme as its default. Existing Templates without Theme support SHALL continue to render when no Theme is selected.
 
-A Theme SHALL be able to reference one parent Theme. A catalog SHALL support multiple Base themes. Resolution SHALL merge from Base theme to derived Theme, with values and resource roles supplied by the derived Theme taking priority. Missing values SHALL inherit. Explicit publication or Design profile values and authored content SHALL retain their existing precedence over applicable Theme defaults. The effective Theme SHALL supply shared appearance values and may supply target-specific decoration and assets. For a shared Theme selection, Reveal and Typst SHALL use the same resolved Theme identity and capture the resources applicable to each requested output. An unknown Theme or parent, a parent cycle, an incompatible Template or a missing declared asset SHALL fail with a diagnostic before any new generation is committed.
+A Theme SHALL be able to reference one parent Theme. A catalog SHALL support multiple Base themes. Resolution SHALL merge from Base theme to derived Theme, with values and resource roles supplied by the derived Theme taking priority. Missing values SHALL inherit. Explicit Lecture or Design profile values and authored content SHALL retain their existing precedence over applicable Theme defaults. The effective Theme SHALL supply shared appearance values and may supply target-specific decoration and assets. For a shared Theme selection, Reveal and Typst SHALL use the same resolved Theme identity and capture the resources applicable to each requested output. An unknown Theme or parent, a parent cycle, an incompatible Template or a missing declared asset SHALL fail with a diagnostic before any new generation is committed.
 
 #### Scenario: Apply a derived Theme to both outputs
-- **WHEN** a Publication selects `hochschule` with `suite-default`, and `hochschule` inherits the text color from `default` and supplies its own accent, supported font and cover image
+- **WHEN** a Lecture selects `hochschule` with `suite-default`, and `hochschule` inherits the text color from `default` and supplies its own accent, supported font and cover image
 - **THEN** Reveal and Typst retain the Suite Default structure and use the inherited text color and the child accent and font, and place the captured cover image according to each target's Theme settings
 
 #### Scenario: Resolve a different Base theme and keep a local override
-- **WHEN** a Design profile selects a derived Theme whose parent is a second Base theme, and the Publication specifies its own accent
-- **THEN** the exports inherit the second Base theme's applicable defaults and retain the Publication accent
+- **WHEN** a Design profile selects a derived Theme whose parent is a second Base theme, and the Lecture specifies its own accent
+- **THEN** the exports inherit the second Base theme's applicable defaults and retain the Lecture accent
 
 #### Scenario: Reject invalid inheritance
 - **WHEN** a selected Theme names a missing parent or participates in an inheritance cycle
@@ -130,19 +130,19 @@ A Theme SHALL be able to reference one parent Theme. A catalog SHALL support mul
 
 ### Requirement: Compose local appearance from Suite Default and a Theme
 
-Publishing SHALL provide supported local document designs as Themes usable with Suite Default. A document Theme MAY supply its own page-layout module, including a running header or an optional reserved note area. The document renderer SHALL retain publication title and supported column settings when a compatible page-layout Theme is selected. Local branding resources SHALL remain outside the installed public catalog.
+Publishing SHALL provide supported local document designs as Themes usable with Suite Default. A document Theme MAY supply its own page-layout module, including a running header or an optional reserved note area. The document renderer SHALL retain Lecture title and supported column settings when a compatible page-layout Theme is selected. Local branding resources SHALL remain outside the installed public catalog.
 
 #### Scenario: Compile a two-column document with a note area
-- **WHEN** a publication selects Suite Default, the local Standard Vscode Theme and two document columns
+- **WHEN** a Lecture selects Suite Default, the local Standard Vscode Theme and two document columns
 - **THEN** the compiled PDF retains its title above the body columns and its dotted note area, with the running header starting on page two
 
 #### Scenario: Apply legacy Typst heading accents
-- **WHEN** a publication selects Suite Default and the local Legacy Typst Headings Theme for document output
+- **WHEN** a Lecture selects Suite Default and the local Legacy Typst Headings Theme for document output
 - **THEN** the PDF shows larger bold chapter headings with a thick red left rule and section headings with a thin blue-gray left rule
-- **AND** the publication title retains its layout and the styled headings retain their outline entries
+- **AND** the Lecture title retains its layout and the styled headings retain their outline entries
 
 #### Scenario: Retire a development Template ID
-- **WHEN** a publication explicitly names the removed local Template ID standard-vscode
+- **WHEN** a Lecture explicitly names the removed local Template ID standard-vscode
 - **THEN** the current unknown-artifact diagnostic names the obsolete selection and the stored value remains available for manual correction
 
 #### Scenario: Use a local preset with Suite Default
@@ -154,22 +154,22 @@ Publishing SHALL provide supported local document designs as Themes usable with 
 The Logseq Lecturer desktop app SHALL display two single-selection Theme lists, Presentation and Document, alongside the independent App Preset list. Each Theme list SHALL offer only Themes whose declared outputs include its target and identify Themes that support both. A single selection SHALL change only its own target. Double-clicking a Theme marked Both SHALL apply that Theme to both targets. Each list SHALL allow independent restoration of its native field. A shared reset SHALL clear all three desktop overrides. Overrides SHALL affect the corresponding export requests and preserve stored native fields and advanced Template overrides.
 
 #### Scenario: Override only the Theme
-- **GIVEN** a Publication inherits the HS Esslingen LLM App Preset from its Design profile
+- **GIVEN** a Lecture inherits the HS Esslingen LLM App Preset from its Design profile
 - **WHEN** the user selects the Esslingen Presentation Theme and leaves the App Preset list on native selection
 - **THEN** the Reveal export uses the Esslingen Presentation Theme and includes LLM Explainer from the inherited App Preset
 
 #### Scenario: Override only the App Preset
-- **GIVEN** a Publication has the Esslingen Presentation Theme
+- **GIVEN** a Lecture has the Esslingen Presentation Theme
 - **WHEN** the user selects the Standard ANN App Preset and leaves the Theme list on native selection
 - **THEN** the Reveal export preserves the Esslingen Presentation Theme and includes ANN Demonstrator from the selected App Preset
 
 #### Scenario: Apply both desktop overrides
-- **GIVEN** a Publication has a native Theme and a native Preset
+- **GIVEN** a Lecture has a native Theme and a native Preset
 - **WHEN** the user selects the Esslingen Presentation Theme and the Standard ANN App Preset in Logseq Lecturer
-- **THEN** the Reveal export uses the Esslingen Presentation Theme and the ANN Demonstrator bundle, while the saved Publication selections retain their original values
+- **THEN** the Reveal export uses the Esslingen Presentation Theme and the ANN Demonstrator bundle, while the saved Lecture selections retain their original values
 
 #### Scenario: Clear either override and restore both native values
-- **GIVEN** both desktop overrides are set and the Publication resolves distinct native values for both fields
+- **GIVEN** both desktop overrides are set and the Lecture resolves distinct native values for both fields
 - **WHEN** the user restores native selection in the Theme list alone
 - **THEN** the next export uses the native Theme and the desktop App Preset
 - **AND WHEN** the user restores native selection with the shared reset
@@ -197,13 +197,13 @@ An App Preset is a Preset artifact that supplies composition dependencies under 
 <!-- ANCHOR_END: app-preset -->
 
 #### Scenario: Preserve the independent Template selection
-- **GIVEN** a Publication resolves a compatible custom Template through its Design profile
+- **GIVEN** a Lecture resolves a compatible custom Template through its Design profile
 - **WHEN** the user selects the HS Esslingen LLM App Preset in Logseq Lecturer
 - **THEN** the export retains the custom Template and includes LLM Explainer
 
 #### Scenario: Resolve an existing general Preset
 - **GIVEN** a catalog Preset explicitly selects a Template
-- **WHEN** Logseq Lecturer loads the catalog and exports a Publication that selects that Preset natively
+- **WHEN** Logseq Lecturer loads the catalog and exports a Lecture that selects that Preset natively
 - **THEN** the App Preset list excludes that Preset and native resolution continues to use its declared Template under the existing precedence rules
 
 ### Requirement: Resolve a Title Slide style independently of the Theme
@@ -211,12 +211,12 @@ An App Preset is a Preset artifact that supplies composition dependencies under 
 Publishing SHALL resolve the presentation style of a Title Slide in this order: explicit Slide value, referenced Design profile value, effective Theme default, and the Template default. Suite Default SHALL support the stable style IDs `plain` and `banner` and default to `plain`. A style SHALL arrange the same authored title content and metadata once and preserve authored background precedence and existing title visibility. Document rendering SHALL retain its current behavior. A legacy presentation with no style choice SHALL render using its existing shell. An explicit style that the selected Template cannot apply SHALL produce a visible diagnostic and SHALL NOT replace the prior committed generation.
 
 #### Scenario: Apply different title styles within one presentation
-- **WHEN** a publication uses a Theme that defaults to Banner and two Title Slides inherit and explicitly select Plain respectively
+- **WHEN** a Lecture uses a Theme that defaults to Banner and two Title Slides inherit and explicitly select Plain respectively
 - **THEN** the first slide uses the Theme's Banner arrangement, the second uses Plain and each slide renders its authored title and metadata once
 
 #### Scenario: Fail an unsupported explicit variant
 - **WHEN** a Title Slide explicitly selects Banner with a legacy Template that does not expose the style interface
-- **THEN** the publication reports the incompatible style and retains the previous successful output
+- **THEN** the Lecture reports the incompatible style and retains the previous successful output
 
 ### Requirement: Apply Theme-owned edge decoration in the shared frame
 
@@ -235,7 +235,7 @@ A compatible Theme MAY declare an edge-decoration stylesheet. Publishing SHALL b
 Suite Default SHALL expose documented, scoped presentation styling hooks for existing layouts and Table views. A compatible Theme MAY use those hooks to style the selected variant while retaining authored structure, layout resolution, table semantics and constraints. This capability SHALL reuse the existing Authoring controls for layout and Table view.
 
 #### Scenario: Change appearance while preserving arrangement
-- **WHEN** a publication uses a two-column layout and an existing highlighted Table view and selects a local Theme that styles those variants
+- **WHEN** a Lecture uses a two-column layout and an existing highlighted Table view and selects a local Theme that styles those variants
 - **THEN** the rendered output retains its columns, rows and header semantics and applies the Theme's appearance to those variants
 
 ### Requirement: Paint the presentation frame in the Slide's background
@@ -271,7 +271,7 @@ Suite Default SHALL size the footer text in proportion to the displayed Slide, u
 Suite Default SHALL derive the distances that it sets itself from the text size of the Slide or block that they belong to: the inset of the content from the Slide's edge, the padding of a Card and of a Callout, the distance between two paragraphs of one block, and the default gap between the parts of a layout. A **Theme spacing** that a Design profile or a Theme supplies as a length SHALL keep that length.
 
 #### Scenario: Lay out two Cards without any spacing setting
-- **WHEN** a Slide with the layout Columns holds two Cards, and neither the Publication nor its Design profile nor its Theme sets a spacing or a gap
+- **WHEN** a Slide with the layout Columns holds two Cards, and neither the Lecture nor its Design profile nor its Theme sets a spacing or a gap
 - **THEN** the distance between the Cards is at least half the Slide's text size, and each Card's padding is at least half the Slide's text size
 
 #### Scenario: Reduce the text of one Card
@@ -319,7 +319,7 @@ Suite Default SHALL give a Card and a Callout the same corner radius, taken from
 On a generated chapter-start slide Suite Default SHALL display the Chapter's title in the capitalization that the author wrote and as the largest text of the slide, larger than the title of a standard Slide. The entries of a Presentation roadmap and of Chapter contents SHALL be smaller than body text. When the current Chapter is highlighted, its entry SHALL differ from the other entries in colour and in weight, and the other entries SHALL use the muted text colour. Which lists, entries, headings and links the slide has remains defined by `presentation-contents`.
 
 #### Scenario: Open the second of twelve Chapters with a roadmap
-- **WHEN** the Chapter "Set up" of a Publication with twelve Chapters starts with a Presentation roadmap that highlights the current Chapter
+- **WHEN** the Chapter "Set up" of a Lecture with twelve Chapters starts with a Presentation roadmap that highlights the current Chapter
 - **THEN** "Set up" is displayed as written and larger than the title of the following standard Slide, the entry "Set up" is displayed in the accent colour and heavier than the eleven other entries, and those entries use the muted text colour
 
 #### Scenario: Open a Chapter with both lists
@@ -351,8 +351,8 @@ Publishing SHALL fail with a diagnostic before any new generation is committed w
 - **THEN** a Presentation with `campus-seminar` resolves the token to `34px`, one with `campus-lecture-hall` to `40px`, and one with a Theme outside that chain to `36px`
 
 #### Scenario: Replace a token for one Design profile
-- **WHEN** the Theme `campus` sets `slide-text-size` to `34px`, and the Design profile of one Publication has the **Theme extensions** `{"slide-text-size": "30px"}`
-- **THEN** that Publication's Presentation resolves the token to `30px`, and a Publication with the same Theme and no such value resolves it to `34px`
+- **WHEN** the Theme `campus` sets `slide-text-size` to `34px`, and the Design profile of one Lecture has the **Theme extensions** `{"slide-text-size": "30px"}`
+- **THEN** that Lecture's Presentation resolves the token to `30px`, and a Lecture with the same Theme and no such value resolves it to `34px`
 
 #### Scenario: Report a misspelled token
 - **WHEN** the Theme `campus` sets `slide-text-sise: 34px` and is selected with Suite Default
@@ -397,7 +397,7 @@ The bundled Theme `default` SHALL set `accent-secondary` to `#b5541c` and SHALL 
 - **THEN** the rule of the Title Slide and the highlighted entry have the colour `#c8102e`, and the chapter heading and the link have the colour `#245b78`
 
 #### Scenario: Present with the bundled Theme
-- **WHEN** a Publication uses Suite Default with the bundled Theme `default` and no **Theme extensions**, and has a Plain Title Slide and a standard Slide with a chapter heading and a link
+- **WHEN** a Lecture uses Suite Default with the bundled Theme `default` and no **Theme extensions**, and has a Plain Title Slide and a standard Slide with a chapter heading and a link
 - **THEN** body text is 36 px on the slide canvas, the title begins 56 px from the left edge, the rule of the Title Slide has the colour `#b5541c`, and the chapter heading and the link have the colour `#1b5f7a`
 
 #### Scenario: Fall back to the accent
@@ -417,11 +417,11 @@ When the resolved **Theme font** names a family that is not available, both outp
 Publishing SHALL fail with a diagnostic before any new generation is committed when a declared file is missing, is not a font file of a supported kind, holds a face of another family than the declared one, or is declared under the name of a bundled family. The diagnostic SHALL name the artifact, the family and the file.
 
 #### Scenario: Use a Theme's family in both outputs
-- **WHEN** the Theme `campus` ships a regular and a bold file of the family `Source Serif 4`, declares that family and sets **Theme font** to `Source Serif 4`, and an author generates the Presentation and the PDF of a Publication with a paragraph that contains bold text
+- **WHEN** the Theme `campus` ships a regular and a bold file of the family `Source Serif 4`, declares that family and sets **Theme font** to `Source Serif 4`, and an author generates the Presentation and the PDF of a Lecture with a paragraph that contains bold text
 - **THEN** the paragraph is set in Source Serif 4 in both outputs, its bold text uses the bold file, and no notice about the font is reported
 
 #### Scenario: Present on a machine without the font
-- **WHEN** the generated Presentation of that Publication is copied to a machine on which Source Serif 4 is not installed and is opened there
+- **WHEN** the generated Presentation of that Lecture is copied to a machine on which Source Serif 4 is not installed and is opened there
 - **THEN** the paragraph is still set in Source Serif 4, loaded from a file inside the copied folder
 
 #### Scenario: Show a character that the family lacks
@@ -429,7 +429,7 @@ Publishing SHALL fail with a diagnostic before any new generation is committed w
 - **THEN** both outputs show the arrow, taken from DejaVu Sans, and the words in the Theme's family
 
 #### Scenario: Name a family that is not shipped
-- **WHEN** a Design profile sets **Theme font** to `Helvetica Neue`, which is installed on the author's machine, and the Publication uses Suite Default with the Theme `default`
+- **WHEN** a Design profile sets **Theme font** to `Helvetica Neue`, which is installed on the author's machine, and the Lecture uses Suite Default with the Theme `default`
 - **THEN** both outputs are generated with DejaVu Sans, and a notice names `Helvetica Neue` and lists `DejaVu Sans`, `DejaVu Sans Mono` and `Source Sans Pro` as available
 
 #### Scenario: Reject a file of another family
@@ -438,7 +438,7 @@ Publishing SHALL fail with a diagnostic before any new generation is committed w
 
 #### Scenario: Replace a family in a derived Theme
 - **WHEN** the Base theme `campus` declares `Campus Sans` with two files, and the derived Theme `campus-2027` declares `Campus Sans` with two newer files
-- **THEN** a Publication with `campus-2027` uses only the newer files, and a Publication with `campus` uses the original ones
+- **THEN** a Lecture with `campus-2027` uses only the newer files, and a Lecture with `campus` uses the original ones
 
 ### Requirement: Offer Source Sans Pro and a heading font in Suite Default
 
@@ -449,11 +449,11 @@ Suite Default SHALL declare the family `Source Sans Pro` with the four files it 
 Suite Default SHALL declare the Theme token `font-heading` of the type `font` for the Presentation. While it is set, Slide titles, chapter headings, content headings and the title of a Title Slide SHALL use that family, and body text SHALL keep its own. While it is unset, these texts SHALL use the family of body text. The bundled Theme `default` SHALL NOT set the token.
 
 #### Scenario: Print a handout in the font of the Slides
-- **WHEN** a Design profile sets **Theme font** to `Source Sans Pro` and the Publication uses Suite Default with the Theme `default`
+- **WHEN** a Design profile sets **Theme font** to `Source Sans Pro` and the Lecture uses Suite Default with the Theme `default`
 - **THEN** the body text of the Slides and of the PDF is set in Source Sans Pro, and no notice about the font is reported
 
 #### Scenario: Keep both defaults
-- **WHEN** a Publication uses Suite Default with the Theme `default` and no **Theme font**
+- **WHEN** a Lecture uses Suite Default with the Theme `default` and no **Theme font**
 - **THEN** the Slides are set in Source Sans Pro and the PDF in Source Sans 3
 
 #### Scenario: Set a heading font for Slides
@@ -479,7 +479,7 @@ Paragraphs, including the paragraphs of notes, SHALL be justified. Bullet lists,
 A `document-font` whose family is not available SHALL be treated as unset, with the notice for an unavailable family; the Document then uses DejaVu Sans.
 
 #### Scenario: Print an existing handout
-- **WHEN** a Publication without **Theme font** and without tokens uses Suite Default with the bundled Theme `default` and is generated as a PDF
+- **WHEN** a Lecture without **Theme font** and without tokens uses Suite Default with the bundled Theme `default` and is generated as a PDF
 - **THEN** its body text is set in Source Sans 3 at 11 pt, the first line of the first page begins 25 mm from the left edge of the page, and a word in bold is set in the bold face of Source Sans 3
 
 #### Scenario: Keep a Theme's own font
@@ -495,45 +495,45 @@ A `document-font` whose family is not available SHALL be treated as unset, with 
 - **THEN** every full line of the paragraph and of the note ends at the same right edge, and the lines in the bullet list and in the table cells end where their last word ends
 
 #### Scenario: Print in two columns
-- **WHEN** a Publication with Suite Default sets the Document columns to 2
+- **WHEN** a Lecture with Suite Default sets the Document columns to 2
 - **THEN** the PDF has two text columns within margins of 25 mm, its body text is set in Source Sans 3 at 11 pt, and a code block inside a column wraps within that column
 
 #### Scenario: Show code
-- **WHEN** a Slide of such a Publication holds a code block
+- **WHEN** a Slide of such a Lecture holds a code block
 - **THEN** the code in the PDF is set in DejaVu Sans Mono
 
 ### Requirement: Render a Slide in a variant that the Template supports
 
-The stable variant IDs SHALL be `standard` and `inverse`. Publishing SHALL resolve the default Slide variant of a Publication in this order: the Publication's Slide variant, its Design profile's Slide variant, the Template's default, and `standard`. Publishing SHALL take the variant of an authored Slide from the Slide's own value and otherwise from the default Slide variant. Publishing SHALL take the variant of a generated Chapter-start Slide from the Chapter-start variant of its Chapter, then of the Publication, then of the Design profile, and otherwise from the default Slide variant. Other generated Slides SHALL take the default Slide variant. A Template SHALL declare the variants it supports; a Template without a declaration SHALL support `standard` only.
+The stable variant IDs SHALL be `standard` and `inverse`. Publishing SHALL resolve the default Slide variant of a Lecture in this order: the Lecture's Slide variant, its Design profile's Slide variant, the Template's default, and `standard`. Publishing SHALL take the variant of an authored Slide from the Slide's own value and otherwise from the default Slide variant. Publishing SHALL take the variant of a generated Chapter-start Slide from the Chapter-start variant of its Chapter, then of the Lecture, then of the Design profile, and otherwise from the default Slide variant. Other generated Slides SHALL take the default Slide variant. A Template SHALL declare the variants it supports; a Template without a declaration SHALL support `standard` only.
 
-Publishing SHALL tell the Template the variant of each Slide. When a Slide asks for a variant that the selected Template does not support, Publishing SHALL render the Slide as `standard` and SHALL report a notice that names the Slide, the variant and the Template; the Presentation SHALL still be generated. When the unsupported variant is a default, the notice SHALL name the Publication once instead of every Slide.
+Publishing SHALL tell the Template the variant of each Slide. When a Slide asks for a variant that the selected Template does not support, Publishing SHALL render the Slide as `standard` and SHALL report a notice that names the Slide, the variant and the Template; the Presentation SHALL still be generated. When the unsupported variant is a default, the notice SHALL name the Lecture once instead of every Slide.
 
 Publishing SHALL also tell the Template for each Slide whether it is dark. A Slide SHALL be dark when the text colour of its variant is lighter than the background colour of its variant, compared by relative luminance.
 
 A variant SHALL NOT change the content, the type, the layout or the visibility of a Slide, and SHALL NOT affect the Document.
 
 #### Scenario: Use a Template without variants
-- **WHEN** a Slide titled "Why sampling matters" has the variant Inverse and the Publication uses a Template that declares no variants
+- **WHEN** a Slide titled "Why sampling matters" has the variant Inverse and the Lecture uses a Template that declares no variants
 - **THEN** the Presentation is generated, the Slide has the colours of the other Slides, and a notice names the Slide, `inverse` and the Template
 
 #### Scenario: Print the handout
-- **WHEN** a Publication with one inverse Slide is generated as a PDF
+- **WHEN** a Lecture with one inverse Slide is generated as a PDF
 - **THEN** the content of that Slide is printed like the content of the other Slides, with dark text on the page's background
 
 #### Scenario: Make a whole deck inverse with one light Slide
-- **WHEN** a Design profile sets the Slide variant Inverse, a Publication with that profile sets none, and one Slide of the Publication sets Standard
+- **WHEN** a Design profile sets the Slide variant Inverse, a Lecture with that profile sets none, and one Slide of the Lecture sets Standard
 - **THEN** every authored Slide, the generated contents Slide and the bibliography Slide are inverse, and the one Slide is standard
 
 #### Scenario: Open every Chapter on a dark Slide
-- **WHEN** a Publication sets the Chapter-start variant Inverse and no default Slide variant, and has three Chapters with Chapter-start Slides
+- **WHEN** a Lecture sets the Chapter-start variant Inverse and no default Slide variant, and has three Chapters with Chapter-start Slides
 - **THEN** the three Chapter-start Slides are inverse and the authored Slides are standard
 
 #### Scenario: Keep one Chapter opener light
-- **WHEN** that Publication's second Chapter sets the Chapter-start variant Standard
+- **WHEN** that Lecture's second Chapter sets the Chapter-start variant Standard
 - **THEN** the Chapter-start Slide of the second Chapter is standard and the other two are inverse
 
 #### Scenario: Follow the deck's default at a Chapter start
-- **WHEN** a Publication sets the Slide variant Inverse and no Chapter-start variant
+- **WHEN** a Lecture sets the Slide variant Inverse and no Chapter-start variant
 - **THEN** its Chapter-start Slides are inverse
 
 ### Requirement: Offer an inverse Slide variant in Suite Default
@@ -553,7 +553,7 @@ A Slide background that the author sets SHALL lie above the variant's background
 On a dark Slide, whatever its variant, Suite Default SHALL show a formula light, so that a formula with black glyphs is readable.
 
 #### Scenario: Make one Slide stand out
-- **WHEN** a Publication uses Suite Default with the Theme `default`, and the Slide "Why sampling matters" with a title, a paragraph and a list is inverse
+- **WHEN** a Lecture uses Suite Default with the Theme `default`, and the Slide "Why sampling matters" with a title, a paragraph and a list is inverse
 - **THEN** the Slide's background is `#20252b`, its title, paragraph and list text are `#ffffff`, its list markers contrast with the background by at least 3 to 1, and the Slides before and after it have a white background and the text colour `#20252b`
 
 #### Scenario: Present the inverse Slide
@@ -646,18 +646,18 @@ A Title Slide SHALL show its logo before the title, in the place and within the 
 
 ### Requirement: Take a logo from the Design profile
 
-Publishing SHALL read the blocks of the type Logo that are direct children of the Design profile to which a Publication refers. Each such block SHALL hold exactly one image and nothing else. Other children of the Design profile SHALL be ignored. A block of the type Logo anywhere else SHALL be left out of the output and reported with a notice that names the block.
+Publishing SHALL read the blocks of the type Logo that are direct children of the Design profile to which a Lecture refers. Each such block SHALL hold exactly one image and nothing else. Other children of the Design profile SHALL be ignored. A block of the type Logo anywhere else SHALL be left out of the output and reported with a notice that names the block.
 
 A Logo block SHALL state what it is used for — all slots, the Title Slide or the corner — and for which Slides — all, light or dark. A block without a statement SHALL apply to all. For a slot and a Slide, the matching block SHALL be chosen in this order: a block that names light or dark before one for all Slides; then a block that names the slot before one for all slots; then the first in the order of the outline.
 
 A matching Logo block SHALL replace the Theme's logo for that slot and Slide. Where no block matches, the Theme's logo SHALL be shown as the Template defines. In the Document, the block that matches the Title Slide and a light Slide SHALL replace the Theme's logo in the title block. With a Template that declares no logo token, a matching block SHALL be shown where that Template shows the Theme's logo resource.
 
-The image of a Logo block SHALL be captured with the generation like the media of the Publication, and a change to a Logo block of the referenced Design profile SHALL count as a change of the Publication's sources.
+The image of a Logo block SHALL be captured with the generation like the media of the Lecture, and a change to a Logo block of the referenced Design profile SHALL count as a change of the Lecture's sources.
 
 Publishing SHALL fail with a diagnostic that names the block, before any new generation is committed, when a Logo block under the Design profile does not hold exactly one image.
 
-#### Scenario: Give all Publications of a profile a logo
-- **WHEN** the Design profile "Lecture design" has one Logo block with the image of the university's mark and no statement, and a Publication with that profile uses Suite Default and the Theme `default`
+#### Scenario: Give all Lectures of a profile a logo
+- **WHEN** the Design profile "Lecture design" has one Logo block with the image of the university's mark and no statement, and a Lecture with that profile uses Suite Default and the Theme `default`
 - **THEN** the Title Slide shows the mark before its title, every other Slide shows it at the top right, and the PDF shows it in its title block
 
 #### Scenario: Show the logo on the Title Slide only
@@ -682,7 +682,7 @@ Publishing SHALL fail with a diagnostic that names the block, before any new gen
 
 #### Scenario: Replace the image while previewing
 - **WHEN** a Presentation is followed in Preview and the author replaces the image in the Logo block
-- **THEN** a new generation is produced without a change to the Publication, it shows the new image, and the earlier generation still holds the earlier image
+- **THEN** a new generation is produced without a change to the Lecture, it shows the new image, and the earlier generation still holds the earlier image
 
 #### Scenario: Leave a Logo block inside a Slide
 - **WHEN** a block inside a Slide has the type Logo
@@ -693,7 +693,7 @@ Publishing SHALL fail with a diagnostic that names the block, before any new gen
 Publishing SHALL generate each output that a selected Template supports independently of the Template's ID and of whether its files differ from a bundled Template. When a file that the Template's manifest declares as a resource is missing, Publishing SHALL fail before a new generation is committed, with a diagnostic that names the Template and the file.
 
 #### Scenario: Generate with an edited copy
-- **WHEN** a user copies `suite-default` as `course-look`, changes a rule in the copy's `template/layout.css`, and generates the Presentation and the Document of a Publication that selects `course-look`
+- **WHEN** a user copies `suite-default` as `course-look`, changes a rule in the copy's `template/layout.css`, and generates the Presentation and the Document of a Lecture that selects `course-look`
 - **THEN** both outputs are generated, and the Presentation contains the changed stylesheet
 
 #### Scenario: Miss a declared file
@@ -705,25 +705,25 @@ Publishing SHALL generate each output that a selected Template supports independ
 Suite Default SHALL set the default date format `numeric`, and SHALL show on its Title Slide the date text that Publishing gives it, without changing its form.
 
 #### Scenario: Open an existing Presentation and its PDF
-- **WHEN** a Publication with the fixed date `2026-12-14` and no Date format uses Suite Default and is generated in both outputs
+- **WHEN** a Lecture with the fixed date `2026-12-14` and no Date format uses Suite Default and is generated in both outputs
 - **THEN** the Title Slide shows "14.12.2026", as before this change, and the PDF title block shows "14.12.2026" instead of "2026-12-14"
 
 #### Scenario: Choose another format with Suite Default
-- **WHEN** that Publication sets the Date format `long-en`
+- **WHEN** that Lecture sets the Date format `long-en`
 - **THEN** the Title Slide and the PDF title block show "14 December 2026"
 
-### Requirement: Fill the footer of a Slide from the Publication
+### Requirement: Fill the footer of a Slide from the Lecture
 
-Publishing SHALL take three footer texts for a Presentation: left, center and right. Each text SHALL be resolved on its own, in this order: the value of the Publication, the value of its Design profile, the default of the selected Template, and the default of the Lecturer app. The defaults of the Lecturer app SHALL be `{author}` for left, `{date}` for center and `{slide}` for right.
+Publishing SHALL take three footer texts for a Presentation: left, center and right. Each text SHALL be resolved on its own, in this order: the value of the Lecture, the value of its Design profile, the default of the selected Template, and the default of the Lecturer app. The defaults of the Lecturer app SHALL be `{author}` for left, `{date}` for center and `{slide}` for right.
 
 A footer text SHALL be plain text on one line. Before a Slide is rendered, Publishing SHALL replace these placeholders in it:
 
 | Placeholder | Replaced by |
 | --- | --- |
-| `{title}` | the title of the Publication |
-| `{subtitle}` | the subtitle of the Publication |
-| `{author}` | the author of the Publication |
-| `{date}` | the date of the Publication, as the requirement "Show the date of a Publication in its date format" of `suite-foundation` gives it |
+| `{title}` | the title of the Lecture |
+| `{subtitle}` | the subtitle of the Lecture |
+| `{author}` | the author of the Lecture |
+| `{date}` | the date of the Lecture, as the requirement "Show the date of a Lecture in its date format" of `suite-foundation` gives it |
 | `{chapter}` | the title of the Chapter that contains the Slide, with its number when Chapters are numbered |
 | `{slide}` | the number of the Slide |
 | `{slides}` | the number of Slides in the generated Presentation |
@@ -735,19 +735,19 @@ A Template SHALL receive the three texts of each Slide and decide where they app
 This requirement does not change on which Slides a footer is shown, with one addition: a Slide whose three texts are all empty SHALL show no footer. The footer texts SHALL NOT affect the Document.
 
 #### Scenario: Put the author and the Chapter in the footer
-- **WHEN** the Publication "Signals and Systems" has the author "Dr. Ada Brandt" and sets the left text to `{author}` and the center text to `{chapter}`, and a Slide lies in the Chapter "2 Fourier series"
+- **WHEN** the Lecture "Signals and Systems" has the author "Dr. Ada Brandt" and sets the left text to `{author}` and the center text to `{chapter}`, and a Slide lies in the Chapter "2 Fourier series"
 - **THEN** the footer of that Slide shows "Dr. Ada Brandt" on the left and "2 Fourier series" in the center, and the right text is the Template's default
 
 #### Scenario: Share one footer through a Design profile
-- **WHEN** a Design profile sets the left text to "Institute of Signal Processing", one Publication with that profile sets no footer text, and a second one sets the left text to `{author}`
+- **WHEN** a Design profile sets the left text to "Institute of Signal Processing", one Lecture with that profile sets no footer text, and a second one sets the left text to `{author}`
 - **THEN** the Slides of the first show "Institute of Signal Processing" on the left, the Slides of the second show its author, and both keep the Template's center and right texts
 
 #### Scenario: Leave a slot empty
-- **WHEN** a Publication sets the center text to `{none}`
+- **WHEN** a Lecture sets the center text to `{none}`
 - **THEN** its Slides show nothing in the center, and the left and right texts are shown
 
 #### Scenario: Misspell a placeholder
-- **WHEN** a Publication sets the left text to `{autor}`
+- **WHEN** a Lecture sets the left text to `{autor}`
 - **THEN** the Presentation is generated, the footer shows `{autor}`, and one notice names the left footer text and `{autor}` and lists the seven placeholders
 
 #### Scenario: Show a Slide outside a Chapter
@@ -759,11 +759,11 @@ This requirement does not change on which Slides a footer is shown, with one add
 - **THEN** the third Slide shows "3 / 24"
 
 #### Scenario: Keep the footer of a Template without its own
-- **WHEN** a Publication with the author "Dr. Ada Brandt" and the date `2026-12-14` sets no footer text and uses a Template that draws no footer and sets no default
+- **WHEN** a Lecture with the author "Dr. Ada Brandt" and the date `2026-12-14` sets no footer text and uses a Template that draws no footer and sets no default
 - **THEN** the fifth Slide shows "Dr. Ada Brandt", "2026-12-14" and "5" from left to right, as before this change
 
 #### Scenario: Hide the footer of one Slide
-- **WHEN** a Publication sets all three texts and one Slide has its footer hidden
+- **WHEN** a Lecture sets all three texts and one Slide has its footer hidden
 - **THEN** that Slide shows no footer, and the next Slide shows all three texts
 
 ### Requirement: Show three footer texts in Suite Default
@@ -773,7 +773,7 @@ Suite Default SHALL set the defaults `{date}` for the left text, `{title}` for t
 Suite Default SHALL begin the left text at the left edge and end the right text at the right edge of the Slide's content area, and SHALL center the center text in that area. An empty text SHALL leave the positions of the others unchanged. Each text SHALL stay on one line. A text that does not fit SHALL be shortened with an ellipsis and SHALL NOT overlap another text. While a Presentation is shown, the footer SHALL show the texts of the current Slide.
 
 #### Scenario: Open an existing Presentation
-- **WHEN** the Publication "Signals and Systems" with the fixed date `2026-12-14` and 24 Slides sets no footer text, and its third Slide is shown
+- **WHEN** the Lecture "Signals and Systems" with the fixed date `2026-12-14` and 24 Slides sets no footer text, and its third Slide is shown
 - **THEN** the footer shows "14.12.2026" on the left, "Signals and Systems" in the center and "3 / 24" on the right
 
 #### Scenario: Move to a Slide of another Chapter

@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "change": "rename-publication-to-lecture",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "7b2d893d2ccffafe468a3f327c29229c524ca09046db64bc1a3b9fb5480fba27"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "946e625664e09d8d1bcaa77523d50a9d9f2133640a6919df789853f3420af62d"
+    },
+    {
+      "path": "design.md",
+      "sha256": "3f2a4135198ee156627b581cb761723f26cea0532dc3349e67ec6e4640dc48aa"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "b8b804c66ea0517b70aef2068d21df52547ba9cee9228eb458e289fca4f16a57"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "29c993b180162f38f95cb77be91252ddb77e37567c577c073f7b08d7be012e56"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "48eb65596c589cf928dc27f5f2d5508bdc95985a84ce56d3cd20f0d7a308d55e"
+    },
+    {
+      "path": "specs/authoring-setup/spec.md",
+      "sha256": "ec5c8b2ec4e985b118715751f7b9922bdabdfeb0213bc22ebd9217ecb6ef7687"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "67e75845e3b65e05286657abfdbf33a918061ef5edfc04fece99e1f6c8d59c14"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "4b13efd0516db36706c9a53f1988aab2db5bf41f97ee7e34f60c0b56db4da5e6"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged the reviewed deltas into the current requirement owners and checked the scenarios against the combined baseline.",
+    "files": [
+      {
+        "source": "specs/authoring-setup/spec.md",
+        "target": "openspec/specs/authoring-setup/spec.md",
+        "sha256": "dd6e3b97c4d752125146f945d88ee0e7ac2bc4e144dea7483d12a4c713d715af"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "The model, process names, glossary and consuming requirements now use Lecture, Lecture group and Lecture reference. The implementation map connects Edit lecture and Check lecture to their existing bindings. Schema revision 28 renames managed tags without changing their identities. Checked SchemaInstaller.plan, LogseqGateway.renameTag and the CLI location test. The publication and publication-group keys, publications commands and result.publications remain compatible. Older Publisher tag examples describe the original graph.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "domain-model-changes.md",
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "6244ac382b44708223e2158e7f98281d5197e2b403364225483a7b391263cd01"
+      },
+      {
+        "action": "publish",
+        "source": "domain-model-changes.md",
+        "target": "openspec/system-architecture/glossary.md",
+        "sha256": "8d39071af6be95ab3502c7dc05f85092d5ad43582935e3db3408a3fae82b3129"
+      },
+      {
+        "action": "publish",
+        "source": "design.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "95fd0056ec37f77648d0202a9139f759d89ab1efac9559e4b5885054596badf6"
+      },
+      {
+        "action": "publish",
+        "source": "design.md",
+        "target": "contracts/README.md",
+        "sha256": "663e185d83dc5ef30c415b426552f5b92dba8e6a11ac48a8d290ddd40779dd28"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed current consumers, translated identifiers, durable paths and generated links. See verification.md for scope and checks.",
+    "files": [
+      {
+        "path": "apps/lecturer-app/app/contracts/lecture-names-authoring-extension.json",
+        "sha256": "3757b5e92a362f12ed461f3971197e06b6d2095d7ba2822d248c3d4e70956934"
+      },
+      {
+        "path": "apps/lecturer-app/app/contracts/manifest.json",
+        "sha256": "f59fad09142fc24b8457dd29e5f249d8d321e26cc0c48464c0ff5d35e33178a4"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "f6d55b5d34637d6cbd153286f023f0defc2b8698d49ebe311b69b237082166d9"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "14ddaa45a0606b82b245c40eb7987427f4636e15a01f77d7b7bd46070f91d225"
+      },
+      {
+        "path": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "c42791fec115b007d094f556ee9f301542e293371eed67d73ae88e4fccd76ab7"
+      },
+      {
+        "path": "openspec/specs/authoring-setup/spec.md",
+        "sha256": "dd6e3b97c4d752125146f945d88ee0e7ac2bc4e144dea7483d12a4c713d715af"
+      },
+      {
+        "path": "openspec/specs/block-type-defaults/spec.md",
+        "sha256": "38ebedf0a04ca51389b6bcc34f5e4e5ad3db35612bb0d983afad5c9aee6f1eae"
+      },
+      {
+        "path": "openspec/specs/command-line-automation/spec.md",
+        "sha256": "f474c39af6f477c81a3ca7661dcb397bcd7e1d0dac4a8d0371c1cc946bb8fd2c"
+      },
+      {
+        "path": "openspec/specs/demo-graph/spec.md",
+        "sha256": "bd22872abcde92738a2da7a7c83691bd53d9d811d2b7eec8ac7a2655c20a801d"
+      },
+      {
+        "path": "openspec/specs/document-heading-numbering/spec.md",
+        "sha256": "c1ea6587c9e904e72e70229fe2ea1c67833974c2f51656b5a4eb05642577bdf3"
+      },
+      {
+        "path": "openspec/specs/generation-notices/spec.md",
+        "sha256": "e7896147c22ef584da7616750bad5174d8166b0a05273996757ae4bc361d8fb9"
+      },
+      {
+        "path": "openspec/specs/interactive-app-components/spec.md",
+        "sha256": "e35c7fb1d26c2239e6be308ae8205be7105956f13daf36ec48eaed2b60ccbf7b"
+      },
+      {
+        "path": "openspec/specs/neutral-default-theme/spec.md",
+        "sha256": "fec0ef31bfe11a84ba653427a2d8d015fc935dc8c6ea8cf3dd1b302fc2a3a1ed"
+      },
+      {
+        "path": "openspec/specs/presentation-contents/spec.md",
+        "sha256": "759d4bf4d8171b213fb97e6cbb6e1e6edaa50d9ccbdbee58e2e564786eaed1b4"
+      },
+      {
+        "path": "openspec/specs/presentation-selection/spec.md",
+        "sha256": "aec496c60367046f129bdae7b823c738209a8c53a3227badad15b271c23deeb1"
+      },
+      {
+        "path": "openspec/specs/product-website/spec.md",
+        "sha256": "8f4ed4fb5c1341bb3fe3a5c8b066238a6ac973086dcd83bf324dbd625872ac5f"
+      },
+      {
+        "path": "openspec/specs/recycled-pages/spec.md",
+        "sha256": "29c12517e2df4e8031a665d79e2df72dfc508b82ed54ccf51379c1e7b4bddc34"
+      },
+      {
+        "path": "openspec/specs/slide-content-fitting/spec.md",
+        "sha256": "d130a965c10db6ea5f191059152fdcac0fa35d7852954a5b58c7f4a9863c28c9"
+      },
+      {
+        "path": "openspec/specs/slide-context-formatting/spec.md",
+        "sha256": "7d09b1ee3f70f9bbb1ceab41f0440c1e16be794c05f0fa3954f340e4c418e3c3"
+      },
+      {
+        "path": "openspec/specs/suite-distribution/spec.md",
+        "sha256": "e42098e43349c77b9e1f19ebd4fbd4548ea840eb37d584a45e204be9586ffed0"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "084306adec513dee276e21b1946c6abd9ea7575485f9984ed57723d3c755464b"
+      },
+      {
+        "path": "openspec/system-architecture/building-blocks.md",
+        "sha256": "eba8e4eff20774812ef906a62a24872209f40a0d5b984913cda490ed3745abe4"
+      },
+      {
+        "path": "openspec/system-architecture/crosscutting-concepts.md",
+        "sha256": "dcad692eeb97398c237ad280f103cd3897b9abe653b2df609adcd643287b6718"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "d976043fa719be0690186bf146ef11cbf20cc40c19ce9c8413e1ae7cefd25673"
+      },
+      {
+        "path": "openspec/system-architecture/goals-and-stakeholders.md",
+        "sha256": "d2bfc0c740bdaf733ae8cc1494f217407bd480145d7e06357a9c51b475e8d721"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": "5849109bfaa9675f26b5b6251e24412a938ab5b3cfc01f8ba9360394d8793fe2"
+      },
+      {
+        "path": "user-doc/command-line.md",
+        "sha256": "2aa4db81e4487f4da1b7d6f4904d2f4c38a3670b4714b348e218d546cb672637"
+      }
+    ],
+    "references": [
+      "apps/lecturer-app/tests/native/test_cli_check.py",
+      "apps/lecturer-plugin/docs/authoring-contract.json",
+      "apps/lecturer-plugin/src/api.js",
+      "apps/lecturer-plugin/src/installer.js",
+      "apps/lecturer-plugin/tests/installer.test.js"
+    ]
+  }
+}

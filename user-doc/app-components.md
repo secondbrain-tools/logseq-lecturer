@@ -113,7 +113,7 @@ For multiple views, use `componentId` to choose which one to mount. An App can s
 
 ## Try the built-in demonstration App
 
-[Open the standalone dice App](https://logseq-lecturer.pages.dev/examples/dice/) and press **Roll 100**. Switch to **Histogram**, then **Summary**. Each view shows the same 100 rolls. Expand **How the components mount** to see how the page switches views in one host. The [short tour](demo.md#try-the-short-tour) places them on separate Slides.
+[Open the standalone dice App](https://logseq-lecturer.pages.dev/examples/dice/) and press **Roll 100**. Switch to **Histogram**, then **Summary**. Each view shows the same 100 rolls. Expand **How the components mount** to see how the page switches views in one host.
 
 To use these views in your own Lecture, follow [Place a component on a Slide](#place-a-component-on-a-slide) with App ID `lecturer-demo`. The built-in catalog supplies this App. It needs no App Preset.
 

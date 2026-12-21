@@ -15,9 +15,11 @@ App Component, [Presentation contents](../apps/lecturer-app/app/contracts/presen
 [Logo](../apps/lecturer-app/app/contracts/logo-authoring-extension.json),
 [Image reference retirement](../apps/lecturer-app/app/contracts/image-reference-retirement-authoring-extension.json),
 [Document heading numbering scope](../apps/lecturer-app/app/contracts/document-heading-numbering-scope-authoring-extension.json)
-and [Layout names](../apps/lecturer-app/app/contracts/layout-names-authoring-extension.json)
+[Layout names](../apps/lecturer-app/app/contracts/layout-names-authoring-extension.json),
+[Lecture names, revision 28](../apps/lecturer-app/app/contracts/lecture-names-authoring-extension.json)
+and [Figure captions, revision 29](../apps/lecturer-app/app/contracts/figure-captions-authoring-extension.json)
 revisions. The packaged [runtime manifest](../apps/lecturer-app/app/contracts/manifest.json)
-identifies the active projections in their application order. Revisions add types and
+identifies the active projections in their application order. The Lecture names revision changes displayed names while preserving the `publication` and `publication-group` keys. The caption revision uses `insertProperties` to extend earlier types without rewriting their frozen definitions. Revisions add types and
 fields; since Media sizing, a revision may also replace the record of an earlier field
 (`reviseFields`) to retire it, retire a choice, or change its labels, placement and
 activation. Revisions never remove a field or choice and never change its identity or

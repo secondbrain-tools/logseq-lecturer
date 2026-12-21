@@ -12,8 +12,6 @@ Write your lesson in Logseq with the **Lecturer** plugin. Use the **Logseq Lectu
 
 [Create your own presentation and handout](first-lecture.md). Use a topic you plan to teach or follow the **Two dice** example. You’ll write one outline, choose what to include in the handout and check both files.
 
-To explore a larger working example, [try the demo lessons](demo.md).
-
 ## Edit lecture settings
 
 Start with [Find your way around the ribbons](ribbons.md) to see which item to select, where to find a setting and how to undo a change.
@@ -28,9 +26,11 @@ Start with [Find your way around the ribbons](ribbons.md) to see which item to s
 | Set columns, headings and page breaks | [PDF layout](handout.md) |
 | Let the audience try an experiment | [Interactive components](app-components.md) |
 
-## Preview and troubleshooting
+## Generate and present
 
-[Preview changes and present your slides](present.md), [find your files](files.md) or [resolve a problem reported during export](troubleshooting.md#read-and-resolve-export-problems).
+- [Generate and preview your slides](present.md) or [find your files](files.md).
+- [Present your slides](present-live.md) with keyboard shortcuts, a laser pointer and speaker notes.
+- [Resolve a problem reported during export](troubleshooting.md#read-and-resolve-export-problems).
 
 ## Updates
 

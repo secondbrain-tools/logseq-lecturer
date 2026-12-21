@@ -2,7 +2,7 @@
 
 The Demo graph is a Logseq DB graph that explains Logseq Lecturer with Logseq Lecturer. Its source is in `demo/graph/`, and development tools in `demo/tools/` build it in an isolated Logseq, generate its Lectures and take its screenshots. Nothing in this folder is part of a released product.
 
-The graph "Lecturer Demo" holds four Lectures.
+The graph "Lecturer Demo" holds four Lectures. [Explore the demo lessons](lessons.md) for a walkthrough and generation instructions.
 
 | Lecture | Outputs | Content |
 | --- | --- | --- |

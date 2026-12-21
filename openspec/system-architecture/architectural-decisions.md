@@ -13,9 +13,11 @@
 - [ADR-suite-012: Proof logs are development output](adr-suite-012.md)
 - [ADR-suite-013: Keep the desktop UI on Tk with an Xft-capable embedded Tk](adr-suite-013.md)
 - [ADR-suite-015: Show the tray icon as a StatusNotifierItem over D-Bus with jeepney](adr-suite-015.md)
+- [ADR-suite-017: Build the Demo graph from reviewed sources](adr-suite-017.md)
 - [ADR-suite-018: Add appearance values as Template-declared Theme tokens before authoring fields](adr-suite-018.md)
 - [ADR-suite-019: Take an image from the block that holds it, not from a text field](adr-suite-019.md)
 - [ADR-suite-020: Generate without capability receipts](adr-suite-020.md)
+- [ADR-suite-022: Retire ongoing import accounting](adr-suite-022.md)
 - [ADR-interactive-app-components-001: Mount selected app components](adr-interactive-app-components-001.md) records ownership and lifecycle in the Lecturer deck.
 
 The user accepted the delivered plan and startup fix on 2026-11-19. Design/product acceptance does not constitute unexecuted platform tests or GitHub publication.

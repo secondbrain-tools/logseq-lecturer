@@ -49,7 +49,7 @@
     },
     {
       "path": "verification.md",
-      "sha256": "a6f1fc98125d13d3187c15a58ed82ed39719b04479a35451d8f1bbce65f8d4a7"
+      "sha256": "7c005f68b115fae6a3cc413a69a1d6d553d8f099a5c21803e1015a69e3c71790"
     }
   ],
   "requirements": {
@@ -59,12 +59,12 @@
       {
         "source": "specs/authoring-ribbons/spec.md",
         "target": "openspec/specs/authoring-ribbons/spec.md",
-        "sha256": "da7ebe9eec7be39d6520eb7f4c7850c10a57a38d2eba2a73019afef2ed4c5a22"
+        "sha256": "c42791fec115b007d094f556ee9f301542e293371eed67d73ae88e4fccd76ab7"
       },
       {
         "source": "specs/neutral-default-theme/spec.md",
         "target": "openspec/specs/neutral-default-theme/spec.md",
-        "sha256": "70a0a48f610649d06fc96da182a089b21f7282194a461a94b33926b150827475"
+        "sha256": "fec0ef31bfe11a84ba653427a2d8d015fc935dc8c6ea8cf3dd1b302fc2a3a1ed"
       }
     ]
   },
@@ -79,15 +79,15 @@
     "files": [
       {
         "path": "apps/lecturer-app/MODULAR_TEMPLATES.md",
-        "sha256": "cb5c75a6e48b1e284f971af6b067d7109c659dbb58675da588802ba133cc0e4e"
+        "sha256": "59822de79844fae96288b526414e2b0feb583921328f59cbca8ee05b25ad2130"
       },
       {
         "path": "contracts/README.md",
-        "sha256": "93db605aeee7fc70d68cf22299f3e67faaea0548bb6823bc0fc0abde99369419"
+        "sha256": "663e185d83dc5ef30c415b426552f5b92dba8e6a11ac48a8d290ddd40779dd28"
       },
       {
         "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
-        "sha256": "e87df2acb3015ab43eb1892e285e3dcb534df9537007bb9b36ec686e1ae5d6c4"
+        "sha256": "95fd0056ec37f77648d0202a9139f759d89ab1efac9559e4b5885054596badf6"
       },
       {
         "path": "openspec/system-architecture/implementation-map.md",
@@ -95,11 +95,11 @@
       },
       {
         "path": "user-doc/defaults.md",
-        "sha256": "d5948ad89b3f2a72460c33f6f71bb890a27f176a2ef770b2bfbf86ef1c1043d8"
+        "sha256": "9190c959ba9a9b7209429bec45d257dee8b7e5922a7eaf71a5e075c36ecf68b0"
       },
       {
         "path": "user-doc/themes.md",
-        "sha256": "ad36a8b05aa78b4aa90b7c4478f5acfb78d3dfedea9ef1a440ac610f75825ef9"
+        "sha256": "df9afcaf468b8ca039168be99ba0025dac163d1191043c065b70ffeaeb3413e1"
       }
     ],
     "references": []

@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "change": "add-product-website",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "7b2d893d2ccffafe468a3f327c29229c524ca09046db64bc1a3b9fb5480fba27"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "c7a37692dd40b5634c68e98c8512d7f4bc2c04934675b56307304efd92a5a330"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "3c04f20ceff7ff37bff9fd3b6f97b6e4d17f6bab7ff65989145140ef9dcfdf30"
+    },
+    {
+      "path": "design.md",
+      "sha256": "5c769d6c4dc5ddabc5aee1c87c4acf90050fb2b22f7b0df173fd0d1669f57003"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "980137da5e58a42099bf6e92a33699a929a9fb34fc0ced2febf20dc2140ed525"
+    },
+    {
+      "path": "evidence/protected-before-component-example.sha256",
+      "sha256": "629d3af455cab1878e1bdc8ae9afec6c32f720f308aeadf627c038b8c255f6bd"
+    },
+    {
+      "path": "evidence/protected-before-home.sha256",
+      "sha256": "33e2f1e0ea043ff338804c8221b100f11f686bcd3410e9bc3b6e67ecdf5c9943"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "9c43da293fba9517381e571d55c219edcbe68a53d2b149c63cb12cd3470de7a6"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "25e4652a2ebbdf29cf8ca4525e626b796de8f10d5a23887173b11e1e679adf3b"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "2f706927020dc3503facf119e0eb7d30e031cef3c7b9c28e796222384e2ee900"
+    },
+    {
+      "path": "specs/product-website/spec.md",
+      "sha256": "87d378993bc459339a2f403e6547c56c9748387fc3f7b11be56dd4276547922a"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "5744d4fdaa5cd3dd6489f42e7309552b3cb29ab2ff6f26d35715379c2487b66b"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "d8a9d68c3cf83bafd23062238e711ab724bdffbf9ac5577d80de8d0758e45c92"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged the reviewed deltas into the current requirement owners and checked the scenarios against the combined baseline.",
+    "files": [
+      {
+        "source": "specs/product-website/spec.md",
+        "target": "openspec/specs/product-website/spec.md",
+        "sha256": "8f4ed4fb5c1341bb3fe3a5c8b066238a6ac973086dcd83bf324dbd625872ac5f"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "The new specification and map cover refreshExample, exampleFiles and buildWebsite. Verified the CLI report spelling, matched outputs, standalone component mount, guide routes, notices, reviewed browser assets and local installation guidance. The site uses the verified example without the desktop session. Release approval and Cloudflare deployment remain separate.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "95fd0056ec37f77648d0202a9139f759d89ab1efac9559e4b5885054596badf6"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed current consumers, translated identifiers, durable paths and generated links. See verification.md for scope and checks.",
+    "files": [
+      {
+        "path": "DEVELOPMENT.md",
+        "sha256": "5e863e8233d4112052809e22fe34845eee7c80a01f7ac3d695e9b79bd0aac5e7"
+      },
+      {
+        "path": "LICENSES.md",
+        "sha256": "e6166f671bb3e68a1395cff2af3456b5f9b229c53b8224cc28e475ec4e95de7f"
+      },
+      {
+        "path": "licenses/review.json",
+        "sha256": "e1bcee2ce7354a741c27e5585d9a86f393ac21597c691506b4ff0babc0c04c2c"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "f6d55b5d34637d6cbd153286f023f0defc2b8698d49ebe311b69b237082166d9"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "14ddaa45a0606b82b245c40eb7987427f4636e15a01f77d7b7bd46070f91d225"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "8d39071af6be95ab3502c7dc05f85092d5ad43582935e3db3408a3fae82b3129"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/SUMMARY.md",
+        "sha256": "3fb8bb03affc19b8ddbc949c19cb947b7096bbef4789563d53566f9672d73363"
+      },
+      {
+        "path": "user-doc/app-components.md",
+        "sha256": "93ccb2de332a8d2839b6b47cb1b4cf1c0b31a3bf79d252f86e994d988d086287"
+      },
+      {
+        "path": "user-doc/present-live.md",
+        "sha256": "5c524855fb42be2f11c2c65b58de3f1a3c21b2febba92ae5272f88958caf0c0d"
+      },
+      {
+        "path": "website/README.md",
+        "sha256": "39206667194b11251306d1e72b261ac47d11da7e38923098135f8ee810b94a1c"
+      },
+      {
+        "path": "website/browser-files.json",
+        "sha256": "e54a45704eb7913e233af7be89716b2d8a90b49440c87c89b50746588b2bfc1e"
+      },
+      {
+        "path": "website/content/installation.md",
+        "sha256": "9a39378c7e4990916152b8645451e0600d922393d862adae0fee3850456276ab"
+      },
+      {
+        "path": "website/content/notices.md",
+        "sha256": "ee2fcdff6f23a5c2e6e1a5605405f611f9fb8126ae85903fa78aa187dd376a95"
+      },
+      {
+        "path": "website/examples/dice/inventory.json",
+        "sha256": "3f5066ab6ec123f047e40c5a084fa8f431477684aa7c33c563ed5402dcf34df6"
+      }
+    ],
+    "references": [
+      ".github/workflows/ci.yml",
+      "scripts/architecture-js.mjs",
+      "scripts/license_inputs.py",
+      "website/src/example.mjs",
+      "website/src/files.mjs",
+      "website/src/site.mjs",
+      "website/tests/browser.test.mjs"
+    ]
+  }
+}

@@ -119,6 +119,10 @@ test('a visitor can try the dice, read the handout and find installation',async 
   await page.keyboard.press('Enter');
   await page.waitForURL(base+'/docs/');
   await expect(page.locator('main h1').first()).toContainText('Logseq Lecturer user guide');
+  await expect(page.locator('main a[href="present-live.html"]')).toHaveText('Present your slides');
+  assert.equal(existsSync(path.join(root,'docs/demo.html')),false);
+  assert.ok(existsSync(path.join(root,'docs/present-live.html')));
+  assert.ok(existsSync(path.join(root,'docs/images/speaker-view.png')));
   await page.goto(base+'/installation/');
   for (const [label,target] of [['upgrade instructions','updates.html'],['release guide','releases.html'],['Continue to the user guide','']]) {
     const link = page.getByRole('link',{name:label,exact:true});

@@ -1,4 +1,4 @@
-# Preview, present and update slides
+# Generate, preview and update slides
 
 Open **Publish** in the desktop app. For a single lesson, choose **Presentation** under **Lecture type** and check its box. The status line explains why an action is unavailable. You can also focus a button or rest the pointer on it to see the reason.
 
@@ -13,6 +13,8 @@ Open **Publish** in the desktop app. For a single lesson, choose **Presentation*
 | Read a generated handout | **Publish › Open PDF** · Ctrl+O | Opens the existing PDF for one selected Lecture. |
 
 **Preview** requests slides only. To update the handout as well, choose **Slides + PDF** and **Generate**. See [the first export](first-lecture.md#generate-both-files) or [find your saved files](files.md).
+
+Ready to present? [Present your slides](present-live.md) covers keyboard shortcuts, the laser pointer, drawing tools and speaker notes.
 
 **Help › Keyboard shortcuts** lists the desktop shortcuts. The header shows the Logseq connection, preview server and presentation window. Select a status for its actions. The preview server starts with the first Preview.
 
@@ -37,19 +39,6 @@ Each automatic run has its own Log section with the reason. The app normally che
 The live Preview address stays the same when you rename a Lecture. Its ending, for example `#/7`, identifies a slide position and can include a step within that slide. Reloading or updating keeps the position. If you delete the slide, the next one takes its place. If there are fewer slides, Preview shows the last one.
 
 You can bookmark the address while the server uses the same port. A pinned link opens a [saved version](files.md#keep-earlier-versions) while it is retained.
-
-## Keys while you present
-
-With Suite Default, use these keys in the presentation window.
-
-| Key | Effect |
-| --- | --- |
-| `q` | Switches the laser pointer on and off. |
-| `r` | Switches rectangle drawing on and off. Drag to draw a rectangle around what you want to point out. |
-| `c` | Clears the rectangles of the current Slide. |
-| `^` | Opens the menu that scales the presentation horizontally and vertically. `^` or Escape closes it. |
-
-These shortcuts are inactive while a text field has focus or Ctrl, Alt or Cmd is held. Use the arrow keys or **Space** to advance. For an interactive demo, see [how to resume navigation](app-components.md#navigate-after-using-a-component).
 
 ## Watch the app from the tray
 

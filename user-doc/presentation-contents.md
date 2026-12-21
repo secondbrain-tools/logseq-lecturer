@@ -44,8 +44,6 @@ A picture is always a block of its own.
 - **Beside the list:** set the Slide's **Layout** to **Columns**. Add the picture as a block before the Contents block to show it on the left, or after it for the right. With the layout **Rows** it stands above or below.
 - **Behind the list:** add the picture as a block inside the Contents block and give it the type **Block background**. Lower its **Opacity**, for example to `0.18`, so that the list stays readable.
 
-In the Demo graph, the Slide "A contents block where you want it" has a portrait to the right of the roadmap, and "Contents of one Chapter" has a sheet of paper behind the list.
-
 The earlier settings **Contents block image** and **Contents block image position** are retired. Their stored values stay in the graph, but the list is shown without the picture and the Lecturer app shows a warning for each. Add the picture in one of the two ways above, then remove the old values in Logseq's property editor.
 
 ## Curate and verify the export
