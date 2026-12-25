@@ -12,7 +12,7 @@ export class AuthoringController {
   constructor({gateway,installer,schema,getRuntime,enabled=()=>true,onMessage=()=>{},onComplete=()=>{},getDefaultSettings=()=>({}),onTagged=()=>{}}) {
     Object.assign(this,{gateway,installer,schema,getRuntime,enabled,onMessage,onComplete,getDefaultSettings,onTagged});
     this.pending=new Map();this.running=false;this.timer=null;this.disposed=false;this.generation=0;this.activeIds=new Set();
-    this.snapshots=new Map();this.baselineGraph=null;this.priming=null;this.snapshotNotice=false;
+    this.snapshots=new Map();this.baselineGraph=null;this.priming=null;this.snapshotNotice=false;this.refreshAfterBusy=false;
   }
   async prime() {
     if(this.disposed||!this.enabled()||this.installer.busy)return false;
@@ -45,6 +45,8 @@ export class AuthoringController {
     if(this.disposed||!this.enabled())return;
     // Queuing while another Lecturer operation is busy is safe: no writes are
     // made until exclusive processing. Dropping these events loses page tags.
+    // main.js cannot schedule its normal refresh during exclusive operations.
+    if(this.installer.busy)this.refreshAfterBusy=true;
     for(const [id,next] of eventEdits(event))this.enqueue(id,next);
     const ids=changedSnapshotIds(event);
     if(ids.length&&!this.snapshotNotice){this.snapshotNotice=true;this.onMessage('DB changed-node events detected without transaction datoms; using stored tag snapshots for start values and type controls.');}
@@ -54,7 +56,7 @@ export class AuthoringController {
     this.schedule();
   }
   schedule(){if(!this.pending.size||this.timer||this.disposed)return;this.timer=setTimeout(()=>{this.timer=null;void this.flush();},180);}
-  invalidate(){this.generation++;this.pending.clear();this.snapshots.clear();this.baselineGraph=null;this.priming=null;clearTimeout(this.timer);this.timer=null;}
+  invalidate(){this.refreshAfterBusy=false;this.generation++;this.pending.clear();this.snapshots.clear();this.baselineGraph=null;this.priming=null;clearTimeout(this.timer);this.timer=null;}
   async flush() {
     if(!this.enabled()){this.pending.clear();return;}
     if(this.disposed||this.running||!this.pending.size)return;
@@ -63,7 +65,8 @@ export class AuthoringController {
     try {
       const inv=await this.getRuntime();
       if(!inv.properties.has('block_type')||!inv.properties.has('date_mode')){this.pending.clear();return;}
-      const known=new Map([...inv.tags].map(([k,e])=>[entityId(e),k])),edges=await this.gateway.parentEdges();
+      const known=new Map([...inv.tags].map(([k,e])=>[entityId(e),k]));
+      let edges, refresh=false;
       const selector=this.schema.selectors.find(s=>s.nativeProperty==='block_type');
       const definitions=new Set([...inv.tags.values(),...inv.properties.values(),...inv.choices.values()].map(entityId));
       // A delayed initial read must not reinterpret existing tagged pages as new.
@@ -90,6 +93,12 @@ export class AuthoringController {
                 addedTags:[...new Set([...queued.addedTags,...delta.addedTags])]};
             }
             const snapshot=authoringSnapshot(node,inv);if(snapshot)this.snapshots.set(id,snapshot);
+            // The incoming DB event already scheduled an outline and style refresh.
+            // No tag/type work means no writes to read back and no second refresh.
+            if(!edit.tags&&!edit.type&&!edit.addedTags.length)return;
+            refresh=true;
+            edges??=await this.gateway.parentEdges();
+            if(generation!==this.generation)return;
             const present=referenceIds(attr(node,'block/tags'));
             const added=tagKeyClosure(edit.addedTags.filter(id=>present.includes(id)),known,edges);
             if(added.length){
@@ -112,7 +121,10 @@ export class AuthoringController {
         }catch(error){this.onMessage(`Native authoring control stopped for entity ${id}: ${error.message}`);}
         finally{this.activeIds.delete(id);}
       }
-      this.onComplete();
+      if(generation===this.generation&&(refresh||this.refreshAfterBusy)){
+        this.refreshAfterBusy=false;
+        this.onComplete();
+      }
     }catch(error){if(generation===this.generation){this.pending.clear();this.onMessage(`Native authoring controls paused: ${error.message}`);}}
     finally{this.running=false;this.schedule();}
   }

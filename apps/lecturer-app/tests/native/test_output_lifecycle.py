@@ -255,3 +255,92 @@ def test_direct_reads_enforce_store_and_resource_checks(direct_setup, tmp_path):
     asset.write_bytes(b'altered image bytes!')
     with pytest.raises(NativeDataError, match='ARTIFACT_FILE_INTEGRITY_ERROR'):
         publisher.published(IDENTITY)
+
+
+@pytest.mark.parametrize('fault,code', [
+    ('corrupt', 'CACHE_INTEGRITY_ERROR'),
+    ('outside', 'ARTIFACT_DEPENDENCY_ESCAPE'),
+    ('redirected-directory', 'ARTIFACT_DEPENDENCY_ESCAPE'),
+    ('shadow', 'ARTIFACT_UNDECLARED_FILES'),
+    ('nested', 'ARTIFACT_PATH_COLLISION'),
+    ('missing', 'CACHE_INTEGRITY_ERROR'),
+])
+def test_direct_object_validation_keeps_the_last_commit(tmp_path, fault, code):
+    from app.artifacts.current_build import CurrentBuildWriter
+    from app.artifacts.direct import DirectPublisher
+    from app.template_architecture.materializer import ImmutableResourceCache
+
+    root = tmp_path / 'artifacts'
+    cache = ImmutableResourceCache(root / 'cache')
+    p = GenerationPublisher(root, cache_roots=[cache.root], session_validator=lambda *_: True,
+                            build_writer=CurrentBuildWriter(tmp_path, root))
+    adapter = DirectPublisher(p, lambda: None, reuse_staging=True)
+    lifecycle = OutputLifecycle(p, publication=adapter)
+    first = publish(p, lifecycle)
+    html = Path(first.build.entrypoints['presentation'])
+    original = html.read_bytes()
+
+    def render(stage, target):
+        name = 'presentation/index.html'
+        data = b'<html>edited</html>'
+        obj = cache.put(data)
+        if fault == 'outside':
+            obj = tmp_path / obj.name
+            obj.write_bytes(data)
+            obj.chmod(0o444)
+        dependencies = [stage.reference_object(name, obj, sha(data), len(data))]
+        if fault == 'corrupt':
+            obj.chmod(0o644)
+            obj.write_bytes(b'X' * len(data))
+            obj.chmod(0o444)
+        elif fault == 'missing':
+            obj.unlink()
+        elif fault == 'redirected-directory':
+            moved = tmp_path / 'moved-objects'
+            cache.objects.rename(moved)
+            cache.objects.symlink_to(moved, target_is_directory=True)
+        elif fault == 'shadow':
+            stage.write(name, data)
+        elif fault == 'nested':
+            dependencies.append(stage.reference_object(name + '/file', obj, sha(data), len(data)))
+        return stage.built_target(target, name, dependencies,
+                                  [{'kind': 'node', 'identity': IDENTITY.key, 'sha256': FP}], FP)
+
+    with pytest.raises(NativeDataError, match=code):
+        lifecycle.publish(begin(p, requested=('presentation',)),
+                          desired_fingerprints={'presentation': FP, 'document': FP},
+                          display_title='Title', renderers={'presentation': render})
+    assert p.published(IDENTITY).pointer == first.pointer
+    assert html.read_bytes() == original
+
+
+@pytest.mark.parametrize('symlink', [True, False])
+def test_warm_destination_directory_is_rechecked_before_install(direct_setup, symlink):
+    from app.artifacts.direct import DirectPublisher
+
+    p, lifecycle = direct_setup
+    first = publish(p, lifecycle)
+    directory = first.directory / 'presentation'
+    moved = first.directory / 'moved'
+    html = (directory / 'index.html').read_bytes()
+
+    def swap(point):
+        if point == 'before-pointer':
+            directory.rename(moved)
+            if symlink:
+                directory.symlink_to(moved, target_is_directory=True)
+            else:
+                directory.mkdir()
+
+    p.fault_hook = swap
+    warm = OutputLifecycle(p, publication=DirectPublisher(p, lambda: None, reuse_staging=True))
+    with pytest.raises(NativeDataError, match='BUILD_DESTINATION_CONFLICT'):
+        publish(p, warm)
+    assert (moved / 'index.html').read_bytes() == html
+    assert not list(p.build_writer.root.rglob('*.rollback.json'))
+    if symlink:
+        directory.unlink()
+    else:
+        directory.rmdir()
+    moved.rename(directory)
+    assert p.published(IDENTITY).pointer == first.pointer

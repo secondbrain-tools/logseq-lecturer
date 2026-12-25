@@ -85,3 +85,62 @@ When Auto Generate is enabled, Publishing SHALL detect a selected Publication's 
 
 - **WHEN** a second text edit is detected while the first edit's export is still pre-commit
 - **THEN** the superseded job emits no preview replacement and the browser advances to the completed Presentation containing the second edit
+
+#### Scenario: Another desktop already watches the Lecture
+
+- **GIVEN** one desktop monitors a Publication at an artifact root
+- **WHEN** another desktop enables Auto Generate for an overlapping selection at that root
+- **THEN** the second desktop reports the conflict and leaves its switch off without reserving a Generation job or starting a second poller
+- **AND** after the first desktop stops, the second can enable Auto Generate for that Publication
+
+### Requirement: Apply eligible plugin changes to an observed outline
+
+Auto Generate SHALL allow authenticated, graph-bound updates for a single monitored Publication. Eligible plain text changes SHALL avoid a desktop confirmation read. A new child or changed block property MAY use a scoped native read and the observed outline. Publishing SHALL recompute affected projections and preserve independent polling. Legacy or unverified notifications SHALL have no authority to supply content. Discontinuous delivery SHALL require reconciliation.
+
+#### Scenario: Insert a Slide after the first successful generation
+
+- **WHEN** Logseq inserts a child and assigns the Slide tag before the paired native read completes
+- **THEN** the Presentation includes the new Slide in outline order, the Document uses the updated sequence and the desktop avoids a second carrier page read
+
+#### Scenario: Group an insertion with moved paragraphs
+
+- **WHEN** a grouped notice confirms four changed existing paragraphs and the subsequent membership check discovers their newly inserted Slide
+- **THEN** Auto Generate processes the five rows together and publishes the Presentation and Document with the paragraphs under that Slide without first publishing the four-row subset
+
+#### Scenario: Change a block's visibility
+
+- **WHEN** a previously visible block is set to Document only through an eligible property edit
+- **THEN** the next Presentation omits the block, the Document retains it and both projections match a fresh capture
+
+#### Scenario: Replay a previous delivery
+
+- **WHEN** a caller resends a signed payload after its ticket was consumed
+- **THEN** the listener rejects it without scheduling a second generation
+
+### Requirement: Check the active graph at the selected generation boundary
+
+Publishing SHALL check the live graph once per Publication at the end of manual Generate before installing or accepting output. Auto Generate SHALL rely on change detection and background monitoring for graph identity without synchronous identity requests in the export worker. Both paths SHALL retain local session, cancellation and job currency checks. The desktop SHALL report a detected graph change as an error.
+
+#### Scenario: Switch graphs while compiling a manual Document
+
+- **WHEN** the user switches graphs during PDF compilation and the other graph is still active at installation
+- **THEN** the desktop reports the graph change and the previous PDF remains installed
+
+#### Scenario: Process a live text edit
+
+- **WHEN** the watcher delivers one eligible text edit and both outputs are rebuilt
+- **THEN** the export worker issues zero standalone graph identity requests and the watcher remains able to detect a switch independently
+
+### Requirement: Reuse the monitored template across structural edits
+
+Auto Generate SHALL allow unchanged monitored template resources to be reused independently of changes to the Lecture structure. A detected template change or a change to the selected design SHALL invalidate the affected reuse. The export SHALL still resolve current slide membership, references and output-specific content.
+
+#### Scenario: Add a Slide with the same design
+
+- **WHEN** an author adds a Slide after both outputs have been generated and the monitored template and design selection remain unchanged
+- **THEN** the new Presentation includes the Slide, the Document is updated and the cached template resources are reused without a second catalog scan
+
+#### Scenario: Change a selected template resource
+
+- **WHEN** the monitor observes a change to the selected HTML template
+- **THEN** the next automatic capture uses the changed resource bytes and produces a different composition fingerprint

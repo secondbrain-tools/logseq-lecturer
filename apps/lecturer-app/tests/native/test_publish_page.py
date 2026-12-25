@@ -652,6 +652,7 @@ def test_auto_generate_switch_states_its_status_in_text(app):
     window, _ui = app
     page = window.publish_page
     for status, on, text in (('disabled', False, 'Off'), ('monitoring 1 publication', True, 'Watching for changes'),
+                             ('monitoring (polling only)', True, 'Polling for changes'),
                              ('generating', True, 'Generating…')):
         with patch.object(type(window.auto_generator), 'status', status, create=True):
             window.auto_generate_ui.update_auto_generate_button_state()
@@ -1249,6 +1250,19 @@ def _automatic_run(window, *events):
     for event, payload in events:
         window.auto_generator.run_callback(event, payload)
     window.update()
+
+
+def test_automatic_progress_logs_without_rechecking_outputs(app):
+    window, ui = app
+    _connected(window)
+    with patch.object(ui.artifact_store, 'action', wraps=ui.artifact_store.action) as action:
+        _automatic_run(window, ('started', None), ('progress', 'Prepare presentation — started'),
+                       ('progress', 'Prepare presentation — completed in 0.02 s'))
+        action.assert_not_called()
+        log = window.log_text.get('1.0', 'end-1c')
+        assert 'Prepare presentation — started\nPrepare presentation — completed in 0.02 s' in log
+        _automatic_run(window, ('completed', []))
+        assert {call.args[1] for call in action.call_args_list} == {'presentation', 'document'}
 
 
 def test_an_automatic_generation_failure_is_shown_beside_the_switch(app):

@@ -244,6 +244,14 @@ class RuntimeSessionService:
     def _group_owned(process):
         owned=RuntimeSessionService._birth(process.pid)==getattr(process,'_runtime_birth',None) and getattr(process,'_runtime_birth',None) is not None
         if not owned and Path('/proc').is_dir():
+            # A reaped converter normally leaves no process group. Signal zero
+            # tests existence only. A surviving group still needs proof of ownership.
+            try:
+                os.killpg(process.pid, 0)
+            except ProcessLookupError:
+                return False
+            except OSError:
+                pass
             for path in Path('/proc').iterdir():
                 if not path.name.isdigit():continue
                 try:

@@ -1,7 +1,12 @@
 """The "Auto-generate on change" switch and its status text (F9)."""
+from queue import Empty, SimpleQueue
 from threading import Thread
 
-STATUS_TEXT = {"disabled": "Off", "generating": "Generating…"}
+STATUS_TEXT = {
+    "disabled": "Off",
+    "generating": "Generating…",
+    "monitoring (polling only)": "Polling for changes",
+}
 
 
 class AutoGenerateUI:
@@ -15,7 +20,9 @@ class AutoGenerateUI:
         self.app_state = app_state
         self.ui_calls = ui_calls
 
-        # Set up callback to update button state immediately when auto-generator status changes
+        # Tk's after() can block a worker until the UI thread responds.
+        self._events = SimpleQueue()
+        self.app.after(25, self._drain_events)
         self.auto_generator.status_change_callback = self._on_auto_generator_status_change
         self.auto_generator.run_callback = self._on_run_event
         self._last_failure = None
@@ -74,19 +81,32 @@ class AutoGenerateUI:
                 link.pack(side="right", before=self.view.auto_generate_status, padx=(6, 0))
             else:
                 link.pack_forget()
-        self.app.update_readiness()
+        # Starting a worker changes the status label, not artifact availability.
+        if status != 'generating':
+            self.app.update_readiness()
 
-    def _on_auto_generator_status_change(self):
-        """Callback for immediate auto-generator status changes"""
-        if getattr(self.app,'stop_thread',False):return
-        # Schedule GUI update on main thread
-        self.app.after(0, self.update_auto_generate_button_state)
-
-    def _on_run_event(self, event, payload=None):
-        """Run events from the generator's worker; every Tk effect is scheduled on the main thread."""
+    def _drain_events(self):
         if getattr(self.app, 'stop_thread', False):
             return
-        self.app.after(0, self._show_run_event, event, payload)
+        try:
+            for _ in range(100):
+                try:
+                    event, payload = self._events.get_nowait()
+                except Empty:
+                    break
+                if event == 'status':
+                    self.update_auto_generate_button_state()
+                else:
+                    self._show_run_event(event, payload)
+        finally:
+            if not getattr(self.app, 'stop_thread', False):
+                self.app.after(25, self._drain_events)
+
+    def _on_auto_generator_status_change(self):
+        self._events.put(('status', None))
+
+    def _on_run_event(self, event, payload=None):
+        self._events.put((event, payload))
 
     def _show_run_event(self, event, payload):
         """Log, Problems and the switch status for an automatic run
@@ -94,13 +114,21 @@ class AutoGenerateUI:
         from datetime import datetime
         from app.ui.failure_text import describe
         log = self.app.log_text
+        if event == "unchanged":
+            log.insert("end", f"{datetime.now():%H:%M:%S} · Logseq saved a block in “{payload}”. "
+                       "Watched content unchanged. No export started.\n")
+            return
         if event == "started":
             log.heading("Auto-generate")
             if isinstance(payload, str):
                 # Why this run started (suite-foundation, "Start automatic updates only for relevant changes").
                 log.insert("end", f"{payload}\n")
+            return
         elif event == "progress":
             log.insert("end", f"{payload}\n")
+            # A log line changes no action state. Rechecking readiness here
+            # verifies both outputs on Tk and blocks the next worker callback.
+            return
         elif event == "completed":
             from app.gui import _problem_groups
             when = datetime.now().strftime("%H:%M:%S")
@@ -118,6 +146,8 @@ class AutoGenerateUI:
             log.outcome(f"Failed at {now:%H:%M:%S}")
             self._last_failure = f"{now:%H:%M}"
             self.app.after_automatic_run(failed=True)
+            if getattr(payload, 'code', None) in ('NATIVE_GRAPH_CHANGED', 'AUTO_GENERATE_IN_USE'):
+                self.app.show_status(describe(payload))
         self.update_auto_generate_button_state()
 
     def get_selected_presentations(self):

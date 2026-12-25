@@ -21,6 +21,165 @@ class GatewayTests(unittest.TestCase):
     def setUp(self):self.host=Host();self.gateway=NativeGateway(Endpoint('http://127.0.0.1:1234/api','private-token'),transport=self.host)
     def assertCode(self,code,call):
         with self.assertRaisesRegex(GatewayError,code):call()
+    def test_identity_timing_counts_concurrent_reads_without_extra_calls(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from unittest.mock import patch
+
+        session = self.gateway.connect()
+        started, release = threading.Event(), threading.Event()
+
+        def hold(method):
+            started.set()
+            self.assertTrue(release.wait(5))
+
+        self.host.hook = hold
+        with ThreadPoolExecutor(1) as pool:
+            other = pool.submit(self.gateway._call, 'logseq.Editor.getPage', ['test'])
+            try:
+                self.assertTrue(started.wait(5))
+                count = self.gateway.request_count
+                clock = [0]
+                def timed_host(endpoint, method, args):
+                    clock[0] += 2 if method == 'logseq.App.checkCurrentIsDbGraph' else 5
+                    return self.host(endpoint, method, args)
+
+                with patch('app.logseq.gateway.monotonic', side_effect=lambda: clock[0]), \
+                     patch.object(self.gateway, '_transport', timed_host):
+                    with self.gateway.measure_identity() as timing:
+                        self.gateway.assert_current(session)
+                self.assertEqual(self.gateway.request_count, count + 2)
+                self.assertEqual(timing, {'db': 2, 'uuid': 5, 'other': 1, 'own': 2, 'shared': 0})
+            finally:
+                release.set()
+            other.result()
+        with self.gateway.measure_identity() as isolated:
+            self.gateway.assert_current(session)
+        self.assertEqual(isolated['other'], 0)
+
+    def test_live_check_does_not_wait_for_an_older_graph_response(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        for method in ('logseq.App.checkCurrentIsDbGraph', 'logseq.DB.datascriptQuery'):
+            with self.subTest(method=method):
+                self.host.graph = GRAPH
+                session = self.gateway.connect()
+                captured, release = threading.Event(), threading.Event()
+
+                def delayed(endpoint, name, args):
+                    value = self.host(endpoint, name, args)
+                    if name == method and not captured.is_set():
+                        captured.set()
+                        self.assertTrue(release.wait(5))
+                    return value
+
+                self.gateway._transport = delayed
+                with ThreadPoolExecutor(2) as pool:
+                    older = pool.submit(self.gateway.assert_current, session)
+                    try:
+                        self.assertTrue(captured.wait(5))
+                        self.host.graph = OTHER
+                        current = pool.submit(self.gateway.assert_current, session)
+                        self.assertCode('NATIVE_GRAPH_CHANGED', lambda: current.result(timeout=2))
+                        self.assertFalse(older.done())
+                    finally:
+                        release.set()
+                    # A delayed DB-type response still has its UUID read ahead.
+                    expected = ('NATIVE_GRAPH_CHANGED' if method == 'logseq.App.checkCurrentIsDbGraph'
+                                else 'NATIVE_SESSION_STALE')
+                    self.assertCode(expected, older.result)
+                self.gateway._transport = self.host
+
+    def test_late_timeout_does_not_invalidate_reconnected_session(self):
+        from concurrent.futures import ThreadPoolExecutor
+        old = self.gateway.connect()
+        started, release = threading.Event(), threading.Event()
+
+        def delayed(endpoint, method, args):
+            if method == 'logseq.DB.datascriptQuery' and not started.is_set():
+                started.set()
+                self.assertTrue(release.wait(5))
+                raise GatewayError('NATIVE_TIMEOUT', method=method)
+            return self.host(endpoint, method, args)
+
+        self.gateway._transport = delayed
+        with ThreadPoolExecutor(1) as pool:
+            check = pool.submit(self.gateway.assert_current, old)
+            try:
+                self.assertTrue(started.wait(5))
+                new = self.gateway.connect()
+            finally:
+                release.set()
+            self.assertCode('NATIVE_TIMEOUT', check.result)
+        self.assertIs(self.gateway.session, new)
+        self.assertEqual(self.gateway.last_disconnect, 'reconnect requested')
+
+    def test_periodic_connection_check_joins_live_notice_but_manual_check_stays_fresh(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from app.ui.ui_calls import UiCalls
+
+        session = self.gateway.connect()
+        started, waiting, release = threading.Event(), threading.Event(), threading.Event()
+        method = 'logseq.DB.datascriptQuery'
+        self.host.responses[method] = [[{':kv/value': session.graph_uuid}], [{'uuid': OTHER, 'id': 42}]]
+        def hold(_):
+            started.set()
+            self.assertTrue(release.wait(5))
+        self.host.hook = hold
+        endpoint = self.gateway.endpoint
+        config = SimpleNamespace(config={'logseq': {'url': endpoint.url, 'token': endpoint.token}})
+        ui = SimpleNamespace(gateway=self.gateway, yaml_config=config)
+        count = self.gateway.request_count
+        with ThreadPoolExecutor(2) as pool:
+            probe = pool.submit(self.gateway.confirm_blocks, [OTHER], session=session)
+            try:
+                self.assertTrue(started.wait(5))
+                observation = self.gateway._last_observation
+                result = observation.result
+                def joined(*args, **kwargs):
+                    waiting.set()
+                    return result(*args, **kwargs)
+                with patch.object(observation, 'result', side_effect=joined):
+                    indicator = pool.submit(UiCalls.is_connected, ui, observation_interval=1)
+                    self.assertTrue(waiting.wait(5))
+                    self.assertFalse(indicator.done())
+            finally:
+                release.set()
+            self.assertEqual(probe.result()[OTHER]['id'], 42)
+            self.assertTrue(indicator.result())
+        self.assertTrue(UiCalls.is_connected(ui, observation_interval=1))
+        self.assertEqual(self.gateway.request_count, count + 1)
+        self.assertTrue(UiCalls.is_connected(ui))
+        self.assertEqual(self.gateway.request_count, count + 3)
+        with patch('app.logseq.gateway.monotonic', return_value=observation.result() + 1):
+            self.assertTrue(UiCalls.is_connected(ui, observation_interval=1))
+        self.assertEqual(self.gateway.request_count, count + 5)
+        fresh = self.gateway.connect()
+        self.assertFalse(self.gateway.recently_observed(fresh, 1))
+
+    def test_notice_query_checks_identity_epoch_and_cancellation(self):
+        session = self.gateway.connect()
+        def probe():
+            return self.gateway.confirm_blocks([OTHER], session=session, cancel=stop)
+        stop = threading.Event()
+        method = 'logseq.DB.datascriptQuery'
+        self.host.responses[method] = [[{':kv/value': session.graph_uuid}], [{'uuid': OTHER, 'id': 42}]]
+        self.assertEqual(probe()[OTHER]['id'], 42)
+        self.host.hook = lambda _: stop.set()
+        self.assertCode('NATIVE_CANCELLED', probe)
+        self.assertFalse(self.gateway.recently_observed(session, 1))
+        stop.clear()
+        self.host.hook = lambda _: self.gateway.invalidate()
+        self.assertCode('NATIVE_SESSION_STALE', probe)
+        self.host.hook = None
+        session = self.gateway.connect()
+        self.host.responses[method] = [[{':kv/value': OTHER}]]
+        self.assertCode('NATIVE_GRAPH_CHANGED', probe)
+        session = self.gateway.connect()
+        self.host.responses[method] = []
+        self.assertCode('NATIVE_GRAPH_IDENTITY_UNAVAILABLE', probe)
+
     def test_real_fixture_response_and_immutable_result(self):
         session=self.gateway.connect();result=self.gateway.read('logseq.Editor.getPage',[self.host.responses['logseq.Editor.getPage']['uuid']])
         self.assertEqual(session.graph_uuid,self.host.graph);self.assertEqual(result.value['uuid'],self.host.responses['logseq.Editor.getPage']['uuid'])
@@ -110,6 +269,7 @@ class GatewayTests(unittest.TestCase):
     def test_reconnect_and_network_failures_invalidate_old_session(self):
         old=self.gateway.connect();self.host.fail='NATIVE_TIMEOUT';self.assertCode('NATIVE_TIMEOUT',lambda:self.gateway.read('logseq.Editor.getPage',['uuid']))
         self.host.fail=None;fresh=self.gateway.connect();self.assertNotEqual(old.epoch,fresh.epoch)
+        self.assertEqual(self.gateway.last_disconnect, 'NATIVE_TIMEOUT during logseq.App.checkCurrentIsDbGraph')
         self.assertCode('NATIVE_SESSION_STALE',lambda:self.gateway.read('logseq.Editor.getPage',['uuid'],session=old))
     def test_missing_credentials_dispatch_nothing_and_reconfigure_invalidates_session(self):
         empty=NativeGateway(Endpoint('http://127.0.0.1:1234/api',''),transport=self.host)

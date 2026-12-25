@@ -1,9 +1,46 @@
 """Validation of the fixed vendored artifact JSON schemas without runtime Node."""
 from collections.abc import Mapping
 from datetime import datetime
+from functools import lru_cache
 import re
 from app.contracts import load_contracts
 from app.logseq.native import NativeDataError
+
+
+def _record_check(schema):
+    # Only successful checks of exact, flat manifest records are reusable.
+    # Include the scalar types so a bool can never match an integer.
+    @lru_cache(maxsize=4096)
+    def checked(fields):
+        validate({key: value for key, _, value in fields}, schema)
+
+    def check(record, path):
+        if isinstance(record, Mapping) and len(record) <= 5 and all(
+            type(key) is str and len(key) <= 32 and
+            (value is None or type(value) is int or (type(value) is str and len(value) <= 512))
+            for key, value in record.items()
+        ):
+            try:
+                checked(tuple((key, type(value), value) for key, value in record.items()))
+                return
+            except NativeDataError:
+                pass  # Recompute the precise error path for a rejected record.
+        validate(record, schema, path)
+    return check
+
+
+@lru_cache(maxsize=1)
+def _manifest_checks():
+    # Key by the exact immutable vendored item schema, separately per target.
+    targets = load_contracts()['artifact-manifest.schema.json']['properties']['targets']['properties']
+    checks = {}
+    for target in targets.values():
+        for variant in target['oneOf']:
+            for name in ('inputs', 'dependencies'):
+                items = variant['properties'].get(name, {}).get('items')
+                if items is not None:
+                    checks[id(items)] = _record_check(items)
+    return checks
 
 
 def validate(value,schema,path='$'):
@@ -24,8 +61,14 @@ def validate(value,schema,path='$'):
     if isinstance(value,(tuple,list)):
         if len(value)<schema.get('minItems',0) or len(value)>schema.get('maxItems',float('inf')):fail()
         if schema.get('uniqueItems') and any(v in value[:i] for i,v in enumerate(value)):fail()
-        for i,v in enumerate(value):
-            if 'items' in schema:validate(v,schema['items'],f'{path}[{i}]')
+        if 'items' in schema:
+            items = schema['items']
+            check = _manifest_checks().get(id(items)) if len(value) > 8 else None
+            for i, v in enumerate(value):
+                if check:
+                    check(v, f'{path}[{i}]')
+                else:
+                    validate(v, items, f'{path}[{i}]')
         if 'contains' in schema and not any(matches(v,schema['contains']) for v in value):fail()
     if isinstance(value,str):
         if len(value)<schema.get('minLength',0) or 'pattern' in schema and not re.search(schema['pattern'],value):fail()

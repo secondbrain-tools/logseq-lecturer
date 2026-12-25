@@ -16,6 +16,7 @@ from app.ui.live_server_ui import LiveServerUI
 from app.ui.auto_generate_ui import AutoGenerateUI
 from app.config import ConfigurationIssue, YamlConfig
 from app.watcher.auto_generator import AutoGenerator
+from app.logseq.change_notice import listen
 from app.state import AppState
 from app.presentation.opening import committed_generation
 from app.ui.failure_text import describe as describe_failure, failure
@@ -222,7 +223,7 @@ class PresentationApp(tk.Tk):
         self.auto_generator = AutoGenerator(
             self.uiCalls,
             self.yaml_config,
-            live_server=None,  # Will be set by LiveServerUI
+            change_feed=listen, live_server=None,  # Will be set by LiveServerUI
             is_live_server_running_func=lambda: self.live_server_ui.is_live_server_running(),
         )
 
@@ -1123,8 +1124,8 @@ class PresentationApp(tk.Tk):
             if message:
                 self.after(0, self.log_text.insert, tk.END, message + "\n")
 
-        # The first Preview of a Lecture in this session always generates it, so it never
-        # shows output older than the session (suite-foundation, "Follow direct output in Preview").
+        # A first Preview needs a generation in this session. A matching
+        # automatic export can supply it without a competing job reservation.
         previewed = getattr(self, "_previewed", None)
         if previewed is None:
             previewed = self._previewed = set()
@@ -1132,7 +1133,13 @@ class PresentationApp(tk.Tk):
             artifact_root = self.yaml_config.get_artifact_root(state.export_directory)
             available = committed_generation(artifact_root, identity, allow_missing=True,
                                              output_directory=state.export_directory) is not None
-            if identity not in previewed or not available:
+            needs_generation = identity not in previewed or not available
+            automatic = getattr(self, "auto_generator", None)
+            if needs_generation and automatic is not None and automatic.wait_for_presentation(
+                    state, lambda: progress_callback(0, "Waiting for Auto-generate to publish the Presentation.")):
+                committed_generation(artifact_root, identity, output_directory=state.export_directory)
+                needs_generation = False
+            if needs_generation:
                 progress_callback(0, "Generating Presentation for preview.")
                 results = self.uiCalls.generate_for_preview(
                     identity, progress_callback, state,
@@ -1799,7 +1806,7 @@ class PresentationApp(tk.Tk):
         last_epoch=None
         while not self.stop_thread:
             try:
-                connected = self.uiCalls.is_connected()
+                connected = self.uiCalls.is_connected(observation_interval=CONNECTION_CHECK_INTERVAL)
                 epoch=self.uiCalls.gateway.session.epoch if connected else None
             except Exception:
                 connected = False

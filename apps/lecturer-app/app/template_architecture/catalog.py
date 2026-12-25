@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import replace
+from functools import lru_cache
 from pathlib import Path
 from types import MappingProxyType
 import hashlib,re
@@ -29,6 +31,11 @@ class AmbiguousArtifactIdError(KeyError):
         super().__init__(f"Ambiguous artifact id {artifact_id!r}: registered for {formatted}")
 
 _MANIFEST_FILENAMES = ("manifest.yaml", "manifest.yml", "manifest.json")
+
+
+@lru_cache(maxsize=64)
+def _parse_manifest(content: bytes):
+    return yaml.safe_load(content)
 
 
 def _optional_id(data, key):
@@ -303,7 +310,12 @@ class TemplateCatalog:
     @classmethod
     def _load_manifest(cls, manifest_file: Path) -> ArtifactManifest:
         manifest_bytes=manifest_file.read_bytes()
-        data=yaml.safe_load(manifest_bytes) or {}
+        # Cache only decoding. Discovery, validation and relative paths belong
+        # to this read, and a caller must never share mutable YAML structures.
+        if len(manifest_bytes) <= 64 * 1024:
+            data = deepcopy(_parse_manifest(manifest_bytes)) or {}
+        else:
+            data = yaml.safe_load(manifest_bytes) or {}
         if not isinstance(data, dict):
             raise ValueError(f"Manifest {manifest_file} must contain a mapping")
 

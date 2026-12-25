@@ -79,14 +79,16 @@ deliberate pauses between scroll steps; use per-block readiness lag for UI speed
 
 ## Installed Auto Generate timings
 
-Run from the plugin root after building the plugin and preparing the pinned host as above. Install the app dependencies in the Lecturer virtual environment and install the matching wheel into a separate temporary directory. Chromium must be available to Playwright. Use a dedicated test profile. The run adds a page to the disposable graph and retains the profile for subsequent runs.
+Run from the plugin root after building the plugin and preparing the pinned host as above. Install the app dependencies in a clean virtual environment and the matching wheel in a separate temporary directory. An editable Lecturer installation in the interpreter can mix source and wheel resources during PDF compilation. Chromium must be available to Playwright. Use a dedicated test profile. The run adds a page to the disposable graph and retains the profile for subsequent runs.
 
 ```sh
 site_dir=$(mktemp -d)
 (cd ../lecturer-app && uv build --wheel --out-dir "$site_dir/wheels")
 uv pip install --no-deps --target "$site_dir/site" "$site_dir"/wheels/*.whl
 export LECTURER_CONTEXT_INSTALLED="$site_dir/site"
-export LECTURER_CONTEXT_PYTHON="$(cd ../lecturer-app && pwd)/.venv/bin/python"
+uv venv --python 3.13 "$site_dir/deps"
+uv pip install --python "$site_dir/deps/bin/python" -r ../lecturer-app/pyproject.toml
+export LECTURER_CONTEXT_PYTHON="$site_dir/deps/bin/python"
 export LOGSEQ_E2E_PROFILE=warm-preview
 node tests/e2e/measure-preview.mjs
 ```
@@ -96,6 +98,14 @@ The driver edits one text block on the first authored slide of a two-slide Publi
 Each batch opens a fresh output directory and Preview tab, generates both outputs and primes one edit. Four batches of ten measured edits run with poll/debounce pairs of 200/100, 500/250, 500/250 and 200/100 ms. This order puts each setting in both halves of the run. Use `--smoke` for one measured edit at the default intervals.
 
 The driver writes `output/playwright/native/preview-workload-samples.json` after each measured edit. Smoke runs use `preview-smoke-samples.json`. Check for all 40 rows before interpreting the full workload. Times are milliseconds. The SDK write starts the clock. Subtract `ack` from `visible` for acknowledgement to visible text after two animation frames. The stages `detect`, `scheduling`, `startToSlides`, `slidesToPdf` and `finalRefresh` sum to `total`. The browser interval `slidesToPaint` overlaps PDF work. The named preparation and build times are nested in those stages. The `requests` count and `http` duration cover the export worker's actual transport calls across both publications, excluding background polling. The subset for DB graph checks and local graph UUID queries appears in `identityRequests` and `identityMs`. The measurements contain no API arguments or credentials.
+
+To measure Auto Generate with the plugin change feed and normal polling, leave test port 22316 free. The harness routes the plugin to that port and uses the isolated Logseq home for the installed driver. Run `node tests/e2e/measure-preview.mjs --notices --default-poll --profile-slides` with the installed environment above. One priming edit precedes ten measured edits. Check `output/playwright/native/preview-notices-default-samples.json` for ten rows. Each row reports whether the notice thread detected the change (`viaNotice`). The duration `changeCheckMs` covers the detecting desktop check, which can begin before the edit for a poll. The duration `detect` starts with the SDK write. Neither counter is part of the export worker's HTTP measurement.
+
+Use `node tests/e2e/measure-preview.mjs --notices --notice-outline --profile-slides` to check a text edit, an inserted paragraph, a layout change and a new Slide. Inspect the console rows. The changePath field distinguishes paired text, a paired native row, legacy confirmation and a scan. The structural checks require both projections to be rebuilt from the outline. The layout check requires a replaced HTML entry and permits an unchanged PDF. Add --default-poll to let the regular scan compete with the plugin.
+
+Run `node tests/e2e/measure-preview.mjs --notices --notice-indent --profile-slides --smoke` to move an existing sibling into a Slide in the isolated host. The driver checks two projections from the observed outline, changed PDF bytes, one commit per output and the moved paragraph on the destination Slide in Chromium. Inspect the console row for the source of the observation. The SDK move does not measure keyboard latency.
+
+Run `node tests/e2e/measure-preview.mjs --notices --notice-batch --profile-slides` to exercise a grouped notice. After a priming edit, the harness holds the plugin offer during creation of a Slide and four paragraph moves. It declines paired delivery for this operation to exercise grouped hints. Check the console for five confirmed blocks and both projections. This controlled sequence tests membership reconciliation. Its timings include the hold.
 
 The publication counters cover only the export worker. `directReads` counts calls to the Direct Output reader, `directValidations` counts manifest schema validations inside that reader and `directMs` measures its aggregate duration. This excludes separate file verification after the reader returns. `publishSlides` and `publishPdf` measure the two publication calls, including staging and commit. PDF publication includes Typst compilation. Some reader calls occur inside publication, so these times overlap.
 
@@ -115,7 +125,7 @@ The observer counts `DB.onChanged` callbacks mentioning the edited block between
 
 Use the installed HTML-only setup and run `node tests/e2e/measure-preview.mjs --profile-reads`. Check for 20 measured edits in `output/playwright/native/preview-reads-samples.json`. Adding `--smoke` records one edit in `preview-reads-smoke-samples.json`.
 
-The `queries` object records logical `NativeGateway.query` calls in the poll that detected the edit, the publication settings read and Presentation preparation. Each stage reports `count` and total `ms`. A `repeated` call uses the same query text in the same graph and session epoch as an earlier stage. An `identical` call also matches the latest earlier result after canonical JSON serialization, preserving array order. `identicalMs` sums those later calls once each. The Presentation counts `alsoInPoll` and `alsoInHeader` can overlap. Query times include waiting for shared requests and exclude the probe's fingerprint calculation. Graph identity transport is measured separately by `identityMs`. The output contains no query text, results or fingerprints.
+The `queries` object records logical `NativeGateway.query` and `NativeGateway.observe_rows` calls in the poll that detected the edit, the publication settings read and Presentation preparation. Combined watcher queries include their graph marker lookup. A skipped read stage reports zero calls. Each stage reports `count` and total `ms`. A `repeated` call uses the same query text in the same graph and session epoch as an earlier stage. An `identical` call also matches the latest earlier result after canonical JSON serialization, preserving array order. `identicalMs` sums those later calls once each. The Presentation counts `alsoInPoll` and `alsoInHeader` can overlap. Query times include waiting for shared requests and exclude the probe's fingerprint calculation. The optional `identityMs` counter covers separate graph identity requests during export. The output contains no query text, results or fingerprints.
 
 ### Measure unchanged slide rendering
 
@@ -167,3 +177,7 @@ The release workflow’s native job runs the Ribbon/contextual selection under X
 
 
 The Ribbon selection also exercises the documented DesignProfile procedure: configure Default block view, assign the Publication reference through More settings, save a local View override and clear it, then remove the profile reference without deleting the profile. Set `LECTURER_CONTEXT_INSTALLED` to an installed matching Lecturer wheel and `LECTURER_CONTEXT_PYTHON` to its dependency environment to exercise committed HTML/PDF exports before and after reset through `installed-export.py`. Without these variables the native interaction checks still run and `ribbon-profile.json` explicitly records export as not-run. A source-only, fixture or book-build pass is not evidence for that export procedure.
+
+## Editor latency
+
+From apps/lecturer-plugin, run `LOGSEQ_E2E_PROFILE=editor-$(date +%s) node tests/e2e/measure-editor.mjs` after rebuilding the plugin. Use a fresh test profile for each comparison. The driver tags an empty block as a Slide, inserts a child and a nested paragraph, then edits the child. It reports SDK round trips and the largest host frame gap in milliseconds. Control counts check that the new Slide receives its controls when enabled. Compare runs under the same power and load conditions. The layout fixture uses a partial schema and intercepts desktop notifications. These timings exclude desktop exports and do not measure keypress latency.

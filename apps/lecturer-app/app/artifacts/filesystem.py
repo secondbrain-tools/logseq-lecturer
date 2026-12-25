@@ -1,6 +1,7 @@
 """Filesystem primitives shared by the publishing adapters."""
 
 from collections import OrderedDict
+from functools import lru_cache
 import errno
 import hashlib
 import json
@@ -11,6 +12,11 @@ import stat
 from threading import RLock
 
 from app.logseq.native import NativeDataError, native_uuid, plain
+
+
+def directory_identity(info):
+    # Sibling file activity changes directory timestamps even on shared /tmp.
+    return info.st_dev, info.st_ino, info.st_mode
 
 
 def file_version(info):
@@ -30,6 +36,21 @@ class VerifiedFiles:
         self.capacity = capacity
         self._versions = OrderedDict()
         self._lock = RLock()
+
+    def unchanged(self, path, record, *, scope, readonly=False, info=None):
+        """Compare a current lstat result with a previously verified regular file."""
+        key = (scope, path, record['sha256'], record['bytes'])
+        with self._lock:
+            verified = self._versions.get(key)
+        if verified is None:
+            return False
+        if info is None:
+            try:
+                info = path.lstat()
+            except (FileNotFoundError, NotADirectoryError):
+                return False
+        return (stat.S_ISREG(info.st_mode) and not (readonly and info.st_mode & 0o222)
+                and file_version(info) == verified)
 
     def matches(self, path, record, *, scope=None, reuse=True, readonly=False):
         expected = record['sha256']
@@ -68,12 +89,23 @@ def graph_key(uuid):return sha(('native-db\0'+native_uuid(uuid)).encode())
 
 
 def relative(value):
+    # Only the spelling of a relative path is reusable. Every filesystem
+    # lookup still checks its own root, directory identities and file version.
+    if type(value) is str and len(value) <= 512:
+        return _cached_relative(value)
+    return _parse_relative(value)
+
+
+def _parse_relative(value):
     if not isinstance(value,str) or not value or value.startswith('/') or any(c in value for c in '\\:%?#') or any(ord(c)<32 or ord(c)==127 for c in value):
         raise NativeDataError('ARTIFACT_PATH_INVALID')
     path=Path(value)
     if any(part in ('.','..') for part in value.split('/')) or any(part=='' for part in value.split('/')):
         raise NativeDataError('ARTIFACT_PATH_INVALID')
     return path
+
+
+_cached_relative = lru_cache(maxsize=2048)(_parse_relative)
 
 
 def fsync_directory(path):

@@ -114,6 +114,7 @@ class ReadProfile:
 
     def __init__(self, gateway):
         self.query = gateway.query
+        self.observe_rows = getattr(gateway, 'observe_rows', None)
         self.active = local()
         self.stages = {}
 
@@ -139,20 +140,31 @@ class ReadProfile:
         rows.append((key, fingerprint(result.value), elapsed))
         return result
 
+    def observe_watcher(self, terms, *, session, **kwargs):
+        rows = getattr(self.active, 'rows', None)
+        start = perf_counter()
+        result = self.observe_rows(terms, session=session, **kwargs)
+        if rows is not None:
+            elapsed = (perf_counter() - start) * 1000
+            key = (session.epoch, session.graph_uuid, ('observation', terms))
+            rows.append((key, fingerprint(result), elapsed))
+        return result
+
     def summary(self):
         seen = {}
         summary = {}
         for stage in ('poll', 'header', 'presentation'):
-            rows = self.stages[stage]
-            assert rows
+            rows = self.stages.get(stage, ())
+            if stage == 'poll':
+                assert rows
             identical = [ms for key, digest, ms in rows if seen.get(key) == digest]
             summary[stage] = dict(count=len(rows), ms=round(sum(ms for _, _, ms in rows), 3),
                                   repeated=sum(key in seen for key, _, _ in rows),
                                   identical=len(identical), identicalMs=round(sum(identical), 3))
             seen.update((key, digest) for key, digest, _ in rows)
         for stage, name in (('poll', 'alsoInPoll'), ('header', 'alsoInHeader')):
-            keys = {key for key, _, _ in self.stages[stage]}
-            summary[name] = sum(key in keys for key, _, _ in self.stages['presentation'])
+            keys = {key for key, _, _ in self.stages.get(stage, ())}
+            summary[name] = sum(key in keys for key, _, _ in self.stages.get('presentation', ()))
         self.stages.clear()
         return summary
 
@@ -175,7 +187,12 @@ def measure(settings):
         ui.gateway.connect(expected_graph_uuid=identity.graph_uuid)
         preview = NativePreviewService(ui.processor().publisher, state_root=Path(folder)/'preview').start()
         ui.preview_wakeups.add(preview)
-        worker = AutoGenerator(ui, config)
+        if settings.get('notices'):
+            from app.logseq.change_notice import listen
+            from functools import partial
+            worker = AutoGenerator(ui, config, change_feed=partial(listen, port=settings['noticePort']))
+        else:
+            worker = AutoGenerator(ui, config)
         done = Event()
         stats = {}
         commits = []
@@ -209,7 +226,8 @@ def measure(settings):
                 original = getattr(owner, method)
 
                 def measured(*args, **kwargs):
-                    if current_thread() is not worker.thread:
+                    # Retained target verification can overlap the host check.
+                    if current_thread() is not worker.thread and key != 'retained':
                         return original(*args, **kwargs)
                     if key == 'checks':
                         phases['checkCount'] += 1
@@ -256,8 +274,19 @@ def measure(settings):
             return changes
 
         def detected(keys):
+            if settings.get('notices'):
+                stats['viaNotice'] = current_thread() is worker.page_monitor.notice_thread
+                stats['changePath'], started, finished = worker.page_monitor.check_timing
+                stats['changeCheckMs'] = round((finished - started) * 1000, 3)
             stats['detected'] = now()
             changed(keys)
+
+        install = _PreparedBuild.install
+
+        def record_install(build, **kwargs):
+            result = install(build, **kwargs)
+            stats.setdefault('replaced', []).append(sorted(path.as_posix() for path in build.replacements))
+            return result
 
         def on_commit(publisher, output):
             commits.append(now())
@@ -300,6 +329,8 @@ def measure(settings):
                 stats[label] = round((perf_counter()-start)*1000, 2)
 
         def report(event, payload):
+            if event == 'progress' and 'replanned from observed outline' in str(payload):
+                stats['replanned'] = stats.get('replanned', 0) + 1
             if event == 'started':
                 stats['started'] = now()
             if event in ('completed', 'failed'):
@@ -329,8 +360,12 @@ def measure(settings):
                     published, 'validate_contract', validate_output), patch.object(
                     GenerationPublisher,'notify_commit',on_commit), patch.object(
                     native_processor,'timed_step',timed), patch.object(ui.gateway,'_transport',request):
+                if settings.get('notices'):
+                    stack.enter_context(patch.object(_PreparedBuild, 'install', record_install))
                 if reads:
                     stack.enter_context(patch.object(ui.gateway, 'query', reads.observe))
+                    if reads.observe_rows:
+                        stack.enter_context(patch.object(ui.gateway, 'observe_rows', reads.observe_watcher))
                 if reads or settings.get('profileEvents'):
                     stack.enter_context(patch.object(worker.page_monitor, 'check_for_changes', timed_poll))
                 if settings.get('renderSlides'):
@@ -341,15 +376,23 @@ def measure(settings):
                      'typst':version('typst'),'lecturer':version('logseq-lecturer')})
                 for line in sys.stdin:
                     command = line.strip()
-                    assert command in ('arm', 'arm fresh', 'arm reuse')
-                    if command != 'arm':
+                    assert command in ('arm', 'arm fresh', 'arm reuse', 'arm layout')
+                    if command in ('arm fresh', 'arm reuse'):
                         probe = LoopbackProbe(ui.gateway.endpoint, command == 'arm reuse')
                     commits.clear()
+                    if reads:
+                        reads.stages.clear()
                     stats.clear()
-                    stats['directValidations'] = 0
+                    # Confirmed edits can complete without any export-worker HTTP.
+                    stats.update(directValidations=0, requests=0, http=0.0)
                     send(armed=True)
                     data = wait()
-                    assert previous != data and len(commits) == (1 if html_only else 2), commits
+                    assert len(commits) == (1 if html_only else 2), commits
+                    if command == 'arm layout':
+                        # A slide layout can leave the document byte-identical.
+                        assert 'presentation/index.html' in stats['replaced'][0], stats
+                    else:
+                        assert previous != data
                     if probe is not None:
                         stats['connections'] = probe.connections
                         probe.connection.close()

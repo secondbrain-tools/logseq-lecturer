@@ -11,12 +11,16 @@ The suite foundation defines Publish generation and the Generation model. The ad
 | `suite-foundation` | Owns Publishing acquisition, lifecycle and delivery. | Contract delta | Establish Follow preview and update behavior, input reuse and performance evidence. |
 | `interactive-app-components` | Owns selected app closure and browser mounting semantics. | Requirements reused and implementation qualified | Large-file reuse must preserve the adopted exact-byte rule, app-relative imports, mount lifecycle and fallback. |
 | `presentation-selection` | Supplies the selected publication key. | Requirements reused | Preview resolves that identity directly, including duplicate titles. |
-| `authoring-ribbons` | Saves the source text and settings to Logseq. | Unchanged | Existing native reads detect edits. The scheduling change requires no new plugin message or schema field. |
+| `authoring-ribbons` | Saves the source text and settings to Logseq. | Unchanged | The plugin offers paired delivery of scoped text and native rows. Legacy hints continue to use desktop confirmation. Authoring avoids a redundant refresh after text edits while retaining tag and type handling. No schema field changes. The editor batches refreshes during bursts and narrows style reads without changing stored values. |
 | `suite-distribution` | Owns installed Publisher and supported deployment boundaries. | Production qualification | Desktop and detached preview run through the same packaged Python path. |
 
 ## Boundary assessment
 
-- **Capture snapshot** stays in Publishing. The desktop, CLI and watcher continue through `NativeProcessor.export`, `TargetSnapshotBuilder.prepare` and the existing repository/gateway interface. File capture is an adapter concern. Change `TemplateMaterializer` and its immutable cache, reuse the graph session and native projections, and keep source versions out of the domain model.
+Generation preparation reuses a target's outline and field applicability inside the existing Authoring and Publishing boundaries. The catalog adapter reuses decoded YAML by content. The media adapter shares verified executable digests through the processor's bounded cache. Runtime process cleanup retains ownership checks for surviving groups. The automatic first Document can use the existing successor job when the Presentation has no prior PDF to carry. These changes preserve the public configuration, artifact format and plugin protocol.
+
+Desktop Auto Generate now reserves each selected Publication at its artifact root before monitoring. The guard avoids a second desktop poller and duplicate automatic job reservations for an overlapping selection. Different roots and disjoint selections remain independent. Mixed versions can still compete because earlier apps do not take these locks.
+
+- **Capture snapshot** stays in Publishing. The desktop, CLI and watcher continue through `NativeProcessor.export`, `TargetSnapshotBuilder.prepare` and the existing repository/gateway interface. The desktop listener and plugin SDK adapter exchange authenticated observations for one selected Publication. File capture is an adapter concern. Change `TemplateMaterializer` and its immutable cache, reuse the graph session and native projections, and keep source versions out of the domain model.
 - **Publish generation** stays in Publishing. `UiCalls._generate` and the CLI drive the export. `NativeProcessor` composes `OutputLifecycle`, `GenerationPublisher` and `CurrentBuildWriter`. Optimize verified resource and stable-file reuse and artifact indexing. Recover empty derivative entries in the existing media adapter. Preserve the existing staged-write, session, pointer and build-repair obligations.
 - **Follow preview** stays in the Publishing delivery adapter. Tk Preview and Artifacts plus `open_detached_presentation` drive the existing manifest service. It depends on committed pointer/manifest resolution, dependency serving and preview leases. The desktop Preview action can invoke Publish generation before opening the browser. Reuse the existing export boundary and output policy. Reuse the existing adapter interfaces and the same packaged runtime-session boundary. Short links and resource URLs are delivery representations.
 
@@ -40,7 +44,7 @@ Update the Runtime view and describe the measured latency and limits in Quality 
 ## Slide reference impact
 
 - `apps/lecturer-app/app/native_processor.py` no-impact — Preview binds the delivery identity after rendering the Presentation plan. Publishing slides before the PDF preserves Slide selection, reference numbering and source locations.
-- `apps/lecturer-app/app/logseq/target_snapshot.py` no-impact — Consolidating host checks leaves Presentation eligibility and the ordered Slide inputs unchanged. The native read pass still checks the graph on entry and exit.
+- `apps/lecturer-app/app/logseq/target_snapshot.py` no-impact — Consolidating host checks leaves Presentation eligibility and the ordered Slide inputs unchanged. Standalone read passes retain host validation. Export workers use the manual or automatic verification policy in the design.
 - `openspec/changes/accelerate-generation-and-preview/specs/suite-foundation/spec.md` no-impact — Preview links address positions in the rendered Presentation. They do not assign Slide reference numbers or change which Slides are eligible.
 
 ## Session runtime distribution

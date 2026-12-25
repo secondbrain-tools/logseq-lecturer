@@ -41,6 +41,13 @@ class SettingsResolver:
         self.lecturer_defaults={} if lecturer_defaults is None else lecturer_defaults
         self.contract=load_contracts()['authoring-contract.json'];self.fields={f['key']:f for f in self.contract['fields']};self.types={t['key']:t for t in self.contract['types']};self.levels=tuple(self.contract['resolution'])
         self._root_controls=None
+        self._eligible_by_kind = {}
+        self._paths = {}
+        for spec in self.fields.values():
+            if self.target in spec['semantics']['targets']:
+                self._paths.setdefault(spec['path'], []).append(spec)
+        self._memo = None
+        self.reused = 0
         for values in [self.template_defaults,self.lecturer_defaults]:
             if set(values)-set(self.fields):raise NativeDataError('SETTINGS_DEFAULT_FIELD_UNKNOWN')
     def _ancestors(self,kind):
@@ -51,6 +58,17 @@ class SettingsResolver:
             result.add(current);pending.extend(self.types[current]['parents'])
         return result
     def _eligible(self,spec,node):return self.target in spec['semantics']['targets'] and node.kind in spec['allowedTypes'] and spec['semantics']['status'] not in ('retired','derived')
+    def _eligible_fields(self, node):
+        # Field applicability and ordering depend on the target and node kind.
+        # Values, inheritance and activation still depend on this occurrence.
+        if node.kind not in self._eligible_by_kind:
+            paths = {}
+            for field in self.fields.values():
+                if self._eligible(field, node):
+                    paths.setdefault(field['path'], []).append(field)
+            self._eligible_by_kind[node.kind] = paths
+        return self._eligible_by_kind[node.kind]
+
     def _local(self,owner,spec,level):
         field=owner.fields.get(spec['key'])
         if field is None:return None
@@ -71,7 +89,7 @@ class SettingsResolver:
         family='slide' if node.kind=='slide' else 'table' if node.kind=='table' and suffix=='view' else 'block' if 'block' in kinds else None
         if family is None:return ()
         if family=='block' and suffix in ('view','tone') and not self._text_block(node,ancestors):return ()
-        return tuple(f for f in self.fields.values() if f['path']==f'defaults.{family}.{suffix}' and self.target in f['semantics']['targets'])
+        return tuple(self._paths.get(f'defaults.{family}.{suffix}', ()))
     def _text_block(self,node,ancestors):
         """Whether the block takes Default block view and tone (openspec block-type-defaults): it
         lies in no table, and its content is not one picture, video, diagram, code block or display
@@ -80,7 +98,7 @@ class SettingsResolver:
         parts=[p for p in node.parts if p.kind.value!='markdown' or p.text.strip()]
         return not (len(parts)==1 and parts[0].block and parts[0].kind.value in MEDIA_PART_KINDS)
     def candidates(self,node,ancestors,path):
-        specs=[f for f in self.fields.values() if f['path']==path and self._eligible(f,node)];target_specs=[s for s in specs if s['target']==self.target];shared=[s for s in specs if s['target']=='shared'];ordered=target_specs+shared;result=[]
+        specs=self._eligible_fields(node).get(path, ());target_specs=[s for s in specs if s['target']==self.target];shared=[s for s in specs if s['target']=='shared'];ordered=target_specs+shared;result=[]
         def first(items,level,owner=None,values=None):
             for spec in items:
                 candidate=self._local(owner,spec,level) if owner is not None else self._provided(values,spec,level)
@@ -113,8 +131,46 @@ class SettingsResolver:
             if default['kind']=='by-node-kind':result.append(Candidate('lecturer',spec['key'],None,'value',immutable(default['values'].get(node.kind,default['otherwise']))));break
             if default['kind']=='value':result.append(Candidate('lecturer',spec['key'],None,'value',immutable(default['value'])));break
         return tuple(result)
+    @staticmethod
+    def _owner(node):
+        return (node.source_uuid, node.kind, node.fields) if node is not None else None
+
+    def enable_reuse(self, previous=None):
+        # Keep only results visited in this pass. Never extend the prior snapshot.
+        root = self.publication.root
+        self._context = (self.target, self._owner(root), frozenset(p.kind.value for p in root.parts),
+                         self._owner(self.profile),
+                         self.template_defaults, self.lecturer_defaults)
+        self._previous = previous[1] if previous and previous[0] == self._context else {}
+        self._memo = {}
+
+    def resolved_snapshot(self):
+        return self._context, self._memo
+
     def resolve(self,node,ancestors=(),*,content_kinds=None,only_paths=None):
-        paths=list(dict.fromkeys(f['path'] for f in self.fields.values() if self._eligible(f,node) and (only_paths is None or f['path'] in only_paths)))
+        if self._memo is None:
+            return self._resolve(node, ancestors, content_kinds, only_paths)
+        kinds = frozenset(content_kinds if content_kinds is not None else (p.kind.value for p in node.parts))
+        paths = None if only_paths is None else frozenset(only_paths)
+        key = (node.source_uuid, node.kind, kinds, self._text_block(node, ancestors), paths)
+        inputs = (node.fields, tuple(self._owner(a) for a in ancestors))
+        entry = self._memo.get(key)
+        if entry is None and len(self._memo) >= 2048:
+            return self._resolve(node, ancestors, kinds, paths)
+        entry = entry or self._previous.get(key)
+        if entry is not None and entry[0] == inputs:
+            if key not in self._memo:
+                self.reused += 1
+            self._memo[key] = entry
+            return entry[1]
+        result = self._resolve(node, ancestors, kinds, paths)
+        self._memo[key] = (inputs, result)
+        return result
+
+    def _resolve(self, node, ancestors, content_kinds, only_paths):
+        paths = self._eligible_fields(node)
+        if only_paths is not None:
+            paths = [path for path in paths if path in only_paths]
         candidates={path:self.candidates(node,ancestors,path) for path in paths};winning={};values={};provenance={}
         for path,items in candidates.items():
             selected=next((c for c in items if c.state not in ('missing','inherit')),None)

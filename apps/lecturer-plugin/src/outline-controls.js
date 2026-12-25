@@ -231,7 +231,8 @@ export class OutlineControls {
   updateContextActivity(state){
     const focused=this.doc.activeElement?.closest?.(HOST);
     const active=this.activity?this.activity.host===state.host:focused===state.host||!focused&&state.host.classList?.contains('selected');
-    state.root.dataset.llActive=String(Boolean(active));
+    const value=String(Boolean(active));
+    if(state.root.dataset.llActive!==value)state.root.dataset.llActive=value;
   }
   collapseInactive(){
     if(!this.automatic()||!this.activity||this.disposed)return;
@@ -274,7 +275,17 @@ export class OutlineControls {
         this.hideDuplicates(state,snapshot.labels);
       }else if(!snapshot||state||!this.modelCache.has(hostUuid(host))||this.modelCache.get(hostUuid(host)).model)this.pendingHosts.add(host);
     }
-    if(this.pendingHosts.size&&!this.domTimer)this.domTimer=setTimeout(()=>{this.domTimer=null;void this.refresh(false);},16);
+    if(this.pendingHosts.size&&!this.domTimer&&this.editDeadline==null)this.domTimer=setTimeout(()=>{this.domTimer=null;void this.refresh(false);},16);
+  }
+  // A new block can produce several DB events and DOM mutations. Keep the
+  // revision invalidation immediate, but share one read after the burst.
+  scheduleEdit(){
+    if(this.disposed||!this.doc||!this.settings().inlineControls)return;
+    const now=Date.now();
+    this.editDeadline??=now+1500;
+    clearTimeout(this.domTimer);this.domTimer=null;
+    clearTimeout(this.timer);this.timer=null;
+    this.schedule(Math.max(0,Math.min(500,this.editDeadline-now)),false);
   }
   schedule(delay=220,data=true){
     if(this.disposed||!this.doc)return;
@@ -282,7 +293,7 @@ export class OutlineControls {
     const due=Date.now()+delay;
     if(this.timer&&this.timerDue<=due)return;
     clearTimeout(this.timer);this.timerDue=due;
-    this.timer=setTimeout(()=>{this.timer=null;void this.refresh();},delay);
+    this.timer=setTimeout(()=>{this.timer=null;this.editDeadline=null;void this.refresh();},delay);
   }
   invalidate(){this.dataChanged();this.guides?.clear();this.pendingHosts.clear();this.pendingAuto.clear();this.activity=null;clearTimeout(this.activityTimer);this.menu?.close(false);this.picker?.close(false);this.generation++;this.lastError=null;for(const s of this.states.values())this.remove(s);this.states.clear();this.schedule(220,false);}
   remove(state){
@@ -362,7 +373,7 @@ export class OutlineControls {
     if(!this.settings().inlineControls){this.guides?.clear();for(const s of this.states.values())this.remove(s);this.states.clear();return;}
     if(this.installer.busy){this.schedule(220,false);return;}
     const hosts=all?[...this.doc.querySelectorAll(HOST)]:[...this.pendingHosts];
-    for(const host of hosts)this.pendingHosts.delete(host);
+    this.pendingHosts.clear();
     const candidates=hosts.filter(h=>this.validHost(h));
     for(const [host,state]of this.states)if(!host.isConnected||isReferenceSurface(host)){this.remove(state);this.states.delete(host);}
     if(!candidates.length){this.refreshGuides();return;}
@@ -375,7 +386,10 @@ export class OutlineControls {
       // Publish job promises before awaiting the batch, so another DOM wave
       // can join existing reads while independently loading its new children.
       if(missing.length){
-        const raw=this.gateway.blocks(missing).then(nodes=>new Map(nodes.map(n=>[entityUuid(n),n])));
+        const raw=this.gateway.blocks(missing).then(nodes=>{
+          snapshot.reads.rememberBlocks(nodes);
+          return new Map(nodes.map(n=>[entityUuid(n),n]));
+        });
         for(const uuid of missing){
           const job=raw.then(nodes=>snapshot.work.run(async()=>{
             if(!this.current(snapshot))return null;

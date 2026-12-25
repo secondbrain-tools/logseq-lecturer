@@ -68,7 +68,7 @@ def native_property_title(snapshot,ident):
     local=ident.rsplit('/',1)[-1]
     return local_name(local) or ident
 
-def validate_model(snapshot,targets=('presentation','document'),*,settings_for=None,strict=True,metadata_only=False):
+def validate_model(snapshot,targets=('presentation','document'),*,settings_for=None,strict=True,metadata_only=False,structure=None):
     identity=snapshot.identity;diagnostics=[];resolutions=[];plans={};publication=None
     def diagnostic(error,target=None,field=None):
         code=getattr(error,'code',str(error));field=field or getattr(error,'field',None)
@@ -79,7 +79,9 @@ def validate_model(snapshot,targets=('presentation','document'),*,settings_for=N
     fields={}
     try:
         fields={f['key']:f for f in load_contracts()['authoring-contract.json']['fields']}
-        normalized=NativeAdapter(snapshot).normalize();structure=build_publication(snapshot,normalized);publication=structure.publication
+        if structure is None:
+            structure = build_publication(snapshot, NativeAdapter(snapshot).normalize())
+        publication = structure.publication
     except (NativeDataError,ContractError) as error:diagnostic(error);structure=None
     if structure:
         for target in dict.fromkeys(Target(t).value for t in targets):
@@ -92,23 +94,26 @@ def validate_model(snapshot,targets=('presentation','document'),*,settings_for=N
             plans[target]=plan
             for item in plan.diagnostics:diagnostics.append(native_diagnostic(snapshot,item,target,fields))
             def inspect(node):
-                values={}
-                for key,spec in fields.items():
-                    fallback=spec['semantics']['defaults']['effective']
-                    if fallback['kind']=='value':values[key]=fallback['value']
-                    elif fallback['kind']=='by-node-kind':values[key]=fallback['values'].get(node.source.kind,fallback['otherwise'])
-                for key,value in node.source.fields.items():
-                    if isinstance(value,FieldValue) and value.state==Presence.VALUE:values[key]=value.value
-                for key,spec in fields.items():
-                    if spec['path'] in node.settings and target in spec['semantics']['targets']:values[key]=node.settings[spec['path']]
-                kinds={part.kind.value for part in node.source.parts}
-                for key,value in node.source.fields.items():
-                    if not isinstance(value,InvalidField) or node.settings.get('__validated__'):continue
-                    spec=fields[key];semantics=spec['semantics']
-                    if target not in semantics['targets'] or node.source.kind not in spec['allowedTypes'] or semantics['contentKinds'] and not set(semantics['contentKinds'])&kinds or not condition_matches(semantics['activation'],values):continue
-                    higher=[f for f in fields.values() if f['path']==spec['path'] and f['target']==target and spec['target']=='shared']
-                    if any(isinstance(node.source.fields.get(f['key']),FieldValue) and node.source.fields[f['key']].state==Presence.VALUE for f in higher):continue
-                    diagnostic(NativeDataError(value.code,node.source.source_uuid),target,key)
+                invalid = [] if node.settings.get('__validated__') else [
+                    (key, value) for key, value in node.source.fields.items() if isinstance(value, InvalidField)
+                ]
+                if invalid:
+                    values={}
+                    for key,spec in fields.items():
+                        fallback=spec['semantics']['defaults']['effective']
+                        if fallback['kind']=='value':values[key]=fallback['value']
+                        elif fallback['kind']=='by-node-kind':values[key]=fallback['values'].get(node.source.kind,fallback['otherwise'])
+                    for key,value in node.source.fields.items():
+                        if isinstance(value,FieldValue) and value.state==Presence.VALUE:values[key]=value.value
+                    for key,spec in fields.items():
+                        if spec['path'] in node.settings and target in spec['semantics']['targets']:values[key]=node.settings[spec['path']]
+                    kinds={part.kind.value for part in node.source.parts}
+                    for key, value in invalid:
+                        spec=fields[key];semantics=spec['semantics']
+                        if target not in semantics['targets'] or node.source.kind not in spec['allowedTypes'] or semantics['contentKinds'] and not set(semantics['contentKinds'])&kinds or not condition_matches(semantics['activation'],values):continue
+                        higher=[f for f in fields.values() if f['path']==spec['path'] and f['target']==target and spec['target']=='shared']
+                        if any(isinstance(node.source.fields.get(f['key']),FieldValue) and node.source.fields[f['key']].state==Presence.VALUE for f in higher):continue
+                        diagnostic(NativeDataError(value.code,node.source.source_uuid),target,key)
                 for path,provenance in node.settings.get('__provenance__',{}).items():resolutions.append(immutable(dict(nodeUuid=node.source.source_uuid,target=target,path=path,**provenance)))
                 for child in (*node.children,*node.notes):inspect(child)
             for root in plan.roots:inspect(root)

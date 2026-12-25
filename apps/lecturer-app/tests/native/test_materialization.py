@@ -142,6 +142,20 @@ def test_two_pass_capture_detects_concurrent_edits_and_reusing_output_is_rejecte
     assert (tmp_path/'generation/image.png').read_bytes() == b'new image'
 
 
+def test_generated_digest_follows_immutable_bytes_through_staging(tmp_path):
+    captured = TemplateMaterializer(cache_dir=tmp_path/'cache').capture(composition(tmp_path))
+    media = b'converted video'
+    expected = captured.with_generated({'assets/clip.webm': media, 'index.html': b'bound html'})
+    file = resource_storage.GeneratedFile(media)
+    with patch.object(resource_storage, 'digest', wraps=resource_storage.digest) as digest:
+        actual = captured.with_generated({'assets/clip.webm': file, 'index.html': b'bound html'})
+    assert actual == expected
+    assert all(call.args[0] is not media for call in digest.call_args_list)
+    assert any(call.args[0] == b'bound html' for call in digest.call_args_list)
+    with pytest.raises(NativeDataError, match='GENERATED_RESOURCE_BYTES_REQUIRED'):
+        resource_storage.GeneratedFile(bytearray(media))
+
+
 def test_generated_bytes_extend_accepted_snapshot_without_recapturing_mutable_sources(tmp_path):
     c=composition(tmp_path);m=TemplateMaterializer(cache_dir=tmp_path/'cache');snapshot=m.capture(c)
     (c.template.source/'image.png').write_bytes(b'changed after acceptance')
@@ -196,3 +210,26 @@ def test_direct_stage_reuses_generated_resources_with_copy_fallback(tmp_path, mo
     # Standalone output still follows the selected asset mode.
     materializer.materialize(selected, tmp_path / 'ordinary', mode=mode, snapshot=snapshot)
     assert not (tmp_path / 'ordinary/theme.css').is_symlink()
+
+
+def test_auto_resources_reuse_regular_files_and_detect_replacements(tmp_path):
+    from app.performance import ContentCache
+    cache = ContentCache()
+    template = composition(tmp_path)
+    initial = TemplateMaterializer(resource_cache=cache).capture(template)
+    warm = TemplateMaterializer(resource_cache=cache)
+    with patch.object(warm, '_read_regular', wraps=warm._read_regular) as read:
+        assert warm.capture(template).fingerprint == initial.fingerprint
+        assert read.call_count == 1  # The manifest is always read.
+    css = tmp_path/'checkout'/'theme.css'
+    before = css.stat()
+    css.write_bytes(b'modified css')
+    os.utime(css, ns=(before.st_atime_ns, before.st_mtime_ns))
+    updated = warm.capture(template)
+    assert updated.fingerprint != initial.fingerprint
+    assert updated.fingerprint == TemplateMaterializer().capture(template).fingerprint
+
+    with patch.object(warm, '_read_regular', wraps=warm._read_regular) as read:
+        warm.verify_hashes = True
+        warm.capture(template)
+        assert any(call.args[0] == css for call in read.call_args_list)

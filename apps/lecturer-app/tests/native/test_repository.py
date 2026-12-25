@@ -9,9 +9,21 @@ class FixtureHost(Host):
     def __init__(self):
         super().__init__();manifest=json.loads((ROOT/'tests/fixtures/logseq2/manifest.json').read_text());self.fixture=json.loads((ROOT/manifest['capture']/'native.json').read_text());self.rows={v['raw']['id']:v['raw'] for v in self.fixture['captures'].values()};self.by_uuid={v['uuid']:v for v in self.rows.values()}
     def __call__(self,endpoint,method,args):
+        if method == 'logseq.DB.datascriptQuery' and ':logseq.kv/local-graph-uuid' in args[0] and '#uuid' in args[0]:
+            self.calls.append(method)
+            keys = set(re.findall(r'#uuid "([^"]+)"', args[0]))
+            parents = {int(value) for value in re.findall(r':block/parent (\d+)', args[0])}
+            return [[{':kv/value': self.graph}]] + [
+                [copy.deepcopy(row)] for row in self.rows.values()
+                if row['uuid'] in keys or row.get('parent', {}).get('id') in parents]
         if method=='logseq.DB.datascriptQuery' and ':logseq.kv/local-graph-uuid' not in args[0]:
             self.calls.append(method);query=args[0]
-            if ':block/page' in query:
+            if '(or ' in query and (':block/page ' in query or ':block/parent ' in query):
+                field = 'page' if ':block/page ' in query else 'parent'
+                groups = {int(v) for v in re.findall(r':block/' + field + r' (\d+)', query)}
+                uuids = set(re.findall(r'#uuid "([^"]+)"', query))
+                rows = [r for r in self.rows.values() if r.get(field, {}).get('id') in groups or r['uuid'] in uuids]
+            elif ':block/page' in query:
                 page=int(re.search(r':block/page (\d+)',query)[1]);rows=[r for r in self.rows.values() if r.get('page',{}).get('id')==page]
             elif 'contains?' in query:
                 ids={int(v) for v in re.search(r'#\{([^}]*)\}',query)[1].split()};rows=[r for key,r in self.rows.items() if (r.get('parent',{}).get('id') if ':block/parent' in query else key) in ids]

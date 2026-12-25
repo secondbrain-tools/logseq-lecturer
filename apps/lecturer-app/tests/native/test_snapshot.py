@@ -16,6 +16,37 @@ class SnapshotTests(unittest.TestCase):
         # were not captured; real host closure is checked separately.
         for row in [self.root,self.child]:row['refs']=[r for r in row.get('refs',[]) if r['id'] in self.host.rows]
         self.identity=PublicationIdentity(self.gateway.session.graph_uuid,self.root['uuid'])
+    def test_header_batches_fresh_ancestor_rows_and_follows_moves(self):
+        from app.logseq.repository import DELETED_AT
+        from unittest.mock import patch
+        parent = self.host.by_uuid[self.host.fixture['roles']['carrier']]
+        parent.pop('parent', None)
+        self.root['parent'] = {'id': parent['id']}
+        read = SnapshotAcquirer(self.repo).acquire_header
+        first = read(self.identity)
+        timings = {}
+        with patch.object(self.repo, '_rows', wraps=self.repo._rows) as queries:
+            second = read(self.identity, timings=timings)
+        self.assertEqual(first.fingerprint, second.fingerprint)
+        self.assertEqual(queries.call_count, 1)
+        self.assertIn(parent['uuid'], queries.call_args.args[0])
+        self.assertEqual(set(timings), {'graph checks', 'schema', 'publication and parents', 'decode and fingerprint'})
+        parent[DELETED_AT] = 123
+        with self.assertRaisesRegex(NativeDataError, 'PUBLICATION_TAG_REQUIRED'):
+            read(self.identity)
+        moved = dict(parent, id=990002, uuid='00000000-0000-4000-8000-000000990002')
+        self.host.rows[moved['id']] = moved
+        self.root['parent'] = {'id': moved['id']}
+        with self.assertRaisesRegex(NativeDataError, 'PUBLICATION_TAG_REQUIRED'):
+            read(self.identity)
+        del moved[DELETED_AT]
+        read(self.identity)
+        with patch.object(self.repo, '_rows', wraps=self.repo._rows) as queries:
+            read(self.identity)
+        self.assertEqual(queries.call_count, 1)
+        self.assertIn(moved['uuid'], queries.call_args.args[0])
+        self.assertNotIn(parent['uuid'], queries.call_args.args[0])
+
     def test_consistent_raw_snapshot_is_immutable_and_preserves_order(self):
         snapshot=SnapshotAcquirer(self.repo).acquire(self.identity)
         self.assertEqual(snapshot.children[self.root['uuid']],(self.child['uuid'],));self.assertEqual(snapshot.attempts,1)

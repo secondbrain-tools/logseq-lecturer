@@ -497,3 +497,24 @@ def test_independent_writers_allocate_distinct_readable_names(output, tmp_path):
         assignments = {job.result(timeout=20) for job in jobs}
     assert {build for build, _ in assignments} == {'intro-to-graphs', 'intro-to-graphs_2'}
     assert {artifact for _, artifact in assignments} == {'intro-to-graphs', 'intro-to-graphs_2'}
+
+
+def test_pdf_title_reserves_only_children_of_its_output_directory(output):
+    publisher, _, _, _ = output
+    result = export(publisher, title='Intro', assets={
+        'document/INTRO.pdf/subfolder/image.png': b'image',
+        'presentation/Intro (2).pdf': b'other target',
+        'document/attachments/Intro (2).pdf': b'nested file',
+    })
+    pdf = Path(result.build.entrypoints['document'])
+    assert pdf.name == 'Intro (2).pdf'
+    assert (pdf.parent / 'INTRO.pdf/subfolder/image.png').read_bytes() == b'image'
+
+
+def test_rollback_includes_only_affected_files_and_displaced_descendants():
+    previous = set(map(Path, ('deck/main', 'deck/images/a', 'deck/images/icons/b',
+                              'deck/images-old/b', 'notes/deck/images/a', 'old.pdf')))
+    touched = set(map(Path, ('deck/main', 'deck/images', 'old.pdf', 'new.pdf')))
+    assert builds._rollback_files(previous, touched) == set(map(Path, (
+        'deck/main', 'deck/images/a', 'deck/images/icons/b', 'old.pdf')))
+    assert not builds._rollback_files(previous, set())

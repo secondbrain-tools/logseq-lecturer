@@ -19,21 +19,33 @@ const samples = [];
 const baseline = process.env.LECTURER_BASELINE_INSTALLED;
 if (baseline && path.resolve(baseline)===path.resolve(site)) throw Error('Use distinct wheel directories');
 const profileReads = process.argv.includes('--profile-reads');
+const notices = process.argv.includes('--notices');
+const grouped = process.argv.includes('--notice-batch');
+const indent = process.argv.includes('--notice-indent');
+const outline = indent || grouped || process.argv.includes('--notice-outline');
+if (outline && !notices) throw Error('--notice-outline requires --notices');
+const defaultPoll = process.argv.includes('--default-poll');
+if (defaultPoll && !notices) throw Error('--default-poll requires --notices');
 const profileEvents = process.argv.includes('--profile-events');
 const compareHttp = process.argv.includes('--compare-http');
 const renderSlides = process.argv.includes('--profile-render') ? (process.argv.includes('--large') ? 30 : 2) : 0;
-if ([profileReads,profileEvents,renderSlides,compareHttp].filter(Boolean).length>1)
+if ([notices,profileReads,profileEvents,renderSlides,compareHttp].filter(Boolean).length>1)
   throw Error('Run the read, event, renderer and transport profiles separately');
 const htmlOnly = profileReads || profileEvents || renderSlides > 0 || compareHttp || process.argv.includes('--html-only');
 const smoke = process.argv.includes('--smoke');
 const httpOrder = ['installed','fresh','reuse','reuse','fresh','installed'];
 const profileSlides = process.argv.includes('--profile-slides');
+if (notices && (baseline || htmlOnly)) throw Error('Notice timings use one installed wheel and both outputs');
 if (htmlOnly && baseline) throw Error('HTML-only timings use one installed wheel');
 if (profileSlides && baseline && smoke) throw Error('Slide comparisons require full batches');
 if (process.argv.includes('--large') && !renderSlides) throw Error('--large requires --profile-render');
 
 function workload() {
   const suffix = smoke ? '-smoke' : '';
+  if (indent) return {name:'preview-notice-indent', count:0};
+  if (grouped) return {name:'preview-notice-batch', count:0};
+  if (outline) return {name:'preview-notice-outline', count:0};
+  if (notices) return {name:'preview-notices'+(defaultPoll ? '-default' : '')+suffix, count:smoke ? 1 : 10};
   if (profileReads) return {name:'preview-reads'+suffix, count:smoke ? 1 : 20};
   if (profileEvents) return {name:'preview-events'+suffix, count:smoke ? 1 : 20};
   if (compareHttp) return {name:'preview-http'+suffix, count:httpOrder.length*(smoke ? 1 : 10)};
@@ -50,6 +62,20 @@ const {name,count} = workload();
 
 await withHost(async context => {
   const { page, config } = context;
+  // Keep the installed test listener separate from a running desktop session.
+  const noticePort = 22316;
+  let batchGate;
+  if (notices) await context.app.context().route('http://127.0.0.1:12316/**', async route => {
+    const url = route.request().url();
+    if (batchGate && url.includes('/v2/offer')) {
+      // Hold the first offer so that Logseq's next four events arrive
+      // together, then exercise the normal fallback to grouped hints.
+      await batchGate;
+      return route.fulfill({status:204});
+    }
+    return route.continue({url:url.replace(':12316/', ':' + noticePort + '/')});
+  });
+  else await context.app.context().route('http://127.0.0.1:12316/**', route => route.fulfill({status:204}));
   const initial = await initializeGraph(context);
   const schema = await resolveSchema(definition);
   if (htmlOnly) await ensureRibbonSchema(initial.frame, schema);
@@ -74,6 +100,11 @@ await withHost(async context => {
   }
   const slide = await insert(lecture,'Edit example','slide');
   const block = entityUuid(await insert(slide,'Preview sample initial'));
+  const sibling = indent ? await insert(lecture, 'Indent this paragraph') : null;
+  const moved = [];
+  if (grouped) {
+    for (let n=1;n<=4;n++) moved.push(entityUuid(await insert(slide,'Paragraph '+n)));
+  }
   if (renderSlides > 2) {
     for (let i=2;i<=renderSlides;i++) {
       const following=await insert(lecture,'Example '+i,'slide');
@@ -107,11 +138,11 @@ await withHost(async context => {
   const metadata = {logseq:host.version,chromium:browser.version(),plugin:build.fingerprint};
   const save = () => writeJson(path.join(outputRoot,name+'-samples.json'),{metadata,samples});
   try {
-    const intervals = htmlOnly || (profileSlides && !baseline) || smoke ? [200] : baseline ? [200,200,200,200] : [200,500,500,200];
+    const intervals = notices ? [defaultPoll ? 200 : 60000] : htmlOnly || (profileSlides && !baseline) || smoke ? [200] : baseline ? [200,200,200,200] : [200,500,500,200];
     for (const [batch,poll] of intervals.entries()) {
       const useBaseline = baseline && count>1 && (batch===0 || batch===3);
-      const debounce = poll/2;
-      const child = spawn(python,['-I',path.join(here,'installed-export.py'),'--watch'],{stdio:['pipe','pipe','inherit']});
+      const debounce = notices ? 100 : poll/2;
+      const child = spawn(python,['-I',path.join(here,'installed-export.py'),'--watch'],{stdio:['pipe','pipe','inherit'],env:{...process.env,HOME:config.homeDir}});
       const exit = once(child,'exit');
       const lines = createInterface({input:child.stdout})[Symbol.asyncIterator]();
       const read = async () => {
@@ -123,7 +154,7 @@ await withHost(async context => {
       try {
         child.stdin.write(JSON.stringify({installed_site:useBaseline ? baseline : site,api:config.api,graph:nativeGraphUuid,
           publication:entityUuid(lecture),catalog:path.resolve(here,'../../../../template-modules'),
-          htmlOnly,profileSlides,renderSlides,profileEvents,profileReads,watcher:{poll,debounce}})+'\n');
+          htmlOnly,profileSlides,renderSlides,notices,noticePort,profileEvents,profileReads,watcher:{poll,debounce}})+'\n');
         const ready = await read();
         Object.assign(metadata,ready.versions);
         await view.goto(ready.url);
@@ -178,6 +209,7 @@ await withHost(async context => {
             sample.pollDuration = detected-sample.pollStart;
             delete sample.pollStart;
           }
+          if (notices && !defaultPoll && !sample.viaNotice) throw Error('A fallback poll detected the edit');
           if (compareHttp) sample.variant = variant;
           if (baseline && count>1) sample.variant = useBaseline ? 'baseline' : 'candidate';
           const commit = sample.detect + sample.scheduling + sample.startToSlides;
@@ -188,6 +220,54 @@ await withHost(async context => {
           }
           console.log(JSON.stringify(sample));
           if(i){samples.push(sample);await save();}
+        }
+        if (indent) {
+          child.stdin.write('arm\n');
+          await read();
+          await edit('moveBlock', entityUuid(sibling), entityUuid(slide), {children:true});
+          const timing = await read();
+          console.log(JSON.stringify({operation:'indent', ...timing}));
+          if (timing.replanned !== 2) throw Error('Expected both outputs to reproject the moved block');
+          await view.waitForFunction(()=>[...document.querySelector('iframe').contentDocument
+            .querySelectorAll('section')].some(s=>s.textContent.includes('Preview sample') &&
+              s.textContent.includes('Indent this paragraph')),null,{timeout:15000});
+        } else if (grouped) {
+          child.stdin.write('arm\n');
+          await read();
+          let release;
+          batchGate = new Promise(resolve=>{ release = resolve; });
+          try {
+            const added = await insert(lecture,'New grouped slide','slide');
+            for (const id of moved) await edit('moveBlock',id,entityUuid(added),{children:true});
+          } finally {
+            release();
+          }
+          const timing = await read();
+          console.log(JSON.stringify({operation:'grouped',...timing}));
+          if (!timing.changePath.includes('5 confirmed blocks') || timing.replanned !== 2)
+            throw Error('Expected both outputs to include one insertion and four moves');
+          await view.waitForFunction(()=>[...document.querySelector('iframe').contentDocument
+            .querySelectorAll('section')].some(s=>s.textContent.includes('New grouped slide') &&
+              [1,2,3,4].every(n=>s.textContent.includes('Paragraph '+n))),null,{timeout:15000});
+        } else if (outline) {
+          const layout = schema.properties.find(p=>p.key==='slide_layout');
+          const choice = entityId(await edit('getBlock',layout.choices[1].uuid));
+          for (const [operation,write,expected] of [
+            ['insert',()=>insert(slide,'Inserted paragraph'),'Inserted paragraph'],
+            ['layout',()=>edit('upsertBlockProperty',entityUuid(slide),layout.apiKey,choice,
+              {reset:true,entityId:true}),'Inserted paragraph'],
+            ['slide',()=>insert(lecture,'Added slide','slide'),'Added slide']
+          ]) {
+            child.stdin.write(operation === 'layout' ? 'arm layout\n' : 'arm\n');
+            await read();
+            await write();
+            const timing = await read();
+            console.log(JSON.stringify({operation,...timing}));
+            if ((!defaultPoll && !timing.changePath.includes('plugin row')) || timing.replanned !== 2)
+              throw Error('Expected two projections of a paired native row for ' + operation);
+            await view.waitForFunction(text=>document.querySelector('iframe').contentDocument
+              .querySelector('.slides')?.textContent.includes(text),expected,{timeout:15000});
+          }
         }
       } finally {
         await view.close();

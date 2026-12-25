@@ -54,7 +54,9 @@ def native_selection(node):
  return _selection(PageHeaderSelection(**values))
 
 class TemplateCompositionResolver:
- def __init__(self,catalog:TemplateCatalog,defaults=None):self.catalog=catalog;self.defaults=defaults or TemplateDefaults()
+ def __init__(self,catalog:TemplateCatalog,defaults=None,*,reuse_selections=False):
+  self.catalog=catalog;self.defaults=defaults or TemplateDefaults()
+  self._selections = {} if reuse_selections else None
  def _require(self,id,type):
   try:return self.catalog.require_exact(id,type)
   except KeyError:raise UnknownArtifactError(type.value,id,self.catalog.list_ids(type)) from None
@@ -108,7 +110,20 @@ class TemplateCompositionResolver:
   if pointer is not None and pointer.state==Presence.VALUE:
    if profile is None or profile.kind!='design-profile' or pointer.value['uuid']!=profile.source_uuid:raise NativeDataError('DESIGN_PROFILE_INVALID',publication.root.source_uuid)
   elif profile is not None:raise NativeDataError('DESIGN_PROFILE_REFERENCE_REQUIRED',publication.root.source_uuid)
-  return self.resolve(native_selection(publication.root),profile=native_selection(profile) if profile else None,request=request,fallback_preset=fallback_preset,requested_output=requested_output)
+  local = native_selection(publication.root)
+  design = native_selection(profile) if profile else None
+  # The monitor owns this resolver's lifetime. Keep one validated selection
+  # per target, independent of slide membership and authored text.
+  if self._selections is not None:
+   request = _selection(request)
+   key = (local, design, request, fallback_preset)
+   prior = self._selections.get(requested_output)
+   if prior is not None and prior[0] == key:
+    return prior[1]
+  result = self.resolve(local,profile=design,request=request,fallback_preset=fallback_preset,requested_output=requested_output)
+  if self._selections is not None:
+   self._selections[requested_output] = (key, result)
+  return result
  def resolve(self,selection=None,*,profile=None,request=None,fallback_preset=None,requested_output=None):
   local,profile,request=map(_selection,(selection,profile,request));provenance={};diagnostics=[]
   if requested_output not in (None,'presentation','document'):raise TemplateValidationError('COMPOSITION_TARGET_INVALID')

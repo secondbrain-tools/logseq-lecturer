@@ -8,20 +8,20 @@
       "sha256": "87c42479decf02c7821cb3f228411a30f48436807b36a01f2404f3cf95bb4c30"
     },
     {
+      "path": "architectural-decisions.md",
+      "sha256": "bc61b0333e37383cc5323624149ce999e0cc6060046f5b12f18f3ad41238df20"
+    },
+    {
       "path": "architectural-decisions/ADR-suite-008.md",
       "sha256": "e8f2a4066697b9b0c9967861f12e1124bb947cf66339611a44c7982b7557b042"
     },
     {
-      "path": "architectural-decisions.md",
-      "sha256": "62c8aa2879ee7c24e91750ad3d1788035b96951a1484234220c7e09b5705ed2d"
-    },
-    {
       "path": "design.md",
-      "sha256": "2617161a369291dc5d6744bf403cdfd6f93990a47a1fbedb4bc2ad77111fb7bc"
+      "sha256": "085b9dba652c3abe54bb67be2123e6342e2936455ff87ef742995e7219decf6a"
     },
     {
       "path": "domain-model-changes.md",
-      "sha256": "2d68d00a81a62a96a283c783fa7ac1c40afcd40c1a37cdaf325448e8e51f9a9e"
+      "sha256": "01db16347081a2891b293f690112b0596ef8ddb297dccdcb36ca3e365368bd94"
     },
     {
       "path": "evidence/baseline-combined-python.err",
@@ -62,6 +62,14 @@
     {
       "path": "evidence/baseline-small-python.json",
       "sha256": "df620dbae561afcf5c17794d7e0d8ab6b833d38e34a52b935f84ad4175d944c0"
+    },
+    {
+      "path": "evidence/desktop-notices/verification.md",
+      "sha256": "4d5773f5e70a3d9a58fb2aae4bf03f4386a2a1dcc8c716743af72d9bc567c4fd"
+    },
+    {
+      "path": "evidence/generation/verification.md",
+      "sha256": "fe2b738cff75e8af99bb77ee1d0dca3493f9efff1a2f4811f9fac21d239fbb03"
     },
     {
       "path": "evidence/installed-auto-preview-2026-12-19.json",
@@ -113,28 +121,28 @@
     },
     {
       "path": "impact.md",
-      "sha256": "464bff5d080fbe7a8e4ecbb45bb647e302e106a43534f1458d9cc0e52cbf95fe"
+      "sha256": "883886ace6bd94087df06ef9eea194745f38e1d43c91b7de861c18d52468bff1"
     },
     {
       "path": "proposal.md",
-      "sha256": "649a8cb19cadde96ed05dfd5993806f972b5c057a4e1ab03038590e4b5b30d1b"
+      "sha256": "044e5492ab14939765ee472211f159bbba750e6e88b59c18c925b251e701ce0c"
     },
     {
       "path": "specs/suite-foundation/spec.md",
-      "sha256": "eb36eb5a9a01c3db6d31aabad590cb3cea669aaa48dfce2794ffb668c527b1c3"
+      "sha256": "aa0b5a751063e8968692a117bdf7c5f112cfd02115f41c7bbaf42fe13aade221"
     },
     {
       "path": "tasks.md",
-      "sha256": "f141f3afba3478b6fa104ec34bdf23782f72a428b1541fd4ea6d7c6d1dfeb998"
+      "sha256": "14e66fe34589372ea096687017d898c42e8a6bcde256d05ab659a96707ce8c75"
     },
     {
       "path": "verification.md",
-      "sha256": "6b876648f24126ecf4208a295d95b78fb23f76b73de480b46e6f1ef17c024dae"
+      "sha256": "abc53f9a76cceaa7721d7d7ed0127bd48a282e4939292bc68e6e6b4169670ddf"
     }
   ],
   "requirements": {
     "status": "pending",
-    "reason": "The user retired the provisional targets on 2026-12-20. Local publication of the three behavioral requirements awaits authorization.",
+    "reason": "The six behavioral requirements in the suite foundation delta await separately authorized integration and review.",
     "files": [
       {
         "source": "specs/suite-foundation/spec.md",

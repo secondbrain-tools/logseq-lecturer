@@ -1,5 +1,5 @@
 """Readable directory ownership and the artifact identity-to-location registry."""
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import fcntl
 import json
 import os
@@ -35,14 +35,47 @@ def directory(path, *, create=False):
 
 
 @contextmanager
-def lock_file(path):
+def lock_file(path, *, blocking=True):
     directory(path.parent, create=True)
     fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
     with os.fdopen(fd, 'rb') as stream:
         if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
             raise NativeDataError('OUTPUT_LOCATION_CONFLICT', str(path))
-        fcntl.flock(stream, fcntl.LOCK_EX)
+        flags = fcntl.LOCK_EX if blocking else fcntl.LOCK_EX | fcntl.LOCK_NB
+        fcntl.flock(stream, flags)
         yield
+
+
+class AutomaticClaims:
+    """Hold one advisory lock per Publication for the lifetime of a desktop watcher."""
+
+    def __init__(self):
+        self._held = {}
+
+    def select(self, root, identities):
+        wanted = {root / '.auto-generate' / f'{graph_key(i.graph_uuid)}-{i.publication_uuid}.lock'
+                  for i in identities}
+        # Never release retained identities between edits. Roll back partial
+        # acquisition if just one Lecture in the new selection is busy.
+        added = {}
+        with ExitStack() as rollback:
+            for path in sorted(wanted - self._held.keys()):
+                lease = ExitStack()
+                rollback.callback(lease.close)
+                try:
+                    lease.enter_context(lock_file(path, blocking=False))
+                except BlockingIOError as error:
+                    raise NativeDataError('AUTO_GENERATE_IN_USE') from error
+                added[path] = lease
+            rollback.pop_all()
+        self._held.update(added)
+        for path in self._held.keys() - wanted:
+            self._held.pop(path).close()
+
+    def close(self):
+        for lease in self._held.values():
+            lease.close()
+        self._held.clear()
 
 
 def slug(label, fallback):

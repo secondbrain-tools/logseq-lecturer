@@ -41,6 +41,69 @@ def commit(p):
     with p.stage(begin(p)) as stage:return stage.commit(fill(stage))
 
 
+def test_candidate_checks_contracts_without_rebuilding_the_manifest(tmp_path, monkeypatch):
+    p = publisher(tmp_path)
+    with p.stage(begin(p)) as stage:
+        manifest = fill(stage)
+        monkeypatch.setattr(stage, 'manifest', lambda **kwargs: pytest.fail('duplicated manifest'))
+        stage.validate_candidate(manifest)
+        manifest['contractHashes']['authoring'] = '0' * 64
+        with pytest.raises(NativeDataError, match='GENERATION_MANIFEST_JOB_MISMATCH'):
+            stage.validate_candidate(manifest)
+
+
+def test_entrypoint_format_reads_are_bounded_after_file_verification(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+    from unittest.mock import patch
+
+    p = publisher(tmp_path)
+    with p.stage(begin(p)) as stage:
+        manifest = fill(stage, html=b' ' * 8192 + b'X' * 65536,
+                        pdf=b'%PDF-' + b'x' * 65536 + b'%%EOF' + b' ' * 1019)
+        stage.validate_candidate(manifest)
+        reads = []
+        original = Path.open
+
+        @contextmanager
+        def observe(path, *args, **kwargs):
+            with original(path, *args, **kwargs) as stream:
+                read = stream.read
+
+                def tracked(size=-1):
+                    reads.append((path.name, size))
+                    return read(size)
+
+                with patch.object(stream, 'read', tracked):
+                    yield stream
+
+        monkeypatch.setattr(Path, 'open', observe)
+        p.validate_files(stage.directory, manifest, warm=True)
+        assert reads == [('index.html', 8192), ('index.html', 8192), ('index.pdf', 5), ('index.pdf', 1024)]
+
+
+@pytest.mark.parametrize(('entry', 'content', 'code'), [
+    ('html', b' \n\t' * 4000, 'ARTIFACT_HTML_INVALID'),
+    ('pdf', b'bad header %%EOF', 'ARTIFACT_PDF_INVALID'),
+    ('pdf', b'%PDF-%%EOF' + b' ' * 1020, 'ARTIFACT_PDF_INVALID'),
+])
+def test_valid_digest_cannot_mask_an_invalid_entrypoint(tmp_path, entry, content, code):
+    p = publisher(tmp_path)
+    with p.stage(begin(p)) as stage:
+        manifest = fill(stage, **{entry: content})
+        with pytest.raises(NativeDataError, match=code):
+            stage.validate_candidate(manifest)
+
+
+def test_relative_path_cache_preserves_invalid_path_errors():
+    from app.artifacts.filesystem import relative
+
+    name = 'presentation/assets/logo.svg'
+    assert relative(name) is relative(name)
+    for invalid in ([], '', 'a//b', 'a/../b', '/absolute', 'a\\b', 'a' * 513 + '/..'):
+        with pytest.raises(NativeDataError, match='ARTIFACT_PATH_INVALID'):
+            relative(invalid)
+
+
 def test_complete_generation_schema_and_closure_are_pinned_atomically(tmp_path):
     cache=ImmutableResourceCache(tmp_path/'cache');events=[]
     p=publisher(tmp_path,cache_roots=[cache.root],on_commit=events.append)
@@ -192,3 +255,42 @@ def test_history_rechecks_watcher_cancellation_before_pointer(tmp_path):
         with p.stage(begin(p, cancel_event=cancel)) as stage:
             stage.commit(fill(stage))
     assert p.current(IDENTITY) is None
+
+
+def test_warm_cache_check_uses_only_unchanged_readonly_objects(tmp_path, monkeypatch):
+    import os
+    from app.artifacts import filesystem
+
+    cache = ImmutableResourceCache(tmp_path / 'cache')
+    p = publisher(tmp_path, cache_roots=[cache.root])
+    obj = cache.put(b'original')
+    p.verify_cache_object(obj, obj.name, 8)
+    opened = []
+    original = filesystem.open_regular
+
+    def track(path):
+        opened.append(path)
+        return original(path)
+
+    monkeypatch.setattr(filesystem, 'open_regular', track)
+    p.verify_cache_object(obj, obj.name, 8, warm=True)
+    assert not opened
+    p.verify_cache_object(obj, obj.name, 8)
+    p.verify_hashes = True
+    p.verify_cache_object(obj, obj.name, 8, warm=True)
+    assert opened == [obj, obj]
+    p.verify_hashes = False
+    info = obj.stat()
+    obj.chmod(0o644)
+    # Evidence collected without a read-only requirement cannot bypass it.
+    assert p.verified_files.matches(obj, {'sha256': obj.name, 'bytes': 8}, scope=str(p.root))
+    with pytest.raises(NativeDataError, match='CACHE_INTEGRITY_ERROR'):
+        p.verify_cache_object(obj, obj.name, 8, warm=True)
+    obj.write_bytes(b'modified')
+    obj.chmod(0o444)
+    os.utime(obj, ns=(info.st_atime_ns, info.st_mtime_ns))
+    with pytest.raises(NativeDataError, match='CACHE_INTEGRITY_ERROR'):
+        p.verify_cache_object(obj, obj.name, 8, warm=True)
+    obj.unlink()
+    with pytest.raises(NativeDataError, match='CACHE_INTEGRITY_ERROR'):
+        p.verify_cache_object(obj, obj.name, 8, warm=True)

@@ -112,6 +112,20 @@ export function tagKeyClosure(tagIds, known, edges) {
   for (const id of tagIds) visit(id);
   return [...result];
 }
+// Include both legacy visibility axes because visibilityStyleValues can
+// derive either representation. Custom variants may nest all/any conditions.
+export function styleProperties(schema, styles) {
+  const keys = new Set(['visibility','presentation_visibility','document_visibility','view','tone']);
+  function visit(condition) {
+    if (condition.property) keys.add(condition.property);
+    for (const child of condition.all ?? condition.any ?? []) visit(child);
+  }
+  for (const rule of Object.values(styles.tags)) {
+    for (const variant of rule.variants ?? []) visit(variant.when);
+  }
+  return schema.properties.filter(property => keys.has(property.key));
+}
+
 export class StyleController {
   constructor(sdk, gateway, schema, styles, getRuntime, settings, onStatus = () => {}, { isBusy = () => false } = {}) {
     Object.assign(this, { sdk, gateway, schema, styles, getRuntime, settings, onStatus, isBusy });
@@ -157,25 +171,25 @@ export class StyleController {
       const edges = await this.gateway.parentEdges();
       const candidates = [...new Set([...known.keys(), ...edges.flat()])].filter(id => tagKeyClosure([id], known, edges).length);
       // Only what the styles decode: no titles or contents of the tagged blocks.
-      const attributes = ['block/uuid', 'block/tags', ...this.schema.properties.map(p => runtime.properties.get(p.key)).filter(Boolean).map(entityIdent)];
+      const fields = styleProperties(this.schema, this.styles)
+        .filter(p => runtime.properties.has(p.key))
+        .map(p => [p, entityIdent(runtime.properties.get(p.key))]);
+      const attributes = ['block/uuid', 'block/tags', ...fields.map(([,ident]) => ident)];
       const raw = await this.gateway.taggedNodes(candidates, { attributes });
       const choicesById = new Map();
-      for (const p of this.schema.properties) for (const c of p.choices ?? []) {
+      for (const [p] of fields) for (const c of p.choices ?? []) {
         const entity = runtime.choices.get(c.uuid); if (entity) choicesById.set(entityId(entity), c);
       }
       const refs = new Set();
-      for (const node of raw) for (const p of this.schema.properties) {
-        const def = runtime.properties.get(p.key); if (!def) continue;
-        const value = attr(node, entityIdent(def));
+      for (const node of raw) for (const [p,ident] of fields) {
+        const value = attr(node, ident);
         for (const id of propertyReferenceIds(value,p)) if (!choicesById.has(id)) refs.add(id);
       }
       const referenced = new Map((await this.gateway.pullMany([...refs])).map(n => [entityId(n), n]));
       const nodes = raw.filter(n => entityUuid(n)).map(n => ({
         uuid: entityUuid(n), tagKeys: tagKeyClosure(directTagIds(n), known, edges),
-        values: Object.fromEntries(this.schema.properties.map(p => {
-          const def = runtime.properties.get(p.key);
-          return [p.key, def ? decodePropertyValue(attr(n, entityIdent(def)), p, choicesById, referenced) : undefined];
-        }))
+        values: Object.fromEntries(fields.map(([p,ident]) =>
+          [p.key, decodePropertyValue(attr(n, ident), p, choicesById, referenced)]))
       }));
       const css = compileCss(nodes, this.schema, this.styles, this.settings());
       if (!this.disposed && generation === this.generation && graph === await this.gateway.graphToken()) {

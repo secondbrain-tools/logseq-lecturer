@@ -16,7 +16,14 @@ NOT_WRITABLE = "The output folder cannot be written. Choose another Output folde
 CODES = {
     "PRESENTATION_UNAVAILABLE": "No generated slides were found. Use Generate and Present.",
     "NO_NATIVE_PUBLICATIONS_SELECTED": "Select at least one Lecture first.",
+    "NATIVE_GRAPH_CHANGED": "The active Logseq graph changed. Switch back to the original graph and reconnect.",
+    "GENERATION_SESSION_CHANGED": "The Logseq session changed. Reconnect and generate again.",
+    "NATIVE_SESSION_STALE": "The Logseq session changed. Reconnect and generate again.",
     "NATIVE_NOT_CONNECTED": "Logseq is not connected.",
+    "AUTO_GENERATE_IN_USE": "Another Lecturer window is already watching a selected Lecture here. Turn off Auto-generate in that window first.",
+    "GENERATION_SUPERSEDED": "A newer export took over this Lecture. Check its result in the Log or in the other Lecturer window.",
+    "NATIVE_TIMEOUT": "Logseq did not respond in time. Check the connection and try again when Logseq is responsive.",
+    "NATIVE_DISCONNECTED": "The connection to Logseq was lost. Check that Logseq and its HTTP API are running.",
     "SELECTION_GRAPH_MISMATCH": "The selection belongs to another graph. Refresh from Logseq.",
 }
 

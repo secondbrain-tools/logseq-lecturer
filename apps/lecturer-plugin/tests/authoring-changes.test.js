@@ -83,3 +83,22 @@ test('schema and choice entities never receive authoring defaults',async t=>{
 test('multiple prime calls reuse the read-only baseline instead of losing edit history',async t=>{
  const {g,c,prop,tag,emit}=await setup();t.after(()=>c.dispose());await c.prime();const n=g.insert({'block/tags':[tag('publication')]});await c.prime();await emit(n);assert.ok(n[prop('outputs')]);
 });
+
+test('title edits keep the incoming refresh and skip tag hierarchy and write readback', async t=>{
+ let refreshes=0;
+ const {g,c,emit,tag}=await setup({onComplete:()=>refreshes++});
+ t.after(()=>c.dispose());
+ const n=g.insert({'block/tags':[tag('publication')]});
+ await c.prime();
+ const edges=t.mock.method(g,'parentEdges'), block=t.mock.method(g,'block');
+ n['block/title']='Changed text';
+ await emit(n);
+ assert.equal(refreshes,0);
+ assert.equal(edges.mock.callCount(),0);
+ assert.equal(block.mock.callCount(),0);
+ n['block/tags']=[];
+ await emit(n);
+ assert.equal(refreshes,1);
+ assert.equal(edges.mock.callCount(),1);
+ assert.ok(block.mock.callCount()>0);
+});

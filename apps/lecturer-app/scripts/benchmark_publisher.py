@@ -26,6 +26,48 @@ def measure(name,repository,operation):
         'transport':{k:v for k,v in delta.items() if v['count']}}
 
 
+def measure_unchanged_generation(samples, chromium=None):
+    """Use a fresh processor per export while keeping one fixture and output."""
+    from app.logseq.native import AutoUpdate
+    from app.native_processor import NativeProcessor
+    from catalog_roots import PUBLIC_CATALOG
+    from test_target_snapshot import TargetSnapshotTests
+
+    if samples < 1:
+        raise ValueError('Provide at least one sample')
+    case = TargetSnapshotTests()
+    case.setUp()
+    try:
+        config = {}
+        if chromium:
+            from test_svg_pdf import SVG
+            config = {'tools': {'chromium': str(chromium.absolute())}}
+            (case.directory / 'assets' / 'diagram.svg').write_bytes(SVG)
+            case.host.by_uuid[case.roles['text']]['title'] = '![Diagram](../assets/diagram.svg)'
+
+        def export():
+            processor = NativeProcessor(
+                case.repo, case.directory / 'artifacts', template_roots=[PUBLIC_CATALOG],
+                output_directory=case.directory / 'output', auto_update=AutoUpdate(), config=config)
+            started = perf_counter()
+            result = processor.export(case.identity, changed_only=True, on_presentation=lambda _: None)
+            return result.generation.pointer['revision'], (perf_counter() - started) * 1000
+
+        revision, initial = export()
+        if chromium and not any((case.directory / 'artifacts' / '.media-cache' / 'derivatives').glob('*/diagram.pdf')):
+            raise RuntimeError('The fixture did not exercise Chromium printing')
+        elapsed = []
+        for _ in range(samples):
+            current, milliseconds = export()
+            if current != revision:
+                raise RuntimeError('An unchanged export advanced the revision')
+            elapsed.append(milliseconds)
+        return report_samples('unchanged-generation', elapsed, unit='ms', initialMs=initial,
+                              diagram=bool(chromium))
+    finally:
+        case.doCleanups()
+
+
 def measure_build_reuse():
     import random
     from PIL import Image
@@ -349,6 +391,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--live-list',action='store_true')
+    mode.add_argument('--unchanged-generation', action='store_true',
+                      help='Repeat a combined export with fresh processors on one isolated fixture')
+    parser.add_argument('--chromium', type=Path,
+                        help='Exercise SVG printing with this executable in --unchanged-generation')
     mode.add_argument('--build-reuse', action='store_true', help='Compare warm content-only HTML/PDF rebuilds')
     mode.add_argument('--performance', action='store_true', help='V5 reproducible performance workload')
     parser.add_argument('--cold-single', action='store_true', help=argparse.SUPPRESS)
@@ -361,7 +407,11 @@ def main():
     parser.add_argument('--serve', action='store_true', help='Serve the preview for the browser harness (with --performance)')
     parser.add_argument('--config',type=Path)
     args=parser.parse_args();reports=[]
-    if args.cold_single:
+    if args.chromium and not args.unchanged_generation:
+        parser.error('--chromium requires --unchanged-generation')
+    if args.unchanged_generation:
+        reports.append(measure_unchanged_generation(args.samples, args.chromium))
+    elif args.cold_single:
         print(json.dumps(cold_single(args)));return
     elif args.performance:
         report=measure_performance(args)

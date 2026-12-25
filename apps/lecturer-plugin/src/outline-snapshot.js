@@ -1,10 +1,24 @@
+import {entityId} from './model.js';
+
 /** Read sharing lasts for one data revision: native edits invalidate the
  * snapshot. Bounded read maps also support long scrolling sessions. In-flight promises also deduplicate slide/ancestor reads. */
 export function outlineReadSnapshot(gateway) {
   const view=Object.create(gateway);
+  const loaded = new Map();
+  // blocks() and pull() both return full native rows. Share parents already
+  // in the visible batch only within this data revision.
+  view.rememberBlocks = nodes => {
+    for (const node of nodes) {
+      const id = entityId(node);
+      if (!Number.isSafeInteger(id) || id <= 0) continue;
+      if (loaded.size >= 1000) loaded.delete(loaded.keys().next().value);
+      loaded.set(id,node);
+    }
+  };
   for(const name of ['pull','pullMany','taggedNodes']){
     const reads=new Map();
     view[name]=(...args)=>{
+      if(name==='pull' && args.length===1 && loaded.has(args[0]))return Promise.resolve(loaded.get(args[0]));
       const key=JSON.stringify(args);
       if(!reads.has(key)){
         if(reads.size>=512)reads.delete(reads.keys().next().value);

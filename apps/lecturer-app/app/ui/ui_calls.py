@@ -1,3 +1,5 @@
+from contextlib import contextmanager
+from functools import partial
 from pathlib import Path
 from dataclasses import replace
 
@@ -8,8 +10,10 @@ from app.artifacts.published import reader
 from app.config import YamlConfig
 from app.processor import Processor
 from app.template_architecture import TemplateCatalog, ArtifactType
+from app.template_architecture.native_resources import intrinsic_roots
 from app.application import catalog as catalog_use_cases, generation
 
+from app.artifacts.locations import AutomaticClaims
 from app.artifacts.models import ArtifactStore
 from app.performance import ContentCache
 from app.ui.run_progress import RunProgress
@@ -42,13 +46,14 @@ class UiCalls:
 
         self.artifact_store = self._artifact_store(self.app_state.export_directory)
 
-    def is_connected(self) -> bool:
+    def is_connected(self, *, observation_interval=0) -> bool:
         try:
             connection=self.yaml_config.config['logseq']
             self.gateway.reconfigure(Endpoint(connection['url'],connection['token']))
             try:session=self.gateway.session
             except GatewayError:session=self.gateway.connect()
-            self.gateway.assert_current(session)
+            if not observation_interval or not self.gateway.recently_observed(session, observation_interval):
+                self.gateway.assert_current(session)
             self.last_connection_error=None
             return True
         except (GatewayError,ValueError) as error:
@@ -85,6 +90,12 @@ class UiCalls:
             self.gateway.assert_current(selection.session,validate_host=False)
             self.selection=selection
 
+    def cached_selection_label(self, key):
+        """A watcher notification must never refresh the selection catalog."""
+        selection = self.selection
+        option = selection.options.get(key) if selection is not None else None
+        return option.label if option else None
+
     def selection_label(self,key,group=False):
         return self._catalog().option(key,group=group).label
 
@@ -98,6 +109,9 @@ class UiCalls:
         identity=NativeSelection.identity(key)
         if identity.graph_uuid!=self.gateway.session.graph_uuid:raise ValueError('SELECTION_GRAPH_MISMATCH')
         return self.repository.pull_uuids([identity.publication_uuid]).get(identity.publication_uuid)
+
+    def template_watch_roots(self):
+        return (*self.yaml_config.get_template_root_directories(absolute=True), *intrinsic_roots())
 
     def template_catalog(self):
         return TemplateCatalog.discover_native(self.yaml_config.get_template_root_directories(absolute=True))
@@ -125,14 +139,14 @@ class UiCalls:
         root = self.yaml_config.get_artifact_root(directory)
         return ArtifactStore(publisher=reader(root, directory or self.yaml_config.config['output-dir']))
 
-    def processor(self,state=None):
+    def processor(self,state=None,*,auto_update=None):
         state=state or self.app_state
         root=self.yaml_config.get_artifact_root(state.export_directory)
         output_directory=state.export_directory or self.yaml_config.config['output-dir']
         active = self.artifact_store.publisher
         if active.root != root or active.build_writer.root.parent != Path(output_directory).absolute():
             self.artifact_store = self._artifact_store(output_directory)
-        return Processor(self.repository,root,template_roots=self.yaml_config.get_template_root_directories(absolute=True),config=self.yaml_config.config,build_cache=self.build_cache,output_directory=output_directory,verified_files=self.artifact_store.publisher.verified_files)
+        return Processor(self.repository,root,template_roots=self.yaml_config.get_template_root_directories(absolute=True),config=self.yaml_config.config,build_cache=self.build_cache,output_directory=output_directory,verified_files=self.artifact_store.publisher.verified_files,auto_update=auto_update)
 
     def logseq_graph_name(self):
         """Best-effort Logseq graph name for deep links; None when unknown."""
@@ -161,22 +175,38 @@ class UiCalls:
     def generate_incremental(self,progress_callback,app_state=None,*,cancel=None,steps=None):
         return self._generate(progress_callback,app_state,cancel=cancel,changed_only=True,steps=steps)
 
-    def generate_automatic(self, progress_callback, app_state, *, cancel, completed):
+    def _claim_automatic(self, claims, state, keys):
+        root = self.yaml_config.get_artifact_root(state.export_directory)
+        claims.select(root, map(NativeSelection.identity, keys))
+
+    @contextmanager
+    def automatic_session(self, keys):
+        claims = AutomaticClaims()
+        try:
+            self._claim_automatic(claims, self.app_state, keys)
+            yield partial(self.generate_automatic, claims=claims)
+        finally:
+            claims.close()
+
+    def generate_automatic(self, progress_callback, app_state, *, cancel, completed, update=None, claims=None):
         def available(result):
             completed(result)
             self._refresh_outputs([result.job.identity], [result])
         return self._generate(progress_callback, app_state, cancel=cancel, changed_only=True,
-                              on_presentation=available)
+                              on_presentation=available, auto_update=update, claims=claims)
 
     def _generate(self,progress_callback,app_state=None,*,cancel=None,changed_only=False,steps=None,
-                  on_presentation=None):
+                  on_presentation=None, auto_update=None, claims=None):
         """Export the selected Lectures. ``progress_callback(percent, message)`` gets every message with
         the start of the current step as its percent; ``steps`` gets a ``RunStep`` whenever a step begins
         (suite-distribution, "Show the progress of a desktop generation")."""
         state=app_state or self.app_state
         valid,message=state.is_valid_for_generation()
         if not valid:raise ValueError(message)
-        keys=self.selected_keys(state);processor=self.processor(state)
+        keys=self.selected_keys(state)
+        if claims is not None:
+            self._claim_automatic(claims, state, keys)
+        processor=self.processor(state, auto_update=auto_update) if auto_update else self.processor(state)
         request=replace(generation.request_from_state(state,keys),changed_only=changed_only)
         outcomes=generation.generate(request,processor,label=self.selection_label,progress=progress_callback,
                                      run=RunProgress(len(keys),request.outputs),steps=steps,cancel=cancel,

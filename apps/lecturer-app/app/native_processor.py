@@ -1,4 +1,5 @@
 """One native production pipeline for manual, grouped and incremental exports."""
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass,replace
 from pathlib import Path
 from functools import partial
@@ -12,7 +13,7 @@ from app.contracts import immutable,load_contracts
 from app.logseq.native import NativeDataError,fingerprint,plain
 from app.logseq.gateway import GatewayError
 from app.logseq.decoding import NativeDecoder
-from app.logseq.snapshot import SnapshotAcquirer
+from app.logseq.snapshot import SnapshotAcquirer, apply_outline_edit, apply_text_edit
 from app.logseq.target_snapshot import TargetSnapshotBuilder
 from app.authoring.models import Target
 from app.authoring.diagnostics import Diagnostic,DiagnosticReport,PreflightError,notice_severity
@@ -20,14 +21,15 @@ from app.authoring.boundary import locate_all
 from app.authoring.serialization import model_bytes,model_data
 from app.authoring.styling import ExportClock
 from app.artifacts.current_build import BuildUpdateIncomplete,CurrentBuildWriter,ExplicitBuildWriter
-from app.artifacts.publisher import GenerationPublisher,graph_key,sha
+from app.artifacts.publisher import GenerationPublisher,graph_key
 from app.artifacts.lifecycle import OutputLifecycle,target_fingerprint
 from app.config import keep_generations, output_filename_max_length, output_layout
 from app.artifacts.direct import DirectPublisher
 from app.artifacts.published import DirectOutput
 from app.template_architecture import TemplateCatalog,TemplateCompositionResolver,TemplateMaterializer,TemplateDefaults
 from app.template_architecture.input_resources import bind_native_inputs
-from app.template_architecture.materializer import check_declared_resources
+from app.template_architecture.native_resources import intrinsic_roots
+from app.template_architecture.materializer import GeneratedFile, check_declared_resources
 from app.renderer.resource_bundle import snapshot_bundle
 from app.renderer.presentation import EMPTY_DELIVERY, PresentationRenderer, bind_delivery
 from app.renderer.typst_renderer import DocumentRenderer
@@ -53,6 +55,10 @@ def _error_code(error):
     return code or 'TARGET_INPUT_INVALID'
 
 
+class _RefreshSettings(Exception):
+    """Retry once with a fresh header under the existing job ordering."""
+
+
 class JobCancellation:
     def __init__(self,external,seconds):
         if not 0<seconds<=1800:raise ValueError('JOB_TIMEOUT_INVALID')
@@ -76,6 +82,13 @@ class ExportInputs:
     implementation_sha256:str
     renderer_sha256:str
     compiler:object
+
+@dataclass(frozen=True)
+class ConvertedMedia:
+    descriptors:dict
+    media:object
+    files:object
+
 
 @dataclass(frozen=True)
 class TargetBuild:
@@ -199,7 +212,8 @@ def build_notices(identity,target,build):
     return result
 
 class NativeProcessor:
-    def __init__(self,repository,artifact_root,*,template_roots,cache_root=None,session_root=None,config=None,catalog=None,on_commit=None,build_cache=None,output_directory=None,verified_files=None,explicit_directory=None):
+    def __init__(self,repository,artifact_root,*,template_roots,cache_root=None,session_root=None,config=None,catalog=None,on_commit=None,build_cache=None,output_directory=None,verified_files=None,explicit_directory=None,auto_update=None):
+        self.auto_update = auto_update
         self.repository=repository;self.gateway=repository.gateway;self.config=deepcopy(dict(config or {}))
         self.include_graph, self.hierarchy_depth = output_layout(self.config)
         # An Explicit build location exists only in direct mode (suite-foundation, "Place a Current build in an Explicit build location").
@@ -217,32 +231,102 @@ class NativeProcessor:
                                             max_pdf_title_length=output_filename_max_length(self.config),
                                             verified_files=verified_files,
                                             verify_hashes=verify_hashes) if output_directory is not None else None
-        self.publisher=GenerationPublisher(self.root,cache_roots=[self.cache_root],session_validator=self._session_valid,on_commit=on_commit,build_writer=build_writer,verify_hashes=verify_hashes)
-        self.materializer = TemplateMaterializer(cache_dir=self.cache_root, verify_hashes=verify_hashes,
-                                                verify_cache_object=self.publisher.verify_cache_object)
+        self.publisher=GenerationPublisher(self.root,cache_roots=[self.cache_root],session_validator=self._session_valid,local_session_validator=partial(self._session_valid, validate_host=False),on_commit=on_commit,build_writer=build_writer,verify_hashes=verify_hashes)
         self.build_cache=build_cache if build_cache is not None else ContentCache()
+        self.tool_cache = None if verify_hashes else self.build_cache
+        self.reuse_cache = self.build_cache if auto_update is not None and not verify_hashes else None
+        self.materializer = TemplateMaterializer(resource_cache=self.reuse_cache, cache_dir=self.cache_root,
+                                                verify_hashes=verify_hashes,
+                                                verify_cache_object=self.publisher.verify_cache_object)
+
+    def refresh_after_reconnect(self, identity, token, *, cancel):
+        """Reacquire a matching automatic baseline in the new session, without publishing."""
+        if (not self.direct or isinstance(self.publisher.build_writer, ExplicitBuildWriter)
+                or self.config.get('export', {}).get('verify-consistency', False)):
+            return
+        cache = self.build_cache
+        prior = cache.get('auto-metadata')
+        if not prior or set(prior[1]) != set(TARGETS):
+            return
+        session = self.gateway.session
+        if any(old.identity != identity or old.session.epoch == session.epoch
+               for old in prior[1].values()):
+            return
+        settings_key = ('publication-settings', session.epoch, identity.key)
+        attempt = cache.get('reconnect-attempt')
+        if cache.get(settings_key) is not None or (attempt and attempt[0] == settings_key):
+            return
+        # Try once per connection. Never relabel old native rows with a new epoch.
+        cache.put('reconnect-attempt', (settings_key, None))
+        snapshots = {}
+        try:
+            with self.repository.read_pass(session, cancel=cancel):
+                for target in TARGETS:
+                    fresh = SnapshotAcquirer(self.repository, target=target).capture_once(
+                        identity, session=session, cancel=cancel)
+                    if fresh.fingerprint != prior[1][target].fingerprint:
+                        return
+                    snapshots[target] = fresh
+                presentation = snapshots['presentation']
+                root = next(row for row in presentation.entities.values() if row['uuid'] == identity.publication_uuid)
+                header = SnapshotAcquirer.header_from_row(identity, session, presentation.schema, root)
+                header = replace(header, snapshot_id=presentation.snapshot_id, attempts=1)
+        except NativeDataError:
+            # Leave content diagnostics to a normal acquisition.
+            return
+        self.gateway.assert_current(session, cancel=cancel, validate_host=False)
+        cache.put_if_current('auto-metadata', prior, {
+            settings_key: header, 'auto-metadata': (token, snapshots),
+            'reconnect-attempt': (settings_key, header.snapshot_id),
+        })
 
     def _graph_label(self):
         return Path(self.gateway.session.graph_path).name
-    def _session_valid(self,epoch,graph_uuid):
+    def _session_valid(self,epoch,graph_uuid,*,validate_host=True):
         session=self.gateway.session
         if (session.epoch,session.graph_uuid)!=(epoch,graph_uuid):return False
-        self.gateway.assert_current(session);return True
+        self.gateway.assert_current(session, validate_host=validate_host)
+        return True
     @property
     def catalog(self):
         return self._catalog if self._catalog is not None else TemplateCatalog.discover_native(self.template_roots)
+    def _monitored_revision(self):
+        if (self.reuse_cache is None or self._catalog is not None
+                or self.config.get('export', {}).get('verify-consistency', False)):
+            return None
+        revision = getattr(self.auto_update, 'template_revision', None)
+        pending = getattr(self.auto_update, 'pending_template_revision', None)
+        if revision is None and pending is not None:
+            revision = pending()
+            if revision is None:
+                report_progress('Template monitor has no baseline yet — checking template files')
+        if revision and revision.roots == (*self.template_roots, *intrinsic_roots()):
+            return revision
+        return None
+
     @property
     def composition_resolver(self):
-        return TemplateCompositionResolver(self.catalog,TemplateDefaults(template=self.config.get('templates',{}).get('default-template') or 'suite-default'))
+        revision = self._monitored_revision()
+        self.materializer.monitored_roots = revision.roots if revision else ()
+        defaults = TemplateDefaults(template=self.config.get('templates', {}).get('default-template') or 'suite-default')
+        if revision is None:
+            return TemplateCompositionResolver(self.catalog, defaults)
+        key = ('monitored-catalog', self.template_roots)
+        prior = self.reuse_cache.get(key)
+        if prior and prior[0] is revision and prior[1].defaults == defaults:
+            return prior[1]
+        resolver = TemplateCompositionResolver(self.catalog, defaults, reuse_selections=True)
+        self.reuse_cache.put(key, (revision, resolver))
+        return resolver
     @property
     def sessions(self):
         if self._sessions is None:
             frontend=self.config.get('presentation-frontend',{})
             self._sessions=RuntimeSessionService(self.session_root,self.publisher,environment=self.config.get('env',{}),domains=frontend.get('domains',{}))
         return self._sessions
-    def _check(self,job,cancel):
+    def _check(self,job,cancel,*,local_only=False):
         if cancel is not None and cancel.is_set():raise NativeDataError('GENERATION_CANCELLED')
-        with self.publisher.lock(job.identity) as root:self.publisher.check_job(job,root)
+        with self.publisher.lock(job.identity) as root:self.publisher.check_job(job,root,local_only=local_only)
     @staticmethod
     def _consistent(header,prepared):
         dependencies={(d.kind,d.identity):d.sha256 for d in header.dependencies}
@@ -254,9 +338,29 @@ class NativeProcessor:
                 if key in dependencies and dependencies[key]!=dependency.sha256:return False
                 dependencies[key]=dependency.sha256
         return True
+    @staticmethod
+    def _math_parts(plan):
+        def visit(node):
+            for part in (*node.source.parts, *node.settings.get('__caption_parts__', ())):
+                if part.kind.value == 'math':
+                    yield part
+            for child in (*node.children, *node.notes):
+                yield from visit(child)
+        for node in plan.roots:
+            yield from visit(node)
+
+    def _media_inputs_key(self, prepared, inputs):
+        return ('converted-media', fingerprint({
+            'target': prepared.plan.target.value, 'config': self.config,
+            'implementation': inputs.implementation_sha256, 'compiler': inputs.compiler,
+            'assets': [(a.identity, a.kind, a.sha256) for a in prepared.snapshot.assets],
+            'aliases': prepared.aliases,
+            'math': [math_identity(p.text, p.block) for p in self._math_parts(prepared.plan)],
+        }))
     def _media(self,prepared,*,cancel=None):
-        files={};media={};settings=self.config.get('tools',{});drawio=settings.get('drawio',{})
-        processor=NativeMediaProcessor(self.root/'.media-cache',ffmpeg=settings.get('ffmpeg','ffmpeg'),drawio=drawio.get('executable'),drawio_version=drawio.get('version'),timeout=self.config.get('media-timeout-seconds',90),cancel=cancel,chromium=settings.get('chromium'))
+        files = {}
+        media = {}
+        processor = self._tools(cancel=cancel)
         for asset in prepared.snapshot.assets:
             if cancel is not None and cancel.is_set():raise NativeDataError('GENERATION_CANCELLED')
             if asset.kind=='csl':files['resources/inputs/'+asset.sha256+'.csl']=asset.data;continue
@@ -282,19 +386,15 @@ class NativeProcessor:
             media[asset.identity]=value
         for alias,identity in prepared.aliases.items():
             if identity in media:media[alias]=media[identity]
-        def visit(node):
-            for part in (*node.source.parts,*node.settings.get('__caption_parts__',())):
-                if part.kind.value!='math':continue
-                identity=math_identity(part.text,part.block)
-                if identity in media:continue
-                if cancel is not None and cancel.is_set():raise NativeDataError('GENERATION_CANCELLED')
-                result=render_math(part.text,block=part.block,cache=self.root/'.math-cache',isolated=True,cancel=cancel,timeout=self.config.get('compiler-timeout-seconds',120));path='assets/'+result['sha256']+'.svg';files[path]=result['data'];media[identity]={'url':path,'path':path,'em':result['em']}
-            for child in (*node.children,*node.notes):visit(child)
-        for node in prepared.plan.roots:visit(node)
+        for part in self._math_parts(prepared.plan):
+            identity=math_identity(part.text,part.block)
+            if identity in media:continue
+            if cancel is not None and cancel.is_set():raise NativeDataError('GENERATION_CANCELLED')
+            result=render_math(part.text,block=part.block,cache=self.root/'.math-cache',isolated=True,cancel=cancel,timeout=self.config.get('compiler-timeout-seconds',120));path='assets/'+result['sha256']+'.svg';files[path]=result['data'];media[identity]={'url':path,'path':path,'em':result['em']}
         return immutable(media),immutable(files)
-    def _tools(self,prepared):
+    def _tools(self, *, cancel=None):
         settings=self.config.get('tools',{});drawio=settings.get('drawio',{})
-        return NativeMediaProcessor(self.root/'.media-cache',ffmpeg=settings.get('ffmpeg','ffmpeg'),drawio=drawio.get('executable'),drawio_version=drawio.get('version'),timeout=self.config.get('media-timeout-seconds',90),chromium=settings.get('chromium'))
+        return NativeMediaProcessor(self.root/'.media-cache',tool_cache=self.tool_cache,ffmpeg=settings.get('ffmpeg','ffmpeg'),drawio=drawio.get('executable'),drawio_version=drawio.get('version'),timeout=self.config.get('media-timeout-seconds',90),cancel=cancel,chromium=settings.get('chromium'))
     def _export_inputs(self):
         verify_hashes=self.config.get('development',{}).get('verify-hashes',False)
         application=implementation_digest(verify_hashes=True) if verify_hashes else implementation_digest()
@@ -304,7 +404,46 @@ class NativeProcessor:
 
     def _build(self,prepared,clock,*,cancel=None,inputs=None):
         inputs=inputs if inputs is not None else self._export_inputs()
-        tools=self._tools(prepared);descriptors=tools.tool_descriptors(prepared.snapshot.assets,document_svg=prepared.plan.target==Target.DOCUMENT)
+        tools = self._tools(cancel=cancel)
+        describe = partial(tools.tool_descriptors, prepared.snapshot.assets,
+                           document_svg=prepared.plan.target == Target.DOCUMENT)
+        cache = self.reuse_cache
+        media_key = self._media_inputs_key(prepared, inputs) if cache is not None else None
+        candidate = cache.get(media_key) if cache is not None else None
+        build = partial(self._build_with_tools, prepared, clock, cancel, inputs, media_key, describe)
+        if candidate is not None and candidate.descriptors:
+            # The cached bytes are immutable. Only a matching live probe can
+            # authorize the tentative render or a complete build cache hit.
+            report_progress(prepared.plan.target.value + ': checking media tools in parallel')
+            with ThreadPoolExecutor(max_workers=1) as worker:
+                verification = worker.submit(describe)
+                result = build(candidate.descriptors, candidate, verification)
+                if result is not None:
+                    return result
+                descriptors = verification.result()
+            report_progress(prepared.plan.target.value + ': media tools changed, rebuilding')
+            return build(descriptors)
+
+        started = monotonic()
+        descriptors = describe()
+        if descriptors:
+            report_progress(f'{prepared.plan.target.value}: identify media tools — completed in {monotonic()-started:.2f} s')
+        if candidate is not None and candidate.descriptors != descriptors:
+            candidate = None
+        return build(descriptors, candidate)
+
+    def _build_with_tools(self, prepared, clock, cancel, inputs, media_key, describe, descriptors,
+                          converted=None, verification=None):
+        """Return None only when a speculative media match needs a fresh build."""
+        def verified():
+            if verification is None:
+                return True
+            with timed_step('Wait for media tool verification'):
+                current = verification.result()
+                if cancel is not None and cancel.is_set():
+                    raise NativeDataError('GENERATION_CANCELLED')
+                return descriptors == current
+
         metadata=clock.metadata(prepared.plan.publication.root,prepared.plan.roots[0].settings if prepared.plan.roots else {})
         cache_key=fingerprint({'artifactRoot':str(self.root),'sessionRoot':str(self.session_root),'resourceCache':str(self.cache_root),
             'epoch':prepared.snapshot.session.epoch,'snapshot':prepared.snapshot.fingerprint,
@@ -316,6 +455,8 @@ class NativeProcessor:
             try:self.sessions.specs.get(cached.runtime_spec_sha)
             except (NativeDataError,OSError,ValueError):cached=None
         if isinstance(cached,TargetBuild) and all(cached.metadata.get(k)==metadata.get(k) for k in cached.metadata_reads):
+            if not verified():
+                return None
             self.gateway.assert_current(prepared.snapshot.session,cancel=cancel)
             report_progress(prepared.plan.target.value+' — reusing cached build')
             return replace(cached,prepared=prepared,metadata=metadata)
@@ -323,13 +464,39 @@ class NativeProcessor:
         check_declared_resources(composition,captured)
         if prepared.plan.target==Target.PRESENTATION:staged_composition(composition,captured,prepared.plan)
         with timed_step('Convert media'):
-            media,files=self._media(prepared,cancel=cancel)
-        if descriptors!=tools.tool_descriptors(prepared.snapshot.assets,document_svg=prepared.plan.target==Target.DOCUMENT):raise NativeDataError('MEDIA_TOOL_CHANGED')
-        observed=ObservedMetadata(metadata)
+            if cancel is not None and cancel.is_set():
+                raise NativeDataError('GENERATION_CANCELLED')
+            if converted is None:
+                media, converted_bytes = self._media(prepared, cancel=cancel)
+                files = immutable({name: GeneratedFile(data) for name, data in converted_bytes.items()})
+                if descriptors != describe():
+                    raise NativeDataError('MEDIA_TOOL_CHANGED')
+                if self.reuse_cache is not None:
+                    self.reuse_cache.put(media_key, ConvertedMedia(descriptors, media, files),
+                                         size=sum(map(len, converted_bytes.values())))
+            else:
+                media, files = converted.media, converted.files
+        observed = ObservedMetadata(metadata)
         with timed_step('Render output source'):
-            payload,entry,renderer_diagnostics=self._payload(prepared,composition,captured,media,files,clock,observed,EMPTY_DELIVERY)
+            payload, entry, renderer_diagnostics = self._payload(
+                prepared, composition, captured, media, files, clock, observed, EMPTY_DELIVERY)
+        if not verified():
+            return None
+        if converted is not None:
+            report_progress(prepared.plan.target.value + ': reused converted media')
         if prepared.plan.target==Target.DOCUMENT and animated(prepared.plan):renderer_diagnostics=(*renderer_diagnostics,{'code':'DOCUMENT_ANIMATION_STATIC'})
-        desired=target_fingerprint(prepared.plan,composition_fingerprint=captured.fingerprint,resources={**{r.relative_path.as_posix():r.sha256 for r in captured.resources},**{k:sha(v) for k,v in payload.items()}},compiler=inputs.compiler if prepared.plan.target==Target.DOCUMENT else None,metadata=metadata,renderer_sha256=inputs.renderer_sha256,rendered_source=payload['main.typ' if prepared.plan.target==Target.DOCUMENT else 'index.html'])
+        # Reused media already carries its digest. Capture new renderer bytes once
+        # for both the desired fingerprint and the later staging pass.
+        payload = {name: value if isinstance(value, GeneratedFile) else GeneratedFile(value)
+                   for name, value in payload.items()}
+        resources = {r.relative_path.as_posix(): r.sha256 for r in captured.resources}
+        resources.update({name: file.sha256 for name, file in payload.items()})
+        document = prepared.plan.target == Target.DOCUMENT
+        desired = target_fingerprint(
+            prepared.plan, composition_fingerprint=captured.fingerprint, resources=resources,
+            compiler=inputs.compiler if document else None, metadata=metadata,
+            renderer_sha256=inputs.renderer_sha256,
+            rendered_source=payload['main.typ' if document else 'index.html'].data)
         spec=None
         if prepared.plan.target==Target.PRESENTATION:
             browsers=[]
@@ -341,7 +508,11 @@ class NativeProcessor:
         result=TargetBuild(prepared,composition,captured,media,files,metadata,desired,spec,immutable(payload),tuple(renderer_diagnostics),tuple(sorted(observed.reads)))
         # Cache pure products only: retaining PreparedTarget would pin raw video
         # bytes and an obsolete snapshot/session along with every warm entry.
-        self.build_cache.put(cache_key,replace(result,prepared=None),size=sum(len(v) for v in payload.values())+sum(r.size for r in captured.resources if r.data is not None))
+        # A text edit changes the whole build key. Keep shared inputs ahead
+        # of those builds when both products compete for the same byte budget.
+        size = sum(len(file.data) for file in payload.values()) + sum(r.size for r in captured.resources if r.data is not None)
+        # A manual Preview shares this cache with Auto Generate.
+        self.build_cache.put(cache_key, replace(result, prepared=None), size=size, evict_first=True)
         return result
     def _payload(self,prepared,composition,captured,media,files,clock,metadata,generation_id):
         plan=prepared.plan;target=plan.target.value;bundle=snapshot_bundle(captured);before=model_bytes(plan)
@@ -389,12 +560,13 @@ class NativeProcessor:
             generated.update(document_font_files(families,document_font(values),bundle))
         if before!=model_bytes(plan):raise NativeDataError('RENDERER_MUTATED_PLAN')
         return generated,entry,result.diagnostics
-    def _render(self,build,stage,target,clock,job,cancel):
-        self._check(job,cancel)
+    def _render(self,build,stage,target,clock,job,cancel,*,warm=False):
+        # Keep job and local session checks around private rendering.
+        self._check(job, cancel, local_only=warm)
         generated = dict(build.payload)
         entry = 'index.html' if target == 'presentation' else 'main.pdf'
         if target == 'presentation':
-            generated[entry] = bind_delivery(generated[entry], build.prepared.plan.publication.identity, stage.generation_id)
+            generated[entry] = bind_delivery(generated[entry].data, build.prepared.plan.publication.identity, stage.generation_id)
         complete=build.captured.with_generated(generated)
         if target=='document':
             workspaces=self.root/'.workspaces';workspaces.mkdir(exist_ok=True)
@@ -406,10 +578,20 @@ class NativeProcessor:
                     shipped=font_directories(generated)
                     pdf=compile_bounded(workspace/'main.typ',root=workspace,timestamp=clock.timestamp,cancel=cancel,timeout=self.config.get('compiler-timeout-seconds',120),font_directories=shipped)
             complete=complete.with_generated({'main.pdf':pdf})
-        self._check(job,cancel)
+        self._check(job, cancel, local_only=warm)
         with timed_step('Materialize output files'):
-            materialized=self.materializer.materialize(build.composition,stage.directory/target,snapshot=complete, direct_stage=self.direct)
-        dependencies=[{'path':target+'/'+f.relative_path.as_posix(),'sha256':f.sha256,'bytes':f.size,'storage':'immutable-cache-link' if f.strategy=='symlink' else 'copy','cacheDigest':f.sha256 if f.strategy=='symlink' else None} for f in materialized.files]
+            if warm and not self.publisher.verify_hashes:
+                dependencies = [
+                    stage.reference_object(target + '/' + resource.relative_path.as_posix(),
+                                           obj, resource.sha256, resource.size)
+                    for resource, obj in self.materializer.direct_objects(complete)
+                ]
+            else:
+                materialized = self.materializer.materialize(
+                    build.composition, stage.directory / target, snapshot=complete, direct_stage=self.direct)
+                dependencies = [{'path': target + '/' + f.relative_path.as_posix(), 'sha256': f.sha256,
+                                 'bytes': f.size, 'storage': 'immutable-cache-link' if f.strategy == 'symlink' else 'copy',
+                                 'cacheDigest': f.sha256 if f.strategy == 'symlink' else None} for f in materialized.files]
         inputs=[{'kind':d.kind,'identity':d.identity,'sha256':d.sha256} for d in build.prepared.snapshot.dependencies]
         inputs.append({'kind':'composition','identity':'captured-composition','sha256':build.captured.fingerprint})
         if build.runtime_spec_sha:inputs.append({'kind':'composition','identity':'native-runtime-spec','sha256':build.runtime_spec_sha})
@@ -467,23 +649,58 @@ class NativeProcessor:
 
     def export(self,identity,*,requested=TARGETS,requests=None,cancel=None,clock=None,changed_only=False,
                progress=None,on_presentation=None):
-        with export_progress(progress), timed_step('Export'):
-            return self._export(identity, requested=requested, requests=requests, cancel=cancel, clock=clock,
-                                changed_only=changed_only, on_presentation=on_presentation)
+        with export_progress(progress), timed_step('Export'), self.gateway.export_reads(cancel=cancel) as verify:
+            checked = False
 
-    def _publish_prepared(self, job, builds, desired, title, clock, cancel):
-        renderers = {
-            target: lambda stage, name: self._render(builds[name], stage, name, clock, job, cancel)
-            for target in job.data['requestedTargets'] if target in builds
-        }
+            def final_check():
+                nonlocal checked
+                checked = True
+                with timed_step('Check Logseq graph before commit'):
+                    verify()
+
+            live = on_presentation is not None or self.auto_update is not None
+            if live:
+                report_progress('Auto-generate: monitoring the Logseq graph in the background')
+            try:
+                return self._export(identity, requested=requested, requests=requests, cancel=cancel, clock=clock,
+                                    changed_only=changed_only, on_presentation=on_presentation,
+                                    before_commit=None if live else final_check)
+            except (NativeDataError, PreflightError) as error:
+                # A switch can make the requested Lecture disappear before
+                # staging. Report the actual graph mismatch in that case.
+                if (not live and not checked and not (cancel and cancel.is_set())
+                        and not getattr(error, 'code', '').startswith('GENERATION_')):
+                    final_check()
+                raise
+
+    def _publish_prepared(self, job, builds, desired, title, clock, cancel, *, automatic=False, before_commit=None):
+        reuse = automatic and self.direct and not isinstance(self.publisher.build_writer, ExplicitBuildWriter)
+        generated_seconds = 0.0
+
+        def render(stage, name):
+            nonlocal generated_seconds
+            started = monotonic()
+            record = self._render(builds[name], stage, name, clock, job, cancel, warm=reuse)
+            generated_seconds += monotonic() - started
+            return record
+
+        renderers = {target: render for target in job.data['requestedTargets'] if target in builds}
         # OutputLifecycle checks the session and job under lock before reuse or rendering.
         if cancel.is_set():
             raise NativeDataError('GENERATION_CANCELLED')
         with timed_step('Publish direct output' if self.direct else 'Publish generation'):
-            adapter = DirectPublisher(self.publisher, lambda: self._check(job, cancel)) if self.direct else None
-            return OutputLifecycle(self.publisher, publication=adapter).publish(
+            adapter = DirectPublisher(self.publisher, lambda: self._check(job, cancel),
+                                      reuse_staging=reuse) if self.direct else None
+            result = OutputLifecycle(self.publisher, publication=adapter).publish(
                 job, desired_fingerprints=desired, display_title=title, renderers=renderers,
-                created_at=clock.timestamp.isoformat())
+                created_at=clock.timestamp.isoformat(), before_commit=before_commit)
+            if automatic and adapter is not None and adapter.timings:
+                adapter.mark('finish and clean up')
+                timings = adapter.timing_summary(generated_seconds)
+                count = result.build.files_written
+                unit = 'file' if count == 1 else 'files'
+                report_progress(f'Direct publication ({count} {unit} written) — {timings}')
+            return result
 
     def _finish_failed_job(self, job, cancel, error):
         if cancel.is_set() or getattr(error, 'code', None) in ('GENERATION_CANCELLED', 'NATIVE_CANCELLED'):
@@ -495,14 +712,48 @@ class NativeProcessor:
                 {'code': getattr(error, 'code', 'PREFLIGHT_OR_GENERATION_FAILED'), 'message': str(error)[:3000]}])
 
     def _export(self,identity,*,requested=TARGETS,requests=None,cancel=None,clock=None,changed_only=False,
-                on_presentation=None,predecessor=None):
+                on_presentation=None,predecessor=None,export_started=None,before_commit=None):
+        if export_started is None:
+            export_started = monotonic()
         cancel=JobCancellation(cancel,self.config.get('job-timeout-seconds',300))
         requested=tuple(dict.fromkeys(requested))
         if set(requested)-set(TARGETS):raise NativeDataError('TARGET_REQUEST_INVALID')
         clock=clock or ExportClock.start(timezone_name=self.config.get('timezone','UTC'))
         verify_consistency=self.config.get('export',{}).get('verify-consistency',False)
-        with timed_step('Read publication settings'):
-            header=SnapshotAcquirer(self.repository,verify_consistency=verify_consistency).acquire_header(identity,cancel=cancel);root=next(v for v in header.entities.values() if v['uuid']==identity.publication_uuid)
+        original_request = requested
+        session = self.gateway.session
+        settings_key = ('publication-settings', session.epoch, identity.key)
+        cached = None
+        if (self.direct and on_presentation is not None and predecessor is None
+                and not verify_consistency and not isinstance(self.publisher.build_writer, ExplicitBuildWriter)
+                and self.publisher.locations.record(identity) is not None):
+            cached = self.build_cache.get(settings_key)
+            prior = self.build_cache.get('auto-metadata')
+            if prior and any(item.identity == identity and item.session != session for item in prior[1].values()):
+                reason = self.gateway.last_disconnect or 'unknown reason'
+                report_progress(f'Logseq connection changed ({reason}) — reading fresh publication data')
+            elif cached is not None and self.build_cache.get('reconnect-attempt') == (settings_key, cached.snapshot_id):
+                reason = self.gateway.last_disconnect or 'unknown reason'
+                report_progress(f'Logseq connection changed ({reason}) — refreshed snapshots in background')
+        if cached is not None:
+            # A normal acquisition checks this prediction. Only an unbroken
+            # watcher revision can reuse a previously confirmed target.
+            header = replace(cached, snapshot_id=str(uuid4()))
+            root = next(row for row in header.entities.values() if row['uuid'] == identity.publication_uuid)
+            report_progress('Reusing publication settings pending target validation')
+        else:
+            timings = {}
+            started = monotonic()
+            with timed_step('Read publication settings'):
+                ready = monotonic()
+                header = SnapshotAcquirer(self.repository, verify_consistency=verify_consistency).acquire_header(
+                    identity, cancel=cancel, timings=timings)
+                root = next(v for v in header.entities.values() if v['uuid'] == identity.publication_uuid)
+                elapsed = monotonic() - started
+            if elapsed >= 0.5:
+                timings['progress callback'] = ready - started
+                report_progress('Settings timing — ' + ', '.join(
+                    f'{name} {duration:.2f} s' for name, duration in timings.items()))
         outputs=NativeDecoder(header).field(root,'outputs');enabled=tuple(outputs['value']) if outputs['state']=='value' else TARGETS
         ordered = on_presentation is not None and set(requested) == set(enabled) == set(TARGETS)
         if ordered:
@@ -517,26 +768,119 @@ class NativeProcessor:
         ancestors = self.repository.output_ancestry(root, self.hierarchy_depth, session=header.session, cancel=cancel) if self.hierarchy_depth and not allocated else ()
         placement = (self._graph_label() if self.include_graph else None, ancestors, root.get('title', ''))
         if isinstance(writer,ExplicitBuildWriter):writer.claim(identity)
+        placement_ready = monotonic()
         job=self.publisher.begin(identity,session_epoch=header.session.epoch,snapshot_id=header.snapshot_id,snapshot_fingerprint=header.fingerprint,config_fingerprint=config_hash,enabled=enabled,requested=requested,placement=placement,
                                  predecessor=predecessor,cancel_event=cancel)
         diagnostics=[];builds={};desired={t:fingerprint(['disabled',identity.key,t]) for t in TARGETS}
         try:
-            self.publisher.set_state(job,'acquiring');self._check(job,cancel)
+            self.publisher.set_state(job,'acquiring')
+            reserved = monotonic()
+            updated = None
+            update = self.auto_update
+            candidate = cached is not None and ordered and update is not None and update.edit is not None
+            self._check(job, cancel, local_only=candidate)
+            checked = monotonic()
+            if cached is not None:
+                def explain(reason):
+                    report_progress(f'Full snapshot read — {reason}')
+                prior = self.build_cache.get('auto-metadata')
+                if update is None or update.edit is None:
+                    explain('no eligible confirmed edit')
+                elif not prior:
+                    explain('no saved automatic snapshot')
+                elif not (edits := update.edits_since(prior[0])):
+                    explain('watcher revision no longer matches the saved snapshot')
+                elif set(prior[1]) != set(enabled):
+                    explain('enabled outputs changed')
+                else:
+                    session = self.gateway.session
+                    schema = self.repository.schema(session=session, cancel=cancel)
+                    edit_start = monotonic()
+                    # Replay against the last committed pair. An interrupted
+                    # job never supplies captured targets or a new cache base.
+                    updated = prior[1]
+                    for edit in edits:
+                        if edit.outline is None:
+                            updated = apply_text_edit(updated, edit, identity, session, schema, on_fallback=explain)
+                        else:
+                            updated = apply_outline_edit(self.repository, updated, edit, identity, session, schema,
+                                                         cancel=cancel, on_fallback=explain)
+                        if not updated:
+                            break
+                    if updated:
+                        kind = 'outline' if any(e.outline is not None for e in edits) else 'text'
+                        if len(edits) > 1:
+                            report_progress(f'Replayed {len(edits)} confirmed {kind} edits from the last saved snapshot')
+                        if prior[0] is update.reconciled_previous:
+                            report_progress('Reusing the saved snapshot after an unchanged dependency scan')
+                        report_progress(f'Updated snapshots from confirmed {kind} edit in {monotonic()-edit_start:.2f} s')
+            paired = bool(updated and ordered and not verify_consistency)
+            defer_candidate = False
+            if cached is not None and ordered:
+                ready = monotonic()
+                report_progress(f'Export setup including snapshot update — {ready-export_started:.2f} s '
+                                f'(settings and placement {placement_ready-export_started:.2f} s, '
+                                f'reserve job {reserved-placement_ready:.2f} s, '
+                                f'check job {checked-reserved:.2f} s, '
+                                f'snapshot {ready-checked:.2f} s)')
             if enabled:
                 with timed_step('Load exporter information and compiler'):
                     inputs=self._export_inputs()
-                builder=TargetSnapshotBuilder(self.repository,self.composition_resolver,materializer=self.materializer,fallback_preset=self.config.get('templates',{}).get('default-preset') or None,verify_consistency=verify_consistency)
+                # Let the first template scan overlap acquisition of the publication.
+                pending = getattr(self.auto_update, 'pending_template_revision', None)
+                builder = TargetSnapshotBuilder(
+                    self.repository, self.composition_resolver if pending is None else None,
+                    resolver_factory=(lambda: self.composition_resolver) if pending is not None else None,
+                    materializer=self.materializer, verify_consistency=verify_consistency,
+                    fallback_preset=self.config.get('templates', {}).get('default-preset') or None)
+                def prepare_edit(target):
+                    with timed_step('Prepare ' + target):
+                        return builder.prepare_confirmed(
+                            identity, {target: updated[target]}, requests=requests or {}, cancel=cancel,
+                            check_at_publication=True, implementation=inputs.implementation_sha256,
+                            reuse_cache=self.reuse_cache)[target]
+
                 for attempt in range(3):
                     if verify_consistency:report_progress(f'Check lecture consistency — attempt {attempt+1}/3')
                     prepared={};diagnostics=[]
+                    if paired:
+                        try:
+                            prepared['presentation'] = prepare_edit('presentation')
+                        except (NativeDataError, PreflightError, TemplateArchitectureError, CompilerError, OSError) as error:
+                            # Recover per-target diagnostics and retry unstable assets through full acquisition.
+                            raise _RefreshSettings() from error
                     for target in enabled:
                         try:
-                            with timed_step('Prepare '+target):
-                                prepared[target]=builder.prepare(identity,target,request=(requests or {}).get(target),cancel=cancel,implementation=inputs.implementation_sha256)
+                            if not paired:
+                                with timed_step('Prepare '+target):
+                                    prepared[target]=builder.prepare(identity,target,request=(requests or {}).get(target),cancel=cancel,implementation=inputs.implementation_sha256,
+                                                                 updated_metadata=updated[target] if updated else None,
+                                                                 reuse_cache=None if verify_consistency else self.reuse_cache)
                         except (NativeDataError,PreflightError,TemplateArchitectureError,CompilerError,OSError) as error:
                             issues=error.report.diagnostics if isinstance(error,PreflightError) else (Diagnostic(_error_code(error),identity.graph_uuid,identity.publication_uuid,getattr(error,'source_uuid',identity.publication_uuid),getattr(error,'field',None),target,message=str(error)[:2000],params=getattr(error,'params',None) or {}),)
                             diagnostics.extend(replace(d,severity='warning') if target not in requested else d for d in issues)
                             desired[target]=fingerprint(['unavailable-input',target,header.fingerprint,[d.code for d in issues]])
+                        if cached is not None:
+                            if paired and target == 'document':
+                                snapshot = updated[target]
+                            elif target in prepared:
+                                snapshot = prepared[target].snapshot
+                            else:
+                                raise _RefreshSettings()
+                            current_root = snapshot.entities.get(root['id'])
+                            if (snapshot.session != header.session or snapshot.schema != header.schema
+                                    or not current_root or current_root['uuid'] != identity.publication_uuid):
+                                raise _RefreshSettings()
+                            if current_root != root:
+                                # Descendant edits can touch root metadata. Only the title
+                                # and enabled outputs were used before target preparation.
+                                fresh = SnapshotAcquirer.header_from_row(
+                                    identity, snapshot.session, snapshot.schema, current_root)
+                                if (current_root.get('title', '') != placement[2]
+                                        or NativeDecoder(fresh).field(current_root, 'outputs') != outputs):
+                                    raise _RefreshSettings()
+                                header = replace(fresh, snapshot_id=header.snapshot_id, attempts=1)
+                                root = current_root
                     DiagnosticReport(tuple(diagnostics)).raise_if_errors()
                     if not verify_consistency or self._consistent(header,prepared):break
                     header=SnapshotAcquirer(self.repository,verify_consistency=verify_consistency).acquire_header(identity,cancel=cancel);root=next(v for v in header.entities.values() if v['uuid']==identity.publication_uuid)
@@ -544,7 +888,8 @@ class NativeProcessor:
                     if not enabled:prepared={};diagnostics=[];break
                 else:raise NativeDataError('SNAPSHOT_UNSTABLE',identity.publication_uuid)
                 # Every requested target passes model preflight before conversion/materialization.
-                for target,item in prepared.items():
+                def build_target(target, *, required):
+                    item = prepared[target]
                     try:
                         with timed_step('Build '+target):
                             builds[target]=self._build(item,clock,cancel=cancel,inputs=inputs);desired[target]=builds[target].desired
@@ -554,10 +899,22 @@ class NativeProcessor:
                         diagnostics.extend(build_notices(identity,target,builds[target]))
                     except (NativeDataError,PreflightError,TemplateArchitectureError,CompilerError,OSError) as error:
                         issues=error.report.diagnostics if isinstance(error,PreflightError) else (Diagnostic(_error_code(error),identity.graph_uuid,identity.publication_uuid,getattr(error,'source_uuid',identity.publication_uuid),getattr(error,'field',None),target,message=str(error)[:2000],params=getattr(error,'params',None) or {}),)
-                        diagnostics.extend(replace(d,severity='warning') if target not in requested else d for d in issues)
+                        if cancel.is_set():
+                            raise NativeDataError('GENERATION_CANCELLED') from error
+                        diagnostics.extend(replace(d,severity='warning') if not required else d for d in issues)
                         desired[target]=fingerprint(['unavailable-input',target,item.snapshot.fingerprint,[d.code for d in issues]])
-                diagnostics=list(self._located(diagnostics,prepared))
-                DiagnosticReport(tuple(diagnostics)).raise_if_errors()
+
+                # Resolve the slides first. A first Document has no previous
+                # fingerprint to compare and can always wait for the handoff.
+                defer_candidate = (ordered and self.direct and update is not None
+                                   and not verify_consistency and (paired or set(prepared) == set(TARGETS))
+                                   and not isinstance(writer, ExplicitBuildWriter))
+                for target in prepared:
+                    if target != 'document' or not defer_candidate:
+                        build_target(target, required=target in requested)
+                builds_finished = monotonic()
+                if 'presentation' in requested and 'presentation' not in builds and 'presentation' in enabled:
+                    DiagnosticReport(self._located(diagnostics, prepared)).raise_if_errors()
             with self.publisher.lock(identity):
                 current = self.publisher.published(identity, verify_files=False)
                 same_mode = isinstance(current, DirectOutput) == self.direct
@@ -567,11 +924,50 @@ class NativeProcessor:
                         target for target in requested if target in enabled
                         and not self._reusable_target(current, target, desired[target])
                     )
-            accepted_fingerprint=fingerprint({'header':header.fingerprint,'targets':{t:b.prepared.snapshot.fingerprint for t,b in builds.items()}})
-            job=self.publisher.bind_snapshot(job,snapshot_id=str(uuid4()),snapshot_fingerprint=accepted_fingerprint,config_fingerprint=config_hash,enabled=enabled,requested=effective)
+                deferred = defer_candidate and (
+                    current is None or (
+                        isinstance(current, DirectOutput)
+                        and ('presentation' in effective
+                             or current.manifest['targets']['document']['status'] == 'not-generated')
+                    )
+                )
+            if deferred:
+                # The first PDF stays not-generated. A retained PDF stays
+                # stale until the continuation resolves its freshness.
+                if paired:
+                    pending = updated['document'].fingerprint
+                else:
+                    item = prepared['document']
+                    pending = (item.snapshot.fingerprint, item.resources.fingerprint)
+                desired['document'] = fingerprint(['pending-document', pending, document_hash])
+            elif defer_candidate:
+                if paired:
+                    prepared['document'] = prepare_edit('document')
+                build_target('document', required=False)
+                builds_finished = monotonic()
+            if enabled:
+                diagnostics = list(self._located(diagnostics, prepared))
+                DiagnosticReport(tuple(diagnostics)).raise_if_errors()
+            accepted_targets = {t: b.prepared.snapshot.fingerprint for t, b in builds.items()}
+            if deferred:
+                accepted_targets['document'] = (updated['document'].fingerprint if paired
+                                                else prepared['document'].snapshot.fingerprint)
+            accepted_fingerprint = fingerprint({'header': header.fingerprint, 'targets': accepted_targets})
+            job=self.publisher.bind_snapshot(job,snapshot_id=str(uuid4()),snapshot_fingerprint=accepted_fingerprint,config_fingerprint=config_hash,enabled=enabled,requested=effective,
+                                             local_only=paired)
             title = next(iter(builds.values())).prepared.publication.root.title if builds else root.get('title', '')
-            generation = self._publish_prepared(job, builds, desired, title, clock, cancel)
+            warm = (on_presentation is not None and isinstance(current, DirectOutput)
+                    and all(current.manifest['targets'][t]['status'] in ('fresh', 'stale') for t in enabled))
+            if cached is not None and ordered:
+                report_progress(f'Check outputs and bind snapshot — {monotonic()-builds_finished:.2f} s')
+            generation = self._publish_prepared(job, builds, desired, title, clock, cancel, automatic=warm, before_commit=before_commit)
             first = ExportResult(generation, job, DiagnosticReport(tuple(diagnostics)), immutable(desired))
+        except _RefreshSettings:
+            self.publisher.set_state(job, 'superseded')
+            report_progress('Rechecking publication settings against Logseq')
+            return self._export(identity, requested=original_request, requests=requests, cancel=cancel,
+                                clock=clock, changed_only=changed_only, on_presentation=on_presentation,
+                                predecessor=job, export_started=export_started, before_commit=before_commit)
         except BuildUpdateIncomplete:
             raise
         except BaseException as error:
@@ -580,34 +976,81 @@ class NativeProcessor:
                     and error.source_uuid == 'document'):
                 # Repair needs both targets. Fence this retry against a newer request too.
                 return self._export(identity, requested=TARGETS, requests=requests, cancel=cancel,
-                                    clock=clock, changed_only=changed_only, predecessor=job)
+                                    clock=clock, changed_only=changed_only, predecessor=job, before_commit=before_commit)
             raise
 
+        def completed(result):
+            # A disabled Publication has no target pass to validate a prediction.
+            if self.direct:
+                self.build_cache.put(settings_key, header if enabled else None)
+                # Retain only the last successful metadata pair, never asset bytes.
+                base = None
+                complete = (enabled and not verify_consistency and not cancel.is_set()
+                            and all(name in builds for name in enabled))
+                if complete and update is not None and on_presentation is not None:
+                    base = (update.token, {name: prepared[name].metadata for name in enabled})
+                elif complete and update is None and on_presentation is None:
+                    # A separate Preview can finish after Auto Generate. Keep the
+                    # watcher's original observation only for identical inputs.
+                    prior = self.build_cache.get('auto-metadata')
+                    if prior and set(prior[1]) == set(enabled) and all(
+                        old.identity == identity and old.session == header.session
+                        and old.schema is prepared[name].metadata.schema
+                        and old.fingerprint == prepared[name].metadata.fingerprint
+                        for name, old in prior[1].items()
+                    ):
+                        return result
+                self.build_cache.put('auto-metadata', base)
+            return result
+
         if not ordered or 'document' not in enabled or generation.manifest['targets']['document']['status'] == 'fresh':
-            return first
+            return completed(first)
+        available = monotonic()
         on_presentation(first)
+        notified = monotonic()
         report_progress('Presentation available. Updating the Document.')
+        report_progress(f'Presentation ready {available-export_started:.2f} s after export start, '
+                        f'notification {notified-available:.2f} s')
         try:
-            if 'document' not in builds:
+            if not deferred and 'document' not in builds:
                 # A non-requested target's preparation errors were warnings in the
                 # slide phase. Run Document preflight as required to report them.
                 return self._export(identity, requested=('document',), requests=requests, cancel=cancel,
-                                    clock=clock, changed_only=changed_only, predecessor=job)
+                                    clock=clock, changed_only=changed_only, predecessor=job, before_commit=before_commit)
             # Reuse the accepted snapshot, with a new publication sequence and
             # base revision. Only the new job can publish the PDF.
+            continuation_started = monotonic()
             document = self.publisher.begin(
                 identity, session_epoch=header.session.epoch, snapshot_id=job.data['snapshotId'],
                 snapshot_fingerprint=accepted_fingerprint, config_fingerprint=document_hash,
                 enabled=enabled, requested=('document',), placement=placement,
                 predecessor=job, cancel_event=cancel)
             try:
-                final = self._publish_prepared(document, builds, desired, title, clock, cancel)
+                report_progress(f'Reserve Document update — {monotonic()-continuation_started:.2f} s')
+                if deferred:
+                    prior_count = len(diagnostics)
+                    if paired:
+                        prepared['document'] = prepare_edit('document')
+                        accepted_targets['document'] = prepared['document'].snapshot.fingerprint
+                        accepted_fingerprint = fingerprint({'header': header.fingerprint, 'targets': accepted_targets})
+                    build_target('document', required=True)
+                    diagnostics[prior_count:] = self._located(diagnostics[prior_count:], prepared)
+                    DiagnosticReport(tuple(diagnostics)).raise_if_errors()
+                    unchanged = self._reusable_target(generation, 'document', desired['document'])
+                    if paired or unchanged:
+                        # Seal the actual Document assets. An identical PDF only
+                        # needs its freshness restored.
+                        document = self.publisher.bind_snapshot(
+                            document, snapshot_id=job.data['snapshotId'], snapshot_fingerprint=accepted_fingerprint,
+                            config_fingerprint=document_hash, enabled=enabled,
+                            requested=() if unchanged else ('document',))
+                final = self._publish_prepared(document, builds, desired, title, clock, cancel, automatic=warm, before_commit=before_commit)
             except BuildUpdateIncomplete:
                 raise
             except BaseException as error:
                 self._finish_failed_job(document, cancel, error)
                 raise
-            return replace(first, generation=final, job=document)
+            return completed(ExportResult(final, document, DiagnosticReport(tuple(diagnostics)), immutable(desired)))
         except Exception:
             if not cancel.is_set():
                 report_progress('Document update failed. The published Presentation remains available.')

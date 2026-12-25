@@ -83,3 +83,23 @@ class ResolverTests(unittest.TestCase):
   self.assertEqual(resolver.resolve(replace(slide,fields={'slide_bibliography_style':f('default')}),(root,)).values['sources.slideStyle'],'default')
 
 if __name__=='__main__':unittest.main()
+
+
+def test_settings_reuse_tracks_inheritance_content_and_template():
+    root = ContentNode(P, 'publication', 'Publication')
+    chapter = ContentNode(C, 'chapter', 'Chapter', fields={'default_block_view': f('card')})
+    block = ContentNode(B, 'block', 'Text')
+    pub = AuthoringPublication(PublicationIdentity(G,P), root, 'snapshot', 'fp')
+    cold = SettingsResolver(pub, target='presentation')
+    cold.enable_reuse()
+    original = cold.resolve(block, (root, chapter))
+    warm = SettingsResolver(pub, target='presentation')
+    warm.enable_reuse(cold.resolved_snapshot())
+    assert warm.resolve(block, (root, chapter)) is original
+    formula = replace(block, parts=(ContentPart('math', 'x', block=True),))
+    assert warm.resolve(formula, (root, chapter)).values['appearance.view'] == 'plain'
+    changed = replace(chapter, fields={'default_block_view': f('statement')})
+    assert warm.resolve(block, (root, changed)).values['appearance.view'] == 'statement'
+    other = SettingsResolver(pub, target='presentation', template_defaults={'view': 'callout'})
+    other.enable_reuse(cold.resolved_snapshot())
+    assert other.resolve(block, (root, chapter)) is not original

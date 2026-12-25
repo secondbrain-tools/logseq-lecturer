@@ -64,16 +64,22 @@ class OutputLifecycle:
         self.stage = publication.stage if publication is not None else publisher.stage
         self.reconcile = publication.reconcile if publication is not None else publisher.reconcile_build
         self.direct = publication is not None
+        self.check_retained = publication.check_retained if self.direct else None
 
-    def publish(self,job,*,desired_fingerprints,display_title,renderers,created_at=None):
+    def publish(self,job,*,desired_fingerprints,display_title,renderers,created_at=None,before_commit=None):
         p = self.publisher
         current = p.published(job.identity, verify_files=False)
         current_direct = current is not None and current.build is not None and current.build.generation_id is None
         decision=decide(job,current,desired_fingerprints,display_title=display_title)
         with p.lock(job.identity) as root:
-            p.check_job(job, root)
-            retained = {target: p.retained_source(job.identity, current, target) for target in decision.carry}
+            if self.check_retained is not None:
+                retained = self.check_retained(job, root, current, decision.carry)
+            else:
+                p.check_job(job, root)
+                retained = {target: p.retained_source(job.identity, current, target) for target in decision.carry}
             if decision.no_op and current_direct == self.direct and not any(item[2] for item in retained.values()):
+                if before_commit is not None:
+                    before_commit()
                 try:
                     return self.reconcile(current, placement=job.placement)
                 finally:
@@ -86,7 +92,9 @@ class OutputLifecycle:
                 targets[target]=renderer(stage,target)
             for target in decision.carry:
                 directory, record, _ = retained[target]
-                prior = plain(record)
+                # Only top-level fields change here. Stage.manifest detaches
+                # nested inputs and dependencies once for the complete candidate.
+                prior = dict(record)
                 dependencies = []
                 for dependency in prior['dependencies']:
                     path = relative(dependency['path'])
@@ -107,4 +115,4 @@ class OutputLifecycle:
             for target in decision.missing:targets[target]={'status':'not-generated','provenance':'none'}
             manifest=stage.manifest(display_title=display_title,desired_fingerprints=desired_fingerprints,
                                     targets=targets,created_at=created_at)
-            return stage.commit(manifest)
+            return stage.commit(manifest, before_commit=before_commit)

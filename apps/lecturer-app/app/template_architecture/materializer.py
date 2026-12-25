@@ -5,7 +5,7 @@ module deliberately never deletes an object that a committed output may use.
 """
 from __future__ import annotations
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import errno
 import hashlib
 import json
@@ -16,6 +16,7 @@ import stat
 import tempfile
 from collections.abc import Mapping
 from app.logseq.native import NativeDataError, plain
+from app.performance import report_progress
 from .models import ArtifactManifest, ArtifactType, AssetMode, ResolvedComposition
 
 
@@ -77,6 +78,18 @@ def check_declared_resources(composition, captured):
 
 
 @dataclass(frozen=True)
+class GeneratedFile:
+    """Keep the digest with its immutable bytes, independent of any disk copy."""
+    data: bytes
+    sha256: str = field(init=False)
+
+    def __post_init__(self):
+        if not isinstance(self.data, bytes):
+            raise NativeDataError('GENERATED_RESOURCE_BYTES_REQUIRED')
+        object.__setattr__(self, 'sha256', digest(self.data))
+
+
+@dataclass(frozen=True)
 class CapturedResource:
     relative_path: Path
     data: bytes | None
@@ -117,18 +130,24 @@ class CompositionSnapshot:
         for name,data in files.items():
             path=safe_relative(name)
             if not isinstance(data,bytes) or path in owned:raise NativeDataError('INTRINSIC_INPUT_PATH_COLLISION',name)
-            owned[path]=CapturedResource(path,data,digest(data),artifact.id,artifact.type.value,generated);records.append((path.as_posix(),digest(data)))
+            sha256 = digest(data)
+            owned[path] = CapturedResource(path, data, sha256, artifact.id, artifact.type.value, generated)
+            records.append((path.as_posix(), sha256))
         descriptor=json.dumps({'id':artifact.id,'type':artifact.type.value,'resources':plain(artifact.resources),'files':sorted(records)},sort_keys=True,separators=(',',':')).encode()
         manifests=(*self.manifest_bytes,(artifact.type.value+'/'+artifact.id,descriptor))
         return CompositionSnapshot(tuple(owned.values()),manifests,digest(json.dumps({'base':self.fingerprint,'owner':artifact.id,'files':sorted(records),'manifest':digest(descriptor)},sort_keys=True,separators=(',',':')).encode()))
 
-    def with_generated(self, generated: Mapping[str, bytes]):
+    def with_generated(self, generated: Mapping[str, bytes | GeneratedFile]):
         resources={r.relative_path:r for r in self.resources}
-        for name,data in generated.items():
-            if not isinstance(data,bytes):raise NativeDataError('GENERATED_RESOURCE_BYTES_REQUIRED',name)
-            path=safe_relative(name)
-            previous=resources.get(path)
-            sha256 = digest(data)
+        for name, value in generated.items():
+            if isinstance(value, GeneratedFile):
+                data, sha256 = value.data, value.sha256
+            elif isinstance(value, bytes):
+                data, sha256 = value, digest(value)
+            else:
+                raise NativeDataError('GENERATED_RESOURCE_BYTES_REQUIRED', name)
+            path = safe_relative(name)
+            previous = resources.get(path)
             if previous is None or (previous.size, previous.sha256) != (len(data), sha256):
                 resources[path]=CapturedResource(path,data,sha256,'lecturer','generated',True)
         fingerprint=digest(json.dumps({'base':self.fingerprint,'files':[(r.relative_path.as_posix(),r.sha256,r.artifact_id,r.artifact_type,r.generated) for r in resources.values()]},sort_keys=True,separators=(',',':')).encode())
@@ -265,7 +284,9 @@ def _stable_source(path):
 
 class TemplateMaterializer:
     def __init__(self, *, preserve_manifests=False, cache_dir: str | Path | None = None,
-                 max_bytes=512 * 1024 * 1024, verify_hashes=False, verify_cache_object=None):
+                 max_bytes=512 * 1024 * 1024, verify_hashes=False, verify_cache_object=None, resource_cache=None, monitored_roots=()):
+        self.monitored_roots = monitored_roots
+        self.resource_cache = resource_cache
         self.verify_hashes = verify_hashes
         self.preserve_manifests = preserve_manifests
         self.cache_dir = cache_dir
@@ -325,6 +346,10 @@ class TemplateMaterializer:
         total = 0
         cache = None
         artifacts = (*composition.all_artifacts, *((composition.preset,) if composition.preset else ()))
+        reuse = self.resource_cache if not self.verify_hashes and not self.monitored_roots else None
+        key = ('template-resources', tuple((m.type.value, m.id, m.source) for m in artifacts))
+        previous = (reuse.get(key) or {}) if reuse is not None else {}
+        versions = {}
         for manifest in artifacts:
             if manifest.manifest_path is not None:
                 data = self._read_regular(manifest.manifest_path)
@@ -363,14 +388,45 @@ class TemplateMaterializer:
                     resource = CapturedResource(path, None, sha, manifest.id, manifest.type.value,
                                                 self._generated(entry), obj, size)
                 else:
-                    data = self._read_regular(entry, limit=min(remaining, APP_DISK_THRESHOLD) if spill else remaining)
+                    limit = min(remaining, APP_DISK_THRESHOLD) if spill else remaining
+                    version = _source_identity(entry.lstat()) if reuse is not None else None
+                    record = previous.get(entry)
+                    if record and record[0] == version and len(record[1]) <= limit:
+                        _, data, sha = record
+                    else:
+                        data = self._read_regular(entry, limit=limit)
+                        sha = digest(data)
+                    if reuse is not None:
+                        if version != _source_identity(entry.lstat()):
+                            raise NativeDataError('COMPOSITION_RESOURCES_CHANGED', str(entry))
+                        versions[entry] = (version, data, sha)
                     total += len(data)
-                    resource = CapturedResource(path, data, digest(data), manifest.id,
+                    resource = CapturedResource(path, data, sha, manifest.id,
                                                 manifest.type.value, self._generated(entry))
                 resources.append(resource)
+        if reuse is not None:
+            reuse.put(key, versions, size=total)
         return tuple(resources), tuple(manifests)
 
     def capture(self, composition: ResolvedComposition, *, generated: Mapping[str, bytes] | None = None):
+        cache = self.resource_cache
+        monitored = (cache is not None and self.monitored_roots and not self.verify_hashes and generated is None
+                     and self._covered(composition))
+        if monitored:
+            key = ('monitored-resources', self.cache_dir, composition.requested_output)
+            previous = cache.get(key)
+            # A resolver returns the identical object only for an unchanged
+            # monitor revision, target and normalized design selection.
+            if previous is not None and previous[0] is composition:
+                snapshot = previous[1]
+                for resource in snapshot.resources:
+                    if resource.cache_object is not None:
+                        if not resource.cache_object.exists():
+                            break  # Capture the missing object from source again.
+                        self._verify_cache_object(resource.cache_object, resource.sha256, resource.size)
+                else:
+                    report_progress(f'{composition.requested_output}: reused monitored template resources')
+                    return snapshot
         first = self._capture_once(composition)
         if self.verify_hashes:
             second = self._capture_once(composition)
@@ -394,7 +450,24 @@ class TemplateMaterializer:
                      'manifests': [(name, digest(data)) for name, data in first[1]]}
         fingerprint = digest(json.dumps(canonical, sort_keys=True, ensure_ascii=False,
                                         separators=(',', ':'), allow_nan=False).encode())
-        return CompositionSnapshot(tuple(resources.values()), first[1], fingerprint)
+        snapshot = CompositionSnapshot(tuple(resources.values()), first[1], fingerprint)
+        if monitored:
+            size = sum(r.size for r in snapshot.resources if r.data is not None)
+            size += sum(len(data) for _, data in snapshot.manifest_bytes)
+            cache.put(key, (composition, snapshot), size=size)
+        return snapshot
+
+    def _covered(self, composition):
+        artifacts = (*composition.all_artifacts, *((composition.preset,) if composition.preset else ()))
+        for artifact in artifacts:
+            for path in (artifact.source, artifact.manifest_path):
+                if path is None:
+                    continue
+                root = next((r for r in self.monitored_roots if path.is_relative_to(r)), None)
+                if root is None or any(part in {'.git', '__pycache__', 'node_modules', '.env'}
+                                       or part.startswith('.env.') for part in path.relative_to(root).parts):
+                    return False
+        return True
 
     def materialize_compile_inputs(self, composition, workspace, *, snapshot: CompositionSnapshot):
         """Use regular, read-only files within the private compiler root."""
@@ -477,6 +550,16 @@ class TemplateMaterializer:
                 raise
             return False
         return True
+
+    def direct_objects(self, snapshot: CompositionSnapshot):
+        """Supply private cache sources for validation by the Direct Output stage."""
+        cache = ImmutableResourceCache(self.cache_dir)
+        for resource in snapshot.resources:
+            obj = cache.objects / resource.sha256
+            if not obj.exists():
+                obj = self._cache_object(cache, resource)
+            # DirectStage verifies every object before the writer can use it.
+            yield resource, obj
 
     def _cache_object(self, cache, resource):
         if resource.cache_object is None:

@@ -2,6 +2,22 @@
 
 ## Current conclusion
 
+All 80 Apply tasks are complete. The [generation measurements](evidence/generation/verification.md) cover tasks 7.1–7.5. The desktop now explains an unchanged block save without scheduling a generation. On 2026-12-25, median unchanged generation with an SVG requiring Chromium fell from 1.44 s to 0.83 s in 20 paired fixture runs. The small fixture without external media showed no clear improvement. The first automatic Presentation can now appear before the first Document conversion. The full Chrome test binary still timed out printing the synthetic SVG. The headless shell completed the same export. Task 7.4 preserved the prior video and diagram cache across changes to tool checks. The [compatibility checks](evidence/generation/verification.md#media-cache-compatibility-on-2026-12-25) also confirmed SVG printing with installed Google Chrome.
+
+The original 75 tasks in sections 1–6 concluded on 2026-12-25. The [final run after restart](evidence/desktop-notices/verification.md#final-auto-generate-observation-on-2026-12-25) used one desktop session. The Presentation committed after each of two overlapping edits. The first Document job was cancelled and the replacement completed with both edits replayed. The initial unchanged export took 14.04 seconds. This observation establishes no latency guarantee. That run predates the generation measurements above.
+
+The change remains active. The six proposed requirements, companion publication and reconciliation await separate integration and review. The assessments dated 2026-12-20 below describe the scope at that time.
+
+Task 6.60 passed the [desktop ownership checks](evidence/desktop-notices/verification.md#concurrent-desktop-watchers-on-2026-12-25). Two desktop sessions had competed for one Publication. The updated desktop prevents an overlapping watcher before it starts and releases its locks when the worker exits. Previously started versions remain outside this coordination.
+
+Task 6.59 passed the [single indent and Preview recovery checks](evidence/desktop-notices/verification.md#single-indent-and-preview-recovery-on-2026-12-25). An isolated SDK move placed a paragraph on the destination Slide in Chromium and updated the PDF. The fixture checks cover timeout recovery. The reported host timeout remains unexplained.
+
+Task 6.58 passed the [editor and reconnect checks](evidence/desktop-notices/verification.md#editor-responsiveness-on-2026-12-25). Child insertion with all three features enabled took less time in the updated samples. A repeat with controls alone still took 1,447 ms. The host comparison did not reproduce a sustained UI freeze or establish why the reported connection failed.
+
+Task 6.57 passed the [grouped insertion check](evidence/desktop-notices/verification.md#grouped-insertion-on-2026-12-25). One complete observation supplied both projections of a new Slide and four moved paragraphs. Separate operations that arrive after a completed scan can still require another update.
+
+Task 6.56 passed the [paired observation checks](evidence/desktop-notices/verification.md#paired-observations-on-2026-12-25) on the isolated Linux host. The median visible edit time was 1,019 ms across ten SDK writes. The regular scan and plugin delivery both supplied usable observations. These samples do not predict performance on the author's graph. The original measurements below remain dated evidence.
+
 The user revised the goal on 2026-12-20 to retain the improvements and report measured limits. The original targets were exploratory. Task 4.2 is complete under that decision. The one-second edit target was missed, and the 250 ms Preview target was missed in the handler exercise. The measurements do not establish that either target is impossible. No latency guarantee or follow-up task was adopted. Earlier entries below preserve the goals and assessments at the time of each experiment.
 
 ### Findings for closeout on 2026-12-20

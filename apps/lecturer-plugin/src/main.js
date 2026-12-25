@@ -1,3 +1,4 @@
+import {changeNotice} from './change-notice.js';
 import {RibbonSaves} from './ribbon-saves.js';
 import {saveTextOnLeave} from './ribbon-text-input.js';
 import {formattingEntry,codeDetail} from './formatting-presentation.js';
@@ -1153,9 +1154,12 @@ async function main({ sdk, note }) {
       else if (result?.catch) result.catch(error => note('Optional hook: ' + errorText(error)));
     } catch (error) { note('Optional hook: ' + errorText(error)); }
   };
-  keepOff(() => sdk.DB.onChanged(event => { outline.dataChanged(); authoring.notify(event); if (!installer.busy) {decorator.schedule();outline.schedule(220,false);} }));
+  const changes = changeNotice(globalThis.fetch, sdk);
+  off.push(changes.dispose);
+  keepOff(() => sdk.DB.onChanged(event => { changes.notify(event); outline.dataChanged(); authoring.notify(event); if (!installer.busy) {decorator.schedule();outline.scheduleEdit();} }));
   keepOff(() => sdk.App.onRouteChanged(() => {decorator.schedule();outline.schedule();}));
   keepOff(() => sdk.App.onCurrentGraphChanged(handled(async () => {
+    changes.reset();
     hideInstallProgress(); closeReview(); setupResult(''); currentGraph = null; renderSetupStatus();
     authoring.invalidate(); ribbonSaves.invalidate(); installer.graphChanged(); runtimePromise = null; selection = null; selectionToken = null; migrationPreview=null;
     decorator.reset(); outline.invalidate();

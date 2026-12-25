@@ -1,6 +1,6 @@
 /* Lecturer 0.10.0. Generated; edit src/ and config/, then npm run build. */
 (function() { 'use strict';
-  globalThis.__logseqLecturerBuild = {"version":"0.10.0","entry":"dist/index.js","fingerprint":"e028c4a841be5825"};
+  globalThis.__logseqLecturerBuild = {"version":"0.10.0","entry":"dist/index.js","fingerprint":"2912fe81bd3d630f"};
   document.title = 'Lecturer';
   document.body.innerHTML = "<main id=\"app\">\n  <header><h1>Lecturer</h1><button id=\"close\" aria-label=\"Close Lecturer\">Close</button></header>\n  <p id=\"graph\" class=\"muted\">Connecting to Logseq...</p>\n  <nav aria-label=\"Lecturer sections\" role=\"tablist\">\n    <button data-tab=\"setup\" id=\"tab-setup\" role=\"tab\" aria-controls=\"setup\" aria-selected=\"true\" class=\"active\">Setup</button><button data-tab=\"defaults\" id=\"tab-defaults\" role=\"tab\" aria-controls=\"defaults\" aria-selected=\"false\" tabindex=\"-1\">Start values</button><button data-tab=\"styles\" id=\"tab-styles\" role=\"tab\" aria-controls=\"styles\" aria-selected=\"false\" tabindex=\"-1\">Appearance</button><button data-tab=\"help\" id=\"tab-help\" role=\"tab\" aria-controls=\"help\" aria-selected=\"false\" tabindex=\"-1\">Help</button><button data-tab=\"inspector\" id=\"inspector-tab\" role=\"tab\" aria-controls=\"inspector\" aria-selected=\"false\" tabindex=\"-1\" hidden>Selected node</button>\n  </nav>\n  <section id=\"setup\" class=\"tab active\" role=\"tabpanel\" aria-labelledby=\"tab-setup\">\n    <div id=\"legacy-notice\" class=\"setup-notice\" role=\"status\" hidden><span id=\"legacy-notice-text\"></span><button id=\"open-legacy-conversion\">Review conversion</button></div>\n    <div id=\"setup-status\" class=\"status-card\">\n      <h2 id=\"setup-status-title\" aria-live=\"polite\">Connecting to Logseq...</h2>\n      <p id=\"setup-status-text\" class=\"muted\"></p>\n      <div class=\"actions\"><button id=\"setup-primary\" class=\"primary\" hidden></button><button id=\"setup-secondary\" hidden></button></div>\n      <p id=\"setup-content-note\" class=\"muted\" hidden>Your content stays unchanged.</p>\n      <p id=\"setup-result\" class=\"muted\" role=\"status\" hidden></p>\n      <div id=\"setup-review\" class=\"setup-review\" hidden>\n        <p id=\"setup-review-status\" role=\"status\"></p>\n        <ul id=\"setup-review-lines\"></ul>\n        <p id=\"setup-review-notes\" class=\"muted\" hidden></p>\n        <ul id=\"setup-review-conflicts\" class=\"setup-conflicts\" hidden></ul>\n        <p id=\"setup-review-safe\" class=\"muted\" hidden>Existing content is not modified.</p>\n        <details id=\"setup-review-details\" hidden><summary>Show details</summary><pre id=\"setup-review-report\"></pre></details>\n        <p id=\"setup-backup-note\" class=\"warning-text\" hidden>Back up your graph before you continue.</p>\n        <div class=\"actions\"><button id=\"confirm-install\" class=\"primary\" hidden>Update now</button><button id=\"review-again\" hidden>Review again</button><button id=\"review-verify\" hidden>Check installation</button><button id=\"cancel-review\">Cancel</button></div>\n      </div>\n      <div id=\"install-progress\" hidden>\n        <p id=\"install-progress-status\" role=\"status\"></p>\n        <progress id=\"install-progress-bar\" aria-label=\"Installation progress\" value=\"0\"></progress>\n        <p id=\"install-progress-step\"></p>\n        <p id=\"install-progress-note\" role=\"status\"></p>\n      </div>\n    </div>\n    <details id=\"setup-options\" class=\"setup-section\"><summary>Options <span id=\"options-changed\" class=\"muted\" hidden>(changed)</span></summary>\n      <label class=\"check\"><input id=\"reset-names\" type=\"checkbox\">Restore renamed tags to their default names</label>\n      <label class=\"check\"><input id=\"hide-empty-lecturer\" type=\"checkbox\" checked>Hide empty Lecturer fields in Logseq</label>\n      <div class=\"actions\"><button id=\"apply-options\">Review and apply</button></div>\n    </details>\n    <details id=\"setup-maintenance\" class=\"setup-section\"><summary>Maintenance</summary>\n      <div class=\"actions\"><button id=\"verify-schema\">Check installation</button><button id=\"hide-empty-fields\">Apply hide-empty setting only</button></div>\n      <p class=\"muted\">Checking reads the graph and changes nothing. The hide-empty button reapplies the Options setting to Logseq's display without reinstalling tags.</p>\n      <p id=\"maintenance-result\" class=\"action-result\" role=\"status\" hidden></p>\n      <details id=\"rename-prefix\" class=\"migration-panel\"><summary>Rename tag prefix</summary>\n        <p class=\"muted\">Current prefix: <code id=\"current-prefix\">ll.</code>. Tag assignments and links follow the rename; text that only mentions an old tag title does not.</p>\n        <label for=\"prefix\">New prefix</label><input id=\"prefix\" value=\"ll.\" maxlength=\"33\" placeholder=\"pub.\" aria-describedby=\"prefix-error prefix-example-line\">\n        <p id=\"prefix-example-line\" class=\"muted\">Tags will look like <code id=\"prefix-example\">#ll.Slide</code>.</p>\n        <p id=\"prefix-error\" class=\"field-error\" role=\"alert\" hidden></p>\n        <div class=\"actions\"><button id=\"review-rename\">Review rename</button></div>\n      </details>\n      <details id=\"visibility-migration\" class=\"migration-panel\"><summary>Convert legacy visibility values</summary>\n        <p class=\"muted\">Preview finds old Presentation/Document visibility values without changing them.</p>\n        <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Apply converts only unambiguous values and keeps a local backup record.</p></details>\n        <div class=\"actions\"><button id=\"preview-visibility\">Preview conversion</button><button id=\"save-migration\">Save conversion report</button></div>\n        <p id=\"migration-status\" class=\"action-result\" role=\"status\">No preview yet.</p><div id=\"migration-review\" class=\"actions\"></div>\n        <label class=\"check\"><input type=\"checkbox\" id=\"migration-backup\">I have backed up this graph. Local records do not replace a graph backup.</label>\n        <div class=\"actions\"><button id=\"apply-visibility\" disabled aria-describedby=\"apply-visibility-guard\">Apply exact conversions</button></div>\n        <p id=\"apply-visibility-guard\" class=\"muted\">Run Preview conversion and confirm the backup first.</p>\n      </details>\n      <details id=\"uninstall-panel\" class=\"danger\"><summary>Remove Lecturer from this graph</summary>\n        <p class=\"warning-text\">Back up your graph first. Removal deletes only unused Lecturer tags and fields and refuses while content still uses them.</p>\n        <p class=\"muted\">Disabling the plugin instead leaves your content intact.</p>\n        <div class=\"actions\"><button id=\"preview-uninstall\">Check what blocks removal</button></div>\n        <p id=\"uninstall-check-result\" class=\"action-result\" role=\"status\" hidden></p>\n        <label for=\"confirm-uninstall\">Type <code>UNINSTALL</code> to confirm</label><input id=\"confirm-uninstall\" autocomplete=\"off\" spellcheck=\"false\" aria-describedby=\"uninstall-guard\">\n        <div class=\"actions\"><button id=\"uninstall\" class=\"destructive\" disabled>Remove unused Lecturer tags and fields</button></div>\n        <p id=\"uninstall-guard\" class=\"muted\">Enabled once the confirmation matches exactly.</p>\n      </details>\n      <p id=\"uninstall-result\" class=\"action-result\" role=\"status\" hidden></p>\n    </details>\n  </section>\n  <section id=\"defaults\" class=\"tab\" role=\"tabpanel\" aria-labelledby=\"tab-defaults\">\n    <div class=\"section-heading\"><h2>Start values</h2><button class=\"link-button help-link\" data-help=\"help-start-values\">Help</button></div>\n    <p>Choose the values a newly added tag starts with. Existing content is never backfilled.</p>\n    <details class=\"more\"><summary>How this works</summary>\n      <p class=\"muted\">Only missing values on newly added tags are initialized while the plugin is active. Saving these preferences never backfills existing content.</p>\n      <p class=\"muted\">Preferences are scoped to the current graph and stored in this plugin's settings, not a synced graph profile. An explicit Structure start value also updates its native Logseq default. The Block type field follows the actual tag and cannot be a separate default.</p>\n    </details>\n    <div class=\"defaults-toolbar\">\n      <div><label for=\"defaults-tag\">Content type</label><select id=\"defaults-tag\"></select></div>\n      <label class=\"check\"><input type=\"checkbox\" id=\"defaults-only-set\">Only fields with a start value</label>\n    </div>\n    <div id=\"defaults-fields\"></div>\n    <p id=\"defaults-empty\" class=\"muted\" hidden>No field of this content type has its own start value. Clear the filter to set one.</p>\n    <div class=\"sticky-actions\">\n      <p id=\"defaults-status\" class=\"muted\" role=\"status\"></p>\n      <div class=\"actions\"><button id=\"save-defaults\" class=\"primary\" aria-keyshortcuts=\"Control+S Meta+S\">Save start values</button><button id=\"reload-defaults\">Discard changes and reload</button></div>\n    </div>\n  </section>\n  <section id=\"inspector\" class=\"tab\" role=\"tabpanel\" aria-labelledby=\"inspector-tab\">\n    <h2>Selected node</h2><p id=\"selected-title\">Use the Lecturer block context menu or select a block and open this panel.</p>\n    <button id=\"refresh-selection\">Use current Logseq selection</button>\n    <div id=\"tag-picker\"></div><div id=\"property-editor\"></div>\n  </section>\n  <section id=\"styles\" class=\"tab\" role=\"tabpanel\" aria-labelledby=\"tab-styles\">\n    <div class=\"section-heading\"><h2>Appearance</h2><button class=\"link-button help-link\" data-help=\"help-appearance\">Help</button></div>\n    <p id=\"theme-status\" class=\"muted\">Connecting to the Logseq theme...</p>\n    <div class=\"appearance-controls\">\n      <h3>In the outline <span class=\"muted applies-now\">Applies immediately</span></h3>\n      <label class=\"check\"><input type=\"checkbox\" id=\"inline-controls\" checked>Inline Lecturer controls</label>\n      <p class=\"muted check-help\">Show Lecturer's fields and menu directly on tagged blocks.</p>\n      <label class=\"check\"><input type=\"checkbox\" id=\"compact-native-controls\" checked>Hide redundant native property controls</label>\n      <p class=\"muted check-help\">Hide Logseq's own controls for fields Lecturer already shows. Use the three-dot menu / Native fields to add any Logseq property.</p>\n      <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Only on verified Lecturer nodes. Page and Root are the default structural exceptions. Other tags, unrelated fields, expanded native sections and unknown markup stay accessible.</p></details>\n      <details class=\"native-structural-config\">\n        <summary>Structural tag allowlist</summary>\n        <p class=\"muted\">Recognize basic Logseq type tags without treating them as unrelated content tags.</p>\n        <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Exact built-in identifiers only; never display names or wildcards. Their attached fields and parents are still checked. Custom fields, unknown tags, expanded sections and Native fields remain protected.</p></details>\n        <label for=\"native-structural-tags\">Allowed structural tags</label>\n        <textarea id=\"native-structural-tags\" rows=\"3\" spellcheck=\"false\" aria-describedby=\"native-structural-help\"></textarea>\n        <p id=\"native-structural-help\" class=\"muted\">One identifier per line, for example logseq.class/Page. Include logseq.class/Root for the native parent. An empty list restores strict classification. Saved locally for this plugin installation, not to the graph.</p>\n        <div class=\"actions\"><button id=\"apply-native-structural-tags\">Save structural tags</button><button id=\"reset-native-structural-tags\">Restore Page + Root</button><span id=\"native-structural-dirty\" class=\"dirty-mark\" hidden>Unsaved changes</span></div>\n        <p id=\"native-structural-status\" class=\"muted\" aria-live=\"polite\"></p>\n      </details>\n      <label for=\"outline-mode\">Default outline view</label>\n      <select id=\"outline-mode\"><option value=\"auto\">Automatic - edit new tags, then compact</option><option value=\"minimal\">Minimal - stored values only</option><option value=\"edit\">Edit - show form fields</option></select>\n      <p class=\"muted\">Automatic opens fields after tagging and collapses clean forms when you move to another block.</p>\n      <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Automatic opens fields after tagging without taking the text cursor. Moving to another block collapses clean forms. Dirty, saving or failed forms stay open. The pencil and three-dot menu remain available. Inactive or unset values stay out of the minimal view. Text drafts are kept until saved or explicitly discarded.</p></details>\n      <h3>Editor styles <span class=\"muted applies-now\">Applies immediately</span></h3>\n      <label class=\"check\"><input type=\"checkbox\" id=\"enable-styles\" checked>Enable tag-based editor styles</label>\n      <label class=\"check\"><input type=\"checkbox\" id=\"show-labels\" checked>Show concept labels</label>\n      <p class=\"muted check-help\">Label tagged blocks with their type, such as Slide or Question.</p>\n      <p id=\"style-status\" class=\"muted\"></p>\n    </div>\n    <h3>Style configuration</h3>\n    <p class=\"muted\">Edit the JSON below or <code>config/styles.js</code>. It controls the Logseq editor only, not Reveal.js or Typst.</p>\n    <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Tag keys and property choice keys are stable machine keys, not display labels. Conditional styling reads local stored values, not an export/profile inheritance cascade.</p></details>\n    <details id=\"style-keys\" class=\"more\"><summary>Tag and choice keys</summary><div id=\"style-key-list\" class=\"key-list\"></div></details>\n    <textarea id=\"styles-json\" spellcheck=\"false\" aria-label=\"Style configuration JSON\" aria-describedby=\"styles-error\" aria-keyshortcuts=\"Control+Enter Meta+Enter\"></textarea>\n    <p id=\"styles-error\" class=\"field-error\" role=\"alert\" hidden></p>\n    <div class=\"actions\"><button id=\"apply-styles\" class=\"primary\">Validate and apply styles</button><button id=\"reset-styles\">Restore shipped styles</button><button id=\"undo-reset-styles\" hidden>Undo restore</button><span id=\"styles-dirty\" class=\"dirty-mark\" hidden>Unsaved changes</span></div>\n    <p id=\"styles-result\" class=\"action-result\" role=\"status\" hidden></p>\n  </section>\n  <section id=\"help\" class=\"tab\" role=\"tabpanel\" aria-labelledby=\"tab-help\">\n    <h2>Help</h2>\n    <details id=\"catalogue-panel\" class=\"setup-section\"><summary>Tag catalogue</summary>\n      <p class=\"muted\">Parent tags express <em>is a kind of</em>, not outline nesting. Click a tag to open its page.</p>\n      <div id=\"catalogue-tree\"></div>\n    </details>\n    <h3>Get started</h3>\n    <ol class=\"task-list\">\n      <li>Install the tags in <strong>Setup</strong> with <strong>Review and install</strong>.</li>\n      <li>Tag a page as a Lecture, then tag its blocks as slides, chapters or other content types.</li>\n      <li>Use the pencil or three-dot menu on a tagged block to set its fields.</li>\n    </ol>\n    <h3 id=\"help-content\">Content and design</h3>\n    <p>Choose a content type, a View for its appearance and an optional Tone. Layout arranges direct children, so groups can describe nested layouts. Transitions, reveal steps and sequences have their own controls.</p>\n    <p>Images and code are recognized from block content. Use + to reveal their fields, table options, captions and source settings. Inactive values remain stored. Common settings and presentation/document overrides are separate; Layout keeps its presentation scope.</p>\n    <p>Use Property actions / Preview preset to stage a warning, comparison or other preset, then save the displayed changes. Existing Callout, Question and Exercise tags remain supported for compatibility. New hints use View and Tone.</p>\n    <p>Ordinary text needs no special tag. LectureGroup collects references to Lectures for batch generation. OutputNote and Callout have different meanings.</p>\n    <h3 id=\"help-start-values\">Start values</h3>\n    <p>Start values fill missing fields when you add a Lecturer tag. Choose <strong>No start value</strong> to leave a field empty, or set a custom value per content type.</p>\n    <h3 id=\"help-appearance\">Appearance</h3>\n    <p>Outline settings change how Lecturer controls appear in Logseq. Editor styles color and label tagged blocks in the editor; they do not change exported output.</p>\n    <details class=\"more\"><summary>For plugin maintainers</summary>\n      <dl><dt>config/schema.js</dt><dd>Tag hierarchy, descriptions, contexts, fields, datatypes and native choices.</dd><dt>config/styles.js</dt><dd>Per-tag frames, labels, priorities and property-based variants.</dd><dt>src/api.js</dt><dd>All host API and DB serialization assumptions.</dd><dt>src/installer.js</dt><dd>Preflight, stable ownership, installation and guarded removal.</dd><dt>src/style-engine.js</dt><dd>Condition matching and UUID-targeted CSS generation.</dd></dl>\n      <p>Add a tag with a new permanent key, a name, parents and fields; add an optional style entry under that key. Rebuild, reload the plugin and run Review and install in Setup.</p>\n      <p>See README.md and docs/ARCHITECTURE.md for examples, migration notes and the live-host test checklist.</p>\n      <p class=\"note\">This is an authoring extension, not the Lecturer app. Schema ownership differs from the earlier Python HTTP demo; no silent adoption is performed.</p>\n    </details>\n    <h3>Troubleshooting</h3>\n    <p class=\"muted\">Diagnostics explains which native controls are hidden and shows the start-up report.</p>\n    <div class=\"actions\"><button id=\"help-diagnostics\">Open diagnostics</button></div>\n  </section>\n  <section id=\"diagnostics\" class=\"tab\" aria-labelledby=\"diagnostics-title\">\n    <div class=\"section-heading\"><h2 id=\"diagnostics-title\">Diagnostics</h2><button id=\"diagnostics-back\" class=\"small\">Back</button></div>\n    <p id=\"build-identity\" class=\"muted\"></p>\n    <h3>Native controls</h3>\n    <p>Explain why Add property and hidden-property controls are retained or suppressed. This inspection changes nothing.</p>\n    <details class=\"more\"><summary>How this works</summary><p class=\"muted\">This on-demand inspection keeps the existing hiding policy, native disclosure state, drafts and graph values unchanged. The page-title hover action is not modified.</p></details>\n    <div class=\"actions\"><button id=\"diagnose-native-controls\">Diagnose native controls</button><button id=\"copy-native-diagnostics\" disabled>Copy native report</button><button id=\"save-native-diagnostics\" disabled>Save native report</button></div>\n    <p id=\"native-diagnostics-status\" class=\"muted\" role=\"status\">Inspects up to 25 currently mounted Lecturer surfaces. Use a block's three-dot menu for that exact surface.</p>\n    <p class=\"muted\">The native report includes node UUIDs and tag/property identifiers, which may contain custom names. It omits page text, field values and raw DOM. Review before sharing. Copy report below includes the wider existing operation history.</p>\n    <pre id=\"native-diagnostics-report\" aria-live=\"polite\">No native-control snapshot collected yet.</pre>\n    <h3>Start-up</h3>\n    <p>The report can contain schema titles, graph identifiers and node UUIDs. Migration exports include old property values. Review reports before sharing.</p>\n    <button id=\"retry-graph\">Retry graph connection</button>\n    <pre id=\"startup-diagnostics\"></pre>\n  </section>\n  <section class=\"log-area\" aria-label=\"Operation report\">\n    <div class=\"log-heading\">\n      <button id=\"toggle-report\" class=\"disclosure\" aria-expanded=\"false\" aria-controls=\"report-body\"><span class=\"disclosure-mark\" aria-hidden=\"true\"></span>Operation report</button>\n      <span id=\"report-latest\" class=\"report-latest muted\"></span>\n      <div class=\"report-buttons\"><button id=\"copy-report\" class=\"small\">Copy report</button><button id=\"save-report\" class=\"small\">Save report</button></div>\n    </div>\n    <div id=\"report-body\" hidden><p class=\"muted\">Operation history is appended, not replaced by errors. Use Clear history to reset it. Local history is capped at 512 KiB.</p><pre id=\"report\">Starting Lecturer...</pre><div class=\"actions\"><button id=\"clear-report\" class=\"small\">Clear history</button></div></div>\n  </section>\n  <footer class=\"panel-footer\"><span id=\"loaded-build\">Loading version...</span><button id=\"footer-diagnostics\" class=\"link-button\">Diagnostics</button></footer>\n</main>\n<!-- Source template. Load package.json via Logseq, which runs the built dist/index.js. -->";
   const css = document.createElement('style'); css.textContent = "/* Panel roles follow host theme tokens copied by ThemeBridge. No custom.css edits. */\n:root,#app{\n --ll-panel-bg:var(--ll-ui-bg,Canvas);\n --ll-panel-surface:var(--ll-ui-surface,color-mix(in srgb,CanvasText 4%,Canvas));\n --ll-panel-text:var(--ll-ui-text,CanvasText);\n --ll-panel-muted:var(--ll-ui-muted,color-mix(in srgb,CanvasText 62%,Canvas));\n --ll-panel-border:var(--ll-ui-border,color-mix(in srgb,CanvasText 20%,Canvas));\n --ll-panel-accent:var(--ll-ui-accent,LinkText);\n --ll-panel-hover:var(--ll-ui-hover,color-mix(in srgb,CanvasText 7%,Canvas));\n --ll-panel-danger:var(--ll-ui-danger,FireBrick);\n font-family:var(--ll-ui-font,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif);\n color:var(--ll-panel-text);background:var(--ll-panel-bg);color-scheme:inherit\n}\n:root{font-size:var(--ll-ui-root-size,16px)}\n[data-ll-theme=dark]{color-scheme:dark}[data-ll-theme=light]{color-scheme:light}\n/* Sizes follow Logseq's own UI chrome (Tailwind/shui scale on a 16px root):\n   text-sm body, text-xs meta, h-8 controls, h-6 compact controls. */\n:root,#app{\n --ll-fs-xs:.75rem;--ll-fs-sm:.8125rem;--ll-fs-md:.875rem;--ll-fs-lg:1rem;--ll-fs-xl:1.125rem;\n --ll-control-h:2rem;--ll-control-h-sm:1.5rem;--ll-radius:var(--ll-ui-radius,6px)\n}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--ll-panel-bg);color:var(--ll-panel-text);font-family:var(--ll-ui-font,system-ui,sans-serif);font-size:var(--ll-fs-md);line-height:1.5;-webkit-font-smoothing:antialiased}\n::selection{background:color-mix(in srgb,var(--ll-panel-accent) 28%,transparent)}\nmain{padding:16px 20px 20px;max-width:960px;margin:auto}\nheader{display:flex;align-items:center;justify-content:space-between;gap:16px}\nh1{font-size:var(--ll-fs-xl);font-weight:600;margin:0;letter-spacing:-.005em}\nh2{font-size:var(--ll-fs-lg);font-weight:600;margin:0 0 6px}\nh3{font-size:var(--ll-fs-md);font-weight:600;margin:20px 0 6px}\np{line-height:1.55;margin:8px 0;max-width:72ch}\nnav{display:flex;gap:2px;align-items:flex-end;border-bottom:1px solid var(--ll-panel-border);margin:10px 0 16px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:none;white-space:nowrap}\nnav button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--ll-panel-muted);padding:8px 10px 7px;margin-bottom:-1px;font-weight:500}\nnav button:hover{background:none;color:var(--ll-panel-text)}\nnav button.active,nav button.active:hover{background:none;color:var(--ll-panel-text);border-bottom-color:var(--ll-panel-accent);filter:none}\nbutton{padding:5px 12px;border:1px solid var(--ll-panel-border);background:var(--ll-panel-surface);color:var(--ll-panel-text);border-radius:var(--ll-radius);cursor:pointer;font:inherit;font-size:var(--ll-fs-md);font-weight:500;line-height:20px;vertical-align:middle;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}\nbutton:hover{background:var(--ll-panel-hover)}\nbutton:active{filter:brightness(.97)}\nbutton:disabled{opacity:.5;cursor:not-allowed}\nbutton.small{padding:2px 8px;line-height:18px;font-size:var(--ll-fs-xs)}\nbutton.primary{background:var(--ll-panel-accent);color:var(--ll-panel-bg);border-color:var(--ll-panel-accent)}\nbutton.destructive{border-color:var(--ll-panel-danger);color:var(--ll-panel-danger)}\n#close{background:none;border-color:transparent;color:var(--ll-panel-muted)}#close:hover{background:var(--ll-panel-hover);color:var(--ll-panel-text)}\nlabel{display:block;font-weight:500;font-size:var(--ll-fs-md);margin:14px 0 6px}\ninput:not([type=checkbox]),textarea,select{display:block;width:100%;font:inherit;font-size:var(--ll-fs-md);min-height:var(--ll-control-h);padding:5px 10px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);background:var(--ll-panel-bg);color:var(--ll-panel-text)}\n#prefix{max-width:240px}\ninput[type=checkbox]{margin:0 8px 0 0;width:14px;height:14px;flex:none}\n.check{font-weight:400;display:flex;gap:2px;align-items:center;margin:10px 0}\ntextarea{min-height:340px;font-family:ui-monospace,monospace;font-size:var(--ll-fs-xs);line-height:1.5;tab-size:2;padding:8px 10px}\n.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}\n.tab{display:none}.tab.active{display:block}\n.muted{color:var(--ll-panel-muted);font-size:var(--ll-fs-sm)}\n.note{background:var(--ll-panel-surface);padding:10px 12px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);font-size:var(--ll-fs-sm)}\n.danger{margin:16px 0;border:1px solid color-mix(in srgb,var(--ll-panel-danger) 40%,var(--ll-panel-border));border-radius:var(--ll-radius);padding:12px 14px}\nsummary{cursor:pointer;font-weight:500;color:var(--ll-panel-text);padding:2px 0}\nsummary:hover{color:var(--ll-panel-accent)}\n.danger>summary{color:var(--ll-panel-danger)}\ncode{font-family:ui-monospace,monospace;font-size:.92em}\n.log-area{border-top:1px solid var(--ll-panel-border);margin-top:20px;padding-top:8px}\n.log-heading{display:flex;align-items:center;gap:8px;min-width:0}\npre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:var(--ll-fs-xs);line-height:1.5;max-height:260px;overflow:auto;padding:10px 12px;background:var(--ll-panel-surface);border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius)}\n.tag-entry{border-inline-start:1px solid var(--ll-panel-border);padding:8px 0 8px 14px;margin:4px 0}.tag-entry button{text-align:left;font-weight:600}.tag-entry p{margin:4px 0}.tag-entry .fields{font-size:var(--ll-fs-xs);color:var(--ll-panel-muted)}\n.base-badge{font-size:10px;text-transform:uppercase;margin-left:8px;letter-spacing:.06em;color:var(--ll-panel-muted)}\n.field-row{padding:12px 0;border-bottom:1px solid var(--ll-panel-border)}\n.field-actions{display:flex;align-items:center;gap:8px;margin-top:8px}.field-actions button{padding:2px 8px;line-height:18px;font-size:var(--ll-fs-xs)}\n.tag-choices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.tag-choices .suggested{border-color:var(--ll-panel-accent);box-shadow:inset 0 0 0 1px var(--ll-panel-accent)}.tag-choices .applied{background:var(--ll-panel-accent);color:var(--ll-panel-bg)}\ndt{font-family:ui-monospace,monospace;font-size:var(--ll-fs-sm);margin-top:12px;font-weight:600}dd{margin:4px 0;line-height:1.45}\nselect[multiple]{min-height:100px}\n.field-note{font-size:var(--ll-fs-xs);color:var(--ll-panel-muted);margin-top:4px}\nbutton:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ll-panel-accent);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){button{transition:none}}\n\n.report-buttons{display:flex;gap:4px;flex:none;margin-inline-start:auto}#report{max-height:420px;margin-top:4px}#report-body>.muted{margin:6px 0}\nbutton.disclosure{display:inline-flex;align-items:center;border:0;background:none;padding:2px 6px 2px 0;gap:6px;font-weight:500;flex:none}button.disclosure:hover{background:var(--ll-panel-hover)}\n.disclosure-mark{width:0;height:0;border-block:4.5px solid transparent;border-inline-start:7px solid currentColor;margin-inline-end:-1px;transition:transform .15s ease-out}\nbutton.disclosure[aria-expanded=true] .disclosure-mark{transform:rotate(90deg)}\n.report-latest{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--ll-fs-xs)}\n\n#install-progress{max-inline-size:42rem;margin-block:12px 18px}\n#install-progress p{margin:0;overflow-wrap:anywhere}\n#install-progress-status{font-weight:600}\n#install-progress-bar{display:block;inline-size:100%;block-size:1rem;margin-block-start:4px;accent-color:var(--ll-panel-accent)}\n#install-progress-step,#install-progress-note{font-size:.93rem}\n#install-progress-step:not(:empty),#install-progress-note:not(:empty){margin-block-start:5px}\n\n[hidden]{display:none!important}.field-group{border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);padding:10px 14px;margin:12px 0}.field-group>h3{margin:0;font-size:var(--ll-fs-md)}.field-group>summary,.migration-panel>summary{cursor:pointer;color:var(--ll-panel-text);font-weight:500}.field-group .field-row:last-child{border-bottom:0}.type-selector{padding:15px;background:var(--ll-panel-surface);border:1px solid var(--ll-panel-border);border-radius:var(--ll-ui-radius,8px)}.type-selector>button{margin-top:12px}.type-selector>label{margin-top:0}.migration-panel{padding:12px 14px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-ui-radius,8px);margin:20px 0}.field-note{line-height:1.5}\n\n.other-types{margin:15px 0}.other-types>summary{color:var(--ll-panel-muted);font-size:var(--ll-fs-sm);cursor:pointer}\n\nbutton.primary:hover{filter:brightness(.95);background:var(--ll-panel-accent)}\ninput,select,textarea{accent-color:var(--ll-panel-accent);color-scheme:inherit}\npre,code{font-family:var(--ls-font-family-code,ui-monospace,monospace)}\n#app .appearance-controls{max-width:520px;margin-bottom:18px}#app .appearance-controls select{max-width:320px}\n@media(max-width:560px){main{padding:12px 16px 16px}nav button{padding:8px 8px 7px}header{gap:10px}.field-group{padding:12px}.log-heading{flex-wrap:wrap}.report-latest{order:2;flex-basis:100%}.report-buttons{order:3;margin-inline-start:0}}\n\n/* Start-value preferences reuse the panel theme. */\n.default-row{padding:10px 0;border-bottom:1px solid var(--ll-panel-border);display:grid;grid-template-columns:minmax(120px,1fr) minmax(210px,2fr);gap:6px 16px;align-items:start}.default-row label{margin:8px 0}.default-row .default-value,.default-row .muted{grid-column:2}.default-row .muted{margin:2px 0 10px}.default-row [hidden]{display:none!important}@media(max-width:620px){.default-row{display:block}.default-row label{margin-top:12px}.default-value{margin-top:8px}}\n/* Shared property indicators: monochrome, theme-inherited, no icon font. */\n.ll-property-label{display:flex;align-items:center;gap:5px}\n.ll-property-glyph{width:1em;height:1em;flex:none;display:inline-block;vertical-align:middle;color:inherit;pointer-events:none}\n\n/* Exact structural-tag exceptions: keep the local list compact and themed. */\n#app .native-structural-config{margin:12px 0;padding:10px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius)}#app .native-structural-config summary{color:var(--ll-panel-text)}#app #native-structural-tags{min-height:82px;max-height:240px}\n/* Property help uses native disclosure for keyboard and touch access. */\n/* Inspector menus live in the plugin iframe, independently of outline styles. */\n:root,#property-editor{\n --ll-c-bg:var(--ll-panel-bg);--ll-c-text:var(--ll-panel-text);\n --ll-c-muted:var(--ll-panel-muted);--ll-c-border:var(--ll-panel-border);\n --ll-c-hover:var(--ll-panel-hover);--ll-c-focus:var(--ll-panel-accent);\n --ll-c-popover:var(--ll-panel-surface);--ll-c-popover-text:var(--ll-panel-text);\n --ll-c-radius:var(--ll-ui-radius,6px)\n}\n.ll-outline-menu{position:fixed;z-index:2147483000;max-width:calc(100vw - 12px);max-height:calc(100vh - 12px);overflow:auto;padding:7px;border:1px solid var(--ll-c-border);border-radius:var(--ll-c-radius);background:var(--ll-c-popover);color:var(--ll-c-popover-text)}\n.ll-property-picker{width:310px}\n.ll-property-picker input{margin:0 0 5px}\n.ll-property-picker button{display:block;width:100%;text-align:start;padding:6px 10px;border:0;background:transparent}\n.ll-property-picker button:hover{background:var(--ll-c-hover)}\n.ll-property-picker .ll-picker-group,.ll-property-picker .ll-picker-status{padding:7px 8px;color:var(--ll-c-muted)}\n.ll-property-picker .ll-picker-hint{display:block;margin:2px 0 0 20px;color:var(--ll-c-muted)}\n.ll-picker-intro{padding:3px 6px 6px}\n.ll-document-fallback{margin:8px 0;font-size:13px;line-height:1.5;color:var(--ll-panel-text);overflow-wrap:anywhere}\n.ll-document-fallback strong{display:block}\nheader{margin-bottom:4px}.status-card{border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);padding:14px 16px;margin:0 0 12px}.status-card h2{margin:0 0 2px;font-size:var(--ll-fs-lg)}.status-card p{margin:4px 0}.status-card .actions{margin:12px 0 4px}\n.setup-section{border-top:1px solid var(--ll-panel-border);padding:8px 0}.setup-section>summary,#setup-maintenance details>summary{color:var(--ll-panel-text)}#setup-maintenance .danger>summary{color:var(--ll-panel-danger)}\n.setup-review{margin-top:12px;padding:12px 14px;background:var(--ll-panel-surface);border-radius:var(--ll-ui-radius,6px)}.setup-review ul{margin:6px 0;padding-inline-start:20px;line-height:1.7}.setup-conflicts{color:var(--ll-panel-danger)}\n.setup-notice{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;margin:0 0 12px;border:1px solid color-mix(in srgb,var(--ll-panel-accent) 35%,var(--ll-panel-border));background:color-mix(in srgb,var(--ll-panel-accent) 6%,var(--ll-panel-bg));border-radius:var(--ll-radius);font-size:var(--ll-fs-sm)}\n.panel-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:8px;border-top:1px solid var(--ll-panel-border);font-size:var(--ll-fs-xs);color:var(--ll-panel-muted)}.panel-footer #loaded-build{font-family:ui-monospace,monospace}.link-button{border:0;background:none;padding:0;min-height:0;color:var(--ll-panel-accent);text-decoration:underline;text-underline-offset:2px;font-size:var(--ll-fs-xs)}.link-button:hover{background:none}\n.setup-review summary{color:var(--ll-panel-text);font-weight:500;font-size:var(--ll-fs-sm)}\n.field-error{color:var(--ll-panel-danger);font-size:var(--ll-fs-sm);margin:4px 0}\n\n/* Outcomes, warnings and progressive disclosure. */\n.action-result{margin:8px 0;padding:8px 12px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);background:var(--ll-panel-surface);font-size:var(--ll-fs-sm);color:var(--ll-panel-text)}\n.action-result.failed{border-color:color-mix(in srgb,var(--ll-panel-danger) 45%,var(--ll-panel-border));color:var(--ll-panel-danger)}\n#defaults-status.failed{color:var(--ll-panel-danger)}\n.warning-text{font-size:var(--ll-fs-sm);font-weight:500;color:var(--ll-panel-text)}\ndetails.more{margin:4px 0 10px}details.more>summary{font-size:var(--ll-fs-sm);font-weight:400;color:var(--ll-panel-muted)}details.more>summary:hover{color:var(--ll-panel-accent)}details.more[open]>summary{margin-bottom:2px}\n.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.section-heading h2{margin-bottom:6px}\n.applies-now{font-size:var(--ll-fs-xs);font-weight:400;margin-inline-start:6px}\n#app .appearance-controls h3:first-child{margin-top:12px}\n.check-help{margin:-6px 0 10px 22px}\n.dirty-mark{font-size:var(--ll-fs-xs);color:var(--ll-panel-muted)}\n.dirty-mark::before{content:\"\";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ll-panel-accent);margin-inline-end:6px;vertical-align:middle}\n.defaults-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:8px 20px}.defaults-toolbar>div{flex:1 1 240px;max-width:360px}.defaults-toolbar .check{margin:0 0 6px}\n.sticky-actions{position:sticky;bottom:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin-top:8px;padding:8px 0;background:var(--ll-panel-bg);border-top:1px solid var(--ll-panel-border)}.sticky-actions .actions{margin:0}.sticky-actions p{margin:0}\n.task-list{padding-inline-start:20px;margin:6px 0 12px;line-height:1.6;max-width:72ch}\n.key-list{max-height:220px;overflow:auto;font-size:var(--ll-fs-sm);padding:4px 0}.key-row{padding:2px 0}\n#diagnostics-back{flex:none}\n"; document.head.appendChild(css);
@@ -8,6 +8,7 @@
 "src/main.js": [function(module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const change_notice_js_1 = require("./change-notice.js");
 const ribbon_saves_js_1 = require("./ribbon-saves.js");
 const ribbon_text_input_js_1 = require("./ribbon-text-input.js");
 const formatting_presentation_js_1 = require("./formatting-presentation.js");
@@ -1883,12 +1884,15 @@ async function main({ sdk, note }) {
             note('Optional hook: ' + (0, startup_js_1.errorText)(error));
         }
     };
-    keepOff(() => sdk.DB.onChanged(event => { outline.dataChanged(); authoring.notify(event); if (!installer.busy) {
+    const changes = (0, change_notice_js_1.changeNotice)(globalThis.fetch, sdk);
+    off.push(changes.dispose);
+    keepOff(() => sdk.DB.onChanged(event => { changes.notify(event); outline.dataChanged(); authoring.notify(event); if (!installer.busy) {
         decorator.schedule();
-        outline.schedule(220, false);
+        outline.scheduleEdit();
     } }));
     keepOff(() => sdk.App.onRouteChanged(() => { decorator.schedule(); outline.schedule(); }));
     keepOff(() => sdk.App.onCurrentGraphChanged(handled(async () => {
+        changes.reset();
         hideInstallProgress();
         closeReview();
         setupResult('');
@@ -2012,7 +2016,595 @@ window.__logseqLecturer = (0, startup_js_1.launch)(window.logseq, main, {
     }
 });
 
-}, {"./ribbon-saves.js":"src/ribbon-saves.js","./ribbon-text-input.js":"src/ribbon-text-input.js","./formatting-presentation.js":"src/formatting-presentation.js","./ribbon-model.js":"src/ribbon-model.js","./ribbon-view.js":"src/ribbon-view.js","./ribbon-linking.js":"src/ribbon-linking.js","./property-picker.js":"src/property-picker.js","./native-structural-tags.js":"src/native-structural-tags.js","../config/native-controls.js":"config/native-controls.js","./native-diagnostics.js":"src/native-diagnostics.js","./property-glyph.js":"src/property-glyph.js","./default-settings.js":"src/default-settings.js","./defaults-ui.js":"src/defaults-ui.js","./theme.js":"src/theme.js","../config/appearance.js":"config/appearance.js","./outline-controls.js":"src/outline-controls.js","./authoring-controller.js":"src/authoring-controller.js","./authoring-defaults.js":"src/authoring-defaults.js","./native-type.js":"src/native-type.js","./publication-metadata.js":"src/publication-metadata.js","./visibility.js":"src/visibility.js","./tag-selector.js":"src/tag-selector.js","./field-ui.js":"src/field-ui.js","./property-help.js":"src/property-help.js","./content-context.js":"src/content-context.js","./authoring-contract.js":"src/authoring-contract.js","./authoring-scope.js":"src/authoring-scope.js","./authoring-presets.js":"src/authoring-presets.js","./outline-fields.js":"src/outline-fields.js","./artifact-list-control.js":"src/artifact-list-control.js","./app-component-display.js":"src/app-component-display.js","./report.js":"src/report.js","./errors.js":"src/errors.js","./startup.js":"src/startup.js","../config/schema.js":"config/schema.js","../config/styles.js":"config/styles.js","./model.js":"src/model.js","./api.js":"src/api.js","./installer.js":"src/installer.js","./setup-status.js":"src/setup-status.js","./store.js":"src/store.js","./style-engine.js":"src/style-engine.js","./node-candidates.js":"src/node-candidates.js"}],
+}, {"./change-notice.js":"src/change-notice.js","./ribbon-saves.js":"src/ribbon-saves.js","./ribbon-text-input.js":"src/ribbon-text-input.js","./formatting-presentation.js":"src/formatting-presentation.js","./ribbon-model.js":"src/ribbon-model.js","./ribbon-view.js":"src/ribbon-view.js","./ribbon-linking.js":"src/ribbon-linking.js","./property-picker.js":"src/property-picker.js","./native-structural-tags.js":"src/native-structural-tags.js","../config/native-controls.js":"config/native-controls.js","./native-diagnostics.js":"src/native-diagnostics.js","./property-glyph.js":"src/property-glyph.js","./default-settings.js":"src/default-settings.js","./defaults-ui.js":"src/defaults-ui.js","./theme.js":"src/theme.js","../config/appearance.js":"config/appearance.js","./outline-controls.js":"src/outline-controls.js","./authoring-controller.js":"src/authoring-controller.js","./authoring-defaults.js":"src/authoring-defaults.js","./native-type.js":"src/native-type.js","./publication-metadata.js":"src/publication-metadata.js","./visibility.js":"src/visibility.js","./tag-selector.js":"src/tag-selector.js","./field-ui.js":"src/field-ui.js","./property-help.js":"src/property-help.js","./content-context.js":"src/content-context.js","./authoring-contract.js":"src/authoring-contract.js","./authoring-scope.js":"src/authoring-scope.js","./authoring-presets.js":"src/authoring-presets.js","./outline-fields.js":"src/outline-fields.js","./artifact-list-control.js":"src/artifact-list-control.js","./app-component-display.js":"src/app-component-display.js","./report.js":"src/report.js","./errors.js":"src/errors.js","./startup.js":"src/startup.js","../config/schema.js":"config/schema.js","../config/styles.js":"config/styles.js","./model.js":"src/model.js","./api.js":"src/api.js","./installer.js":"src/installer.js","./setup-status.js":"src/setup-status.js","./store.js":"src/store.js","./style-engine.js":"src/style-engine.js","./node-candidates.js":"src/node-candidates.js"}],
+"src/change-notice.js": [function(module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.changeNotice = changeNotice;
+const model_js_1 = require("./model.js");
+const paired_edit_js_1 = require("./paired-edit.js");
+function changeNotice(send = globalThis.fetch, sdk) {
+    const pair = sdk && (0, paired_edit_js_1.pairedEdit)(sdk, send);
+    let latest;
+    // The random stream lives only until the plugin unloads. A range lets the
+    // desktop distinguish intentional batching from an undelivered request.
+    const stream = Array.from(crypto.getRandomValues(new Uint8Array(12)), byte => byte.toString(16).padStart(2, '0')).join('');
+    // Send only a coarse, per-stream group. Collisions just cause extra reads.
+    const salt = parseInt(stream.slice(0, 8), 16);
+    let groups = new Set();
+    function include(event) {
+        const blocks = Array.isArray(event?.blocks) ? event.blocks : [];
+        const edits = Array.isArray(event?.txData) ? event.txData : [];
+        if (!groups || !blocks.length && !edits.length || blocks.length + edits.length > 256) {
+            groups = null;
+            return;
+        }
+        const ids = [...blocks.map(model_js_1.entityId), ...edits.map(d => Array.isArray(d) ? d[0] : d?.e)];
+        for (const id of ids) {
+            if (!Number.isSafeInteger(id) || id <= 0) {
+                groups = null;
+                return;
+            }
+            const group = Math.imul(id ^ salt, 0x9e3779b1) >>> 24;
+            groups.add(group.toString(16).padStart(2, '0'));
+            if (groups.size > 32) {
+                groups = null;
+                return;
+            }
+        }
+    }
+    let sequence = 0, sent = 0;
+    let nextSend = 0, timer, pending = false, disposed = false;
+    async function flush() {
+        if (disposed)
+            return;
+        nextSend = Date.now() + 25;
+        pending = false;
+        const first = sent + 1;
+        sent = sequence;
+        const hint = groups?.size ? '&groups=' + [...groups].sort().join('') : '';
+        groups = new Set();
+        const event = latest;
+        latest = undefined;
+        const path = '/lecturer/v1/changed?stream=' + stream + '&first=' + first + '&last=' + sent + hint;
+        try {
+            if (pair && hint && event && first === sent && await pair.deliver(event, path))
+                return;
+            if (disposed)
+                return;
+            await send('http://127.0.0.1:12316' + path, {
+                method: 'POST', mode: 'cors', credentials: 'omit', redirect: 'error',
+                referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(1000)
+            });
+        }
+        catch {
+            nextSend = Date.now() + 500;
+            // Auto Generate is optional. Its independent poll also covers lost notices.
+        }
+        finally {
+            timer = undefined;
+            if (pending && !disposed)
+                schedule();
+        }
+    }
+    function notify(event) {
+        if (disposed)
+            return;
+        latest = event;
+        include(event);
+        sequence++;
+        pending = true;
+        schedule();
+    }
+    function schedule() {
+        if (timer !== undefined)
+            return;
+        const wait = nextSend - Date.now();
+        // Coalesce synchronous SDK bursts before the host starts the next render.
+        if (wait <= 0) {
+            timer = null;
+            queueMicrotask(flush);
+        }
+        else {
+            timer = setTimeout(flush, wait);
+        }
+    }
+    return { notify, reset() { latest = undefined; pair?.reset(); }, dispose() { pair?.reset(); disposed = true; clearTimeout(timer); } };
+}
+
+}, {"./model.js":"src/model.js","./paired-edit.js":"src/paired-edit.js"}],
+"src/model.js": [function(module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.entityIdent = exports.authoredTitle = exports.entityTitle = exports.entityUuid = exports.entityId = exports.identity = exports.DEFAULT_TAG_PREFIX = exports.KEY_PREFIX = exports.PLUGIN_ID = exports.LECTURER_IDENTITY = exports.UUID_RE = void 0;
+exports.uuidV5 = uuidV5;
+exports.nativeIdentity = nativeIdentity;
+exports.normalizePrefix = normalizePrefix;
+exports.attr = attr;
+exports.referenceIds = referenceIds;
+exports.keyword = keyword;
+exports.propertyType = propertyType;
+exports.propertyCardinality = propertyCardinality;
+exports.assertOwned = assertOwned;
+exports.topologicalTags = topologicalTags;
+exports.validateSchema = validateSchema;
+exports.resolveSchema = resolveSchema;
+exports.inheritedPropertyKeys = inheritedPropertyKeys;
+exports.mergeSnapshots = mergeSnapshots;
+const conditions_js_1 = require("./conditions.js");
+const sha1_js_1 = require("./sha1.js");
+exports.UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const URL_NAMESPACE = '6ba7b811-9dad-11d1-80b4-00c04fd430c8';
+/** UUID v5 for stable schema identities; no secure-context/WebCrypto dependency. */
+async function uuidV5(name, namespace) {
+    if (!exports.UUID_RE.test(namespace))
+        throw new Error('Invalid UUID namespace.');
+    const bytes = Uint8Array.from(namespace.replaceAll('-', '').match(/../g), h => parseInt(h, 16));
+    const text = new TextEncoder().encode(name);
+    const input = new Uint8Array(bytes.length + text.length);
+    input.set(bytes);
+    input.set(text, bytes.length);
+    const hash = (0, sha1_js_1.sha1)(input).slice(0, 16);
+    hash[6] = (hash[6] & 15) | 80;
+    hash[8] = (hash[8] & 63) | 128;
+    const s = [...hash].map(x => x.toString(16).padStart(2, '0')).join('');
+    return `${s.slice(0, 8)}-${s.slice(8, 12)}-${s.slice(12, 16)}-${s.slice(16, 20)}-${s.slice(20)}`;
+}
+/**
+ * Native identity of a plugin namespace: plugin ID (which the host uses to
+ * namespace owned definitions), API-key prefix, deterministic UUID namespace
+ * for tags and choices, and the default tag title prefix.
+ */
+function nativeIdentity({ pluginId, keyPrefix, uuidNamespace, defaultTagPrefix }) {
+    let namespacePromise;
+    return Object.freeze({
+        pluginId, keyPrefix, uuidNamespace, defaultTagPrefix,
+        propertyIdent: apiKey => `plugin.property.${pluginId}/${apiKey}`,
+        classNamespace: `plugin.class.${pluginId}/`,
+        async identity(key) {
+            namespacePromise ?? (namespacePromise = uuidV5(uuidNamespace, URL_NAMESPACE));
+            return uuidV5(key, await namespacePromise);
+        },
+    });
+}
+exports.LECTURER_IDENTITY = nativeIdentity({
+    pluginId: 'logseq-lecturer', keyPrefix: 'logseq_lecturer_',
+    uuidNamespace: 'urn:logseq-lecturer:schema', defaultTagPrefix: 'll.',
+});
+exports.PLUGIN_ID = exports.LECTURER_IDENTITY.pluginId;
+exports.KEY_PREFIX = exports.LECTURER_IDENTITY.keyPrefix;
+exports.DEFAULT_TAG_PREFIX = exports.LECTURER_IDENTITY.defaultTagPrefix;
+const identity = key => exports.LECTURER_IDENTITY.identity(key);
+exports.identity = identity;
+function normalizePrefix(input) {
+    const value = String(input ?? '').trim().replace(/\.$/, '');
+    if (!/^[a-z][a-z0-9_-]{0,31}$/.test(value))
+        throw new Error('Use 1-32 lowercase letters, digits, _ or -, starting with a letter (for example ll.).');
+    return `${value}.`;
+}
+function attr(entity, key) {
+    if (!entity || typeof entity !== 'object')
+        return undefined;
+    const k = key.replace(/^:/, '');
+    for (const alias of [k, `:${k}`, k.split('/').at(-1)]) {
+        if (Object.hasOwn(entity, alias))
+            return entity[alias];
+    }
+    return undefined;
+}
+const entityId = e => typeof e === 'number' ? e : attr(e, 'db/id');
+exports.entityId = entityId;
+const entityUuid = e => attr(e, 'block/uuid');
+exports.entityUuid = entityUuid;
+const entityTitle = e => attr(e, 'block/title') ?? e?.originalName ?? e?.name ?? '';
+exports.entityTitle = entityTitle;
+/** The property title an author chose, or '' while the property still carries the key that the
+ * host assigns as the title of a new property. That creation default is not a label. */
+const authoredTitle = (spec, entity) => {
+    const title = String((0, exports.entityTitle)(entity)), text = title.trim().toLowerCase();
+    return text && ![spec?.apiKey, exports.KEY_PREFIX + spec?.key, spec?.key].some(key => key && String(key).toLowerCase() === text) ? title : '';
+};
+exports.authoredTitle = authoredTitle;
+const entityIdent = e => String(attr(e, 'db/ident') ?? '').replace(/^:/, '');
+exports.entityIdent = entityIdent;
+function referenceIds(value) {
+    return (Array.isArray(value) ? value : value == null ? [] : [value]).map(exports.entityId).filter(Number.isInteger);
+}
+function keyword(value) { return String(value ?? '').replace(/^:/, ''); }
+function propertyType(e) { return keyword(attr(e, 'logseq.property/type') ?? e?.type); }
+function propertyCardinality(e) {
+    const value = attr(e, 'db/cardinality') ?? e?.schema?.cardinality;
+    return value == null ? null : keyword(value).split('/').at(-1);
+}
+function assertOwned(entity, kind) {
+    const expected = `plugin.${kind}.${exports.PLUGIN_ID}/`;
+    if (!(0, exports.entityIdent)(entity).startsWith(expected))
+        throw new Error(`Refusing to change an entity not owned by ${exports.PLUGIN_ID}: ${(0, exports.entityTitle)(entity)} (${(0, exports.entityIdent)(entity) || 'no ident'}). Python/API-created schema requires an explicit migration.`);
+}
+function topologicalTags(tags) {
+    const map = new Map(tags.map(t => [t.key, t])), done = new Set(), active = new Set(), out = [];
+    function visit(key) {
+        if (done.has(key))
+            return;
+        if (active.has(key))
+            throw new Error(`Tag inheritance cycle at ${key}.`);
+        const tag = map.get(key);
+        if (!tag)
+            throw new Error(`Unknown parent tag: ${key}.`);
+        active.add(key);
+        for (const parent of tag.parents ?? [])
+            visit(parent);
+        active.delete(key);
+        done.add(key);
+        out.push(tag);
+    }
+    for (const tag of tags)
+        visit(tag.key);
+    return out;
+}
+function validateSchema(schema) {
+    if (!schema || !Number.isInteger(schema.version) || !Array.isArray(schema.tags) || !Array.isArray(schema.properties))
+        throw new Error('Schema needs version, tags[], and properties[].');
+    const tagKeys = new Set(), names = new Set(), propertyKeys = new Set();
+    for (const tag of schema.tags) {
+        if (!/^[a-z][a-z0-9-]*$/.test(tag.key) || tagKeys.has(tag.key))
+            throw new Error(`Invalid or duplicate tag key: ${tag.key}`);
+        if (!/^[A-Za-z][A-Za-z0-9_.-]*$/.test(tag.name) || names.has(tag.name.toLowerCase()))
+            throw new Error(`Invalid or duplicate tag name: ${tag.name}`);
+        if (!Array.isArray(tag.parents) || !Array.isArray(tag.properties))
+            throw new Error(`Tag ${tag.key} needs parents[] and properties[].`);
+        tagKeys.add(tag.key);
+        names.add(tag.name.toLowerCase());
+    }
+    for (const p of schema.properties) {
+        if (!/^[a-z][a-z0-9_]*$/.test(p.key) || propertyKeys.has(p.key))
+            throw new Error(`Invalid or duplicate property key: ${p.key}`);
+        propertyKeys.add(p.key);
+        if (!['default', 'number', 'node', 'date', 'checkbox', 'url'].includes(p.type))
+            throw new Error(`Unsupported datatype: ${p.type}`);
+        if (!['one', 'many'].includes(p.cardinality))
+            throw new Error(`Invalid cardinality: ${p.key}`);
+        if (typeof p.label !== 'string' || !p.label.trim())
+            throw new Error(`Property ${p.key} needs a label.`);
+        if (p.choices) {
+            if (p.type !== 'default' || !Array.isArray(p.choices) || !p.choices.length)
+                throw new Error(`Choices currently require a non-empty text choice list: ${p.key}`);
+            const ids = new Set(), labels = new Set();
+            for (const c of p.choices) {
+                if (!/^[a-z0-9][a-z0-9-]*$/.test(c.key) || ids.has(c.key) || !c.label || labels.has(c.label.toLowerCase()))
+                    throw new Error(`Invalid or duplicate choice in ${p.key}`);
+                ids.add(c.key);
+                labels.add(c.label.toLowerCase());
+                if (c.kinds && (!Array.isArray(c.kinds) || c.kinds.some(k => !['content', 'table'].includes(k))))
+                    throw new Error(`Invalid choice context: ${p.key}`);
+            }
+        }
+        if (p.nodeTags && (p.type !== 'node' || p.nodeTags.some(k => !tagKeys.has(k))))
+            throw new Error(`Invalid nodeTags for ${p.key}`);
+    }
+    for (const tag of schema.tags) {
+        for (const key of tag.properties)
+            if (!propertyKeys.has(key))
+                throw new Error(`Unknown property ${key} on ${tag.key}`);
+        for (const key of tag.contexts ?? [])
+            if (!tagKeys.has(key))
+                throw new Error(`Unknown context ${key}`);
+    }
+    for (const p of schema.properties) {
+        if (p.ui?.showWhen)
+            (0, conditions_js_1.validateCondition)(p.ui.showWhen, propertyKeys);
+        for (const c of p.choices ?? [])
+            if (c.when)
+                (0, conditions_js_1.validateCondition)(c.when, propertyKeys);
+        if (p.ui?.content && (!Array.isArray(p.ui.content) || p.ui.content.some(k => !schema.authoring?.contentKinds?.includes(k))))
+            throw new Error(`Unknown content kind: ${p.key}`);
+        if (p.export && (!['shared', 'presentation', 'document'].includes(p.export.target) || typeof p.export.path !== 'string' || !Array.isArray(p.export.legacy)))
+            throw new Error(`Invalid export contract: ${p.key}`);
+        if (p.ui?.hideWhenEmpty !== undefined && typeof p.ui.hideWhenEmpty !== 'boolean')
+            throw new Error(`hideWhenEmpty must be boolean: ${p.key}`);
+    }
+    for (const p of schema.properties)
+        if (p.nativeDefaultChoice !== undefined && (p.cardinality !== 'one' || !p.choices?.some(c => c.key === p.nativeDefaultChoice)))
+            throw new Error(`Invalid native default choice: ${p.key}`);
+    for (const tag of schema.tags)
+        for (const [key, value] of Object.entries(tag.defaults ?? {})) {
+            const p = schema.properties.find(p => p.key === key);
+            if (!p || !inheritedPropertyKeys(schema, [tag.key]).includes(key))
+                throw new Error(`Default on ${tag.key} refers to an unavailable property: ${key}`);
+            const values = Array.isArray(value) ? value : [value];
+            if (p.cardinality === 'one' && Array.isArray(value))
+                throw new Error(`Multiple default values for single property: ${key}`);
+            if (!p.choices || values.some(v => !p.choices.some(c => c.key === v)))
+                throw new Error(`Invalid default choice: ${key}`);
+        }
+    const selectors = new Set();
+    for (const selector of schema.selectors ?? []) {
+        if (!/^[a-z][a-z0-9-]*$/.test(selector.key) || selectors.has(selector.key) || !tagKeys.has(selector.parentTag) || selector.selection !== 'single' || selector.source !== 'actual-tags')
+            throw new Error(`Invalid tag selector: ${selector.key}`);
+        if (selector.nativeProperty && !propertyKeys.has(selector.nativeProperty))
+            throw new Error('Unknown native selector property.');
+        selectors.add(selector.key);
+    }
+    for (const item of schema.retiredAssociations ?? [])
+        if (!tagKeys.has(item.tag) || !Array.isArray(item.properties) || item.properties.some(k => !propertyKeys.has(k)))
+            throw new Error('Invalid retired association.');
+    const presetKeys = new Set();
+    for (const preset of schema.presets ?? []) {
+        if (presetKeys.has(preset.key) || !preset.label || !Array.isArray(preset.types) || !preset.values)
+            throw new Error('Invalid authoring preset.');
+        presetKeys.add(preset.key);
+        for (const type of preset.types) {
+            if (!tagKeys.has(type))
+                throw new Error(`Unknown preset type: ${type}`);
+            const allowed = inheritedPropertyKeys(schema, [type]);
+            for (const [key, value] of Object.entries(preset.values)) {
+                const p = schema.properties.find(p => p.key === key);
+                if (!p || !allowed.includes(key) || p.choices && !p.choices.some(c => c.key === value))
+                    throw new Error(`Invalid preset field: ${key}`);
+            }
+        }
+    }
+    topologicalTags(schema.tags);
+    return schema;
+}
+async function resolveSchema(schema, native = exports.LECTURER_IDENTITY) {
+    validateSchema(schema);
+    const tags = await Promise.all(topologicalTags(schema.tags).map(async (t) => ({ ...t, uuid: await native.identity(`tag:${t.key}`) })));
+    const properties = await Promise.all(schema.properties.map(async (p) => ({ ...p, apiKey: native.keyPrefix + p.key,
+        choices: p.choices ? await Promise.all(p.choices.map(async (c) => ({ ...c, uuid: await native.identity(`choice:${p.key}:${c.key}`) }))) : undefined
+    })));
+    return { ...schema, tags, properties };
+}
+function inheritedPropertyKeys(schema, tagKeys) {
+    const selected = new Set(tagKeys), result = new Set();
+    const byKey = new Map(schema.tags.map(t => [t.key, t]));
+    function visit(key) { const t = byKey.get(key); if (!t)
+        return; for (const parent of t.parents)
+        visit(parent); for (const p of t.properties)
+        result.add(p); }
+    for (const key of selected)
+        visit(key);
+    return [...result];
+}
+function mergeSnapshots(old, current) {
+    const merge = (a = [], b = []) => [...new Map([...a, ...b].map(x => [x.key, x])).values()];
+    return { version: current.version, tags: merge(old?.tags, current.tags), properties: merge(old?.properties, current.properties).map(p => {
+            const prev = old?.properties?.find(x => x.key === p.key);
+            return { ...p, choices: merge(prev?.choices, p.choices) };
+        }) };
+}
+
+}, {"./conditions.js":"src/conditions.js","./sha1.js":"src/sha1.js"}],
+"src/conditions.js": [function(module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.validateCondition = validateCondition;
+exports.matches = matches;
+const OPERATORS = ['equals', 'includes', 'exists', 'gt', 'gte', 'lt', 'lte'];
+function validateCondition(c, propertyKeys) {
+    if (!c || typeof c !== 'object')
+        throw new Error('A condition must be an object.');
+    if (Object.hasOwn(c, 'all') || Object.hasOwn(c, 'any')) {
+        if (Object.hasOwn(c, 'all') && Object.hasOwn(c, 'any'))
+            throw new Error('Choose either all or any at each condition level.');
+        if (Object.hasOwn(c, 'property') || OPERATORS.some(op => Object.hasOwn(c, op)))
+            throw new Error('Do not combine all/any and a direct comparison in one condition.');
+        const list = c.all ?? c.any;
+        if (!Array.isArray(list) || !list.length)
+            throw new Error('all/any requires non-empty conditions.');
+        for (const item of list)
+            validateCondition(item, propertyKeys);
+        return;
+    }
+    if (!propertyKeys.has(c.property))
+        throw new Error(`Unknown condition property: ${c.property}`);
+    if (OPERATORS.filter(op => Object.hasOwn(c, op)).length !== 1)
+        throw new Error('Use exactly one comparison per style condition.');
+    if (Object.hasOwn(c, 'exists') && typeof c.exists !== 'boolean')
+        throw new Error('exists must be boolean.');
+    for (const op of ['gt', 'gte', 'lt', 'lte'])
+        if (Object.hasOwn(c, op) && !Number.isFinite(c[op]))
+            throw new Error('Numeric comparisons require a finite number.');
+}
+function matches(c, values) {
+    if (c.all)
+        return c.all.every(x => matches(x, values));
+    if (c.any)
+        return c.any.some(x => matches(x, values));
+    const value = values[c.property];
+    if (Object.hasOwn(c, 'exists'))
+        return (value !== undefined && value !== null && value !== '') === c.exists;
+    if (Object.hasOwn(c, 'equals'))
+        return value === c.equals;
+    if (Object.hasOwn(c, 'includes'))
+        return Array.isArray(value) ? value.includes(c.includes) : false;
+    if (typeof value !== 'number' || !Number.isFinite(value))
+        return false;
+    if (Object.hasOwn(c, 'gt'))
+        return value > c.gt;
+    if (Object.hasOwn(c, 'gte'))
+        return value >= c.gte;
+    if (Object.hasOwn(c, 'lt'))
+        return value < c.lt;
+    if (Object.hasOwn(c, 'lte'))
+        return value <= c.lte;
+    return false;
+}
+
+}, {}],
+"src/sha1.js": [function(module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.sha1 = sha1;
+/**
+ * SHA-1 for UUID v5 identity generation ONLY; not for passwords or authentication.
+ * Pure byte operations avoid crypto.subtle, which is absent in some iframe origins.
+ * Compared against node:crypto and published UUID vectors in tests/sha1.test.js.
+ */
+function sha1(bytes) {
+    if (!(bytes instanceof Uint8Array))
+        throw new TypeError('sha1 expects Uint8Array');
+    const size = Math.ceil((bytes.length + 9) / 64) * 64;
+    const data = new Uint8Array(size);
+    data.set(bytes);
+    data[bytes.length] = 0x80;
+    const view = new DataView(data.buffer);
+    view.setUint32(size - 8, Math.floor(bytes.length / 0x20000000), false);
+    view.setUint32(size - 4, (bytes.length * 8) >>> 0, false);
+    const rot = (n, bits) => (n << bits) | (n >>> (32 - bits));
+    let h0 = 0x67452301, h1 = 0xefcdab89, h2 = 0x98badcfe, h3 = 0x10325476, h4 = 0xc3d2e1f0;
+    const w = new Uint32Array(80);
+    for (let offset = 0; offset < size; offset += 64) {
+        for (let t = 0; t < 16; t++)
+            w[t] = view.getUint32(offset + t * 4, false);
+        for (let t = 16; t < 80; t++)
+            w[t] = rot(w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16], 1);
+        let a = h0, b = h1, c = h2, d = h3, e = h4;
+        for (let t = 0; t < 80; t++) {
+            let f, k;
+            if (t < 20) {
+                f = (b & c) | (~b & d);
+                k = 0x5a827999;
+            }
+            else if (t < 40) {
+                f = b ^ c ^ d;
+                k = 0x6ed9eba1;
+            }
+            else if (t < 60) {
+                f = (b & c) | (b & d) | (c & d);
+                k = 0x8f1bbcdc;
+            }
+            else {
+                f = b ^ c ^ d;
+                k = 0xca62c1d6;
+            }
+            const next = (rot(a, 5) + f + e + k + w[t]) >>> 0;
+            e = d;
+            d = c;
+            c = rot(b, 30);
+            b = a;
+            a = next;
+        }
+        h0 = (h0 + a) >>> 0;
+        h1 = (h1 + b) >>> 0;
+        h2 = (h2 + c) >>> 0;
+        h3 = (h3 + d) >>> 0;
+        h4 = (h4 + e) >>> 0;
+    }
+    const out = new Uint8Array(20), output = new DataView(out.buffer);
+    [h0, h1, h2, h3, h4].forEach((v, i) => output.setUint32(i * 4, v, false));
+    return out;
+}
+
+}, {}],
+"src/paired-edit.js": [function(module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.pairedEdit = pairedEdit;
+const model_js_1 = require("./model.js");
+const endpoint = 'http://127.0.0.1:12316/lecturer/v2/';
+const marker = '[?e :db/ident :logseq.kv/local-graph-uuid]';
+const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
+const fields = new Set(['updatedAt', 'createdAt', 'classPropertyIdents', 'parent', 'txId', 'id',
+    'positionedProperties', 'refsCount', 'rawTitle', 'uuid', 'order', 'title', 'page', 'hasChildren?']);
+const encoder = new TextEncoder();
+const hex = bytes => Array.from(new Uint8Array(bytes), x => x.toString(16).padStart(2, '0')).join('');
+function simple(b) {
+    return Object.keys(b).every(k => fields.has(k)) && b.refsCount === 0 &&
+        b.classPropertyIdents?.length === 0 && !Object.keys(b.positionedProperties ?? {}).length &&
+        typeof b.title === 'string' && b.rawTitle === b.title && !/[[#@]|\(\(|\{\{|logseq:\/\//i.test(b.title);
+}
+function pairedEdit(sdk, send) {
+    let epoch = 0, graphRead;
+    function reset() {
+        epoch++;
+        graphRead = undefined;
+    }
+    async function graphId() {
+        const rows = await sdk.DB.datascriptQuery('[:find (pull ?e [*]) :where ' + marker + ']');
+        const graph = rows?.[0]?.[0]?.[':kv/value'];
+        return rows?.length === 1 && uuid.test(graph) ? graph : null;
+    }
+    async function deliver(event, hint) {
+        const blocks = event?.blocks;
+        if (!Array.isArray(blocks) || !blocks.length || blocks.length > 32 ||
+            event.txData?.length || event.deletedBlockUuids?.length || !sdk.FileStorage)
+            return false;
+        const generation = epoch;
+        const nonce = hex(crypto.getRandomValues(new Uint8Array(16)));
+        const options = { mode: 'cors', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
+            signal: AbortSignal.timeout(1500) };
+        const response = await send(endpoint + 'offer?nonce=' + nonce, options);
+        if (response.status !== 200 || generation !== epoch)
+            return false;
+        const { name, ticket, ids, proof } = await response.json();
+        if (typeof name !== 'string' || !/^preview-[0-9a-f]{32}$/.test(name) || !/^[0-9a-f]{32}$/.test(ticket) ||
+            !Array.isArray(ids) || ids.length > 10000)
+            return false;
+        const [secret, graph] = await Promise.all([sdk.FileStorage.getItem(name), graphRead ?? (graphRead = graphId())]);
+        if (!graph || typeof secret !== 'string' || !/^[0-9a-f]{64}$/.test(secret))
+            return false;
+        const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+        const sign = async (text) => hex(await crypto.subtle.sign('HMAC', key, encoder.encode(text)));
+        const prefix = nonce + ':' + ticket + ':' + graph;
+        if (proof !== await sign('offer:' + prefix + ':' + ids.join(',')))
+            return false;
+        const tracked = async (id, kind = 'block') => Number.isSafeInteger(id) && ids.includes(await sign(kind + ':' + prefix + ':' + id));
+        async function submit(edit) {
+            const payload = JSON.stringify({ ticket, graph, hint, ...edit });
+            const body = await sign('edit:' + payload) + '\n' + payload;
+            if (generation !== epoch || options.signal.aborted || encoder.encode(body).length > 128 * 1024)
+                return false;
+            return (await send(endpoint + 'edit', { ...options, method: 'POST', body })).status === 204;
+        }
+        if ((await Promise.all(blocks.map(b => tracked((0, model_js_1.entityId)(b), 'schema')))).some(Boolean))
+            return submit({ schema: true });
+        if (blocks.length > 2)
+            return false;
+        // Logseq reports the parent alongside an insertion. Never project two
+        // unrelated changes, or forward any expanded SDK relationship.
+        const child = blocks.length === 1 ? blocks[0] :
+            blocks.find(b => blocks.some(p => p !== b && (0, model_js_1.entityId)(p) === (0, model_js_1.entityId)(b.parent)));
+        if (!child || !uuid.test((0, model_js_1.entityUuid)(child)))
+            return false;
+        const id = (0, model_js_1.entityId)(child), parent = (0, model_js_1.entityId)(child.parent), page = (0, model_js_1.entityId)(child.page);
+        const known = await tracked(id);
+        if (!await tracked(parent) || (blocks.length === 2 && known))
+            return false;
+        let edit;
+        if (known && simple(child)) {
+            edit = { text: { id, uuid: child.uuid, title: child.title, parent, page, order: child.order, updated: child.updatedAt } };
+        }
+        else {
+            // Logseq creates a slide with two writes. Let an immediate addBlockTag
+            // settle before reading the inserted row. Text edits never wait here.
+            if (!known)
+                await new Promise(resolve => setTimeout(resolve, 150));
+            if (generation !== epoch)
+                return false;
+            const term = '[?e :block/uuid #uuid "' + (0, model_js_1.entityUuid)(child) + '"]';
+            const rows = (await sdk.DB.datascriptQuery('[:find (pull ?e [*]) :where (or ' +
+                marker + ' ' + term + ')]')).map(([row]) => row);
+            const row = rows.find(r => r.uuid === (0, model_js_1.entityUuid)(child));
+            if (rows.length !== 2 || !rows.some(r => r[':kv/value'] === graph) ||
+                row?.id !== id || row.parent?.id !== parent || row.page?.id !== page)
+                return false;
+            edit = { row };
+        }
+        return submit(edit);
+    }
+    return { async deliver(event, hint) {
+            try {
+                return await deliver(event, hint);
+            }
+            catch {
+                graphRead = undefined;
+                return false;
+            }
+        }, reset };
+}
+
+}, {"./model.js":"src/model.js"}],
 "src/ribbon-saves.js": [function(module, exports, require) {
 "use strict";
 var __classPrivateFieldGet = (this && this.__classPrivateFieldGet) || function (receiver, state, kind, f) {
@@ -2657,390 +3249,6 @@ function compactValues(model, inv) {
 }
 
 }, {"./model.js":"src/model.js","./field-ui.js":"src/field-ui.js","./artifact-list.js":"src/artifact-list.js"}],
-"src/model.js": [function(module, exports, require) {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.entityIdent = exports.authoredTitle = exports.entityTitle = exports.entityUuid = exports.entityId = exports.identity = exports.DEFAULT_TAG_PREFIX = exports.KEY_PREFIX = exports.PLUGIN_ID = exports.LECTURER_IDENTITY = exports.UUID_RE = void 0;
-exports.uuidV5 = uuidV5;
-exports.nativeIdentity = nativeIdentity;
-exports.normalizePrefix = normalizePrefix;
-exports.attr = attr;
-exports.referenceIds = referenceIds;
-exports.keyword = keyword;
-exports.propertyType = propertyType;
-exports.propertyCardinality = propertyCardinality;
-exports.assertOwned = assertOwned;
-exports.topologicalTags = topologicalTags;
-exports.validateSchema = validateSchema;
-exports.resolveSchema = resolveSchema;
-exports.inheritedPropertyKeys = inheritedPropertyKeys;
-exports.mergeSnapshots = mergeSnapshots;
-const conditions_js_1 = require("./conditions.js");
-const sha1_js_1 = require("./sha1.js");
-exports.UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const URL_NAMESPACE = '6ba7b811-9dad-11d1-80b4-00c04fd430c8';
-/** UUID v5 for stable schema identities; no secure-context/WebCrypto dependency. */
-async function uuidV5(name, namespace) {
-    if (!exports.UUID_RE.test(namespace))
-        throw new Error('Invalid UUID namespace.');
-    const bytes = Uint8Array.from(namespace.replaceAll('-', '').match(/../g), h => parseInt(h, 16));
-    const text = new TextEncoder().encode(name);
-    const input = new Uint8Array(bytes.length + text.length);
-    input.set(bytes);
-    input.set(text, bytes.length);
-    const hash = (0, sha1_js_1.sha1)(input).slice(0, 16);
-    hash[6] = (hash[6] & 15) | 80;
-    hash[8] = (hash[8] & 63) | 128;
-    const s = [...hash].map(x => x.toString(16).padStart(2, '0')).join('');
-    return `${s.slice(0, 8)}-${s.slice(8, 12)}-${s.slice(12, 16)}-${s.slice(16, 20)}-${s.slice(20)}`;
-}
-/**
- * Native identity of a plugin namespace: plugin ID (which the host uses to
- * namespace owned definitions), API-key prefix, deterministic UUID namespace
- * for tags and choices, and the default tag title prefix.
- */
-function nativeIdentity({ pluginId, keyPrefix, uuidNamespace, defaultTagPrefix }) {
-    let namespacePromise;
-    return Object.freeze({
-        pluginId, keyPrefix, uuidNamespace, defaultTagPrefix,
-        propertyIdent: apiKey => `plugin.property.${pluginId}/${apiKey}`,
-        classNamespace: `plugin.class.${pluginId}/`,
-        async identity(key) {
-            namespacePromise ?? (namespacePromise = uuidV5(uuidNamespace, URL_NAMESPACE));
-            return uuidV5(key, await namespacePromise);
-        },
-    });
-}
-exports.LECTURER_IDENTITY = nativeIdentity({
-    pluginId: 'logseq-lecturer', keyPrefix: 'logseq_lecturer_',
-    uuidNamespace: 'urn:logseq-lecturer:schema', defaultTagPrefix: 'll.',
-});
-exports.PLUGIN_ID = exports.LECTURER_IDENTITY.pluginId;
-exports.KEY_PREFIX = exports.LECTURER_IDENTITY.keyPrefix;
-exports.DEFAULT_TAG_PREFIX = exports.LECTURER_IDENTITY.defaultTagPrefix;
-const identity = key => exports.LECTURER_IDENTITY.identity(key);
-exports.identity = identity;
-function normalizePrefix(input) {
-    const value = String(input ?? '').trim().replace(/\.$/, '');
-    if (!/^[a-z][a-z0-9_-]{0,31}$/.test(value))
-        throw new Error('Use 1-32 lowercase letters, digits, _ or -, starting with a letter (for example ll.).');
-    return `${value}.`;
-}
-function attr(entity, key) {
-    if (!entity || typeof entity !== 'object')
-        return undefined;
-    const k = key.replace(/^:/, '');
-    for (const alias of [k, `:${k}`, k.split('/').at(-1)]) {
-        if (Object.hasOwn(entity, alias))
-            return entity[alias];
-    }
-    return undefined;
-}
-const entityId = e => typeof e === 'number' ? e : attr(e, 'db/id');
-exports.entityId = entityId;
-const entityUuid = e => attr(e, 'block/uuid');
-exports.entityUuid = entityUuid;
-const entityTitle = e => attr(e, 'block/title') ?? e?.originalName ?? e?.name ?? '';
-exports.entityTitle = entityTitle;
-/** The property title an author chose, or '' while the property still carries the key that the
- * host assigns as the title of a new property. That creation default is not a label. */
-const authoredTitle = (spec, entity) => {
-    const title = String((0, exports.entityTitle)(entity)), text = title.trim().toLowerCase();
-    return text && ![spec?.apiKey, exports.KEY_PREFIX + spec?.key, spec?.key].some(key => key && String(key).toLowerCase() === text) ? title : '';
-};
-exports.authoredTitle = authoredTitle;
-const entityIdent = e => String(attr(e, 'db/ident') ?? '').replace(/^:/, '');
-exports.entityIdent = entityIdent;
-function referenceIds(value) {
-    return (Array.isArray(value) ? value : value == null ? [] : [value]).map(exports.entityId).filter(Number.isInteger);
-}
-function keyword(value) { return String(value ?? '').replace(/^:/, ''); }
-function propertyType(e) { return keyword(attr(e, 'logseq.property/type') ?? e?.type); }
-function propertyCardinality(e) {
-    const value = attr(e, 'db/cardinality') ?? e?.schema?.cardinality;
-    return value == null ? null : keyword(value).split('/').at(-1);
-}
-function assertOwned(entity, kind) {
-    const expected = `plugin.${kind}.${exports.PLUGIN_ID}/`;
-    if (!(0, exports.entityIdent)(entity).startsWith(expected))
-        throw new Error(`Refusing to change an entity not owned by ${exports.PLUGIN_ID}: ${(0, exports.entityTitle)(entity)} (${(0, exports.entityIdent)(entity) || 'no ident'}). Python/API-created schema requires an explicit migration.`);
-}
-function topologicalTags(tags) {
-    const map = new Map(tags.map(t => [t.key, t])), done = new Set(), active = new Set(), out = [];
-    function visit(key) {
-        if (done.has(key))
-            return;
-        if (active.has(key))
-            throw new Error(`Tag inheritance cycle at ${key}.`);
-        const tag = map.get(key);
-        if (!tag)
-            throw new Error(`Unknown parent tag: ${key}.`);
-        active.add(key);
-        for (const parent of tag.parents ?? [])
-            visit(parent);
-        active.delete(key);
-        done.add(key);
-        out.push(tag);
-    }
-    for (const tag of tags)
-        visit(tag.key);
-    return out;
-}
-function validateSchema(schema) {
-    if (!schema || !Number.isInteger(schema.version) || !Array.isArray(schema.tags) || !Array.isArray(schema.properties))
-        throw new Error('Schema needs version, tags[], and properties[].');
-    const tagKeys = new Set(), names = new Set(), propertyKeys = new Set();
-    for (const tag of schema.tags) {
-        if (!/^[a-z][a-z0-9-]*$/.test(tag.key) || tagKeys.has(tag.key))
-            throw new Error(`Invalid or duplicate tag key: ${tag.key}`);
-        if (!/^[A-Za-z][A-Za-z0-9_.-]*$/.test(tag.name) || names.has(tag.name.toLowerCase()))
-            throw new Error(`Invalid or duplicate tag name: ${tag.name}`);
-        if (!Array.isArray(tag.parents) || !Array.isArray(tag.properties))
-            throw new Error(`Tag ${tag.key} needs parents[] and properties[].`);
-        tagKeys.add(tag.key);
-        names.add(tag.name.toLowerCase());
-    }
-    for (const p of schema.properties) {
-        if (!/^[a-z][a-z0-9_]*$/.test(p.key) || propertyKeys.has(p.key))
-            throw new Error(`Invalid or duplicate property key: ${p.key}`);
-        propertyKeys.add(p.key);
-        if (!['default', 'number', 'node', 'date', 'checkbox', 'url'].includes(p.type))
-            throw new Error(`Unsupported datatype: ${p.type}`);
-        if (!['one', 'many'].includes(p.cardinality))
-            throw new Error(`Invalid cardinality: ${p.key}`);
-        if (typeof p.label !== 'string' || !p.label.trim())
-            throw new Error(`Property ${p.key} needs a label.`);
-        if (p.choices) {
-            if (p.type !== 'default' || !Array.isArray(p.choices) || !p.choices.length)
-                throw new Error(`Choices currently require a non-empty text choice list: ${p.key}`);
-            const ids = new Set(), labels = new Set();
-            for (const c of p.choices) {
-                if (!/^[a-z0-9][a-z0-9-]*$/.test(c.key) || ids.has(c.key) || !c.label || labels.has(c.label.toLowerCase()))
-                    throw new Error(`Invalid or duplicate choice in ${p.key}`);
-                ids.add(c.key);
-                labels.add(c.label.toLowerCase());
-                if (c.kinds && (!Array.isArray(c.kinds) || c.kinds.some(k => !['content', 'table'].includes(k))))
-                    throw new Error(`Invalid choice context: ${p.key}`);
-            }
-        }
-        if (p.nodeTags && (p.type !== 'node' || p.nodeTags.some(k => !tagKeys.has(k))))
-            throw new Error(`Invalid nodeTags for ${p.key}`);
-    }
-    for (const tag of schema.tags) {
-        for (const key of tag.properties)
-            if (!propertyKeys.has(key))
-                throw new Error(`Unknown property ${key} on ${tag.key}`);
-        for (const key of tag.contexts ?? [])
-            if (!tagKeys.has(key))
-                throw new Error(`Unknown context ${key}`);
-    }
-    for (const p of schema.properties) {
-        if (p.ui?.showWhen)
-            (0, conditions_js_1.validateCondition)(p.ui.showWhen, propertyKeys);
-        for (const c of p.choices ?? [])
-            if (c.when)
-                (0, conditions_js_1.validateCondition)(c.when, propertyKeys);
-        if (p.ui?.content && (!Array.isArray(p.ui.content) || p.ui.content.some(k => !schema.authoring?.contentKinds?.includes(k))))
-            throw new Error(`Unknown content kind: ${p.key}`);
-        if (p.export && (!['shared', 'presentation', 'document'].includes(p.export.target) || typeof p.export.path !== 'string' || !Array.isArray(p.export.legacy)))
-            throw new Error(`Invalid export contract: ${p.key}`);
-        if (p.ui?.hideWhenEmpty !== undefined && typeof p.ui.hideWhenEmpty !== 'boolean')
-            throw new Error(`hideWhenEmpty must be boolean: ${p.key}`);
-    }
-    for (const p of schema.properties)
-        if (p.nativeDefaultChoice !== undefined && (p.cardinality !== 'one' || !p.choices?.some(c => c.key === p.nativeDefaultChoice)))
-            throw new Error(`Invalid native default choice: ${p.key}`);
-    for (const tag of schema.tags)
-        for (const [key, value] of Object.entries(tag.defaults ?? {})) {
-            const p = schema.properties.find(p => p.key === key);
-            if (!p || !inheritedPropertyKeys(schema, [tag.key]).includes(key))
-                throw new Error(`Default on ${tag.key} refers to an unavailable property: ${key}`);
-            const values = Array.isArray(value) ? value : [value];
-            if (p.cardinality === 'one' && Array.isArray(value))
-                throw new Error(`Multiple default values for single property: ${key}`);
-            if (!p.choices || values.some(v => !p.choices.some(c => c.key === v)))
-                throw new Error(`Invalid default choice: ${key}`);
-        }
-    const selectors = new Set();
-    for (const selector of schema.selectors ?? []) {
-        if (!/^[a-z][a-z0-9-]*$/.test(selector.key) || selectors.has(selector.key) || !tagKeys.has(selector.parentTag) || selector.selection !== 'single' || selector.source !== 'actual-tags')
-            throw new Error(`Invalid tag selector: ${selector.key}`);
-        if (selector.nativeProperty && !propertyKeys.has(selector.nativeProperty))
-            throw new Error('Unknown native selector property.');
-        selectors.add(selector.key);
-    }
-    for (const item of schema.retiredAssociations ?? [])
-        if (!tagKeys.has(item.tag) || !Array.isArray(item.properties) || item.properties.some(k => !propertyKeys.has(k)))
-            throw new Error('Invalid retired association.');
-    const presetKeys = new Set();
-    for (const preset of schema.presets ?? []) {
-        if (presetKeys.has(preset.key) || !preset.label || !Array.isArray(preset.types) || !preset.values)
-            throw new Error('Invalid authoring preset.');
-        presetKeys.add(preset.key);
-        for (const type of preset.types) {
-            if (!tagKeys.has(type))
-                throw new Error(`Unknown preset type: ${type}`);
-            const allowed = inheritedPropertyKeys(schema, [type]);
-            for (const [key, value] of Object.entries(preset.values)) {
-                const p = schema.properties.find(p => p.key === key);
-                if (!p || !allowed.includes(key) || p.choices && !p.choices.some(c => c.key === value))
-                    throw new Error(`Invalid preset field: ${key}`);
-            }
-        }
-    }
-    topologicalTags(schema.tags);
-    return schema;
-}
-async function resolveSchema(schema, native = exports.LECTURER_IDENTITY) {
-    validateSchema(schema);
-    const tags = await Promise.all(topologicalTags(schema.tags).map(async (t) => ({ ...t, uuid: await native.identity(`tag:${t.key}`) })));
-    const properties = await Promise.all(schema.properties.map(async (p) => ({ ...p, apiKey: native.keyPrefix + p.key,
-        choices: p.choices ? await Promise.all(p.choices.map(async (c) => ({ ...c, uuid: await native.identity(`choice:${p.key}:${c.key}`) }))) : undefined
-    })));
-    return { ...schema, tags, properties };
-}
-function inheritedPropertyKeys(schema, tagKeys) {
-    const selected = new Set(tagKeys), result = new Set();
-    const byKey = new Map(schema.tags.map(t => [t.key, t]));
-    function visit(key) { const t = byKey.get(key); if (!t)
-        return; for (const parent of t.parents)
-        visit(parent); for (const p of t.properties)
-        result.add(p); }
-    for (const key of selected)
-        visit(key);
-    return [...result];
-}
-function mergeSnapshots(old, current) {
-    const merge = (a = [], b = []) => [...new Map([...a, ...b].map(x => [x.key, x])).values()];
-    return { version: current.version, tags: merge(old?.tags, current.tags), properties: merge(old?.properties, current.properties).map(p => {
-            const prev = old?.properties?.find(x => x.key === p.key);
-            return { ...p, choices: merge(prev?.choices, p.choices) };
-        }) };
-}
-
-}, {"./conditions.js":"src/conditions.js","./sha1.js":"src/sha1.js"}],
-"src/conditions.js": [function(module, exports, require) {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.validateCondition = validateCondition;
-exports.matches = matches;
-const OPERATORS = ['equals', 'includes', 'exists', 'gt', 'gte', 'lt', 'lte'];
-function validateCondition(c, propertyKeys) {
-    if (!c || typeof c !== 'object')
-        throw new Error('A condition must be an object.');
-    if (Object.hasOwn(c, 'all') || Object.hasOwn(c, 'any')) {
-        if (Object.hasOwn(c, 'all') && Object.hasOwn(c, 'any'))
-            throw new Error('Choose either all or any at each condition level.');
-        if (Object.hasOwn(c, 'property') || OPERATORS.some(op => Object.hasOwn(c, op)))
-            throw new Error('Do not combine all/any and a direct comparison in one condition.');
-        const list = c.all ?? c.any;
-        if (!Array.isArray(list) || !list.length)
-            throw new Error('all/any requires non-empty conditions.');
-        for (const item of list)
-            validateCondition(item, propertyKeys);
-        return;
-    }
-    if (!propertyKeys.has(c.property))
-        throw new Error(`Unknown condition property: ${c.property}`);
-    if (OPERATORS.filter(op => Object.hasOwn(c, op)).length !== 1)
-        throw new Error('Use exactly one comparison per style condition.');
-    if (Object.hasOwn(c, 'exists') && typeof c.exists !== 'boolean')
-        throw new Error('exists must be boolean.');
-    for (const op of ['gt', 'gte', 'lt', 'lte'])
-        if (Object.hasOwn(c, op) && !Number.isFinite(c[op]))
-            throw new Error('Numeric comparisons require a finite number.');
-}
-function matches(c, values) {
-    if (c.all)
-        return c.all.every(x => matches(x, values));
-    if (c.any)
-        return c.any.some(x => matches(x, values));
-    const value = values[c.property];
-    if (Object.hasOwn(c, 'exists'))
-        return (value !== undefined && value !== null && value !== '') === c.exists;
-    if (Object.hasOwn(c, 'equals'))
-        return value === c.equals;
-    if (Object.hasOwn(c, 'includes'))
-        return Array.isArray(value) ? value.includes(c.includes) : false;
-    if (typeof value !== 'number' || !Number.isFinite(value))
-        return false;
-    if (Object.hasOwn(c, 'gt'))
-        return value > c.gt;
-    if (Object.hasOwn(c, 'gte'))
-        return value >= c.gte;
-    if (Object.hasOwn(c, 'lt'))
-        return value < c.lt;
-    if (Object.hasOwn(c, 'lte'))
-        return value <= c.lte;
-    return false;
-}
-
-}, {}],
-"src/sha1.js": [function(module, exports, require) {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.sha1 = sha1;
-/**
- * SHA-1 for UUID v5 identity generation ONLY; not for passwords or authentication.
- * Pure byte operations avoid crypto.subtle, which is absent in some iframe origins.
- * Compared against node:crypto and published UUID vectors in tests/sha1.test.js.
- */
-function sha1(bytes) {
-    if (!(bytes instanceof Uint8Array))
-        throw new TypeError('sha1 expects Uint8Array');
-    const size = Math.ceil((bytes.length + 9) / 64) * 64;
-    const data = new Uint8Array(size);
-    data.set(bytes);
-    data[bytes.length] = 0x80;
-    const view = new DataView(data.buffer);
-    view.setUint32(size - 8, Math.floor(bytes.length / 0x20000000), false);
-    view.setUint32(size - 4, (bytes.length * 8) >>> 0, false);
-    const rot = (n, bits) => (n << bits) | (n >>> (32 - bits));
-    let h0 = 0x67452301, h1 = 0xefcdab89, h2 = 0x98badcfe, h3 = 0x10325476, h4 = 0xc3d2e1f0;
-    const w = new Uint32Array(80);
-    for (let offset = 0; offset < size; offset += 64) {
-        for (let t = 0; t < 16; t++)
-            w[t] = view.getUint32(offset + t * 4, false);
-        for (let t = 16; t < 80; t++)
-            w[t] = rot(w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16], 1);
-        let a = h0, b = h1, c = h2, d = h3, e = h4;
-        for (let t = 0; t < 80; t++) {
-            let f, k;
-            if (t < 20) {
-                f = (b & c) | (~b & d);
-                k = 0x5a827999;
-            }
-            else if (t < 40) {
-                f = b ^ c ^ d;
-                k = 0x6ed9eba1;
-            }
-            else if (t < 60) {
-                f = (b & c) | (b & d) | (c & d);
-                k = 0x8f1bbcdc;
-            }
-            else {
-                f = b ^ c ^ d;
-                k = 0xca62c1d6;
-            }
-            const next = (rot(a, 5) + f + e + k + w[t]) >>> 0;
-            e = d;
-            d = c;
-            c = rot(b, 30);
-            b = a;
-            a = next;
-        }
-        h0 = (h0 + a) >>> 0;
-        h1 = (h1 + b) >>> 0;
-        h2 = (h2 + c) >>> 0;
-        h3 = (h3 + d) >>> 0;
-        h4 = (h4 + e) >>> 0;
-    }
-    const out = new Uint8Array(20), output = new DataView(out.buffer);
-    [h0, h1, h2, h3, h4].forEach((v, i) => output.setUint32(i * 4, v, false));
-    return out;
-}
-
-}, {}],
 "src/field-ui.js": [function(module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -6822,7 +7030,9 @@ class OutlineControls {
     updateContextActivity(state) {
         const focused = this.doc.activeElement?.closest?.(outline_host_js_1.OUTLINE_HOST);
         const active = this.activity ? this.activity.host === state.host : focused === state.host || !focused && state.host.classList?.contains('selected');
-        state.root.dataset.llActive = String(Boolean(active));
+        const value = String(Boolean(active));
+        if (state.root.dataset.llActive !== value)
+            state.root.dataset.llActive = value;
     }
     collapseInactive() {
         if (!this.automatic() || !this.activity || this.disposed)
@@ -6896,8 +7106,21 @@ class OutlineControls {
             else if (!snapshot || state || !this.modelCache.has(hostUuid(host)) || this.modelCache.get(hostUuid(host)).model)
                 this.pendingHosts.add(host);
         }
-        if (this.pendingHosts.size && !this.domTimer)
+        if (this.pendingHosts.size && !this.domTimer && this.editDeadline == null)
             this.domTimer = setTimeout(() => { this.domTimer = null; void this.refresh(false); }, 16);
+    }
+    // A new block can produce several DB events and DOM mutations. Keep the
+    // revision invalidation immediate, but share one read after the burst.
+    scheduleEdit() {
+        if (this.disposed || !this.doc || !this.settings().inlineControls)
+            return;
+        const now = Date.now();
+        this.editDeadline ?? (this.editDeadline = now + 1500);
+        clearTimeout(this.domTimer);
+        this.domTimer = null;
+        clearTimeout(this.timer);
+        this.timer = null;
+        this.schedule(Math.max(0, Math.min(500, this.editDeadline - now)), false);
     }
     schedule(delay = 220, data = true) {
         if (this.disposed || !this.doc)
@@ -6909,7 +7132,7 @@ class OutlineControls {
             return;
         clearTimeout(this.timer);
         this.timerDue = due;
-        this.timer = setTimeout(() => { this.timer = null; void this.refresh(); }, delay);
+        this.timer = setTimeout(() => { this.timer = null; this.editDeadline = null; void this.refresh(); }, delay);
     }
     invalidate() { this.dataChanged(); this.guides?.clear(); this.pendingHosts.clear(); this.pendingAuto.clear(); this.activity = null; clearTimeout(this.activityTimer); this.menu?.close(false); this.picker?.close(false); this.generation++; this.lastError = null; for (const s of this.states.values())
         this.remove(s); this.states.clear(); this.schedule(220, false); }
@@ -7074,8 +7297,7 @@ class OutlineControls {
             return;
         }
         const hosts = all ? [...this.doc.querySelectorAll(outline_host_js_1.OUTLINE_HOST)] : [...this.pendingHosts];
-        for (const host of hosts)
-            this.pendingHosts.delete(host);
+        this.pendingHosts.clear();
         const candidates = hosts.filter(h => this.validHost(h));
         for (const [host, state] of this.states)
             if (!host.isConnected || (0, outline_host_js_1.isReferenceSurface)(host)) {
@@ -7099,7 +7321,10 @@ class OutlineControls {
             // Publish job promises before awaiting the batch, so another DOM wave
             // can join existing reads while independently loading its new children.
             if (missing.length) {
-                const raw = this.gateway.blocks(missing).then(nodes => new Map(nodes.map(n => [(0, model_js_1.entityUuid)(n), n])));
+                const raw = this.gateway.blocks(missing).then(nodes => {
+                    snapshot.reads.rememberBlocks(nodes);
+                    return new Map(nodes.map(n => [(0, model_js_1.entityUuid)(n), n]));
+                });
                 for (const uuid of missing) {
                     const job = raw.then(nodes => snapshot.work.run(async () => {
                         if (!this.current(snapshot))
@@ -9335,13 +9560,29 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.OutlineWorkQueue = void 0;
 exports.outlineReadSnapshot = outlineReadSnapshot;
 exports.mapOutlineModels = mapOutlineModels;
+const model_js_1 = require("./model.js");
 /** Read sharing lasts for one data revision: native edits invalidate the
  * snapshot. Bounded read maps also support long scrolling sessions. In-flight promises also deduplicate slide/ancestor reads. */
 function outlineReadSnapshot(gateway) {
     const view = Object.create(gateway);
+    const loaded = new Map();
+    // blocks() and pull() both return full native rows. Share parents already
+    // in the visible batch only within this data revision.
+    view.rememberBlocks = nodes => {
+        for (const node of nodes) {
+            const id = (0, model_js_1.entityId)(node);
+            if (!Number.isSafeInteger(id) || id <= 0)
+                continue;
+            if (loaded.size >= 1000)
+                loaded.delete(loaded.keys().next().value);
+            loaded.set(id, node);
+        }
+    };
     for (const name of ['pull', 'pullMany', 'taggedNodes']) {
         const reads = new Map();
         view[name] = (...args) => {
+            if (name === 'pull' && args.length === 1 && loaded.has(args[0]))
+                return Promise.resolve(loaded.get(args[0]));
             const key = JSON.stringify(args);
             if (!reads.has(key)) {
                 if (reads.size >= 512)
@@ -9384,7 +9625,7 @@ class OutlineWorkQueue {
 }
 exports.OutlineWorkQueue = OutlineWorkQueue;
 
-}, {}],
+}, {"./model.js":"src/model.js"}],
 "src/outline-fields.js": [function(module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -9788,6 +10029,7 @@ exports.computeVisual = computeVisual;
 exports.cssString = cssString;
 exports.compileCss = compileCss;
 exports.tagKeyClosure = tagKeyClosure;
+exports.styleProperties = styleProperties;
 const visibility_js_1 = require("./visibility.js");
 const model_js_1 = require("./model.js");
 const api_js_1 = require("./api.js");
@@ -9957,6 +10199,22 @@ function tagKeyClosure(tagIds, known, edges) {
         visit(id);
     return [...result];
 }
+// Include both legacy visibility axes because visibilityStyleValues can
+// derive either representation. Custom variants may nest all/any conditions.
+function styleProperties(schema, styles) {
+    const keys = new Set(['visibility', 'presentation_visibility', 'document_visibility', 'view', 'tone']);
+    function visit(condition) {
+        if (condition.property)
+            keys.add(condition.property);
+        for (const child of condition.all ?? condition.any ?? [])
+            visit(child);
+    }
+    for (const rule of Object.values(styles.tags)) {
+        for (const variant of rule.variants ?? [])
+            visit(variant.when);
+    }
+    return schema.properties.filter(property => keys.has(property.key));
+}
 class StyleController {
     constructor(sdk, gateway, schema, styles, getRuntime, settings, onStatus = () => { }, { isBusy = () => false } = {}) {
         Object.assign(this, { sdk, gateway, schema, styles, getRuntime, settings, onStatus, isBusy });
@@ -10031,10 +10289,13 @@ class StyleController {
             const edges = await this.gateway.parentEdges();
             const candidates = [...new Set([...known.keys(), ...edges.flat()])].filter(id => tagKeyClosure([id], known, edges).length);
             // Only what the styles decode: no titles or contents of the tagged blocks.
-            const attributes = ['block/uuid', 'block/tags', ...this.schema.properties.map(p => runtime.properties.get(p.key)).filter(Boolean).map(model_js_1.entityIdent)];
+            const fields = styleProperties(this.schema, this.styles)
+                .filter(p => runtime.properties.has(p.key))
+                .map(p => [p, (0, model_js_1.entityIdent)(runtime.properties.get(p.key))]);
+            const attributes = ['block/uuid', 'block/tags', ...fields.map(([, ident]) => ident)];
             const raw = await this.gateway.taggedNodes(candidates, { attributes });
             const choicesById = new Map();
-            for (const p of this.schema.properties)
+            for (const [p] of fields)
                 for (const c of p.choices ?? []) {
                     const entity = runtime.choices.get(c.uuid);
                     if (entity)
@@ -10042,11 +10303,8 @@ class StyleController {
                 }
             const refs = new Set();
             for (const node of raw)
-                for (const p of this.schema.properties) {
-                    const def = runtime.properties.get(p.key);
-                    if (!def)
-                        continue;
-                    const value = (0, model_js_1.attr)(node, (0, model_js_1.entityIdent)(def));
+                for (const [p, ident] of fields) {
+                    const value = (0, model_js_1.attr)(node, ident);
                     for (const id of (0, api_js_1.propertyReferenceIds)(value, p))
                         if (!choicesById.has(id))
                             refs.add(id);
@@ -10054,10 +10312,7 @@ class StyleController {
             const referenced = new Map((await this.gateway.pullMany([...refs])).map(n => [(0, model_js_1.entityId)(n), n]));
             const nodes = raw.filter(n => (0, model_js_1.entityUuid)(n)).map(n => ({
                 uuid: (0, model_js_1.entityUuid)(n), tagKeys: tagKeyClosure((0, api_js_1.directTagIds)(n), known, edges),
-                values: Object.fromEntries(this.schema.properties.map(p => {
-                    const def = runtime.properties.get(p.key);
-                    return [p.key, def ? (0, api_js_1.decodePropertyValue)((0, model_js_1.attr)(n, (0, model_js_1.entityIdent)(def)), p, choicesById, referenced) : undefined];
-                }))
+                values: Object.fromEntries(fields.map(([p, ident]) => [p.key, (0, api_js_1.decodePropertyValue)((0, model_js_1.attr)(n, ident), p, choicesById, referenced)]))
             }));
             const css = compileCss(nodes, this.schema, this.styles, this.settings());
             if (!this.disposed && generation === this.generation && graph === await this.gateway.graphToken()) {
@@ -10862,6 +11117,10 @@ class LayoutGuides {
         for (const state of list) {
             if (!state.host.isConnected)
                 continue;
+            // Most nodes cannot contribute a layout badge. Avoid walking every
+            // nested subtree once for each of its ancestors.
+            if (!layoutCellLabels(state.model.values, 0, 1).length)
+                continue;
             const children = [...state.host.querySelectorAll(outline_host_js_1.OUTLINE_HOST)].filter(child => child.parentElement?.closest(outline_host_js_1.OUTLINE_HOST) === state.host && !(0, outline_host_js_1.isReferenceSurface)(child) && !child.closest('[contenteditable=true]'));
             for (const scope of ['Presentation', 'Document']) {
                 const eligible = children.filter(child => { const m = byHost.get(child)?.model, v = m?.values.visibility; return !child.hidden && !m?.types.includes('output-note') && v !== 'hidden' && v !== (scope === 'Presentation' ? 'document' : 'presentation'); });
@@ -10955,6 +11214,7 @@ class AuthoringController {
         this.baselineGraph = null;
         this.priming = null;
         this.snapshotNotice = false;
+        this.refreshAfterBusy = false;
     }
     async prime() {
         if (this.disposed || !this.enabled() || this.installer.busy)
@@ -11004,6 +11264,9 @@ class AuthoringController {
             return;
         // Queuing while another Lecturer operation is busy is safe: no writes are
         // made until exclusive processing. Dropping these events loses page tags.
+        // main.js cannot schedule its normal refresh during exclusive operations.
+        if (this.installer.busy)
+            this.refreshAfterBusy = true;
         for (const [id, next] of (0, native_type_js_1.eventEdits)(event))
             this.enqueue(id, next);
         const ids = (0, authoring_changes_js_1.changedSnapshotIds)(event);
@@ -11024,7 +11287,7 @@ class AuthoringController {
     }
     schedule() { if (!this.pending.size || this.timer || this.disposed)
         return; this.timer = setTimeout(() => { this.timer = null; void this.flush(); }, 180); }
-    invalidate() { this.generation++; this.pending.clear(); this.snapshots.clear(); this.baselineGraph = null; this.priming = null; clearTimeout(this.timer); this.timer = null; }
+    invalidate() { this.refreshAfterBusy = false; this.generation++; this.pending.clear(); this.snapshots.clear(); this.baselineGraph = null; this.priming = null; clearTimeout(this.timer); this.timer = null; }
     async flush() {
         if (!this.enabled()) {
             this.pending.clear();
@@ -11044,7 +11307,8 @@ class AuthoringController {
                 this.pending.clear();
                 return;
             }
-            const known = new Map([...inv.tags].map(([k, e]) => [(0, model_js_1.entityId)(e), k])), edges = await this.gateway.parentEdges();
+            const known = new Map([...inv.tags].map(([k, e]) => [(0, model_js_1.entityId)(e), k]));
+            let edges, refresh = false;
             const selector = this.schema.selectors.find(s => s.nativeProperty === 'block_type');
             const definitions = new Set([...inv.tags.values(), ...inv.properties.values(), ...inv.choices.values()].map(model_js_1.entityId));
             // A delayed initial read must not reinterpret existing tagged pages as new.
@@ -11083,6 +11347,14 @@ class AuthoringController {
                         const snapshot = (0, authoring_changes_js_1.authoringSnapshot)(node, inv);
                         if (snapshot)
                             this.snapshots.set(id, snapshot);
+                        // The incoming DB event already scheduled an outline and style refresh.
+                        // No tag/type work means no writes to read back and no second refresh.
+                        if (!edit.tags && !edit.type && !edit.addedTags.length)
+                            return;
+                        refresh = true;
+                        edges ?? (edges = await this.gateway.parentEdges());
+                        if (generation !== this.generation)
+                            return;
                         const present = (0, model_js_1.referenceIds)((0, model_js_1.attr)(node, 'block/tags'));
                         const added = (0, style_engine_js_1.tagKeyClosure)(edit.addedTags.filter(id => present.includes(id)), known, edges);
                         if (added.length) {
@@ -11114,7 +11386,10 @@ class AuthoringController {
                     this.activeIds.delete(id);
                 }
             }
-            this.onComplete();
+            if (generation === this.generation && (refresh || this.refreshAfterBusy)) {
+                this.refreshAfterBusy = false;
+                this.onComplete();
+            }
         }
         catch (error) {
             if (generation === this.generation) {

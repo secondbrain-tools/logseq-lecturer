@@ -13,6 +13,9 @@ export class LayoutGuides {
     const desired=new Map(),list=[...states],byHost=new Map(list.map(s=>[s.host,s]));
     for(const state of list){
       if(!state.host.isConnected)continue;
+      // Most nodes cannot contribute a layout badge. Avoid walking every
+      // nested subtree once for each of its ancestors.
+      if(!layoutCellLabels(state.model.values,0,1).length)continue;
       const children=[...state.host.querySelectorAll(HOST)].filter(child=>child.parentElement?.closest(HOST)===state.host&&!isReferenceSurface(child)&&!child.closest('[contenteditable=true]'));
       for(const scope of ['Presentation','Document']){
         const eligible=children.filter(child=>{const m=byHost.get(child)?.model,v=m?.values.visibility;return !child.hidden&&!m?.types.includes('output-note')&&v!=='hidden'&&v!==(scope==='Presentation'?'document':'presentation');});

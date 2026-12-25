@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 from uuid import uuid4
 from threading import RLock
 from app.contracts import load_contracts,immutable
@@ -20,10 +21,32 @@ from app.logseq.native import PublicationIdentity,NativeDataError,native_uuid,pl
 from app.template_architecture.materializer import ImmutableResourceCache, stream_digest
 from app.template_architecture.materializer import file_digest as file_digest
 from .validation import validate_contract
-from .filesystem import VerifiedFiles, atomic_json, canonical, fsync_directory, graph_key, relative, sha
+from .filesystem import VerifiedFiles, atomic_json, canonical, directory_identity, fsync_directory, graph_key, relative, sha
 from .locations import ArtifactLocations, directory as safe_directory
 
 TARGETS=('presentation','document')
+
+
+def _contract_hashes():
+    files = load_contracts()['manifest']['files']
+    return {
+        'authoring': files['authoring-contract.json'],
+        'source': files['source-record-contract.json'],
+        'reference': files['reference-occurrence-contract.json'],
+        'artifact': files['artifact-manifest.schema.json'],
+        'capability': files['capability-materialization-contract.json'],
+    }
+
+
+def _check_parents(path, name, parents):
+    # Recheck the recorded identities at the end of each target pass.
+    for parent in path.parents:
+        if parent in parents:
+            break
+        info = parent.lstat()
+        if not stat.S_ISDIR(info.st_mode):
+            raise NativeDataError('ARTIFACT_DEPENDENCY_ESCAPE', name)
+        parents[parent] = directory_identity(info)
 
 
 def writable_tree_remove(path):
@@ -59,13 +82,14 @@ class CommittedGeneration:
 
 
 class GenerationPublisher:
-    def __init__(self,root,*,cache_roots=(),session_validator=None,on_commit=None,fault_hook=None,build_writer=None,
+    def __init__(self,root,*,cache_roots=(),session_validator=None,local_session_validator=None,on_commit=None,fault_hook=None,build_writer=None,
                  verify_hashes=False):
         self.root=Path(root).absolute();self.cache_roots=tuple(Path(p).absolute() for p in cache_roots)
         if self.root.is_symlink() or any(p.is_symlink() for p in self.root.parents):
             raise NativeDataError('ARTIFACT_ROOT_SYMLINK')
         self.root.mkdir(parents=True,exist_ok=True)
         for cache_root in self.cache_roots:ImmutableResourceCache(cache_root)
+        self.local_session_validator = local_session_validator
         self.session_validator=session_validator;self.on_commit=on_commit;self.fault_hook=fault_hook
         self.build_writer=build_writer
         self.locations = ArtifactLocations(self.root)
@@ -289,10 +313,10 @@ class GenerationPublisher:
         lease=self._job_locks.pop(id,None)
         if lease:lease.close()
 
-    def bind_snapshot(self,job,*,snapshot_id,snapshot_fingerprint,config_fingerprint,enabled,requested):
+    def bind_snapshot(self,job,*,snapshot_id,snapshot_fingerprint,config_fingerprint,enabled,requested,local_only=False):
         """Reserve order before expensive preflight, then seal its accepted inputs."""
         with self.lock(job.identity) as root:
-            self.check_job(job,root)
+            self.check_job(job,root,local_only=local_only)
             bound=GenerationJob({**plain(job.data),'snapshotId':native_uuid(snapshot_id),'snapshotFingerprint':snapshot_fingerprint,'configFingerprint':config_fingerprint,'enabledTargets':list(enabled),'requestedTargets':list(requested)}, job.placement, job.cancel_event)
             self.set_state(bound,'queued');return bound
 
@@ -303,17 +327,20 @@ class GenerationPublisher:
                 control['cancelled']=True;atomic_json(root/'control.json',control)
             self.set_state(job,'cancelled')
 
-    def _check_control(self,job,control):
+    def _check_control(self,job,control,*,local_only=False):
         if control['jobId']!=job.id or control['sequence']!=job.data['publicationSequence']:
             raise NativeDataError('GENERATION_SUPERSEDED')
         if control['cancelled']:raise NativeDataError('GENERATION_CANCELLED')
-        if self.session_validator is None or not self.session_validator(job.data['hostSessionEpoch'],job.data['graphUuid']):
+        validate = self.session_validator
+        if local_only and self.local_session_validator is not None:
+            validate = self.local_session_validator
+        if validate is None or not validate(job.data['hostSessionEpoch'],job.data['graphUuid']):
             raise NativeDataError('GENERATION_SESSION_CHANGED')
         if job.cancel_event is not None and job.cancel_event.is_set():
             raise NativeDataError('GENERATION_CANCELLED')
 
-    def check_job(self,job,root):
-        self._check_control(job, json.loads((root/'control.json').read_bytes()))
+    def check_job(self,job,root,*,local_only=False):
+        self._check_control(job, json.loads((root/'control.json').read_bytes()), local_only=local_only)
         # Job currency only depends on the validated pointer's revision. The
         # lifecycle verifies a reused closure and commit verifies the new one.
         current=self.current(job.identity,verify_files=False)
@@ -343,11 +370,14 @@ class GenerationPublisher:
             except Exception as error:
                 self.notification_errors.append(type(error).__name__)
 
-    def dependency_path(self, directory, dependency):
+    def dependency_path(self, directory, dependency, *, parents=None):
         name = dependency['path']
         path = directory / relative(name)
-        if any(p.is_symlink() for p in path.parents if p != directory.parent):
-            raise NativeDataError('ARTIFACT_DEPENDENCY_ESCAPE', name)
+        if parents is None:
+            if any(p.is_symlink() for p in path.parents if p != directory.parent):
+                raise NativeDataError('ARTIFACT_DEPENDENCY_ESCAPE', name)
+        else:
+            _check_parents(path, name, parents)
         if dependency['storage'] == 'immutable-cache-link':
             if not path.is_symlink() or dependency['cacheDigest'] != dependency['sha256']:
                 raise NativeDataError('ARTIFACT_CACHE_LINK_INVALID', name)
@@ -362,10 +392,10 @@ class GenerationPublisher:
             raise NativeDataError('ARTIFACT_COPY_INVALID', name)
         return path
 
-    def retained_source(self, identity, current, target):
+    def retained_source(self, identity, current, target, *, warm=False):
         prior = current.manifest['targets'][target]
         try:
-            self.validate_target(current.directory, current.manifest, target)
+            self.validate_target(current.directory, current.manifest, target, warm=warm)
             return current.directory, prior, False
         except (OSError, NativeDataError) as error:
             if current.build is None or current.build.generation_id is not None:
@@ -391,9 +421,9 @@ class GenerationPublisher:
                             return history.directory, archived, True
             raise NativeDataError('RETAINED_TARGET_UNAVAILABLE', target) from error
 
-    def validate_files(self, directory, manifest, *, allow_unowned=False):
+    def validate_files(self, directory, manifest, *, allow_unowned=False, warm=False, object_sources=None):
         for target in TARGETS:
-            self.validate_target(directory, manifest, target)
+            self.validate_target(directory, manifest, target, warm=warm, object_sources=object_sources)
         declared = {}
         for record in manifest['targets'].values():
             for dependency in record.get('dependencies', ()):
@@ -403,11 +433,24 @@ class GenerationPublisher:
                 declared[name] = dependency
         if not allow_unowned:
             actual = {p.relative_to(directory).as_posix() for p in directory.rglob('*') if p.is_file() or p.is_symlink()}
-            if actual - {'manifest.json'} != set(declared):
+            expected = set(declared)
+            if object_sources:
+                # A private object reference replaces exactly one staged file.
+                # A separate file at the same path must not shadow the reference.
+                if not object_sources.keys() <= expected:
+                    raise NativeDataError('ARTIFACT_UNDECLARED_FILES')
+                for name in expected:
+                    parent = name.rpartition('/')[0]
+                    while parent:
+                        if parent in expected:
+                            raise NativeDataError('ARTIFACT_PATH_COLLISION', name)
+                        parent = parent.rpartition('/')[0]
+                expected.difference_update(object_sources)
+            if actual - {'manifest.json'} != expected:
                 raise NativeDataError('ARTIFACT_UNDECLARED_FILES')
         return declared
 
-    def validate_target(self, directory, manifest, target):
+    def validate_target(self, directory, manifest, target, *, warm=False, object_sources=None):
         record = manifest['targets'][target]
         if record['status'] in ('disabled', 'not-generated'):
             return
@@ -415,20 +458,51 @@ class GenerationPublisher:
         if len(paths)!=len(set(paths)) or paths.count(record['entrypoint'])!=1:
             raise NativeDataError('ARTIFACT_CLOSURE_INVALID',target)
         if not record['inputs']:raise NativeDataError('ARTIFACT_INPUTS_REQUIRED',target)
+        parents = {} if object_sources or (warm and not self.verify_hashes) else None
         for dependency in record['dependencies']:
-            name=dependency['path'];path=self.dependency_path(directory,dependency)
+            name = dependency['path']
+            if object_sources and name in object_sources:
+                relative(name)
+                obj = object_sources[name]
+                digest = dependency['sha256']
+                if (dependency['storage'] != 'copy' or dependency['cacheDigest'] is not None
+                        or not any(obj == root / 'objects/sha256' / digest for root in self.cache_roots)):
+                    raise NativeDataError('ARTIFACT_DEPENDENCY_ESCAPE', name)
+                _check_parents(obj, name, parents)
+                self.verify_cache_object(obj, digest, dependency['bytes'], warm=warm)
+                continue
+            path = self.dependency_path(directory, dependency, parents=parents)
             if dependency['storage'] == 'immutable-cache-link':
                 self.verify_cache_object(path, dependency['sha256'], dependency['bytes'])
+            elif warm and not self.verify_hashes and self.verified_files.unchanged(path, dependency, scope=str(self.root)):
+                continue
             elif not self.verified_files.matches(path, dependency, scope=str(self.root), reuse=not self.verify_hashes):
                 raise NativeDataError('ARTIFACT_FILE_INTEGRITY_ERROR', name)
-        entry=(directory/record['entrypoint']).read_bytes()
-        if target=='document' and (not entry.startswith(b'%PDF-') or b'%%EOF' not in entry[-1024:]):
-            raise NativeDataError('ARTIFACT_PDF_INVALID')
-        if target=='presentation' and not entry.strip():raise NativeDataError('ARTIFACT_HTML_INVALID')
+        if parents and any(directory_identity(parent.lstat()) != version for parent, version in parents.items()):
+            raise NativeDataError('ARTIFACT_DEPENDENCY_ESCAPE', target)
+        name = record['entrypoint']
+        entry_path = object_sources[name] if object_sources and name in object_sources else directory / name
+        # File integrity was checked above. Inspect only the bytes required
+        # by the format checks, especially when carrying a large previous PDF.
+        with entry_path.open('rb') as stream:
+            if target == 'document':
+                if stream.read(5) != b'%PDF-':
+                    raise NativeDataError('ARTIFACT_PDF_INVALID')
+                size = stream.seek(0, os.SEEK_END)
+                stream.seek(max(0, size - 1024))
+                if b'%%EOF' not in stream.read(1024):
+                    raise NativeDataError('ARTIFACT_PDF_INVALID')
+            elif target == 'presentation':
+                if not any(chunk.strip() for chunk in iter(lambda: stream.read(8192), b'')):
+                    raise NativeDataError('ARTIFACT_HTML_INVALID')
 
-    def verify_cache_object(self, path, digest, size):
-        if not self.verified_files.matches(path, {'sha256': digest, 'bytes': size},
-                                           scope=str(self.root), reuse=not self.verify_hashes, readonly=True):
+    def verify_cache_object(self, path, digest, size, *, warm=False):
+        record = {'sha256': digest, 'bytes': size}
+        scope = str(self.root)
+        if warm and not self.verify_hashes and self.verified_files.unchanged(
+                path, record, scope=scope, readonly=True):
+            return
+        if not self.verified_files.matches(path, record, scope=scope, reuse=not self.verify_hashes, readonly=True):
             raise NativeDataError('CACHE_INTEGRITY_ERROR', digest)
 
 
@@ -500,12 +574,12 @@ class GenerationStage:
         return {'path':name,'sha256':digest,'bytes':size,'storage':'immutable-cache-link','cacheDigest':digest}
 
     def manifest(self,*,display_title,desired_fingerprints,targets,created_at=None):
-        files=load_contracts()['manifest']['files'];job=self.job.data
+        job = self.job.data
         return {'schemaVersion':1,'graphUuid':job['graphUuid'],'graphKey':graph_key(job['graphUuid']),
             'publicationUuid':job['publicationUuid'],'generationId':self.generation_id,
             'createdAt':created_at or datetime.now(timezone.utc).isoformat(),'displayTitle':display_title,
             'jobId':job['jobId'],'snapshotId':job['snapshotId'],'snapshotFingerprint':job['snapshotFingerprint'],
-            'contractHashes':{key:files[name] for key,name in [('authoring','authoring-contract.json'),('source','source-record-contract.json'),('reference','reference-occurrence-contract.json'),('artifact','artifact-manifest.schema.json'),('capability','capability-materialization-contract.json')]},
+            'contractHashes': _contract_hashes(),
             'policy':{'enabledTargets':list(job['enabledTargets'])},'requestedTargets':list(job['requestedTargets']),
             'desiredTargetFingerprints':dict(desired_fingerprints),'tombstone':not job['enabledTargets'],'targets':plain(targets)}
 
@@ -527,20 +601,20 @@ class GenerationStage:
         # The retained closure becomes part of history when it is imported.
         record['builtGeneration'] = self.generation_id
 
-    def validate_candidate(self, manifest):
+    def validate_candidate(self, manifest, *, warm=False, object_sources=None):
         p=self.publisher;job=self.job
         validate_contract(manifest,'artifact-manifest.schema.json')
         if manifest['generationId']!=self.generation_id or manifest['jobId']!=job.id or manifest['graphUuid']!=job.data['graphUuid'] or manifest['publicationUuid']!=job.data['publicationUuid'] or manifest['policy']['enabledTargets']!=list(job.data['enabledTargets']) or manifest['requestedTargets']!=list(job.data['requestedTargets']):
             raise NativeDataError('GENERATION_MANIFEST_JOB_MISMATCH')
-        expected_contracts=self.manifest(display_title='',desired_fingerprints=manifest['desiredTargetFingerprints'],targets=manifest['targets'])['contractHashes']
+        expected_contracts = _contract_hashes()
         if manifest['graphKey']!=graph_key(job.data['graphUuid']) or manifest['snapshotId']!=job.data['snapshotId'] or manifest['snapshotFingerprint']!=job.data['snapshotFingerprint'] or manifest['contractHashes']!=expected_contracts:
             raise NativeDataError('GENERATION_MANIFEST_JOB_MISMATCH')
         for target in set(job.data['enabledTargets'])&set(job.data['requestedTargets']):
             record=manifest['targets'][target]
             if record.get('provenance')!='rebuilt' or record.get('builtGeneration')!=self.generation_id or record.get('snapshotId')!=job.data['snapshotId'] or record.get('inputFingerprint')!=manifest['desiredTargetFingerprints'][target]:
                 raise NativeDataError('GENERATION_REQUIRED_TARGET_MISSING',target)
-        p.validate_files(self.directory,manifest)
-    def commit(self, manifest):
+        p.validate_files(self.directory, manifest, warm=warm, object_sources=object_sources)
+    def commit(self, manifest, *, before_commit=None):
         p=self.publisher;job=self.job
         self.validate_candidate(manifest)
         data=canonical(manifest)
@@ -575,6 +649,8 @@ class GenerationStage:
             result=CommittedGeneration(final,pointer,manifest)
             with p.prepare_build(result, placement=job.placement) as update:
                 if p.fault_hook:p.fault_hook('before-pointer')
+                if before_commit is not None:
+                    before_commit()
                 p.check_job(job,root)
                 previous=p.current(job.identity,verify_files=False)
                 if previous is not None:p.remember(job.identity,previous.pointer)
