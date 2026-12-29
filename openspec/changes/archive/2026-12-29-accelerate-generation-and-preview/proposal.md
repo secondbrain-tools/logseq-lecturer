@@ -17,7 +17,7 @@ Authors should be able to open an existing Presentation immediately and see ordi
 
 ## Owning contexts and architecture
 
-Publishing owns Capture snapshot, Publish generation and Follow preview. Reuse the [suite implementation map](../../specs/suite-foundation/architecture/implementation-map.md), the existing Logseq gateway, generation publisher and loopback delivery adapter. Authoring continues to write through its existing native interface.
+Publishing owns Capture snapshot, Publish generation and Follow preview. Reuse the [suite implementation map](../../../specs/suite-foundation/architecture/implementation-map.md), the existing Logseq gateway, generation publisher and loopback delivery adapter. Authoring continues to write through its existing native interface.
 
 ## Capabilities
 

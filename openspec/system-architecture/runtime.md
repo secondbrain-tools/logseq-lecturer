@@ -4,7 +4,19 @@ The Lecturer app captures the selected Lecture, plans the enabled targets and st
 
 Both modes capture the configured number of ancestor labels with the selected Lecture and allocate readable paths. Ownership metadata keeps the graph and Lecture identities available for directory checks. Generation location metadata maps immutable Generation identities to the stored directories. On the first readable commit for a legacy Lecture, the store activates the prepared location atomically. Pinned lookups still resolve earlier retained Generations. The [implementation map](implementation-map.md) owns the publication and Preview bindings.
 
-Follow preview resolves the selected Lecture's committed pointer directly and serves the exact revision HTML and reusable Presentation resources from its committed closure. Reusable resource addresses are scoped by Lecture and the resource set, so an unchanged stylesheet or module keeps its browser cache entry across revisions while a changed resource gets a new address. Shells, availability, HTML revision selection and runtime session responses are resolved independently of the browser's resource cache. After a successful commit, composition wakes the in-process preview service, and the detached delivery observes the authoritative pointer with a cached shared check per active Lecture. Bounded process-local caches reuse validated manifests and verified file versions; every storage read still verifies the served bytes against the declared digest.
+## Following an edit in Preview
+
+[Follow preview](domain-model.md#follow-preview) opens a live link for the selected Lecture. The first desktop Preview of each Lecture in a session requests slides even if output already exists. Later openings reuse available slides. [ADR-suite-010](adr-suite-010.md) explains how the completed Direct Output build or the current Generation supplies the live result. A pin keeps its retained Generation.
+
+After a successful result, the desktop wakes the in-process service. The service checks the completed output again. Periodic checks allow a detached server or a reconnecting tab to catch up after missed notifications. An unchanged Presentation can show a new freshness warning without reloading. Withdrawal makes the live view unavailable.
+
+For a compatible text edit, the live shell compares the new HTML with the original deck source. It binds the session to the new revision and updates the affected text in the running Reveal deck. A change to slide structure, a different resource directory or a failed compatibility check makes the shell load the new deck in the frame. Preview preserves the numbered slide and fragment where possible. If the deck is shorter, Preview moves to its last slide.
+
+A text edit can change the HTML while keeping the same stylesheet and modules. [ADR-suite-008](adr-suite-008.md) separates the HTML revision from the resource directory. Changing any dependency changes the directory address. The [delivery adapter](implementation-map.md#preview-delivery) verifies requested files and handles session and availability checks independently of browser caching.
+
+Opening checks the selected HTML entrypoint. The delivery adapter checks other declared resources on request. Publishing reuses digest evidence for matching opened regular file versions when validating output or comparing a Current build. A missing or changed file triggers verification and the applicable repair or failure path. The browser can load bundled table styles without following their import chain.
+
+## Automatic updates
 
 An edit can reach the app through a change notice even when the plugin has no controls on that page. Auto Generate checks the selected outline and its dependencies independently. Multiple notices can share a pending check. A gap requires reconciliation, and an unannounced move into the selection remains observable by polling.
 
@@ -14,7 +26,7 @@ Before enabling Auto Generate, the desktop takes a nonblocking file lock per sel
 
 Desktop Auto Generate can publish the Presentation and Document separately when both are enabled and selected. It prepares the targets together, publishes changed slides and wakes Preview before compiling the PDF. The previous Document remains available with its recorded freshness. The Document job checks that its predecessor still owns the request and belongs to the current host session. Publishing the PDF carries the Presentation without changing its delivery identity. A failed compilation leaves the published slides available. A damaged Document that cannot be carried requires combined repair. Manual Generate and CLI export retain combined completion.
 
-Opening checks the completed result and the selected HTML entrypoint. The delivery adapter checks other declared resources when requested. Publishing reuses digest evidence for matching opened regular file versions when validating output or comparing a Current build. A missing or changed file triggers verification and the applicable repair or failure path. The browser can load bundled table styles without following their import chain.
+## Editing in Logseq
 
 During Edit lecture, Authoring derives formatting eligibility from current outline containment and selects a field subset from own content, including native code display metadata. Ordinary text has no contextual surface. Explicit Lecturer-tagged content uses its existing editor, including Table captions; general Block settings are excluded from the new untagged menu. Outline controls and the inspector share typed saves that recheck graph, Slide context, applicable fields and concurrent values before a native write and read-back. Discovery does not add tags or values. Contextual eligibility does not suppress unrelated native editors.
 

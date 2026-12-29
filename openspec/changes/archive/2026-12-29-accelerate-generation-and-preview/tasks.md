@@ -144,4 +144,4 @@
 
 ## Integration handoff
 
-Separately authorized integration reconciles the latest foundation and stable-build baseline, merges the requirement delta, publishes the mapped companions and checks the dependent definitions, glossary, ADR navigation, API/configuration references and implementation map. Use the [design](design.md), [model assessment](domain-model-changes.md) and [decision map](architectural-decisions.md) as the owners of those mappings. Record actual acceptance and reconciliation in the closure receipt, then run the selected schema's `helpers/closure.py` before the archive move.
+On 2026-12-29 the user accepted the delivered acceleration with its recorded limits. The [verification report](verification.md) describes the scope and checks against the [design](design.md), [model assessment](domain-model-changes.md) and [decision map](architectural-decisions.md). The [integration receipt](integration.json) records the six merged requirements, reused model, published companions and reviewed references. Ordered Preview before PDF, editor overhead and release approval retain their own handoffs.

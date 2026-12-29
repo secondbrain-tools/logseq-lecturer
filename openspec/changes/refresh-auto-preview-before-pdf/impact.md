@@ -8,7 +8,7 @@ Publishing owns Auto Generate scheduling, the individual publication jobs and Fo
 | Direct Output and Generation History | Each successful phase uses the normal publication boundary. A change to both targets can produce two direct revisions or two retained Generations. |
 | Preview | Reuse commit notifications and authoritative pointer recovery. A Document-only publication should leave the same Slide and fragment displayed. |
 | Authoring and contracts | Reuse native data, job/manifest shapes and delivery routes. Review the lifecycle contract's description of events and target freshness and reconcile references if the implementation requires it. |
-| Existing work | Review the active `accelerate-generation-and-preview` overlay and capture the outcome in its qualification handoff. Its Task 4.2 remains the owner of the default installed latency budgets. |
+| Existing work | Preserve the [automatic update defaults](../../specs/suite-foundation/spec.md#requirement-schedule-automatic-updates-promptly) and [Preview delivery decision](../../specs/suite-foundation/architecture/ADR-suite-008.md). The earlier timing targets were retired. |
 | Documentation | Update the Auto Generate procedure and Runtime view. Prepare the owned implementation-map addition during Apply. |
 
 ## Slide reference impact

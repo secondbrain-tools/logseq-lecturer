@@ -6,6 +6,7 @@
 - [ADR-suite-004: Incremental stable filesystem build](adr-suite-004.md) records the accepted consistency and recovery trade-off.
 - [ADR-suite-005: Target-independent Slide references](adr-suite-005.md) records the original outline-position numbering shared by Authoring and Publishing.
 - [ADR-suite-007: Include graph-resolved Chapter starts in Slide references](adr-suite-007.md) extends the sequence and partially supersedes ADR-suite-005.
+- [ADR-suite-008: Address preview HTML and shared resources independently](adr-suite-008.md) explains how live and pinned Preview reuse unchanged files while checking revision ownership.
 - [ADR-suite-009: Resolve readable artifact locations by identity metadata](adr-suite-009.md) records location allocation and mixed-layout compatibility.
 - [ADR-suite-010: Stage and install direct exports with optional Generation history](adr-suite-010.md) records direct publication, recovery and live Preview selection.
 - [ADR-suite-011: Retire and revise authoring fields through versioned extensions](adr-suite-011.md) records how an authoring extension retires, relabels and revises fields of earlier layers.

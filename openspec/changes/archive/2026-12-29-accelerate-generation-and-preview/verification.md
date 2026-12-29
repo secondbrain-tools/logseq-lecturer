@@ -6,7 +6,7 @@ All 80 Apply tasks are complete. The [generation measurements](evidence/generati
 
 The original 75 tasks in sections 1–6 concluded on 2026-12-25. The [final run after restart](evidence/desktop-notices/verification.md#final-auto-generate-observation-on-2026-12-25) used one desktop session. The Presentation committed after each of two overlapping edits. The first Document job was cancelled and the replacement completed with both edits replayed. The initial unchanged export took 14.04 seconds. This observation establishes no latency guarantee. That run predates the generation measurements above.
 
-The change remains active. The six proposed requirements, companion publication and reconciliation await separate integration and review. The assessments dated 2026-12-20 below describe the scope at that time.
+On 2026-12-29 the user accepted the delivered improvements at the measured performance level. Further large Lecture optimization is deferred. This closes the acceleration work without setting a new latency target or accepting the separate changes for ordered Auto Generate, editor overhead or distribution. The assessments dated 2026-12-20 below describe the scope at that time.
 
 Task 6.60 passed the [desktop ownership checks](evidence/desktop-notices/verification.md#concurrent-desktop-watchers-on-2026-12-25). Two desktop sessions had competed for one Publication. The updated desktop prevents an overlapping watcher before it starts and releases its locks when the worker exits. Previously started versions remain outside this coordination.
 
@@ -20,6 +20,20 @@ Task 6.56 passed the [paired observation checks](evidence/desktop-notices/verifi
 
 The user revised the goal on 2026-12-20 to retain the improvements and report measured limits. The original targets were exploratory. Task 4.2 is complete under that decision. The one-second edit target was missed, and the 250 ms Preview target was missed in the handler exercise. The measurements do not establish that either target is impossible. No latency guarantee or follow-up task was adopted. Earlier entries below preserve the goals and assessments at the time of each experiment.
 
+## Integration review on 2026-12-29
+
+The [six requirements](../../../specs/suite-foundation/spec.md#requirement-follow-preview) and their 21 scenarios are present once in suite foundation. The selected Lecture retains its identity across title changes. Follow preview covers the completed Current build in Direct Output and the current Generation in Generation History. Only retained Generations support pins. The existing first Preview rule, eligibility for automatic generation and Slide reference numbering still apply. The related changes now refer to the maintained requirements and decision. The separate ordering proposal still owns the two-phase update.
+
+[ADR-suite-008](../../../specs/suite-foundation/architecture/ADR-suite-008.md) records the resource addressing decision alongside ADR-suite-010. The lifecycle draft distinguishes compatible in-place text updates from full frame navigation. It describes wakeups, recovery and pinned views. The [implementation map](../../../specs/suite-foundation/architecture/implementation-map.md#preview-delivery) traces the paths through the actual adapters. Review covered the monitor, session and publication bindings, first Preview, graph checks, recovery, verified files and resource lookup. The existing model and glossary already distinguish live and retained output. The Settings form and worker read the same watcher keys. Explicit values remain supported. The first Lecture, presentation and troubleshooting procedures agree with the desktop behavior. No public setting, schema or translated term changed.
+
+- `npm run check` passed, including frozen runtime contracts and producer projections. `npm run test:architecture` passed the production dependency checks and 109 project tests. The schema ownership and decision checks passed.
+- `node_modules/.bin/openspec validate --all --strict` passed with 33 items before archival. The notice about an already integrated delta is expected. The project close wrapper skips a second sync.
+- `./scripts/book.sh build` and both source and rendered `docs-check.py` checks passed. The Mermaid preprocessor reported its existing mdBook version warning. Inspection of the rendered chapters confirmed the decision link, accepted status, model and glossary anchors, runtime sequence, quality figures and implementation map. Local Markdown links and the corresponding symbols in 17 application modules were checked separately.
+- From `apps/lecturer-app`, `../../node_modules/.bin/playwright test --config tests/e2e/production.config.mjs preview-status.spec.mjs` passed all seven production browser cases. One run measured 493 ms direct and 452 ms with history from commit to a visible slide and verified resource. This interval excludes detection, capture and generation. It cannot establish an edit-to-display target.
+- `npm test` passed 673 plugin tests, 73 demo tests, 1,518 app tests with 147 subtests, and 109 project tests. The app suite reported nine warnings. The run used `/usr/bin/pdftoppm` on the test path and an isolated pytest temporary directory. These tests complement the earlier installed Logseq observations. They provide no new measurements for a large Lecture.
+
+## Historical measurements and reviews
+
 ### Findings for closeout on 2026-12-20
 
 The app used for the consolidated timing comparison matched `fe46a76`. The verification fixes below postdate those measurements. It generates the first Presentation for each Lecture in a desktop session, follows commits at numbered slide positions and can apply compatible text edits in place. Structural changes fall back to navigation. Stable-file reuse retains integrity checks and repair. The media cache recovers from empty entries. Combined Auto Generate makes the Presentation available before PDF completion.
@@ -31,7 +45,7 @@ The app used for the consolidated timing comparison matched `fe46a76`. The verif
 | Heavy unchanged Generate | 1.5 s | Direct 0.45 s, history 0.74 s | Three warm samples per mode are insufficient for qualification. |
 | Heavy text-only Generate | 2.5 s | Direct 1.02 s, history 1.73 s | Three warm samples per mode are insufficient for qualification. |
 
-The [earlier installed export and desktop measurements](../archive/2026-12-04-optimize-preview-start-and-output-validation/verification.md) used a selected, unused 624 MiB model. No candidate heavy opening requested the model before paint. The [qualification plan](design.md) originally called for matched workloads, at least 20 warm samples per operation and five independent cold runs. The full matched matrix and installed desktop opening with the default browser were never established.
+The [earlier installed export and desktop measurements](../2026-12-04-optimize-preview-start-and-output-validation/verification.md) used a selected, unused 624 MiB model. No candidate heavy opening requested the model before paint. The [qualification plan](design.md) originally called for matched workloads, at least 20 warm samples per operation and five independent cold runs. The full matched matrix and installed desktop opening with the default browser were never established.
 
 The eight installed datasets dated 2026-12-20 contain 250 edits. All passed a fresh check of phase arithmetic. The [60 comparable edits](#consolidated-edit-latency-review-on-2026-12-20) exclude experimental variants, larger decks and the two later probes. Worker start to Presentation commit alone took 2,968 ms at the median and at least 1,787 ms. The median time outside that interval was 1,157.5 ms. Meeting one second requires improvements across phases.
 
@@ -67,7 +81,7 @@ Both Suite CI runs on PR #2 stopped at the Slide reference impact check. The ini
 
 ## Repeated native queries on 2026-12-20
 
-The [20 warm HTML-only edits and wheel digest](evidence/installed-query-overlap-2026-12-20.json) use the normal transport and default watcher intervals on `fe46a76`. Follow [Measure repeated native queries](../../../apps/lecturer-plugin/tests/e2e/README.md#measure-repeated-native-queries). Each edit passed native readback, changed HTML, single commit, disabled Document, slide identity and Reveal readiness checks.
+The [20 warm HTML-only edits and wheel digest](evidence/installed-query-overlap-2026-12-20.json) use the normal transport and default watcher intervals on `fe46a76`. Follow [Measure repeated native queries](../../../../apps/lecturer-plugin/tests/e2e/README.md#measure-repeated-native-queries). Each edit passed native readback, changed HTML, single commit, disabled Document, slide identity and Reveal readiness checks.
 
 The detecting poll made five logical queries per edit. Of the two settings queries, one matched the poll. Of the four Presentation queries, two matched the settings read and one of those also matched the poll. All 60 repeated calls returned the same canonical data as the latest earlier stage for that query, graph and session epoch. The shared query was counted only once per later call.
 
@@ -92,7 +106,7 @@ A native fixture test ignored an unrelated edit, detected a row moving into and 
 
 ## SDK notification and verified publication investigation on 2026-12-20
 
-The [20 warm edits and wheel digest](evidence/installed-edit-events-2026-12-20.json) use `fe46a76` with the installed transport, watcher defaults and the isolated two-slide HTML-only Publication. Follow [Compare SDK events with watcher detection](../../../apps/lecturer-plugin/tests/e2e/README.md#compare-sdk-events-with-watcher-detection). The passive listener saw one callback mentioning the edited block on every measured edit. Native readback, single commit, fresh HTML, disabled Document, slide identity and Reveal readiness checks all passed. Durations are milliseconds. P90 uses nearest rank. Negative values precede acknowledgement in the driver. Timings overlap.
+The [20 warm edits and wheel digest](evidence/installed-edit-events-2026-12-20.json) use `fe46a76` with the installed transport, watcher defaults and the isolated two-slide HTML-only Publication. Follow [Compare SDK events with watcher detection](../../../../apps/lecturer-plugin/tests/e2e/README.md#compare-sdk-events-with-watcher-detection). The passive listener saw one callback mentioning the edited block on every measured edit. Native readback, single commit, fresh HTML, disabled Document, slide identity and Reveal readiness checks all passed. Durations are milliseconds. P90 uses nearest rank. Negative values precede acknowledgement in the driver. Timings overlap.
 
 | First matching SDK event relative to acknowledgement | -23.0 | -7.0 |
 | Detecting poll start relative to acknowledgement | -46.0 | 248.0 |
@@ -110,7 +124,7 @@ The [20 warm edits and wheel digest](evidence/installed-edit-events-2026-12-20.j
 
 The callback preceded SDK acknowledgement on all 20 edits. The poll that detected the change had already started by the time of the callback on 12 edits. A wakeup cannot accelerate a check that has already started simply by shortening its sleep. The 827 ms median lead is an observation within the plugin frame relative to the watcher callback. It excludes any delivery cost between processes and does not predict the saving from a wakeup. Even the shortest detection-to-ready time was 3129 ms. These isolated edits do not demonstrate reliable delivery for bursts, graph changes, assets or templates.
 
-**Current boundaries.** Authoring already listens to `DB.onChanged` in the plugin's `src/main.js`. Publishing independently polls through `PageMonitor.check_for_changes`. Its `DependencyProbe.capture_rows` compares a conservative set of rows and files. `AutoGenerator.on_pages_changed` records reasons, coalesces changes and cancels superseded work. The worker reads the Publication header, captures target-specific metadata and verifies the output before Preview follows the commit. The dependency digest cannot stand in for a validated target snapshot. An SDK notification alone cannot establish [a relevant change](../../specs/suite-foundation/spec.md#requirement-start-automatic-updates-only-for-relevant-changes).
+**Current boundaries.** Authoring already listens to `DB.onChanged` in the plugin's `src/main.js`. Publishing independently polls through `PageMonitor.check_for_changes`. Its `DependencyProbe.capture_rows` compares a conservative set of rows and files. `AutoGenerator.on_pages_changed` records reasons, coalesces changes and cancels superseded work. The worker reads the Publication header, captures target-specific metadata and verifies the output before Preview follows the commit. The dependency digest cannot stand in for a validated target snapshot. An SDK notification alone cannot establish [a relevant change](../../../specs/suite-foundation/spec.md#requirement-start-automatic-updates-only-for-relevant-changes).
 
 **Proposed next experiment.** Instrument the existing installed harness to compare the detecting poll, header read and Presentation capture. Count identical native queries that return identical data within the same graph session and time those reads separately. Retain only aggregate counts and durations. Include unrelated edits, moves and a graph switch as controls. If the overlap is small, stop there. Any later reuse design must demonstrate fresh results across intervening edits and preserve cancellation, session, asset, consistency and commit checks. No plugin-to-desktop protocol or production snapshot reuse is introduced here.
 
@@ -137,7 +151,7 @@ The consolidated harness checks phase arithmetic before saving each edit. All 21
 
 ## Unchanged slide rendering on 2026-12-20
 
-The [40 measured edits and wheel digest](evidence/installed-slide-rendering-2026-12-20.json) use the installed `fe46a76` wheel with the normal transport and neither later production experiment. Follow [Measure unchanged slide rendering](../../../apps/lecturer-plugin/tests/e2e/README.md#measure-unchanged-slide-rendering) to repeat the two independent HTML-only runs. The isolated Logseq host used the default 200 ms poll and 100 ms debounce. Each run primed one edit before 20 measured edits. The larger Publication contains a short paragraph with emphasis on each of the 29 following slides.
+The [40 measured edits and wheel digest](evidence/installed-slide-rendering-2026-12-20.json) use the installed `fe46a76` wheel with the normal transport and neither later production experiment. Follow [Measure unchanged slide rendering](../../../../apps/lecturer-plugin/tests/e2e/README.md#measure-unchanged-slide-rendering) to repeat the two independent HTML-only runs. The isolated Logseq host used the default 200 ms poll and 100 ms debounce. Each run primed one edit before 20 measured edits. The larger Publication contains a short paragraph with emphasis on each of the 29 following slides.
 
 All 40 edits passed native readback, commit, changed HTML, phase arithmetic and Reveal readiness checks. Every render kept the same ordered authored slide anchors as its predecessor. Only the first authored slide's fragment changed. The other fragments matched exactly before deck assembly. No fragment was reused. Durations are milliseconds except for percentages. P90 uses nearest rank. Renderer times nest inside Build Presentation and slide times nest inside the renderer.
 
@@ -162,7 +176,7 @@ Both installed workloads, `node --check apps/lecturer-plugin/tests/e2e/measure-p
 
 ## Installed HTTP connection comparison on 2026-12-20
 
-The [60 measured edits and wheel digest](evidence/installed-http-reuse-2026-12-20.json) use the committed `fe46a76` wheel, excluding both later production experiments. Follow [Compare HTTP connection reuse](../../../apps/lecturer-plugin/tests/e2e/README.md#compare-http-connection-reuse). The isolated two-slide HTML-only workload ran with the installed watcher defaults of 200 ms polling and 100 ms debounce. After priming, each of ten sequences used installed, fresh, reuse, reuse, fresh and installed in that order. Each condition contributed 20 edits. The worker transport varied while polling retained the installed client. This run measures successful HTTP requests on loopback. It does not evaluate TLS, idle connections between edits or changes to background polling.
+The [60 measured edits and wheel digest](evidence/installed-http-reuse-2026-12-20.json) use the committed `fe46a76` wheel, excluding both later production experiments. Follow [Compare HTTP connection reuse](../../../../apps/lecturer-plugin/tests/e2e/README.md#compare-http-connection-reuse). The isolated two-slide HTML-only workload ran with the installed watcher defaults of 200 ms polling and 100 ms debounce. After priming, each of ten sequences used installed, fresh, reuse, reuse, fresh and installed in that order. Each condition contributed 20 edits. The worker transport varied while polling retained the installed client. This run measures successful HTTP requests on loopback. It does not evaluate TLS, idle connections between edits or changes to background polling.
 
 Every edit passed native readback, the one-commit and changed-HTML checks, phase arithmetic and Reveal readiness on the intended slide. All missed one second. The fresh client opened 586 connections for 586 requests. The reuse client sent 590 requests over 20 connections, one per edit. Socket counts were instrumented only for the two test transports. Concurrent read sharing can change the number of worker requests. Durations are milliseconds. P90 uses nearest rank and the intervals overlap.
 
@@ -186,7 +200,7 @@ The gateway and HTTP transport tests passed (15 tests and 12 subtests). `node --
 
 ## Installed HTML-only Auto Generate on 2026-12-20
 
-The [20 warm samples and wheel digest](evidence/installed-html-only-2026-12-20.json) use `fe46a76` without either later experiment. Follow [Measure HTML-only Auto Generate](../../../apps/lecturer-plugin/tests/e2e/README.md#measure-html-only-auto-generate) with `--html-only --profile-slides`. Logseq 2.0.2, Chromium 149.0.7827.55 and Python 3.13.18 ran on the local host with an isolated graph and one two-slide Publication. The installed watcher used its own 200 ms poll and 100 ms debounce defaults. The initial generation and one priming edit are excluded.
+The [20 warm samples and wheel digest](evidence/installed-html-only-2026-12-20.json) use `fe46a76` without either later experiment. Follow [Measure HTML-only Auto Generate](../../../../apps/lecturer-plugin/tests/e2e/README.md#measure-html-only-auto-generate) with `--html-only --profile-slides`. Logseq 2.0.2, Chromium 149.0.7827.55 and Python 3.13.18 ran on the local host with an isolated graph and one two-slide Publication. The installed watcher used its own 200 ms poll and 100 ms debounce defaults. The initial generation and one priming edit are excluded.
 
 All 20 edits passed SDK readback and phase arithmetic. Each produced one commit, fresh changed HTML and a disabled Document. No Document preparation, compilation or PDF publication occurred. Chromium saw the marker on the original current slide with Reveal ready. The next edit waited for worker completion and two animation frames. There were no functional failures. Acknowledgement to readiness ranged from 2539 to 6796 ms. P90 uses nearest rank. Durations are milliseconds and nested measurements overlap.
 
@@ -220,7 +234,7 @@ The combined `--smoke` run verified the existing two-commit path with a changed 
 
 The [40 measured edits and wheel digests](evidence/installed-render-checks-2026-12-20.json) compare `fe46a76` with that revision plus only the `NativeProcessor._render` change. The offline candidate build used an export of the committed app with the modified processor. Every wheel member except `app/native_processor.py` and the generated `RECORD` matched byte for byte. Both builds used the original Direct Output reader and performed seven reader validations on every edit.
 
-Follow [Profile slide publication](../../../apps/lecturer-plugin/tests/e2e/README.md#profile-slide-publication) with both installed directories. Each ten-edit batch began with a fresh worker, browser context and priming edit at 200 ms polling and 100 ms debounce. The two-slide combined export passed native readback, visible marker and changed PDF checks on all 40 measured edits. Each marker appeared before PDF commit. All phase arithmetic matched. Durations are milliseconds. P90 uses nearest rank. Transport is included in job checks and the checks are included in publication.
+Follow [Profile slide publication](../../../../apps/lecturer-plugin/tests/e2e/README.md#profile-slide-publication) with both installed directories. Each ten-edit batch began with a fresh worker, browser context and priming edit at 200 ms polling and 100 ms debounce. The two-slide combined export passed native readback, visible marker and changed PDF checks on all 40 measured edits. Each marker appeared before PDF commit. All phase arithmetic matched. Durations are milliseconds. P90 uses nearest rank. Transport is included in job checks and the checks are included in publication.
 
 | Measure | Baseline median | Baseline p90 | Candidate median | Candidate p90 |
 | --- | ---: | ---: | ---: | ---: |
@@ -245,7 +259,7 @@ The new renderer test failed on the baseline wheel at the extra Presentation che
 
 ## Slide publication profile on 2026-12-20
 
-The [ten warm samples and wheel digest](evidence/installed-slide-phases-2026-12-20.json) use the installed `fe46a76` wheel without reader reuse. Follow [Profile slide publication](../../../apps/lecturer-plugin/tests/e2e/README.md#profile-slide-publication) for the single batch with polling at 200 ms and debounce at 100 ms. The two-slide combined workload passed SDK readback, visible marker and changed PDF checks on every edit. Visible text preceded PDF commit in all ten samples. The worker and browser phase arithmetic matched every row.
+The [ten warm samples and wheel digest](evidence/installed-slide-phases-2026-12-20.json) use the installed `fe46a76` wheel without reader reuse. Follow [Profile slide publication](../../../../apps/lecturer-plugin/tests/e2e/README.md#profile-slide-publication) for the single batch with polling at 200 ms and debounce at 100 ms. The two-slide combined workload passed SDK readback, visible marker and changed PDF checks on every edit. Visible text preceded PDF commit in all ten samples. The worker and browser phase arithmetic matched every row.
 
 Durations are milliseconds and p90 uses nearest rank. The rows overlap. Job checks include session verification, and the final check runs inside installation. Worker transport counts exclude calls already in flight on another thread. This instrumented batch has no paired candidate. The difference from earlier independent batches does not establish a speedup.
 
@@ -273,7 +287,7 @@ The installed workload, `node --check apps/lecturer-plugin/tests/e2e/measure-pre
 
 ## Direct Output reads in installed combined exports on 2026-12-20
 
-The [40 measured edits and wheel digests](evidence/installed-direct-reads-2026-12-20.json) compare `fe46a76` with the exact-state reader in `current_build.py` and `published.py`. Follow [Compare installed builds](../../../apps/lecturer-plugin/tests/e2e/README.md#compare-installed-builds-at-fixed-watcher-intervals) with separately installed offline wheels. Both builds used the same two-slide Publication, 200 ms polling and 100 ms debounce. Each completed 20 measured edits after priming. Every edit passed native readback, showed the changed text in Chromium before PDF commit and produced a changed, valid PDF.
+The [40 measured edits and wheel digests](evidence/installed-direct-reads-2026-12-20.json) compare `fe46a76` with the exact-state reader in `current_build.py` and `published.py`. Follow [Compare installed builds](../../../../apps/lecturer-plugin/tests/e2e/README.md#compare-installed-builds-at-fixed-watcher-intervals) with separately installed offline wheels. Both builds used the same two-slide Publication, 200 ms polling and 100 ms debounce. Each completed 20 measured edits after priming. Every edit passed native readback, showed the changed text in Chromium before PDF commit and produced a changed, valid PDF.
 
 Durations are milliseconds. P90 uses nearest rank. Reader time sums the export worker's calls per edit. Publication durations include work such as reader calls and PDF compilation, so the rows overlap.
 
@@ -303,7 +317,7 @@ The 141 focused native tests passed with `.venv/bin/python -m pytest -q --basete
 
 ## Graph checks in installed combined exports on 2026-12-19
 
-This comparison holds polling at 200 ms and debounce at 100 ms. The two installed wheels use the same Logseq instance, Chromium, template catalog and synthetic two-slide Publication. The earlier wheel is `5fc9b0e`. The candidate adds the graph-check changes in `target_snapshot.py` and `native_processor.py`. Both installed source pairs matched the corresponding files before launch. The [comparison data](evidence/installed-graph-checks-2026-12-19.json) include both wheel digests and 40 samples. To reproduce, follow [Compare installed builds](../../../apps/lecturer-plugin/tests/e2e/README.md#compare-installed-builds-at-fixed-watcher-intervals). Both wheels used `uv build --offline --wheel` and separate `uv pip install --offline --no-deps --target` directories.
+This comparison holds polling at 200 ms and debounce at 100 ms. The two installed wheels use the same Logseq instance, Chromium, template catalog and synthetic two-slide Publication. The earlier wheel is `5fc9b0e`. The candidate adds the graph-check changes in `target_snapshot.py` and `native_processor.py`. Both installed source pairs matched the corresponding files before launch. The [comparison data](evidence/installed-graph-checks-2026-12-19.json) include both wheel digests and 40 samples. To reproduce, follow [Compare installed builds](../../../../apps/lecturer-plugin/tests/e2e/README.md#compare-installed-builds-at-fixed-watcher-intervals). Both wheels used `uv build --offline --wheel` and separate `uv pip install --offline --no-deps --target` directories.
 
 Each build completed 20 measured edits after priming, with no native readback, publication, PDF or browser failures. Each ten-edit batch began with a fresh worker and browser context. The baseline, candidate, candidate and baseline batches had respective visible medians of 4773, 4204.5, 4060 and 5260.5 ms. One baseline edit (batch index 3, edit 6) took 2631 ms from slide commit to observed paint and appeared 174 ms after worker completion. All candidate edits appeared before PDF commit. All observations are included. Durations are milliseconds. P90 uses nearest rank.
 
@@ -362,7 +376,7 @@ A separate default-interval diagnostic with the added method counters recorded 5
 
 ### Reproduction and limits
 
-The [native harness guide](../../../apps/lecturer-plugin/tests/e2e/README.md#installed-auto-generate-timings) gives the build and execution procedure. This run used Linux x86-64, Node 24.15.0, the cached pinned Logseq 2.0.2 AppImage, Chromium 149.0.7827.55, Python 3.13.18 and Typst 0.15.0. The installed Lecturer 0.10.0 wheel was built offline at the revision above. The driver verified that the application namespace resolved inside the wheel installation. The public catalog came from the same checkout.
+The [native harness guide](../../../../apps/lecturer-plugin/tests/e2e/README.md#installed-auto-generate-timings) gives the build and execution procedure. This run used Linux x86-64, Node 24.15.0, the cached pinned Logseq 2.0.2 AppImage, Chromium 149.0.7827.55, Python 3.13.18 and Typst 0.15.0. The installed Lecturer 0.10.0 wheel was built offline at the revision above. The driver verified that the application namespace resolved inside the wheel installation. The public catalog came from the same checkout.
 
 The first setup attempt could not connect to Logseq. The harness now explicitly starts the isolated API and checks readiness before launching the watcher. From the plugin root, `node tests/e2e/measure-preview.mjs` ran four fresh watcher processes and browser contexts against the private graph, in 200/100, 500/250, 500/250, 200/100 order. The first generation and one priming edit per batch are excluded. Both intervals were set explicitly. Each write used the native Editor SDK. The browser marker was checked in the current slide after two animation frames using timestamps from the same machine. The run did not simulate keystrokes or measure Tk controls. A separate `--smoke` run verified the graph identity counters after adding them. The 40-row comparison predates those counters.
 
@@ -649,7 +663,7 @@ re-measurement (final runs executed under load average ≈ 4.4; values are upper
 bounds). The real-host leg attributes its time to the local host separately per
 V5 and remains open.
 
-### Integration handoff
+### Original Apply handoff
 
 Prepared as `integration.json` with pending requirement merge (coexisting with
 the unpublished `publish-stable-build-artifacts` generation replacement),

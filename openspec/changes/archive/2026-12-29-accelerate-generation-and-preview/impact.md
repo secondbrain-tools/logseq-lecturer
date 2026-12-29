@@ -2,7 +2,7 @@
 
 ## Reviewed baseline
 
-The suite foundation defines Publish generation and the Generation model. The adopted app-component specification requires exact capture of large selected files. The [lifecycle contract](../../../apps/lecturer-app/contracts/drafts/artifact-lifecycle-contract.json) owns generation identity, pointer integrity, closure, retention and events. The [maintained Publish generation requirement](../../specs/suite-foundation/spec.md#requirement-publish-generation) owns current-build behavior. This change adds separate requirements for verified input reuse, preview delivery and automatic updates while preserving those publication guarantees.
+The suite foundation defines Publish generation and the Generation model. The adopted app-component specification requires exact capture of large selected files. The [lifecycle contract](../../../../apps/lecturer-app/contracts/drafts/artifact-lifecycle-contract.json) owns generation identity, pointer integrity, closure, retention and events. The [maintained Publish generation requirement](../../../specs/suite-foundation/spec.md#requirement-publish-generation) owns current-build behavior. This change adds separate requirements for verified input reuse, preview delivery and automatic updates while preserving those publication guarantees.
 
 ## Owners and consumers
 
@@ -26,13 +26,13 @@ Desktop Auto Generate now reserves each selected Publication at its artifact roo
 
 ## Model, architecture and documentation effects
 
-Reuse the maintained Follow preview process and glossary link. Preserve Generation, Snapshot and Publish generation meanings. The implementation map needs updated bindings for direct lookup, file-version reuse, commit notification and browser delivery. The lifecycle draft's `commit.events` and `actions.history` need supporting references to the new delivery behavior. Preserve the frozen schemas, vectors and project configuration keys.
+Reuse the maintained Follow preview process and glossary link. Preserve Generation, Snapshot and Publish generation meanings. The implementation map records direct lookup, file-version reuse, notification and browser delivery. The lifecycle draft describes wakeups and retained pins in `commit.events` and `actions.history`. Preserve the frozen schemas, vectors and project configuration keys.
 
 The desktop and detached callers, copied preview links, older tabs, pinned sessions, generated Reveal runtime, standalone HTML, app modules and HTTP range consumers all share parts of the delivery contract. Preserve existing `/p`, `/pin`, `/g`, session and control routes. Add a new live URL and an internal resource route. Live and pinned preview links now follow a deck position. Existing named preview links still resolve matching slide anchors on open, and the standalone deck retains its generated anchors. The existing watcher keys retain their meaning and explicit values. Align defaults in code, the desktop settings form and supported YAML examples.
 
 ## arc42 impact
 
-Update the Runtime view and describe the measured latency and limits in Quality requirements. Reuse the building-block and deployment views. The ADR index and wrapper need reconciliation when the proposed delivery decision is published.
+The Runtime and Quality requirements views describe both output modes, measured latency and limits. The decision index and handbook include ADR-suite-008. The building-block and deployment boundaries are unchanged.
 
 ## User documentation impact
 
@@ -49,7 +49,9 @@ Update the Runtime view and describe the measured latency and limits in Quality 
 - `apps/lecturer-app/app/native_processor.py` no-impact — Preview binds the delivery identity after rendering the Presentation plan. Publishing slides before the PDF preserves Slide selection, reference numbering and source locations.
 - `apps/lecturer-app/app/logseq/target_snapshot.py` no-impact — Consolidating host checks leaves Presentation eligibility and the ordered Slide inputs unchanged. Standalone read passes retain host validation. Export workers use the manual or automatic verification policy in the design.
 - `openspec/changes/accelerate-generation-and-preview/specs/suite-foundation/spec.md` no-impact — Preview links address positions in the rendered Presentation. They do not assign Slide reference numbers or change which Slides are eligible.
+- `openspec/specs/suite-foundation/spec.md` no-impact — The six requirements preserve Presentation eligibility and Slide reference numbering. Preview navigation counts rendered positions, including generated slides.
+- `openspec/changes/archive/2026-12-29-accelerate-generation-and-preview/specs/suite-foundation/spec.md` no-impact — Archiving the reviewed Preview requirements preserves Presentation selection and Slide reference numbering.
 
 ## Session runtime distribution
 
-The existing export resource inventory covers the updated session client. The [earlier dependency review](../separate-source-from-dependency-review/verification.md) covered the inventory at 0.10.0. The combined branch inherits a [pending review](../../../licenses/approval.json) from main for the updated runtime, catalog, Rectdraw and Speaker View resources. Package inspection compares the updated scripts with the current source. The Preview session changes introduce no additional third-party inputs, configuration or authoring contracts.
+The existing export resource inventory covers the updated session client. The [earlier dependency review](../../separate-source-from-dependency-review/verification.md) covered the inventory at 0.10.0. The combined branch inherits a [pending review](../../../../licenses/approval.json) from main for the updated runtime, catalog, Rectdraw and Speaker View resources. Package inspection compares the updated scripts with the current source. The Preview session changes introduce no additional third-party inputs, configuration or authoring contracts.

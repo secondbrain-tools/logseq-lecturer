@@ -49,7 +49,7 @@
     "required": "all requested enabled targets succeeded, closures and hashes validated, graph/session/job sequence still current, expected basePointerRevision still matches",
     "publication": "History mode fsyncs the immutable Generation before atomically replacing its pointer and installs the Current build. Direct mode stages all requested closures, installs changed files with rollback protection and atomically records successful completion. Both modes use the Publication job fence.",
     "failureOrCancellation": "Preserve the previous completed output when requested rendering, compilation or validation fails. A direct installation with an unfinished journal must recover the preceding state before another installation or Preview read. History mode can reconcile a late destination failure from the committed Generation.",
-    "events": "Notify Preview after successful direct completion or an authoritative history commit. Selecting a different mode requires a successfully published result. Reconnect resolves current publication state again. HTML identity changes trigger live navigation.",
+    "events": "Follow preview resolves publicationMode.liveSelection. A successful direct completion or authoritative history commit can wake the in-process service. The detached service checks for external commits. Reconnect and recovery resolve the latest completed result even after a missed notification. A mode change takes effect only after successful publication. A changed HTML identity triggers a live update. The shell can apply compatible text edits in place or navigate to the new revision. A carried Presentation can change freshness without navigation.",
     "metadataOnly": "withdrawal and validated availability/freshness changes may commit without renderer; identical policy/targets/fingerprints are a no-op",
     "retention": "historical generations, open-preview leases and immutable-cache reference accounting are separate from current availability",
     "manifestSerialization": "UTF-8 JSON, sorted object keys, no whitespace, ensure_ascii=false, no trailing newline; pointer digest is over those exact bytes"
@@ -66,7 +66,7 @@
     "stale": "label freshness and retained build/snapshot provenance; never call it newly rendered",
     "not-generatedOrDisabled": [],
     "tombstone": "Both targets disabled. The completed publication withdraws its Current build actions and live Preview shows unavailable.",
-    "history": "explicit pinned generation URLs only; historical existence does not restore current actions"
+    "history": "Only retained Generations support pinned Preview. A pin keeps its selected Generation subject to availability and lease retention across mode changes. Historical existence does not restore current actions."
   },
   "transitions": [
     {

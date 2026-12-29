@@ -23,9 +23,27 @@ Desktop `app.ui.ui_calls.UiCalls` resolves the selected Output Directory. The co
 
 `GenerationStage.commit` validates the immutable closure and publishes its pointer. `GenerationPublisher.reconcile_build` repairs missing stable files from that closure. `DirectStage.commit` validates requested output and installs it through the writer's recovery journal. `published.read_direct` interprets the completed build state. Desktop opening, detached startup, Artifact actions and Preview consume the mode-aware reader. The executable dependency graph rejects concrete writer, location and direct publisher imports from the application lifecycle. Filesystem, resource delivery, installed CLI and desktop checks exercise the bound adapters.
 
-Follow preview enters through desktop eligibility in `app.presentation.opening._presentation_generation` or the stable live route. `NativePreviewService.open_publication` verifies the declared HTML entrypoint of the selected completed output. Resource delivery uses `_open_resource` and `_verify_resource` to validate the opened file for the authorized dependency. The direct route checks the current build under the Lecture lock before opening a file. History and pinned routes retain Generation selection, resource scope and lease behavior.
+### Automatic capture and publication
+
+`app.gui` supplies `app.logseq.change_notice.listen` to `AutoGenerator`. Its `PageMonitor` accepts eligible paired observations from the plugin for the selected graph and Lecture. A delivery gap requires reconciliation. Independent polling still checks membership and dependencies. `TemplateMonitor` tracks design resources separately so an outline edit can reuse unchanged templates while `TargetSnapshotBuilder` resolves the current Slide sequence.
+
+`UiCalls.automatic_session` claims the selected Lectures at the artifact root and supplies `UiCalls.generate_automatic` to the worker. The desktop reads the watcher intervals through `app.application.settings`. `NativeProcessor.export` pins a local session with `NativeGateway.export_reads`. Manual Generate checks the live graph before accepting each Lecture's output. Auto Generate relies on the monitors for host identity and keeps local session, cancellation and job checks in the worker.
+
+### Preview delivery
+
+The desktop can request a Presentation through `UiCalls.generate_for_preview`. The desktop and detached launch paths use `app.presentation.opening` and `NativePreviewService`. `UiCalls._refresh_outputs` wakes the in-process service through `notify_commit` after a successful result. Each listener resolves the completed output again. Periodic checks also cover detached delivery and missed notifications. The application lifecycle has no dependency on the HTTP service.
+
+`NativePreviewService.open_publication` verifies the selected HTML entrypoint. The service binds the client to declared files and computes `_resource_set_digest` without the entrypoint. `_open_resource` and `_verify_resource` check the authorized file. Direct Output checks the Current build under the Lecture lock. Generation History resolves immutable files and renews view leases for live and pinned views. ADR-suite-008 explains the addressing decision.
+
+The live shell in `app.presentation.native_preview.SHELL` captures the source before Reveal modifies it. `patchText` checks the delivery path and Lecture identity. `textChanges` compares the previous and incoming documents and checks the affected block bodies against the live deck. On a match, `LecturerSession.rebind` selects the new delivery before the shell applies text edits and requests layout. `showFrame` falls back to navigation when these checks fail. Pinned views skip this update path.
+
+The native tests in `test_watcher.py`, `test_gateway.py`, `test_generation_notices.py`, `test_generation_publisher.py`, `test_current_build.py` and `test_preview.py` exercise these adapters. The production browser tests in `preview-status.spec.mjs` exercise delivery and navigation. The architecture checks below cover dependency direction and negative controls.
+
+### Verified file reuse
 
 During Publish direct output and Publish generation, `UiCalls.processor` binds shared bounded `VerifiedFiles` evidence to fresh `NativeProcessor` instances. `GenerationPublisher.validate_target` and `CurrentBuildWriter` compare opened file versions before reusing prior digest checks. The processor supplies `GenerationPublisher.verify_cache_object` to `TemplateMaterializer` to reuse evidence for immutable cache objects. Installed regular files have independent backing. `OutputLifecycle` still calls the publication adapter and owns the target and job decisions. Strict verification uses the digest path.
+
+### Rendering and design inputs
 
 `PresentationRenderer.render` bundles supported captured table styles in order while leaving the source resources available. The [App Component placement and mounting binding](#app-component-placement-and-mounting) describes the generated Reveal runtime’s startup and lifecycle.
 

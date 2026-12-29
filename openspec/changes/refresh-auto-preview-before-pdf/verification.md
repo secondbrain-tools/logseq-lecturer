@@ -4,7 +4,7 @@
 
 The desktop watcher published edited slides before PDF compilation finished in Direct Output and Generation History. Chromium displayed the edit while the compiler was held and the previous PDF remained readable. After the real Typst compile, the PDF bytes changed without another iframe navigation. The same Reveal instance, slide and fragment remained selected across Document completion. The previous Document remains available on compilation failure.
 
-The ordered implementation showed edits earlier than combined publication. Reusing verified resources reduced the additional work in Direct Output. The final default sample still took longer to complete both outputs than the original combined baseline. The original interaction budgets remain open in [task 4.2](../accelerate-generation-and-preview/tasks.md). These tests use a fixture graph, not installed Logseq. Publication, integration and release remain pending.
+The ordered implementation showed edits earlier than combined publication. Reusing verified resources reduced the additional work in Direct Output. The final default sample still took longer to complete both outputs than the original combined baseline. The [exploratory timing targets](../../system-architecture/quality-requirements.md#preview-responsiveness) were retired on 2026-12-20. These tests use a fixture graph, not installed Logseq. Publication, integration and release remain pending.
 
 ## Desktop progress replay on 2026-12-21
 

@@ -1,7 +1,7 @@
 # ADR-suite-008: Address preview HTML and shared resources independently
 
-Status: Proposed  
-Date: 2026-11-27  
+Status: Accepted
+Date: 2026-12-29
 Scope: Publishing preview delivery
 
 ## Context
@@ -10,7 +10,7 @@ A text-only edit can change the Presentation HTML while leaving every relative d
 
 ## Decision
 
-Keep a stable live Publication address. Resolve the completed Current build in Direct Output and the committed Generation in Generation History. Only retained Generations support pins. Identify the HTML revision in the entrypoint query. Scope the resource directory by delivery mode, Publication and a digest of the sorted relative paths, digests and sizes of all Presentation dependencies except the entrypoint.
+Keep one stable live address per Lecture in the selected output scope. Resolve the completed Current build in Direct Output and the committed Generation in Generation History. Only retained Generations support pins. Identify the Presentation revision in the entrypoint query. Carrying unchanged slides across a Document update preserves that identity. Scope the resource directory by delivery mode, Lecture and a digest of the sorted relative paths, digests and sizes of all Presentation dependencies except the entrypoint.
 
 Bind requests to the client's declared files. Verify Direct Output bytes against the selected revision and reject unavailable or mismatched files. Use the retained Generation and its view lease for history. Allow a finite private cache lifetime for eligible immutable resources. Resolve shell state, HTML and runtime sessions independently.
 
@@ -26,4 +26,4 @@ Text-only commits can reuse browser asset URLs and retain relative path semantic
 
 ## References
 
-See the generation lifecycle contract and the Follow preview requirement in the foundation delta. The change design owns the implementation and consistency checks.
+ADR-suite-010 governs output selection. The suite foundation requirement *Follow preview* governs revision, availability and position. The [implementation map](../../../../specs/suite-foundation/architecture/implementation-map.md#preview-delivery) identifies the adapters and their checks.

@@ -22,6 +22,7 @@
 - [Incremental filesystem build decision](adr-suite-004.md)
 - [Original Slide reference decision](adr-suite-005.md)
 - [Chapter-start Slide reference decision](adr-suite-007.md)
+- [Preview delivery decision](adr-suite-008.md)
 - [Readable artifact location decision](adr-suite-009.md)
 - [Direct publication and Generation history decision](adr-suite-010.md)
 - [Authoring field revision decision](adr-suite-011.md)

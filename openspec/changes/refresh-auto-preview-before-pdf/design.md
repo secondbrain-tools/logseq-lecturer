@@ -16,7 +16,7 @@ Direct Output previously staged retained regular files with hard links. Creating
 
 The Publishing desktop adapter `AutoGenerateUI._show_run_event` appends progress lines to the Log without recalculating action readiness. Status changes and run outcomes still refresh readiness. The artifact reader still verifies actions when invoked.
 
-The watcher comparison uses explicit fixture settings. The active [performance requirements](../accelerate-generation-and-preview/specs/suite-foundation/spec.md) own the defaults.
+The watcher comparison uses explicit fixture settings. The [automatic update requirement](../../specs/suite-foundation/spec.md#requirement-schedule-automatic-updates-promptly) owns the defaults.
 
 ## Boundaries and composition
 
