@@ -2,6 +2,105 @@
 
 ## Current conclusion
 
+The combined build improved the slow first indent on ordinary notes in a graph with Lectures. On the 300-block mixed note, the median fell from 808 ms with the Preview baseline to 285 ms. Without the plugin it took 308 ms. The median paired typing difference from the absent control stayed below 1 ms in magnitude on all four ordinary workloads.
+
+**The branch does not yet meet all [review criteria](design.md#qualification-protocol).** The first outdent on both 300-block notes narrowly exceeded the 50 ms limit. Opening and scrolling the long mixed note also need attention. Reopening the 30-Slide Lecture became much faster, but its second indent remained slower than the absent control in every set. The data do not establish imperceptible overhead.
+
+**Typing directly after a move can still lose text.** The plugin-free, API-off control lost 13 characters. The final editor sample already lacked them. Neither the plugin nor Preview can recover text missing from Logseq. A successful export alone cannot establish input persistence.
+
+## Combined branch on 2026-12-29
+
+### Merge and compatibility
+
+The editor change was saved as `4e69fcb`, `ec4c5f4` and `049a80e` on top of `codex/preview-speed` at `e25c34a`. Merge `7fd32df` included `main` at `03403c2`. Only the generated plugin files conflicted. Rebuilding with `npm run dev:plugin` produced `1bc81d8d5fe8cd4a`. The build verifier matched the bundle and 84 input hashes. The change now references the integrated Edit lecture process.
+
+The initial production Preview run passed five of seven cases. Both Auto Generate modes reported one unexpected frame navigation. The renderer on main had added the Speaker View script. The Preview shell classified every new deck containing that script as incompatible. Replacing the fixture's hand-written script list with the renderer's actual scripts reproduced a lost Reveal instance on a plain edit. Commit `fecbad1` recognizes the exact bundled script path. Other scripts and structural edits remain subject to the existing compatibility checks. The change does not alter the published resources or the delivery contract.
+
+### Native editor qualification
+
+From `apps/lecturer-plugin`, the comparison used `bash tests/e2e/editor/run.sh e25c34a` with the verified local host cache. The plain graph had no installed definitions. The mixed graph contained both Lectures and both ordinary notes. Logseq DB 2.0.2 ran on X11 at 1400 × 900. Recorded samples showed AC connected and CPU preference `power`. The original comparison plugin was `2912fe81bd3d630f`. The candidate used the merged plugin above. The separate installed 0.10.0 app wheel had SHA-256 prefix `6f0f4fd1610f6f9e`.
+
+All 36 uninstrumented launches completed. Each graph used six sets covering all six orders of absent, baseline and merged. The driver restored a closed seed before each launch. Each edit verified the typed suffix and each structural sequence verified the new block identity, text and nesting. No timed set was excluded. The diagnostic probes and fixture preparation overlapped some regression tests. The timed sets ran separately. The launcher waited between the mixed diagnostic runs and the timed sets for the second full suite to finish.
+
+Each cell below gives the median milliseconds across six launches in the order **absent / Preview baseline / merged**. Keys measure the second animation frame across 25 characters. Structural actions end one frame after the expected editor and nesting appear.
+
+| Graph and page | Key median | Tab 1 | Shift+Tab 1 | Tab 2 | Shift+Tab 2 |
+| --- | --- | --- | --- | --- | --- |
+| Plain 50 | 34 / 34 / 36 | 238 / 275 / 252 | 247 / 298 / 273 | 233 / 371 / 233 | 238 / 301 / 234 |
+| Plain 300 | 31 / 29 / 29 | 272 / 298 / 268 | 248 / 263 / 292 | 244 / 348 / 289 | 241 / 249 / 240 |
+| Mixed 50 | 37 / 37 / 37 | 289 / 877 / 252 | 291 / 1007 / 240 | 243 / 269 / 258 | 266 / 298 / 273 |
+| Mixed 300 | 33 / 32 / 33 | 308 / 808 / 285 | 250 / 1057 / 285 | 290 / 319 / 266 | 270 / 304 / 254 |
+| Mixed 10 Slides | 32 / 39 / 36 | 480 / 1004 / 503 | 310 / 311 / 362 | 350 / 379 / 341 | 331 / 302 / 361 |
+| Mixed 30 Slides | 62 / 70 / 63 | 699 / 571 / 546 | 865 / 1063 / 342 | 397 / 1130 / 502 | 446 / 1024 / 515 |
+
+The next table uses the **median of six paired differences**, merged minus absent. Positive values mean extra time. Task is the percentage change in renderer task time during the structural sequence. Other columns use milliseconds. The p95 is calculated within each launch before pairing. The paired summaries can differ from subtracting the medians above.
+
+| Graph and page | Key | p95 | Enter | Tab 1 | Out 1 | Tab 2 | Out 2 | Task | Open | Scroll |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Plain 50 | 0.6 | 5.5 | -13.7 | 32.8 | 3.8 | 11.1 | -6.1 | 2.5% | -8.5 | -0.7 |
+| Plain 300 | -1.1 | 1.1 | -18.9 | -9.5 | 50.8 | 49.4 | 11.2 | 3.7% | -63.5 | 70.8 |
+| Mixed 50 | 0.0 | -3.3 | 18.3 | 31.9 | -30.5 | 32.9 | 24.2 | -1.4% | 141.2 | -2.1 |
+| Mixed 300 | 0.8 | 4.6 | 36.2 | 17.7 | 50.7 | -40.3 | 15.1 | 3.2% | 243.6 | 289.6 |
+| Mixed 10 Slides | 4.3 | 1.3 | 33.4 | -44.6 | 12.8 | -22.0 | -6.4 | 18.3% | -322.1 | 37.8 |
+| Mixed 30 Slides | 2.8 | -5.9 | -123.3 | -102.8 | -451.1 | 166.9 | 138.5 | 28.9% | -298.6 | 208.8 |
+
+The spread table gives the minimum and maximum paired differences. The last two columns estimate native variation as the median absolute difference between all pairs of the six absent launches on that page. These are descriptive statistics. The pairs are not independent samples.
+
+| Graph and page | Key difference | Tab 2 difference | Absent Tab 2 range | Native key variation | Native Tab 2 variation |
+| --- | --- | --- | --- | --- | --- |
+| Plain 50 | 0.0 to 7.1 | -22.7 to 61.6 | 167.4 to 271.7 | 1.8 | 37.5 |
+| Plain 300 | -6.7 to 0.9 | -51.6 to 74.1 | 216 to 322.9 | 1.6 | 26.4 |
+| Mixed 50 | -6.5 to 4.9 | -51.2 to 43.6 | 206.3 to 301.3 | 4.4 | 41.9 |
+| Mixed 300 | -2.9 to 2.9 | -92.3 to 74.6 | 187.9 to 314.5 | 1.5 | 49.7 |
+| Mixed 10 Slides | -1.7 to 8.3 | -144.8 to 134.5 | 288.6 to 419.2 | 6.2 | 49.6 |
+| Mixed 30 Slides | -4.3 to 50.4 | 22.7 to 252.1 | 240.4 to 471.7 | 7.7 | 69.9 |
+
+For the reported second-indent problem, these are the individual launch times in set order, rounded to milliseconds.
+
+| Graph and page | Absent | Preview baseline | Merged |
+| --- | --- | --- | --- |
+| Plain 50 | 241, 246, 272, 208, 225, 167 | 353, 218, 390, 430, 311, 398 | 218, 232, 269, 233, 258, 229 |
+| Plain 300 | 242, 252, 238, 245, 323, 216 | 356, 391, 435, 340, 268, 262 | 316, 224, 306, 311, 271, 249 |
+| Mixed 50 | 223, 268, 259, 206, 301, 226 | 242, 931, 276, 262, 301, 230 | 257, 217, 303, 248, 300, 258 |
+| Mixed 300 | 188, 312, 314, 246, 284, 296 | 924, 270, 294, 345, 267, 812 | 116, 233, 306, 298, 359, 203 |
+| Mixed 10 Slides | 289, 348, 352, 338, 383, 419 | 387, 325, 1044, 568, 238, 371 | 423, 236, 362, 351, 330, 274 |
+| Mixed 30 Slides | 392, 422, 402, 240, 472, 374 | 1217, 1452, 1042, 1504, 439, 980 | 491, 634, 654, 438, 494, 509 |
+
+- Ordinary notes met the proposed typing, p95 and structural task limits. The long notes exceeded the first-outdent limit by 0.8 ms and 0.7 ms. The paired differences for that action ranged from −121 to +91 ms on the plain graph and −50 to +112 ms on the mixed graph. The margins are small relative to the spread. On the mixed long note, the paired scroll difference reached +1568 ms in one set. Initial page display and editing are separate concerns.
+- On 10 Slides, the baseline and merged paired typing differences were +3.6 and +4.3 ms. Scroll differences were +61 and +38 ms. On 30 Slides they were +6.8 and +2.8 ms for typing and +336 and +209 ms for scrolling. Only the larger Lecture's median typing difference fell by at least half. Observed p95 differences from the baseline were +0.2 and +0.9 ms. Enter on the larger Lecture took 205 ms longer than baseline in the paired comparison. The scroll distance varies with rendered controls.
+- Median time to the first control on 10 Slides was 7929 ms with the baseline and 8105 ms merged. On return it fell from 5701 to 524 ms. On 30 Slides it fell from 13789 to 8936 ms on first open and from 10924 to 654 ms on return. On the larger Lecture, the second indent improved substantially over the baseline while still costing 167 ms more than absent in the paired comparison.
+- Separate instrumentation counted plugin DataScript calls during typing and the structural sequence. On both plain notes the respective counts went from 1 and 5 to zero. On the short mixed note they went from 4 and 34 to zero, and on the long mixed note from 7 and 37 to zero. The long mixed scroll still required six queries. On 10 and 30 Slides typing fell from 6 and 10 queries to zero, and structural work from 33 and 45 to 13 and 20. These counts exclude the host and the separate desktop worker.
+
+### Persistence and installed Auto Generate
+
+In the plain control with neither plugin nor HTTP API, both suffixes typed immediately after a move were briefly visible and then lost. Across delays of 0, 40, 80 and 150 ms only one of eight suffixes survived. All four later 300 or 600 ms samples and four separate settled samples survived. These observations provide no universally safe delay. Reopening the block reproduced the shortened value.
+
+The installed worker comparison on the mixed graph used the merged plugin throughout. On Notes, 14 typed characters took a median of 44.0 ms to the second frame with Auto Generate off and 26.1 ms with it on. The separate cold navigation run measured 42.4 ms with it on. These single windows cannot qualify a latency difference. The warm worker made 22 background checks during eight seconds idle and 19 while typing. The cold worker made 16 and 15. Neither started an additional export for the unrelated edit.
+
+The settled run waited for the expected indentation frame and then another 400 ms. All 12 moves on each page preserved the expected strings, editor identity and native tree after reload. On the Lecture the worker started 16 attempts after initial generation and finished one. The complete sequence reached the visible Preview and both outputs. The two observation runs and the settled run kept the same visible Slide through the edit and both unannounced moves, with no transport failures. The previous [worker comparison](#automatic-generation-during-repeated-moves) measured the scheduling trade-off separately.
+
+The rapid stress test used four settled moves followed by eight moves with delays between 0 and 150 ms. Each cell below shows the number of suffixes retained out of the eight rapid attempts and the total number of characters missing after reload.
+
+| Condition | Lecture retained | Lecture missing | Note retained | Note missing |
+| --- | --- | --- | --- | --- |
+| Absent | 0/8 | 15 | 0/8 | 16 |
+| Preview baseline | 0/8 | 16 | 0/8 | 16 |
+| Merged | 0/8 | 16 | 0/8 | 14 |
+| Merged with Auto Generate | 0/8 | 16 | 0/8 | 14 |
+
+All four initial settled pairs survived on both pages in each condition. All rapid sequences failed the full intended-text check. The same editor UUID remained active. Final editor, independent native read and reopened text agreed on each shortened value. The marker reached Preview, HTML and PDF in the automatic arm. That confirms delivery of the retained source only. The observations demonstrate native loss and cannot exclude additional timing effects from Lecturer.
+
+### Regression checks and handoff
+
+- `npm test` initially reported ten failures. Eight assertions inspected the UI before the queued Auto Generate callbacks ran. Commit `171430f` lets Tk deliver the batch with a bounded wait in the test helper. The production callback stays asynchronous. The tray geometry failure did not recur in the targeted or full rerun. The environment's first `pdftoppm` required unavailable GLIBC 2.38. The rerun selected `/usr/bin/pdftoppm` and a private pytest directory. All ten targeted cases passed, then the full suite passed 670 plugin tests, 73 demo tests, 1518 app tests with 147 subtests, and 109 project tests. Pytest reported nine warnings.
+- In `apps/lecturer-app`, `playwright test --config tests/e2e/production.config.mjs preview-status.spec.mjs` passed all seven tests after the fix. Commit to visible Slide and verified resource took 522 ms direct and 545 ms with history. Both modes showed edited slides before PDF completion. The native Preview, staged runtime and presentation template pytest modules passed another 36 checks.
+- In the extension's `tests/e2e`, Playwright ran `inline-save.spec.mjs`, `slide-context-formatting.spec.mjs`, `slide-reference.spec.mjs` and `long-page.spec.mjs` on an isolated profile. All five tests passed. The optional installed export in the formatting test was not selected. The native 700-block page showed controls after 9026 ms on load and 821 ms on return, within the existing 20000 and 10000 ms limits. All 70 rendered offscreen hosts had controls. The mixed sidebar check also passed with two simultaneous views and focus retained in the ordinary note.
+- `npm run check`, `npm run test:architecture`, the source and rendered documentation checks, `./scripts/book.sh build` and strict OpenSpec validation passed. The existing Mermaid preprocessor warning remained. The baseline specs match main byte for byte. Only the mapped descriptive runtime and quality chapters differ in the architecture tree. Two independent proposals now use ADR-suite-021, one for arrangement and one for automatic Presentation publication. Resolve that identifier during the separate integration review. Neither proposal has been published or renumbered.
+
+The [remaining tasks](tasks.md) and pending receipt keep the change open. This comparison does not authorize acceptance, publication or deployment.
+
+## Earlier assessment on 2026-12-27
+
 On 2026-12-27 the final candidate made no DataScript calls while typing or indenting ordinary paragraphs in either test graph after discovery. On the 300-block mixed note, the second indent fell from 1218 ms with the original plugin to 280 ms. The absent sample took 222 ms. The result supports keeping the scoped reads. **The latency targets remain unqualified.** The short note opened more slowly in the final sample. Large Lectures still showed long first loads and slow individual keystrokes.
 
 The [installed worker comparison](#automatic-generation-during-repeated-moves) reduced starts during repeated relevant edits from 25 to 16 in the settled trial. The final job finished later. Neither worker started a new export for edits to the unrelated note. Both retained the complete settled edits in the visible Preview and both outputs. Independent polling continues in the background.

@@ -28,8 +28,9 @@
 - [x] 4.1 Wire deterministic regression checks into the project wrappers. Check the real plugin build, installed worker, production wiring, architecture and contracts.
 - [x] 4.2 Deliver the [mapped descriptive documentation](design.md#publication-and-reconciliation-mapping), check both books, rehearse the native move caution and review complete units, links, warnings and language against the selected overlay.
 - [x] 4.3 Compare protected paths with the initial snapshot. Update [verification](verification.md) with the actual commands, revisions, coverage and remaining limitations. Prepare integration.json with pending states and references to the mappings.
-- [ ] 4.4 Complete the matched comparisons on AC, including the native controls and Auto Generate. Repeat cold navigation and confirm the per-workload limits before accepting a latency claim. Investigate long Lecture renderer work and superseded updates during rapid relevant edits.
-- [ ] 4.5 Rehearse the full comparison command and verify the desktop Preview procedure under the qualifying conditions.
+- [x] 4.4 Run six matched sets per graph on AC, compare the native controls and installed Auto Generate, repeat cold navigation and investigate large Lecture rendering and superseded updates. Record each limit and exception in the [combined comparison](verification.md#native-editor-qualification).
+- [x] 4.5 Rehearse the full editor comparison command on disposable graphs. Check the installed worker, browser, native persistence and both outputs.
+- [ ] 4.6 Resolve or explain the remaining first-outdent, mixed-note opening and scrolling costs, large Lecture movement costs and native input loss before accepting a latency or persistence claim. Repeat the affected comparisons and verify the desktop Preview procedure under qualifying conditions.
 
 ## Integration handoff outside Apply
 
