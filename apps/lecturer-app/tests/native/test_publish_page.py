@@ -346,6 +346,44 @@ def test_preview_status_follows_the_preview_server(app):
     assert _menu_labels(window.preview_status.menu)[0] == 'Start preview server'
 
 
+def test_preview_worker_leaves_status_menu_and_log_to_tk(app):
+    """The connection timer can refresh the same menu while Preview starts."""
+    window, ui = app
+    processor = SimpleNamespace(publisher=SimpleNamespace(), sessions=None)
+    server = window.live_server_ui
+    callbacks = []
+    calls = []
+
+    def schedule(delay, command, *args):
+        callbacks.append((command, args))
+
+    def observe(*args):
+        calls.append(threading.current_thread())
+
+    with patch('app.ui.live_server_ui.NativePreviewService', FakePreview), \
+            patch.object(ui, 'processor', return_value=processor), \
+            patch.object(window, 'after', side_effect=schedule), \
+            patch.object(window.preview_status, 'set', side_effect=observe), \
+            patch.object(window.preview_status, 'set_actions', side_effect=observe), \
+            patch.object(window.log_text, 'insert', side_effect=observe) as log:
+        for action in (server.start_live_server, server.stop_live_server):
+            calls.clear()
+            worker = threading.Thread(target=action)
+            worker.start()
+            worker.join(timeout=3)
+            assert not worker.is_alive()
+            assert not calls
+            # Run the connection timer before handling the worker notification.
+            server.update_live_server_status()
+            assert callbacks
+            for command, args in callbacks:
+                command(*args)
+            callbacks.clear()
+            assert all(thread is threading.current_thread() for thread in calls)
+            assert len(calls) >= 4
+        log.assert_called_once_with(tk.END, 'Live preview started: ' + FakePreview(processor.publisher).url + '\n')
+
+
 def test_presentation_status_follows_the_registered_server(app):
     window, _ui = app
     with patch('app.gui.get_registered_server', return_value={'url': 'http://127.0.0.1:9000/'}):
