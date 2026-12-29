@@ -198,13 +198,15 @@ async function configureApi(config) {
   return async () => { if (previous) await fs.writeFile(file, previous); else await fs.unlink(file).catch(() => {}); };
 }
 
-export async function withHost(fn, { name = 'host', server = false, instrumentBundle } = {}) {
+export async function withHost(fn, { name = 'host', server = false, instrumentBundle, trace = true, plugin = true, beforePrepare } = {}) {
   const releaseLease = await acquireLease();
   let config, restoreApi;
   let app, page, childProcess;
   const log = [];
   try {
+    if (beforePrepare) await beforePrepare();
     config = await prepare();
+    if (!plugin) await writeJson(path.join(config.homeDir,'.logseq/preferences.json'), {theme:'light',externals:[]});
     if(instrumentBundle)config.instrumentation=await instrumentBundle(config);
     if (server) restoreApi = await configureApi(config);
     app = await electron.launch({ executablePath: config.executablePath,
@@ -227,7 +229,7 @@ export async function withHost(fn, { name = 'host', server = false, instrumentBu
     page.on('console', message => log.push(`[${message.type()}] ${message.text()}\n`));
     page.on('pageerror', error => log.push(`[pageerror] ${error.stack}\n`));
     page.on('requestfailed', request => log.push(`[requestfailed] ${request.url()} ${request.failure()?.errorText}\n`));
-    await app.context().tracing.start({ screenshots: true, snapshots: true });
+    if (trace) await app.context().tracing.start({ screenshots: true, snapshots: true });
     return await fn({ app, page, config });
   } catch (error) {
     // A frozen window answers no page call; the diagnostic must not outlast it.
@@ -241,7 +243,7 @@ export async function withHost(fn, { name = 'host', server = false, instrumentBu
       if (app) {
         let timer;
         try {
-          await Promise.race([app.context().tracing.stop({ path: path.join(outputRoot, `${name}-trace.zip`) }),
+          if (trace) await Promise.race([app.context().tracing.stop({ path: path.join(outputRoot, `${name}-trace.zip`) }),
             new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Trace shutdown timed out')), 10_000); })]);
         } catch {} finally {
           clearTimeout(timer);

@@ -77,6 +77,11 @@ export async function outlineModel(node,schema,inv,gateway,edges) {
   const captions=schema.properties.filter(p=>p.export?.path==='figure.caption'&&inv.properties.has(p.key));
   const captioned=entity=>captions.some(p=>String(attr(entity,entityIdent(inv.properties.get(p.key)))??'').trim()!=='');
   const media=new Map([...referenced].filter(([id,entity])=>!linked.has(id)||background||!captioned(entity)));
+  // Most children of a Slide are paragraphs. Resolve content and referenced
+  // assets first, before decoding every field for an editor that cannot appear.
+  const content=context.kind==='contextual'?withContentContext({},node,types,media):null;
+  const contextual=content?contextualFieldKeys(schema,content):null;
+  if(contextual && !contextual.length)return null;
   const choices=new Map();
   for(const p of schema.properties)for(const c of p.choices??[]){const e=inv.choices.get(c.uuid);if(e)choices.set(entityId(e),c);}
   const storedValues=Object.fromEntries(schema.properties.map(p=>[p.key,inv.properties.has(p.key)?decodePropertyValue(attr(node,entityIdent(inv.properties.get(p.key))),p,choices,referenced):undefined]));
@@ -100,8 +105,7 @@ export async function outlineModel(node,schema,inv,gateway,edges) {
       values.$chapterStartReference=context.chapter??null;
     }
   }
-  const keys=context.kind==='contextual'?contextualFieldKeys(schema,values):inheritedPropertyKeys(schema,types);
-  if(context.kind==='contextual'&&!keys.length)return null;
+  const keys=contextual??inheritedPropertyKeys(schema,types);
   const all=orderedFields(schema,keys).filter(p=>inv.properties.has(p.key)&&!p.deprecated);
   const suggestedAppIds=types.includes('app-component')&&all.some(p=>p.key==='app_component_app_id')
     ? await appIdSuggestions(node,schema,inv,gateway,edges):[];

@@ -42,7 +42,9 @@ For a missing paragraph, check its [Visibility](ribbons.md#choose-where-content-
 
 ## My changes are missing
 
-Check the **Output folder** and the last run in **Log**. Choose **Generate** for the selected outputs. Reopen the files or reload the live Preview. A [pinned link](present.md) keeps showing its saved version. If a browser cannot load a slide or resource, regenerate and reload. The browser may discover a damaged resource only when it needs it.
+First check the source block in Logseq. If you have just [changed its indentation](edit.md#arrange-two-items-side-by-side), compare the text after the move with what you typed. Copy any unsaved text you want to keep before leaving the editor. Generating again cannot recover text missing from the source.
+
+If the saved block is correct, check the **Output folder** and the last run in **Log**. Choose **Generate** for the selected outputs. Reopen the files or reload the live Preview. A [pinned link](present.md) keeps showing its saved version. If a browser cannot load a slide or resource, regenerate and reload. The browser may discover a damaged resource only when it needs it.
 
 After a failed render or compilation, the previous build may still open. After an interruption, Lecturer restores the last completed direct build before serving Preview. If the app reports an incomplete build, correct the destination problem and generate again before opening or copying files. For **Last update failed at**, choose **Show Log** and check [automatic updates](present.md).
 

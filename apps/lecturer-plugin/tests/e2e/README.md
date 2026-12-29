@@ -181,3 +181,23 @@ The Ribbon selection also exercises the documented DesignProfile procedure: conf
 ## Editor latency
 
 From apps/lecturer-plugin, run `LOGSEQ_E2E_PROFILE=editor-$(date +%s) node tests/e2e/measure-editor.mjs` after rebuilding the plugin. Use a fresh test profile for each comparison. The driver tags an empty block as a Slide, inserts a child and a nested paragraph, then edits the child. It reports SDK round trips and the largest host frame gap in milliseconds. Control counts check that the new Slide receives its controls when enabled. Compare runs under the same power and load conditions. The layout fixture uses a partial schema and intercepts desktop notifications. These timings exclude desktop exports and do not measure keypress latency.
+
+### Compare native typing and indentation
+
+**Use disposable data.** Typing immediately after Tab or Shift+Tab can lose characters in the native editor. The comparison creates synthetic graphs. Never substitute a personal profile. Close unrelated heavy workloads, connect AC power and keep the power preference unchanged. The full run makes dozens of launches and needs space for the retained copies.
+
+Use the Linux prerequisites under [Run](#run), a verified plugin build and the suite's Python 3.13 environment. The installed Auto Generate check also needs the offline uv build dependencies, unzip, pdftotext and the Chromium build for the installed Playwright version. From the extension root, supply a trusted Git revision with a built plugin of the same version.
+
+```sh
+bash tests/e2e/editor/run.sh e25c34a
+```
+
+The script prints the temporary output directory. It restores the same closed profile before each comparison. The plain graph has no definitions. The mixed graph contains the installed schema and Lectures of 10 and 30 Slides. Both graphs have 50- and 300-block notes. The sidebar check moves an ordinary group containing code under a Slide, edits the content in two simultaneous views and checks that moving the group again preserves native typing on a different note. A plugin-free navigation control times a read of the graph identity while opening a note and each Lecture through Logseq. Its 90-second observation limit applies only to the diagnostic client. The separate diagnostic runs count calls from a private instrumented bundle. The timing runs use the unmodified bundles. The off condition verifies that the plugin iframe is absent.
+
+For a machine with a different AC indicator set EDITOR_AC_FILE to the sysfs file that reads 1 on mains power. EXPLORATORY=1 permits diagnostic work on battery. Keep these records separate from qualification. Check each sample for power transitions and errors. The report groups matched launches by page, displays each run and reports median differences in milliseconds. Typing ends on the second animation frame. A move ends one frame after the expected indentation appears. Neither is a measurement of the physical display. Compare opening, typing, individual moves, scrolling and task time separately.
+
+Inspect the native and stress JSON files for intended, immediate, settled and reloaded values. The stress driver deliberately continues after a missing suffix so later moves can be compared. A completed recording can contain lost text. Compare suffix survival and focus in the absent, baseline, candidate and Auto Generate conditions. The observation runs compare equal idle and typing windows on an unrelated note with Auto Generate off and on. The paired observation runs start with a Lecture already open. The cold observation and stress runs open it after the worker starts. The installed worker uses the desktop connection check on a separate thread. Check connections and failures even when the final output succeeds. A timeout invalidates the timing sample.
+
+The separate SETTLED_MOVES=1 run waits for the frame after each move and then another 400 ms before typing. This is a test condition. It gives no guarantee for a particular editor or machine. The run requires all 12 moves on each page to retain the expected text and focus. It checks the stored blocks again after reopening and requires the complete sequence of additions to the Lecture in all three outputs.
+
+With Auto Generate enabled, headless Chromium follows the Preview served by the installed app. The driver checks the visible Slide before and after the edit. It suppresses notices during a move into and out of the selected Lecture and verifies each state in the Preview, the Presentation HTML and text extracted from the Document. The Preview URL stays in the test process. The comparison uses a private loopback port and temporary outputs. It needs no running Lecturer desktop session or existing graph.

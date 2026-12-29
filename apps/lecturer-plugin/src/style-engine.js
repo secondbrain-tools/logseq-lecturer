@@ -134,7 +134,7 @@ export class StyleController {
   inject(css) {
     if (css !== this.lastCss) { this.sdk.provideStyle({ key: 'lecturer-authoring', style: css }); this.lastCss = css; }
   }
-  clear() { this.cssGraph = null; this.inject('/* Lecturer decorations disabled. */'); }
+  clear() { this.projection = null; this.cssGraph = null; this.inject('/* Lecturer decorations disabled. */'); }
   // Invalidate pending work, not the visible decoration. Same-graph refreshes
   // replace CSS only after the complete new stylesheet is ready.
   invalidate() {
@@ -144,7 +144,33 @@ export class StyleController {
   }
   // A graph boundary is different: never carry graph A's CSS into graph B.
   reset() { this.generation++; this.lastError = null; this.clear(); this.schedule(); }
-  schedule() {
+  dataChanged(scope) {
+    if (!this.settings().enableStyles || this.disposed) return;
+    const previous = this.projection;
+    // A cold projection can span several keystrokes. Keep that read alive,
+    // but recheck membership before committing it if a row lost its tag.
+    if (!previous && scope?.plain && (this.timer || this.running)) {
+      if (this.running) {
+        for (const id of scope.ids) this.duringRead.add(id);
+        if (this.duringRead.size > 1000) { this.duringRead.clear(); this.invalidate(); }
+      }
+      return;
+    }
+    if (!scope || !previous || [...scope.ids].some(id => previous.refs.has(id))) {
+      this.invalidate();
+      return;
+    }
+    // A formerly tagged row can now be an ordinary paragraph. Never skip
+    // removal on the strength of the new shape alone.
+    if (scope.plain && scope.rows.every(row => !previous.rows.has(row.uuid) && !previous.ids.has(row.id))) return;
+    this.generation++;
+    for (const row of scope.rows) {
+      if (scope.tagged?.has(row.uuid) || previous.rows.has(row.uuid) || previous.ids.has(row.id)) previous.pending.add(row.uuid);
+    }
+    this.schedule(true);
+  }
+  schedule(scoped = false) {
+    if (!scoped) this.projection = null;
     if (this.disposed || this.timer) return;
     // First paint need not wait for the edit-throttling interval. Later
     // graph-wide updates remain throttled while typing.
@@ -157,15 +183,34 @@ export class StyleController {
     if (!this.settings().enableStyles) { this.clear(); return; }
     // Authoring defaults/type synchronization uses the same lock as the
     // installer. Ordinary keystrokes can hold it. Busy is NOT disabled.
-    if (this.isBusy()) { this.schedule(); return; }
+    if (this.isBusy()) { this.schedule(true); return; }
     this.running = true; const generation = this.generation;
+    this.duringRead = new Set();
     try {
       const graph = await this.gateway.graphToken();
       if (this.cssGraph && this.cssGraph !== graph) this.clear();
+      const previous = this.projection;
+      if (previous?.pending.size && previous.pending.size <= 100) {
+        const changed = await this.gateway.blocks([...previous.pending], {attributes:previous.attributes});
+        if (generation !== this.generation || this.disposed) return;
+        // Only a complete, identical projected read can cancel the full pass.
+        if (changed.length === previous.pending.size && new Set(changed.map(entityUuid)).size === changed.length && changed.every(row =>
+            previous.pending.has(entityUuid(row)) && previous.rows.get(entityUuid(row)) === JSON.stringify(row))) {
+          if (graph === await this.gateway.graphToken() && generation === this.generation && !this.disposed) {
+            previous.pending.clear();
+            return;
+          }
+        }
+      }
       const runtime = await this.getRuntime();
       const known = new Map([...runtime.tags].map(([key, e]) => [entityId(e), key]));
       if (!known.size) {
-        if (!this.disposed && generation === this.generation && graph === await this.gateway.graphToken()) { this.clear(); this.onStatus('Install the schema to enable tag styles.'); }
+        if (graph === await this.gateway.graphToken() && generation === this.generation && !this.disposed) {
+          this.clear();
+          this.lastError = null;
+          this.projection = {rows:new Map(),ids:new Set(),refs:new Set(),pending:new Set(),attributes:[]};
+          this.onStatus('Install the schema to enable tag styles.');
+        }
         return;
       }
       const edges = await this.gateway.parentEdges();
@@ -185,6 +230,7 @@ export class StyleController {
         const value = attr(node, ident);
         for (const id of propertyReferenceIds(value,p)) if (!choicesById.has(id)) refs.add(id);
       }
+      if (generation !== this.generation || this.disposed) return;
       const referenced = new Map((await this.gateway.pullMany([...refs])).map(n => [entityId(n), n]));
       const nodes = raw.filter(n => entityUuid(n)).map(n => ({
         uuid: entityUuid(n), tagKeys: tagKeyClosure(directTagIds(n), known, edges),
@@ -192,22 +238,30 @@ export class StyleController {
           [p.key, decodePropertyValue(attr(n, ident), p, choicesById, referenced)]))
       }));
       const css = compileCss(nodes, this.schema, this.styles, this.settings());
-      if (!this.disposed && generation === this.generation && graph === await this.gateway.graphToken()) {
+      if (graph === await this.gateway.graphToken() && generation === this.generation && !this.disposed) {
         if (!this.settings().enableStyles) { this.clear(); return; }
         if (this.isBusy()) { this.again = true; return; }
+        if (raw.some(row => this.duringRead.has(entityId(row))) || [...refs].some(id => this.duringRead.has(id))) {
+          this.again = true;
+          return;
+        }
         this.inject(css); this.cssGraph = graph; this.lastError = null;
+        this.projection = {attributes, refs, pending:new Set(), ids:new Set(raw.map(entityId)),
+          rows:new Map(raw.map(row => [entityUuid(row),JSON.stringify(row)]))};
         this.onStatus(`Decorating ${nodes.length} Lecturer node(s).`);
       }
     } catch (error) {
       if (!this.disposed && generation === this.generation) {
         // A failed read is not a successful empty result. Keep the last working
         // CSS on this graph; reset()/dispose()/disable still clear immediately.
+        this.projection = null;
         this.onStatus(`Style refresh failed${this.cssGraph ? '; keeping previous decorations' : ''}: ${error.message}`);
         if (this.lastError !== error.message) console.error('[Lecturer styles]', error);
         this.lastError = error.message;
       }
     } finally {
-      this.running = false; if (this.again && !this.disposed) { this.again = false; this.schedule(); }
+      this.duringRead = null;
+      this.running = false; if (this.again && !this.disposed) { this.again = false; this.schedule(true); }
     }
   }
   dispose() { this.disposed = true; this.generation++; clearTimeout(this.timer); this.clear(); }
