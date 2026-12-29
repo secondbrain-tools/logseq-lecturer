@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "change": "reduce-logseq-editor-overhead",
+  "evidence": "verification.md",
+  "inputs": [],
+  "requirements": {
+    "status": "pending",
+    "reason": "Reconcile the Authoring and Publishing deltas with the then-current baseline using the publication map in design.md before authorized integration.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "The implementation bindings and supporting sections in design.md require separate publication. Recheck domain-model-changes.md and architectural-decisions.md at integration.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Review dependent references, the active Lecture naming overlay, glossary, translations, contract projections and catalog against the publication map in design.md.",
+    "files": [],
+    "references": []
+  }
+}
