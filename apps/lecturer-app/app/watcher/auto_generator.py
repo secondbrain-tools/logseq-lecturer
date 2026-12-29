@@ -1,7 +1,7 @@
 """One debounced worker: dependency changes schedule fresh native exports."""
 from contextlib import ExitStack
 from copy import deepcopy
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from app.application.settings import watcher_ms
 from threading import Condition,Event,RLock,Thread,current_thread
 from time import monotonic
@@ -14,6 +14,23 @@ _MAX_CANCELLED_EDITS = 4
 _PREVIEW_RECOVERY_SECONDS = 45
 
 
+@dataclass
+class _EditBurst:
+    """Pace expensive retries only after consecutive edits prevented publication."""
+
+    key: str
+    session: object
+    interruptions: int = 0
+    retry_at: float = 0.0
+
+    def superseded(self, started):
+        self.interruptions += 1
+        if self.interruptions >= 2:
+            # Use a fixed start-to-start interval. Further input cannot push
+            # this deadline back. The configured debounce still applies.
+            self.retry_at = started + 1.5
+
+
 class AutoGenerator:
     def __init__(self,ui_calls,yaml_config,live_server=None,is_live_server_running_func=None,*,change_feed=None):
         self.ui_calls=ui_calls;self.yaml_config=yaml_config;self.live_server=live_server;self.is_enabled=False;self.generation_in_progress=False;self.status_change_callback=None;self.run_callback=None;self.last_error=None;self.results=[];self.lock=RLock();self.stop=Event();self.wake=Event();self.cancel=Event();self.thread=None;self.revision=0;self.pending_at=0
@@ -23,6 +40,7 @@ class AutoGenerator:
         self._finished = 0
         self._published = None
         self._selection = None
+        self._burst = None
         self.page_monitor=PageMonitor(ui_calls,yaml_config.config,change_feed=change_feed);self.template_monitor=TemplateMonitor(yaml_config.config)
         self.page_monitor.notice_status_callback = self._notify
         self.page_monitor.stable_callback = self._resume_after_disconnect
@@ -117,12 +135,17 @@ class AutoGenerator:
         self.page_monitor.stop_monitoring();self.template_monitor.stop_monitoring()
         if self.thread and self.thread is not current_thread() and self.thread.is_alive():self.thread.join(timeout=2)
         self._notify()
-    def invalidate(self,*reasons):
+    def invalidate(self,*reasons, edit=None):
         # Each run reports why it started (suite-foundation, "Start automatic updates only for relevant changes").
         if not self.is_enabled:
             return
         with self.lock:
             self._retry_selection = None
+            if edit is None:
+                self._burst = None
+            elif (self._burst is None or self._burst.key != edit.key
+                  or self._burst.session != edit.session):
+                self._burst = _EditBurst(edit.key, edit.session)
             self.reasons.extend(reason for reason in reasons if reason and reason not in self.reasons)
             self.revision+=1
             self.pending_at=monotonic()
@@ -167,7 +190,12 @@ class AutoGenerator:
                 label, started, detected = self.check_timing
                 self.check_timing = (label + ', previous run active', started, detected)
             previous = self.pending_at
-            self.invalidate(*reasons)
+            edit = self.page_monitor.update.edit
+            change = self.page_monitor.changes.get(getattr(edit, 'key', None))
+            if (getattr(edit, 'session', None) is None or len(changed) != 1
+                    or edit.key not in changed or not change or not change[0] or change[1]):
+                edit = None
+            self.invalidate(*reasons, edit=edit)
             # The notice starts the debounce window. Preserve a newer
             # invalidation (for example a template edit) during the block read.
             if self.check_timing and self.page_monitor.update.edit is not None:
@@ -241,7 +269,12 @@ class AutoGenerator:
         while not stop.is_set():
             self.wake.wait(.25);self.wake.clear()
             with self.lock:
-                revision=self.revision;delay=max(.01,watcher_ms(self.yaml_config.config, 'debounce-delay-ms')/1000);remaining=delay-(monotonic()-self.pending_at)
+                revision = self.revision
+                delay = max(.01, watcher_ms(self.yaml_config.config, 'debounce-delay-ms') / 1000)
+                due = self.pending_at + delay
+                if self._burst is not None:
+                    due = max(due, self._burst.retry_at)
+                remaining = due - monotonic()
             if revision==done:continue
             if remaining > 0:
                 self.wake.wait(min(.25, remaining))
@@ -252,6 +285,7 @@ class AutoGenerator:
                 if revision != self.revision or stop.is_set():
                     continue
                 self.cancel=Event();cancel=self.cancel;state=deepcopy(self.ui_calls.app_state);revision=self.revision
+                burst = self._burst
                 timing, self.check_timing = self.check_timing, None
                 # Keep only adjacent raw observations, never nested histories,
                 # rendered output or another job's template callbacks.
@@ -322,6 +356,12 @@ class AutoGenerator:
                 with self._preview:
                     done = revision
                     if stop is self.stop:
+                        if burst is not None and burst is self._burst:
+                            published = self._published and self._published[0] == revision
+                            if cancel.is_set() and revision != self.revision and not published:
+                                burst.superseded(worker_started)
+                            else:
+                                self._burst = None
                         self._finished = revision
                         self.generation_in_progress = False
                         self._preview.notify_all()

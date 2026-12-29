@@ -36,7 +36,7 @@ With **Slides + PDF** selected and both outputs enabled, automatic generation up
 
 If you [keep generation history](files.md#keep-earlier-versions), an edit that changes both outputs can save two versions. Manual **Generate** still publishes both outputs together.
 
-Each automatic run has its own Log section with the reason. The app normally checks every 200 ms and waits 100 ms after the last edit in a burst. You can change both intervals in Settings. If **Last update failed at** appears, choose **Show Log**. The message remains until a successful automatic run or until you turn the switch off.
+Each automatic run has its own Log section with the reason. The app normally checks every 200 ms and waits 100 ms after the last edit in a burst. You can change both intervals in Settings. If several edits in a row interrupt generation before the slides are ready, the app briefly waits before trying again. Preview keeps showing the last available slides during the wait. If **Last update failed at** appears, choose **Show Log**. The message remains until a successful automatic run or until you turn the switch off.
 
 ### Return to the same slide
 
