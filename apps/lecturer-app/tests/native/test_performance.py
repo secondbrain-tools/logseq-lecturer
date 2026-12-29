@@ -920,6 +920,27 @@ cp {quote(str(case.image_path))} "$output"
         processor._build(edited, clock)
 
 
+def test_tool_rewritten_in_one_clock_tick_is_read_again_after_it_settles(tmp_path, monkeypatch):
+    import hashlib
+    import os
+    from app.media import converters
+
+    tool = tmp_path / 'ffmpeg'
+    tool.write_bytes(b'old')
+    stamp = tool.stat()
+    # Model a filesystem reporting the very same version for both writes.
+    now = max(stamp.st_ctime_ns, stamp.st_mtime_ns)
+    monkeypatch.setattr(converters, 'time_ns', lambda: now)
+    version = converters.file_version(stamp)
+    monkeypatch.setattr(converters, 'file_version', lambda info: version)
+    processor = converters.NativeMediaProcessor(tmp_path / 'cache', tool_cache=ContentCache())
+    assert processor._tool_digest(tool) == hashlib.sha256(b'old').hexdigest()
+    tool.write_bytes(b'new')
+    os.utime(tool, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+    now += 3_000_000_000
+    assert processor._tool_digest(tool) == hashlib.sha256(b'new').hexdigest()
+
+
 def test_tool_versions_share_only_verified_executable_bytes(native_case, monkeypatch):
     import hashlib
     import os
@@ -934,6 +955,9 @@ def test_tool_versions_share_only_verified_executable_bytes(native_case, monkeyp
     link.symlink_to(tool)
     versions = Mock(side_effect=['v1', 'v2', 'v2', 'v2', 'v2', 'v2', 'v2', 'v2'])
     monkeypatch.setattr(converters, 'run_converter', versions)
+    # Model installed tools that already settled before the initial lookup.
+    from time import time_ns
+    monkeypatch.setattr(converters, 'time_ns', lambda: time_ns() + 10_000_000_000)
     def probe(verify=False):
         processor = NativeProcessor(case.repo, case.directory/'artifacts', template_roots=[PUBLIC_CATALOG],
                                     build_cache=cache, config={'tools': {'ffmpeg': str(link)},
@@ -947,7 +971,8 @@ def test_tool_versions_share_only_verified_executable_bytes(native_case, monkeyp
         assert reads.call_count == 1
         before = tool.stat()
         tool.write_bytes(b'new')
-        os.utime(tool, ns=(before.st_atime_ns, before.st_mtime_ns))
+        # Use a distinct file version here. The preceding test covers identical timestamps.
+        os.utime(tool, ns=(before.st_atime_ns, before.st_mtime_ns + 1_000_000_000))
         assert probe()['executableSha256'] == hashlib.sha256(b'new').hexdigest()
         replacement = case.directory / 'other'
         replacement.write_bytes(b'xyz')

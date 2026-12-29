@@ -6,13 +6,10 @@ import time
 from app.application.settings import watcher_ms
 from threading import Event,Thread
 from app.logseq.native import fingerprint
+from app.application.file_version import digest_outside_write_tick
 from app.artifacts.publisher import file_digest
 
 
-# A cached digest is reused only for a file whose timestamps are older than this
-# margin when it was hashed. Coarse kernel and filesystem clocks can give a
-# same-size rewrite in the same tick an unchanged mtime and ctime.
-_RACY_MARGIN_NS = 2_000_000_000
 _now = time.time_ns
 
 
@@ -71,7 +68,7 @@ class TemplateMonitor:
                     version = _file_version(path)
                     previous = self._digests.get(path)
                     if (previous is not None and previous[0] == version
-                            and previous[2] - max(version[3], version[4]) > _RACY_MARGIN_NS):
+                            and digest_outside_write_tick(previous[2], version[3], version[4])):
                         digest, hashed_at = previous[1], previous[2]
                     else:
                         hashed_at = _now()

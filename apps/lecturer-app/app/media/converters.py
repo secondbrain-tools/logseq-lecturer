@@ -3,10 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 import hashlib,json,os,shutil,signal,stat,subprocess,tempfile
 from app.artifacts.filesystem import file_version, open_regular
-from time import monotonic
+from time import monotonic, time_ns
 from pathlib import Path
 from uuid import uuid4
 from functools import partial
+from app.application.file_version import digest_outside_write_tick
 from app.performance import report_progress, timed_step
 from .transforms import transform
 from PIL import Image
@@ -132,7 +133,8 @@ class NativeMediaProcessor:
                 if not stat.S_ISREG(info.st_mode):
                     raise NativeDataError('MEDIA_TOOL_UNAVAILABLE')
                 version = file_version(info)
-                cache = self.tool_cache if info.st_ino and info.st_ctime_ns else None
+                stable = digest_outside_write_tick(time_ns(), info.st_mtime_ns, info.st_ctime_ns)
+                cache = self.tool_cache if info.st_ino and info.st_ctime_ns and stable else None
                 prior = cache.get(key) if cache is not None else None
                 if prior is not None and prior[0] == version:
                     digest = prior[1]
