@@ -2,7 +2,52 @@
   "version": 1,
   "change": "reduce-logseq-editor-overhead",
   "evidence": "verification.md",
-  "inputs": [],
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "03a3e448394fcfb279ebcf21cadc6080e04b718584802eb18d21eb17116286fc"
+    },
+    {
+      "path": "README.md",
+      "sha256": "78bbba7b2192f630ad5e76960be62634bc571668c113fec9bc2d9cd2ef498018"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "231cc29b3813e4e0f0e2225c621be0325b22b5e5c47d00f8acb465a793b47112"
+    },
+    {
+      "path": "design.md",
+      "sha256": "067707617bfed5c02e9b536771a125fb7f5be51b763dc689ef337c75634e5c33"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "2d71388eda9c85d3944089128d09c7f01b46b3eb3cc55400f814b075a1bb8a36"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "39f54d9c56a73ad81a50b036694d422c09628465186b8d71e612e2a4936414cb"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "c88afbf57b1311df670b7d01896b7456a4440c2f685f5ce337060cfb34ee258d"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "d19eedd5281ccf93e1f350d87daad8710a701ca5a99a963d0a86d9d9151d294e"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "d2593bfe35739327a9c5d9bb0834f6c82a29f0636f3962e1c4d2f9e2587d7e8a"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "6b55db4f1dc93c24cc3eb224f7245b0606897a00ef8847ceb747af48038f567c"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "3abbbee325554db7178d883ee140daebae20649e21ea27573db48874b41d6089"
+    }
+  ],
   "requirements": {
     "status": "pending",
     "reason": "Reconcile the Authoring and Publishing deltas with the then-current baseline using the publication map in design.md before authorized integration.",

@@ -8,12 +8,12 @@
       "sha256": "1db0b434054e02e9484370d92fc63af11878633d65a06e926274342e4305dded"
     },
     {
-      "path": "architectural-decisions/ADR-suite-021.md",
-      "sha256": "45f6bb39701828c495d0fa30f36a3edca22ff4642c135dfcacc6f2050f4743c4"
-    },
-    {
       "path": "architectural-decisions.md",
       "sha256": "1bcf5d6f497ff2b049a2b6947a54b6266dc1a3d639b0bbe7db68d8d5d4d64b1b"
+    },
+    {
+      "path": "architectural-decisions/ADR-suite-021.md",
+      "sha256": "45f6bb39701828c495d0fa30f36a3edca22ff4642c135dfcacc6f2050f4743c4"
     },
     {
       "path": "companions/implementation-map.md",
@@ -26,6 +26,10 @@
     {
       "path": "domain-model-changes.md",
       "sha256": "625942b38741cdc6b50ff801a72d8e62a572c8b04cb16865e5e96313b75e8cc8"
+    },
+    {
+      "path": "evidence/warm-direct/verification.md",
+      "sha256": "412d0b1342c0aca5d2eb80202e828ef9fd78eea83b672932d1c53b9a61955d18"
     },
     {
       "path": "impact.md",

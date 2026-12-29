@@ -2,11 +2,85 @@
 
 ## Current conclusion
 
-The combined build improved the slow first indent on ordinary notes in a graph with Lectures. On the 300-block mixed note, the median fell from 808 ms with the Preview baseline to 285 ms. Without the plugin it took 308 ms. The median paired typing difference from the absent control stayed below 1 ms in magnitude on all four ordinary workloads.
+The [targeted repeat](#six-matched-sets-on-the-long-mixed-workloads) met the proposed typing, movement and structural task limits for a 300-block ordinary note in the mixed graph. The median paired differences from absent were +2.2 ms per key, +24.9 ms for the first outdent and +28.4 ms for the second indent. Diagnostic runs counted no plugin DataScript queries during those edits.
 
-**The branch does not yet meet all [review criteria](design.md#qualification-protocol).** The first outdent on both 300-block notes narrowly exceeded the 50 ms limit. Opening and scrolling the long mixed note also need attention. Reopening the 30-Slide Lecture became much faster, but its second indent remained slower than the absent control in every set. The data do not establish imperceptible overhead.
+**The 30-Slide Lecture remains a performance concern.** The new build reduced database work during movement. Structural renderer task time was still 27.4% higher than absent. Neither typing nor scrolling showed a consistent improvement. The [review criteria](design.md#qualification-protocol) remain unresolved for the full workload. Native regression tests and both Preview output modes passed.
 
 **Typing directly after a move can still lose text.** The plugin-free, API-off control lost 13 characters. The final editor sample already lacked them. Neither the plugin nor Preview can recover text missing from Logseq. A successful export alone cannot establish input persistence.
+
+## Follow-up measurements on 2026-12-29
+
+### Work during a move and a scroll
+
+The comparison starts from the combined branch at `a24a96a` with build `1bc81d8d5fe8cd4a`. The follow-up build is `0de4f87646bd1e98`. Both report version 0.10.0. The comparison reused the closed mixed seed from the [combined comparison](#native-editor-qualification).
+
+The earlier scroll timer could inspect a block window after a newer scroll, even when the new window had already replaced it. In a separate diagnostic trace, two refreshes began one millisecond apart, reading 15 and 44 rows respectively. The new timer checks the latest scroll time on wakeup. A DOM refresh queued just before a scroll now performs the same check. A mounted control, a pending automatic edit or an unavailable snapshot bypasses deferral. The deadline for continuous scrolling remains 750 ms.
+
+During indentation Logseq reported both a tagged parent and a moved paragraph. The prior version read the parent, read the plain paragraph and could then traverse its ancestors. The new version still schedules parent verification. It keeps a negative result only for the ordinary subset when the same safeguards used on an ordinary note hold. Changed parent inputs invalidate the results. Incomplete rows, formatting syntax and references still require discovery.
+
+From the disposable extension directory, `IDLE=1 ONLY=Longnotes,Course node tests/e2e/editor/bench.mjs baseline-probe probe` and the reverse order measured the following **plugin DataScript query counts**. The first pair recorded additional scheduling details. The second used the maintained probe unchanged. Other checks ran concurrently. These observations measure work and cannot establish elapsed time improvements.
+
+| Phase | Before, first pair | After, first pair | Before, reverse | After, reverse |
+| --- | ---: | ---: | ---: | ---: |
+| 300 ordinary blocks, open | 2 | 2 | 2 | 2 |
+| 300 ordinary blocks, scroll | 7 | 3 | 9 | 4 |
+| 300 ordinary blocks, type and move | 0 | 0 | 0 | 0 |
+| 30 Slides, type | 0 | 0 | 0 | 0 |
+| 30 Slides, move | 20 | 10 | 18 | 10 |
+| 30 Slides, idle after movement | 0 | 0 | 0 | 0 |
+
+All four launches retained the typed suffix and the new paragraph's identity, level and text. The ordinary structural sequence still made one graph identity check. The mixed note still needs discovery on opening. The Slide scroll counts were 10 and 9 before and 7 in both follow-ups. The rendered scroll ranges differed. The scheduler does not defer active controls.
+
+### Six matched sets on the long mixed workloads
+
+The targeted repeat on AC used the same Logseq DB 2.0.2 host, 1400 × 900 visible window, X11 and CPU preference `power`. The two plugin conditions were the combined build above and the follow-up at `fe51a77`. The control had no plugin iframe. Each launch restored the same closed mixed graph. The native regression, packaging and Auto Generate checks finished before timing began. The following commands ran in the private mixed directory with the earlier bundle as `baseline`.
+
+```sh
+IDLE=1 REOPEN=1 ONLY=Longnotes,Course node tests/e2e/editor/bench.mjs off baseline on on baseline off baseline on off off on baseline on off baseline baseline off on
+IDLE=1 REOPEN=1 OUT=retry ONLY=Longnotes,Course node tests/e2e/editor/bench.mjs off baseline on
+```
+
+All 21 launches retained the typed suffix and structural sequence. The first absent launch lacked the second-frame timestamp for the final character on the Lecture. The report rejected its timing. The second command repeated the entire first set in the same order. `node tests/e2e/editor/report.mjs` accepted the three replacements with the other 15 original launches. Each condition appeared twice in each position. The paired median long-note scroll difference was +14.7 ms with either first set. The paired Lecture scroll difference changed from −36.2 to +124.1 ms. The latter is sensitive to individual launches. There were no other exclusions.
+
+The following entries are **medians of six paired differences** in milliseconds except for structural renderer task time, which is the paired percentage change. Positive values mean extra work or time with the follow-up. Key and p95 use 25 keystrokes per launch. The report separates actions across the two indentation cycles.
+
+| Workload and comparison | Key | p95 | Enter | Tab 1 | Out 1 | Tab 2 | Out 2 | Task | Open | Scroll |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Note minus absent | 2.2 | 2.5 | −0.6 | −28.3 | 24.9 | 28.4 | 9.6 | 5.6% | −118.4 | 14.7 |
+| Note minus combined | 0.2 | −1.6 | −47.7 | −12.3 | 26.6 | 16.5 | 34.1 | 5.3% | 126.4 | −448.3 |
+| Lecture minus absent | 7.4 | 21.9 | −292.4 | −199.8 | −265.1 | −83.5 | 50.3 | 27.4% | −151.3 | 124.1 |
+| Lecture minus combined | 2.9 | 13.2 | −106.1 | 112.1 | 3.9 | −27.6 | 39.4 | −7.1% | −160.3 | 240.2 |
+
+The individual values below are rounded milliseconds in set order. The note opened from Homebase in odd sets and immediately after reopening the Lecture in even sets.
+
+| Action | Absent | Combined | Follow-up |
+| --- | --- | --- | --- |
+| Note open | 805, 4908, 900, 4354, 579, 5737 | 589, 4136, 800, 5172, 562, 4289 | 821, 3318, 660, 7309, 582, 4712 |
+| Note Out 1 | 292, 341, 290, 291, 280, 138 | 263, 286, 256, 224, 299, 232 | 257, 305, 300, 330, 326, 258 |
+| Note Tab 2 | 159, 192, 280, 278, 320, 227 | 304, 159, 227, 274, 285, 289 | 268, 218, 300, 309, 278, 287 |
+| Lecture Tab 2 | 380, 622, 415, 523, 586, 950 | 647, 523, 708, 439, 563, 535 | 581, 366, 261, 702, 574, 690 |
+
+- The long note met the proposed typing, p95, movement and structural task limits in this repeat. Its paired second-indent difference ranged from −42 to +109 ms. The paired scroll range was −1817 to +653 ms. Leaving the Lecture was slow even without the plugin. In one set the follow-up added 2955 ms to that transition. The experiment cannot isolate the cause. The initial host view also took a paired 1443 ms longer than absent across the six launches.
+- The Lecture used less structural task time than the combined plugin but more than absent in every set. The second-indent difference against absent ranged from −260 to +201 ms. The first indent took a paired 112 ms longer than with the combined plugin. The earlier consistent second-indent penalty did not repeat. The median time to the first control changed from 7507 to 7161 ms and the return from 658 to 681 ms. Fewer reads did not consistently reduce frame latency.
+- This follow-up did not repeat the plain graph, shorter workloads or rapid post-move typing matrix. The [earlier measurements](#native-editor-qualification) remain specific to the earlier builds. The results do not establish an absence of noticeable overhead or safe rapid typing.
+
+### Native coverage and review
+
+The new `tests/e2e/editor/events.mjs` check restores a private plain seed after the timing runs. A reference to Homebase required discovery even though the SDK reported zero references. Replacing the link with plain text produced an ordinary event. Creating a Slide definition through the SDK invalidated discovery and tagging the first paragraph mounted its controls. A different native graph UUID opened with no inherited controls. Installing the schema on the already open note and tagging the existing paragraph mounted controls without a reload or a change to its text. This tests schema changes outside the installer in a single client. It does not exercise cross-device synchronization.
+
+The independent sidebar case verified both views of the same Slide, changed contextual content and moved it back. The other note retained focus and text. The five new or revised movement and timer tests failed against the earlier outline controller and passed with the updated implementation. `npm test --workspace logseq-plugin-lecturer` passed 673 tests. `npm run check`, `npm run test:architecture` (109 project tests) and `npm run contracts:check` passed. The verifier matched all 84 build inputs.
+
+In the app, `playwright test --config tests/e2e/production.config.mjs preview-status.spec.mjs` passed seven cases. The observed times from commit to visible slide and verified resource were 517 ms in Direct Output and 500 ms in Generation History. Both showed the edit before PDF completion. The native Preview, staged runtime, presentation template and license pytest modules passed 40 tests.
+
+The native Playwright run selected `inline-save.spec.mjs`, `long-page.spec.mjs`, `slide-context-formatting.spec.mjs` and `slide-reference.spec.mjs`. All five tests passed in a new profile. Controls on the 700-block page took 7922 ms on load and 1154 ms on return. All 70 rendered hosts outside the visible window received controls. The optional export in the formatting test was disabled.
+
+The separate `SETTLED_MOVES=1 OUT=settled node tests/e2e/editor/stress.mjs auto` run used the newly built wheel with SHA-256 prefix `8764b9d45aa364f2` and the follow-up plugin. All 12 movements on the 10-Slide Lecture and 12 on the unrelated note retained their text and identity. Native read-back and reopening matched on both pages. The run checked four Preview observations and verified the Lecture text in HTML and PDF. Edits to the unrelated note did not start a new export. This smoke check overlapped the tail of the native regression suite. It did not measure latency or rerun the rapid input control.
+
+### Packaging rehearsal
+
+`npm run build` succeeded after allowing pip to resolve the pinned build dependency. `npm run build:appimage`, `python3 -B scripts/license_inputs.py --products` and `python3 -B scripts/release.py license-preview` succeeded for the four local 0.10.0 packages. The ZIP contained the follow-up plugin bytes. The presentation export test preserved the runtime and Rectdraw source and notices after relocation. The offline HTML included the complete Reveal, Marked and Lecturer notices. The first-party change to `native-runtime.js` dispatches the pre-Reveal event used by Preview. The package checks compare first-party scripts with the current source under the existing review rule.
+
+The 58 dependency records passed against `main` at `03403c2`. Checking against the published 0.10.0 commit still requires the pending runtime, Rectdraw, catalog and speaker bundle review in `licenses/approval.json`. This was a local packaging rehearsal, without a version bump, authorization decision or release qualification.
 
 ## Combined branch on 2026-12-29
 
