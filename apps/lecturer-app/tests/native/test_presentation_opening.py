@@ -82,10 +82,10 @@ def test_preview_generation_failure_restores_button_without_opening_browser(tmp_
         uiCalls=SimpleNamespace(generate_for_preview=generate),
         progress=Mock(), log_text=Mock(), live_server_ui=Mock(),
         show_status=Mock(), _end_opening=Mock(), _show_preview_step=Mock(),
-        after=lambda _, action, *args: action(*args),
+        on_main=lambda action, *args: action(*args),
     )
     with patch('app.gui.tk.messagebox.showerror') as show_error:
-        PresentationApp.preview_selected_presentation_window(app, state)
+        PresentationApp.preview_selected_presentation_window(app, app.on_main, state)
     generate.assert_called_once()
     show_error.assert_not_called()
     app.show_status.assert_called_once()

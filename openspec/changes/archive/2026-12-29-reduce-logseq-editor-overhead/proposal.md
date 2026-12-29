@@ -14,7 +14,7 @@ Keep native keyboard handling, schema, typed saves, tag defaults, Slide referenc
 
 ## Owning contexts and architecture
 
-Authoring owns Edit lecture and the plugin's native event handling. Publishing owns Capture snapshot, automatic generation and Follow preview. Apply the [architecture policy](../../schemas/ddd+arc42+user-doc/templates/architecture-policy.md) and [implementation map](../../specs/suite-foundation/architecture/implementation-map.md) with the overlays in [impact](impact.md).
+Authoring owns Edit lecture and the plugin's native event handling. Publishing owns Capture snapshot, automatic generation and Follow preview. Apply the [architecture policy](../../../schemas/ddd+arc42+user-doc/templates/architecture-policy.md) and [implementation map](../../../specs/suite-foundation/architecture/implementation-map.md) with the overlays in [impact](impact.md).
 
 ## Capabilities
 

@@ -4,6 +4,33 @@ The first technical inspection used the Linux x86_64 build of 0.10.0. The
 inventory reflects the working catalog including Tabler Icons, the Three.js
 subset and Source Sans 3. It does not certify other platforms.
 
+## Review of the performance branch on 2026-12-29
+
+Codex completed the delegated technical review of all 58 records in
+`e1bcee2ce7354a741c27e5585d9a86f393ac21597c691506b4ff0babc0c04c2c`.
+The inventory matches main at `03403c2`. Relative to the published
+`v0.10.0`, three records changed. The package locks and native pins are unchanged.
+
+- The Presentation runtime, Rectdraw overlay and built-in catalog use the existing
+  browser events and presentation plugins. The two Preview scripts change session
+  binding and startup ordering. These project edits add no external code or new
+  distribution scope. The catalog check covered 97 files. Inspection compared
+  packaged first-party files to the checkout and retained the export notices
+  after relocation.
+- The [Reveal 5.1.0 archive](https://registry.npmjs.org/reveal.js/-/reveal.js-5.1.0.tgz)
+  matches the unmodified Speaker View script and Reveal notice byte for byte.
+  The script includes Marked. Reveal declares `^4.3.0`, which alone cannot identify
+  the exact bundled patch version. The complete [Marked 4.3.0 notice](https://registry.npmjs.org/marked/-/marked-4.3.0.tgz)
+  matches the shipped file. Both npm archive integrity checks passed. The relocated
+  export preserved all three files. The offline notices include both texts with
+  the Markdown attribution and conditions. The SBOM lists the bundle under
+  Reveal with the combined MIT and BSD-3-Clause terms.
+
+The development plugin ZIP, wheel, source distribution and Linux AppImage
+passed the product comparison. The launcher and native package evidence below
+still apply to the unchanged pins. Approval covers this inventory. Each versioned
+build still requires its own source, product, mounted launcher and release checks.
+
 ## Released AppImage for 0.10.0
 
 The [published release](https://github.com/secondbrain-tools/logseq-lecturer/releases/tag/v0.10.0)

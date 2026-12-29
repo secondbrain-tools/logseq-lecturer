@@ -8,6 +8,8 @@ Both modes capture the configured number of ancestor labels with the selected Le
 
 [Follow preview](domain-model.md#follow-preview) opens a live link for the selected Lecture. The first desktop Preview of each Lecture in a session requests slides even if output already exists. Later openings reuse available slides. [ADR-suite-010](adr-suite-010.md) explains how the completed Direct Output build or the current Generation supplies the live result. A pin keeps its retained Generation.
 
+Generate and Preview report progress through a queue for each run. The Tk thread can read the published output to refresh available actions while the worker checks the graph. The worker can release the publication lock without waiting for Tk to display progress. The desktop processes queued updates in order and stops polling the queue when the run ends.
+
 After a successful result, the desktop wakes the in-process service. The service checks the completed output again. Periodic checks allow a detached server or a reconnecting tab to catch up after missed notifications. An unchanged Presentation can show a new freshness warning without reloading. Withdrawal makes the live view unavailable.
 
 For a compatible text edit, the live shell compares the new HTML with the original deck source. It binds the session to the new revision and updates the affected text in the running Reveal deck. A change to slide structure, a different resource directory or a failed compatibility check makes the shell load the new deck in the frame. Preview preserves the numbered slide and fragment where possible. If the deck is shorter, Preview moves to its last slide.

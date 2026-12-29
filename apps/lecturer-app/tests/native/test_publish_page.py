@@ -113,22 +113,81 @@ def _window(tmp_path, issues=(), config_text=None, **state_fields):
 def _run_worker(window):
     """Run generate() on a worker while the main thread is in the Tk event loop, as in the app.
     _tkinter accepts calls from other threads only while the main thread runs mainloop()."""
-    worker = threading.Thread(target=window.generate)
+    worker = window._start_export_worker(window.generate)
     errors = []
     window.report_callback_exception = lambda *exc: errors.append(exc[1])
 
     def poll():
-        if worker.is_alive():
+        if worker.is_alive() or window._running:
             window.after(10, poll)
         else:
             window.after(50, window.quit)
 
-    window.after(0, worker.start)
     window.after(10, poll)
     window.after(10000, window.quit)
     window.mainloop()
     assert not worker.is_alive()
     assert errors == []
+
+
+@pytest.mark.parametrize("action", ["preview", "generate"])
+def test_locked_publication_can_report_progress_while_tk_waits_for_output(app, action):
+    window, ui = app
+    _connected(window)
+    entered, reading, released, shown = (threading.Event() for _ in range(4))
+    observed = {}
+
+    def export(progress, *, steps, **kwargs):
+        # The unchanged-output path calls both while holding the publication lock.
+        entered.set()
+        if not reading.wait(5):
+            raise AssertionError("The readiness check did not start")
+        progress(90, "Check Logseq graph before commit")
+        steps("commit")
+        released.set()
+        observed["shown_before_completion"] = shown.wait(5)
+        return []
+
+    def step_visible(_step):
+        observed["on_main"] = threading.current_thread() is threading.main_thread()
+        observed["progress_visible"] = bool(window.publish_page.progress_frame.winfo_manager())
+        observed["busy"] = window.generate_button.instate(["disabled"]) if action == "preview" else window._running
+        shown.set()
+
+    def read_output():
+        if not entered.is_set():
+            window.after(10, read_output)
+            return
+        reading.set()
+        observed["released_without_tk"] = released.wait(2)
+
+    def done():
+        if window._opening or window._running:
+            window.after(10, done)
+        else:
+            window.quit()
+
+    ui.generate = export
+    ui.generate_for_preview = lambda key, progress, state, **kw: export(progress, **kw)
+    with patch('app.gui.committed_generation', return_value=object()), \
+            patch('app.gui.trigger_registered_reload', return_value=False), \
+            patch.object(window.live_server_ui, 'preview_presentation', return_value='http://localhost/'), \
+            patch.object(window, '_show_run_step', side_effect=step_visible) as step:
+        if action == "preview":
+            window.start_preview_selected_presentation()
+        else:
+            window.start_generation()
+        window.after(0, read_output)
+        window.after(10, done)
+        window.after(10000, window.quit)
+        window.mainloop()
+    assert observed == {
+        "released_without_tk": True, "on_main": True, "progress_visible": True,
+        "busy": True, "shown_before_completion": True,
+    }
+    step.assert_called_once_with("commit")
+    assert "Check Logseq graph before commit" in window.log_text.get("1.0", "end")
+    assert not window._opening and not window._running
 
 
 def test_generation_touches_tk_only_from_the_main_thread(app):
@@ -488,6 +547,11 @@ def test_check_list_toggles_rows_and_keeps_hidden_checks():
 # --------------------------------------------------------------- footer, readiness and outcome (4.4)
 
 KEY = '00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000002'
+
+
+def _inline_export(target, *args):
+    """Advance the UI synchronously for tests sampling steps inside a scripted export."""
+    target(lambda callback, *values, **kwargs: callback(*values, **kwargs), *args)
 
 
 class SyncThread:
@@ -1056,7 +1120,7 @@ def test_the_generation_of_a_first_preview_shows_its_progress(app):
         return []
 
     ui.generate_for_preview = generate_for_preview
-    with patch('app.gui.threading.Thread', SyncThread), \
+    with patch.object(window, '_start_export_worker', _inline_export), \
             patch('app.gui.committed_generation', return_value=object()), \
             patch.object(window.live_server_ui, 'preview_presentation', return_value='http://x'):
         window.start_preview_selected_presentation()
@@ -2135,7 +2199,7 @@ def _step_run(window, ui, clock, script, targets=('presentation', 'document'), p
         return [SimpleNamespace(report=DiagnosticReport(()))]
 
     ui.generate = generate
-    with patch('app.gui.time.monotonic', clock), patch('app.gui.threading.Thread', SyncThread):
+    with patch('app.gui.time.monotonic', clock), patch.object(window, '_start_export_worker', _inline_export):
         window.start_generation()
         window.update()
     return seen
@@ -2242,7 +2306,7 @@ def _step_run_with_cancel(window, ui, clock):
         return [SimpleNamespace(report=DiagnosticReport(()))]
 
     ui.generate = generate
-    with patch('app.gui.time.monotonic', clock), patch('app.gui.threading.Thread', SyncThread):
+    with patch('app.gui.time.monotonic', clock), patch.object(window, '_start_export_worker', _inline_export):
         window.start_generation()
         window.update()
     return seen
@@ -2269,7 +2333,7 @@ def test_the_first_preview_shows_steps(app):
         return []
 
     ui.generate_for_preview = generate_for_preview
-    with patch('app.gui.threading.Thread', SyncThread), \
+    with patch.object(window, '_start_export_worker', _inline_export), \
             patch('app.gui.committed_generation', return_value=object()), \
             patch.object(window.live_server_ui, 'preview_presentation', return_value='http://x'):
         window.start_preview_selected_presentation()

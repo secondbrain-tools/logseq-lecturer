@@ -307,7 +307,7 @@ def test_first_preview_generates_html_and_reopening_reuses_it(native_case, histo
         uiCalls=ui, yaml_config=config, export_dir=Mock(get=Mock(return_value=state.export_directory)),
         progress=Mock(), log_text=Mock(), _show_problems=Mock(), refresh_artifacts=Mock(),
         show_status=Mock(), _end_opening=Mock(), _show_preview_step=Mock(), _show_run_step=Mock(),
-        after=lambda _, action, *args: action(*args),
+        on_main=lambda action, *args: action(*args),
     )
     app.live_server_ui = LiveServerUI(app, app.export_dir, app.log_text, Mock())
     opened = []
@@ -321,8 +321,8 @@ def test_first_preview_generates_html_and_reopening_reuses_it(native_case, histo
         with patch('app.ui.live_server_ui.webbrowser.open', side_effect=open_browser), \
                 patch('app.gui.tk.messagebox.showerror') as show_error, \
                 patch.object(ui, 'generate_for_preview', wraps=ui.generate_for_preview) as generate:
-            PresentationApp.preview_selected_presentation_window(app, state)
-            PresentationApp.preview_selected_presentation_window(app, state)
+            PresentationApp.preview_selected_presentation_window(app, app.on_main, state)
+            PresentationApp.preview_selected_presentation_window(app, app.on_main, state)
             assert not show_error.called and not any(
                 str(call.args[0]).startswith('Preview failed') for call in app.show_status.call_args_list
             ), app.log_text.insert.call_args_list
@@ -335,7 +335,7 @@ def test_first_preview_generates_html_and_reopening_reuses_it(native_case, histo
             if history:
                 (current.directory / 'presentation').chmod(0o555)
                 current.directory.chmod(0o555)
-            PresentationApp.preview_selected_presentation_window(app, state)
+            PresentationApp.preview_selected_presentation_window(app, app.on_main, state)
             show_error.assert_not_called()
             assert app.show_status.call_args.args[0] == \
                 'Preview failed. No generated slides were found. Use Generate and Present.'
@@ -1107,7 +1107,7 @@ def test_first_preview_joins_auto_start_and_opens_before_pdf(native_case):
         uiCalls=ui, yaml_config=config, auto_generator=worker,
         export_dir=Mock(get=Mock(return_value=state.export_directory)),
         log_text=Mock(), live_server_ui=Mock(), show_status=Mock(), _end_opening=Mock(),
-        _show_preview_step=lambda *_: waiting.set(), after=lambda _, action, *args: action(*args))
+        _show_preview_step=lambda *_: waiting.set(), on_main=lambda action, *args: action(*args))
     with patch('app.native_processor.compile_bounded', side_effect=compile_pdf), \
          patch.object(ui, 'generate_for_preview', side_effect=AssertionError('duplicate export')) as duplicate, \
          ThreadPoolExecutor(max_workers=1) as pool:
@@ -1116,7 +1116,7 @@ def test_first_preview_joins_auto_start_and_opens_before_pdf(native_case):
             assert started.wait(5)
             worker.update_monitored_presentations()  # The window restored identical choices.
             assert worker.revision == 1
-            preview = pool.submit(PresentationApp.preview_selected_presentation_window, app, state)
+            preview = pool.submit(PresentationApp.preview_selected_presentation_window, app, app.on_main, state)
             assert waiting.wait(5)
             app.live_server_ui.preview_presentation.assert_not_called()
             release.set()

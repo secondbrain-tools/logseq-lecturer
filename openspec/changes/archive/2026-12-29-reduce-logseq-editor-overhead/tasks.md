@@ -5,7 +5,7 @@
 - [x] 1.1 Recheck the [active overlays](impact.md#reviewed-baseline), snapshot protected sources and record existing dirty work before Apply. Confirm the scanner coverage and add the forbidden dependency fixtures in the [verification strategy](design.md#verification-strategy).
 - [x] 1.2 Implement the isolated comparison and negative controls for the [qualification protocol](design.md#qualification-protocol) in the maintained native harness. Separate work counts from timed launches. Keep the earlier native persistence failures and unchanged branch as controls. Check that the harness detects a missing character, wrong UUID and incorrect nesting.
 - [x] 1.3 Record the SDK shapes for ordinary edits, Page and Journal rows, expanded Slide field names, both move directions and the native unlinked references view.
-- [ ] 1.4 Complete the native event matrix for remote schema changes. The [native checks](verification.md#native-coverage-and-review) cover references, a schema change outside the installer in the same client, installation after an ordinary page and graph switches. Keep the tests independent of saved measurements.
+- [x] 1.4 Complete the native event matrix for [schema changes from an independent HTTP client](verification.md#native-schema-events-from-another-client). The [native checks](verification.md#native-coverage-and-review) cover references, a schema change outside the installer in the same client, installation after an ordinary page and graph switches. Keep the tests independent of saved measurements.
 
 ## 2. Edit lecture without slowing ordinary notes
 
@@ -30,7 +30,8 @@
 - [x] 4.3 Compare protected paths with the initial snapshot. Update [verification](verification.md) with the actual commands, revisions, coverage and remaining limitations. Prepare integration.json with pending states and references to the mappings.
 - [x] 4.4 Run six matched sets per graph on AC, compare the native controls and installed Auto Generate, repeat cold navigation and investigate large Lecture rendering and superseded updates. Record each limit and exception in the [combined comparison](verification.md#native-editor-qualification).
 - [x] 4.5 Rehearse the full editor comparison command on disposable graphs. Check the installed worker, browser, native persistence and both outputs.
-- [ ] 4.6 Resolve or explain the remaining first-outdent, mixed-note opening and scrolling costs, large Lecture movement costs and native input loss before accepting a latency or persistence claim. Follow up on the [targeted repeat](verification.md#six-matched-sets-on-the-long-mixed-workloads), including the slow transition from Lecture to note and remaining Lecture renderer cost. Verify the desktop Preview procedure under qualifying conditions.
+- [x] 4.6 Resolve or explain the remaining first-outdent, mixed-note opening and scrolling costs, large Lecture movement costs and native input loss before accepting a latency or persistence claim. Follow up on the [targeted repeat](verification.md#six-matched-sets-on-the-long-mixed-workloads), including the slow transition from Lecture to note and remaining Lecture renderer cost. Verify the desktop Preview procedure under qualifying conditions.
+- [x] 4.7 Remove the desktop lock cycle during Preview and Generate. Verify progress delivery while the main thread is busy, completion ordering and the installed desktop workflow.
 
 ## Integration handoff outside Apply
 

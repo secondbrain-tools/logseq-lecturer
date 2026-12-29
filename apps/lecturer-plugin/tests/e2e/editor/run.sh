@@ -41,6 +41,7 @@ for graph in plain mixed; do
     if test "$graph" = plain; then
       node tests/e2e/editor/native.mjs
       node tests/e2e/editor/events.mjs
+      node tests/e2e/editor/remote-schema.mjs
     else
       export PYTHON="$ROOT/apps/lecturer-app/.venv/bin/python"
       mkdir wheel-source

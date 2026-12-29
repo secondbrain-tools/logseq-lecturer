@@ -1,6 +1,6 @@
 # Design
 
-The [suite implementation map](../../specs/suite-foundation/architecture/implementation-map.md) places dependency comparison in `scripts/license_review.py`. Identify eligible files by the exact project resource record, license, source path and extension. Keep the approved path list as the classification boundary. Source digests in that record describe the review snapshot. The current checkout provides the expected product bytes.
+The [suite implementation map](../../../specs/suite-foundation/architecture/implementation-map.md) places dependency comparison in `scripts/license_review.py`. Identify eligible files by the exact project resource record, license, source path and extension. Keep the approved path list as the classification boundary. Source digests in that record describe the review snapshot. The current checkout provides the expected product bytes.
 
 The PR workflow and `scripts/suite.py` already invoke `scripts/license_inputs.py`. Its Git adapter compares the actual inventory against the base. Its filesystem adapter checks observed input coverage and local notices. Its product reader compares packaged files with the appropriate source or dependency digest. The unchanged approval check still binds the entire inventory. A different inventory requires an explicit decision. No code writes an approval.
 
