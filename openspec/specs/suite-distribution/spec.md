@@ -62,12 +62,12 @@ Logseq Lecturer SHALL compose the installed built-in catalog with every configur
 
 #### Scenario: A folder with Themes only
 - **GIVEN** saved settings that list one folder with the Theme `campus` and no Template, and that still hold `include-builtins: false`
-- **WHEN** the user generates a Publication with the Theme `campus`
+- **WHEN** the user generates a Lecture with the Theme `campus`
 - **THEN** the Template `suite-default` is taken from the built-in catalog, and "Use only custom directories" is not available in Settings because the folder contains no Template
 
 #### Scenario: A missing template is named
 - **GIVEN** "Use only custom directories" is on and no listed folder contains `suite-default`
-- **WHEN** the user generates a Publication that uses the default Template
+- **WHEN** the user generates a Lecture that uses the default Template
 - **THEN** the report says that the template "suite-default" was not found and names the setting that can supply it
 
 ### Requirement: Name the Logseq Lecturer components
@@ -119,11 +119,11 @@ The desktop application SHALL read its settings, state and local artifact catalo
 
 ### Requirement: Keep existing output ownership across the rename
 
-Housekeeping files that the application places next to published output SHALL use Lecturer names for new writes. Existing Publisher-named ownership records SHALL still be recognized, so that existing output locations remain owned by the same publication.
+Housekeeping files that the application places next to published output SHALL use Lecturer names for new writes. Existing Publisher-named ownership records SHALL still be recognized, so that existing output locations remain owned by the same Lecture.
 
 #### Scenario: Republish into an existing output location
 
-- **WHEN** an output folder contains a `.publisher-owner.json` written for the same publication
+- **WHEN** an output folder contains a `.publisher-owner.json` written for the same Lecture
 - **THEN** Logseq Lecturer publishes into the same folder instead of allocating a new one and writes a `.lecturer-owner.json`
 
 ### Requirement: Keep the Publisher presentation runtime names as aliases
@@ -179,7 +179,7 @@ The main window SHALL disable Generate, Preview, Present and Generate and Presen
 #### Scenario: Start without a Logseq connection
 
 - **WHEN** the main window opens while Logseq's HTTP API is unreachable
-- **THEN** Generate, Preview and Present are disabled, the action area states that Logseq is not connected, and the publication list explains how to connect instead of appearing empty
+- **THEN** Generate, Preview and Present are disabled, the action area states that Logseq is not connected, and the Lecture list explains how to connect instead of appearing empty
 
 #### Scenario: Select a Presentation that was never generated
 
@@ -210,7 +210,7 @@ After Generate completes or fails, the main window SHALL state the outcome, the 
 
 ### Requirement: Operate the main window from the keyboard
 
-The main window SHALL offer keyboard shortcuts for Generate, Preview, Present, Open PDF, Refresh from Logseq, Settings and the publication search, SHALL show them in its menus and in Help › Keyboard shortcuts, and SHALL move keyboard focus in the visual order of its controls. Every control that opens a menu or dialog, including the status indicators, SHALL accept keyboard focus. The focused row of a list and the selected choice of a segmented control SHALL be marked with a contrast of at least 3:1 against their surroundings. The Publication list SHALL support selecting a range of rows with the Shift key.
+The main window SHALL offer keyboard shortcuts for Generate, Preview, Present, Open PDF, Refresh from Logseq, Settings and the Lecture search, SHALL show them in its menus and in Help › Keyboard shortcuts, and SHALL move keyboard focus in the visual order of its controls. Every control that opens a menu or dialog, including the status indicators, SHALL accept keyboard focus. The focused row of a list and the selected choice of a segmented control SHALL be marked with a contrast of at least 3:1 against their surroundings. The Lecture list SHALL support selecting a range of rows with the Shift key.
 
 #### Scenario: Generate without the mouse
 
@@ -220,7 +220,7 @@ The main window SHALL offer keyboard shortcuts for Generate, Preview, Present, O
 
 #### Scenario: Select a range of Presentations
 
-- **GIVEN** the Publication list shows eight Presentations and none is checked
+- **GIVEN** the Lecture list shows eight Presentations and none is checked
 - **WHEN** the user checks the second row and then Shift-clicks the fifth row
 - **THEN** rows two to five are checked and the count reads "4 of 8 selected"
 
@@ -253,7 +253,7 @@ When the pointer rests on, or keyboard focus moves to, a main-window control who
 #### Scenario: Rest on the Auto-generate switch
 
 - **WHEN** the pointer rests on the switch "Auto-generate on change"
-- **THEN** a tooltip states that the selected Publications are generated again when they change in Logseq and that the switch is remembered for the next start
+- **THEN** a tooltip states that the selected Lectures are generated again when they change in Logseq and that the switch is remembered for the next start
 
 #### Scenario: Move focus to the Auto-generate switch
 
@@ -321,7 +321,7 @@ The main window SHALL offer Generate and Present for exactly one selected Presen
 
 - **GIVEN** the slides of "Lecture 3" are up to date and "Lecture 3" did not change in Logseq
 - **WHEN** the user chooses Generate and Present
-- **THEN** no new generation is committed, the Log states "Publication unchanged", and the slides are presented
+- **THEN** no new generation is committed, the Log states "Lecture unchanged", and the slides are presented
 
 #### Scenario: Generation fails before presenting
 
@@ -358,9 +358,9 @@ The configuration banner SHALL name each configuration issue in interface words,
 - **WHEN** the user dismisses the banner
 - **THEN** the banner is hidden until the next start and the Log still lists the issue
 
-### Requirement: Show the state of each Publication
+### Requirement: Show the state of each Lecture
 
-Each row of the main window's Publication list SHALL show the recorded state of the Publication's latest generation in the chosen output folder: "up to date", "out of date" or "not generated" for its slides and PDF. After a run in the current session, the row SHALL also show the number of problems that the run reported for that Publication. The state SHALL be text, not colour alone.
+Each row of the main window's Lecture list SHALL show the recorded state of the Lecture's latest generation in the chosen output folder: "up to date", "out of date" or "not generated" for its slides and PDF. After a run in the current session, the row SHALL also show the number of problems that the run reported for that Lecture. The state SHALL be text, not colour alone.
 
 #### Scenario: Rows after a run
 
@@ -523,7 +523,7 @@ The plugin package SHALL declare the Lecturer logo as its listing icon and `logs
 
 ### Requirement: Show the progress of a desktop generation
 
-While Generate, Generate and Present or the generation of a first Preview runs, the main window SHALL show a progress bar and, below it, a step line. Each export step of the chosen outputs SHALL own a share of the bar sized by the step's typical duration. The bar SHALL move to the start of a step's share when the step begins and SHALL keep moving during the step without reaching the end of its share before the next step begins. The bar SHALL never move back and SHALL be full only when the run has finished. The step line SHALL name the current step in interface words, its number, the number of steps and the time since the run started; with several Publications it SHALL also name which Publication of how many is exported. After Cancel the step line SHALL say "Cancelling after the current step…" until the run ends. The technical step messages SHALL stay in the Log.
+While Generate, Generate and Present or the generation of a first Preview runs, the main window SHALL show a progress bar and, below it, a step line. Each export step of the chosen outputs SHALL own a share of the bar sized by the step's typical duration. The bar SHALL move to the start of a step's share when the step begins and SHALL keep moving during the step without reaching the end of its share before the next step begins. The bar SHALL never move back and SHALL be full only when the run has finished. The step line SHALL name the current step in interface words, its number, the number of steps and the time since the run started; with several Lectures it SHALL also name which Lecture of how many is exported. After Cancel the step line SHALL say "Cancelling after the current step…" until the run ends. The technical step messages SHALL stay in the Log.
 
 #### Scenario: One Presentation with slides and PDF
 
@@ -540,13 +540,13 @@ While Generate, Generate and Present or the generation of a first Preview runs, 
 #### Scenario: Slides only
 
 - **WHEN** Generate and Present runs for one Presentation
-- **THEN** the steps are reading the publication settings, loading the exporter, preparing the slides, building the slides and writing the output files, and the step line counts "of 5"
+- **THEN** the steps are reading the Lecture settings, loading the exporter, preparing the slides, building the slides and writing the output files, and the step line counts "of 5"
 
-#### Scenario: Several Publications
+#### Scenario: Several Lectures
 
 - **GIVEN** three selected Presentations
 - **WHEN** the second Presentation's slides are being prepared
-- **THEN** the step line starts with "Publication 2 of 3 ·" and the bar is more than one third and less than two thirds full
+- **THEN** the step line starts with "Lecture 2 of 3 ·" and the bar is more than one third and less than two thirds full
 
 #### Scenario: A run ends
 

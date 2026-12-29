@@ -173,6 +173,47 @@ try {
   await page.evaluate(()=>__fixture.registrations.commands.get('lecturer-inspect')());await page.locator('#inspector.active').waitFor();
   await page.click('#refresh-selection');
   await page.waitForSelector('#property-editor [data-ll-tab=appearance]');
+  await page.evaluate(()=>{
+    const slide=[...__demo.g.entities.values()].find(e=>e.kind==='tag'&&e['block/title']==='ll.Slide');
+    __demo.blockTags=__demo.block['block/tags'];
+    __demo.block['block/tags']=[slide['db/id']];
+    __demo.before=__demo.g.writes.length;
+  });
+  await page.click('#refresh-selection');
+  const type=page.locator('#property-editor [data-ll-field=slide_type]');
+  const visibility=page.locator('#property-editor [data-ll-field=visibility]');
+  const checkVisibility=async(key,state)=>{
+    const selected=visibility.locator('[role=radio][aria-checked=true]');
+    await selected.waitFor();
+    assert.equal(await selected.getAttribute('data-ll-option'),key);
+    assert.equal(await selected.getAttribute('data-ll-state'),state);
+    if(state==='fallback')assert.equal(await selected.getAttribute('aria-description'),'Normal default');
+  };
+  await type.waitFor();
+  await checkVisibility('show','fallback');
+  await choose(type,'title');
+  await checkVisibility('presentation','fallback');
+  assert.equal(await page.evaluate(()=>__demo.g.writes.length===__demo.before),true);
+  await choose(visibility,'show');
+  await visibility.getByRole('button',{name:'Save',exact:true}).click();
+  await page.waitForFunction(()=>__demo.block[__demo.prop('visibility')['db/ident']]===__demo.choice('visibility','Show'));
+  await choose(type,'standard');
+  await checkVisibility('show','local');
+  await choose(type,'title');
+  await checkVisibility('show','local');
+  await type.getByRole('button',{name:'Save',exact:true}).click();
+  await page.waitForFunction(()=>__demo.block[__demo.prop('slide_type')['db/ident']]===__demo.choice('slide_type','Title'));
+  await page.click('#refresh-selection');
+  await checkVisibility('show','local');
+  await visibility.getByRole('button',{name:'Reset visibility to default'}).click();
+  await page.waitForFunction(()=>__demo.block[__demo.prop('visibility')['db/ident']]==null);
+  await checkVisibility('presentation','fallback');
+  await page.evaluate(()=>{
+    __demo.block['block/tags']=__demo.blockTags;
+    delete __demo.block[__demo.prop('slide_type')['db/ident']];
+  });
+  await page.click('#refresh-selection');
+  pass('inspector distinguishes Title defaults from local choices across type changes and reset');
   await page.click('#property-editor [data-ll-tab=appearance]');
   // View is stored as Card by the outline step; activating the stored segment stages its removal.
   assert.equal(await page.locator('#field-view').inputValue(),'card');

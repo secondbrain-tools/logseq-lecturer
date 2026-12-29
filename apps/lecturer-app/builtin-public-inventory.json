@@ -105,7 +105,7 @@
   },
   "plugins/rectdraw/rectdraw.js": {
     "source": "template-modules/plugins/rectdraw/rectdraw.js",
-    "sha256": "cd4a7da4f10dad0efdf699442dd0c8330465a939571e0b169b253588f6a0283d"
+    "sha256": "d6bdb146040bc882c2193a72955f9790e09246ab2982e40a1978e24187483e73"
   },
   "plugins/revealjs/manifest.yaml": {
     "source": "template-modules/plugins/revealjs/manifest.yaml",

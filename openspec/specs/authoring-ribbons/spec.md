@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Improve the Authoring process Edit publication through task-oriented ribbon navigation and compact, coherent settings groups. The foundation owns process/model definitions. The integrated slide-context-formatting capability owns contextual eligibility, allowed fields and guarded contextual saves. Existing native field semantics remain owned by the contracts indexed in `contracts/README.md`.
+Improve the Authoring process Edit lecture through task-oriented ribbon navigation and compact, coherent settings groups. The foundation owns process/model definitions. The integrated slide-context-formatting capability owns contextual eligibility, allowed fields and guarded contextual saves. Existing native field semantics remain owned by the contracts indexed in `contracts/README.md`.
 
 ## Requirements
 
@@ -18,39 +18,47 @@ Authoring SHALL present the applicable Slide type or Block type control beside t
 - **THEN** the header identifies content formatting without offering a Block type or visibility selector and without adding a tag.
 
 ### Requirement: Show concise visibility choices without changing stored meaning
-For applicable explicitly typed elements other than Publication, Authoring SHALL label the existing visibility choices Always, Presentation only, Document only and Hidden. It SHALL present the normal unset fallback as Always, omit Inherit, and distinguish an unset value from an explicitly stored choice through the existing local-value indication and accessible description. Selecting Always explicitly SHALL store the existing `show` value; resetting a local value SHALL retain the existing missing-value representation. Help SHALL distinguish the local setting/fallback from actual export eligibility and SHALL NOT claim an effective-export preview.
+
+For applicable explicitly typed elements other than Lecture, Authoring SHALL label the existing visibility choices Always, Presentation only, Document only and Hidden. It SHALL present the normal unset fallback using the Plan output rule in `suite-foundation` for a Title Slide and Always for other elements. It SHALL omit Inherit and distinguish an unset value from an explicitly stored choice through the existing local-value indication and accessible description. Selecting Always explicitly SHALL store the existing `show` value. Resetting a local value SHALL retain the existing missing-value representation. Help SHALL distinguish the local setting and fallback from actual export eligibility and SHALL NOT claim an effective-export preview.
 
 #### Scenario: Use the normal fallback without authoring a value
+
 - **WHEN** an author opens a Block with no local visibility in the normal default configuration and closes it unchanged
-- **THEN** the selector reads Always without a local-value marker and no visibility field is written.
+- **THEN** the selector reads Always without a local-value marker and no visibility field is written
 
 #### Scenario: Explicitly select Always and reset it
-- **WHEN** an author changes Hidden to Always and later resets the local field
-- **THEN** the first save reads back `show` with a local marker and the reset removes the local field and marker while retaining the Always fallback label.
 
-### Requirement: Retain output exclusion and Publication compatibility
-Authoring SHALL omit Publication's ordinary visibility selector from header, ribbon settings and field search, retaining Outputs as the normal target configuration. It SHALL preserve and disclose any existing non-Always Publication visibility through a read-only notice with an existing inspection/reset recovery route. Publishing SHALL retain its packaged visibility/default contracts, including absence of ordinary ancestor-field inheritance, subtree exclusion, disabled output handling and explicitly configured template/Lecturer defaults. Removing the selector SHALL NOT silently migrate or disregard stored Publication visibility.
+- **WHEN** an author changes Hidden to Always and later resets the local field
+- **THEN** the first save reads back `show` with a local marker and the reset removes the local field and marker while retaining the normal Always fallback
+
+#### Scenario: Reset a Title Slide to the presentation fallback
+
+- **WHEN** an author opens a Title Slide with unset Visibility, selects Always, and then resets Visibility
+- **THEN** the selector initially displays Presentation only (default) without a local marker, shows Always with a local marker after the save, and returns to Presentation only (default) after reset with no stored Visibility value
+
+### Requirement: Retain output exclusion and Lecture compatibility
+Authoring SHALL omit Lecture's ordinary visibility selector from header, ribbon settings and field search, retaining Outputs as the normal target configuration. It SHALL preserve and disclose any existing non-Always Lecture visibility through a read-only notice with an existing inspection/reset recovery route. Publishing SHALL retain its packaged visibility/default contracts, including absence of ordinary ancestor-field inheritance, subtree exclusion, disabled output handling and explicitly configured template/Lecturer defaults. Removing the selector SHALL NOT silently migrate or disregard stored Lecture visibility.
 
 Authoring SHALL present Outputs as two toggles, one marked with the presentation pictogram and one with the document pictogram, each named by its output in its accessible name and tooltip, with the current selection shown as a value word. Without a local value, both toggles SHALL show the normal fallback of both outputs in the neutral form, and nothing SHALL be stored. Activating a toggle SHALL store the resulting set of outputs. Authoring SHALL NOT offer No outputs, and it SHALL NOT allow the last output that is on to be turned off. When Outputs stores the existing exclusive value No outputs, Authoring SHALL show neither output as on, SHALL disclose the stored value in a notice with Reset, and SHALL preserve the value until an explicit edit or reset.
 
-#### Scenario: Open a new Publication
-- **WHEN** an author opens a Publication without stored visibility
+#### Scenario: Open a new Lecture
+- **WHEN** an author opens a Lecture without stored visibility
 - **THEN** Outputs remains available and no visibility selector or Inherit choice is offered.
 
-#### Scenario: Inspect an existing restricted Publication
-- **WHEN** an author opens a Publication whose stored visibility is Hidden
+#### Scenario: Inspect an existing restricted Lecture
+- **WHEN** an author opens a Lecture whose stored visibility is Hidden
 - **THEN** the editor warns that an existing visibility value restricts export and provides its inspection/reset route; opening or dismissing the notice preserves that value.
 
 #### Scenario: A child cannot restore an excluded branch
-- **WHEN** a Slide is Hidden and a child has explicit Always, or the requested Publication output is disabled
+- **WHEN** a Slide is Hidden and a child has explicit Always, or the requested Lecture output is disabled
 - **THEN** the existing packaged planning path excludes that branch or output rather than rendering the child because its selector says Always.
 
 #### Scenario: Produce only the presentation
-- **WHEN** an author opens a Publication without stored Outputs and activates the Document toggle
+- **WHEN** an author opens a Lecture without stored Outputs and activates the Document toggle
 - **THEN** both toggles first show the neutral fallback with the value word for both outputs, and the activation stores Outputs as Presentation only; the Presentation toggle then cannot be turned off, and no No outputs choice is offered.
 
-#### Scenario: Open a Publication that stores No outputs
-- **WHEN** an author opens a Publication whose Outputs stores No outputs and closes the editor unchanged
+#### Scenario: Open a Lecture that stores No outputs
+- **WHEN** an author opens a Lecture whose Outputs stores No outputs and closes the editor unchanged
 - **THEN** neither toggle shows an output as on, a notice names the stored No outputs value and offers Reset, and the value is still stored.
 
 ### Requirement: Give settings one discoverable task-oriented home
@@ -58,7 +66,7 @@ Authoring SHALL assign every eligible non-header field one primary tab and coher
 
 For a Slide, Authoring SHALL offer the tabs Slide, Design, Animation and More in this order. The Slide tab SHALL hold the layout and alignment of the Slide's children and the visible slide elements. For a Group or Block, Authoring SHALL offer Layout, Design, Animation and More in this relative order and SHALL place the element's applicable Table, Image, Video, Code and Diagram tasks before Animation. Design SHALL hold view and tone, a Slide's background and frame, block surface, text treatment and spacing. A figure caption and its reference fields SHALL have their home in the element's media or Table task; on an element without such a task they SHALL have their home in More. More SHALL hold the less common settings of the element: document page flow, a Slide's inclusion in contents lists, source lists on a Slide and a fixed font size.
 
-For a Publication, Authoring SHALL offer the tabs Publication, Design, Document, Contents, Sources and Composition in this order, omitting a tab without applicable fields. The Publication tab SHALL hold Outputs, Structure, Date and the title page metadata. Design SHALL hold the Design profile reference, the font scale, the content and layout defaults and the presentation transition. A DesignProfile SHALL place its content and layout defaults and its presentation transition in Design as well. Neither a Publication nor a DesignProfile SHALL offer a Defaults, Animation or More tab. The reorganization SHALL preserve native field identities, stored values and export meaning.
+For a Lecture, Authoring SHALL offer the tabs Lecture, Design, Document, Contents, Sources and Composition in this order, omitting a tab without applicable fields. The Lecture tab SHALL hold Outputs, Structure, Date and the title page metadata. Design SHALL hold the Design profile reference, the font scale, the content and layout defaults and the presentation transition. A DesignProfile SHALL place its content and layout defaults and its presentation transition in Design as well. Neither a Lecture nor a DesignProfile SHALL offer a Defaults, Animation or More tab. The reorganization SHALL preserve native field identities, stored values and export meaning.
 
 #### Scenario: Find the column layout setting
 - **WHEN** an author searches for Layout on a Slide or opens the Slide tab directly
@@ -80,9 +88,9 @@ For a Publication, Authoring SHALL offer the tabs Publication, Design, Document,
 - **WHEN** an author searches for Caption on a Slide without media and then on an image Block
 - **THEN** the Slide result opens More and focuses the caption there, and the Block result opens Image and focuses the caption beside the size rows.
 
-#### Scenario: Open a Publication
-- **WHEN** an author opens a Publication that stores a font scale, a default block view and Auto-Animate
-- **THEN** the tabs are Publication, Design, Document, Contents, Sources and Composition; Design carries the local-value mark and holds the Design profile, Font scale, the default block view and Auto-Animate; and no Defaults, Animation or More tab is offered.
+#### Scenario: Open a Lecture
+- **WHEN** an author opens a Lecture that stores a font scale, a default block view and Auto-Animate
+- **THEN** the tabs are Lecture, Design, Document, Contents, Sources and Composition; Design carries the local-value mark and holds the Design profile, Font scale, the default block view and Auto-Animate; and no Defaults, Animation or More tab is offered.
 
 ### Requirement: Keep navigation meaningful and preserve contextual scope
 Authoring SHALL omit tabs without useful fields or operations, preserve a stable relative order for remaining task tabs, and select an available task tab when the previous selection disappears. It SHALL apply reorganized media groups to the overlap of tagged and contextual field sets without expanding contextual eligibility. The existing single tagged Table editor, ordinary-text exclusion, Markdown-table caption/reference scope and whole-node Figure meaning SHALL remain governed by slide-context-formatting.
@@ -106,7 +114,7 @@ Authoring SHALL present a ribbon or header choice in a form that shows its optio
 - horizontal and vertical placement together as one alignment grid of nine positions, with a separate stretch option per axis;
 - tone as a row of swatches, each named in its accessible name and tooltip, with the current tone shown as a word.
 
-Slide type and Visibility SHALL be segmented controls in the header, with the current Visibility shown as a word. Publication Structure SHALL be a segmented control of two pictograms, flat slides and chapters, with the current value shown as a word. The Publication Date SHALL be a segmented control labelled Auto, Date, Text and None for the existing choices Generated, Custom, Custom label and None, followed on the same line by the date input or the text input that the selected choice requires. A Design profile reference SHALL show the title of the assigned DesignProfile, or None, together with an action named Choose that opens the existing reference editing. Block type, longer choice lists, text, lengths, other numbers, colours and other references SHALL keep list or input controls. Ribbon labels of choices MAY differ from the field's native choice labels; field search and accessible names SHALL retain the native field name.
+Slide type and Visibility SHALL be segmented controls in the header, with the current Visibility shown as a word. Lecture Structure SHALL be a segmented control of two pictograms, flat slides and chapters, with the current value shown as a word. The Lecture Date SHALL be a segmented control labelled Auto, Date, Text and None for the existing choices Generated, Custom, Custom label and None, followed on the same line by the date input or the text input that the selected choice requires. A Design profile reference SHALL show the title of the assigned DesignProfile, or None, together with an action named Choose that opens the existing reference editing. Block type, longer choice lists, text, lengths, other numbers, colours and other references SHALL keep list or input controls. Ribbon labels of choices MAY differ from the field's native choice labels; field search and accessible names SHALL retain the native field name.
 
 A toggle that shows text SHALL carry a leading state mark that shows on or off independently of border style. A symbol toggle in the off state SHALL be distinguishable from every other symbol of the same tab.
 
@@ -149,11 +157,11 @@ No local value, a locally selected state and a locally deselected state SHALL be
 - **THEN** no segment is shown as locally selected, the stored local state is indicated with the follow-defaults caption, and the native value remains stored.
 
 #### Scenario: Read the state of Auto-Animate
-- **WHEN** an author opens the Publication's Design tab without a local Auto-Animate value and activates the Auto-Animate toggle
+- **WHEN** an author opens the Lecture's Design tab without a local Auto-Animate value and activates the Auto-Animate toggle
 - **THEN** the toggle first shows an empty state mark with the neutral fallback, and after the activation it shows a filled state mark and a local-value mark while its border style alone does not carry the state.
 
 #### Scenario: Choose a fixed date
-- **WHEN** an author activates Date in the Publication's Date control and enters 27.10.2026
+- **WHEN** an author activates Date in the Lecture's Date control and enters 27.10.2026
 - **THEN** the existing date choice Custom is stored, the date input stands on the same line as the segments, and field search still finds the field by its native name.
 
 #### Scenario: Set two document columns
@@ -228,12 +236,12 @@ The chapter overview fields retired by `presentation-contents` SHALL follow "Dis
 - **THEN** no tab, detail or search result offers a chapter overview field, the retired-input notice lists the stored value, and the native value remains stored.
 
 #### Scenario: Set both lists without changing document contents
-- **WHEN** a Publication already has document contents enabled and the author selects Both and Stacked under Chapter-start slide
+- **WHEN** a Lecture already has document contents enabled and the author selects Both and Stacked under Chapter-start slide
 - **THEN** the two selections are available on reopening in the outline and inspector, Highlight current chapter applies to the roadmap, and the stored document contents option is preserved.
 
 #### Scenario: Turn off an inherited chapter-start slide and reset it
 - **WHEN** an author selects Off on a Chapter that inherits Presentation roadmap, then clears the local selection
-- **THEN** Off is first shown as a local override and reset removes only the local mode so the Chapter follows Publication defaults again.
+- **THEN** Off is first shown as a local override and reset removes only the local mode so the Chapter follows Lecture defaults again.
 
 #### Scenario: Apply a layout and switch away from it
 - **WHEN** an author sets Stacked under Both on a Contents block, switches to Presentation roadmap, and later returns to Both
@@ -269,12 +277,12 @@ A single-line text field SHALL grow with the free width of its row up to its use
 - **THEN** the Align column moves below Layout and Show as a whole, its grid and stretch options stay together, the tab bar stays on one line, and no control is clipped, loses focus or is hidden by a fixed-height container.
 
 #### Scenario: Write a long subtitle
-- **WHEN** an author enters the 60-character subtitle "Wie Agenten, Werkzeuge und Menschen gemeinsam Software bauen" on a Publication in an editor 900 px wide
+- **WHEN** an author enters the 60-character subtitle "Wie Agenten, Werkzeuge und Menschen gemeinsam Software bauen" on a Lecture in an editor 900 px wide
 - **THEN** the Subtitle field shares its row with Author, grows into the free width of that row and shows the whole text.
 
 ### Requirement: Preserve guarded editing and accessible feedback
 
-During Edit publication, Authoring SHALL request a save when an author moves focus away from a changed ribbon text input, URL input or textarea in the outline editor or inspector. This applies to user-edited values and retains existing typed validation and missing-value semantics. Untouched fields, edits reverted to their starting value, preset previews, programmatic focus loss due to rerender or teardown, and window deactivation SHALL cause no automatic write. Structured list editors, numeric and date inputs, and choices SHALL retain their existing commit triggers. Explicit Save, Save changes and applicable keyboard shortcuts SHALL remain available. A focus departure accompanying an explicit commit of the same draft revision SHALL result in at most one write.
+During Edit lecture, Authoring SHALL request a save when an author moves focus away from a changed ribbon text input, URL input or textarea in the outline editor or inspector. This applies to user-edited values and retains existing typed validation and missing-value semantics. Untouched fields, edits reverted to their starting value, preset previews, programmatic focus loss due to rerender or teardown, and window deactivation SHALL cause no automatic write. Structured list editors, numeric and date inputs, and choices SHALL retain their existing commit triggers. Explicit Save, Save changes and applicable keyboard shortcuts SHALL remain available. A focus departure accompanying an explicit commit of the same draft revision SHALL result in at most one write.
 
 Authoring SHALL order ribbon mutations without blocking continued editing. Each accepted save request SHALL retain the graph, node, property and draft revision that the author submitted. Verified completion SHALL acknowledge only the submitted revision and preserve focus and later edits. A later commit in the same local draft sequence SHALL compare against the verified value from the preceding local commit. Other field baselines SHALL retain their own edit-start values. Authoring SHALL preserve the existing concurrent-value, graph, schema and applicability checks. An earlier local failure SHALL leave a newer same-field draft available for review without automatically submitting it against uncertain state.
 
@@ -356,7 +364,7 @@ On touch input, a long press SHALL open the help without changing the value. Foc
 - **THEN** no help opens, and assistive technology reads the field name and its help from the accessible description.
 
 #### Scenario: Read the help of a text segment
-- **WHEN** an author rests the pointer on the Numbers segment of the Publication's citation markers for two seconds
+- **WHEN** an author rests the pointer on the Numbers segment of the Lecture's citation markers for two seconds
 - **THEN** no separate name stage repeats the word Numbers, the help describes numeric citation markers, and neither the Citation markers label, its group title nor the tab bar is covered.
 
 ### Requirement: Complete a length entered without a unit
@@ -384,7 +392,7 @@ The user documentation SHALL explain the existing property-specific sources and 
 
 #### Scenario: Configure a reusable profile
 - **WHEN** an author follows the DesignProfile procedure using the installed extension
-- **THEN** the author can create an ll.DesignProfile element, configure a type default, assign its reference to a Publication, and observe that default on eligible exported content while a local override takes priority.
+- **THEN** the author can create an ll.DesignProfile element, configure a type default, assign its reference to a Lecture, and observe that default on eligible exported content while a local override takes priority.
 
 #### Scenario: Understand a Start value
 - **WHEN** an author compares the guide's Start-value and export-default examples
@@ -407,7 +415,7 @@ Authoring SHALL replace ambiguous Default presentation according to a property-s
 
 ### Requirement: Edit independent document heading numbering
 
-The Publication and Design profile ribbons SHALL expose an independent Document heading numbering choice under Document. The Contents ribbon SHALL retain its existing footprint and access to presentation chapter numbering.
+The Lecture and Design profile ribbons SHALL expose an independent Document heading numbering choice under Document. The Contents ribbon SHALL retain its existing footprint and access to presentation chapter numbering.
 
 #### Scenario: Set document numbering independently
 
@@ -418,7 +426,7 @@ The Publication and Design profile ribbons SHALL expose an independent Document 
 
 Authoring SHALL expose a single Title Slide style control in the existing presentation appearance workflow for a typed Title Slide and a default style control in Design profile. Both controls SHALL expose Plain, Banner and an unset inheritance state. Changing the style SHALL preserve the Slide type, tags and content. Other Slide types and contextually formatted ordinary content SHALL omit the local control. Displaying an unset value, navigating, or changing the Slide type SHALL preserve existing stored settings until the author explicitly edits the style. Clearing a local style SHALL remove only that override.
 
-#### Scenario: Choose a plain title inside a branded publication
+#### Scenario: Choose a plain title inside a branded Lecture
 - **WHEN** an author selects Plain on a Title Slide while its Design profile specifies Banner
 - **THEN** the native slide style is saved as Plain and the Title Slide type and Design profile values are preserved
 
@@ -428,18 +436,18 @@ Authoring SHALL expose a single Title Slide style control in the existing presen
 
 ### Requirement: Show Slide references in the outline
 
-Authoring SHALL display each authored Slide's Slide reference, as defined by the suite foundation, as a compact badge such as `S7` in the Slide's inline outline controls. The badge SHALL have the accessible name "Slide reference 7". An established automatic Chapter-start position SHALL appear at its Chapter as a compact Chapter-start slide annotation including its `S<number>`. An unresolved requested or potentially inherited Chapter-start slide SHALL have an unnumbered annotation explaining that the reference could not be established. A confirmed excluded or absent Chapter-start slide SHALL have no annotation. Other content SHALL have no reference badge. When the Publication or any claimed reference position cannot be determined, Authoring SHALL show no guessed number.
+Authoring SHALL display each authored Slide's Slide reference, as defined by the suite foundation, as a compact badge such as `S7` in the Slide's inline outline controls. The badge SHALL have the accessible name "Slide reference 7". An established automatic Chapter-start position SHALL appear at its Chapter as a compact Chapter-start slide annotation including its `S<number>`. An unresolved requested or potentially inherited Chapter-start slide SHALL have an unnumbered annotation explaining that the reference could not be established. A confirmed excluded or absent Chapter-start slide SHALL have no annotation. Other content SHALL have no reference badge. When the Lecture or any claimed reference position cannot be determined, Authoring SHALL show no guessed number.
 
 Authoring SHALL refresh references after changes to outline order or graph-owned inputs that affect Chapter-start eligibility. The plugin-local setting "Show slide references" SHALL control both the Slide badges and Chapter annotations and SHALL be enabled by default. Display and refresh SHALL preserve native values.
 
 #### Scenario: Find a reported Slide
 
-- **WHEN** Logseq Lecturer reports an error at Slide S6 "Components" and the author opens that Publication in Logseq
+- **WHEN** Logseq Lecturer reports an error at Slide S6 "Components" and the author opens that Lecture in Logseq
 - **THEN** the Slide titled Components shows the badge S6 and its accessible name is "Slide reference 6"
 
 #### Scenario: Reorder Slides
 
-- **WHEN** the author moves Slide S6 before Slide S2 in a Publication whose first six positions are authored Slides
+- **WHEN** the author moves Slide S6 before Slide S2 in a Lecture whose first six positions are authored Slides
 - **THEN** the moved Slide shows S2 and the Slides formerly S2 to S5 show S3 to S6, and the graph contains no new or changed property values
 
 #### Scenario: Hide the badges
@@ -517,7 +525,7 @@ The ribbon of a Slide SHALL offer the Slide background field as a colour control
 
 ### Requirement: Choose the variant of Slides
 
-The ribbon of a Slide SHALL offer one control Variant with the choices Standard and Inverse in the Design tab, beside the background of the Slide. The control SHALL be offered for a Slide of every type, including a Title Slide. The ribbons of a Publication and of a Design profile SHALL offer the same control in their Design tab, as the default of their Slides. The ribbons of a Chapter, a Publication and a Design profile SHALL offer a control Variant with the same choices for the Chapter-start variant, among the settings of the Chapter-start slide, unless the Chapter-start slide is turned off in the same element. Every one of these controls SHALL be marked as applying to the Presentation. No control of either field SHALL be offered for a Group or a Block.
+The ribbon of a Slide SHALL offer one control Variant with the choices Standard and Inverse in the Design tab, beside the background of the Slide. The control SHALL be offered for a Slide of every type, including a Title Slide. The ribbons of a Lecture and of a Design profile SHALL offer the same control in their Design tab, as the default of their Slides. The ribbons of a Chapter, a Lecture and a Design profile SHALL offer a control Variant with the same choices for the Chapter-start variant, among the settings of the Chapter-start slide, unless the Chapter-start slide is turned off in the same element. Every one of these controls SHALL be marked as applying to the Presentation. No control of either field SHALL be offered for a Group or a Block.
 
 A control without a stored value SHALL show neither choice as stored and SHALL say that the defaults apply, and displaying it SHALL store nothing. Choosing a variant SHALL store only that field and SHALL preserve the element's type, tags, other settings and content. Choosing the stored variant again SHALL remove the stored value.
 
@@ -535,11 +543,11 @@ A control without a stored value SHALL show neither choice as stored and SHALL s
 
 #### Scenario: Make all Slides of a profile inverse
 - **WHEN** an author chooses Inverse as Slide variant in the Design tab of a Design profile
-- **THEN** the value is stored on the Design profile, and no Publication or Slide that uses the profile gets a stored value
+- **THEN** the value is stored on the Design profile, and no Lecture or Slide that uses the profile gets a stored value
 
 #### Scenario: Open every Chapter dark
-- **WHEN** an author chooses Inverse as Chapter-start variant on a Publication
-- **THEN** the value is stored on the Publication beside its other Chapter-start settings, and no Chapter gets a stored value
+- **WHEN** an author chooses Inverse as Chapter-start variant on a Lecture
+- **THEN** the value is stored on the Lecture beside its other Chapter-start settings, and no Chapter gets a stored value
 
 #### Scenario: Open a Block
 - **WHEN** an author opens the ribbon of a Block inside a Slide
@@ -569,23 +577,23 @@ The editor of a Logo block SHALL offer a tab Logo with two controls whose choice
 
 ### Requirement: Choose the date format
 
-The ribbon of a Publication SHALL offer a control Date format in the Date group of the Publication tab, after the date mode and its value. The ribbon of a Design profile SHALL offer the same field in its Design tab. The control SHALL list the six formats by an example of today's date in each format, and SHALL apply to both outputs. A control without a stored value SHALL show that a default applies, and displaying it SHALL store nothing. Choosing a format SHALL store only that field; resetting the control SHALL remove the stored value.
+The ribbon of a Lecture SHALL offer a control Date format in the Date group of the Lecture tab, after the date mode and its value. The ribbon of a Design profile SHALL offer the same field in its Design tab. The control SHALL list the six formats by an example of today's date in each format, and SHALL apply to both outputs. A control without a stored value SHALL show that a default applies, and displaying it SHALL store nothing. Choosing a format SHALL store only that field; resetting the control SHALL remove the stored value.
 
 #### Scenario: Pick a format by its example
-- **WHEN** an author opens the Date group of a Publication on 14 December 2026 and opens Date format
+- **WHEN** an author opens the Date group of a Lecture on 14 December 2026 and opens Date format
 - **THEN** the choices read "14.12.2026", "2026-12-14", "14. Dezember 2026", "14 December 2026", "Dezember 2026" and "December 2026", and choosing "14 December 2026" stores `long-en`
 
 #### Scenario: Use a custom date text
-- **WHEN** the date mode of a Publication is Custom text
+- **WHEN** the date mode of a Lecture is Custom text
 - **THEN** the control Date format is still offered, and its help says that a custom text is shown as typed
 
 #### Scenario: Return to the profile's format
-- **WHEN** an author resets Date format on a Publication whose Design profile sets `numeric`
-- **THEN** the Publication has no stored value, and the control shows that a default applies
+- **WHEN** an author resets Date format on a Lecture whose Design profile sets `numeric`
+- **THEN** the Lecture has no stored value, and the control shows that a default applies
 
 ### Requirement: Name each layout once
 
-Every layout of direct children SHALL have one name wherever Authoring offers it: in the Layout of a Slide, of a Block or Group, in the document layout and in the layout defaults of a Publication, Chapter or Design profile. The names SHALL be Flow, Stack, Columns, Rows, **Side by side**, **Top and bottom** and **Centered stack**. A pictogram's name, its tooltip and the word for the current value SHALL use the same name. The stored keys SHALL stay unchanged.
+Every layout of direct children SHALL have one name wherever Authoring offers it: in the Layout of a Slide, of a Block or Group, in the document layout and in the layout defaults of a Lecture, Chapter or Design profile. The names SHALL be Flow, Stack, Columns, Rows, **Side by side**, **Top and bottom** and **Centered stack**. A pictogram's name, its tooltip and the word for the current value SHALL use the same name. The stored keys SHALL stay unchanged.
 
 #### Scenario: A Block and a Slide name the split layouts alike
 
@@ -613,25 +621,25 @@ The Image, Video and Diagram tabs SHALL place their **Size** group and the group
 
 ### Requirement: Edit the footer texts of the Slides
 
-The ribbons of a Publication and of a Design profile SHALL offer three one-line text fields, Left, Center and Right, in a group Footer of the Design tab, and SHALL mark them as applying to the Presentation. The help of each field SHALL list the placeholders and the value `{none}` with their meaning.
+The ribbons of a Lecture and of a Design profile SHALL offer three one-line text fields, Left, Center and Right, in a group Footer of the Design tab, and SHALL mark them as applying to the Presentation. The help of each field SHALL list the placeholders and the value `{none}` with their meaning.
 
 Authoring SHALL store a footer text as the author typed it, including its braces, and SHALL NOT replace a placeholder. A field without a value SHALL show that a default applies, and displaying it SHALL store nothing. Clearing a field SHALL remove only that field's value.
 
 #### Scenario: Put the author on the left
-- **WHEN** an author types `{author}` into Left in the Design tab of a Publication and leaves the field
-- **THEN** the left footer text of the Publication is stored as `{author}`, Center and Right have no stored value, and the ribbon shows `{author}` after the Publication is opened again
+- **WHEN** an author types `{author}` into Left in the Design tab of a Lecture and leaves the field
+- **THEN** the left footer text of the Lecture is stored as `{author}`, Center and Right have no stored value, and the ribbon shows `{author}` after the Lecture is opened again
 
 #### Scenario: Look up the placeholders
 - **WHEN** an author opens the help of the Center field
 - **THEN** the help lists `{title}`, `{subtitle}`, `{author}`, `{date}`, `{chapter}`, `{slide}`, `{slides}` and `{none}`, each with what it shows
 
 #### Scenario: Return to the default
-- **WHEN** an author clears the Left field of a Publication whose Design profile sets a left text
-- **THEN** the Publication has no stored left text, the field shows that a default applies, and the Design profile's value is unchanged
+- **WHEN** an author clears the Left field of a Lecture whose Design profile sets a left text
+- **THEN** the Lecture has no stored left text, the field shows that a default applies, and the Design profile's value is unchanged
 
-#### Scenario: Set a footer for several Publications
+#### Scenario: Set a footer for several Lectures
 - **WHEN** an author types "Institute of Signal Processing" into Left in the Design tab of a Design profile
-- **THEN** the text is stored on the Design profile, and no Publication that uses the profile gets a stored value
+- **THEN** the text is stored on the Design profile, and no Lecture that uses the profile gets a stored value
 
 ### Requirement: Keep the controls of a block available
 Authoring SHALL add the Lecturer controls to a block that is opened as its own view, as to any other block, and SHALL keep the Logseq window responsive while it does so. Authoring SHALL change the classes of Logseq's own elements only when the change has an effect. When a read that builds the controls of a block does not answer within its time limit, Authoring SHALL NOT keep "no controls" as the answer for that block. It SHALL repeat the read a bounded number of times, with a growing delay. An error that is not a timeout SHALL be reported and SHALL NOT be repeated automatically.
@@ -656,18 +664,29 @@ Authoring SHALL add the Lecturer controls to a block that is opened as its own v
 - **THEN** Authoring reports the error once and does not repeat the read automatically.
 
 ### Requirement: Decorate a long page without reading its text
-The tag styles SHALL read, for each block with a Lecturer tag, only its UUID, its tags and its Lecturer fields, and not its title, content or other attributes. The values read this way SHALL equal the values of a read of every attribute. On a Publication page with 700 blocks with Lecturer tags, every block in the window SHALL show its Lecturer controls within 20 seconds after Logseq loads the page and within 10 seconds after the page is opened again.
+The tag styles SHALL read, for each block with a Lecturer tag, only its UUID, its tags and its Lecturer fields, and not its title, content or other attributes. The values read this way SHALL equal the values of a read of every attribute. On a Lecture page with 700 blocks with Lecturer tags, every block in the window SHALL show its Lecturer controls within 20 seconds after Logseq loads the page and within 10 seconds after the page is opened again.
 
 #### Scenario: Refresh the styles
 - **WHEN** the tag styles refresh in a graph with Lecturer tags
 - **THEN** they ask Logseq for the attributes `block/uuid`, `block/tags` and the Lecturer fields of the tagged blocks, and for no other attribute.
 
 #### Scenario: Compare the narrow read with a full read
-- **GIVEN** a long Publication page in Logseq 2.0.2 with Slides that have a layout and Blocks that have a Visibility
+- **GIVEN** a long Lecture page in Logseq 2.0.2 with Slides that have a layout and Blocks that have a Visibility
 - **WHEN** the tagged blocks are read once with only these attributes and once with every attribute
 - **THEN** both reads return the same blocks with the same tags and the same value of every Lecturer field, and the narrow read is smaller.
 
 #### Scenario: Open a long page
-- **GIVEN** a Publication page with 50 Slides of 13 Blocks each in Logseq 2.0.2, outline mode Automatic
+- **GIVEN** a Lecture page with 50 Slides of 13 Blocks each in Logseq 2.0.2, outline mode Automatic
 - **WHEN** Logseq loads the page, and when the author opens another page and then this page again
 - **THEN** every block in the window shows its Lecturer controls within 20 seconds after the load and within 10 seconds after opening the page again.
+
+### Requirement: Split a shared Caption
+Authoring SHALL apply the linked setting rules of "Present one value for both outputs until they differ" to Caption. Both split controls SHALL initially show their effective text. Saving an edit SHALL preserve the other output and remove the shared fallback. Reference fields SHALL be available for either Caption. Across document columns SHALL require a Document Caption.
+
+#### Scenario: Keep a handout caption
+- **WHEN** an author splits the shared Caption "Six pairs" and clears the Presentation field
+- **THEN** reopening shows a blank Presentation field and "Six pairs" for Document, and Join announces that both will have no caption.
+
+#### Scenario: Keep a short title when joining
+- **WHEN** an author joins the Presentation Caption "Pairs" and Document Caption "All possible pairs"
+- **THEN** the shared Caption reads "Pairs" and both output fields are absent.

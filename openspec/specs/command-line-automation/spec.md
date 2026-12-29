@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Let operators and integrators query, check, generate and follow Logseq Lecturer Publications without the desktop window, through the same Publishing application boundary, settings and output locations as the desktop app.
+Let operators and integrators query, check, generate and follow Lectures without the desktop window, through the same Publishing application boundary, settings and output locations as the desktop app.
 
 ## Requirements
 
@@ -34,32 +34,32 @@ Every command SHALL read the settings file the desktop app uses on the same plat
 - **WHEN** the operator runs `generate Intro`
 - **THEN** the command exits with code 2, names `output-layout.hierarchy-depth`, and creates no output directory
 
-### Requirement: Resolve Publication references
+### Requirement: Resolve Lecture references
 
-Commands that take a Publication SHALL accept a Publication reference: a Publication key `graphUuid/publicationUuid`, a Publication UUID, a title, or a title qualified by parent-page titles separated by `/`. A title SHALL match case-insensitively after collapsing whitespace and SHALL match only eligible Publications of the connected graph and requested Publication type. A reference matching exactly one Publication SHALL resolve to its key. A reference matching none SHALL fail with exit code 4 and code `PUBLICATION_NOT_FOUND`. A reference matching several SHALL fail with exit code 4, code `PUBLICATION_AMBIGUOUS` and every candidate's key, title and parent-page path. Prefix or similarity matching SHALL NOT be used. A key or UUID from another graph SHALL fail with `SELECTION_GRAPH_MISMATCH`.
+Commands that take a Lecture SHALL accept a Lecture reference: a Lecture key `graphUuid/publicationUuid`, a Lecture UUID, a title, or a title qualified by parent-page titles separated by `/`. A title SHALL match case-insensitively after collapsing whitespace and SHALL match only eligible Lectures of the connected graph and requested Lecture type. A reference matching exactly one Lecture SHALL resolve to its key. A reference matching none SHALL fail with exit code 4 and code `PUBLICATION_NOT_FOUND`. A reference matching several SHALL fail with exit code 4, code `PUBLICATION_AMBIGUOUS` and every candidate's key, title and parent-page path. Prefix or similarity matching SHALL NOT be used. A key or UUID from another graph SHALL fail with `SELECTION_GRAPH_MISMATCH`.
 
 #### Scenario: Resolve a unique title
 
-- **WHEN** the graph contains one Publication titled "Intro to Graphs" and the operator passes `"intro  to graphs"`
-- **THEN** the command acts on that Publication's key
+- **WHEN** the graph contains one Lecture titled "Intro to Graphs" and the operator passes `"intro  to graphs"`
+- **THEN** the command acts on that Lecture's key
 
 #### Scenario: Report an ambiguous title
 
-- **GIVEN** two Publications titled "Lab", one under Physics and one under Chemistry
+- **GIVEN** two Lectures titled "Lab", one under Physics and one under Chemistry
 - **WHEN** the operator runs `generate Lab`
 - **THEN** the command exits with code 4, lists both keys with `Physics` and `Chemistry` paths, and exports nothing
-- **AND** `generate Chemistry/Lab` exports only the Chemistry Publication
+- **AND** `generate Chemistry/Lab` exports only the Chemistry Lecture
 
 #### Scenario: Do not guess from a prefix
 
-- **WHEN** the only Publication is titled "Intro to Graphs" and the operator passes `Intro`
+- **WHEN** the only Lecture is titled "Intro to Graphs" and the operator passes `Intro`
 - **THEN** the command exits with code 4 and `PUBLICATION_NOT_FOUND`
 
 ### Requirement: Report results as text or versioned JSON
 
 Every command SHALL accept `--format text|json`, defaulting to `text`. Text output SHALL be readable without further tools. JSON output SHALL be exactly one JSON document on standard output with the members `schema` (`logseq-lecturer/cli-v1`), `command`, `status` (`ok`, `failed`, `incomplete` or `problems`) and `result`, plus `problems` (readable problems as produced for the desktop Problems list) and `diagnostics` when diagnostics exist. Progress and log lines SHALL go to standard error in both formats. Additive members MAY appear in later versions of `cli-v1`; renaming or removing a member or changing its meaning SHALL require a new schema value. Commands SHALL never prompt; secrets SHALL never be printed.
 
-Exit codes SHALL be: 0 success; 1 operation failed, incomplete or problems found; 2 usage or settings error; 3 Logseq unavailable, unauthorized or incompatible; 4 Publication reference not found or ambiguous. Interrupting a long-running command with SIGINT or SIGTERM SHALL stop it after the current export reaches a safe point and SHALL exit with 130 or 143.
+Exit codes SHALL be: 0 success; 1 operation failed, incomplete or problems found; 2 usage or settings error; 3 Logseq unavailable, unauthorized or incompatible; 4 Lecture reference not found or ambiguous. Interrupting a long-running command with SIGINT or SIGTERM SHALL stop it after the current export reaches a safe point and SHALL exit with 130 or 143.
 
 #### Scenario: Parse a generate result
 
@@ -110,19 +110,19 @@ The CLI SHALL report, without changing anything: the application version (`--ver
 - **WHEN** the connected host does not expose installed plugin information
 - **THEN** the installed plugin version is `unknown` with a reason, and `version --check` decides only by the graph schema state
 
-### Requirement: Query Publications and Publication Groups
+### Requirement: Query Lectures and Lecture groups
 
-`publications list` SHALL list eligible Publications of the connected graph with key, title, enabled outputs and parent-page path, filtered by `--type presentation|document|all` (default `all`) and optionally by `--search TEXT` using the desktop search rule. `--by-parent` SHALL present the parent-page grouping defined by *Select presentations by parent page*. `publications show REF` SHALL report one Publication's key, title, outputs, parent-page path, Publication Group membership and its Current build in the effective output directory, if any. `groups list` SHALL list curated Publication Groups with their member Publications in native order. The listed set SHALL equal the set the desktop picker offers for the same graph and type.
+`publications list` SHALL list eligible Lectures of the connected graph with key, title, enabled outputs and parent-page path, filtered by `--type presentation|document|all` (default `all`) and optionally by `--search TEXT` using the desktop search rule. `--by-parent` SHALL present the parent-page grouping defined by *Select presentations by parent page*. `publications show REF` SHALL report one Lecture's key, title, outputs, parent-page path, Lecture group membership and its Current build in the effective output directory, if any. `groups list` SHALL list curated Lecture groups with their member Lectures in native order. The listed set SHALL equal the set the desktop picker offers for the same graph and type.
 
 #### Scenario: List Presentations only
 
-- **GIVEN** a graph with a presentation-enabled Publication Intro and a document-only Publication Notes
+- **GIVEN** a graph with a presentation-enabled Lecture Intro and a document-only Lecture Notes
 - **WHEN** the operator runs `publications list --type presentation`
 - **THEN** Intro is listed and Notes is not
 
 #### Scenario: List a curated group
 
-- **WHEN** Publication Group "Week 1" references Intro and then Lab in native order
+- **WHEN** Lecture group "Week 1" references Intro and then Lab in native order
 - **THEN** `groups list` shows "Week 1" with Intro before Lab
 
 ### Requirement: Query the composition catalog
@@ -149,19 +149,19 @@ The CLI SHALL report, without changing anything: the application version (`--ver
 - **WHEN** the operator runs `catalog show suite-default`
 - **THEN** the output lists the font family `Source Sans Pro` with its four files, and the token `font-heading` as a font without a default for the Presentation
 
-### Requirement: Generate Publications from the command line
+### Requirement: Generate Lectures from the command line
 
-`generate` SHALL export the Publications named by one or more Publication references, by `--group NAME` (members of a curated Publication Group), by `--parent PATH` (Publications under a parent page as grouped by *Select presentations by parent page*) or by `--all` with `--type`. It SHALL use the same Publishing application entry point as desktop Generate, so equal inputs produce equal Current builds. It SHALL support `--outputs presentation|document|both` (default: both enabled outputs), `--theme ID` for both outputs, `--presentation-theme ID` and `--document-theme ID` per output, `--presentation-template ID`, `--document-template ID`, `--preset ID`, `--app-preset ID`, `--output-dir DIR`, `--artifact-root DIR` and `--keep-generations`/`--no-keep-generations` for one run. `--outputs none` SHALL request no output, so that enabled outputs are retained or withdrawn according to *Publish direct output*. It SHALL be incremental by default, matching desktop Generate; `--force` SHALL request a full run. Publications SHALL be exported in the given order; with `--keep-going` a failed Publication SHALL not stop later ones, otherwise the first failure SHALL stop the run. The result SHALL report, per Publication, its key, title, status, problems and the build fields required of the CLI report by *Publish direct output* and *Publish generation*: `outputMode`, `generationId` (null in direct mode), `revision`, `directory`, `targets`, `build.directory`, `build.generationId` and `build.entrypoints`. An interrupted installation SHALL give that Publication status `incomplete` with code `BUILD_UPDATE_INCOMPLETE`. Option combinations that the desktop app rejects SHALL be usage errors.
+`generate` SHALL export the Lectures named by one or more Lecture references, by `--group NAME` (members of a curated Lecture group), by `--parent PATH` (Lectures under a parent page as grouped by *Select presentations by parent page*) or by `--all` with `--type`. It SHALL use the same Publishing application entry point as desktop Generate, so equal inputs produce equal Current builds. It SHALL support `--outputs presentation|document|both` (default: both enabled outputs), `--theme ID` for both outputs, `--presentation-theme ID` and `--document-theme ID` per output, `--presentation-template ID`, `--document-template ID`, `--preset ID`, `--app-preset ID`, `--output-dir DIR`, `--artifact-root DIR` and `--keep-generations`/`--no-keep-generations` for one run. `--outputs none` SHALL request no output, so that enabled outputs are retained or withdrawn according to *Publish direct output*. It SHALL be incremental by default, matching desktop Generate; `--force` SHALL request a full run. Lectures SHALL be exported in the given order; with `--keep-going` a failed Lecture SHALL not stop later ones, otherwise the first failure SHALL stop the run. The result SHALL report, per Lecture, its key, title, status, problems and the build fields required of the CLI report by *Publish direct output* and *Publish generation*: `outputMode`, `generationId` (null in direct mode), `revision`, `directory`, `targets`, `build.directory`, `build.generationId` and `build.entrypoints`. An interrupted installation SHALL give that Lecture status `incomplete` with code `BUILD_UPDATE_INCOMPLETE`. Option combinations that the desktop app rejects SHALL be usage errors.
 
 #### Scenario: Match a desktop Generate
 
 - **GIVEN** the same settings, graph state and choices (Theme `campus` for the Presentation, Slides only)
 - **WHEN** the operator runs `generate Intro --presentation-theme campus --outputs presentation` after the desktop app generated Intro with those choices
-- **THEN** the command reports the Publication unchanged and the same revision and build directory
+- **THEN** the command reports the Lecture unchanged and the same revision and build directory
 
 #### Scenario: Generate a curated group and continue after a failure
 
-- **GIVEN** Publication Group "Week 1" contains Intro, Broken and Lab, and Broken has content outside a Slide
+- **GIVEN** Lecture group "Week 1" contains Intro, Broken and Lab, and Broken has content outside a Slide
 - **WHEN** the operator runs `generate --group "Week 1" --keep-going --format json`
 - **THEN** Intro and Lab are committed, Broken has status `failed` with its readable problem, and the command exits 1
 
@@ -172,25 +172,25 @@ The CLI SHALL report, without changing anything: the application version (`--ver
 
 ### Requirement: Generate into an Explicit build location
 
-`generate REF --into DIR` SHALL place the Current build of exactly one Publication in DIR as defined by *Place a Current build in an Explicit build location*. It SHALL be a usage error with more than one Publication, with `--group`, `--parent` or `--all`, or with Keep generation history enabled for the run. The result SHALL report DIR and the absolute entrypoints.
+`generate REF --into DIR` SHALL place the Current build of exactly one Lecture in DIR as defined by *Place a Current build in an Explicit build location*. It SHALL be a usage error with more than one Lecture, with `--group`, `--parent` or `--all`, or with Keep generation history enabled for the run. The result SHALL report DIR and the absolute entrypoints.
 
 #### Scenario: Produce a site folder
 
 - **WHEN** the operator runs `generate Intro --into ./site --outputs presentation` on an empty `./site`
 - **THEN** `./site/index.html` opens the Presentation and the result reports it as the presentation entrypoint
 
-### Requirement: Check a Publication without publishing
+### Requirement: Check a Lecture without publishing
 
-`check` SHALL perform Check publication for each given Publication with the same selection options as `generate` except placement options. It SHALL report the Diagnostics and readable problems with Source locations. It SHALL NOT create or change a Generation, Current build, artifact store entry or Explicit build location. It SHALL exit 0 without errors, and 1 when an error-level problem exists; `--strict` SHALL also exit 1 for warnings.
+`check` SHALL perform Check lecture for each given Lecture with the same selection options as `generate` except placement options. It SHALL report the Diagnostics and readable problems with Source locations. It SHALL NOT create or change a Generation, Current build, artifact store entry or Explicit build location. It SHALL exit 0 without errors, and 1 when an error-level problem exists; `--strict` SHALL also exit 1 for warnings.
 
 #### Scenario: Find content outside a Slide
 
 - **WHEN** Intro has a paragraph after Slide S6 outside any Slide and the operator runs `check Intro`
-- **THEN** the output contains `Content is outside a slide.` with the location `Publication "Intro" › … › after Slide S6 …`, the command exits 1, and the `builds/` tree is byte-for-byte unchanged
+- **THEN** the output contains `Content is outside a slide.` with the location `Lecture "Intro" › … › after Slide S6 …`, the command exits 1, and the `builds/` tree is byte-for-byte unchanged
 
 ### Requirement: List Current builds
 
-`outputs list` SHALL list the Current builds known in the effective output directory with name, Publication type, update time, status and entrypoints, using the same entries and status texts as the desktop Artifacts tab. Entries hidden with **Remove from list** SHALL be omitted unless `--all` is given. `outputs show REF` SHALL report one entry including its directory and PDF path. These commands SHALL work without a Logseq connection when REF is a key.
+`outputs list` SHALL list the Current builds known in the effective output directory with name, Lecture type, update time, status and entrypoints, using the same entries and status texts as the desktop Artifacts tab. Entries hidden with **Remove from list** SHALL be omitted unless `--all` is given. `outputs show REF` SHALL report one entry including its directory and PDF path. These commands SHALL work without a Logseq connection when REF is a key.
 
 #### Scenario: List builds offline
 
@@ -200,7 +200,7 @@ The CLI SHALL report, without changing anything: the application version (`--ver
 
 ### Requirement: Follow changes and regenerate
 
-`watch` SHALL perform the desktop Auto-generate behaviour for the Publications selected as in `generate`, using the same change detection for graph content and template roots and the `watcher` settings, and SHALL regenerate incrementally after each detected change. It SHALL report each run as one text line or, with `--format json`, one JSON document per line (`schema` `logseq-lecturer/cli-v1-event`). It SHALL keep running after a failed export and stop on SIGINT/SIGTERM after the current export reaches a safe point.
+`watch` SHALL perform the desktop Auto-generate behaviour for the Lectures selected as in `generate`, using the same change detection for graph content and template roots and the `watcher` settings, and SHALL regenerate incrementally after each detected change. It SHALL report each run as one text line or, with `--format json`, one JSON document per line (`schema` `logseq-lecturer/cli-v1-event`). It SHALL keep running after a failed export and stop on SIGINT/SIGTERM after the current export reaches a safe point.
 
 #### Scenario: Regenerate after an edit
 
@@ -210,7 +210,7 @@ The CLI SHALL report, without changing anything: the application version (`--ver
 
 ### Requirement: Serve a live Preview
 
-`preview REF` SHALL start the Preview service for the Publication's Current build in the effective output directory, generating it first when no completed build exists, print the stable live Preview URL and serve until interrupted. `--host` and `--port` SHALL override the `presentation-frontend.server` settings for the run. `--open` SHALL open the URL with the system browser. The served content SHALL follow later commits from any writer as the desktop Preview does.
+`preview REF` SHALL start the Preview service for the Lecture's Current build in the effective output directory, generating it first when no completed build exists, print the stable live Preview URL and serve until interrupted. `--host` and `--port` SHALL override the `presentation-frontend.server` settings for the run. `--open` SHALL open the URL with the system browser. The served content SHALL follow later commits from any writer as the desktop Preview does.
 
 #### Scenario: Serve and follow a commit
 

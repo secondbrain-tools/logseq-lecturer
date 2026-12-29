@@ -174,4 +174,4 @@ def test_only_the_lecturer_base_template_name_is_known(tmp_path):
     html = render(tmp_path, 'suite-default').html
     assert html.count('data-lecturer-deck') == 1
     staged = re.findall(r'src="resources/runtime/([^"]+)"', html)
-    assert staged == ['reveal.js', 'native-session.js', 'content-fit.js', 'native-runtime.js']
+    assert staged == ['reveal.js', 'notes.js', 'native-session.js', 'content-fit.js', 'native-runtime.js']

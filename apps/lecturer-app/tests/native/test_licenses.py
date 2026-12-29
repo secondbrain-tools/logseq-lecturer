@@ -72,6 +72,8 @@ def test_presentation_keeps_redistribution_notices(tmp_path):
         assert (output/f'plugin/{plugin}/{plugin}.js').is_file()
         assert f'plugin/{plugin}/LICENSE' not in (output/'index.html').read_text()
     assert 'Hakim El Hattab' in (output/'resources/runtime/REVEAL-LICENSE.txt').read_text()
+    assert 'MarkedJS' in (output/'resources/runtime/MARKED-LICENSE.txt').read_text()
+    assert 'RevealNotes' in (output/'resources/runtime/notes.js').read_text()
     assert 'Ivan Sagalaev' in (output/'resources/runtime/HIGHLIGHT-LICENSE.txt').read_text()
     assert 'MIT License' in (output/'apps'/DEMO_APP/'app/three-license.txt').read_text()
     for font in output.rglob('*.woff'):

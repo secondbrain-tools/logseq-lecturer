@@ -1,7 +1,7 @@
 intro
 # Turn your Logseq notes into *slides and handouts.*
 
-Write your lesson once in Logseq. Logseq Lecturer turns your outline into HTML slides and a printable PDF. Build your own web components so students can explore a concept right on your slides.
+Write your lesson once in [Logseq](https://logseq.com/). Logseq Lecturer turns your outline into HTML slides and a printable PDF. Build your own web components so students can explore a concept right on your slides.
 
 ---
 workflow

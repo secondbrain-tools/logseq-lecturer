@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "change": "animate-demo-dice",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "7b2d893d2ccffafe468a3f327c29229c524ca09046db64bc1a3b9fb5480fba27"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "c9e7850f1f8efcf6f0b080adf85a68c926ddf4d785b3eb1ddad33e5ec99aa517"
+    },
+    {
+      "path": "design.md",
+      "sha256": "45c0ff01fea0d5be6826e377a5a7ab31f30e53752d7d651f55ae782c9f39253e"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "7fdf7567d8363a0afaf7280e8ef15bbd6a2de5a78d6d7cffca030fe5771d5d62"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "58bdf4ed1c90c05dcb41fbbe222968806a089f43d8011de0572f7830307ea083"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "de77f90e45576e9a9ab7bc2a2e4deeaee3ee5691bd2641af45dd420f2f17db93"
+    },
+    {
+      "path": "preview/build.mjs",
+      "sha256": "fd66a2320a1b606aa53b0ac4bdf2f53ffc91dc62d2539dc594073ec6dc2b3b41"
+    },
+    {
+      "path": "preview/check.mjs",
+      "sha256": "eea42eb4307eea20da0fef40dd8f44505cec7ffc8d26c2af9d7d4f0464b9d63e"
+    },
+    {
+      "path": "preview/comparison.css",
+      "sha256": "42a15cbad8d3e39748aae0a0c53c98e08c7e5cc439b81fd715ce8cc69559b542"
+    },
+    {
+      "path": "preview/comparison.mjs",
+      "sha256": "9e995634f8d1b0e2871c77687e86267f5de65fa50d1d46209e7b8beca29ed8df"
+    },
+    {
+      "path": "preview/controls.mjs",
+      "sha256": "5ef7b9b89cba36d03d5feabebf150c36648d7f6ac5bfe209326d719ec530e528"
+    },
+    {
+      "path": "preview/distribution.mjs",
+      "sha256": "cdeed1157c2fb55fbd917c16f94b0e0ef9b3395e9db84b5e7466425ce45b9f1d"
+    },
+    {
+      "path": "preview/distribution.test.mjs",
+      "sha256": "3dc8f4fb9ac8ae5ee3f7f5c2ebd115ba5c5727d48fd9bf3f5e2d864f25cee5b1"
+    },
+    {
+      "path": "preview/preview.css",
+      "sha256": "651190f3804dd2694d727254d3f4d07a54b6089c0d700a83dacf0ad7c184cdb6"
+    },
+    {
+      "path": "preview/preview.html",
+      "sha256": "3536a2e3f88fc6f1fef18a587ca5253574c50eb176350589196210a378cb3a0b"
+    },
+    {
+      "path": "preview/preview.html.in",
+      "sha256": "8ba5627e9356f487f2bed830978a74c38bf78a38681419bac1172a53d0af29fc"
+    },
+    {
+      "path": "preview/three-license.txt",
+      "sha256": "1a3ddc3d420dd577f8fd368ba702f5453fc2ff1703c447c56541fa5890366dcb"
+    },
+    {
+      "path": "preview/tray.mjs",
+      "sha256": "52b5c3acc323f7f57774bd67e92c1b8e72d4102762d5a70252244b6d847e0bd6"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "ef5eedab6463a3053d50632ed59845865406a198ec3b2ddc946672a048e7bc6e"
+    },
+    {
+      "path": "specs/interactive-app-components/spec.md",
+      "sha256": "df44cde4b1adb53379e6fb5d2dd76f81c46d8e0891f1577b478a8109157150f4"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "6dc0e621ab2225f0dcf032dc19ef2cd40ddd43fa7868fa0b939e8b5f2080f353"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "382eccd8d766bce5acd7e4941b381875e7ae1f64ed5a05e984a2d58b7c4da786"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Merged the reviewed deltas into the current requirement owners and checked the scenarios against the combined baseline.",
+    "files": [
+      {
+        "source": "specs/interactive-app-components/spec.md",
+        "target": "openspec/specs/interactive-app-components/spec.md",
+        "sha256": "e35c7fb1d26c2239e6be308ae8205be7105956f13daf36ec48eaed2b60ccbf7b"
+      }
+    ]
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The demonstration uses existing product interfaces. No separate model, contract or decision changes are required.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed current consumers, translated identifiers, durable paths and generated links. See verification.md for scope and checks.",
+    "files": [
+      {
+        "path": "apps/lecturer-app/builtin-public-inventory.json",
+        "sha256": "e5f78a54d931b59d58aa22c0df9a3a1749f0c9101c8bbbb9ea3b59bd3a0c5c3a"
+      },
+      {
+        "path": "demo/README.md",
+        "sha256": "984b3a1f59efc388fe054dd8ae6feb9014f510cefb4ba0b5b5e105bc875f90fa"
+      },
+      {
+        "path": "demo/lessons.md",
+        "sha256": "e1fa9b65134b8a80555fc5773c1b36def3bd2f24c4b93f41ab6b5ee5f85e4ddb"
+      },
+      {
+        "path": "openspec/README.md",
+        "sha256": "f6d55b5d34637d6cbd153286f023f0defc2b8698d49ebe311b69b237082166d9"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "14ddaa45a0606b82b245c40eb7987427f4636e15a01f77d7b7bd46070f91d225"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "95fd0056ec37f77648d0202a9139f759d89ab1efac9559e4b5885054596badf6"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "user-doc/app-components.md",
+        "sha256": "93ccb2de332a8d2839b6b47cb1b4cf1c0b31a3bf79d252f86e994d988d086287"
+      }
+    ],
+    "references": [
+      "demo/tools/tests/distribution.test.mjs",
+      "template-modules/apps/lecturer-demo/app/comparison.js",
+      "template-modules/apps/lecturer-demo/app/distribution.js",
+      "template-modules/apps/lecturer-demo/app/experiment.js",
+      "template-modules/apps/lecturer-demo/app/include.js",
+      "template-modules/apps/lecturer-demo/app/tray.js"
+    ]
+  }
+}

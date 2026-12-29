@@ -50,7 +50,8 @@
         style.textContent = `
 body.rectdraw-armed,
 body.rectdraw-armed * { cursor: crosshair !important; }
-.reveal .slides section .reveal-rectdraw-rect {
+.reveal .slides section .reveal-rectdraw-rect,
+[data-rectdraw-surface] .reveal-rectdraw-rect {
   position: absolute;
   box-sizing: border-box;
   border: ${borderWidth}px solid ${color};
@@ -83,6 +84,21 @@ body.rectdraw-armed * { cursor: crosshair !important; }
         };
 
         const getSlide = () => reveal.getCurrentSlide?.() || null;
+
+        // A modal has its own coordinates and lifetime, independent of slide sync.
+        const modalSurface = () => document.querySelector?.("dialog[open][data-rectdraw-surface]");
+        const drawingSurface = () => modalSurface() || getSlide();
+        let drawingClick = false;
+        const onClick = (event) => {
+          if (drawingClick && event.detail) event.preventDefault();
+          drawingClick = false;
+        };
+        const onClose = (event) => {
+          if (event.target.matches?.("dialog[data-rectdraw-surface]")) {
+            drawingClick = false;
+            setArmed(false);
+          }
+        };
 
         const ensureRelativePositioning = (slide) => {
           if (!slide) return;
@@ -149,7 +165,7 @@ body.rectdraw-armed * { cursor: crosshair !important; }
 
         const updateRect = (event) => {
           if (!drawing || !currentRectEl) return;
-          const slide = getSlide();
+          const slide = drawingSurface();
           if (!slide) return;
 
           const point = toSlideCoords(event, slide);
@@ -165,6 +181,7 @@ body.rectdraw-armed * { cursor: crosshair !important; }
           currentRectEl.style.width = `${width * 100}%`;
           currentRectEl.style.height = `${height * 100}%`;
 
+          if (slide === modalSurface()) return;
           const indices = reveal.getIndices?.() || {};
           if (
             Number.isFinite(indices.h) &&
@@ -196,11 +213,12 @@ body.rectdraw-armed * { cursor: crosshair !important; }
 
           if (key === "c" || event.keyCode === 67) {
             if (hasTextFocus()) return;
-            const slide = getSlide();
+            const slide = drawingSurface();
             slide?.querySelectorAll?.(".reveal-rectdraw-rect").forEach((el) =>
               el.remove(),
             );
             setArmed(false);
+            if (slide === modalSurface()) return;
 
             const indices = reveal.getIndices?.() || {};
             if (Number.isFinite(indices.h) && Number.isFinite(indices.v)) {
@@ -224,11 +242,12 @@ body.rectdraw-armed * { cursor: crosshair !important; }
         };
 
         const onMouseDown = (event) => {
+          drawingClick = false;
           if (!armed) return;
           if (hasTextFocus()) return;
           if (event.button !== 0) return;
 
-          const slide = getSlide();
+          const slide = drawingSurface();
           if (!slide) return;
 
           ensureRelativePositioning(slide);
@@ -238,6 +257,7 @@ body.rectdraw-armed * { cursor: crosshair !important; }
           startX = x;
           startY = y;
 
+          drawingClick = slide === modalSurface();
           drawing = true;
           currentRectEl = document.createElement("div");
           currentRectEl.className = "reveal-rectdraw-rect";
@@ -362,6 +382,8 @@ body.rectdraw-armed * { cursor: crosshair !important; }
 
         document.addEventListener("keydown", onKeyDown, true);
         document.addEventListener("mousedown", onMouseDown, true);
+        document.addEventListener("click", onClick, true);
+        document.addEventListener("close", onClose, true);
         const mouseMoveOptions = { passive: true };
         document.addEventListener("mousemove", onMouseMove, mouseMoveOptions);
         document.addEventListener("mouseup", onMouseUp, true);
@@ -371,6 +393,8 @@ body.rectdraw-armed * { cursor: crosshair !important; }
           setArmed(false);
           document.removeEventListener("keydown", onKeyDown, true);
           document.removeEventListener("mousedown", onMouseDown, true);
+          document.removeEventListener("click", onClick, true);
+          document.removeEventListener("close", onClose, true);
           document.removeEventListener("mousemove", onMouseMove, mouseMoveOptions);
           document.removeEventListener("mouseup", onMouseUp, true);
           window.removeEventListener("message", onMessage);

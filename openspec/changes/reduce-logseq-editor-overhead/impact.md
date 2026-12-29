@@ -2,9 +2,8 @@
 
 ## Reviewed baseline
 
-The basis is `plugin-performance` at `e25c34acb3f6e68493e9512b3898b375c34b8861`. Read the [foundation model](../../specs/suite-foundation/domain-model.md), [implementation map](../../specs/suite-foundation/architecture/implementation-map.md), [contract owners](../../../contracts/README.md) and [runtime](../../system-architecture/runtime.md) with these active changes.
+The original comparison baseline is `e25c34acb3f6e68493e9512b3898b375c34b8861`. The combined candidate includes `main` at `03403c2`. Read the [foundation model](../../specs/suite-foundation/domain-model.md), [implementation map](../../specs/suite-foundation/architecture/implementation-map.md), [contract owners](../../../contracts/README.md) and [runtime](../../system-architecture/runtime.md) with these active changes.
 
-- [Lecture terminology](../rename-publication-to-lecture/domain-model-changes.md) supplies the display and process names. The baseline still says Edit publication.
 - [Faster generation and preview](../accelerate-generation-and-preview/specs/suite-foundation/spec.md) governs polling, debounce, observation, reconciliation, session checks and completed revisions. The retired Publishing timing targets stay retired.
 - [Automatic Presentation before Document](../refresh-auto-preview-before-pdf/specs/suite-foundation/spec.md) and its [binding](../refresh-auto-preview-before-pdf/companions/implementation-map.md) govern overlapping edits and completion. The editor comparison adds no authority to publish.
 
@@ -13,7 +12,7 @@ The basis is `plugin-performance` at `e25c34acb3f6e68493e9512b3898b375c34b8861`.
 | Capability under openspec/specs | Relationship | Disposition and reason |
 | --- | --- | --- |
 | [authoring-ribbons](../../specs/authoring-ribbons/spec.md) | Authoring owns discovery and controls. | Add the [editor delta](specs/authoring-ribbons/spec.md). Keep guarded editing, native controls, ordered draft acknowledgment, long-page budgets and bounded read retries. |
-| [suite-foundation](../../specs/suite-foundation/spec.md) | Publishing owns observation and generation. | Add the [observation delta](specs/suite-foundation/spec.md). The existing relevant-change rule limits exports but does not by itself bound redundant reads. Reuse Edit publication and Capture snapshot. |
+| [suite-foundation](../../specs/suite-foundation/spec.md) | Publishing owns observation and generation. | Add the [observation delta](specs/suite-foundation/spec.md). The existing relevant-change rule limits exports but does not by itself bound redundant reads. Reuse Edit lecture and Capture snapshot. |
 | [slide-context-formatting](../../specs/slide-context-formatting/spec.md) | Authoring resolves eligibility. | Reuse actual containment, own content, asset references and failure rules. Recheck affected descendants after moves. |
 | [authoring-setup](../../specs/authoring-setup/spec.md) | Install schema changes definitions. | Reuse native identity and installation checkpoints. Local Setup status alone cannot prove absence of remote definitions. |
 | [presentation-selection](../../specs/presentation-selection/spec.md) | Publishing chooses monitored keys. | Reuse selection and graph identity. A visible page cannot define the monitored set. |

@@ -19,3 +19,7 @@ Import both Git histories: retains commit ancestry but increases migration compl
 ## Consequences
 
 One reviewed component pair and CI surface. Historical commit ancestry remains in the original repositories; import-manifest.json provides exact source provenance. Existing source dependency violations are individually recorded and ratcheted rather than claimed eliminated.
+
+### Amendment of 2026-12-21
+
+ADR-suite-022 supersedes the requirement to maintain import hashes in this repository. Historical import evidence stays in the predecessor repository. The deployment boundaries and the review of source dependencies still apply.

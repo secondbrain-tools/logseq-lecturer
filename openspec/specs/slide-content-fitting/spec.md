@@ -37,7 +37,7 @@ Fixed size and Original size media SHALL keep their size in steps 2 and 3. A med
 - **THEN** the image is reduced to 187.5 px, and the applied content scale is about 0.977 instead of the 0.75 that Fixed size produces.
 
 #### Scenario: A heading margin does not shrink a fitting Slide
-- **WHEN** Slide 6 of the *Command Line Agents* Publication (an H3 heading, an image at 10em and three lines) needs slightly less than its content area, and its heading cell reports 3 px of margin overhang
+- **WHEN** Slide 6 of the *Command Line Agents* Lecture (an H3 heading, an image at 10em and three lines) needs slightly less than its content area, and its heading cell reports 3 px of margin overhang
 - **THEN** the applied content scale is 1, not the 0.70 that repeated overhang measurement produced before `add-slide-media-autoscale`.
 
 #### Scenario: Fill free space uses free height
@@ -97,5 +97,5 @@ When the Slide displayed in live or pinned Preview has an applied content scale 
 - **THEN** Preview shows the existing reconnecting message instead. After reconnection it shows the reduction message again.
 
 #### Scenario: The exported deck has no notice
-- **WHEN** a reader opens the exported Presentation of the same Publication directly
+- **WHEN** a reader opens the exported Presentation of the same Lecture directly
 - **THEN** no reduction message appears on any Slide.

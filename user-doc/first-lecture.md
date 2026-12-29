@@ -155,4 +155,4 @@ In Logseq, change a few words in your prompt. For example, change “Roll two di
 2. Write the next slide title and add `#ll.Slide`. In **Two dice**, you might ask “What happens if we roll 100 times?”
 3. Press **Enter**, then **Tab** to add content inside the new Slide. Generate again and check that you can advance from the first slide to the second in **Preview**.
 
-Next, [give a question a frame and a symbol](ribbons.md#try-a-change-and-undo-it), [find your saved files](files.md) or [try the interactive dice](demo.md#try-the-short-tour).
+Next, [give a question a frame and a symbol](ribbons.md#try-a-change-and-undo-it) or [find your saved files](files.md).

@@ -12,7 +12,10 @@ test('M8 owned images, lightbox, real syntax highlighting and offline math SVG',
   await page.evaluate(()=>LecturerDeck.nextFragment());
   const media=await page.locator('section.present img.pub-media').evaluateAll(es=>es.map(e=>({width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height,fit:getComputedStyle(e).objectFit,border:getComputedStyle(e).borderStyle,shadow:getComputedStyle(e).boxShadow,blend:getComputedStyle(e).mixBlendMode,alt:e.alt})));
   expect(media).toHaveLength(2);for(const image of media){expect(image.width).toBeGreaterThan(30);expect(image.fit).toBe('cover');expect(image.border).toBe('dashed');expect(image.shadow).not.toBe('none');expect(image.blend).toBe('multiply');}
-  await page.locator('section.present .pub-lightbox').first().click();await expect(page.locator('dialog')).toBeVisible();expect(await page.locator('dialog img').getAttribute('alt')).toBe('First native image');await page.locator('dialog button').click();await expect(page.locator('dialog')).toHaveCount(0);
+  await page.locator('section.present .pub-lightbox').first().click();await expect(page.locator('dialog')).toBeVisible();expect(await page.locator('dialog img').getAttribute('alt')).toBe('First native image');await expect(page.locator('dialog button')).toHaveCount(0);
+  const enlarged=await page.locator('dialog img').boundingBox();
+  expect(Math.max(enlarged.width/1440,enlarged.height/1000)).toBeCloseTo(1,2);
+  await page.locator('dialog img').click();await expect(page.locator('dialog')).toHaveCount(0);
   await page.waitForFunction(()=>[...document.querySelectorAll('.pub-fragment')].every(e=>e.getAnimations().every(a=>a.playState==='finished')));await page.screenshot({path:path.join(directory,'media.png')});
   await page.evaluate(()=>LecturerDeck.slide(1));
   // The highlighter loads after the first Slide; wait until it has coloured the code.

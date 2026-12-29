@@ -34,11 +34,11 @@ header,footer,nav,.brand,.git,.actions,.primary,.secondary,.start { display: fle
 header,footer,.start { justify-content: space-between }
 header { min-height: 90px; border-bottom: 1px solid var(--rule) }
 nav,footer { gap: clamp(16px,3vw,42px); font-size: .96rem }
-header a,footer a,.actions a,.start a,.preview { text-decoration: none; color: inherit }
+header a,footer a,.actions a,.start a,.slide { text-decoration: none; color: inherit }
 nav a:hover,footer a:hover,.installation nav a[href="/installation/"] { color: var(--teal); text-decoration: underline }
 .brand { font-size: 1.33rem; font-weight: 700; gap: 11px; letter-spacing: -.035em; white-space: nowrap }
 .git { gap: 8px }
-.hero { display: grid; grid-template-columns: 1.04fr 1fr; align-items: center; gap: 4%; padding-block: clamp(76px,8.5vw,135px) }
+.hero { display: grid; grid-template-columns: 1.04fr 1fr; align-items: center; gap: 4%; padding-block: clamp(64px,6vw,96px) }
 h1,h2 { font-family: Georgia, 'Times New Roman', serif; letter-spacing: -.04em; font-weight: 400; line-height: 1.045; text-wrap: balance }
 h1 { font-size: clamp(52px,5.25vw,74px) }
 h1 em { color: var(--teal) }
@@ -50,16 +50,16 @@ h2 { font-size: clamp(38px,3.55vw,52px) }
 .primary:hover { background:#03564f }
 .secondary { border: 1px solid #aebfb7 }
 .secondary:hover { background: #e9f4ed; border-color: var(--teal) }
-.preview { position: relative; display: block; aspect-ratio: 1.28; container-type: inline-size; color: var(--ink) }
+.preview { position: relative; display: block; aspect-ratio: 1.04; container-type: inline-size; color: var(--ink) }
 .paper,.slide { background: white; position: absolute; border-radius: 2.1cqw; box-shadow: 0 2.2cqw 6cqw #14373121, 0 .4cqw 1cqw #14373112 }
-.paper { right: 4%; top: 1%; width: 56%; height: 94%; transform: rotate(9deg); padding: 4cqw; overflow: hidden; background: #fffefa }
+.paper { right: 4%; top: 5%; width: 44%; height: 65%; transform: rotate(9deg); padding: 3cqw 3cqw 3cqw 5cqw; overflow: hidden; background: #fffefa }
 .paper span { display:block; font: bold 3.2cqw Georgia,serif; border-bottom: 1px solid #bfcbc9; padding-bottom: 1.7cqw; color: var(--teal) }
-.paper img { width: 100%; margin-top: 3cqw }
-.slide { left: 1%; top: 15%; width: 82%; height: 73%; transform: rotate(-5deg); padding: 3.4cqw 4cqw; display: flex; flex-direction: column; align-items: center; transition: transform .35s cubic-bezier(.15,.8,.25,1) }
-.preview:hover .slide { transform: translateY(-1.5cqw) rotate(-3deg) }
+.paper img { width: 100%; margin-top: 2cqw }
+.slide { left: 2%; top: 2%; width: 55%; height: 42%; transform: rotate(-5deg); padding: 3.4cqw 4cqw; display: flex; flex-direction: column; align-items: center; transition: transform .35s cubic-bezier(.15,.8,.25,1) }
+.slide:hover { transform: translateY(-1.5cqw) rotate(-3deg) }
 .slide-top,.slide-bottom { width: 100%; display: flex; justify-content: space-between; align-items: center; color: #51696b; font-size: 2.1cqw; font-variant-numeric: tabular-nums }
 .slide-top span:first-child { text-transform: uppercase; color: var(--teal); font-weight: bold; letter-spacing: .12em }
-.slide strong { font-size: 4.6cqw; letter-spacing: -.025em; margin-top: 1cqw }
+.slide strong { font-size: 3.2cqw; letter-spacing: -.025em; margin-top: 1cqw }
 .slide img { width: 100%; flex: 1; min-height: 0; object-fit: contain; padding-block: 1.8cqw }
 .slide-bottom { border-top: 1px solid var(--rule); padding-top: 1.5cqw }
 .slide-bottom span { font-size: 2.45cqw; font-weight: 700; color: var(--teal) }
@@ -73,6 +73,8 @@ h3::before { content: counter(steps,decimal-leading-zero); margin-right: 12px; f
 .zoom img { display: block; width: 100%; height: auto; border-radius: 7px; box-shadow: 0 5px 16px #132c3010 }
 .zoom::after { content: '⤢'; position: absolute; bottom: 8px; right: 8px; background: var(--ink); color: white; font: 20px/30px sans-serif; width: 30px; border-radius: 6px }
 .zoom:hover::after { background: var(--teal) }
+.preview .editor { position: absolute; bottom: 0; left: 7%; width: 86%; margin: 0; border-radius: 7px }
+.editor img { box-shadow: 0 2cqw 6cqw #14373129, 0 .4cqw 1cqw #14373115 }
 .viewer { border: 0; background: transparent; padding: 0; margin: auto; max-width: 96vw; max-height: 96dvh }
 .viewer::backdrop { background: #051d21dc }
 .viewer img { display: block; width: auto; max-width: 96vw; max-height: calc(96dvh - 50px); border-radius: 6px }

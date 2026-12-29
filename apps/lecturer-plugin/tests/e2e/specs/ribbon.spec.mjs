@@ -26,9 +26,38 @@ test('Ribbon header and detail edits persist through the native guarded editor',
   const typeField=controls.locator('[data-ll-field=slide_type]'),type=fieldSelect(controls,'slide_type');await expect(typeField.locator('[role=radiogroup]')).toBeVisible();await expect(type).toHaveValue('standard');await expect(typeField).toHaveAttribute('data-ll-value-state','unset');await choose(controls,'slide_type','title');await expect(type).toBeEnabled();await expect(type).toHaveValue('title');
   // Activating the stored segment again removes the local value.
   await choose(controls,'slide_type','');await expect(type).toHaveValue('standard');await expect(typeField).toHaveAttribute('data-ll-value-state','unset');await choose(controls,'slide_type','title');await expect(type).toBeEnabled();
-  const visibilityField=controls.locator('[data-ll-field=visibility]'),visibility=fieldSelect(controls,'visibility');// A Title Slide shows its normal fallback Presentation only without a stored value.
-  await expect(visibilityField.locator('[role=radio][aria-checked=true]')).toHaveText('Presentation only');await expect(visibilityField.locator('[role=radio][aria-checked=true]')).toHaveAttribute('data-ll-state','fallback');await choose(controls,'visibility','hidden');await expect(visibility).toBeEnabled();await expect(visibility).toHaveValue('hidden');
-  await choose(controls,'visibility','show');await expect(visibility).toBeEnabled();await expect(visibility).toHaveValue('show');await choose(controls,'visibility','');await expect(visibilityField).toHaveAttribute('data-ll-value-state','unset');
+  const visibilityField=controls.locator('[data-ll-field=visibility]'),visibility=fieldSelect(controls,'visibility');
+  const visibilityIdent=entityIdent(await call(frame,'Editor','getProperty',property('visibility').apiKey));
+  const readVisibility=async()=>{
+    const rows=await call(frame,'DB','datascriptQuery',`[:find (pull ?e [*]) :in $ :where [?e :block/uuid #uuid "${entityUuid(slide)}"]]`);
+    return attr(rows[0][0],visibilityIdent);
+  };
+  const selected=visibilityField.locator('[role=radio][aria-checked=true]');
+  const checkDefault=async()=>{
+    await expect(selected).toHaveAttribute('data-ll-option','presentation');
+    await expect(selected).toHaveAttribute('data-ll-state','fallback');
+    await expect(visibilityField).toHaveAttribute('data-ll-value-state','unset');
+    expect(await readVisibility()).toBeUndefined();
+  };
+  await checkDefault();
+  for(const key of ['hidden','presentation','show']){
+    await choose(controls,'visibility',key);
+    await expect(visibility).toBeEnabled();
+    await expect(visibility).toHaveValue(key);
+    await expect(selected).toHaveAttribute('data-ll-state','local');
+    const choice=property('visibility').choices.find(c=>c.key===key);
+    expect(referenceIds(await readVisibility())).toContain(entityId(await call(frame,'Editor','getBlock',choice.uuid)));
+  }
+  const always=await readVisibility();
+  for(const key of ['standard','title']){
+    await choose(controls,'slide_type',key);
+    await expect(type).toBeEnabled();
+    await expect(type).toHaveValue(key);
+    await expect(visibility).toHaveValue('show');
+    expect(await readVisibility()).toEqual(always);
+  }
+  await choose(controls,'visibility','');
+  await checkDefault();
   await showField(controls,'margin_left');const left=controls.locator('[data-ll-field=margin_left] input');await left.fill('12px');await left.press('Enter');await expect(left).toBeEnabled();await expect(left).toHaveValue('12px');await expect(controls.locator('.ll-status.ll-error')).toHaveCount(0);
   const right=controls.locator('[data-ll-field=margin_right] input');
   await left.fill('14px');

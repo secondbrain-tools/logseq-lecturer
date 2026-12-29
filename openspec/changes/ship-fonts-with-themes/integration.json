@@ -45,7 +45,7 @@
     },
     {
       "path": "verification.md",
-      "sha256": "a29e89a32af5cfa8d9388259241328faa84a3cbd8c3d373138428f5a359db15c"
+      "sha256": "eaa05b8233c623487dd8a7110d6bd58bc5d2433aa5d9ad33a0de25cc08572f18"
     }
   ],
   "requirements": {
@@ -55,12 +55,12 @@
       {
         "source": "specs/command-line-automation/spec.md",
         "target": "openspec/specs/command-line-automation/spec.md",
-        "sha256": "260a1decbca252c45ecd30acb4b73d4c21c8289217f499e2c2e9efde38c6bc4f"
+        "sha256": "f474c39af6f477c81a3ca7661dcb397bcd7e1d0dac4a8d0371c1cc946bb8fd2c"
       },
       {
         "source": "specs/neutral-default-theme/spec.md",
         "target": "openspec/specs/neutral-default-theme/spec.md",
-        "sha256": "70a0a48f610649d06fc96da182a089b21f7282194a461a94b33926b150827475"
+        "sha256": "fec0ef31bfe11a84ba653427a2d8d015fc935dc8c6ea8cf3dd1b302fc2a3a1ed"
       }
     ]
   },
@@ -75,11 +75,11 @@
     "files": [
       {
         "path": "apps/lecturer-app/MODULAR_TEMPLATES.md",
-        "sha256": "cb5c75a6e48b1e284f971af6b067d7109c659dbb58675da588802ba133cc0e4e"
+        "sha256": "59822de79844fae96288b526414e2b0feb583921328f59cbca8ee05b25ad2130"
       },
       {
         "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
-        "sha256": "e87df2acb3015ab43eb1892e285e3dcb534df9537007bb9b36ec686e1ae5d6c4"
+        "sha256": "95fd0056ec37f77648d0202a9139f759d89ab1efac9559e4b5885054596badf6"
       },
       {
         "path": "openspec/system-architecture/implementation-map.md",
@@ -87,11 +87,11 @@
       },
       {
         "path": "user-doc/command-line.md",
-        "sha256": "304a82f8f62fd170f40d5e79411bf459db5bb1eb4f086c76842b7f4e74802117"
+        "sha256": "2aa4db81e4487f4da1b7d6f4904d2f4c38a3670b4714b348e218d546cb672637"
       },
       {
         "path": "user-doc/themes.md",
-        "sha256": "ad36a8b05aa78b4aa90b7c4478f5acfb78d3dfedea9ef1a440ac610f75825ef9"
+        "sha256": "df9afcaf468b8ca039168be99ba0025dac163d1191043c065b70ffeaeb3413e1"
       }
     ],
     "references": []

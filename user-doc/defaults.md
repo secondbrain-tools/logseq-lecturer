@@ -77,7 +77,7 @@ For example, set **Default block tone** to Question on a Chapter. Choose **Neutr
 
 **View** and **Tone** have defaults for each type of content. **Transition** and **Font scale** can use a Lecture or Design profile setting where supported. The Slide type does not come from a parent.
 
-A Title Slide normally appears only in the presentation. If you request only a document and the Title Slide has children, look for a warning. To include it in the document, check its [Visibility](ribbons.md#choose-where-content-appears) and the enclosing Chapter. A local choice takes priority over a default. A hidden parent still excludes everything inside it.
+For [Visibility](ribbons.md#choose-where-content-appears), a saved choice takes priority over Template and Lecturer defaults. When none of these supplies a value, a Slide set to **Title** uses **Presentation only**, regardless of its position or style. Resetting Visibility restores this order of precedence. If you request only a document and the Title Slide has children, look for a warning. To include it in the document, select **Always** or **Document only** and check that the enclosing Chapter allows document output.
 
 The field help describes supported values and input constraints.
 

@@ -1,6 +1,6 @@
 import {verifyExample} from './example.mjs';
 
-const assets = ['style.css','mark.svg','dice.svg','dice-outline.png','dice-handout.png','dice-slide.png',
+const assets = ['style.css','mark.svg','dice.svg','dice-outline.png','dice-ribbon.png','dice-handout.png','dice-slide.png',
   'app-license.txt','tabler-license.txt','source-sans-pro-license.txt'];
 const pages = [
   ['index','index.html','Logseq Lecturer','home'],

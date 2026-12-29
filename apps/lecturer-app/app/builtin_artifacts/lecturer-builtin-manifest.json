@@ -27,7 +27,7 @@
     "plugins/rectdraw/LICENSE": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73",
     "plugins/rectdraw/manifest.yaml": "4a93749852bcb709294adfccbfb48663f19c95bc9f3b2240f284ba9fcbb707be",
     "plugins/rectdraw/native-plugin.js": "5dfb57e53816cf4c424d213d98e3db3795bb407c0f303d6a8525a43db99a1139",
-    "plugins/rectdraw/rectdraw.js": "cd4a7da4f10dad0efdf699442dd0c8330465a939571e0b169b253588f6a0283d",
+    "plugins/rectdraw/rectdraw.js": "d6bdb146040bc882c2193a72955f9790e09246ab2982e40a1978e24187483e73",
     "plugins/revealjs/manifest.yaml": "3ace58fd5c27622e82d76cb79014b44ae94222ca9753892458820004ba5a24e7",
     "plugins/revealjs/native-provider.json": "ede9c7ecf1af97ac3ae89a1bf296918e0fe1aa00f2a648594039b05c367917fb",
     "plugins/scalemenu/LICENSE": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73",
@@ -99,7 +99,7 @@
     "themes/default/LICENSE": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73",
     "themes/default/manifest.yaml": "e1067665a80013e4ae3ceb0997266e64b095b1960e10dc0b79492ff5c559988d"
   },
-  "bytes": 4016143,
+  "bytes": 4017265,
   "artifacts": [
     {
       "id": "suite-default",

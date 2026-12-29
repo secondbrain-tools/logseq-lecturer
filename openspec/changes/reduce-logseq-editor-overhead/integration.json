@@ -15,7 +15,7 @@
   },
   "reconciliation": {
     "status": "pending",
-    "reason": "Review dependent references, the active Lecture naming overlay, glossary, translations, contract projections and catalog against the publication map in design.md.",
+    "reason": "Review dependent references, the maintained Lecture terminology, glossary, translations, contract projections and catalog against the publication map in design.md.",
     "files": [],
     "references": []
   }

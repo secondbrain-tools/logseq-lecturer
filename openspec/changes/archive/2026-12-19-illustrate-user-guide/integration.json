@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "change": "illustrate-user-guide",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "0fdb5799d9622b24d9e8a02705950e83826aa82a645ab6cf176a73841633f9f4"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "ae5c96bc4e84de202bf3eae391ebaed8c7fd940c78a85a1abce50c3f65995ca5"
+    },
+    {
+      "path": "design.md",
+      "sha256": "d079af4354fa57fafa4ab8d6e32f4149ba6493abe1dc0acb5e016015686e0c4a"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "c6e471c8821f6eeec22ea0c7f79924a15a066d53d89cfb942dbf5eff6e8dbe50"
+    },
+    {
+      "path": "evidence/protected-before.sha256",
+      "sha256": "a8409a0c181a2ababe716c7151e909049a997e9eb38a9bbf9ac45c20a5326b82"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "e957f1df8629f1fb7c6a3c391d05c050d2d9aa3d826635d0fbed2d39e8922c45"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "9d0ea97e28f2998af6724fd635f19ecbd1d601f4a537f3e2d0f8c25a2c064307"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "1f924536cce2cb1c345a4fa67fe0b301e253d460c79af3dc11b4f9dbb694960d"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "3dff6e760241da3bb2e114a7fe8416d609f9d9233a05ef7eed45d6fa39bede44"
+    }
+  ],
+  "requirements": {
+    "status": "not-needed",
+    "reason": "The guide describes existing behavior. There are no requirement deltas to integrate.",
+    "files": []
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "No maintained definition, contract, architecture view, decision or catalog entry changes. The Lecture rename has its own integration.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed chapter navigation, reader assets, procedure references, website routes, release instructions and the applied Lecture terminology. Updated the plugin notes to link to the current chapters.",
+    "files": [
+      {
+        "path": "DEVELOPMENT.md",
+        "sha256": "6780d43d6e49c27a10dd27e81b598ebe0efce0421eee991d66cb16d58bdec66a"
+      },
+      {
+        "path": "LICENSES.md",
+        "sha256": "e6166f671bb3e68a1395cff2af3456b5f9b229c53b8224cc28e475ec4e95de7f"
+      },
+      {
+        "path": "README.md",
+        "sha256": "c954e989de4ec3a52adfad1a0eb6853d7f1e424c51a6c270c12c98ea276cc8eb"
+      },
+      {
+        "path": "apps/lecturer-app/README.md",
+        "sha256": "42ed4fcfe19e6f3fae3e4226b7c4bfbb505b2bd9b575dfdbcc3695e4547e5a9c"
+      },
+      {
+        "path": "apps/lecturer-plugin/docs/RIBBON.md",
+        "sha256": "d3c7be03382a04e0b279ef8b695bd30488751862bca6c8fc8187907dd68ef6ae"
+      },
+      {
+        "path": "apps/lecturer-plugin/tests/e2e/specs/readme-procedures.spec.mjs",
+        "sha256": "8c76d8f1dbac887b0c41cd653f25bb610ef3602a63e5673ea7401069d8632390"
+      },
+      {
+        "path": "book-builder.toml",
+        "sha256": "114d7720b0cc21b2a9575c6fbd48cc21350d34f5185e1ba800b2c1a263a297ed"
+      },
+      {
+        "path": "book.user-doc.toml",
+        "sha256": "5d76dd2c00abea78cb7c74bc204677405c9e77b8df59204196b7ca56b4a0e9ca"
+      },
+      {
+        "path": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "1798817a952640098e57d81be0a264cfe872e46d8b6be1e02f43ea354a103752"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "8ceddcb7f510da14d586476ccbf1a7814f6e95fc8fa23ee584ddbf471a1747a6"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "b5b81a35bab4414ceb2ab6317e01bbc1c5ee1e7a7f14f8ce62af69eda97cd6d8"
+      },
+      {
+        "path": "user-doc/SUMMARY.md",
+        "sha256": "e0999e07ddc824793a214bc8a9cd0609e1459f1d3e5f7ebbe295d1d12de92eee"
+      },
+      {
+        "path": "user-doc/app-components.md",
+        "sha256": "106b630ec50b45ec48f356151582a540fefd069c402f579fa22a4454392526c9"
+      },
+      {
+        "path": "user-doc/command-line.md",
+        "sha256": "2aa4db81e4487f4da1b7d6f4904d2f4c38a3670b4714b348e218d546cb672637"
+      },
+      {
+        "path": "user-doc/defaults.md",
+        "sha256": "292f77707060cd344c262c2609d428602f2657434e2b5fdc898e89923c8f040c"
+      },
+      {
+        "path": "user-doc/demo.md",
+        "sha256": "32d6727c8bd17b635892dcb283a31f26e0de2c6bc9d01a704af70ec960baebb4"
+      },
+      {
+        "path": "user-doc/edit.md",
+        "sha256": "3c5423bdc02d8e6fdfb07bd7f107b292949a82f4653122e56a1bd707187f496a"
+      },
+      {
+        "path": "user-doc/files.md",
+        "sha256": "68f31130a940009ea4c88baf7a524c35ae17df1b467785800fa08fa0fb59d925"
+      },
+      {
+        "path": "user-doc/first-lecture.md",
+        "sha256": "687eede7a16c624dda674bfbbdf565eeef6ea008d2acd7fcc126a77528bc3453"
+      },
+      {
+        "path": "user-doc/handout.md",
+        "sha256": "19a88a63d8c7371c501185b20baab874257f0d563a9ab906343ebb73062a32be"
+      },
+      {
+        "path": "user-doc/images/answer-handout.png",
+        "sha256": "a13fdd58267f8e9575438cc72db311378a5a9b398038ec808e4f826cc242b0a1"
+      },
+      {
+        "path": "user-doc/images/answer-visibility.png",
+        "sha256": "3dea93e87bc68bfa5d7c8c8d0be744d70924876ec3184445ca89e527a765a9b5"
+      },
+      {
+        "path": "user-doc/images/api-server.png",
+        "sha256": "674a947749e601d84e420b07124df2431522ad0149091f2cd0e0f57cd0aee9d7"
+      },
+      {
+        "path": "user-doc/images/artifacts-pdf.png",
+        "sha256": "8db18af845a2ee048a7a76e8f912eb3d630a7fff22a92f3597c891f48c8cf517"
+      },
+      {
+        "path": "user-doc/images/block-question.png",
+        "sha256": "01063a44eedd082a3816b64940cb7fdae9b5a4dc4759775d253f15e6a4250959"
+      },
+      {
+        "path": "user-doc/images/caption-by-output.png",
+        "sha256": "a13995c07ea40e64369fe242b968ac69d87fbbf84cd0e5931c4014c7cb232642"
+      },
+      {
+        "path": "user-doc/images/connected-graph.png",
+        "sha256": "2930bcb0e5c716f1791bb452969edada75f3296a975d4e089a0b7d7b88e3ba71"
+      },
+      {
+        "path": "user-doc/images/connection.png",
+        "sha256": "352e9b64624020591101445c85157639c0bd8444103ede62ff8ab343aae3a65b"
+      },
+      {
+        "path": "user-doc/images/design-profile.png",
+        "sha256": "9e2a69f213b804f8fb3ac31629dfa33db758c431ad7f345789ac29719128da27"
+      },
+      {
+        "path": "user-doc/images/find-field.png",
+        "sha256": "abc3e423f0f713e4f43b4be90917019906ab999169d9a34636ca1f8fb43897a2"
+      },
+      {
+        "path": "user-doc/images/footer-default.png",
+        "sha256": "d676a8e2a39da590bfbabd3b92294c34b9dd2400dba1ac0eecf0128a6444f5ab"
+      },
+      {
+        "path": "user-doc/images/footer-off.png",
+        "sha256": "a9db3a89c4e6fb8acf320773728e41b7286216f863eaeb43db4adf13a6bff18f"
+      },
+      {
+        "path": "user-doc/images/footer-on.png",
+        "sha256": "96517348507424b7ff8de6915fa4395490ca4ea2d8ca6fbfa7c90db5b7cbfbd1"
+      },
+      {
+        "path": "user-doc/images/generate.png",
+        "sha256": "233f1ce3ec36491c9775cfc6514d1c7d280af317c04b47781f352c0feaf31efa"
+      },
+      {
+        "path": "user-doc/images/inspector-save.png",
+        "sha256": "0c577c152bd9d5e746b65f3721146e5510f3f3514199e43bb4ce1647e6f71fc3"
+      },
+      {
+        "path": "user-doc/images/layout-by-output.png",
+        "sha256": "7a784ab5a9588f0a56d4eaeed4cd00aa8c7c0d5b8635eb382d1215110e273b4f"
+      },
+      {
+        "path": "user-doc/images/lecture-outputs.png",
+        "sha256": "af7bd2f44eaace40b396cc016e1bb01e1ebab4dbec44f4cdb2e2bf0cfbb60dce"
+      },
+      {
+        "path": "user-doc/images/lecture-tag.png",
+        "sha256": "0a302c13d9010bee8cd130ff51948288543d256c461a699efd89a466a126ae71"
+      },
+      {
+        "path": "user-doc/images/load-plugin.png",
+        "sha256": "89df1ffaa028c69fda2ce367e09283138f769850520b026c03d12136edb37de4"
+      },
+      {
+        "path": "user-doc/images/open-lecturer.png",
+        "sha256": "4541279b361fc0c4b151d0e10af47b621044641fc7f71c8eb3fadce06aea328f"
+      },
+      {
+        "path": "user-doc/images/problem-location.png",
+        "sha256": "b45f0ec28ef1851c952eebc2bb180ce3272833e9b08b5491e1b8fe3eef33e91b"
+      },
+      {
+        "path": "user-doc/images/question-outline.png",
+        "sha256": "5df947ba9571ef4ac39f5bc3a66167ea3d6599f20ed32dddf6c9881566b85562"
+      },
+      {
+        "path": "user-doc/images/question-slide.png",
+        "sha256": "109749030214a902d90f22a3fb0132a1ebd11a19fd36c53315ac5fd8fabe3fda"
+      },
+      {
+        "path": "user-doc/images/setup-ready.png",
+        "sha256": "62b2d86992317245aebb21c1b355367e8bd5dd2cc86d90d0dff90a6deef0c81c"
+      },
+      {
+        "path": "user-doc/images/setup-review.png",
+        "sha256": "08fc7542cf8a55a626a95ded410945d99412ab4137c5e9bad0e7db1516cb2155"
+      },
+      {
+        "path": "user-doc/images/slide-ribbon.png",
+        "sha256": "dd7236a83d16747f16dc13d79be46f208d685be7df22a483a0ba71755ad9df7f"
+      },
+      {
+        "path": "user-doc/images/theme-choices.png",
+        "sha256": "d777b3335fd0ec33e63c78ae48739e07b6f5f7e9702187c6c416dc008034a8f4"
+      },
+      {
+        "path": "user-doc/install.md",
+        "sha256": "6c83fd460de86e4162a104cce153500bddad9bcc97f5ce0439f050df04a1ee0a"
+      },
+      {
+        "path": "user-doc/media.md",
+        "sha256": "841cbd36f28ee6f033eaf41c9776cba67c04c13ea4c2da04a7c78339def67e11"
+      },
+      {
+        "path": "user-doc/present.md",
+        "sha256": "d4750bf9b242e79d396f108f48118a885668e4085d9e0087fccb0a1a3d29b643"
+      },
+      {
+        "path": "user-doc/presentation-contents.md",
+        "sha256": "d14e495c0dbeb71325d2cfc2e18a4fc8a5189598e33e32573557f9f34bdfacdf"
+      },
+      {
+        "path": "user-doc/releases.md",
+        "sha256": "7eab7d1141283eee308f8d6fc120eb61354c7720ce4da928d7fbdb37ba1e28e2"
+      },
+      {
+        "path": "user-doc/ribbons.md",
+        "sha256": "a051e518e417fa6ede932cb8697c26be118e9fc4f3a0cf47d8fc09a2b310824c"
+      },
+      {
+        "path": "user-doc/screenshots.css",
+        "sha256": "5dd7545d9b3fa42ab848b1aa01b8551a782537234342065fc6400a1236eee719"
+      },
+      {
+        "path": "user-doc/themes.md",
+        "sha256": "df9afcaf468b8ca039168be99ba0025dac163d1191043c065b70ffeaeb3413e1"
+      },
+      {
+        "path": "user-doc/troubleshooting.md",
+        "sha256": "1e3e5239989e6c13cf0f2083d6e806e7875e4d490285dd30135526a44e7a216b"
+      },
+      {
+        "path": "user-doc/updates.md",
+        "sha256": "c175f2eef5392e11a0ff84a3fdb8b44baa7e7b0406a760f3950d686d6af4d162"
+      },
+      {
+        "path": "website/content/installation.md",
+        "sha256": "9a39378c7e4990916152b8645451e0600d922393d862adae0fee3850456276ab"
+      },
+      {
+        "path": "website/src/site.mjs",
+        "sha256": "494c1a64c30eb891d8e0bf5d4c2340ebb2a6fd31d1d6e124623a55ecc78e4473"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/spec.md",
+      "openspec/specs/suite-distribution/spec.md",
+      "openspec/specs/suite-release-ci/spec.md",
+      "openspec/specs/authoring-ribbons/spec.md",
+      "contracts/README.md"
+    ]
+  }
+}

@@ -6,7 +6,6 @@
 
 - [Install and connect](install.md)
 - [Create your own presentation and handout](first-lecture.md)
-- [Explore the demo lessons](demo.md)
 
 # Write and design
 
@@ -21,7 +20,8 @@
 
 # Generate and present
 
-- [Preview, present and update slides](present.md)
+- [Generate, preview and update slides](present.md)
+- [Present your slides](present-live.md)
 - [Find your generated files](files.md)
 
 # Help and maintenance

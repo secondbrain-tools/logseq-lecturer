@@ -10,7 +10,7 @@ authored static content where the component cannot run.
 ### Requirement: Author an App Component placement
 
 During Install schema, Authoring SHALL preview and add the native App Component
-type and its local app ID and component ID properties. During Edit publication,
+type and its local app ID and component ID properties. During Edit lecture,
 authors SHALL be able to add the type within a Slide, save those exact IDs, and
 attach ordinary child blocks as static fallback. The existing typed editor and
 native read-back SHALL confirm completion. Replacing a legacy slot is an
@@ -40,7 +40,7 @@ resolution.
 
 #### Scenario: Change the selected app without changing the block
 
-- **GIVEN** a Publication has a committed Reveal generation with a visible `llm-explainer / slide-architecture` placement
+- **GIVEN** a Lecture has a committed Reveal generation with a visible `llm-explainer / slide-architecture` placement
 - **WHEN** a user requests Reveal export with only the Standard ANN App Preset effective
 - **THEN** the diagnostic identifies the Architecture block and the missing `llm-explainer` app
 - **AND** the existing committed generation remains current
@@ -91,7 +91,7 @@ app component code and SHALL NOT require component assets.
 
 ### Requirement: Edit composition artifact lists as ordered entries
 
-During Edit publication, Authoring SHALL present the Apps, Plugins and
+During Edit lecture, Authoring SHALL present the Apps, Plugins and
 Runtimes properties and the existing additional and excluded lists as
 individual entries in both Lecturer editors. It SHALL allow adding and
 removing IDs and distinguish an inherited value from a locally empty list.
@@ -100,27 +100,27 @@ contract, preserving the order of retained entries.
 
 #### Scenario: Remove the last local app and then restore inheritance
 
-- **GIVEN** a Publication contains one locally selected app
+- **GIVEN** a Lecture contains one locally selected app
 - **WHEN** an author removes the entry and saves
 - **THEN** the stored Apps value is an explicitly empty list and the editor shows that it uses an empty list
 - **AND WHEN** the author chooses Inherit and saves
-- **THEN** the Publication has no local Apps value
+- **THEN** the Lecture has no local Apps value
 
 ### Requirement: Suggest graph-authored App IDs
 
-During Edit publication, the App Component App ID field SHALL suggest the
-IDs in the enclosing Publication's local Apps value, or the referenced Design
-Profile's Apps value when the Publication inherits. An explicitly empty local
+During Edit lecture, the App Component App ID field SHALL suggest the
+IDs in the enclosing Lecture's local Apps value, or the referenced Design
+Profile's Apps value when the Lecture inherits. An explicitly empty local
 value SHALL suppress the inherited suggestions. The field SHALL remain
 editable for other exact IDs. A suggestion SHALL affect the graph only
 through the ordinary guarded save.
 
-#### Scenario: Follow the Publication and Design Profile selection
+#### Scenario: Follow the Lecture and Design Profile selection
 
-- **GIVEN** a Design Profile lists `llm-explainer` and an enclosing Publication inherits Apps from that profile
+- **GIVEN** a Design Profile lists `llm-explainer` and an enclosing Lecture inherits Apps from that profile
 - **WHEN** the author opens App ID on an App Component
 - **THEN** the suggestions include `llm-explainer`
-- **AND WHEN** the Publication saves an explicitly empty Apps list
+- **AND WHEN** the Lecture saves an explicitly empty Apps list
 - **THEN** the next refreshed editor offers no inherited App ID and still accepts a typed value
 
 ### Requirement: Recognize App Components in Logseq
@@ -140,7 +140,7 @@ the exact app-defined value.
 
 ### Requirement: Identify static document fallback in Logseq
 
-During Edit publication, Authoring SHALL identify the App Component child
+During Edit lecture, Authoring SHALL identify the App Component child
 area as **Document fallback** in the outline and explain its purpose in the
 inspector. The guidance SHALL use the existing visibility choices to
 distinguish Document-only content from content also available to Reveal as
@@ -209,3 +209,66 @@ Within an in-page host, plain Left SHALL go back one Reveal step and plain Right
 - **THEN** the Slide stays visible and the editor receives both keys
 - **AND WHEN** the presenter presses Escape and then Right
 - **THEN** the next step appears without opening overview
+
+### Requirement: Supply the built-in demonstration App
+
+The reviewed public catalog SHALL supply the App `lecturer-demo` with a Component declaration for `experiment-controls`, `experiment-histogram` and `experiment-summary`. No Template default and no App Preset of the public catalog SHALL select the App; a Lecture or a Design profile selects it through its Apps list. The App SHALL keep one experiment per deck: the number of dice, the recorded sums and whether automatic rolling is on. Every occurrence of its Components SHALL show that experiment. Each `experiment-histogram` occurrence SHALL keep its own display option, counts or shares. Changing the number of dice SHALL clear the recorded sums. Automatic rolling SHALL add samples only while at least one occurrence of the App is visible. The App SHALL run from its captured files alone: it SHALL request no network resource and SHALL import no module outside its own artifact.
+
+#### Scenario: Roll on one Slide and read the result on two others
+
+- **GIVEN** a Presentation with `experiment-controls` on one Slide, `experiment-histogram` on the next and `experiment-summary` on the third
+- **WHEN** the viewer selects two dice and activates **Roll** three times on the first Slide, then opens the second and the third Slide
+- **THEN** the histogram shows three samples distributed over the sums 2 to 12
+- **AND** the summary reports three samples and an expected mean of 7
+
+#### Scenario: Keep the display option of each histogram
+
+- **GIVEN** one Slide contains two `experiment-histogram` occurrences and the experiment holds ten samples
+- **WHEN** the viewer switches the first histogram to shares and then activates **Roll** in a controls occurrence
+- **THEN** the first histogram shows shares and the second shows counts, and both show eleven samples
+
+#### Scenario: Clear the samples when the number of dice changes
+
+- **GIVEN** the experiment holds samples of two dice
+- **WHEN** the viewer selects three dice
+- **THEN** every visible occurrence shows no sample, and the summary reports an expected mean of 10.5
+
+#### Scenario: Pause automatic rolling while no occurrence is visible
+
+- **GIVEN** automatic rolling is on and the summary reports 40 samples when the viewer leaves the Slide
+- **WHEN** the viewer stays for two seconds on a Slide without an occurrence of the App and returns
+- **THEN** the summary reports 40 samples on return and continues to count from there
+
+#### Scenario: Leave Presentations without the App unchanged
+
+- **GIVEN** a Lecture whose effective Apps list does not contain `lecturer-demo`
+- **WHEN** its Presentation is generated with the built-in catalog
+- **THEN** the build contains no file below `apps/lecturer-demo/`
+
+### Requirement: Show the rolls that form the demonstration distribution
+The built-in experiment SHALL record at most 300 rolls per run and stop automatic sampling at that limit. The controls SHALL show the recorded rolls stacked by sum, scaling them to fit while keeping sum labels fixed. Visible additions SHALL fall into place unless reduced motion is requested. Reset or a dice change SHALL clear the display with the sample. Navigation SHALL preserve all recorded rolls independently of animation progress.
+
+#### Scenario: Watch two equal sums
+- **WHEN** two rolls show three plus four and five plus two
+- **THEN** two rows occupy the column marked seven and the histogram counts two sevens
+
+#### Scenario: End a run during a batch
+- **GIVEN** the experiment has 275 samples
+- **WHEN** the viewer requests the next batch
+- **THEN** the experiment records 25 more rolls, shows 300 samples and accepts no more rolls until reset or a dice change
+
+#### Scenario: Skip the motion
+- **WHEN** a viewer with reduced motion requests 100 rolls
+- **THEN** the controls show the completed distribution immediately and the summary reports 100 rolls
+
+### Requirement: Inspect shared rolls in generated Presentations
+The built-in controls SHALL show the dice count graphically and land the tray on the last recorded faces, including for a batch. Each histogram SHALL initially hide the expected curve and the per-sum 95% prediction range. It SHALL allow independent selection of a sum, units, overlays and replay position. Replay SHALL show prefixes of the recorded sequence without modifying the experiment. Hidden or disposed occurrences SHALL stop replay.
+
+#### Scenario: Compare two portions of one run
+- **GIVEN** a viewer has rolled 100 times and two histograms show that experiment
+- **WHEN** the viewer selects Expected on the left and moves its slider to the tenth roll
+- **THEN** the left chart compares the first ten observations with the model, the right shows all 100 observations without the model and the summary still reports 100
+
+#### Scenario: Reveal a range for one sum
+- **WHEN** a viewer selects seven and the 95% range after 100 two-dice rolls
+- **THEN** the interval for that count is 10 to 24 and the expected curve remains off until selected

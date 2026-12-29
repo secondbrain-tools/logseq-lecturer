@@ -1,5 +1,9 @@
 # Verification: refresh-suite-default-slides
 
+## Baseline review on 2026-12-21
+
+The proposal and Apply handoff require checking the maintainer's own Themes with the generated Presentation. Completion of that external-catalog check has not been confirmed. The existing requirements and scenarios remain in the merged baseline after the Lecture terminology update. Reviewed the affected requirement headings and mapped documentation against the current contracts, implementation map and rendered books. Refreshed the file fingerprints while keeping reconciliation pending. Repository checks cannot confirm the external result.
+
 ## Integration review, 2026-12-17
 
 The requirements and mapped publications were integrated. Closure remains pending. The proposal and Apply handoff require checking the maintainer's own Themes with the generated Presentation. Completion of that external-catalog check has not been confirmed.

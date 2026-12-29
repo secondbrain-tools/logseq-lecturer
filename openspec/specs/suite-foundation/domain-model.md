@@ -9,11 +9,15 @@ component supplied by an app inside a Slide. The block UUID identifies the
 authored placement. The pair of exact app ID and component ID identifies the
 requested definition. Multiple blocks may request the same definition. Each
 placement may carry ordinary authored content that represents the demo in
-static output or while the interactive view is unavailable. The effective Presentation composition determines which app definitions are available to the publication.
+static output or while the interactive view is unavailable. The effective Presentation composition determines which app definitions are available to the Lecture.
 
-### Publication
+### Lecture
 
-A native Logseq Page or Block carrying the Lecturer publication type. Its UUID identifies it independently of its title. Native schema fields, types, choices and serialization semantics are owned by the plugin producer projections and packaged consumer contracts, indexed in contracts/README.md.
+A native Logseq Page or Block carrying the Lecture type. Its UUID identifies it independently of its title. Native schema fields, types, choices and serialization semantics are owned by the plugin producer projections and packaged consumer contracts, indexed in contracts/README.md.
+
+### Lecture group
+
+A Lecture group identifies a collection of Lectures by reference. In the Logseq schema, the default names are `ll.Lecture` and `ll.LectureGroup`. Authoring retains the type keys `publication` and `publication-group`. Publishing retains the CLI namespace `publications`, the result field `result.publications` and the identity field `publicationUuid`. These spellings keep existing graphs and automation compatible.
 
 ### Install schema
 
@@ -45,7 +49,7 @@ The process is complete when every node that carries a Publisher tag or value ca
 
 Outcomes are *Completed*, *Stopped* (interrupted or failed; it can be repeated and converges) and *Blocked* (a conflict found in review; nothing is written). Behavior, review contents and confirmations are specified in the `authoring-setup` specification, requirement "Migrate from Publisher". The process is a temporary transition feature; the change `remove-publisher-transition` removes it.
 
-### Edit publication
+### Edit lecture
 
 The Authoring process that changes native typed fields and structure through explicit controls. Plugin-local settings remain separate from graph data. Behavior is specified in the foundation specification.
 
@@ -63,15 +67,15 @@ state is independent of the stored graph properties.
 
 ### Generation
 
-An immutable committed resource closure for a graph and Publication identity. A Generation may carry an earlier target with explicit freshness and provenance. The history pointer selects the current Generation in its store. Generation identity is independent of directory labels and of the active live Preview source.
+An immutable committed resource closure for a graph and Lecture identity. A Generation may carry an earlier target with explicit freshness and provenance. The history pointer selects the current Generation in its store. Generation identity is independent of directory labels and of the active live Preview source.
 
 ### Current build
 
-The generated file set exposed for filesystem use for a graph and Publication identity in a selected output directory. In direct mode a completed Current build is the published result. In history mode it represents the available target closures of a committed Generation. The assigned readable location persists across ordinary rebuilds, label changes and moves. A retained target may carry earlier provenance. An empty set can represent a Publication with no available targets. An interrupted update can leave the destination pending reconciliation. Earlier output folders may remain as separate copies. A Current build can alternatively be placed in an Explicit build location; it then has the same completion, ownership and recovery meaning but is not found through the output directory.
+The generated file set exposed for filesystem use for a graph and Lecture identity in a selected output directory. In direct mode a completed Current build is the published result. In history mode it represents the available target closures of a committed Generation. The assigned readable location persists across ordinary rebuilds, label changes and moves. A retained target may carry earlier provenance. An empty set can represent a Lecture with no available targets. An interrupted update can leave the destination pending reconciliation. Earlier output folders may remain as separate copies. A Current build can alternatively be placed in an Explicit build location; it then has the same completion, ownership and recovery meaning but is not found through the output directory.
 
 ### Explicit build location
 
-An operator-chosen directory that holds the Current build of exactly one Publication in a flat layout: the Presentation closure with `index.html` at the top of the directory and, when requested, the PDF beside it, named from the Publication title. The directory belongs to the Publication identity recorded in its ownership metadata; it is not allocated, not suffixed and not registered in an output directory's location registry. It exists only in direct mode. Placement rules are owned by the suite foundation requirement *Place a Current build in an Explicit build location*.
+An operator-chosen directory that holds the Current build of exactly one Lecture in a flat layout: the Presentation closure with `index.html` at the top of the directory and, when requested, the PDF beside it, named from the Lecture title. The directory belongs to the Lecture identity recorded in its ownership metadata; it is not allocated, not suffixed and not registered in an output directory's location registry. It exists only in direct mode. Placement rules are owned by the suite foundation requirement *Place a Current build in an Explicit build location*.
 
 ### Snapshot
 
@@ -105,9 +109,9 @@ The Publishing process that starts when the maintainer confirms a bundled source
 
 The read process that acquires native inputs under a host-session epoch. Graph changes start a new session and invalidate prior connection state.
 
-### Publication reference
+### Lecture reference
 
-An operator-supplied text that identifies exactly one Publication of the connected graph. It is one of: the Publication key `graphUuid/publicationUuid`; a Publication UUID of the connected graph; or a title that matches exactly one eligible Publication case-insensitively after whitespace normalisation, optionally qualified by its parent-page path (`Courses/Software Design/Intro`). A reference that matches no Publication or more than one is unresolved; it never selects by prefix or similarity. A reference is evaluated against one session; a later session may resolve it differently after renames. Identity of the result remains the Publication UUID. Resolution rules and outcomes are owned by the command-line-automation requirement *Resolve Publication references*.
+An operator-supplied text that identifies exactly one Lecture of the connected graph. It is one of: the Lecture key `graphUuid/publicationUuid`; a Lecture UUID of the connected graph; or a title that matches exactly one eligible Lecture case-insensitively after whitespace normalisation, optionally qualified by its parent-page path (`Courses/Software Design/Intro`). A reference that matches no Lecture or more than one is unresolved; it never selects by prefix or similarity. A reference is evaluated against one session; a later session may resolve it differently after renames. Identity of the result remains the Lecture UUID. Resolution rules and outcomes are owned by the command-line-automation requirement *Resolve Lecture references*.
 
 ### Chapter contents
 
@@ -115,19 +119,19 @@ Chapter contents is a generated list of Slide titles belonging to one Chapter in
 
 ### Presentation roadmap
 
-A Presentation roadmap is a generated list of Chapters that orient the audience within a presentation. Relative position is measured against the Chapter containing the roadmap's placement, when there is one. A generated roadmap is specific to its Publication, target plan and placement. Chapter identity comes from the plan, independent of the displayed title.
+A Presentation roadmap is a generated list of Chapters that orient the audience within a presentation. Relative position is measured against the Chapter containing the roadmap's placement, when there is one. A generated roadmap is specific to its Lecture, target plan and placement. Chapter identity comes from the plan, independent of the displayed title.
 
 ### Plan output
 
 The process that normalizes native values and applies target-specific visibility, layout, source/reference and output semantics. Missing, inherit, false, zero and explicit empty values remain distinct where defined by the owned field contracts.
 
-### Check publication
+### Check lecture
 
-The Publishing process for one Publication and the requested outputs that begins when an operator requests a check. It performs Capture snapshot and Plan output with the same settings and selections as an export. It completes when the Diagnostics of that run are reported; no Generation, Current build or artifact store entry is created or changed. Behaviour is owned by the command-line-automation requirement *Check a Publication without publishing*.
+The Publishing process for one Lecture and the requested outputs that begins when an operator requests a check. It performs Capture snapshot and Plan output with the same settings and selections as an export. It completes when the Diagnostics of that run are reported; no Generation, Current build or artifact store entry is created or changed. Behaviour is owned by the command-line-automation requirement *Check a Lecture without publishing*.
 
 ### Follow preview
 
-The Publishing process that opens the available Presentation and follows new completed results at the Publication's live address. It begins when a reader opens Preview. Live Preview selects the completed direct build or the current Generation for the output scope. A pinned Preview refers to a retained Generation. Suite foundation requirements own availability, revision and position behavior.
+The Publishing process that opens the available Presentation and follows new completed results at the Lecture's live address. It begins when a reader opens Preview. Live Preview selects the completed direct build or the current Generation for the output scope. A pinned Preview refers to a retained Generation. Suite foundation requirements own availability, revision and position behavior.
 
 ### Fit slide content
 
@@ -147,7 +151,7 @@ An author's choice, shared by both outputs, of how a picture fills a Fixed size 
 
 ### Publish direct output
 
-The Publishing process that stages and validates the requested output closures, then installs their available files at the assigned Current build location. The export request starts the process. Publication of a completed build is its success boundary. The suite foundation requirement defines retention of unrequested targets, recovery and Preview visibility.
+The Publishing process that stages and validates the requested output closures, then installs their available files at the assigned Current build location. The export request starts the process. Lecture of a completed build is its success boundary. The suite foundation requirement defines retention of unrequested targets, recovery and Preview visibility.
 
 ### Publish generation
 
@@ -155,17 +159,17 @@ The process that stages requested enabled output closures, commits a Generation 
 
 ### Diagnostic
 
-A Diagnostic is a statement by Plan output, Publish direct output or Publish generation about one problem or notice concerning a Publication. It has a stable code, a severity (error, warning or info), the affected output target when one applies, an optional Source location and optional message parameters. An error prevents the generation of its target. A warning means the output was produced with a fallback. An info entry is informative only. The code identifies the kind of problem across versions. The English text shown to authors is derived from the code and its parameters and is not part of the Diagnostic's identity.
+A Diagnostic is a statement by Plan output, Publish direct output or Publish generation about one problem or notice concerning a Lecture. It has a stable code, a severity (error, warning or info), the affected output target when one applies, an optional Source location and optional message parameters. An error prevents the generation of its target. A warning means the output was produced with a fallback. An info entry is informative only. The code identifies the kind of problem across versions. The English text shown to authors is derived from the code and its parameters and is not part of the Diagnostic's identity.
 
 ### Source location
 
-A Source location identifies where in the captured Publication outline a Diagnostic applies. It has the node's durable UUID and a readable path. The path consists of the Publication title, the enclosing Chapter title when present, the enclosing Slide's Slide reference and title when present, and a content excerpt of the node. When the node lies outside every Slide in a presentation context, the path names the nearest preceding authored Slide instead. When a field is involved, the location names the field by its native display title. A Source location is derived from the Snapshot of the export that produced it. It describes that Snapshot and can become outdated after later edits. The suite foundation requirements *Report actionable diagnostics* and *Navigate from a diagnostic to its source* own how Diagnostics and locations are presented.
+A Source location identifies where in the captured Lecture outline a Diagnostic applies. It has the node's durable UUID and a readable path. The path consists of the Lecture title, the enclosing Chapter title when present, the enclosing Slide's Slide reference and title when present, and a content excerpt of the node. When the node lies outside every Slide in a presentation context, the path names the nearest preceding authored Slide instead. When a field is involved, the location names the field by its native display title. A Source location is derived from the Snapshot of the export that produced it. It describes that Snapshot and can become outdated after later edits. The suite foundation requirements *Report actionable diagnostics* and *Navigate from a diagnostic to its source* own how Diagnostics and locations are presented.
 
 ## Shared
 
 ### Slide reference
 
-A Slide reference identifies a position in the reference sequence of a Publication, written as `S` followed by a positive integer. The sequence follows native outline order and includes authored Slides and established automatic Chapter-start slide positions. The Chapter UUID anchors its automatic position. Authored Slide UUIDs remain the identifiers for diagnostic navigation. The sequence is derived from the graph revision that supplied the outline.
+A Slide reference identifies a position in the reference sequence of a Lecture, written as `S` followed by a positive integer. The sequence follows native outline order and includes authored Slides and established automatic Chapter-start slide positions. The Chapter UUID anchors its automatic position. Authored Slide UUIDs remain the identifiers for diagnostic navigation. The sequence is derived from the graph revision that supplied the outline.
 
 An unresolved Chapter-start slide may have a Chapter annotation without a number. The same Chapter can acquire a reference once its relevant graph inputs become determinate. A Slide's displayed reference may change when an earlier Chapter gains or loses its position.
 

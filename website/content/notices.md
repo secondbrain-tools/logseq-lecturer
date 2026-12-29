@@ -5,6 +5,7 @@ The example uses the [Logseq Lecturer source](https://github.com/secondbrain-too
 ## Presentation software
 
 - [Reveal.js](/examples/dice/presentation/resources/runtime/REVEAL-LICENSE.txt)
+- [Marked, included in Reveal.js speaker view](/examples/dice/presentation/resources/runtime/MARKED-LICENSE.txt)
 - [Highlight.js](/examples/dice/presentation/resources/runtime/HIGHLIGHT-LICENSE.txt)
 - [Three.js](/examples/dice/presentation/apps/lecturer-demo/app/three-license.txt)
 - [Tabler Icons](/assets/tabler-license.txt)

@@ -41,7 +41,7 @@
     },
     {
       "path": "verification.md",
-      "sha256": "34979690132fd95849afae8a55542634044db8cfe7d20800c03b706e4881ab48"
+      "sha256": "7b2a24bd337ee4e6d59aa27c75d018884729c734f3fc1af2783e886d453c7f1d"
     }
   ],
   "requirements": {
@@ -51,7 +51,7 @@
       {
         "source": "specs/neutral-default-theme/spec.md",
         "target": "openspec/specs/neutral-default-theme/spec.md",
-        "sha256": "70a0a48f610649d06fc96da182a089b21f7282194a461a94b33926b150827475"
+        "sha256": "fec0ef31bfe11a84ba653427a2d8d015fc935dc8c6ea8cf3dd1b302fc2a3a1ed"
       }
     ]
   },

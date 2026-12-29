@@ -57,12 +57,20 @@
       "sha256": "243a295c5b820f2b16c6f2425e331eaf97814bfaae3cb97309a27375a2ec1b4c"
     },
     {
-      "file": "dice-native.png",
-      "scene": "The first question in Logseq with Lecturer inline controls turned off",
+      "file": "dice-layout.png",
+      "scene": "The histogram Slide ribbon with the 2:1 column ratio in Layout options",
       "surface": "plugin",
       "productVersion": "0.10.0",
       "logseqVersion": "2.0.2",
-      "sha256": "0a4ca9afc981470935294973a3d243ca6e82733b64fac631abc27b89da87f077"
+      "sha256": "c59f5e6e15aea802cdbaf023ae3378aef67b377a992bf7d16a80f8890fe60f9d"
+    },
+    {
+      "file": "dice-native.png",
+      "scene": "The first question in Logseq without Lecturer styling or inline controls",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "c0b651f2ea7fac667b3b619850836d8474f9d565d5855177bc3699edb7f42cfc"
     },
     {
       "file": "dice-outline.png",
@@ -73,19 +81,34 @@
       "sha256": "1a3bcce3590a8651f40f1462de1030a301889a19915ffebbf2156f4624131c42"
     },
     {
+      "file": "dice-ribbon.png",
+      "scene": "The Slide ribbon open above the first question in the Two dice Chapter",
+      "surface": "plugin",
+      "productVersion": "0.10.0",
+      "logseqVersion": "2.0.2",
+      "sha256": "9c0dbfe02ab430ab89da8dd7a1e5274100154094be8177ef0a8bf82afba28ba5"
+    },
+    {
       "file": "dice-slide.png",
       "scene": "The complete histogram Slide in the short tour after 100 rolls",
       "surface": "presentation",
       "productVersion": "0.10.0",
-      "sha256": "471fc3d88480641bbfd45a3bf0e93b389832ee3973d7b34943a9ca4e21e8de63"
+      "sha256": "1414abd26cfeb97bba69f20eaf9a8c82456ca6e3b19a49a5628a7a217578b30c"
     },
     {
       "file": "dice-source.png",
-      "scene": "The histogram App Component with printable children and Presentation prompts",
+      "scene": "Numbered highlights show the Document fallback, Presentation group and Output Note",
       "surface": "plugin",
       "productVersion": "0.10.0",
       "logseqVersion": "2.0.2",
-      "sha256": "665042d280923daf7abe6cc46c1cacd74bc4635582e861441af8a2a1085a945f"
+      "sha256": "0e6d4870ea33ceef810c9056344b6653ffae522245d0c9ad7f9c2d32c8384e5d"
+    },
+    {
+      "file": "dice-speaker.png",
+      "scene": "Speaker view with the voting prompt, the upcoming experiment and notes",
+      "surface": "presentation",
+      "productVersion": "0.10.0",
+      "sha256": "ae28ef397c83b13e64a30707396079d194972a210684a62e2e6a63602a683aa9"
     },
     {
       "file": "plugin-app-component.png",

@@ -9,12 +9,12 @@ Allow Logseq Lecturer operators to browse the Logseq page hierarchy when selecti
 ### Requirement: Select presentations by parent page
 
 <!-- ANCHOR: select-presentations -->
-Select presentations begins when an operator opens the desktop presentation picker or requests a Publication listing or Publication selection from the command line. It provides eligible presentations to browse and completes a selection action when the picker records the graph/publication keys chosen by the operator, or when the command line has listed the Publications or resolved the requested selection to graph/publication keys.
+Select presentations begins when an operator opens the desktop presentation picker or requests a Lecture listing or Lecture selection from the command line. It provides eligible presentations to browse and completes a selection action when the picker records the graph/Lecture keys chosen by the operator, or when the command line has listed the Lectures or resolved the requested selection to graph/Lecture keys.
 <!-- ANCHOR_END: select-presentations -->
 
 Logseq Lecturer SHALL offer an optional **Group by parent page** view. It SHALL show the flat view until the operator turns the grouped view on, and SHALL restore the operator's last choice in the next session.
 
-The grouped view SHALL show eligible page-based presentations under their Logseq ancestor pages, and block-based presentations under their containing page and its ancestors. It SHALL use page identity for each collapsible group, include untagged ancestors, and place top-level page-based presentations in **Ungrouped**. Group rows SHALL support navigation only. Logseq Lecturer SHALL support choosing one or more presentations and preserve selected keys when switching views, collapsing groups, or refreshing after a move, as long as those presentations remain eligible in the same graph. In the grouped view, search SHALL match a presentation's label or ancestor page titles and make matching presentations visible in their branches. Grouping SHALL use the same presentation eligibility as the flat view and leave curated Publication Groups available through the existing mode.
+The grouped view SHALL show eligible page-based presentations under their Logseq ancestor pages, and block-based presentations under their containing page and its ancestors. It SHALL use page identity for each collapsible group, include untagged ancestors, and place top-level page-based presentations in **Ungrouped**. Group rows SHALL support navigation only. Logseq Lecturer SHALL support choosing one or more presentations and preserve selected keys when switching views, collapsing groups, or refreshing after a move, as long as those presentations remain eligible in the same graph. In the grouped view, search SHALL match a presentation's label or ancestor page titles and make matching presentations visible in their branches. Grouping SHALL use the same presentation eligibility as the flat view and leave curated Lecture groups available through the existing mode.
 
 In the grouped view a group SHALL be shown closed unless the operator opened it. Logseq Lecturer SHALL remember the groups the operator opened, by their path of page identities, and SHALL show them open after a refresh and in the next session. While a search is active, the branches of matching presentations SHALL be open without changing the remembered groups. While the grouped view is on, Logseq Lecturer SHALL offer an "Open all groups" and a "Close all groups" control; they SHALL act on the groups shown and, outside a search, SHALL become the remembered state.
 
@@ -30,15 +30,15 @@ The built-in Logseq Library is the root of the page hierarchy. Logseq Lecturer S
 
 #### Scenario: Search and choose from same-title parent pages
 - **WHEN** two distinct pages named Lab each contain a presentation, one under Physics and one under Chemistry, and the operator searches for Lab in grouped view
-- **THEN** both matching presentation rows are visible under separate Lab branches, and selecting one presentation records only that publication's key
+- **THEN** both matching presentation rows are visible under separate Lab branches, and selecting one presentation records only that Lecture's key
 
 #### Scenario: Preserve a multi-selection after a move
 - **WHEN** the operator selects Intro and Quiz, collapses their group, moves Intro to Courses › Architecture in Logseq, refreshes Logseq Lecturer, and switches to the flat view
 - **THEN** Intro appears under Architecture before the view switch, and both presentations are selected in the flat view
 
 #### Scenario: Retain the presentation target filter
-- **WHEN** a parent page contains one presentation-enabled Publication and one document-only Publication, and the operator switches from flat to grouped presentation selection
-- **THEN** both views offer the presentation-enabled Publication, while the document-only Publication remains available through Document mode
+- **WHEN** a parent page contains one presentation-enabled Lecture and one document-only Lecture, and the operator switches from flat to grouped presentation selection
+- **THEN** both views offer the presentation-enabled Lecture, while the document-only Lecture remains available through Document mode
 
 #### Scenario: Report an unresolved parent
 - **WHEN** a discovered presentation has a parent reference that cannot be resolved

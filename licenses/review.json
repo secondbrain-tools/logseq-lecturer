@@ -163,21 +163,24 @@
     "version": "Bundled digest"
   },
   {
-    "changes": "Distributed as supplied.",
+    "changes": "The speaker plugin is the unmodified plugin/notes/notes.js bundle from reveal.js 5.1.0.",
     "compatibility": "compatible",
-    "evidence": "The Reveal runtime and Suite Default white.css match the 5.1.0 distribution files. Both the template and runtime carry the Reveal MIT notice.",
+    "evidence": "Compared the speaker plugin and Reveal MIT notice with the reveal.js 5.1.0 npm archive. The bundle includes Marked. The archive declares marked ^4.3.0. The export includes the full Marked 4.3.0 LICENSE.md with the Markdown attribution and conditions alongside the Reveal notice.",
     "inputs": {
       "apps/lecturer-app/app/builtin_artifacts/templates/suite-default/template/reveal-theme/white.css": "5aa3a4e430f08e158a2d4f98a7fc7184f5ef3655942bb53ba86863fc936a2cf0",
+      "apps/lecturer-app/app/renderer/resources/runtime/MARKED-LICENSE.txt": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c",
       "apps/lecturer-app/app/renderer/resources/runtime/REVEAL-LICENSE.txt": "34014800f4126ac2525e224166f099f26628612e95c41f76d70841b63138c989",
+      "apps/lecturer-app/app/renderer/resources/runtime/notes.js": "288fe7cb27ff696a3e1c137b22b0cd117395a84dba2a703e2bfc3136e65612a8",
       "apps/lecturer-app/app/renderer/resources/runtime/reveal.css": "9cbc5082797d938f0ee780328790a131ae3d7bc5c09c176e77927c174f29e60a",
       "apps/lecturer-app/app/renderer/resources/runtime/reveal.js": "bdc99754f36fb1c2da172679fe50ad255a069dfaa5f52efa69bc4dd22ed9a17f"
     },
-    "license": "MIT",
+    "license": "MIT AND BSD-3-Clause",
     "name": "reveal.js",
     "notices": [
-      "apps/lecturer-app/app/renderer/resources/runtime/REVEAL-LICENSE.txt"
+      "apps/lecturer-app/app/renderer/resources/runtime/REVEAL-LICENSE.txt",
+      "apps/lecturer-app/app/renderer/resources/runtime/MARKED-LICENSE.txt"
     ],
-    "obligations": "Keep the license and attribution with redistributed copies.",
+    "obligations": "Retain both notices with redistributed copies, including the Markdown attribution and non-endorsement terms.",
     "reviewer": "Codex technical inspection",
     "scope": [
       "wheel",
@@ -1338,7 +1341,7 @@
   {
     "changes": "Project-owned files distributed with the built-in catalog and renderer.",
     "compatibility": "compatible",
-    "evidence": "The project owner selected MIT for Suite Default, the default theme, the Lecturer demo, laserpointer, rectdraw, scalemenu and the exported renderer resources. The scoped notices exclude user content and preserve third-party terms.",
+    "evidence": "The project owner selected MIT for Suite Default, the default theme, the Lecturer demo, laserpointer, rectdraw, scalemenu and the exported renderer resources. The scoped notices exclude user content and preserve third-party terms. The lightbox and rectangle changes use browser APIs and existing project code. The renderer and Rectdraw MIT notices are unchanged. The bootstrap registers RevealNotes alongside the existing Reveal plugins.",
     "inputs": {
       "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/LICENSE": "4ba34265bcaecb1837c9a4fe68ce713e384f857df28f68b736de92410d8dbcb8",
       "apps/lecturer-app/app/builtin_artifacts/apps/lecturer-demo/app/comparison.js": "37bc01c4a557f0e27ca3d078397f774079da9b3d15afd8dae7f8c46801fb6d21",
@@ -1358,7 +1361,7 @@
       "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/LICENSE": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73",
       "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/manifest.yaml": "4a93749852bcb709294adfccbfb48663f19c95bc9f3b2240f284ba9fcbb707be",
       "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/native-plugin.js": "5dfb57e53816cf4c424d213d98e3db3795bb407c0f303d6a8525a43db99a1139",
-      "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/rectdraw.js": "cd4a7da4f10dad0efdf699442dd0c8330465a939571e0b169b253588f6a0283d",
+      "apps/lecturer-app/app/builtin_artifacts/plugins/rectdraw/rectdraw.js": "d6bdb146040bc882c2193a72955f9790e09246ab2982e40a1978e24187483e73",
       "apps/lecturer-app/app/builtin_artifacts/plugins/scalemenu/LICENSE": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73",
       "apps/lecturer-app/app/builtin_artifacts/plugins/scalemenu/manifest.yaml": "087873007a73c3346d8f1837d9cd0484e61f930243691687aba91de03aa759a8",
       "apps/lecturer-app/app/builtin_artifacts/plugins/scalemenu/native-plugin.js": "0c82fe1cbba6bf96cd946c3fb1d592f01c243575f1bafe9487ec69b8741b6232",
@@ -1390,12 +1393,12 @@
       "apps/lecturer-app/app/builtin_artifacts/themes/default/LICENSE": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73",
       "apps/lecturer-app/app/builtin_artifacts/themes/default/manifest.yaml": "e1067665a80013e4ae3ceb0997266e64b095b1960e10dc0b79492ff5c559988d",
       "apps/lecturer-app/app/renderer/resources/LECTURER-LICENSE.txt": "1d5af224b8904e292f4d99a1ca8108f5bed33f23baa07d238c091ee80a07ea9c",
-      "apps/lecturer-app/app/renderer/resources/native.css": "6dbabaa1594f66f9403665cb3e1d33c92a44c2023b0bfd6ca7dcbc3978c70159",
+      "apps/lecturer-app/app/renderer/resources/native.css": "fa4fad8919bf8871c8f44fbaf375d59a1255fde38c31dd6cd43e2276b222fe0d",
       "apps/lecturer-app/app/renderer/resources/native.typ": "c468d6ef739c02570081d8411216c599980091d8edac84ce941d69dace339de0",
       "apps/lecturer-app/app/renderer/resources/presentation-base.html": "60c430eb82ec0304b943ca7295cc85b04ae580e460faa80740281a27e8f12ae4",
-      "apps/lecturer-app/app/renderer/resources/runtime/content-fit.js": "b3de892243359a9572ad0a2539c804f4509b89c59a5b6d41f54685de25e41c6b",
+      "apps/lecturer-app/app/renderer/resources/runtime/content-fit.js": "88bfd81e59d3c67c7544f078da456937075507aa0714039227b2bbbe91b4270b",
       "apps/lecturer-app/app/renderer/resources/runtime/native-runtime.css": "13e1902a2449afadf7a90b1d1841824b32b9fe56ba19f2330137767d3fd66b25",
-      "apps/lecturer-app/app/renderer/resources/runtime/native-runtime.js": "c74e5418861fbcceec16e66d5993a4c047f3d4ee4363c18af89e227913ce9a20",
+      "apps/lecturer-app/app/renderer/resources/runtime/native-runtime.js": "2d068b72a7259a499745b1627d49afebd0edbb7dd0f4967850d00919060cd865",
       "apps/lecturer-app/app/renderer/resources/runtime/native-session.js": "1fb598d2c00b37df7c8f336d9ef2069354cb26876722cc168215cb246d53615e",
       "apps/lecturer-app/app/renderer/resources/table-designs/table-bullets.css": "f4e15e2d4cbfc2e5fa182be36f21b334659d846de760d72dcaf19f9c80e37e28",
       "apps/lecturer-app/app/renderer/resources/table-designs/topic-band-table.css": "17349c31a25af48555c1e5f5ccba792748638bf4d20a0229f641165dcff75bfe",
@@ -1425,10 +1428,10 @@
     "version": "0.10.0"
   },
   {
-    "evidence": "The desktop app and Logseq plugin retain GPL-3.0-only. The build configuration packages the renderer notice. The new catalog digest includes the component notices. Reusable export files have their own MIT record. Changesets CLI 2.30.0 and its locked development dependencies prepare versions and changelog entries. They are excluded from the installed products.",
+    "evidence": "The desktop app and Logseq plugin retain GPL-3.0-only. The build configuration packages the renderer notice. The new catalog digest includes the component notices. Reusable export files have their own MIT record. Changesets CLI 2.30.0 and its locked development dependencies prepare versions and changelog entries. They are excluded from the installed products. The catalog manifest records the revised Rectdraw script with the same set of files. The runtime manifest pins the Reveal speaker plugin and the accompanying Marked notice.",
     "inputs": {
       "apps/lecturer-app/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-      "apps/lecturer-app/app/builtin_artifacts/lecturer-builtin-manifest.json": "2780f2f54ffebc81188cd9fdfe3d31f60deebeff57dea7e3b81b13afc54e6d69",
+      "apps/lecturer-app/app/builtin_artifacts/lecturer-builtin-manifest.json": "43dd112588502db4ba4d1d4eb7ffa788b27698b7e499022ed7aa69b96e7b29ab",
       "apps/lecturer-app/app/builtin_artifacts/plugins/browser-mounter/manifest.yaml": "446150d800ca9b26b60764e1c09323a5c1e1a5eaa9c4fa5b275a290cfcb94b70",
       "apps/lecturer-app/app/builtin_artifacts/plugins/browser-mounter/native-provider.json": "5afc83ad13d6597c430f318232dd88cd30c129cd2d6243899ceeeeefc87da38a",
       "apps/lecturer-app/app/builtin_artifacts/plugins/drawio-viewport/manifest.yaml": "b696d591c1389bb89610b663afd17c150bd0c69245f940531e42ef7b2642f642",
@@ -1440,7 +1443,7 @@
       "apps/lecturer-app/app/builtin_artifacts/runtimes/code-server/manifest.yaml": "541ad495ab46c807176c1f2ab70bb43f31ecf696bd6ab8e843703617a536efbd",
       "apps/lecturer-app/app/builtin_artifacts/runtimes/code-server/serve.sh": "35f5e5dcbde8b89ce81afa96505028e186503e28c1f1484edeaf73923166b900",
       "apps/lecturer-app/app/renderer/resources/compiler.json": "415e42c27723e638b4c25c19ebb5029e3d000062a373060be0823d2fdbea8cca",
-      "apps/lecturer-app/app/renderer/resources/runtime/libraries.json": "edbe542df97bcc8497b807cc34c4612b7a70f53e4622bdce381844e132c91c52",
+      "apps/lecturer-app/app/renderer/resources/runtime/libraries.json": "0fd225ddea91beae9bbafb933c5d02b941e1f9eec1bbbd41763d6bf64923c400",
       "apps/lecturer-app/app/typst-packages/manifest.json": "aef4be663d898f73f804d5660e0207de21219a99a686b89b788411e7d21ae666",
       "apps/lecturer-app/requirements.txt": "a12e0194716faf44ecd51c67fbbfe2320982019cb588d2466da0522ebdeecf69",
       "apps/lecturer-app/tests/e2e/package.json": "07885726a0096f1b8f52ce792b6589182a0ea21984d4d808113a314378374956",

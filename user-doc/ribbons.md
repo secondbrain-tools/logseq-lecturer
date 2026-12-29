@@ -113,7 +113,11 @@ The Lecture's **Outputs** determine which files you can make. A Chapter, Slide o
 | **Document only** | Print the worked solution in the handout. |
 | **Hidden** | Keep a draft in Logseq and leave it out of both outputs. |
 
-A Title Slide normally defaults to **Presentation only**. Other items normally default to **Always**. Configured defaults can affect the result. A hidden Chapter excludes its Slides, even if a Slide says **Always**. Check the generated output to see the result.
+When you set **Slide type** to **Title**, the usual **Visibility** is **Presentation only**. The PDF uses the Lecture title and leaves out the entire Title Slide, including its subtitle and images. Other Slides normally use **Always**.
+
+To include the Title Slide in both outputs, select **Always** in its outline ribbon. Select the saved **Always** again to remove the override. Changing **Slide type** leaves any saved Visibility in place.
+
+Check both files after generating. [Configured defaults](defaults.md#where-a-value-comes-from) can affect an unset choice. A hidden Chapter excludes its Slides even if a Slide says **Always**.
 
 If an older Lecture shows a visibility restriction, choose **Inspect native fields** in the outline and review the existing value in Logseq before resetting it. Opening the fields leaves the value unchanged.
 

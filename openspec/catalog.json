@@ -25,7 +25,8 @@
         "openspec/specs/suite-foundation/architecture/ADR-suite-014.md",
         "openspec/specs/suite-foundation/architecture/ADR-suite-018.md",
         "openspec/specs/suite-foundation/architecture/ADR-suite-019.md",
-        "openspec/specs/suite-foundation/architecture/ADR-suite-020.md"
+        "openspec/specs/suite-foundation/architecture/ADR-suite-020.md",
+        "openspec/specs/suite-foundation/architecture/ADR-suite-022.md"
       ]
     },
     {
@@ -300,6 +301,34 @@
       "path": "openspec/specs/content-typesetting/spec.md",
       "depends_on": [
         "suite-foundation"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ]
+    },
+    {
+      "id": "demo-graph",
+      "kind": "feature",
+      "path": "openspec/specs/demo-graph/spec.md",
+      "depends_on": [
+        "interactive-app-components",
+        "command-line-automation",
+        "authoring-setup"
+      ],
+      "architecture": [
+        "openspec/specs/suite-foundation/architecture/implementation-map.md"
+      ],
+      "decisions": [
+        "openspec/specs/demo-graph/architecture/ADR-suite-017.md"
+      ]
+    },
+    {
+      "id": "product-website",
+      "kind": "feature",
+      "path": "openspec/specs/product-website/spec.md",
+      "depends_on": [
+        "demo-graph",
+        "command-line-automation"
       ],
       "architecture": [
         "openspec/specs/suite-foundation/architecture/implementation-map.md"
