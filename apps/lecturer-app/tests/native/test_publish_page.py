@@ -1249,6 +1249,14 @@ def _fake_watcher(window):
 def _automatic_run(window, *events):
     for event, payload in events:
         window.auto_generator.run_callback(event, payload)
+    # The worker enqueues events without calling Tk. Let the scheduled UI
+    # callback deliver the entire batch before inspecting the log or tray.
+    deadline = time.monotonic() + 2
+    while not window.auto_generate_ui._events.empty():
+        assert time.monotonic() < deadline, 'Auto Generate events did not reach the UI'
+        window.update()
+        if not window.auto_generate_ui._events.empty():
+            window.after(5)
     window.update()
 
 
