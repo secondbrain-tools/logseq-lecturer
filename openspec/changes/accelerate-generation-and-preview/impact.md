@@ -43,10 +43,13 @@ Update the Runtime view and describe the measured latency and limits in Quality 
 
 ## Slide reference impact
 
+- `apps/lecturer-app/app/authoring/resolver.py` no-impact — Field resolution reuses results only for matching node, ancestor, content and path inputs. Presentation eligibility still uses the same candidate precedence and defaults.
+- `apps/lecturer-app/app/logseq/repository.py` no-impact — The prefetch plan supplies lookup keys for the current graph session. The repository reads current rows and resolves missing ancestors. The plan does not select or order Slides for a Presentation.
+- `apps/lecturer-app/app/logseq/snapshot.py` no-impact — The plain text path rejects placement, property and reference changes. Outline edits rebuild the target snapshot from current rows or fall back to full acquisition, preserving Presentation inputs.
 - `apps/lecturer-app/app/native_processor.py` no-impact — Preview binds the delivery identity after rendering the Presentation plan. Publishing slides before the PDF preserves Slide selection, reference numbering and source locations.
 - `apps/lecturer-app/app/logseq/target_snapshot.py` no-impact — Consolidating host checks leaves Presentation eligibility and the ordered Slide inputs unchanged. Standalone read passes retain host validation. Export workers use the manual or automatic verification policy in the design.
 - `openspec/changes/accelerate-generation-and-preview/specs/suite-foundation/spec.md` no-impact — Preview links address positions in the rendered Presentation. They do not assign Slide reference numbers or change which Slides are eligible.
 
 ## Session runtime distribution
 
-The existing export resource inventory covers the updated session client. The [dependency review](../separate-source-from-dependency-review/verification.md) confirms the unchanged inventory and the approved decision. Package inspection compares the updated scripts with the current source. No third-party inputs, configuration or authoring contracts change.
+The existing export resource inventory covers the updated session client. The [earlier dependency review](../separate-source-from-dependency-review/verification.md) covered the inventory at 0.10.0. The combined branch inherits a [pending review](../../../licenses/approval.json) from main for the updated runtime, catalog, Rectdraw and Speaker View resources. Package inspection compares the updated scripts with the current source. The Preview session changes introduce no additional third-party inputs, configuration or authoring contracts.

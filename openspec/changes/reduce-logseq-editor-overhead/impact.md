@@ -35,3 +35,13 @@ The runtime description needs to distinguish note editing, relevant changes and 
 ## User documentation impact
 
 Authors moving blocks need a warning at the editing action and help distinguishing missing source text from old output. The existing troubleshooting section focuses on exports. Operators already have Preview and automatic update instructions. Maintainers need a reproducible comparison. Use the single [publication map](design.md#publication-and-reconciliation-mapping) for whole-unit review, navigation and checks.
+
+## Slide reference impact
+
+- `apps/lecturer-plugin/src/api.js` no-impact — Optional attribute projections restrict the fields read for a caller. The full block read remains the default for Slide reference inputs.
+- `apps/lecturer-plugin/src/main.js` no-impact — Native change notifications determine when to refresh. Unknown changes invalidate discovery, and the graph switch clears previous state. The notification does not assign a Slide reference.
+- `apps/lecturer-plugin/src/outline-controls.js` no-impact — A plain paragraph can skip a control read. Structural dependencies still invalidate affected models and a reported Slide parent requires verification before reuse. The existing resolver determines the Slide reference.
+- `apps/lecturer-plugin/src/outline-fields.js` no-impact — The contextual field check stops work on untagged content with no applicable formatting fields. Tagged Slides still follow the existing reference path.
+- `apps/lecturer-plugin/src/outline-snapshot.js` no-impact — Shared reads require a matching projection and tag coverage. Uncovered requests use the gateway. The reference resolver retains its complete hierarchy and native ordering inputs.
+- `openspec/changes/reduce-logseq-editor-overhead/specs/authoring-ribbons/spec.md` no-impact — The requirements limit refresh work and preserve native editing. They retain the existing Presentation eligibility and Slide numbering rules.
+- `openspec/changes/reduce-logseq-editor-overhead/specs/suite-foundation/spec.md` no-impact — Change notices and retry spacing govern when Auto Generate observes and publishes edits. They do not change Presentation selection, ordering or Slide reference formatting.
