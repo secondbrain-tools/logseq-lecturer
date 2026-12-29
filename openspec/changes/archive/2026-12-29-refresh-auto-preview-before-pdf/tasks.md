@@ -21,4 +21,4 @@
 
 ## Integration handoff
 
-The [design mapping](design.md#verification-and-publication-mapping) assigns maintained baseline and publication targets. The [integration receipt](integration.json) records pending publication. Review the active performance overlay, contract references and catalog entries before taking final closure snapshots. Run the selected schema's closure helper from the project wrapper before archiving.
+The [design mapping](design.md#verification-and-publication-mapping), [decision](architectural-decisions.md) and [model assessment](domain-model-changes.md) identify the maintained targets. The [verification report](verification.md) and [integration receipt](integration.json) record the accepted behavior, publication and reconciliation on 2026-12-29.

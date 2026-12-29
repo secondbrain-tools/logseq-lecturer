@@ -19,6 +19,7 @@
 - [ADR-suite-019: Take an image from the block that holds it, not from a text field](adr-suite-019.md)
 - [ADR-suite-020: Generate without capability receipts](adr-suite-020.md)
 - [ADR-suite-022: Retire ongoing import accounting](adr-suite-022.md)
+- [ADR-suite-023: Publish the automatic Presentation before the Document](adr-suite-023.md)
 - [ADR-interactive-app-components-001: Mount selected app components](adr-interactive-app-components-001.md) records ownership and lifecycle in the Lecturer deck.
 
 The user accepted the delivered plan and startup fix on 2026-11-19. Design/product acceptance does not constitute unexecuted platform tests or GitHub publication.

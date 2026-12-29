@@ -5,7 +5,7 @@
 The original comparison baseline is `e25c34acb3f6e68493e9512b3898b375c34b8861`. The combined candidate includes `main` at `03403c2`. Read the [foundation model](../../specs/suite-foundation/domain-model.md), [implementation map](../../specs/suite-foundation/architecture/implementation-map.md), [contract owners](../../../contracts/README.md) and [runtime](../../system-architecture/runtime.md) with these active changes.
 
 - [Suite foundation](../../specs/suite-foundation/spec.md#requirement-follow-preview) governs polling, debounce, observation, reconciliation, session checks and completed revisions. The retired Publishing timing targets stay retired.
-- [Automatic Presentation before Document](../refresh-auto-preview-before-pdf/specs/suite-foundation/spec.md) and its [binding](../refresh-auto-preview-before-pdf/companions/implementation-map.md) govern overlapping edits and completion. The editor comparison adds no authority to publish.
+- [Automatic Presentation before Document](../../specs/suite-foundation/spec.md#requirement-publish-the-presentation-before-the-document-in-auto-generate) and its [binding](../../specs/suite-foundation/architecture/implementation-map.md#ordered-automatic-publication) govern overlapping edits and completion. The editor comparison adds no authority to publish.
 
 ## Owners and consumers
 

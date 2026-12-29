@@ -13,7 +13,7 @@
     },
     {
       "path": "architectural-decisions.md",
-      "sha256": "39a0f3b813a8da9b4e4f7a0eb7b80230821268d6fa7910e7efbd44950620090a"
+      "sha256": "7a1800db0c791ee08851680c749de58839b7388061d0177f904401b134de0bd7"
     },
     {
       "path": "design.md",
@@ -25,7 +25,7 @@
     },
     {
       "path": "impact.md",
-      "sha256": "5ad45600461389637effaf98393dff9d0a5df72a7986047c5419cbd8ef2c9e32"
+      "sha256": "49b3f357660d128ed2b572f303e9b6718cee9c2b5774585cc4eb9f1575d80859"
     },
     {
       "path": "proposal.md",

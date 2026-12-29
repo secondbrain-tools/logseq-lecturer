@@ -24,7 +24,13 @@ If successive edits to the same Lecture interrupt two automatic runs before eith
 
 Before enabling Auto Generate, the desktop takes a nonblocking file lock per selected Lecture under the artifact root. Another desktop requesting an overlapping selection reports the conflict before starting its monitors. The worker updates its locks for changed selections before export and releases them on exit. Explicit exports still participate in the ordinary job sequence.
 
-Desktop Auto Generate can publish the Presentation and Document separately when both are enabled and selected. It prepares the targets together, publishes changed slides and wakes Preview before compiling the PDF. The previous Document remains available with its recorded freshness. The Document job checks that its predecessor still owns the request and belongs to the current host session. Publishing the PDF carries the Presentation without changing its delivery identity. A failed compilation leaves the published slides available. A damaged Document that cannot be carried requires combined repair. Manual Generate and CLI export retain combined completion.
+### Slides before PDF
+
+When desktop Auto Generate requests both enabled outputs, it publishes changed slides first. The desktop wakes live Preview before the PDF compiler starts. The browser can display the edit while the previous PDF remains available with its recorded freshness. On a first run there may be no PDF yet.
+
+An unchanged Presentation can be reused. A fresh Document needs no further work. Otherwise, the worker checks that the original job still owns the request in the same session before reserving the Document job. Completing the PDF leaves the displayed slide and fragment in place. A failed compilation leaves the published slides available. If the previous PDF cannot be retained safely, the worker rebuilds both outputs together.
+
+[ADR-suite-023](adr-suite-023.md) explains why one edit can produce two Generations. The [implementation map](implementation-map.md#ordered-automatic-publication) traces the checks between jobs. Manual Generate and CLI export still publish the requested outputs together.
 
 ## Editing in Logseq
 

@@ -35,3 +35,4 @@
 - [ADR-suite-019: Take an image from the block that holds it, not from a text field](adr-suite-019.md)
 - [ADR-suite-020: Generate without capability receipts](adr-suite-020.md)
 - [ADR-suite-022: Retire ongoing import accounting](adr-suite-022.md)
+- [Automatic Presentation before PDF](adr-suite-023.md)

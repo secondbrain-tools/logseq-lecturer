@@ -29,6 +29,16 @@ Desktop `app.ui.ui_calls.UiCalls` resolves the selected Output Directory. The co
 
 `UiCalls.automatic_session` claims the selected Lectures at the artifact root and supplies `UiCalls.generate_automatic` to the worker. The desktop reads the watcher intervals through `app.application.settings`. `NativeProcessor.export` pins a local session with `NativeGateway.export_reads`. Manual Generate checks the live graph before accepting each Lecture's output. Auto Generate relies on the monitors for host identity and keeps local session, cancellation and job checks in the worker.
 
+### Ordered automatic publication
+
+The desktop worker in `AutoGenerator._run` uses the session described above. `UiCalls.generate_automatic` passes a completion callback through `app.application.generation.generate` to `NativeProcessor.export`. Only a request for both enabled targets with that callback takes the ordered path. Manual Generate and CLI export omit the callback.
+
+`NativeProcessor._export` resolves the Presentation first. `_publish_prepared` calls `OutputLifecycle.publish` with the selected publication adapter. If the Document is already fresh, the run ends. Otherwise the callback records the Presentation result and `UiCalls._refresh_outputs` wakes Preview before refreshing the artifact entry. The worker can defer Document preparation and reuse verified inputs. If the previous Document cannot be retained, the processor retries both targets together under the same job checks.
+
+`GenerationPublisher._begin_locked` checks the first job against the current control record, the host session and cancellation before reserving the Document job. This also applies when the first job reused a Presentation whose manifest identifies an older job. Each publication checks its own authority at commit. A failed Document compilation leaves the first result available.
+
+`test_ui_pipeline.py` checks notification order and verification scope. `test_automatic_publication.py` and `test_generation_publisher.py` cover no-op results, failure, repair and supersession. The browser cases in `preview-status.spec.mjs` use `tests/e2e/auto_preview.py` to pause compilation, check the visible slide and previous PDF, then release Typst and verify that the PDF changes without another frame navigation.
+
 ### Preview delivery
 
 The desktop can request a Presentation through `UiCalls.generate_for_preview`. The desktop and detached launch paths use `app.presentation.opening` and `NativePreviewService`. `UiCalls._refresh_outputs` wakes the in-process service through `notify_commit` after a successful result. Each listener resolves the completed output again. Periodic checks also cover detached delivery and missed notifications. The application lifecycle has no dependency on the HTTP service.
