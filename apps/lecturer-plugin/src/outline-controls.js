@@ -329,7 +329,9 @@ export class OutlineControls {
     const ids=changed.map(row=>row.id),uuids=new Set(changed.map(row=>row.uuid));
     // If plain text cannot produce controls, keep a negative result without
     // sending it back over the bridge. Do not mask changes to dependants.
-    const plain=settled&&scope.plain&&!this.installer.busy&&!this.lastError&&
+    // The classifier has already separated any tagged parents. Their
+    // verification must still run even if every other row is plain.
+    const plain=settled&&(scope.plain||scope.tagged?.size)&&!this.installer.busy&&!this.lastError&&
       ![...this.states.values()].some(state=>uuids.has(state.uuid))&&
       changed.every(row=>{
         const old=this.modelCache.get(row.uuid);
@@ -337,7 +339,7 @@ export class OutlineControls {
         if(!row.parent)return !dependencies.has(row.id);
         return plainParagraph(row) && (old?.facts||this.modelCache.get(row.parent.uuid)?.facts?.id===row.parent.id);
       });
-    let affected=false;
+    let affected=Boolean(scope.tagged?.size);
     // Every revision gets fresh native reads. Only finished models whose actual
     // inputs survived the entire batch can be retained across revisions.
     for(const [uuid,entry] of this.modelCache){
@@ -366,14 +368,18 @@ export class OutlineControls {
   deferScrollingWindow(){
     if(this.lastScroll==null||this.states.size||this.pendingAuto.size||!this.snapshot?.value)return false;
     const now=Date.now();
-    if(now-this.lastScroll>150)return false;
+    // A scroll event can arrive between a mutation and the next paint.
+    // Recheck the latest scroll time before reading a window that may be gone.
+    const remaining=this.lastScroll+300-now;
+    if(remaining<=0)return false;
+    if(this.scrollTimer!=null)return true;
     this.scrollDeadline??=now+750;
-    clearTimeout(this.scrollTimer);
     this.scrollTimer=setTimeout(()=>{
-      this.scrollDeadline=null;
       this.scrollTimer=null;
+      if(Date.now()<this.scrollDeadline&&this.deferScrollingWindow())return;
+      this.scrollDeadline=null;
       void this.refresh();
-    },Math.max(0,Math.min(160,this.scrollDeadline-now)));
+    },Math.max(0,Math.min(remaining,this.scrollDeadline-now)));
     return true;
   }
   scheduleDOM(hosts){
@@ -393,7 +399,7 @@ export class OutlineControls {
         this.hideDuplicates(state,snapshot.labels);
       }else if(!snapshot||state||!this.modelCache.has(hostUuid(host))||this.modelCache.get(hostUuid(host)).model)this.pendingHosts.add(host);
     }
-    if(this.pendingHosts.size&&!this.domTimer&&this.editDeadline==null)this.domTimer=setTimeout(()=>{this.domTimer=null;void this.refresh(false);},16);
+    if(this.pendingHosts.size&&!this.domTimer&&this.editDeadline==null)this.domTimer=setTimeout(()=>{this.domTimer=null;if(!this.deferScrollingWindow())void this.refresh(false);},16);
   }
   // A new block can produce several DB events and DOM mutations. Keep the
   // revision invalidation immediate, but share one read after the burst.
@@ -413,7 +419,7 @@ export class OutlineControls {
     clearTimeout(this.timer);this.timerDue=due;
     this.timer=setTimeout(()=>{this.timer=null;this.editDeadline=null;void this.refresh();},delay);
   }
-  invalidate(){clearTimeout(this.scrollTimer);this.scrollDeadline=this.lastScroll=null;this.dataChanged();this.guides?.clear();this.pendingHosts.clear();this.pendingAuto.clear();this.activity=null;clearTimeout(this.activityTimer);this.menu?.close(false);this.picker?.close(false);this.generation++;this.lastError=null;for(const s of this.states.values())this.remove(s);this.states.clear();this.schedule(220,false);}
+  invalidate(){clearTimeout(this.scrollTimer);this.scrollTimer=this.scrollDeadline=this.lastScroll=null;this.dataChanged();this.guides?.clear();this.pendingHosts.clear();this.pendingAuto.clear();this.activity=null;clearTimeout(this.activityTimer);this.menu?.close(false);this.picker?.close(false);this.generation++;this.lastError=null;for(const s of this.states.values())this.remove(s);this.states.clear();this.schedule(220,false);}
   remove(state){
     if(state.drafts?.size)this.detachedDrafts.set(JSON.stringify([state.graph,state.uuid]),state.drafts);
     if(state.root.contains(this.menu?.trigger))this.menu.close(false);if(state.root.contains(this.picker?.trigger))this.picker.close(false);state.host.querySelectorAll('.ll-outline-native-duplicate,.ll-outline-native-redundant').forEach(n=>{if(owned(state.host,n))n.classList.remove('ll-outline-native-duplicate','ll-outline-native-redundant');});state.documentFallback?.remove();state.root.remove();state.host.classList.remove('ll-outline-header-host');}

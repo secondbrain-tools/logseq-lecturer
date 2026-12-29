@@ -40,6 +40,7 @@ for graph in plain mixed; do
     node tests/e2e/editor/report.mjs samples-*.json
     if test "$graph" = plain; then
       node tests/e2e/editor/native.mjs
+      node tests/e2e/editor/events.mjs
     else
       export PYTHON="$ROOT/apps/lecturer-app/.venv/bin/python"
       mkdir wheel-source

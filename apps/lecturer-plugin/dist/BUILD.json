@@ -1,10 +1,10 @@
 {
   "version": "0.10.0",
   "entry": "dist/index.js",
-  "fingerprint": "1bc81d8d5fe8cd4a",
+  "fingerprint": "0de4f87646bd1e98",
   "compiler": "TypeScript 5.8.3",
   "sdk": "Official SDK injected by the Logseq desktop JS-entry loader; no bundled SDK replacement.",
-  "sha256": "4fdca3e4d81a276e86bf79dd43abf64203c9940e906bdc7327c770adafd1f5b1",
+  "sha256": "aa4412f74bc8236a779c23946260a451e0dceda64569315276bb5f060bbcb8a1",
   "sources": {
     "src/main.js": "e5cf04ac5cebbe2b837393107e39e1e8f2ca05326e2345827bc15380bac8b572",
     "src/refresh-scope.js": "3bb11166763ea58eb39be936c71701c30458a6c975685f98eaac7b2fcb3e8e98",
@@ -41,7 +41,7 @@
     "src/property-help.js": "1c5ed08ef7b6d560e614f7422806383da9e79d3dbc2a0cef84b4281fd66457bc",
     "src/theme.js": "14062ce8f9892f1e2383612247d8ec92f831552add27a9d7e5ed7dcc40eb9d78",
     "config/appearance.js": "3d1003f9af6dbc2e1e0e89df3f32eed5cd5549e0b3db49a0fd8716f7acc262a5",
-    "src/outline-controls.js": "b2cdd72594d12e8fb689e384b5831ae3400fb6de6108182c0c625fc95a819968",
+    "src/outline-controls.js": "40fb0ffdda7e038d67c56bf486e3c16eb55e4bd3e404519897f74d95cd34fb91",
     "src/authoring-scope.js": "c3d54822f540695c431b74448eacec3825e20be94a8796ae4085c59e475f8741",
     "src/structure-context.js": "ef09172e2b45f5f91e6158cfb0c586eeb7463f146894e0afe45795734468e6c8",
     "src/api.js": "f074b84564f2930ecf3581a82b357e0ae23672e75a1b19f8ed76334f3d630a32",

@@ -338,8 +338,45 @@ test('a move reporting a Slide parent reuses other models only after native conf
     await controls.readSnapshot();
     assert.deepEqual(calls.blocks.at(-1), [parent.uuid]);
     assert.equal(controls.modelCache.has(uuid(6)), !changed);
-    assert.equal(controls.modelCache.has(uuid(3)), false);
+    const child = controls.modelCache.get(uuid(3));
+    if (changed) assert.equal(child, undefined);
+    else {
+      assert.equal(child.model, null);
+      assert.equal(child.facts.parent, parent.id);
+    }
     assert.equal(calls.catalogue, 1);
+  }
+});
+
+test('a Slide move skips only verified plain children and still checks the tagged parent', async () => {
+  for (const [patch, skip] of [
+    [{}, true],
+    [{ title: '~~~js', rawTitle: '~~~js' }, false],
+    [{ refsCount: 1 }, false],
+    [{ title: 'partial' }, false],
+    [{ parent: identity(99) }, false],
+  ]) {
+    const { controls, gateway, calls } = fixture();
+    await controls.refresh();
+    const slide = {
+      ...paragraph(2),
+      tags: [{ ...identity(9), ident: 'plugin.class.logseq-lecturer/llSlide' }],
+    };
+    controls.modelCache.get(slide.uuid).model = { node: slide };
+    const child = { ...paragraph(12, 2), ...patch };
+    const read = gateway.blocks;
+    gateway.blocks = async (ids) => {
+      const rows = await read(ids);
+      return rows.map((row) => row.id === slide.id ? slide : row);
+    };
+    assert.equal(controls.dataChanged(scope(child, slide)), true);
+    await controls.readSnapshot();
+    if (skip) {
+      assert.deepEqual(calls.blocks.slice(1), [[slide.uuid]]);
+      assert.equal(controls.modelCache.get(child.uuid).model, null);
+    } else {
+      assert.equal(controls.modelCache.has(child.uuid), false);
+    }
   }
 });
 
@@ -586,20 +623,42 @@ test('during priming a new ordinary Journal does not acquire the authoring lock 
   }
 });
 
-test('scrolling with no mounted controls discovers the surviving window, without blocking active hosts', async () => {
-  const { controls, calls } = fixture();
+test('a late scroll defers the pending DOM read until the last window settles', async (t) => {
+  const { controls } = fixture();
   await controls.readSnapshot();
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: 1000 });
+  const scans = [];
+  controls.refresh = (all = true) => scans.push([Date.now(), all]);
+  controls.scheduleDOM();
+  t.mock.timers.tick(12);
   controls.lastScroll = Date.now();
-  assert.ok(controls.deferScrollingWindow());
-  const deadline = controls.scrollDeadline;
-  assert.ok(controls.deferScrollingWindow());
-  assert.equal(controls.scrollDeadline, deadline);
-  assert.deepEqual(calls.blocks, []);
-  controls.scrollDeadline = Date.now();
-  assert.ok(controls.deferScrollingWindow());
-  await new Promise((resolve) => setTimeout(resolve, 20));
+  t.mock.timers.tick(4);
+  t.mock.timers.tick(240);
+  controls.lastScroll = Date.now();
+  t.mock.timers.tick(56);
+  t.mock.timers.tick(243);
+  assert.deepEqual(scans, []);
+  t.mock.timers.tick(1);
+  assert.deepEqual(scans, [[1556, true]]);
   assert.equal(controls.scrollDeadline, null);
-  assert.equal(calls.blocks.length, 1);
+});
+
+test('continuous scrolling bounds discovery without blocking active hosts', async (t) => {
+  const { controls } = fixture();
+  await controls.readSnapshot();
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: 1000 });
+  const scans = [];
+  controls.refresh = () => scans.push(Date.now());
+  for (let i = 0; i < 3; i++) {
+    controls.lastScroll = Date.now();
+    assert.ok(controls.deferScrollingWindow());
+    assert.equal(controls.scrollDeadline, 1750);
+    t.mock.timers.tick(240);
+  }
+  assert.deepEqual(scans, []);
+  t.mock.timers.tick(30);
+  assert.deepEqual(scans, [1750]);
+  assert.equal(controls.scrollDeadline, null);
   controls.lastScroll = Date.now();
   controls.pendingAuto.set(uuid(2), {});
   assert.equal(controls.deferScrollingWindow(), false);
@@ -609,4 +668,27 @@ test('scrolling with no mounted controls discovers the surviving window, without
   controls.states.clear();
   controls.lastScroll -= 1000;
   assert.equal(controls.deferScrollingWindow(), false);
+});
+
+test('switching graphs cancels the previous scroll and permits fresh discovery', async (t) => {
+  const { controls } = fixture();
+  await controls.readSnapshot();
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: 1000 });
+  const scans = [];
+  controls.refresh = () => scans.push(Date.now());
+  controls.lastScroll = Date.now();
+  assert.ok(controls.deferScrollingWindow());
+  t.mock.timers.tick(100);
+  controls.invalidate();
+  assert.equal(controls.scrollDeadline, null);
+  assert.equal(controls.deferScrollingWindow(), false);
+  await controls.readSnapshot();
+  controls.lastScroll = Date.now();
+  assert.ok(controls.deferScrollingWindow());
+  t.mock.timers.tick(200);
+  assert.deepEqual(scans, []);
+  t.mock.timers.tick(20);
+  assert.deepEqual(scans, [1320]);
+  t.mock.timers.tick(80);
+  assert.deepEqual(scans, [1320, 1400]);
 });
