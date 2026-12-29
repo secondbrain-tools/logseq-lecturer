@@ -238,9 +238,12 @@ test('Plain edits keep Reveal and rebind the session while structural edits relo
   "from app.presentation.native_preview import SHELL;print(SHELL)"],{cwd:root,encoding:'utf8'});
  await fs.writeFile(path.join(directory,'index.html'),shell.replace('CONTEXT',JSON.stringify(context)));
  const runtime='resources/runtime';
- await fs.mkdir(path.join(directory,runtime),{recursive:true});
- for(const name of ['reveal.js','reveal.css','native-runtime.js','native-session.js','content-fit.js'])
-  await fs.copyFile(path.join(root,'app/renderer',runtime,name),path.join(directory,runtime,name));
+ await fs.cp(path.join(root,'app/renderer',runtime),path.join(directory,runtime),{recursive:true});
+ // Use the renderer's script list so a new runtime dependency exercises Preview compatibility.
+ const staged=execFileSync(path.join(root,'.venv/bin/python'),['-c',
+  "from app.renderer.runtime import stage_runtime_html;print(stage_runtime_html('<head></head><body></body>'))"
+ ],{cwd:root,encoding:'utf8'}).trim();
+ const scripts=staged.split('<body>')[1].split('</body>')[0];
  const server=await serveDirectory(directory),browser=await chromium.launch(browserOptions);
  try{
   const page=await browser.newPage();
@@ -265,8 +268,7 @@ test('Plain edits keep Reveal and rebind the session while structural edits relo
     <section class="pub-slide" id="two"><div class="pub-content">
     <div class="pub-node" data-kind="block" id="block"><div class="pub-body">${text}</div></div>
     <p class="fragment">Step</p></div></section></div></div></slide-deck>
-    ${['reveal','native-session','content-fit','native-runtime'].map(name=>
-      '<script src="resources/runtime/'+name+'.js"></script>').join('')}</body></html>`});
+    ${scripts}</body></html>`});
   });
   const ready=id=>page.waitForFunction(id=>{
    const win=document.querySelector('iframe').contentWindow;

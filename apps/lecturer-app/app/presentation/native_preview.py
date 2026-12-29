@@ -65,8 +65,8 @@ let source=null;
 function compatible(doc){
   if(!doc.querySelector('slide-deck')||doc.querySelector(
       '.pub-app-component,[data-browser-node],[data-sequence],iframe,base,template'))return false;
-  const scripts=['template/layout.js','resources/runtime/reveal.js','resources/runtime/native-session.js',
-                 'resources/runtime/content-fit.js','resources/runtime/native-runtime.js'];
+  const scripts=['template/layout.js','resources/runtime/reveal.js','resources/runtime/notes.js',
+                 'resources/runtime/native-session.js','resources/runtime/content-fit.js','resources/runtime/native-runtime.js'];
   return [...doc.scripts].every(s=>s.type==='application/json'||scripts.includes(s.getAttribute('src')));
 }
 function endsWithRuntime(doc){
