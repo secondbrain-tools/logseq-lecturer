@@ -3,7 +3,7 @@ import {DEFAULT_NATIVE_STRUCTURAL_TAGS_TEXT} from '../config/native-controls.js'
 import { errorText } from './errors.js';
 import { DEFAULT_OUTLINE_MODE } from '../config/appearance.js';
 export { errorText } from './errors.js';
-export const VERSION = "0.10.0";
+export const VERSION = "0.11.0";
 export const SETTINGS = [
   {key:'nativeStructuralTags',type:'string',default:DEFAULT_NATIVE_STRUCTURAL_TAGS_TEXT,title:'Structural tag allowlist',description:'Built-in tag IDs treated as structural, one per line. Edit in Lecturer → Appearance.'},
   {key:'compactNativeControls',type:'boolean',default:true,title:'Hide redundant native property controls',description:'Hide native property controls on nodes that only use Lecturer fields.'},

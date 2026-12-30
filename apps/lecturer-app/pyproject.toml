@@ -1,6 +1,6 @@
 [project]
 name = "logseq-lecturer"
-version = "0.10.0"
+version = "0.11.0"
 description = "Native Logseq DB publications with immutable HTML/PDF generations"
 readme = "README.md"
 license = "GPL-3.0-only"
