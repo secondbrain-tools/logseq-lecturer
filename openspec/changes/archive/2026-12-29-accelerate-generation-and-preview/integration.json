@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "change": "accelerate-generation-and-preview",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "87c42479decf02c7821cb3f228411a30f48436807b36a01f2404f3cf95bb4c30"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "9db39bae90ef88e9823d21a271d4f22956076d39b7690d3b0831bf6072fb0f3e"
+    },
+    {
+      "path": "architectural-decisions/ADR-suite-008.md",
+      "sha256": "354fa374cc074b2a46d419f06d300b54de9d239e5b93f800f224e00b64f971f3"
+    },
+    {
+      "path": "design.md",
+      "sha256": "94df61e6bda7745796a4d13aaf74e91eba61d515103befb77d4d61b28d8cb44c"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "939fda8ca3cdb94108410dfa5c99deeeb8fe3bc701f9931664e2754ae6f8c8ea"
+    },
+    {
+      "path": "evidence/baseline-combined-python.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/baseline-combined-python.json",
+      "sha256": "1af22c545313a98572f08cb33df96597c8b2c6641bb0e437538e81c2e2e28e3b"
+    },
+    {
+      "path": "evidence/baseline-heavy-browser.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/baseline-heavy-browser.json",
+      "sha256": "7111a21f497c3ce3685b570467c88abb5af430273433a98e7982ba3bcb747e0e"
+    },
+    {
+      "path": "evidence/baseline-heavy-python.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/baseline-heavy-python.json",
+      "sha256": "1fef1d0286e31cf030574a83bbadfe24ffb8d1494f3274699d76ac88fe563834"
+    },
+    {
+      "path": "evidence/baseline-small-browser.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/baseline-small-browser.json",
+      "sha256": "58effbab2cc8687525628020aecff9fb88abf79cd4712da7d7931a52cdd34f7d"
+    },
+    {
+      "path": "evidence/baseline-small-python.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/baseline-small-python.json",
+      "sha256": "df620dbae561afcf5c17794d7e0d8ab6b833d38e34a52b935f84ad4175d944c0"
+    },
+    {
+      "path": "evidence/desktop-notices/verification.md",
+      "sha256": "4d5773f5e70a3d9a58fb2aae4bf03f4386a2a1dcc8c716743af72d9bc567c4fd"
+    },
+    {
+      "path": "evidence/generation/verification.md",
+      "sha256": "fe2b738cff75e8af99bb77ee1d0dca3493f9efff1a2f4811f9fac21d239fbb03"
+    },
+    {
+      "path": "evidence/installed-auto-preview-2026-12-19.json",
+      "sha256": "6c8e5cb09b622f48d0d0566ddebea55005b5cbbca405f653f776d07fd31d0acf"
+    },
+    {
+      "path": "evidence/installed-direct-reads-2026-12-20.json",
+      "sha256": "21980feecddef47b2ba498c310d85a1048ee1b9235e9c866cabd9b2b5e8bf16e"
+    },
+    {
+      "path": "evidence/installed-edit-events-2026-12-20.json",
+      "sha256": "d6d1f28f3d9304b5c7a6c2a68b47fd59ea6d36f0fbc9af3f57d9b9b76f469bea"
+    },
+    {
+      "path": "evidence/installed-graph-checks-2026-12-19.json",
+      "sha256": "1c7fa65530b8f73f860997a6805d3b38ce1312febbd0612cf8c8efdbaf7fe6ea"
+    },
+    {
+      "path": "evidence/installed-html-only-2026-12-20.json",
+      "sha256": "32b9085645393e389eb2b1ed8e899b534bae3d8e1982fc476e148a1ba48c8c5e"
+    },
+    {
+      "path": "evidence/installed-http-reuse-2026-12-20.json",
+      "sha256": "994c0bbf87d2b69e63ff1b2162134b38311980e24337cea3a1a0619c13db352b"
+    },
+    {
+      "path": "evidence/installed-query-overlap-2026-12-20.json",
+      "sha256": "dcf8f871b88314b11099fe8925459adf92b5ec905f7a15a706cdee0501fac7ef"
+    },
+    {
+      "path": "evidence/installed-render-checks-2026-12-20.json",
+      "sha256": "7a00319fb5bf652d202ba3358bf445a4a90ddb21e5ea86a782086ca4fa513072"
+    },
+    {
+      "path": "evidence/installed-slide-phases-2026-12-20.json",
+      "sha256": "952c0b067c4661c0aac6d55eeff1e4610b34c11d362b628d37ce67278e27a224"
+    },
+    {
+      "path": "evidence/installed-slide-rendering-2026-12-20.json",
+      "sha256": "fe5ba500bed9bc9566262b7b518ee29bf918af0c30ebd0a66659d67b3fe50970"
+    },
+    {
+      "path": "evidence/protected-snapshot-9487cbf.txt",
+      "sha256": "18ef1ecc77de192920295b4f0e0c664286bce016f5bfa01387ed947dabeb318e"
+    },
+    {
+      "path": "evidence/small-preview-archive-check-2026-12-02.json",
+      "sha256": "acea8c8aba68ab767146bfaffb0838a730fa7a736a1c52c96e18778fb50c90ad"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "ec96ce5457375fba780dd0a34224fc710d213ad5321f7e8dd7a5cc684f0209fc"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "e15b3ca3f744e891913bc08e1fea5570a61fd43a966de0c49e7c4807a34009b8"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "834d187dfcad32175439d3348a5dc5f504dbfc3ab813958f30cd9b5b5e265c2c"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "e0937b97ddb68aa0a5caccf77fcf9f5f22ebd36ecb49aa13fc10fe868a4d5e12"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "b6c4138e1760e9b19f71a78d3f12d858c44ce418286877951f31314a5d6aec3a"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "All six requirements and 21 scenarios are in suite foundation. The first desktop Preview and relevant automatic change rules retain their existing owners.",
+    "files": [
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "d3ca7531abc8aa02fcf38a1ea7a5d8f1e8dadbfd4f69f9c9897330d761a5d2e6"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Follow preview already covers both modes. The implementation map, lifecycle events and history actions now distinguish completed direct builds from retained Generations. ADR-suite-008 records the accepted delivery decision.",
+    "files": [
+      {
+        "action": "reuse",
+        "source": null,
+        "target": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "6244ac382b44708223e2158e7f98281d5197e2b403364225483a7b391263cd01"
+      },
+      {
+        "action": "publish",
+        "source": "design.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "e66349494daa8cfe1ee467bcd5041a043128fab9712e9ed1c71bbb8cf74598b7"
+      },
+      {
+        "action": "publish",
+        "source": "design.md",
+        "target": "apps/lecturer-app/contracts/drafts/artifact-lifecycle-contract.json",
+        "sha256": "afdbb9ae8b27dce906ee175f5d097ef08efeba3f9e4f14d77532fc2d9e02a5ea"
+      },
+      {
+        "action": "publish",
+        "source": "architectural-decisions/ADR-suite-008.md",
+        "target": "openspec/specs/suite-foundation/architecture/ADR-suite-008.md",
+        "sha256": "83499065781e4fdf94453c39778828ca8c92fda4cdadcc8751be724aeb24e37f"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the catalog, decision index and inclusion, runtime, quality, glossary, configuration defaults and overrides, operator instructions and first Preview procedure. Related handoffs refer to the maintained requirements and decision. No schema, API key or translation change was needed.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "bbb6587f01a7abb16cc59ff953b1c5fce2841cb044d69562dc0d0977fef6080f"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "8d39071af6be95ab3502c7dc05f85092d5ad43582935e3db3408a3fae82b3129"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "18adf2deba0342cc0f3b684bed5b2a43be7acd1fc4b709c2d141331a5322c11a"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "1853661bf03b43574381d98a75bd1ec7371ee32f57836929ba92a52f384cc149"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-008.md",
+        "sha256": "252e25efbc4415ac3c5fc1bc4494e6df5650e92fb2b8ae558747be7ddbc7342b"
+      },
+      {
+        "path": "user-doc/README.md",
+        "sha256": "a8f4ad2bf4ece717ef2c8f0aba1de0468bc97b81d399ebc912ea67f0dbedc2b4"
+      },
+      {
+        "path": "apps/lecturer-app/README.md",
+        "sha256": "b6bcd0519b4af9d3d90cd27746d3843b654eeb355776dc63cc0ab227b96477c9"
+      },
+      {
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": "52f6b710939a5f4e19ecab8b2065d30b4503462da9b0470c4dfaec254345f3f3"
+      },
+      {
+        "path": "openspec/system-architecture/quality-requirements.md",
+        "sha256": "5413e2cb64a710b4074e3fd5a3b5b427ca504b1307fa3c9533b32cd48d20f0b7"
+      },
+      {
+        "path": "apps/lecturer-app/app/config.py",
+        "sha256": "57e382a24f749ae2beab628771e666d514ddca734443189bb3ca8728845d263a"
+      },
+      {
+        "path": "user-doc/first-lecture.md",
+        "sha256": "96846e5287f8914568d383f2c7d5f91aa1f90816c55afda5fa63c08f5a510e8b"
+      },
+      {
+        "path": "user-doc/present.md",
+        "sha256": "91392f8b70def3fe5bae157602efb907a1db006d2673dcfd24144e75cb84f48a"
+      },
+      {
+        "path": "user-doc/troubleshooting.md",
+        "sha256": "984d704a22b61000d1fc6d314fc933502b7026cdf949040faf2a50c9373accbc"
+      },
+      {
+        "path": "apps/lecturer-app/app/application/settings.py",
+        "sha256": "ee6f136dc1ec00078a70afee820c37362621e816baf39f97ab860a1749d45609"
+      },
+      {
+        "path": "apps/lecturer-app/app/ui/config_ui.py",
+        "sha256": "104de45fe46c096f4109605e7f2234dcec01d5259e2ff50779b7ce66a7adfc0c"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "d976043fa719be0690186bf146ef11cbf20cc40c19ce9c8413e1ae7cefd25673"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/spec.md",
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-008.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-010.md",
+      "apps/lecturer-app/contracts/drafts/artifact-lifecycle-contract.json"
+    ]
+  }
+}

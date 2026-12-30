@@ -113,22 +113,81 @@ def _window(tmp_path, issues=(), config_text=None, **state_fields):
 def _run_worker(window):
     """Run generate() on a worker while the main thread is in the Tk event loop, as in the app.
     _tkinter accepts calls from other threads only while the main thread runs mainloop()."""
-    worker = threading.Thread(target=window.generate)
+    worker = window._start_export_worker(window.generate)
     errors = []
     window.report_callback_exception = lambda *exc: errors.append(exc[1])
 
     def poll():
-        if worker.is_alive():
+        if worker.is_alive() or window._running:
             window.after(10, poll)
         else:
             window.after(50, window.quit)
 
-    window.after(0, worker.start)
     window.after(10, poll)
     window.after(10000, window.quit)
     window.mainloop()
     assert not worker.is_alive()
     assert errors == []
+
+
+@pytest.mark.parametrize("action", ["preview", "generate"])
+def test_locked_publication_can_report_progress_while_tk_waits_for_output(app, action):
+    window, ui = app
+    _connected(window)
+    entered, reading, released, shown = (threading.Event() for _ in range(4))
+    observed = {}
+
+    def export(progress, *, steps, **kwargs):
+        # The unchanged-output path calls both while holding the publication lock.
+        entered.set()
+        if not reading.wait(5):
+            raise AssertionError("The readiness check did not start")
+        progress(90, "Check Logseq graph before commit")
+        steps("commit")
+        released.set()
+        observed["shown_before_completion"] = shown.wait(5)
+        return []
+
+    def step_visible(_step):
+        observed["on_main"] = threading.current_thread() is threading.main_thread()
+        observed["progress_visible"] = bool(window.publish_page.progress_frame.winfo_manager())
+        observed["busy"] = window.generate_button.instate(["disabled"]) if action == "preview" else window._running
+        shown.set()
+
+    def read_output():
+        if not entered.is_set():
+            window.after(10, read_output)
+            return
+        reading.set()
+        observed["released_without_tk"] = released.wait(2)
+
+    def done():
+        if window._opening or window._running:
+            window.after(10, done)
+        else:
+            window.quit()
+
+    ui.generate = export
+    ui.generate_for_preview = lambda key, progress, state, **kw: export(progress, **kw)
+    with patch('app.gui.committed_generation', return_value=object()), \
+            patch('app.gui.trigger_registered_reload', return_value=False), \
+            patch.object(window.live_server_ui, 'preview_presentation', return_value='http://localhost/'), \
+            patch.object(window, '_show_run_step', side_effect=step_visible) as step:
+        if action == "preview":
+            window.start_preview_selected_presentation()
+        else:
+            window.start_generation()
+        window.after(0, read_output)
+        window.after(10, done)
+        window.after(10000, window.quit)
+        window.mainloop()
+    assert observed == {
+        "released_without_tk": True, "on_main": True, "progress_visible": True,
+        "busy": True, "shown_before_completion": True,
+    }
+    step.assert_called_once_with("commit")
+    assert "Check Logseq graph before commit" in window.log_text.get("1.0", "end")
+    assert not window._opening and not window._running
 
 
 def test_generation_touches_tk_only_from_the_main_thread(app):
@@ -285,6 +344,44 @@ def test_preview_status_follows_the_preview_server(app):
         window.live_server_ui.stop_live_server()
     assert _text(window.preview_status) == 'Preview server: idle'
     assert _menu_labels(window.preview_status.menu)[0] == 'Start preview server'
+
+
+def test_preview_worker_leaves_status_menu_and_log_to_tk(app):
+    """The connection timer can refresh the same menu while Preview starts."""
+    window, ui = app
+    processor = SimpleNamespace(publisher=SimpleNamespace(), sessions=None)
+    server = window.live_server_ui
+    callbacks = []
+    calls = []
+
+    def schedule(delay, command, *args):
+        callbacks.append((command, args))
+
+    def observe(*args):
+        calls.append(threading.current_thread())
+
+    with patch('app.ui.live_server_ui.NativePreviewService', FakePreview), \
+            patch.object(ui, 'processor', return_value=processor), \
+            patch.object(window, 'after', side_effect=schedule), \
+            patch.object(window.preview_status, 'set', side_effect=observe), \
+            patch.object(window.preview_status, 'set_actions', side_effect=observe), \
+            patch.object(window.log_text, 'insert', side_effect=observe) as log:
+        for action in (server.start_live_server, server.stop_live_server):
+            calls.clear()
+            worker = threading.Thread(target=action)
+            worker.start()
+            worker.join(timeout=3)
+            assert not worker.is_alive()
+            assert not calls
+            # Run the connection timer before handling the worker notification.
+            server.update_live_server_status()
+            assert callbacks
+            for command, args in callbacks:
+                command(*args)
+            callbacks.clear()
+            assert all(thread is threading.current_thread() for thread in calls)
+            assert len(calls) >= 4
+        log.assert_called_once_with(tk.END, 'Live preview started: ' + FakePreview(processor.publisher).url + '\n')
 
 
 def test_presentation_status_follows_the_registered_server(app):
@@ -490,6 +587,11 @@ def test_check_list_toggles_rows_and_keeps_hidden_checks():
 KEY = '00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000002'
 
 
+def _inline_export(target, *args):
+    """Advance the UI synchronously for tests sampling steps inside a scripted export."""
+    target(lambda callback, *values, **kwargs: callback(*values, **kwargs), *args)
+
+
 class SyncThread:
     """Runs the worker body on the calling thread; its ``after`` callbacks run on ``update``."""
 
@@ -652,6 +754,7 @@ def test_auto_generate_switch_states_its_status_in_text(app):
     window, _ui = app
     page = window.publish_page
     for status, on, text in (('disabled', False, 'Off'), ('monitoring 1 publication', True, 'Watching for changes'),
+                             ('monitoring (polling only)', True, 'Polling for changes'),
                              ('generating', True, 'Generating…')):
         with patch.object(type(window.auto_generator), 'status', status, create=True):
             window.auto_generate_ui.update_auto_generate_button_state()
@@ -905,6 +1008,24 @@ def _label_texts(widget):
     return [str(w.cget('text')) for w in _descendants(widget) if 'text' in w.keys()]
 
 
+def test_watcher_form_uses_defaults_only_for_missing_or_invalid_fields(app):
+    window, _ = app
+    window.yaml_config.config.pop('watcher', None)
+    editor = window.edit_config('auto-generate')
+    assert editor.poll_interval_entry.get() == '200'
+    assert editor.debounce_delay_entry.get() == '100'
+    editor.poll_interval_entry.delete(0, 'end')
+    editor.poll_interval_entry.insert(0, 'invalid')
+    editor.debounce_delay_entry.delete(0, 'end')
+    editor.debounce_delay_entry.insert(0, '350')
+    with patch.object(window.yaml_config, 'save_config'), patch('app.gui.threading.Thread', SyncThread), \
+            patch.object(window.auto_generator, 'reload_config'), patch.object(window, '_load_selection'):
+        editor.save_and_close()
+    watcher = window.yaml_config.config['watcher']
+    assert watcher['poll-interval-ms'] == 200
+    assert watcher['debounce-delay-ms'] == 350
+
+
 def test_saving_settings_keeps_the_chosen_output_folder(app, tmp_path):
     """Spec scenario "Save another Settings change" (suite-distribution)."""
     window, ui = app
@@ -1037,7 +1158,7 @@ def test_the_generation_of_a_first_preview_shows_its_progress(app):
         return []
 
     ui.generate_for_preview = generate_for_preview
-    with patch('app.gui.threading.Thread', SyncThread), \
+    with patch.object(window, '_start_export_worker', _inline_export), \
             patch('app.gui.committed_generation', return_value=object()), \
             patch.object(window.live_server_ui, 'preview_presentation', return_value='http://x'):
         window.start_preview_selected_presentation()
@@ -1230,7 +1351,28 @@ def _fake_watcher(window):
 def _automatic_run(window, *events):
     for event, payload in events:
         window.auto_generator.run_callback(event, payload)
+    # The worker enqueues events without calling Tk. Let the scheduled UI
+    # callback deliver the entire batch before inspecting the log or tray.
+    deadline = time.monotonic() + 2
+    while not window.auto_generate_ui._events.empty():
+        assert time.monotonic() < deadline, 'Auto Generate events did not reach the UI'
+        window.update()
+        if not window.auto_generate_ui._events.empty():
+            window.after(5)
     window.update()
+
+
+def test_automatic_progress_logs_without_rechecking_outputs(app):
+    window, ui = app
+    _connected(window)
+    with patch.object(ui.artifact_store, 'action', wraps=ui.artifact_store.action) as action:
+        _automatic_run(window, ('started', None), ('progress', 'Prepare presentation — started'),
+                       ('progress', 'Prepare presentation — completed in 0.02 s'))
+        action.assert_not_called()
+        log = window.log_text.get('1.0', 'end-1c')
+        assert 'Prepare presentation — started\nPrepare presentation — completed in 0.02 s' in log
+        _automatic_run(window, ('completed', []))
+        assert {call.args[1] for call in action.call_args_list} == {'presentation', 'document'}
 
 
 def test_an_automatic_generation_failure_is_shown_beside_the_switch(app):
@@ -2095,7 +2237,7 @@ def _step_run(window, ui, clock, script, targets=('presentation', 'document'), p
         return [SimpleNamespace(report=DiagnosticReport(()))]
 
     ui.generate = generate
-    with patch('app.gui.time.monotonic', clock), patch('app.gui.threading.Thread', SyncThread):
+    with patch('app.gui.time.monotonic', clock), patch.object(window, '_start_export_worker', _inline_export):
         window.start_generation()
         window.update()
     return seen
@@ -2202,7 +2344,7 @@ def _step_run_with_cancel(window, ui, clock):
         return [SimpleNamespace(report=DiagnosticReport(()))]
 
     ui.generate = generate
-    with patch('app.gui.time.monotonic', clock), patch('app.gui.threading.Thread', SyncThread):
+    with patch('app.gui.time.monotonic', clock), patch.object(window, '_start_export_worker', _inline_export):
         window.start_generation()
         window.update()
     return seen
@@ -2229,7 +2371,7 @@ def test_the_first_preview_shows_steps(app):
         return []
 
     ui.generate_for_preview = generate_for_preview
-    with patch('app.gui.threading.Thread', SyncThread), \
+    with patch.object(window, '_start_export_worker', _inline_export), \
             patch('app.gui.committed_generation', return_value=object()), \
             patch.object(window.live_server_ui, 'preview_presentation', return_value='http://x'):
         window.start_preview_selected_presentation()

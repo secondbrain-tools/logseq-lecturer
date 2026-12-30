@@ -1,3 +1,5 @@
+import {refreshScope} from './refresh-scope.js';
+import {changeNotice} from './change-notice.js';
 import {RibbonSaves} from './ribbon-saves.js';
 import {saveTextOnLeave} from './ribbon-text-input.js';
 import {formattingEntry,codeDetail} from './formatting-presentation.js';
@@ -107,13 +109,19 @@ async function main({ sdk, note }) {
   }
   async function runtime(force = false) {
     if (force) runtimePromise = null;
-    runtimePromise ??= installer.inventory().catch(error => { runtimePromise = null; throw error; });
+    if (!runtimePromise) {
+      const current = installer.inventory().catch(error => {
+        if (current === runtimePromise) runtimePromise = null;
+        throw error;
+      });
+      runtimePromise = current;
+    }
     return runtimePromise;
   }
   const decorator = new StyleController(sdk, gateway, schema, styles, runtime, () => settings, text => { $('style-status').textContent = text; }, { isBusy:()=>installer.busy });
   const defaultService=new DefaultSettings({schema,gateway,installer,store,getRuntime:runtime,onMessage:append});
   const getDefaults=token=>defaultService.get(token);
-  const authoring=new AuthoringController({gateway,installer,schema,getRuntime:runtime,enabled:()=>settings.nativeAuthoring,getDefaultSettings:getDefaults,onTagged:event=>outline.requestAutoEdit(event),onMessage:routineAware,onComplete:()=>{decorator.schedule();outline.schedule();}});
+  const authoring=new AuthoringController({gateway,installer,schema,getRuntime:runtime,beginBaseline:()=>outline.beginBaseline(),enabled:()=>settings.nativeAuthoring,getDefaultSettings:getDefaults,onTagged:event=>outline.requestAutoEdit(event),onMessage:routineAware,onComplete:()=>{decorator.schedule();outline.schedule();}});
   const ribbonSaves = new RibbonSaves();
   const outline=new OutlineControls({ribbonSaves,sdk,gateway,installer,schema,getRuntime:runtime,settings:()=>settings,openInspector:(uuid,key)=>openField(uuid,key),visibilityMigration,onMessage:append,getDefaultSettings:getDefaults,onDiagnostics:publishNativeDiagnostics});
   outline.start();
@@ -1166,9 +1174,26 @@ async function main({ sdk, note }) {
       else if (result?.catch) result.catch(error => note('Optional hook: ' + errorText(error)));
     } catch (error) { note('Optional hook: ' + errorText(error)); }
   };
-  keepOff(() => sdk.DB.onChanged(event => { outline.dataChanged(); authoring.notify(event); if (!installer.busy) {decorator.schedule();outline.schedule(220,false);} }));
-  keepOff(() => sdk.App.onRouteChanged(() => {decorator.schedule();outline.schedule();}));
+  const changes = changeNotice(globalThis.fetch, sdk);
+  off.push(changes.dispose);
+  keepOff(() => sdk.DB.onChanged(event => {
+    changes.notify(event);
+    const scope = refreshScope(event, outline.inventory?.definitions);
+    if (!scope) runtimePromise = null;
+    const refresh = outline.dataChanged(scope);
+    authoring.notify(event,scope);
+    if (!installer.busy) {
+      decorator.dataChanged(scope);
+      if (refresh) outline.scheduleEdit();
+    }
+  }));
+  // The stylesheet is graph-wide. Navigation only changes the visible hosts.
+  keepOff(() => sdk.App.onRouteChanged(() => {
+    if (decorator.lastError) decorator.schedule();
+    outline.schedule(80,false);
+  }));
   keepOff(() => sdk.App.onCurrentGraphChanged(handled(async () => {
+    changes.reset();
     hideInstallProgress(); closeReview(); setupResult(''); currentGraph = null; renderSetupStatus();
     authoring.invalidate(); ribbonSaves.invalidate(); installer.graphChanged(); runtimePromise = null; selection = null; selectionToken = null; migrationPreview=null;
     decorator.reset(); outline.invalidate();

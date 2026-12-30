@@ -141,3 +141,123 @@ def test_preview_generation_reports_its_steps(tmp_path):
     with patches[0],patches[1],patches[2],patches[3],patches[4]:
         ui.generate_for_preview(IDENTITY.key,lambda *_:None,ui.app_state,steps=steps.append)
     assert [s.label for s in steps][-1]=='Writing the output files' and {s.steps for s in steps}=={5}
+
+
+def test_preview_wakes_before_index_refresh_and_verification_is_scoped(tmp_path):
+    config = YamlConfig(tmp_path/'config.yaml')
+    state = AppState(export_directory=str(tmp_path/'out'))
+    ui = UiCalls(config, state)
+    files = ui.artifact_store.publisher.verified_files
+    assert ui.processor().publisher.verified_files is files
+
+    events = []
+    preview = Mock()
+    preview.notify_commit.side_effect = lambda identity, revision: events.append((identity, revision))
+    ui.preview_wakeups.add(preview)
+    result = SimpleNamespace(generation=SimpleNamespace(pointer={'revision': 7}))
+    with patch.object(ui.artifact_store, 'refresh_entries', side_effect=events.append):
+        ui._refresh_outputs([IDENTITY], [result])
+    assert events == [(IDENTITY, 7), [IDENTITY]]
+
+    config.config['artifact-root'] = str(tmp_path/'other')
+    changed = ui.processor()
+    assert changed.publisher.verified_files is ui.artifact_store.publisher.verified_files
+    assert changed.publisher.verified_files is not files
+
+
+def test_automatic_claims_across_processes_release_on_exit_and_reject_overlap(tmp_path):
+    import subprocess
+    import sys
+    from uuid import uuid4
+    from app.artifacts.locations import AutomaticClaims
+    from app.logseq.native import NativeDataError, PublicationIdentity
+
+    other = PublicationIdentity(IDENTITY.graph_uuid, str(uuid4()))
+    first, last = sorted([IDENTITY, other], key=lambda i: i.publication_uuid)
+    code = """
+import os, sys
+from pathlib import Path
+from app.artifacts.locations import AutomaticClaims
+from app.logseq.selection import NativeSelection
+claims = AutomaticClaims()
+claims.select(Path(sys.argv[1]), [NativeSelection.identity(sys.argv[2])])
+print('watching', flush=True)
+sys.stdin.readline()
+os._exit(0)
+"""
+    command = [sys.executable, '-c', code, str(tmp_path), last.key]
+    claims, check = AutomaticClaims(), AutomaticClaims()
+    try:
+        with subprocess.Popen(command, cwd=Path(__file__).parents[2], stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE, text=True) as process:
+            try:
+                assert process.stdout.readline().strip() == 'watching'
+                with pytest.raises(NativeDataError, match='AUTO_GENERATE_IN_USE'):
+                    claims.select(tmp_path, [first, last])
+                # The free member must have been rolled back on conflict.
+                check.select(tmp_path, [first])
+                claims.select(tmp_path/'other', [last])
+            finally:
+                process.stdin.close()
+                process.wait(timeout=10)
+        claims.select(tmp_path, [last, last])
+        claims.select(tmp_path, [last])
+        check.select(tmp_path/'other', [last])
+    finally:
+        claims.close()
+        check.close()
+
+
+def test_desktop_auto_generate_refuses_second_monitor_and_releases_on_switch(tmp_path):
+    from threading import Event
+    from uuid import uuid4
+    from app.logseq.native import NativeDataError, PublicationIdentity
+    from app.ui.failure_text import describe
+    from app.watcher.auto_generator import AutoGenerator
+
+    other = PublicationIdentity(IDENTITY.graph_uuid, str(uuid4()))
+    config = YamlConfig(tmp_path/'config.yaml')
+    config.config['watcher']['debounce-delay-ms'] = 50
+    def desktop(key):
+        state = AppState(selected_presentations=[key], export_directory=str(tmp_path/'export'))
+        ui = UiCalls(config, state)
+        worker = AutoGenerator(ui, config)
+        worker.page_monitor.start_monitoring = Mock()
+        worker.template_monitor.start_monitoring = Mock()
+        worker.run_callback = Mock()
+        ui.processor = Mock(return_value=SimpleNamespace())
+        return worker
+
+    first, second = desktop(IDENTITY.key), desktop(IDENTITY.key)
+    completed = Event()
+    def report(event, payload):
+        if event == 'completed':
+            completed.set()
+    second.run_callback.side_effect = report
+    try:
+        with patch('app.ui.ui_calls.generation.generate', return_value=[]) as export:
+            first.enable()
+            with pytest.raises(NativeDataError, match='AUTO_GENERATE_IN_USE') as conflict:
+                second.enable()
+            assert 'Another Lecturer window' in describe(conflict.value)
+            assert not second.is_enabled
+            second.page_monitor.start_monitoring.assert_not_called()
+            second.template_monitor.start_monitoring.assert_not_called()
+            second.ui_calls.app_state.selected_presentations = [other.key]
+            second.enable()
+            assert completed.wait(5)
+            second.ui_calls.app_state.selected_presentations = [IDENTITY.key]
+            second.update_monitored_presentations()
+            second.thread.join(timeout=5)
+            assert not second.thread.is_alive() and not second.is_enabled
+            assert second.last_error == 'AUTO_GENERATE_IN_USE'
+            assert second.ui_calls.processor.call_count == 1
+            first.disable()
+            completed.clear()
+            second.enable()
+            assert completed.wait(5)
+            assert export.called
+    finally:
+        first.disable()
+        second.disable()
+    assert 'newer export' in describe(NativeDataError('GENERATION_SUPERSEDED'))

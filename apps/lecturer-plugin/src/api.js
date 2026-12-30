@@ -212,13 +212,14 @@ export class LogseqGateway {
   async addBlockTag(uuid, tag) { return this.sdk.Editor.addBlockTag(uuid, entityUuid(tag)); }
   async removeBlockTag(uuid, tag) { return this.sdk.Editor.removeBlockTag(uuid, entityUuid(tag)); }
   async block(uuid) { return this.byUuid(uuid); }
-  async blocks(uuids) {
+  async blocks(uuids, {attributes=null} = {}) {
+    const pattern=attributes?'['+['db/id',...attributes].map(identLiteral).join(' ')+']':'[*]';
     const unique=[...new Set(uuids)];
     for(const uuid of unique)if(!UUID_RE.test(uuid))throw new Error('Invalid entity UUID.');
     const result=[];
     for(let i=0;i<unique.length;i+=100){
       const input='['+unique.slice(i,i+100).map(uuid=>`#uuid "${uuid}"`).join(' ')+']';
-      result.push(...(await this.rows('[:find (pull ?e [*]) :in $ [?uuid ...] :where [?e :block/uuid ?uuid]]',input)).map(r=>r[0]));
+      result.push(...(await this.rows(`[:find (pull ?e ${pattern}) :in $ [?uuid ...] :where [?e :block/uuid ?uuid]]`,input)).map(r=>r[0]));
     }
     return result;
   }

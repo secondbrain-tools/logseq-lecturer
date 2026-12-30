@@ -12,6 +12,8 @@ npm run build
 npm run build:appimage
 ```
 
+`npm run dev:app` starts the app without reviewing dependencies. Run `npm run check` to check the inventory. Run `npm run build` to generate or refresh the notices for the desktop Help menu.
+
 Load apps/lecturer-plugin as an unpacked Logseq plugin after building. Release users load the extracted plugin ZIP. Enable the Logseq HTTP API and configure its token in the Lecturer app. Runtime identity, typed fields and existing user configuration remain stable.
 
 ## Demo graph

@@ -40,27 +40,62 @@ class GroupMembers:
 class NativeRepository:
     def __init__(self,gateway:NativeGateway):
         self.gateway=gateway;self.contract=load_contracts()['authoring-contract.json'];self.types={t['key']:t for t in self.contract['types']}
+        self._publication_hints=local()
         self._passes=local();self._schema_lock=RLock();self._schema_cache=None
     @contextmanager
-    def read_pass(self,session,*,cancel=None):
-        previous=getattr(self._passes,'active',None)
-        self._passes.active=(session,{})
+    def _row_cache(self, session):
+        previous = getattr(self._passes, 'active', None)
+        self._passes.active = (session, {})
         try:
-            with self.gateway.read_batch(session,cancel=cancel):yield
-        finally:self._passes.active=previous
+            yield
+        finally:
+            self._passes.active = previous
+
+    @contextmanager
+    def read_pass(self, session, *, cancel=None):
+        with self._row_cache(session), self.gateway.read_batch(session, cancel=cancel):
+            yield
+
+    @contextmanager
+    def dependency_pass(self, identity, session, *, cancel=None):
+        """Use one graph-scoped query when the watcher already knows its parents."""
+        if (identity.publication_uuid, 'parent') not in self._hints(session).plans:
+            with self.read_pass(session, cancel=cancel):
+                yield {}
+            return
+        # The marker belongs to the same query as these rows. There is no
+        # enclosing gateway batch, so any extra reads retain both host checks.
+        with self._row_cache(session):
+            yield self.prefetch_lookup(identity, 'parent', session=session, cancel=cancel)
+            self.gateway.assert_current(session, cancel=cancel, validate_host=False)
+
     def _pass_rows(self,session):
         active=getattr(self._passes,'active',None)
         return active[1] if active is not None and active[0]==session else {}
-    def _rows(self,query,session,cancel=None):
-        value=self.gateway.query(query,session=session,cancel=cancel).value
-        if not isinstance(value,tuple) or any(not isinstance(r,tuple) or len(r)!=1 or not isinstance(r[0],Mapping) for r in value):raise NativeDataError('NATIVE_QUERY_SHAPE')
-        rows=tuple(r[0] for r in value)
+    def seed_metadata(self, snapshot, session):
+        """Reuse only support rows from the same automatic observation chain."""
+        if snapshot.session != session:
+            raise NativeDataError('SNAPSHOT_GRAPH_MISMATCH')
+        self._pass_rows(session).update({key: row for key,row in snapshot.entities.items()
+                                       if row['uuid'] not in snapshot.children or row['uuid'] == snapshot.root_uuid})
+
+    def _rows(self, query, session, cancel=None, *, observe=False):
+        if observe:
+            rows = self.gateway.observe_rows(query, session=session, cancel=cancel)
+            if any(type(row.get('id')) is not int for row in rows):
+                raise NativeDataError('NATIVE_QUERY_SHAPE')
+        else:
+            value = self.gateway.query(query, session=session, cancel=cancel).value
+            if not isinstance(value, tuple) or any(not isinstance(r, tuple) or len(r) != 1
+                                                   or not isinstance(r[0], Mapping) for r in value):
+                raise NativeDataError('NATIVE_QUERY_SHAPE')
+            rows = tuple(r[0] for r in value)
         self._pass_rows(session).update({row['id']:row for row in rows})
         return rows
     def pull_uuids(self,uuids,*,session=None,cancel=None):
         session=session or self.gateway.session;keys=list(dict.fromkeys(native_uuid(v) for v in uuids))
-        cached={r['uuid']:r for r in self._pass_rows(session).values()};result={k:cached[k] for k in keys if k in cached};keys=[k for k in keys if k not in result]
-        if result:self.gateway.assert_current(session,cancel=cancel)
+        cached={r['uuid']:r for r in self._pass_rows(session).values() if r.get('uuid')};result={k:cached[k] for k in keys if k in cached};keys=[k for k in keys if k not in result]
+        if result:self.gateway.assert_current(session,cancel=cancel,validate_host=False)
         for start in range(0,len(keys),100):
             terms=' '.join('[?e :block/uuid #uuid "'+v+'"]' for v in keys[start:start+100])
             for row in self._rows('[:find (pull ?e [*]) :where (or '+terms+')]',session,cancel):
@@ -72,7 +107,7 @@ class NativeRepository:
         session=session or self.gateway.session;keys=list(dict.fromkeys(ids));result={}
         if any(type(v) is not int or v<=0 for v in keys):raise NativeDataError('NATIVE_ENTITY_ID_INVALID')
         cached=self._pass_rows(session);result={k:cached[k] for k in keys if k in cached};keys=[k for k in keys if k not in result]
-        if result:self.gateway.assert_current(session,cancel=cancel)
+        if result:self.gateway.assert_current(session,cancel=cancel,validate_host=False)
         for start in range(0,len(keys),100):
             values=' '.join(map(str,keys[start:start+100]))
             query='[:find (pull ?e [*]) :where [?e :block/uuid ?uuid] [(contains? #{'+values+'} ?e)]]'
@@ -117,6 +152,83 @@ class NativeRepository:
             raw=bindings.entities.get(value,{})
             pending.extend(entity_id(t) for t in raw.get(':logseq.property.class/extends',()))
         return frozenset(found)
+    def _hints(self, session):
+        hints = self._publication_hints
+        if getattr(hints, 'session', None) != session:
+            hints.session = session
+            hints.paths = {}
+            hints.plans = {}
+        return hints
+
+    def remember_lookup(self, identity, field, groups, support, schema, *, session):
+        """Keep bounded query arguments only. Never reuse rows across passes."""
+        plans = self._hints(session).plans
+        key = (identity.publication_uuid, field)
+        if key not in plans and len(plans) >= 128:
+            plans.pop(next(iter(plans)))
+        if not groups or len(groups) > 256 or any(type(n) is not int or n <= 0 for n in groups):
+            plans.pop(key, None)
+            return
+        groups = frozenset(groups)
+        extra = [identity.publication_uuid]
+        for number, row in support.items():
+            if number in schema.entities or entity_id(row.get(field)) in groups:
+                continue
+            if row.get('uuid') and row['uuid'] != identity.publication_uuid:
+                extra.append(native_uuid(row['uuid']))
+                if len(extra) == 100:
+                    break
+        plans[key] = (groups, tuple(extra))
+
+    def prefetch_lookup(self, identity, field, *, session, cancel):
+        """Fetch current group membership and likely references together.
+
+        Only the requested groups are complete, including those now empty.
+        Other references are available through the normal pass-local row cache.
+        """
+        plan = self._hints(session).plans.get((identity.publication_uuid, field))
+        if not plan:
+            return {}
+        groups, extra = plan
+        attr = {'parent': ':block/parent', 'page': ':block/page'}[field]
+        terms = [f'[?e {attr} {number}]' for number in sorted(groups)]
+        terms.extend(f'[?e :block/uuid #uuid "{uuid}"]' for uuid in extra)
+        observe = field == 'parent'
+        query = ' '.join(terms)
+        if not observe:
+            query = '[:find (pull ?e [*]) :where (or ' + query + ')]'
+        result = {number: [] for number in groups}
+        seen = set()
+        for row in self._rows(query, session, cancel, observe=observe):
+            uuid = row.get('uuid')
+            if uuid in seen:
+                raise NativeDataError('NATIVE_UUID_AMBIGUOUS', uuid)
+            if uuid is not None:
+                seen.add(uuid)
+            number = entity_id(row.get(field))
+            if number in result:
+                result[number].append(row)
+        return result
+
+    def publication_root(self, identity, schema, *, session, cancel=None):
+        """Read the root and likely ancestors together inside the current read pass."""
+        uuid = identity.publication_uuid
+        hints = self._hints(session)
+        # Only UUIDs survive a pass. Follow today's parent IDs in recycled(),
+        # which fetches any new links after a move or a missing hint.
+        rows = self.pull_uuids([uuid, *hints.paths.get(uuid, ())], session=session, cancel=cancel)
+        root = rows.get(uuid)
+        if root is None:
+            raise NativeDataError('PUBLICATION_MISSING', uuid)
+        ancestors = {}
+        if (not self.is_outline_node(root) or 'publication' not in self.kinds(root, schema)
+                or self.recycled(root, session=session, cancel=cancel, ancestors=ancestors)):
+            raise NativeDataError('PUBLICATION_TAG_REQUIRED', uuid)
+        if len(hints.paths) >= 128 and uuid not in hints.paths:
+            hints.paths.pop(next(iter(hints.paths)))
+        hints.paths[uuid] = tuple(row['uuid'] for row in ancestors.values() if row)[:99]
+        return root
+
     def recycled(self,row,*,session=None,cancel=None,ancestors=None):
         """Whether the row is in Logseq's recycle bin: it or a node of its parent chain carries
         `:logseq.property/deleted-at` (openspec recycled-pages). Links missing from `ancestors` are
@@ -264,7 +376,7 @@ class NativeRepository:
         orders=[r.get('order') for r in rows]
         if any(not isinstance(v,str) for v in orders) or len(set(orders))!=len(orders):raise NativeDataError('NATIVE_ORDER_INVALID',uuid)
         return tuple(sorted(rows,key=lambda row:row['order']))
-    def page_outline(self,root,*,session=None,cancel=None):
+    def page_outline(self,root,*,session=None,cancel=None,prefetched=None):
         """Read flat native page rows including properties in one query.
 
         Block publications use their carrier page; the caller selects only the
@@ -275,7 +387,10 @@ class NativeRepository:
         if type(page) is not int or page<=0:raise NativeDataError('NATIVE_PAGE_MISSING',root['uuid'])
         query='[:find (pull ?e [*]) :where [?e :block/page '+str(page)+']]'
         children={}
-        for row in self._rows(query,session,cancel):
+        rows = (prefetched or {}).get(page)
+        if rows is None:
+            rows = self._rows(query, session, cancel)
+        for row in rows:
             if self.is_outline_node(row):children.setdefault(entity_id(row.get('parent')),[]).append(row)
         return children
     def children_for(self,parents,*,session=None,cancel=None):

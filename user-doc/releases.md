@@ -82,8 +82,9 @@ list before sharing any archive.
    the Release review section of `LICENSES.md` to record the evidence, inventory
    digest and explicit approval. An empty list alone does not grant approval.
    Do not approve incomplete native provenance or treat the preview as a verified
-   release. Changed inputs require fresh review and changed candidate bytes
-   require new qualification.
+   release. Review dependency, license and notice changes. Editing existing
+   project source or templates under the same terms preserves the inventory
+   approval. Rebuild and qualify any changed candidate bytes.
 
 ## Publish manually
 

@@ -1,5 +1,6 @@
 """Tk controls for the in-process manifest preview server."""
 import tkinter as tk
+from threading import current_thread
 from pathlib import Path
 import webbrowser
 from app.presentation.native_preview import NativePreviewService
@@ -9,6 +10,21 @@ class LiveServerUI:
     def __init__(self,app_instance,export_dir_var,log_text,auto_generator,on_status=lambda running,url:None):
         # on_status(running, url) updates the window's Preview status item.
         self.app=app_instance;self.export_dir=export_dir_var;self.log_text=log_text;self.auto_generator=auto_generator;self.on_status=on_status;self.live_server=None;self._processor=None
+        self._ui_thread = current_thread()
+
+    def _server_changed(self, message=None):
+        # Preview can start the server on a worker. The connection timer
+        # rebuilds this same menu, so each update must run entirely on Tk.
+        def refresh():
+            self.update_live_server_status()
+            if message:
+                self.log_text.insert(tk.END, message)
+
+        if current_thread() is self._ui_thread:
+            refresh()
+        else:
+            self.app.after(0, refresh)
+
     def toggle_live_server(self):
         if self.is_live_server_running():self.stop_live_server()
         else:self.start_live_server()
@@ -18,17 +34,21 @@ class LiveServerUI:
             self.live_server=NativePreviewService(self._processor.publisher,sessions=self._processor.sessions).start()
             self.app.uiCalls.preview_wakeups.add(self.live_server)
             self.auto_generator.live_server=self.live_server
-            self.update_live_server_status()
-            self.log_text.insert(tk.END,'Live preview started: '+self.live_server.url+'\n')
+            self._server_changed(f'Live preview started: {self.live_server.url}\n')
         except Exception as error:
-            self.stop_live_server();self.log_text.insert(tk.END,'Live preview failed: '+str(error)+'\n')
-    def stop_live_server(self):
+            self.stop_live_server(message=f'Live preview failed: {error}\n')
+
+    def stop_live_server(self, *, message=None):
         if self.live_server is not None:
             self.live_server.close()
             self.app.uiCalls.preview_wakeups.discard(self.live_server)
         self.live_server=None;self._processor=None;self.auto_generator.live_server=None
-        self.update_live_server_status()
-    def is_live_server_running(self):return self.live_server is not None and self.live_server.server is not None
+        self._server_changed(message)
+
+    def is_live_server_running(self):
+        server = self.live_server
+        return server is not None and server.server is not None
+
     def update_live_server_for_new_directory(self):
         if self.is_live_server_running():
             directory = self.export_dir.get()
@@ -38,7 +58,10 @@ class LiveServerUI:
                 self.stop_live_server()
                 self.start_live_server()
     def update_live_server_status(self):
-        running=self.is_live_server_running();self.on_status(running,self.live_server.url if running else None)
+        server = self.live_server
+        running = server is not None and server.server is not None
+        self.on_status(running, server.url if running else None)
+
     def open_in_browser(self):
         if self.is_live_server_running():webbrowser.open(self.live_server.url)
     def ensure_live_server_for_current_selection(self):

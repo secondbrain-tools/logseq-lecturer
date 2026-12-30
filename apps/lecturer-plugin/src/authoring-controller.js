@@ -7,12 +7,13 @@ import {eventEdits,syncNativeType,nativeTypeKey} from './native-type.js';
 import {initializeDefaults} from './authoring-defaults.js';
 import {tagKeyClosure} from './style-engine.js';
 import {familyState} from './tag-selector.js';
+import {unchangedTags} from './refresh-scope.js';
 import {authoringSnapshot,snapshotEdit,changedSnapshotIds} from './authoring-changes.js';
 export class AuthoringController {
-  constructor({gateway,installer,schema,getRuntime,enabled=()=>true,onMessage=()=>{},onComplete=()=>{},getDefaultSettings=()=>({}),onTagged=()=>{}}) {
-    Object.assign(this,{gateway,installer,schema,getRuntime,enabled,onMessage,onComplete,getDefaultSettings,onTagged});
+  constructor({gateway,installer,schema,getRuntime,enabled=()=>true,onMessage=()=>{},onComplete=()=>{},getDefaultSettings=()=>({}),onTagged=()=>{},beginBaseline=()=>null}) {
+    Object.assign(this,{gateway,installer,schema,getRuntime,enabled,onMessage,onComplete,getDefaultSettings,onTagged,beginBaseline});
     this.pending=new Map();this.running=false;this.timer=null;this.disposed=false;this.generation=0;this.activeIds=new Set();
-    this.snapshots=new Map();this.baselineGraph=null;this.priming=null;this.snapshotNotice=false;
+    this.snapshots=new Map();this.baselineGraph=null;this.priming=null;this.snapshotNotice=false;this.refreshAfterBusy=false;
   }
   async prime() {
     if(this.disposed||!this.enabled()||this.installer.busy)return false;
@@ -22,13 +23,16 @@ export class AuthoringController {
       const graph=await this.gateway.graphToken();
       if(this.baselineGraph===graph)return true;
       const inv=await this.getRuntime(),known=new Map([...inv.tags].map(([key,e])=>[entityId(e),key]));
-      const edges=await this.gateway.parentEdges();
+      const edges=known.size?await this.gateway.parentEdges():[];
       const candidates=[...new Set([...known.keys(),...edges.flat()])].filter(id=>tagKeyClosure([id],known,edges).length);
       const definitions=new Set([...inv.tags.values(),...inv.properties.values(),...inv.choices.values()].map(entityId));
-      const nodes=await this.gateway.taggedNodes(candidates),baseline=new Map();
+      const publish=this.beginBaseline();
+      const nodes=candidates.length?await this.gateway.taggedNodes(candidates):[],baseline=new Map();
       for(const node of nodes){const snap=authoringSnapshot(node,inv);if(snap&&!entityIdent(node)&&!definitions.has(snap.id))baseline.set(snap.id,snap);}
       if(this.disposed||!this.enabled()||generation!==this.generation||graph!==await this.gateway.graphToken())return false;
       this.snapshots=baseline;this.baselineGraph=graph;
+      this.typeIdent=entityIdent(inv.properties.get('block_type'));
+      publish?.(graph,candidates,nodes);
       this.onMessage(`Start-value tracking ready: ${baseline.size} existing Lecturer node(s) recorded read-only. New tag changes are tracked; existing empty fields are not backfilled.`);
       return true;
     })();
@@ -41,10 +45,26 @@ export class AuthoringController {
     this.pending.set(id,old?{id,tags:old.tags||next.tags,type:old.type||next.type,snapshot:old.snapshot||next.snapshot,
       addedTags:[...new Set([...(old.addedTags??[]),...(next.addedTags??[])])]}:next);
   }
-  notify(event) {
+  notify(event,scope) {
     if(this.disposed||!this.enabled())return;
+    // A complete untagged post-image cannot add a tag or request a type.
+    // Previously tracked tags/types and in-flight work still need read-back.
+    if(scope && (this.baselineGraph || (this.priming && scope.plain)) && !this.installer.busy){
+      const blocks=scope.rows.filter(row=>{
+        const before=this.snapshots.get(row.id);
+        if(this.activeIds.has(row.id)||this.pending.has(row.id))return true;
+        if(scope.nativeView && before?.uuid===row.uuid && !before.type.length &&
+            before.tags.length===1 && before.tags[0]===row.tags?.[0]?.id)return false;
+        if(scope.tagged?.has(row.uuid))return !unchangedTags(row,before,scope.rows.length>scope.tagged.size?this.typeIdent:null);
+        return before && (before.uuid!==row.uuid || before.tags.length || before.type.length);
+      });
+      if(!blocks.length)return;
+      event={...event,blocks};
+    }
     // Queuing while another Lecturer operation is busy is safe: no writes are
     // made until exclusive processing. Dropping these events loses page tags.
+    // main.js cannot schedule its normal refresh during exclusive operations.
+    if(this.installer.busy)this.refreshAfterBusy=true;
     for(const [id,next] of eventEdits(event))this.enqueue(id,next);
     const ids=changedSnapshotIds(event);
     if(ids.length&&!this.snapshotNotice){this.snapshotNotice=true;this.onMessage('DB changed-node events detected without transaction datoms; using stored tag snapshots for start values and type controls.');}
@@ -54,7 +74,7 @@ export class AuthoringController {
     this.schedule();
   }
   schedule(){if(!this.pending.size||this.timer||this.disposed)return;this.timer=setTimeout(()=>{this.timer=null;void this.flush();},180);}
-  invalidate(){this.generation++;this.pending.clear();this.snapshots.clear();this.baselineGraph=null;this.priming=null;clearTimeout(this.timer);this.timer=null;}
+  invalidate(){this.refreshAfterBusy=false;this.generation++;this.pending.clear();this.snapshots.clear();this.typeIdent=null;this.baselineGraph=null;this.priming=null;clearTimeout(this.timer);this.timer=null;}
   async flush() {
     if(!this.enabled()){this.pending.clear();return;}
     if(this.disposed||this.running||!this.pending.size)return;
@@ -63,7 +83,8 @@ export class AuthoringController {
     try {
       const inv=await this.getRuntime();
       if(!inv.properties.has('block_type')||!inv.properties.has('date_mode')){this.pending.clear();return;}
-      const known=new Map([...inv.tags].map(([k,e])=>[entityId(e),k])),edges=await this.gateway.parentEdges();
+      const known=new Map([...inv.tags].map(([k,e])=>[entityId(e),k]));
+      let edges, refresh=false;
       const selector=this.schema.selectors.find(s=>s.nativeProperty==='block_type');
       const definitions=new Set([...inv.tags.values(),...inv.properties.values(),...inv.choices.values()].map(entityId));
       // A delayed initial read must not reinterpret existing tagged pages as new.
@@ -90,6 +111,12 @@ export class AuthoringController {
                 addedTags:[...new Set([...queued.addedTags,...delta.addedTags])]};
             }
             const snapshot=authoringSnapshot(node,inv);if(snapshot)this.snapshots.set(id,snapshot);
+            // The incoming DB event already scheduled an outline and style refresh.
+            // No tag/type work means no writes to read back and no second refresh.
+            if(!edit.tags&&!edit.type&&!edit.addedTags.length)return;
+            refresh=true;
+            edges??=await this.gateway.parentEdges();
+            if(generation!==this.generation)return;
             const present=referenceIds(attr(node,'block/tags'));
             const added=tagKeyClosure(edit.addedTags.filter(id=>present.includes(id)),known,edges);
             if(added.length){
@@ -112,7 +139,10 @@ export class AuthoringController {
         }catch(error){this.onMessage(`Native authoring control stopped for entity ${id}: ${error.message}`);}
         finally{this.activeIds.delete(id);}
       }
-      this.onComplete();
+      if(generation===this.generation&&(refresh||this.refreshAfterBusy)){
+        this.refreshAfterBusy=false;
+        this.onComplete();
+      }
     }catch(error){if(generation===this.generation){this.pending.clear();this.onMessage(`Native authoring controls paused: ${error.message}`);}}
     finally{this.running=false;this.schedule();}
   }

@@ -26,14 +26,26 @@ class ContentCache:
             self._items.move_to_end(key)
             return item[0]
 
-    def put(self,key,value,*,size=0):
+    def put_if_current(self, key, expected, replacements):
+        """Install related metadata only if no foreground job replaced the base."""
+        with self._lock:
+            if self.get(key) is not expected:
+                return False
+            for name, value in replacements.items():
+                self.put(name, value)
+            return True
+
+    def put(self,key,value,*,size=0,evict_first=False):
         if size>self.max_bytes:return
         with self._lock:
             old=self._items.pop(key,None)
             if old:self._bytes-=old[1]
-            self._items[key]=(value,size);self._bytes+=size
+            self._items[key]=(value,size,evict_first);self._bytes+=size
             while len(self._items)>self.max_entries or self._bytes>self.max_bytes:
-                _,(_,amount)=self._items.popitem(last=False);self._bytes-=amount
+                # Prefer the oldest disposable entry, including the incoming
+                # entry itself if it would displace more reusable inputs.
+                victim = next((k for k, item in self._items.items() if item[2]), next(iter(self._items)))
+                self._bytes -= self._items.pop(victim)[1]
 
 
 class ObservedMetadata(Mapping):

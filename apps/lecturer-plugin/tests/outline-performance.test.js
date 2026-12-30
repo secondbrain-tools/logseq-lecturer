@@ -122,3 +122,28 @@ test('repeated reads stop after the last delay and another error is not repeated
   other.gateway.blocks=async()=>{throw new Error('Permission denied');};
   await other.c.refresh();assert.equal(other.c.timer,null);
 });
+
+test('an edit burst shares a bounded trailing read including DOM mutations',t=>{
+  const {c}=fixture(1);
+  let now=100;
+  t.mock.method(Date,'now',()=>now);
+  try{
+    c.scheduleDOM();assert.ok(c.domTimer);
+    for(now of [100,500,900,1300,1500]){
+      c.dataChanged();c.scheduleEdit();c.scheduleDOM();
+      assert.equal(c.timerDue,Math.min(now+500,1600));
+      assert.equal(c.domTimer,null);
+    }
+    assert.equal(c.revision,5);
+    assert.equal(c.pendingHosts.size,1);
+  }finally{clearTimeout(c.timer);clearTimeout(c.domTimer);}
+});
+
+test('visible parent rows satisfy pulls only for the current outline revision',async()=>{
+  let calls=0;
+  const gateway={pull:async id=>({id,title:'new '+(++calls)})};
+  const reads=outlineReadSnapshot(gateway);
+  reads.rememberBlocks([{'db/id':3,title:'visible'}]);
+  assert.equal((await reads.pull(3)).title,'visible');
+  assert.equal((await outlineReadSnapshot(gateway).pull(3)).title,'new 1');
+});

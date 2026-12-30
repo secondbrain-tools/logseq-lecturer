@@ -12,6 +12,7 @@ from app.logseq.native import fingerprint
 from app.performance import ContentCache,implementation_digest
 
 _html_cache=ContentCache()
+_registry_cache=ContentCache(max_bytes=8*1024*1024)
 
 STYLES={'ieee':'ieee','apa':'apa','mla':'modern-language-association','harvard':'harvard-cite-them-right','chicago-author-date':'chicago-author-date'}
 
@@ -118,6 +119,12 @@ def format_registry(records,order,*,style='ieee',citation_style='author-year',cu
         cache_key=fingerprint({'implementation':implementation if implementation is not None else implementation_digest(),'compiler':compiler_version(),
             'inputs':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in work.iterdir()}})
         if cancel is not None and cancel.is_set():raise NativeDataError('GENERATION_CANCELLED')
+        # UUIDs and marker policy can differ for identical compiler inputs.
+        registry_key = (cache_key, tuple(order), style, citation_style, hashlib.sha256(custom_csl or b'').digest())
+        if workspace is None:
+            registry = _registry_cache.get(registry_key)
+            if registry is not None:
+                return registry
         cached=_html_cache.get(cache_key)
         html=cached[1] if isinstance(cached,tuple) and len(cached)==2 and isinstance(cached[1],bytes) and hashlib.sha256(cached[1]).hexdigest()==cached[0] else None
         try:
@@ -147,7 +154,10 @@ def format_registry(records,order,*,style='ieee',citation_style='author-year',cu
             for name in ('works.yml','canonical.typ','custom.csl'):
                 if (work/name).exists():(workspace/name).write_bytes((work/name).read_bytes())
             (workspace/'canonical.html').write_bytes(html);(workspace/'canonical.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
-        return immutable(result)
+        registry = immutable(result)
+        if workspace is None:
+            _registry_cache.put(registry_key, registry, size=len(html))
+        return registry
 
 def scoped_registry(plan,*,workspace=None,custom_csl=None,cancel=None,timeout=120,implementation=None):
     root=plan.roots[0] if plan.roots else None;settings=root.settings if root else {}

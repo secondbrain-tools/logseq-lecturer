@@ -4,7 +4,7 @@
 
 | Process | Owning boundary | Binding |
 | --- | --- | --- |
-| Install schema / Edit lecture | Authoring | src/main.js composes SchemaInstaller, model, SDK API and settings store; outline/inspector use ribbonModel/ribbonPlacement metadata with shared ribbon groups/details, and outlineModel and shared RibbonSaves → saveOutlineField with injected formatting-context ancestry reads; src/setup-status.js derives Setup status, schema fingerprint and plan summaries without host I/O, and main.js composes it with the settings store and injects the fingerprint into SchemaInstaller |
+| Install schema / Edit lecture | Authoring | `src/main.js` routes native changes through `refreshScope` to the outline, styles and authoring controller. It composes SchemaInstaller, model, SDK API and settings store; outline/inspector use ribbonModel/ribbonPlacement metadata with shared ribbon groups/details, and outlineModel and shared RibbonSaves → saveOutlineField with injected formatting-context ancestry reads; src/setup-status.js derives Setup status, schema fingerprint and plan summaries without host I/O, and main.js composes it with the settings store and injects the fingerprint into SchemaInstaller |
 | Capture snapshot | Publishing acquisition | Desktop `app.ui.ui_calls.UiCalls` and the command line (`app.cli.composition.connect`) compose `app.logseq.gateway.NativeGateway` with an authenticated `Endpoint` and `http_transport`. `NativeGateway.connect` checks the reported host version, DB capability, graph identity and required native reads before establishing the session used by the repository and snapshot acquisition. |
 | Plan output | Publishing planning | app.authoring.boundary.validate_model → NativeAdapter → TargetPlanner |
 | Publish direct output / Publish generation | Publishing application and composition | `app.native_processor.NativeProcessor` selects `DirectPublisher` or the existing `GenerationPublisher` staging path for `OutputLifecycle` and binds shared renderers and compiler. |
@@ -23,13 +23,51 @@ Desktop `app.ui.ui_calls.UiCalls` resolves the selected Output Directory. The co
 
 `GenerationStage.commit` validates the immutable closure and publishes its pointer. `GenerationPublisher.reconcile_build` repairs missing stable files from that closure. `DirectStage.commit` validates requested output and installs it through the writer's recovery journal. `published.read_direct` interprets the completed build state. Desktop opening, detached startup, Artifact actions and Preview consume the mode-aware reader. The executable dependency graph rejects concrete writer, location and direct publisher imports from the application lifecycle. Filesystem, resource delivery, installed CLI and desktop checks exercise the bound adapters.
 
-Follow preview enters through desktop eligibility in `app.presentation.opening._presentation_generation` or the stable live route. `NativePreviewService.open_publication` verifies the declared HTML entrypoint of the selected completed output. Resource delivery uses `_open_resource` and `_verify_resource` to validate the opened file for the authorized dependency. The direct route checks the current build under the Lecture lock before opening a file. History and pinned routes retain Generation selection, resource scope and lease behavior.
+### Automatic capture and publication
+
+`app.gui` supplies `app.logseq.change_notice.listen` to `AutoGenerator`. Its `PageMonitor` accepts eligible paired observations from the plugin for the selected graph and Lecture. A delivery gap requires reconciliation. Independent polling still checks membership and dependencies. `TemplateMonitor` tracks design resources separately so an outline edit can reuse unchanged templates while `TargetSnapshotBuilder` resolves the current Slide sequence.
+
+`UiCalls.automatic_session` claims the selected Lectures at the artifact root and supplies `UiCalls.generate_automatic` to the worker. The desktop reads the watcher intervals through `app.application.settings`. `NativeProcessor.export` pins a local session with `NativeGateway.export_reads`. Manual Generate checks the live graph before accepting each Lecture's output. Auto Generate relies on the monitors for host identity and keeps local session, cancellation and job checks in the worker.
+
+`PageMonitor._notice` combines pending observations within a session. `_wait_for_poll` retains the independent poll and `_accept` checks the observed selection before applying results. `DependencyProbe.capture_rows` supplies the current native evidence. `AutoGenerator` uses `_EditBurst.superseded` to space attempts after repeated interruptions before fresh slides become available. The deadline runs from the preceding start. A later debounce deadline still applies.
+
+In `app/gui.py`, `PresentationApp._start_export_worker` provides the Generate and Preview workers with a per-run queue for progress and completion. Tk drains it in order. Even a reused build can call the final graph check under the publication lock. Reporting that step leaves the worker free to release the lock while the desktop checks available actions.
+
+### Ordered automatic publication
+
+The desktop worker in `AutoGenerator._run` uses the session described above. `UiCalls.generate_automatic` passes a completion callback through `app.application.generation.generate` to `NativeProcessor.export`. Only a request for both enabled targets with that callback takes the ordered path. Manual Generate and CLI export omit the callback.
+
+`NativeProcessor._export` resolves the Presentation first. `_publish_prepared` calls `OutputLifecycle.publish` with the selected publication adapter. If the Document is already fresh, the run ends. Otherwise the callback records the Presentation result and `UiCalls._refresh_outputs` wakes Preview before refreshing the artifact entry. The worker can defer Document preparation and reuse verified inputs. If the previous Document cannot be retained, the processor retries both targets together under the same job checks.
+
+`GenerationPublisher._begin_locked` checks the first job against the current control record, the host session and cancellation before reserving the Document job. This also applies when the first job reused a Presentation whose manifest identifies an older job. Each publication checks its own authority at commit. A failed Document compilation leaves the first result available.
+
+`test_ui_pipeline.py` checks notification order and verification scope. `test_automatic_publication.py` and `test_generation_publisher.py` cover no-op results, failure, repair and supersession. The browser cases in `preview-status.spec.mjs` use `tests/e2e/auto_preview.py` to pause compilation, check the visible slide and previous PDF, then release Typst and verify that the PDF changes without another frame navigation.
+
+### Preview delivery
+
+The desktop can request a Presentation through `UiCalls.generate_for_preview`. The desktop and detached launch paths use `app.presentation.opening` and `NativePreviewService`. `UiCalls._refresh_outputs` wakes the in-process service through `notify_commit` after a successful result. Each listener resolves the completed output again. Periodic checks also cover detached delivery and missed notifications. The application lifecycle has no dependency on the HTTP service.
+
+`NativePreviewService.open_publication` verifies the selected HTML entrypoint. The service binds the client to declared files and computes `_resource_set_digest` without the entrypoint. `_open_resource` and `_verify_resource` check the authorized file. Direct Output checks the Current build under the Lecture lock. Generation History resolves immutable files and renews view leases for live and pinned views. ADR-suite-008 explains the addressing decision.
+
+The live shell in `app.presentation.native_preview.SHELL` captures the source before Reveal modifies it. `patchText` checks the delivery path and Lecture identity. `textChanges` compares the previous and incoming documents and checks the affected block bodies against the live deck. On a match, `LecturerSession.rebind` selects the new delivery before the shell applies text edits and requests layout. `showFrame` falls back to navigation when these checks fail. Pinned views skip this update path.
+
+The native tests in `test_watcher.py`, `test_gateway.py`, `test_generation_notices.py`, `test_generation_publisher.py`, `test_current_build.py` and `test_preview.py` exercise these adapters. The production browser tests in `preview-status.spec.mjs` exercise delivery and navigation. The architecture checks below cover dependency direction and negative controls.
+
+### Verified file reuse
 
 During Publish direct output and Publish generation, `UiCalls.processor` binds shared bounded `VerifiedFiles` evidence to fresh `NativeProcessor` instances. `GenerationPublisher.validate_target` and `CurrentBuildWriter` compare opened file versions before reusing prior digest checks. The processor supplies `GenerationPublisher.verify_cache_object` to `TemplateMaterializer` to reuse evidence for immutable cache objects. Installed regular files have independent backing. `OutputLifecycle` still calls the publication adapter and owns the target and job decisions. Strict verification uses the digest path.
+
+### Rendering and design inputs
 
 `PresentationRenderer.render` bundles supported captured table styles in order while leaving the source resources available. The [App Component placement and mounting binding](#app-component-placement-and-mounting) describes the generated Reveal runtime’s startup and lifecycle.
 
 During Capture snapshot, `SnapshotAcquirer` reads Logo blocks directly under the selected Design profile and records their rows, assets and dependencies.
+
+## Refresh during Edit lecture
+
+In `apps/lecturer-plugin/src/main.js` the SDK change handler forwards the optional change notice independently of the local refresh decision. `refreshScope` in `src/refresh-scope.js` classifies the transaction using native data and known definitions. Unknown shapes trigger rediscovery. `OutlineControls.dataChanged` invalidates affected models and dependent views. `src/outline-snapshot.js` shares covered reads while the graph and dependencies remain current. A move with a tagged parent still requires confirmation. `StyleController.dataChanged` skips unrelated work and checks the style projection when needed. A graph change resets the controllers and the change feed.
+
+`OutlineControls.scheduleDOM` handles changes to visible hosts separately. Scrolling can defer discovery for ordinary windows. Active controls and pending edits keep their refresh path. Passive refresh leaves native focus, input and indentation to Logseq. Explicit edits still use the guarded save path below.
 
 ## Contextual Edit lecture binding
 
@@ -251,6 +289,8 @@ The reviewed edges in that file document current coupling, owner and removal tri
 
 JavaScript uses TypeScript's resolver for production src/config imports, re-exports, require and literal dynamic imports. Pure model/identity/contract modules cannot import host adapters. The pure ribbon presentation subset, including `src/ribbon-linking.js`, also rejects imports into views/composition/host adapters; its allowed helpers remain inward and the actual production graph is scanned with direct, re-export and dynamic-import negative controls, including a dedicated set for the linking module. The Setup status module `src/setup-status.js` belongs to the same pure presentation set, with direct, re-export, dynamic-import and store-import negative controls. The RibbonSaves application module is checked for inward dependencies, with direct, re-export and dynamic-import negative controls. Source imports must remain inside the plugin deployment. style-engine and installer are mixed application modules, not falsely classified as pure core.
 
+`scripts/architecture-js.mjs` checks `refresh-scope.js` against the production module graph and rejects a gateway re-export, dynamic composition import and outline adapter import. `scripts/tests/test_architecture.py` checks the watcher boundary with forbidden UI and toolkit imports.
+
 Negative/valid controls run under npm run test:architecture and npm test. Nonliteral runtime imports, host-injected SDK globals and computed filesystem paths cannot be proven by static resolution; review those when changing affected boundaries. The module graph is a source-dependency check, not an I/O sandbox.
 
 ## Contract and qualification ownership
@@ -304,6 +344,8 @@ for assembly and read-only verification. Publication remains manual.
 ## Required checks
 
 npm run check, npm test, strict OpenSpec validation and both book renders are local/CI checks. Release qualification adds installed wheel/AppDir GUI/compiler checks on Ubuntu 22.04/24.04 and the real isolated Logseq 2.0.2 pipeline. GitHub publication stays with the maintainer.
+
+For Edit lecture, the plugin tests cover scoped refresh, shared reads, native changes and style stability. The isolated `apps/lecturer-plugin/tests/e2e/editor/run.sh` comparison includes an independent HTTP client in `remote-schema.mjs`. The app tests in `tests/native/test_editor_observation.py` exercise blocked scans and retry spacing. `test_publish_page.py` checks Tk delivery while the main thread is waiting for output.
 
 `npm run check` runs input checks and the source graphs. The Python graph
 includes the pure comparison and desktop composition. See

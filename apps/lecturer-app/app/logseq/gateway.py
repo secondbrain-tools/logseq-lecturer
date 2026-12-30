@@ -87,13 +87,31 @@ class NativeGateway:
     def __init__(self,endpoint:Endpoint,*,transport:Callable=http_transport):
         self.endpoint=endpoint;self._transport=transport;self._lock=RLock();self._epoch=str(uuid4());self._session=None;self.request_count=0
         self._inflight={};self._metrics={}
+        self.last_disconnect = None
+        self._last_observation = None
         self._batches=local()
+    @property
+    def in_export(self):
+        return getattr(self._batches, 'export_session', None) is not None
+
+    @contextmanager
+    def export_reads(self, *, cancel=None):
+        """Pin the export worker to one session. Watcher reads remain independent."""
+        session = self.session
+        previous = getattr(self._batches, 'export_session', None)
+        self.assert_current(session, cancel=cancel, validate_host=False)
+        self._batches.export_session = session
+        try:
+            yield lambda: self.assert_current(session, cancel=cancel, force_host=True)
+        finally:
+            self._batches.export_session = previous
+
     @contextmanager
     def read_batch(self,session:HostSession,*,cancel:Event|None=None):
         """Fence a complete read pass; individual reads still check epoch/cancel.
 
-        Results must stay local to the pass until the closing host check succeeds.
-        The scope is thread-local so concurrent callers keep their own fences.
+        Outside exports the pass checks the host on entry and exit. During an
+        export the enclosing worker owns the live verification policy.
         """
         previous=getattr(self._batches,'session',None)
         self.assert_current(session,cancel=cancel)
@@ -103,29 +121,58 @@ class NativeGateway:
         finally:
             self._batches.session=previous
         self.assert_current(session,cancel=cancel)
+    @contextmanager
+    def measure_identity(self):
+        """Measure one live check, including waits for shared requests."""
+        previous = getattr(self._batches, 'identity_timing', None)
+        timing = {'shared': 0, 'own': 0}
+        self._batches.identity_timing = timing
+        with self._lock:
+            active = len(self._inflight)
+            started = self.request_count
+        try:
+            yield timing
+        finally:
+            self._batches.identity_timing = previous
+            with self._lock:
+                # A shared call is already included in active or newly started.
+                timing['other'] = active + self.request_count - started - timing['own']
+
     def metrics(self):
         """Aggregate timings only: never retain arguments, credentials or content."""
         with self._lock:return {key:dict(value) for key,value in self._metrics.items()}
     def reconfigure(self,endpoint:Endpoint):
         with self._lock:
             if endpoint!=self.endpoint:
-                self.invalidate();self.endpoint=endpoint
+                self.invalidate('endpoint changed');self.endpoint=endpoint
     @property
     def session(self):
         with self._lock:
             if self._session is None:raise GatewayError('NATIVE_NOT_CONNECTED',epoch=self._epoch)
+            if getattr(self._batches, 'export_session', None) not in (None, self._session):
+                raise GatewayError('NATIVE_SESSION_STALE', epoch=self._epoch)
             return self._session
     def invalidate(self,reason='NATIVE_SESSION_INVALIDATED'):
-        with self._lock:self._epoch=str(uuid4());self._session=None
-    def _call(self,method,args):
+        with self._lock:
+            if self._session is not None:
+                self.last_disconnect = reason
+            self._epoch=str(uuid4());self._session=None
+            self._last_observation = None
+    def _call(self,method,args,*,fresh=False):
         if method not in READ_METHODS:raise GatewayError('NATIVE_WRITE_OR_METHOD_FORBIDDEN',method=method)
         with self._lock:
             dispatch_epoch=self._epoch;endpoint=self.endpoint
-            key=(dispatch_epoch,method,json.dumps(args,sort_keys=True))
+            # A live check must observe the host after its own boundary. An
+            # older request may already have read the previous graph.
+            key = object() if fresh else (dispatch_epoch, method, json.dumps(args, sort_keys=True))
             future=self._inflight.get(key);owner=future is None
             if owner:
                 future=Future();self._inflight[key]=future;self.request_count+=1
-        if not owner:return future.result()
+        timing = getattr(self._batches, 'identity_timing', None)
+        if timing is not None:
+            timing['own' if owner else 'shared'] += 1
+        if not owner:
+            return future.result()
         started=monotonic()
         try:
             value=self._transport(endpoint,method,args)
@@ -135,7 +182,8 @@ class NativeGateway:
             return value
         except BaseException as error:
             with self._lock:
-                if isinstance(error,GatewayError) and self._epoch==dispatch_epoch:self.invalidate()
+                if isinstance(error,GatewayError) and self._epoch==dispatch_epoch:
+                    self.invalidate(f'{error.code} during {method}')
             future.set_exception(error)
             raise
         finally:
@@ -145,14 +193,20 @@ class NativeGateway:
                 metric=self._metrics.setdefault(category,{'count':0,'seconds':0.0})
                 metric['count']+=1;metric['seconds']+=monotonic()-started
     def _identity(self):
-        if self._call('logseq.App.checkCurrentIsDbGraph',[]) is not True:raise GatewayError('NATIVE_DB_GRAPH_REQUIRED')
-        rows=self._call('logseq.DB.datascriptQuery',[GRAPH_QUERY])
+        timing = getattr(self._batches, 'identity_timing', None)
+        started = monotonic()
+        if self._call('logseq.App.checkCurrentIsDbGraph',[],fresh=True) is not True:raise GatewayError('NATIVE_DB_GRAPH_REQUIRED')
+        queried = monotonic()
+        rows=self._call('logseq.DB.datascriptQuery',[GRAPH_QUERY],fresh=True)
+        if timing is not None:
+            timing['db'] = queried - started
+            timing['uuid'] = monotonic() - queried
         try:
             assert isinstance(rows,list) and len(rows)==1 and len(rows[0])==1
             return str(UUID(rows[0][0][':kv/value']))
         except (ValueError,KeyError,IndexError,TypeError,AssertionError):raise GatewayError('NATIVE_GRAPH_IDENTITY_UNAVAILABLE') from None
     def connect(self,*,expected_graph_uuid:str|None=None,cancel:Event|None=None):
-        self.invalidate()
+        self.invalidate('reconnect requested')
         if not self.endpoint.token:raise GatewayError('NATIVE_AUTH_REQUIRED')
         with self._lock:epoch=self._epoch
         self._cancel(cancel)
@@ -184,16 +238,22 @@ class NativeGateway:
     @staticmethod
     def _cancel(cancel):
         if cancel is not None and cancel.is_set():raise GatewayError('NATIVE_CANCELLED')
-    def assert_current(self,session:HostSession,*,cancel:Event|None=None,validate_host=True):
+    def assert_current(self,session:HostSession,*,cancel:Event|None=None,validate_host=True,force_host=False):
         self._cancel(cancel)
         with self._lock:
             if self._session!=session or self._epoch!=session.epoch:raise GatewayError('NATIVE_SESSION_STALE',epoch=session.epoch)
-        if validate_host and getattr(self._batches,'session',None)!=session:
+        if force_host or (validate_host and not self.in_export and getattr(self._batches,'session',None)!=session):
             try:graph=self._identity()
-            except GatewayError:
-                self.invalidate();raise
+            except GatewayError as error:
+                with self._lock:
+                    if self._session == session:
+                        self.invalidate(error.code)
+                raise
             if graph!=session.graph_uuid:
-                self.invalidate();raise GatewayError('NATIVE_GRAPH_CHANGED',epoch=session.epoch)
+                with self._lock:
+                    if self._session == session:
+                        self.invalidate('NATIVE_GRAPH_CHANGED')
+                raise GatewayError('NATIVE_GRAPH_CHANGED',epoch=session.epoch)
         self._cancel(cancel)
         with self._lock:
             if self._session!=session or self._epoch!=session.epoch:raise GatewayError('NATIVE_SESSION_STALE',epoch=session.epoch)
@@ -205,5 +265,68 @@ class NativeGateway:
         value=self._call(method,list(args or []))
         self.assert_current(active,cancel=cancel)
         return NativeRead(immutable(value),active,method,str(uuid4()))
+    def confirm_blocks(self, uuids, *, session, cancel=None):
+        """One notice probe only. The graph marker and rows share a DB snapshot."""
+        self.assert_current(session, cancel=cancel, validate_host=False)
+        keys = {str(UUID(value)) for value in uuids}
+        if not 1 <= len(keys) <= 100:
+            raise ValueError('Invalid notice batch size')
+        terms = ' '.join(f'[?e :block/uuid #uuid "{key}"]' for key in sorted(keys))
+        rows = {}
+        for row in self.observe_rows(terms, session=session, cancel=cancel):
+            key = row.get('uuid')
+            if key not in keys or key in rows or type(row.get('id')) is not int:
+                raise GatewayError('NATIVE_RESPONSE_INVALID')
+            rows[key] = row
+        return immutable(rows)
+
+    def observe_rows(self, terms, *, session, cancel=None):
+        """Read watcher rows and the graph marker from one fresh DB snapshot."""
+        self.assert_current(session, cancel=cancel, validate_host=False)
+        # Only the connection indicator joins this observation. Each watcher
+        # and each manual check still dispatches its own fresh query.
+        observation = Future()
+        with self._lock:
+            if self._session == session:
+                self._last_observation = observation
+        try:
+            rows = self._graph_rows(terms, session, cancel)
+            observation.set_result(monotonic())
+            return rows
+        finally:
+            if not observation.done():
+                observation.set_result(None)
+
+    def _graph_rows(self, terms, session, cancel):
+        query = ('[:find (pull ?e [*]) :where (or '
+                 '[?e :db/ident :logseq.kv/local-graph-uuid] ' + terms + ')]')
+        result = self._call('logseq.DB.datascriptQuery', [query], fresh=True)
+        self.assert_current(session, cancel=cancel, validate_host=False)
+        if not isinstance(result, list) or not all(
+                isinstance(row, list) and len(row) == 1 and isinstance(row[0], dict) for row in result):
+            raise GatewayError('NATIVE_RESPONSE_INVALID')
+        markers = [row[':kv/value'] for row, in result if ':kv/value' in row]
+        if markers != [session.graph_uuid]:
+            reason = 'NATIVE_GRAPH_CHANGED' if len(markers) == 1 else 'NATIVE_GRAPH_IDENTITY_UNAVAILABLE'
+            with self._lock:
+                if self._session == session:
+                    self.invalidate(reason)
+            raise GatewayError(reason)
+        return tuple(immutable(row) for row, in result if ':kv/value' not in row)
+
+    def recently_observed(self, session, interval):
+        """The background connection indicator waits outside the gateway lock."""
+        with self._lock:
+            observation = self._last_observation
+            if observation is None or self._session != session:
+                return False
+        try:
+            finished = observation.result(timeout=self.endpoint.timeout)
+        except TimeoutError:
+            return False
+        with self._lock:
+            return (self._session == session and finished is not None
+                    and monotonic() - finished < interval)
+
     def query(self,query:str,*,session:HostSession|None=None,cancel:Event|None=None):
         return self.read('logseq.DB.datascriptQuery',[query],session=session,cancel=cancel)

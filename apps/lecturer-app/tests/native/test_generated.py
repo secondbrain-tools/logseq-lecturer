@@ -131,3 +131,15 @@ class NativeGeneratedFixtureTests(unittest.TestCase):
             self.assertNotIn(roles['chapter2'],plan.generated['automatic_contents'])
 
 if __name__=='__main__':unittest.main()
+
+
+def test_registry_reuse_tracks_source_and_marker_policy():
+    book = next(v for v in actual_records().values() if v['type']=='book')
+    u = book['uuid']
+    records = {u: book}
+    first = format_registry(records, [u])
+    assert format_registry(records, [u]) is first
+    numeric = format_registry(records, [u], citation_style='numeric')
+    assert numeric['citationStyle'] == 'numeric'
+    changed = format_registry({u: {**book, 'title': 'Updated book'}}, [u])
+    assert 'updated book' in rich_text(changed['entries'][u]).casefold()

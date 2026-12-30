@@ -6,6 +6,11 @@ from app.logseq.native import NativeDataError
 from .models import ArtifactManifest,ArtifactType
 
 
+def intrinsic_roots():
+    return (Path(str(resources.files('app.renderer').joinpath('resources'))),
+            Path(str(resources.files('app').joinpath('fonts'))))
+
+
 def core_artifact(target=None):
     source=Path(str(resources.files('app.renderer').joinpath('resources')))
     data=json.loads((source/'compiler.json').read_bytes())

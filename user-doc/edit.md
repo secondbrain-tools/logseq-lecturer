@@ -4,6 +4,8 @@ Open the pencil beside the item you want to change. If the controls look unfamil
 
 ## Arrange two items side by side
 
+**After moving a block with Tab or Shift+Tab, let it settle before you continue typing.** Check that the first characters stay visible. In Logseq DB 2.0.2 and 2.0.4, characters typed immediately after a move sometimes disappeared even with no plugins installed. If text is missing, [check the block in Logseq](troubleshooting.md#my-changes-are-missing) first.
+
 1. Put two blocks directly inside a Slide. Keep them at the same indentation level.
 2. Open the Slide's **Slide** tab and choose **Columns** under **Layout**. For a Group, use its **Layout** tab instead.
 3. Open **Layout options**. Choose a **Gap** and a **Track ratio**, such as **1 : 2** for a wider second column.

@@ -14,7 +14,10 @@ def compiler_version():
     if metadata.version('typst')!='0.15.0':raise CompilerError('TYPST_BINDING_INCOMPATIBLE')
     with tempfile.TemporaryDirectory(prefix='lecturer-typst-version-') as directory:
         source=Path(directory)/'version.typ';source.write_text('#assert(sys.version == version(0,15,0))')
-        actual=json.loads(typst.eval(str(source),'repr(sys.version)'))
+        # A fresh worker checks the version on every compile. This expression
+        # needs no fonts, so avoid enumerating the host's font directories.
+        actual = json.loads(typst.eval(str(source), 'repr(sys.version)',
+                                       font_paths=[], ignore_system_fonts=True))
     if actual!='version(0, 15, 0)':raise CompilerError('TYPST_COMPILER_INCOMPATIBLE')
     return actual
 

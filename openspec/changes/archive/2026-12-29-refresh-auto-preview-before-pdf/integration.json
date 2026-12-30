@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "change": "refresh-auto-preview-before-pdf",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "1db0b434054e02e9484370d92fc63af11878633d65a06e926274342e4305dded"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "0c90cf3605659f800f43fcd4ff599054ea73a684e655b253d2a5823e2da5bb4a"
+    },
+    {
+      "path": "architectural-decisions/ADR-suite-023.md",
+      "sha256": "7f00966d10c1dbfc5ff99684ef60d15bbfe3d4e1d83581f879a5afed87c7e4fd"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "bded0d14d0b6431d7473be85157038160ac934b3632285d42038abe780446778"
+    },
+    {
+      "path": "design.md",
+      "sha256": "3e87aa1d844912666b7da54a52b70114947057ffa5f945a11c766cc6da355ce8"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "a6daa67dbadd15fadb2dbfde443991b3138b1962c5c1b6aa7d020780f4d74aa1"
+    },
+    {
+      "path": "evidence/warm-direct/verification.md",
+      "sha256": "412d0b1342c0aca5d2eb80202e828ef9fd78eea83b672932d1c53b9a61955d18"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "11d78c8b13fd0884522ffce65c7a8cb19a7e444a99e3b35cbce244a1b2b421d4"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "ea58adee3b0dc4d141fa80d7638a2fedf0300c1306874fe19d76065ab40482e7"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "1f6714d45ca97c305d81c4c971619ec28c23c122d8f59ed840f297fac88e4290"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "c5d8dfe0550e759dfd843b2f1a9a53285746b868bafba81a7a63fe8ea9b6f315"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "01c95dc8b2bc8cf29441bf2d3c2ba67259a58a54fdddfe923658df4cbec93a18"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "The suite foundation now covers ordering, reuse, combined repair, supersession and Document failure in one requirement with three scenarios.",
+    "files": [
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "5f3fb24cedc22e6ba57e07c1e035ed63fb99235801325afa5c28fb64e7f591f9"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Published the application bindings and accepted ADR-suite-023. Reused the existing domain model and per-job lifecycle contract without schema or configuration changes.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "companions/implementation-map.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "663204f7b611ae8b26e25802489950bc7bb38294bf3514656260107f3df412c5"
+      },
+      {
+        "action": "publish",
+        "source": "architectural-decisions/ADR-suite-023.md",
+        "target": "openspec/specs/suite-foundation/architecture/ADR-suite-023.md",
+        "sha256": "2dac9c74ce2efe6319d968dd6ca9adff3dcbbb1240997d46bdb8a100adc11dff"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reviewed the decision index, catalog, handbook, model, glossary, author procedure and lifecycle events. The editor change now points to the integrated ordering requirement and decision. The outline arrangement proposal keeps its own identifier.",
+    "files": [
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "21d421cceeeead7ca1172eb12bbdf64da93cc65e0516ff0b3ec4305b370cf165"
+      },
+      {
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": "e9f76604578e584a64ff5d9dea8f3dda959f18ff97e053398f1848ffa054aed3"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "1bab9043e14b2d30743fe060d01b134d09c860f1e6e52d8be36877c6da290310"
+      },
+      {
+        "path": "openspec/system-architecture/SUMMARY.md",
+        "sha256": "6da7cee1ac499b6b9db5c82b8adaea621e788d50392fceb08ad4d551ffd1905a"
+      },
+      {
+        "path": "user-doc/present.md",
+        "sha256": "91392f8b70def3fe5bae157602efb907a1db006d2673dcfd24144e75cb84f48a"
+      },
+      {
+        "path": "apps/lecturer-app/contracts/drafts/artifact-lifecycle-contract.json",
+        "sha256": "afdbb9ae8b27dce906ee175f5d097ef08efeba3f9e4f14d77532fc2d9e02a5ea"
+      },
+      {
+        "path": "openspec/system-architecture/adr-suite-023.md",
+        "sha256": "9ca8308cbb866a5edc01520ca880f8e0a0f3c64c40900f0a175a0fe0e5babbcc"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "d976043fa719be0690186bf146ef11cbf20cc40c19ce9c8413e1ae7cefd25673"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "8d39071af6be95ab3502c7dc05f85092d5ad43582935e3db3408a3fae82b3129"
+      },
+      {
+        "path": "openspec/system-architecture/quality-requirements.md",
+        "sha256": "5413e2cb64a710b4074e3fd5a3b5b427ca504b1307fa3c9533b32cd48d20f0b7"
+      }
+    ],
+    "references": [
+      "openspec/specs/suite-foundation/spec.md",
+      "openspec/specs/suite-foundation/domain-model.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-008.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-010.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-023.md"
+    ]
+  }
+}

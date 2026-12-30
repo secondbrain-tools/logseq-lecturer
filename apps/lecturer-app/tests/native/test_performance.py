@@ -103,7 +103,9 @@ def test_probe_budget_no_export_work_and_invalid_dependency_repair(native_case):
     with patch.object(TargetSnapshotBuilder,'prepare',side_effect=AssertionError('prepared an export')),patch('app.compiler_process.compile_bounded',side_effect=AssertionError('compiled while polling')):
         first=probe.capture(case.identity)
         assert case.gateway.request_count-before<=30
+        case.host.calls.clear()
         assert probe.capture(case.identity)==first
+        assert case.host.calls == ['logseq.DB.datascriptQuery']
         row=case.host.by_uuid[case.roles['publication']]
         row[':plugin.property.logseq-lecturer/logseq_lecturer_design_profile']={'id':999999}
         invalid=probe.capture(case.identity);assert invalid!=first
@@ -286,10 +288,14 @@ def test_normal_ui_export_skips_unchanged_outputs_and_rebuilds_edits(native_case
     assert progress[-1]=='Lecture committed'
 
 
-def test_first_preview_generates_html_and_reopening_reuses_it(native_case):
+@pytest.mark.parametrize('history', [False, True], ids=['direct', 'history'])
+def test_first_preview_generates_html_and_reopening_reuses_it(native_case, history):
+    from app.artifacts.publisher import CommittedGeneration
+
     case = native_case
     config = YamlConfig(case.directory / 'config.yaml')
     config.config['templates'].update({'root-directories': [str(PUBLIC_CATALOG)], 'only-custom-directories': True})
+    config.config.setdefault('export', {})['keep-generations'] = history
     state = AppState(
         selected_presentations=[case.identity.key],
         export_directory=str(case.directory / 'output'),
@@ -301,7 +307,7 @@ def test_first_preview_generates_html_and_reopening_reuses_it(native_case):
         uiCalls=ui, yaml_config=config, export_dir=Mock(get=Mock(return_value=state.export_directory)),
         progress=Mock(), log_text=Mock(), _show_problems=Mock(), refresh_artifacts=Mock(),
         show_status=Mock(), _end_opening=Mock(), _show_preview_step=Mock(), _show_run_step=Mock(),
-        after=lambda _, action, *args: action(*args),
+        on_main=lambda action, *args: action(*args),
     )
     app.live_server_ui = LiveServerUI(app, app.export_dir, app.log_text, Mock())
     opened = []
@@ -315,14 +321,21 @@ def test_first_preview_generates_html_and_reopening_reuses_it(native_case):
         with patch('app.ui.live_server_ui.webbrowser.open', side_effect=open_browser), \
                 patch('app.gui.tk.messagebox.showerror') as show_error, \
                 patch.object(ui, 'generate_for_preview', wraps=ui.generate_for_preview) as generate:
-            PresentationApp.preview_selected_presentation_window(app, state)
-            PresentationApp.preview_selected_presentation_window(app, state)
+            PresentationApp.preview_selected_presentation_window(app, app.on_main, state)
+            PresentationApp.preview_selected_presentation_window(app, app.on_main, state)
             assert not show_error.called and not any(
                 str(call.args[0]).startswith('Preview failed') for call in app.show_status.call_args_list
             ), app.log_text.insert.call_args_list
             current = ui.artifact_store.publisher.published(case.identity)
+            assert isinstance(current, CommittedGeneration) is history
+            if history:
+                current.directory.chmod(0o755)
+                (current.directory / 'presentation').chmod(0o755)
             (current.directory / current.manifest['targets']['presentation']['entrypoint']).unlink()
-            PresentationApp.preview_selected_presentation_window(app, state)
+            if history:
+                (current.directory / 'presentation').chmod(0o555)
+                current.directory.chmod(0o555)
+            PresentationApp.preview_selected_presentation_window(app, app.on_main, state)
             show_error.assert_not_called()
             assert app.show_status.call_args.args[0] == \
                 'Preview failed. No generated slides were found. Use Generate and Present.'
@@ -353,6 +366,63 @@ def test_progress_reports_failure_duration_and_restores_outer_sink():
     assert outer==['outer export continues']
 
 
+@pytest.mark.parametrize('target', ['presentation', 'document'])
+def test_accepted_outline_matches_fresh_validation(native_case, target):
+    from app.authoring.native_adapter import NativeAdapter
+    from app.authoring.resolver import SettingsResolver
+    from app.logseq import target_snapshot
+
+    case = native_case
+    builder = TargetSnapshotBuilder(case.repo, case.compositions)
+    metadata = SnapshotAcquirer(case.repo, target=target).capture_once(case.identity)
+    def prepare():
+        return builder.prepare(case.identity, target, updated_metadata=metadata)
+    with patch.object(NativeAdapter, 'normalize', autospec=True, side_effect=NativeAdapter.normalize) as normalize:
+        current = prepare()
+        normalize.assert_called_once()
+    assert current.publication.snapshot_fingerprint == current.snapshot.fingerprint
+    assert current.snapshot.fingerprint != metadata.fingerprint
+    validate = target_snapshot.validate_model
+    def rebuild(snapshot, *args, **kwargs):
+        kwargs.pop('structure', None)
+        return validate(snapshot, *args, **kwargs)
+    with patch.object(target_snapshot, 'validate_model', rebuild), patch.object(SettingsResolver, 'enable_reuse'):
+        full = prepare()
+    assert current.publication == full.publication
+    assert current.plan == full.plan
+    assert current.report == full.report
+    assert current.aliases == full.aliases
+
+
+def test_catalog_reuses_only_exact_yaml_and_rebinds_paths(tmp_path):
+    import yaml
+    from app.template_architecture import TemplateCatalog
+    from app.template_architecture.catalog import _parse_manifest
+
+    _parse_manifest.cache_clear()
+    first, second = [tmp_path / d / 'manifest.yaml' for d in ('a', 'b')]
+    data = b'id: example\ntype: template\nsource: src\nname: First\n'
+    for path in (first, second):
+        path.parent.mkdir()
+        path.write_bytes(data)
+    with patch.object(yaml, 'safe_load', wraps=yaml.safe_load) as parse:
+        a = TemplateCatalog._load_manifest(first)
+        b = TemplateCatalog._load_manifest(second)
+        assert parse.call_count == 1
+        assert a.source == first.parent/'src' and b.source == second.parent/'src'
+        second.write_bytes(data.replace(b'First', b'Other'))
+        changed = TemplateCatalog._load_manifest(second)
+        assert changed.name == 'Other' and changed.manifest_sha256 != b.manifest_sha256
+        second.write_bytes(b'[]\n- invalid')
+        with pytest.raises(yaml.YAMLError):
+            TemplateCatalog._load_manifest(second)
+        large = data + b'#' + b' ' * 65536
+        second.write_bytes(large)
+        for _ in range(2):
+            assert TemplateCatalog._load_manifest(second).name == 'First'
+        assert parse.call_count == 5
+
+
 def test_default_target_reads_document_and_assets_once(native_case):
     from app.logseq.assets import NativeAssetReader
     case=native_case;messages=[];reader=NativeAssetReader()
@@ -361,6 +431,21 @@ def test_default_target_reads_document_and_assets_once(native_case):
     assert prepared.snapshot.assets
     assert capture.call_count==1 and assets.call_count==1
     assert not any('reread' in message or 'consistency attempt' in message for message in messages)
+
+
+def test_compiler_version_skips_system_fonts_and_checks_the_runtime():
+    import typst
+    from app.compiler import CompilerError, compiler_version
+
+    # Exercise a cold probe regardless of previous exports in this process.
+    probe = compiler_version.__wrapped__
+    with patch.object(typst, 'eval', wraps=typst.eval) as evaluate:
+        assert probe() == 'version(0, 15, 0)'
+    assert evaluate.call_args.kwargs['ignore_system_fonts'] is True
+    assert evaluate.call_args.kwargs['font_paths'] == []
+    with patch.object(typst, 'eval', return_value='"version(0, 14, 0)"'):
+        with pytest.raises(CompilerError, match='TYPST_COMPILER_INCOMPATIBLE'):
+            probe()
 
 
 def test_default_export_does_not_scan_application_files(native_case):
@@ -564,3 +649,605 @@ def test_row_states_of_200_publications_take_under_a_second(tmp_path):
     assert sum(text == 'up to date' for text in states.values()) == 100
     assert sum(text == 'not generated' for text in states.values()) == 100
     assert elapsed < 1.0, elapsed
+
+
+def test_text_edit_renders_once_and_installs_independent_files(native_case):
+    import json
+    from html import unescape
+    from app.renderer.presentation import EMPTY_DELIVERY
+
+    case = native_case
+    processor = NativeProcessor(case.repo, case.directory / 'artifacts',
+                                template_roots=[PUBLIC_CATALOG], output_directory=case.directory / 'output')
+    first = processor.export(case.identity, requested=('presentation',))
+    case.host.by_uuid[case.roles['text']]['title'] += ' ' + EMPTY_DELIVERY
+    with patch.object(processor, '_payload', wraps=processor._payload) as render:
+        edited = processor.export(case.identity, requested=('presentation',))
+    assert sum(call.args[0].plan.target.value == 'presentation' for call in render.call_args_list) == 1
+    assert edited.build.files_written == 1
+    target = edited.generation.manifest['targets']['presentation']
+    assert target['builtGeneration'] != first.generation.manifest['targets']['presentation']['builtGeneration']
+    for dependency in target['dependencies']:
+        path = edited.build.directory / dependency['path']
+        assert dependency['storage'] == 'copy' and not path.is_symlink()
+        assert path.stat().st_nlink == 1
+    html = (edited.build.directory / target['entrypoint']).read_text()
+    context = json.loads(unescape(re.search(r'data-lecturer-context="([^"]+)"', html)[1]))
+    assert context['generationId'] == target['builtGeneration']
+    assert EMPTY_DELIVERY in html.split('<body', 1)[1]
+
+
+def _remove_figure(case):
+    for role in ('figureRef', 'figure'):
+        row = case.host.by_uuid.pop(case.roles[role])
+        case.host.rows.pop(row['id'])
+
+
+@pytest.mark.parametrize('assets,strict,checks', [(False, False, 3), (False, True, 5), (True, False, 4), (True, True, 7)])
+def test_target_checks_graph_at_read_boundaries_asset_reads_and_acceptance(native_case, assets, strict, checks):
+    case = native_case
+    if not assets:
+        _remove_figure(case)
+    builder = TargetSnapshotBuilder(case.repo, case.compositions, verify_consistency=strict)
+    case.host.calls.clear()
+    result = builder.prepare(case.identity, 'presentation')
+    assert bool(result.snapshot.assets) == assets
+    assert case.host.calls.count('logseq.App.checkCurrentIsDbGraph') == checks
+
+
+def test_graph_change_before_asset_capture_prevents_read(native_case):
+    case = native_case
+    builder = TargetSnapshotBuilder(case.repo, case.compositions)
+    capture = builder.materializer.capture
+
+    def switch_graph(*args, **kwargs):
+        result = capture(*args, **kwargs)
+        case.host.graph = '10000000-7994-40a3-92c4-5429f1103a6a'
+        return result
+
+    with patch.object(builder.materializer, 'capture', switch_graph), patch.object(builder.reader, 'capture') as read:
+        with pytest.raises(GatewayError, match='NATIVE_GRAPH_CHANGED'):
+            builder.prepare(case.identity, 'presentation')
+        read.assert_not_called()
+
+
+def test_text_target_rechecks_graph_before_acceptance(native_case):
+    case = native_case
+    _remove_figure(case)
+    builder = TargetSnapshotBuilder(case.repo, case.compositions)
+
+    def switch_graph(session, requests):
+        assert not requests
+        case.host.graph = '10000000-7994-40a3-92c4-5429f1103a6a'
+        return ()
+
+    with patch.object(builder.reader, 'capture', switch_graph):
+        with pytest.raises(GatewayError, match='NATIVE_GRAPH_CHANGED'):
+            builder.prepare(case.identity, 'presentation')
+
+
+@pytest.mark.parametrize('kind', ['watcher', 'presentation', 'document'])
+def test_combined_lookup_reads_current_membership_and_preserves_fingerprint(native_case, kind):
+    from uuid import uuid4
+    case = native_case
+    probe = DependencyProbe(SimpleNamespace(repository=case.repo))
+    def capture():
+        if kind == 'watcher':
+            return probe.capture_rows(case.identity).digest
+        return SnapshotAcquirer(case.repo, target=kind).capture_once(case.identity).fingerprint
+
+    before = capture()
+    original = case.host.by_uuid[case.roles['text']]
+    original['title'] += ' revised'
+    with patch.object(case.repo, '_rows', wraps=case.repo._rows) as queries:
+        changed = capture()
+    assert before != changed
+    query = queries.call_args_list[0].args[0]
+    assert ':block/uuid' in query
+    assert (':block/parent ' if kind == 'watcher' else ':block/page ') in query
+
+    # A new child was not among the previously known UUIDs. Its own child
+    # requires discovery beyond the watcher's prefetched parent set.
+    parent = original
+    added = []
+    for index in range(2):
+        child = dict(original, id=max(case.host.rows) + 1, uuid=str(uuid4()),
+                     title='Child', parent={'id': parent['id']}, order=f'z{index}')
+        case.host.rows[child['id']] = child
+        case.host.by_uuid[child['uuid']] = child
+        parent = child
+        added.append(child)
+    expanded = capture()
+    assert expanded != changed
+    with patch.object(case.repo, 'prefetch_lookup', return_value={}):
+        assert capture() == expanded
+    for row in added:
+        del case.host.rows[row['id']]
+        del case.host.by_uuid[row['uuid']]
+    assert capture() == changed
+
+
+def test_text_edit_requires_unchanged_dependencies_and_matching_host(native_case):
+    from app.contracts import immutable
+    from app.logseq.native import ConfirmedEdit, fingerprint, stable
+    from app.logseq.snapshot import apply_text_edit
+    case = native_case
+    session = case.gateway.session
+    row = case.host.by_uuid[case.roles['text']]
+    case.choice(row, 'visibility', 'presentation')
+    snapshots = {t: SnapshotAcquirer(case.repo, target=t).capture_once(case.identity)
+                 for t in ('presentation', 'document')}
+    old = snapshots['presentation'].entities[row['id']]
+    assert row['id'] not in snapshots['document'].entities
+    def patch_row(**changes):
+        changes.setdefault('full-title', changes['title'])
+        changes.setdefault('content', changes['title'])
+        edit = ConfirmedEdit(case.identity.key, session, fingerprint(stable(old)), immutable({**old, **changes}))
+        return apply_text_edit(snapshots, edit, case.identity, case.gateway.session, case.repo.schema())
+    title = row['title'] + ' corrected'
+    updated = patch_row(title=title)
+    assert updated['presentation'].fingerprint != snapshots['presentation'].fingerprint
+    assert updated['document'].fingerprint == snapshots['document'].fingerprint
+    assert old['title'] != title
+    assert patch_row(title=title, content='independent content') is None
+    assert patch_row(title=title, **{'full-title': 'independent value'}) is None
+    assert patch_row(title=title + ' [[new reference]]') is None
+    assert patch_row(title=title, refs=[]) is None
+    assert patch_row(title=title, order='new order') is None
+    assert patch_row(title=title, parent={'id': 42}) is None
+    assert patch_row(title=title, tags=[{'id': 42}]) is None
+    case.gateway.connect()
+    assert patch_row(title=title) is None
+
+
+def test_media_inputs_key_tracks_asset_alias_and_caption_math():
+    from app.authoring.models import ContentPart, Target
+    processor = SimpleNamespace(config={})
+    inputs = SimpleNamespace(compiler='fixture', implementation_sha256='v1')
+    node = SimpleNamespace(source=SimpleNamespace(parts=()), settings={}, children=(), notes=())
+    asset = SimpleNamespace(identity='image', kind='png', sha256='before')
+    prepared = SimpleNamespace(plan=SimpleNamespace(target=Target.PRESENTATION, roots=(node,)),
+                               aliases={}, snapshot=SimpleNamespace(assets=(asset,)))
+    def key():
+        return NativeProcessor._media_inputs_key(processor, prepared, inputs)
+    processor._math_parts = NativeProcessor._math_parts
+    original = key()
+    node.source.parts = (ContentPart('markdown', 'Edited'),)
+    assert original == key()
+    asset.sha256 = 'after'
+    updated = key()
+    assert updated != original
+    prepared.aliases['new'] = 'image'
+    aliased = key()
+    assert aliased != updated
+    node.settings['__caption_parts__'] = (ContentPart('math', 'x'),)
+    assert key() != aliased
+
+
+def test_automatic_builds_yield_to_reusable_inputs_under_cache_pressure():
+    # Scaled sizes from a two-target lecture containing video and HTML labels.
+    cache = ContentCache(max_bytes=64)
+    cache.put('presentation-template', 1, size=8)
+    cache.put('presentation-media', 2, size=22)
+    cache.put('presentation-build', 3, size=35, evict_first=True)
+    assert cache.get('presentation-build') is None
+    cache.put('document-template', 4, size=7)
+    cache.put('document-media', 5, size=5)
+    cache.put('document-build', 6, size=26, evict_first=True)
+    assert cache.get('document-build') is None
+    cache.put('small-build', 7, size=12, evict_first=True)
+    assert cache.get('small-build') == 7
+    cache.put('different-build', 8, size=12, evict_first=True)
+    assert cache.get('small-build') is None
+    assert cache.get('different-build') == 8
+    for target in ('presentation', 'document'):
+        for role in ('template', 'media'):
+            assert cache.get(target + '-' + role) is not None
+
+
+def test_manual_preview_build_yields_to_automatic_media(native_case):
+    case = native_case
+    cache = ContentCache(max_entries=1)
+    processor = NativeProcessor(case.repo, case.directory/'artifacts', template_roots=[PUBLIC_CATALOG],
+                                build_cache=cache)
+    builder = TargetSnapshotBuilder(case.repo, processor.composition_resolver, materializer=processor.materializer)
+    prepared = builder.prepare(case.identity, 'presentation')
+    media = object()
+    cache.put(('converted-media', 'automatic'), media)
+    processor._build(prepared, ExportClock.start())
+    assert cache.get(('converted-media', 'automatic')) is media
+
+
+@pytest.mark.parametrize('target', ['presentation', 'document'])
+def test_warm_media_verifies_once_and_rejects_stale_builds(native_case, target):
+    from dataclasses import replace
+    from hashlib import sha256
+    from shlex import quote
+    from app.logseq.assets import SnapshotAsset
+    from app.logseq.native import NativeDataError
+
+    case = native_case
+    executable = case.directory / 'ffmpeg'
+    calls = case.directory / 'calls'
+    # Exercise the real version lookup, executable digest and converter process.
+    def install(version):
+        executable.write_text(f"""#!/bin/sh
+echo "$1" >> {quote(str(calls))}
+if [ "$1" = -version ]; then echo fixture-{version}; exit 0; fi
+for output do :; done
+cp {quote(str(case.image_path))} "$output"
+""")
+        executable.chmod(0o755)
+    install(1)
+    processor = NativeProcessor(case.repo, case.directory/'artifacts', template_roots=[PUBLIC_CATALOG],
+                                config={'tools': {'ffmpeg': str(executable)}}, auto_update=SimpleNamespace())
+    builder = TargetSnapshotBuilder(case.repo, processor.composition_resolver, materializer=processor.materializer)
+    clock = ExportClock.start()
+    video = SnapshotAsset('video', 'assets/video.mp4', 'mp4', sha256(b'video').hexdigest(),
+                          b'video', (case.roles['text'],))
+
+    def prepare():
+        item = builder.prepare(case.identity, target)
+        return replace(item, snapshot=replace(item.snapshot, assets=(*item.snapshot.assets, video)))
+
+    original = processor._build(prepare(), clock)
+    assert calls.read_text().splitlines() == ['-version', '-version', '-y', '-version']
+    case.host.by_uuid[case.roles['text']]['title'] += ' Edit.'
+    edited = prepare()
+    calls.write_text('')
+    with patch.object(processor, '_media', side_effect=AssertionError('unexpected conversion')):
+        warm = processor._build(edited, clock)
+    assert warm.files
+    for name, file in warm.files.items():
+        assert warm.payload[name] is original.payload[name]
+        assert file.sha256 == sha256(file.data).hexdigest()
+    assert warm.desired != original.desired
+    assert calls.read_text().splitlines() == ['-version']
+
+    install(2)
+    calls.write_text('')
+    with patch.object(processor, '_media', wraps=processor._media) as convert:
+        rebuilt = processor._build(edited, clock)
+        convert.assert_called_once()
+    assert calls.read_text().splitlines() == ['-version', '-version', '-y', '-version']
+    assert rebuilt.media is not warm.media
+    calls.write_text('')
+    with patch.object(processor, '_payload', side_effect=AssertionError('unexpected render')):
+        assert processor._build(edited, clock).desired == rebuilt.desired
+    assert calls.read_text().splitlines() == ['-version']
+    executable.unlink()
+    with pytest.raises(NativeDataError, match='MEDIA_TOOL_UNAVAILABLE'):
+        processor._build(edited, clock)
+
+
+def test_tool_rewritten_in_one_clock_tick_is_read_again_after_it_settles(tmp_path, monkeypatch):
+    import hashlib
+    import os
+    from app.media import converters
+
+    tool = tmp_path / 'ffmpeg'
+    tool.write_bytes(b'old')
+    stamp = tool.stat()
+    # Model a filesystem reporting the very same version for both writes.
+    now = max(stamp.st_ctime_ns, stamp.st_mtime_ns)
+    monkeypatch.setattr(converters, 'time_ns', lambda: now)
+    version = converters.file_version(stamp)
+    monkeypatch.setattr(converters, 'file_version', lambda info: version)
+    processor = converters.NativeMediaProcessor(tmp_path / 'cache', tool_cache=ContentCache())
+    assert processor._tool_digest(tool) == hashlib.sha256(b'old').hexdigest()
+    tool.write_bytes(b'new')
+    os.utime(tool, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+    now += 3_000_000_000
+    assert processor._tool_digest(tool) == hashlib.sha256(b'new').hexdigest()
+
+
+def test_tool_versions_share_only_verified_executable_bytes(native_case, monkeypatch):
+    import hashlib
+    import os
+    from app.media import converters
+    from app.logseq.native import NativeDataError
+
+    case = native_case
+    cache = ContentCache()
+    tool = case.directory / 'tool'
+    tool.write_bytes(b'old')
+    link = case.directory / 'ffmpeg'
+    link.symlink_to(tool)
+    versions = Mock(side_effect=['v1', 'v2', 'v2', 'v2', 'v2', 'v2', 'v2', 'v2'])
+    monkeypatch.setattr(converters, 'run_converter', versions)
+    # Model installed tools that already settled before the initial lookup.
+    from time import time_ns
+    monkeypatch.setattr(converters, 'time_ns', lambda: time_ns() + 10_000_000_000)
+    def probe(verify=False):
+        processor = NativeProcessor(case.repo, case.directory/'artifacts', template_roots=[PUBLIC_CATALOG],
+                                    build_cache=cache, config={'tools': {'ffmpeg': str(link)},
+                                                               'development': {'verify-hashes': verify}})
+        return processor._tools().tool_descriptors([SimpleNamespace(kind='mp4')])['ffmpeg']
+
+    digest = hashlib.file_digest
+    with patch.object(hashlib, 'file_digest', wraps=digest) as reads:
+        first = probe()
+        assert probe() == dict(first, version='v2')
+        assert reads.call_count == 1
+        before = tool.stat()
+        tool.write_bytes(b'new')
+        # Use a distinct file version here. The preceding test covers identical timestamps.
+        os.utime(tool, ns=(before.st_atime_ns, before.st_mtime_ns + 1_000_000_000))
+        assert probe()['executableSha256'] == hashlib.sha256(b'new').hexdigest()
+        replacement = case.directory / 'other'
+        replacement.write_bytes(b'xyz')
+        link.unlink()
+        link.symlink_to(replacement)
+        assert probe()['executableSha256'] == hashlib.sha256(b'xyz').hexdigest()
+        assert reads.call_count == 3
+        assert probe(True) == probe(True)
+        assert reads.call_count == 5
+
+    replacement.write_bytes(b'abc')
+    def during_read(source, algorithm):
+        result = digest(source, algorithm)
+        replacement.write_bytes(b'changed during read')
+        return result
+    with patch.object(hashlib, 'file_digest', during_read), pytest.raises(NativeDataError, match='MEDIA_TOOL_CHANGED'):
+        probe()
+    assert probe()['executableSha256'] == hashlib.sha256(replacement.read_bytes()).hexdigest()
+    assert versions.call_count == 8
+
+
+def test_reaped_converter_skips_process_scan_and_honors_cancellation(monkeypatch):
+    import sys
+    from app.media.converters import run_converter
+    from app.logseq.native import NativeDataError
+
+    original = Path.iterdir
+    def guard(path):
+        assert path != Path('/proc')
+        return original(path)
+    monkeypatch.setattr(Path, 'iterdir', guard)
+    assert run_converter([sys.executable, '-c', 'print(42)']).strip() == '42'
+    cancel = Event()
+    cancel.set()
+    with pytest.raises(NativeDataError, match='GENERATION_CANCELLED'):
+        run_converter([sys.executable, '-c', 'import time; time.sleep(10)'], cancel=cancel)
+
+
+def test_surviving_converter_group_still_requires_ownership():
+    from app.presentation.sessions import RuntimeSessionService
+    process = SimpleNamespace(pid=987654321, _runtime_birth=None, _runtime_owner='fixture')
+    with patch('os.killpg') as probe, patch.object(Path, 'iterdir', return_value=[]) as scan:
+        assert not RuntimeSessionService._group_owned(process)
+        probe.assert_called_once_with(process.pid, 0)
+        scan.assert_called_once()
+
+
+def test_warm_render_joins_tool_verification_before_acceptance(native_case):
+    from app.logseq.native import NativeDataError
+    case = native_case
+    processor = NativeProcessor(case.repo, case.directory/'artifacts', template_roots=[PUBLIC_CATALOG],
+                                auto_update=SimpleNamespace())
+    builder = TargetSnapshotBuilder(case.repo, processor.composition_resolver, materializer=processor.materializer)
+    clock = ExportClock.start()
+    tools = processor._tools()
+    initial = {'ffmpeg': {'version': 'initial'}}
+    with patch.object(processor, '_tools', return_value=tools):
+        with patch.object(tools, 'tool_descriptors', return_value=initial):
+            processor._build(builder.prepare(case.identity, 'presentation'), clock)
+        case.host.by_uuid[case.roles['text']]['title'] += ' Edit.'
+        edited = builder.prepare(case.identity, 'presentation')
+        verifying = Event()
+        rendering = Event()
+        def describe(*args, **kwargs):
+            if tools.tool_descriptors.call_count > 1:
+                return {'ffmpeg': {'version': 'changed again'}}
+            verifying.set()
+            assert rendering.wait(5)
+            return {'ffmpeg': {'version': 'changed'}}
+        render = processor._payload
+        def during_check(*args):
+            rendering.set()
+            assert verifying.wait(5)
+            return render(*args)
+        with patch.object(tools, 'tool_descriptors', side_effect=describe), \
+             patch.object(processor, '_payload', side_effect=during_check), \
+             patch.object(processor, '_media', wraps=processor._media) as convert:
+            with pytest.raises(NativeDataError, match='MEDIA_TOOL_CHANGED'):
+                processor._build(edited, clock)
+            convert.assert_called_once()
+        cancel = Event()
+        def cancel_render(*args):
+            cancel.set()
+            return render(*args)
+        with patch.object(tools, 'tool_descriptors', return_value=initial), \
+             patch.object(processor, '_payload', side_effect=cancel_render):
+            with pytest.raises(NativeDataError, match='GENERATION_CANCELLED'):
+                processor._build(edited, clock, cancel=cancel)
+
+        with patch.object(tools, 'tool_descriptors', return_value=initial), \
+             patch.object(processor, '_payload', wraps=render) as retry:
+            processor._build(edited, clock)
+            retry.assert_called_once()
+
+
+@pytest.mark.parametrize('boundary', ['assets', 'acceptance', 'unchanged', 'no-assets'])
+def test_confirmed_pair_fences_asset_pass_and_matches_separate_plans(native_case, boundary):
+    case = native_case
+    if boundary == 'no-assets':
+        _remove_figure(case)
+    builder = TargetSnapshotBuilder(case.repo, case.compositions)
+    targets = ('presentation', 'document')
+    snapshots = {t: SnapshotAcquirer(case.repo, target=t).capture_once(case.identity) for t in targets}
+    cache = ContentCache()
+    case.host.calls.clear()
+    def progress(line):
+        if (boundary == 'assets' and 'document: capture template resources — completed' in line
+                or boundary == 'acceptance' and 'document: validate content and format bibliography — completed' in line):
+            case.host.graph = '10000000-7994-40a3-92c4-5429f1103a6a'
+    def prepare():
+        return builder.prepare_confirmed(case.identity, snapshots, requests={}, implementation='test',
+                                         cancel=Event(), reuse_cache=cache)
+    with export_progress(progress), patch.object(builder.reader, 'capture', wraps=builder.reader.capture) as read:
+        if boundary in ('assets', 'acceptance'):
+            with pytest.raises(GatewayError, match='NATIVE_GRAPH_CHANGED'):
+                prepare()
+            assert read.call_count == (0 if boundary == 'assets' else 2)
+            assert all(cache.get(('resolved-settings', t, 'test')) is None for t in targets)
+            return
+        pair = prepare()
+        assert case.host.calls.count('logseq.App.checkCurrentIsDbGraph') == (1 if boundary == 'no-assets' else 2)
+    for target in targets:
+        separate = builder.prepare(case.identity, target, updated_metadata=snapshots[target])
+        assert pair[target].plan == separate.plan
+        assert pair[target].snapshot.fingerprint == separate.snapshot.fingerprint
+        assert pair[target].report == separate.report
+
+
+def test_first_preview_joins_auto_start_and_opens_before_pdf(native_case):
+    from app.watcher.auto_generator import AutoGenerator
+    from app.native_processor import compile_bounded
+
+    case = native_case
+    config = YamlConfig(case.directory / 'config.yaml')
+    config.config['templates'].update({'root-directories': [str(PUBLIC_CATALOG)], 'only-custom-directories': True})
+    state = AppState(selected_presentations=[case.identity.key], export_directory=str(case.directory / 'out'))
+    ui = UiCalls(config, state)
+    ui.gateway, ui.repository = case.gateway, case.repo
+    worker = AutoGenerator(ui, config)
+    worker.page_monitor.start_monitoring = Mock()
+    worker.template_monitor.start_monitoring = Mock()
+    started, release, waiting, compiling, finish, completed = (Event() for _ in range(6))
+    events = []
+    def report(event, message):
+        events.append((event, message))
+        if event == 'started':
+            started.set()
+            assert release.wait(10)
+        if event in ('completed', 'failed'):
+            completed.set()
+    worker.run_callback = report
+    def compile_pdf(*args, **kwargs):
+        compiling.set()
+        assert finish.wait(20)
+        return compile_bounded(*args, **kwargs)
+    app = SimpleNamespace(
+        uiCalls=ui, yaml_config=config, auto_generator=worker,
+        export_dir=Mock(get=Mock(return_value=state.export_directory)),
+        log_text=Mock(), live_server_ui=Mock(), show_status=Mock(), _end_opening=Mock(),
+        _show_preview_step=lambda *_: waiting.set(), on_main=lambda action, *args: action(*args))
+    with patch('app.native_processor.compile_bounded', side_effect=compile_pdf), \
+         patch.object(ui, 'generate_for_preview', side_effect=AssertionError('duplicate export')) as duplicate, \
+         ThreadPoolExecutor(max_workers=1) as pool:
+        try:
+            worker.enable()
+            assert started.wait(5)
+            worker.update_monitored_presentations()  # The window restored identical choices.
+            assert worker.revision == 1
+            preview = pool.submit(PresentationApp.preview_selected_presentation_window, app, app.on_main, state)
+            assert waiting.wait(5)
+            app.live_server_ui.preview_presentation.assert_not_called()
+            release.set()
+            assert compiling.wait(30), events[-3:]
+            preview.result(timeout=5)
+            app.live_server_ui.preview_presentation.assert_called_once_with(case.identity.key, config.config)
+            duplicate.assert_not_called()
+            assert not completed.is_set()
+            finish.set()
+            assert completed.wait(20)
+            assert [name for name, _ in events if name != 'progress'] == ['started', 'completed']
+            assert worker.last_error is None
+            assert Path(worker.results[-1].build.entrypoints['document']).is_file()
+        finally:
+            release.set()
+            finish.set()
+            worker.disable()
+
+
+@pytest.mark.parametrize('late_scan', [False, True])
+def test_new_slide_reuses_monitored_template_but_replans_contents(native_case, late_scan):
+    from app.logseq.native import AutoUpdate
+    from app.template_architecture import TemplateCatalog
+    from app.template_architecture.native_resources import intrinsic_roots
+    from app.watcher.template_monitor import TemplateMonitor
+    from uuid import uuid4
+
+    case = native_case
+    cache = ContentCache()
+    monitor = TemplateMonitor()
+    monitor.roots = (PUBLIC_CATALOG, *intrinsic_roots())
+    if not late_scan:
+        monitor._observe(monitor.stop)
+
+    def processor():
+        update = (AutoUpdate(template_revision=monitor.revision) if monitor.revision else
+                  AutoUpdate(pending_template_revision=monitor.pending_revision()))
+        return NativeProcessor(case.repo, case.directory/'artifacts', template_roots=[PUBLIC_CATALOG],
+                               output_directory=case.directory/'out', build_cache=cache,
+                               auto_update=update)
+
+    def export(p, progress):
+        return p.export(case.identity, changed_only=True, on_presentation=lambda _: None, progress=progress)
+
+    def finish_scan(line):
+        if late_scan and line.startswith('presentation: read document, properties and references — completed'):
+            monitor._observe(monitor.stop)
+
+    export(processor(), finish_scan)
+    assert monitor.revision.roots == monitor.roots
+    slide = dict(case.host.by_uuid[case.roles['slide3']])
+    slide.update(id=max(case.host.rows) + 1, uuid=str(uuid4()), order='a1', title='New structural slide')
+    case.host.rows[slide['id']] = slide
+    case.host.by_uuid[slide['uuid']] = slide
+    monitor._observe(monitor.stop)
+    edited = processor()
+    with patch.object(TemplateCatalog, 'discover_native', side_effect=AssertionError('catalog rescan')), \
+         patch.object(edited.materializer, '_capture_once', side_effect=AssertionError('resource rescan')), \
+         patch.object(edited.composition_resolver, 'resolve', side_effect=AssertionError('design revalidation')):
+        messages = []
+        result = export(edited, messages.append)
+    for target in ('presentation', 'document'):
+        assert f'{target}: reused monitored template resources' in messages
+    assert 'New structural slide' in Path(result.build.entrypoints['presentation']).read_text()
+    assert result.generation.manifest['targets']['document']['status'] == 'fresh'
+    # A new observation invalidates the catalog even if the selection stays the same.
+    monitor.stop_monitoring()
+    cold = processor()
+    messages = []
+    with export_progress(messages.append), patch.object(TemplateCatalog, 'discover_native', wraps=TemplateCatalog.discover_native) as discover:
+        cold.composition_resolver
+        discover.assert_called_once()
+    assert not cold.materializer.monitored_roots
+    assert 'Template monitor has no baseline yet — checking template files' in messages
+
+
+def test_monitored_template_edit_reloads_resources_and_catalog(native_case, tmp_path):
+    import shutil
+    from app.logseq.native import AutoUpdate
+    from app.template_architecture.native_resources import intrinsic_roots
+    from app.watcher.template_monitor import TemplateMonitor
+
+    root = tmp_path / 'catalog'
+    shutil.copytree(PUBLIC_CATALOG, root)
+    monitor = TemplateMonitor()
+    monitor.roots = (root, *intrinsic_roots())
+    cache = ContentCache()
+
+    def prepare(strict=False):
+        monitor._observe(monitor.stop)
+        p = NativeProcessor(native_case.repo, tmp_path / 'artifacts', template_roots=[root],
+                            build_cache=cache, auto_update=AutoUpdate(template_revision=monitor.revision),
+                            config={'development': {'verify-hashes': strict}})
+        return TargetSnapshotBuilder(native_case.repo, p.composition_resolver,
+                                     materializer=p.materializer).prepare(native_case.identity, 'presentation')
+
+    initial = prepare()
+    assert prepare().resources is initial.resources
+    source = initial.composition.template.source
+    resource = source / 'presentation.html'
+    resource.write_bytes(resource.read_bytes() + b'\n<!-- changed -->')
+    changed = prepare()
+    assert changed.resources.fingerprint != initial.resources.fingerprint
+    assert changed.composition is not initial.composition
+    assert prepare(strict=True).resources is not changed.resources
+    manifest = changed.composition.template.manifest_path
+    manifest.write_text('[invalid]')
+    with pytest.raises(ValueError, match='must contain a mapping'):
+        prepare()

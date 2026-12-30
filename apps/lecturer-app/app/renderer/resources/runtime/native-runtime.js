@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   if(window.LecturerDeck)return;
+  // Let same-origin live Preview take its comparison snapshot before Reveal moves slides.
+  window.frameElement?.dispatchEvent(new Event('lecturer-before-reveal'));
   const configElement=document.getElementById('lecturer-presentation');
   const options=configElement ? JSON.parse(configElement.textContent) : {version:1,width:1280,height:720,margin:0.02,controls:true,progress:true};
   if(options.version!==1)throw new Error('Unsupported presentation interface version');

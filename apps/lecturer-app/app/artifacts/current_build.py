@@ -10,10 +10,11 @@ from pathlib import Path
 import shutil
 import stat
 import tempfile
+from time import monotonic
 import unicodedata
 
 from app.logseq.native import NativeDataError, PublicationIdentity, plain
-from .filesystem import VerifiedFiles, atomic_json, fsync_directory, graph_key, relative, sha
+from .filesystem import VerifiedFiles, atomic_json, directory_identity, fsync_directory, graph_key, open_regular, relative, sha
 from .locations import OWNER_FILE, claim_directory, claim_parents, ownership, read_owner, require_owned, slug as _slug
 
 
@@ -59,7 +60,22 @@ def _directory(path):
 
 
 def _ancestors(paths):
-    return {parent for path in paths for parent in path.parents if parent != Path('.')}
+    directories = set()
+    for path in paths:
+        for parent in path.parents:
+            if not parent.parts or parent in directories:
+                break  # The first visit already included all higher directories.
+            directories.add(parent)
+    return directories
+
+
+def _rollback_files(previous_files, touched):
+    """Include descendants when a replacement displaces a whole directory."""
+    if not touched:
+        return set()
+    prefixes = {path.parts for path in touched}
+    return {path for path in previous_files
+            if any(path.parts[:end] in prefixes for end in range(1, len(path.parts) + 1))}
 
 
 def _matches(path, record):
@@ -86,9 +102,12 @@ def _pdf_path(source_path, title, files, max_title_length, max_filename_bytes):
     stem = stem.strip(' .') or 'Publication'
     if max_title_length > 0:
         stem = stem[:max_title_length].rstrip(' .')
-    other_files = files.keys() - {source_path}
-    occupied = {path.name.casefold() for path in other_files | _ancestors(other_files)
-                if path.parent == source_path.parent}
+    # Only the immediate child in the PDF directory can occupy its name.
+    # A nested asset reserves that child's name even when it is a directory.
+    prefix = source_path.parts[:-1]
+    depth = len(prefix)
+    occupied = {path.parts[depth].casefold() for path in files
+                if path != source_path and len(path.parts) > depth and path.parts[:depth] == prefix}
     for number in count(1):
         suffix = '.pdf' if number == 1 else f' ({number}).pdf'
         budget = max_filename_bytes - len(suffix)
@@ -309,7 +328,7 @@ class CurrentBuildWriter:
         return destination, state
 
     @contextmanager
-    def prepare(self, generation, *, placement=None, direct=False, rollback=False):
+    def prepare(self, generation, *, placement=None, direct=False, rollback=False, reuse_staging=False, object_sources=None):
         manifest = generation.manifest
         identity = PublicationIdentity(manifest['graphUuid'], manifest['publicationUuid'])
         claimed = placement is not None or self.has_allocation(identity)
@@ -332,8 +351,9 @@ class CurrentBuildWriter:
                                     self.max_pdf_title_length, claimed=claimed, direct=direct, rollback=rollback,
                                     verified_files=self.verified_files, verify_hashes=self.verify_hashes)
             try:
+                update.reuse_staging = direct and reuse_staging
                 recover_install(destination, update.state_file)
-                update.prepare()
+                update.prepare(object_sources=object_sources)
                 yield update
             finally:
                 if update.staging is not None and not update.install_started:
@@ -363,6 +383,7 @@ class _PreparedBuild:
         self.direct = direct
         self.rollback = direct or rollback
         self.staging = None
+        self.reuse_staging = False
         self.install_started = False
         self.verified_files = verified_files
         self.verify_hashes = verify_hashes
@@ -370,8 +391,13 @@ class _PreparedBuild:
         self.flat = flat
         self.reserved = frozenset(reserved)
         self.installed_paths = {}
+        self.checked_directories = {}
+        self.copy_seconds = 0.0
 
-    def _unchanged(self, destination, record):
+    def _unchanged(self, destination, record, *, info=None):
+        if self.reuse_staging and not self.verify_hashes:
+            if self.verified_files.unchanged(destination, record, scope=self.store, info=info):
+                return True
         return self.verified_files.matches(destination, record, scope=self.store, reuse=not self.verify_hashes)
 
     def _read_state(self):
@@ -422,11 +448,28 @@ class _PreparedBuild:
             elif not stat.S_ISREG(mode) or path not in owned_files:
                 _conflict(child)
 
+    def _replacement_directory(self):
+        # The existing per-build writer lock covers preparation through install.
+        # Only reuse an empty, owned directory. Never adopt any previous bytes.
+        if self.reuse_staging:
+            for child in self.state_dir.glob('stage-*'):
+                if not stat.S_ISDIR(_mode(child)):
+                    continue
+                marker = child / '.owner'
+                if (stat.S_ISREG(_mode(marker)) and marker.read_text() == self.store
+                        and list(child.iterdir()) == [marker]):
+                    return child
+        folder = Path(tempfile.mkdtemp(prefix='stage-', dir=self.state_dir))
+        (folder / '.owner').write_text(self.store)
+        return folder
+
     def _remove_staging(self):
         for child in self.state_dir.glob('stage-*'):
             if stat.S_ISDIR(_mode(child)):
                 marker = child / '.owner'
                 if stat.S_ISREG(_mode(marker)) and marker.read_text() == self.store:
+                    if self.reuse_staging and child == self.staging and list(child.iterdir()) == [marker]:
+                        continue
                     shutil.rmtree(child)
 
     def _build_mode(self, path):
@@ -435,7 +478,7 @@ class _PreparedBuild:
                 _conflict(self.destination / parent)
         return _mode(self.destination / path)
 
-    def prepare(self):
+    def prepare(self, *, object_sources=None):
         self.previous = self._read_state()
         owned_files = self.previous.get('files', set())
         owned_dirs = self.previous.get('directories', set())
@@ -463,8 +506,11 @@ class _PreparedBuild:
         self.create_dirs = set()
         device = self.state_dir.stat().st_dev
         existing_base = self.destination if _mode(self.destination) else self.destination.parent
-        if existing_base.stat().st_dev != device:
+        base_info = existing_base.lstat()
+        if not stat.S_ISDIR(base_info.st_mode) or base_info.st_dev != device:
             _conflict(existing_base)
+        if self.reuse_staging and not self.verify_hashes and existing_base == self.destination:
+            self.checked_directories[existing_base] = directory_identity(base_info)
         for path in sorted(desired_dirs, key=lambda path: (len(path.parts), path)):
             destination = self.destination / path
             mode = self._build_mode(path)
@@ -473,20 +519,34 @@ class _PreparedBuild:
             elif stat.S_ISREG(mode) and path in owned_files:
                 self.blockers.add(path)
                 self.create_dirs.add(path)
-            elif not stat.S_ISDIR(mode) or destination.stat().st_dev != device:
-                _conflict(destination)
+            else:
+                info = destination.lstat()
+                if not stat.S_ISDIR(info.st_mode) or info.st_dev != device:
+                    _conflict(destination)
+                if destination.parent in self.checked_directories:
+                    self.checked_directories[destination] = directory_identity(info)
 
         self.replacements = {}
         for path, record in sorted(files.items()):
             destination = self.destination / path
-            mode = self._build_mode(path)
+            info = None
+            if destination.parent in self.checked_directories:
+                # The directory pass already walked the entire parent chain.
+                # Reuse the leaf stat only for this comparison, under the writer lock.
+                try:
+                    info = destination.lstat()
+                    mode = info.st_mode
+                except FileNotFoundError:
+                    mode = 0
+            else:
+                mode = self._build_mode(path)
             if stat.S_ISDIR(mode):
                 self._check_obsolete_tree(path, owned_files, owned_dirs)
                 self.blockers.add(path)
             elif mode:
                 if not stat.S_ISREG(mode) or path not in owned_files:
                     _conflict(destination)
-                if self._unchanged(destination, record):
+                if self._unchanged(destination, record, info=info):
                     continue
             self.replacements[path] = record['bytes']
 
@@ -503,22 +563,28 @@ class _PreparedBuild:
         self.files = set(files)
         self.directories = (owned_dirs & desired_dirs) | self.create_dirs
         if self.replacements or self.blockers:
-            self.staging = Path(tempfile.mkdtemp(prefix='stage-', dir=self.state_dir))
-            (self.staging / '.owner').write_text(self.store)
+            started = monotonic()
+            self.staging = self._replacement_directory()
             for index, path in enumerate(self.replacements):
                 staged = self.staging / str(index)
-                source_path = self.generation.directory / relative(files[path]['path'])
-                if self.direct and not source_path.is_symlink() and source_path.is_relative_to(self.generation.directory):
+                name = files[path]['path']
+                obj = object_sources.get(name) if object_sources else None
+                source_path = self.generation.directory / relative(name)
+                if (obj is None and self.direct and not source_path.is_symlink()
+                        and source_path.is_relative_to(self.generation.directory)):
                     os.replace(source_path, staged)
                     with staged.open('rb') as stream:
                         os.fsync(stream.fileno())
                 else:
-                    with source_path.open('rb') as source, staged.open('xb') as output:
+                    # Never move a shared cache object into the replacement directory.
+                    source_file = open_regular(obj) if obj is not None else source_path.open('rb')
+                    with source_file as source, staged.open('xb') as output:
                         shutil.copyfileobj(source, output)
                         output.flush()
                         os.fsync(output.fileno())
                 if not _matches(staged, files[path]):
                     raise NativeDataError('BUILD_SOURCE_INTEGRITY_ERROR', str(path))
+            self.copy_seconds = monotonic() - started
 
     def _write_state(self, files, directories, *, pending):
         state = {
@@ -550,11 +616,9 @@ class _PreparedBuild:
         with tempfile.TemporaryDirectory(prefix='prepare-rollback-', dir=self.state_dir, delete=False) as directory:
             backup = Path(directory)
             backups = []
-            touched = set(self.replacements) | self.obsolete | self.blockers
             previous_files = self.previous.get('files', set())
-            for path in sorted(previous_files):
-                if not any(path == item or item in path.parents for item in touched):
-                    continue
+            affected = _rollback_files(previous_files, self.replacements.keys() | self.obsolete | self.blockers)
+            for path in sorted(affected):
                 source = self.destination / path
                 if not stat.S_ISREG(self._build_mode(path)):
                     continue
@@ -636,6 +700,10 @@ class _PreparedBuild:
         self._remove_staging()
 
     def install(self, *, check=None):
+        # Reject a replaced parent before writing the journal or moving any files.
+        for directory, expected in self.checked_directories.items():
+            if directory_identity(directory.lstat()) != expected:
+                _conflict(directory)
         try:
             self._install(check)
         except (OSError, NativeDataError) as error:

@@ -1,6 +1,7 @@
 """Native publication data with optional bounded repeat-read consistency checks."""
 from __future__ import annotations
 from collections.abc import Mapping
+import re
 from dataclasses import dataclass,field,replace
 from threading import Event
 from time import monotonic
@@ -8,7 +9,7 @@ from uuid import uuid4
 from app.contracts import immutable
 from .gateway import HostSession,NativeGateway
 from .repository import NativeRepository,SchemaBindings
-from .native import PublicationIdentity,NativeDataError,entity_id,fingerprint,native_display_type
+from .native import PublicationIdentity,NativeDataError,entity_id,fingerprint,native_display_type,stable
 from .decoding import NativeDecoder
 from app.authoring.slide_reference import publication_references
 from types import SimpleNamespace
@@ -57,6 +58,133 @@ class NativeSnapshot:
     slide_references:Mapping=field(default_factory=dict)
     slide_reference_fingerprint:str|None=None
     logos:tuple=()
+    replanned:bool=field(default=False, compare=False)
+
+def _metadata_digest(identity, dependencies, children, reference_digest, logos):
+    return fingerprint({
+        'graph': identity.graph_uuid, 'publication': identity.publication_uuid,
+        'dependencies': [vars(value) for value in dependencies],
+        'children': children, 'slideReferences': reference_digest,
+        **({'logos': [row['uuid'] for row in logos]} if logos else {}),
+    })
+
+
+_REFERENCE = re.compile(r'\[\[[^\[\]]*\]\]|\(\([^()]*\)\)|\{\{[^{}]*\}\}|\]\([^()]*\)|logseq://\S+')
+
+
+def _same_reference_text(before, after):
+    # Edits around an existing link are common. Unbalanced or nested markup
+    # falls back to native capture even if Logseq's refs have not caught up.
+    if _REFERENCE.findall(before) != _REFERENCE.findall(after):
+        return False
+    for title in (before, after):
+        remaining = _REFERENCE.sub('', title)
+        if any(mark in remaining for mark in ('[[', '((', '{{', '](')):
+            return False
+    return True
+
+
+def apply_text_edit(snapshots, edit, identity, session, schema, *, on_fallback=None):
+    """Update all enabled projections together or request a normal acquisition."""
+    def decline(reason):
+        if on_fallback is not None:
+            on_fallback(reason)
+        return None
+
+    if edit.key != identity.key or edit.session != session:
+        return decline('publication or graph session changed')
+    row = edit.row
+    key, uuid = row['id'], row['uuid']
+    if (uuid == identity.publication_uuid or key in schema.entities or ':logseq.property.asset/type' in row
+            or not any(uuid in snapshot.children for snapshot in snapshots.values())):
+        return decline('block is not ordinary outline text')
+    result = {}
+    for target, snapshot in snapshots.items():
+        if (snapshot.session != session or snapshot.identity != identity or snapshot.schema is not schema
+                or key in snapshot.references or uuid in snapshot.sources
+                or any(c['id'] == key for source in snapshot.sources.values() for c in source.contributors)
+                or snapshot.assets or any(logo['id'] == key for logo in snapshot.logos)
+                or (snapshot.profile is not None and snapshot.profile['id'] == key)):
+            return decline('target session, schema or dependency role changed')
+        old = snapshot.entities.get(key)
+        if old is None:
+            # Excluded by target visibility and not even a metadata dependency.
+            result[target] = replace(snapshot, snapshot_id=str(uuid4()))
+            continue
+        if uuid not in snapshot.children or old['uuid'] != uuid:
+            return decline('block identity or placement changed')
+        before, after = stable(old), stable(row)
+        if fingerprint(before) != edit.previous_hash:
+            return decline('previous block differs from the saved snapshot')
+        titles = before.pop('title', None), after.pop('title', None)
+        if titles[0] == titles[1] or not all(isinstance(t, str) for t in titles):
+            return decline('no plain text change')
+        # Logseq DB can return three copies of the same text. Only remove
+        # exact mirrors from this comparison, never from the stored native row.
+        for alias in ('content', 'full-title'):
+            if alias in before or alias in after:
+                if (before.pop(alias, None), after.pop(alias, None)) != titles:
+                    return decline(f'{alias} differs from title')
+        if before != after:
+            return decline('structure, properties or references changed')
+        if not _same_reference_text(*titles):
+            return decline('inline references changed or are ambiguous')
+        dependencies = tuple(replace(dep, sha256=fingerprint(row))
+                             if dep.kind == 'node' and dep.identity == uuid else dep
+                             for dep in snapshot.dependencies)
+        digest = _metadata_digest(identity, dependencies, snapshot.children,
+                                  snapshot.slide_reference_fingerprint, snapshot.logos)
+        result[target] = replace(snapshot, snapshot_id=str(uuid4()), attempts=1,
+                                 entities=immutable({**snapshot.entities, key: row}), replanned=False,
+                                 dependencies=dependencies, fingerprint=digest)
+    return result
+
+
+def apply_outline_edit(repository, snapshots, edit, identity, session, schema, *, cancel, on_fallback):
+    """Reproject the complete observed outline, including previously hidden branches."""
+    def decline(reason):
+        on_fallback(reason)
+        return None
+
+    block = edit.row['id']
+    revisions = {block: edit.previous_hash, **dict(edit.additional)}
+    if (edit.key != identity.key or edit.session != session or edit.outline.get(block) != edit.row
+            or len(revisions) != 1 + len(edit.additional) or not revisions.keys() <= edit.outline.keys()
+            or revisions.keys() & schema.entities.keys()):
+        return decline('outline edit identity changed')
+    uuids = {edit.outline[key]['uuid'] for key in revisions}
+    if identity.publication_uuid in uuids or len(uuids) != len(revisions):
+        return decline('outline edit identity changed')
+    for snapshot in snapshots.values():
+        if (snapshot.session != session or snapshot.identity != identity or snapshot.schema is not schema
+                or snapshot.assets or revisions.keys() & snapshot.references.keys() or uuids & snapshot.sources.keys()):
+            return decline('outline snapshot context changed')
+        for key, old in snapshot.entities.items():
+            if old.get('uuid') not in snapshot.children:
+                continue
+            if key in revisions:
+                if old['uuid'] != edit.outline[key]['uuid'] or fingerprint(stable(old)) != revisions[key]:
+                    return decline('previous block differs from the saved snapshot')
+            elif key not in edit.outline or stable(old) != stable(edit.outline[key]):
+                return decline('outline differs from the saved snapshot')
+    # Only the current observation supplies outline rows. A read pass can
+    # resolve new property values, source children and external dependencies.
+    result = {}
+    try:
+        with repository.read_pass(session, cancel=cancel):
+            for snapshot in snapshots.values():
+                repository.seed_metadata(snapshot, session)
+            for target in snapshots:
+                acquirer = SnapshotAcquirer(repository, target=target)
+                data = acquirer._capture_data(identity, session, cancel, monotonic()+acquirer.timeout,
+                                              schema=schema, observed=edit.outline)
+                result[target] = replace(data, snapshot_id=str(uuid4()), attempts=1, replanned=True)
+    except NativeDataError as error:
+        if cancel.is_set():
+            raise
+        return decline('outline requires full acquisition (' + error.code + ')')
+    return result
+
 
 class SnapshotAcquirer:
     def __init__(self,repository:NativeRepository,*,max_attempts=3,max_nodes=10000,timeout=90,asset_reader=None,target=None,verify_consistency=False):
@@ -64,22 +192,37 @@ class SnapshotAcquirer:
         self.repository=repository;self.gateway=repository.gateway;self.max_attempts=max_attempts;self.max_nodes=max_nodes;self.timeout=timeout;self.asset_reader=asset_reader
         if target not in (None,'presentation','document'):raise ValueError('SNAPSHOT_TARGET_INVALID')
         self.target=target;self.verify_consistency=verify_consistency
-    def acquire_header(self,identity,*,cancel=None):
+    @staticmethod
+    def header_from_row(identity, session, schema, row):
+        """Project the settings header from a validated Publication in a native pass."""
+        entities=immutable({**schema.entities,row['id']:row});decoder=NativeDecoder(SimpleNamespace(entities=entities,schema=schema));decoder.field(row,'outputs')
+        dependencies=tuple(Dependency('schema' if k in schema.entities else 'node',r['uuid'],fingerprint(r)) for k,r in sorted(entities.items()))
+        digest=fingerprint({'graph':identity.graph_uuid,'publication':identity.publication_uuid,'dependencies':[vars(v) for v in dependencies]})
+        return NativeSnapshot('',identity,session,row['uuid'],entities,immutable({row['uuid']:()}),schema,immutable({}),immutable({}),None,dependencies,digest,0,())
+
+    def acquire_header(self,identity,*,cancel=None,timings=None):
         """Withdrawal validates graph, publication tag and outputs, without body/profile IO."""
         session=self.gateway.session
         if identity.graph_uuid!=session.graph_uuid:raise NativeDataError('SNAPSHOT_GRAPH_MISMATCH',identity.publication_uuid)
         deadline=monotonic()+self.timeout
+        def record(label, start):
+            now = monotonic()
+            if timings is not None:
+                timings[label] = timings.get(label, 0) + now - start
+            return now
         def capture():
-            with self.repository.read_pass(session,cancel=cancel):return capture_data()
-        def capture_data():
-            self._budget(session,cancel,deadline);repo=self.repository;schema=repo.schema(session=session,cancel=cancel)
-            row=repo.pull_uuids([identity.publication_uuid],session=session,cancel=cancel).get(identity.publication_uuid)
-            if row is None:raise NativeDataError('PUBLICATION_MISSING',identity.publication_uuid)
-            self._require_publication(row,schema,identity,session=session,cancel=cancel)
-            entities=immutable({**schema.entities,row['id']:row});decoder=NativeDecoder(SimpleNamespace(entities=entities,schema=schema));decoder.field(row,'outputs')
-            dependencies=tuple(Dependency('schema' if k in schema.entities else 'node',r['uuid'],fingerprint(r)) for k,r in sorted(entities.items()))
-            digest=fingerprint({'graph':identity.graph_uuid,'publication':identity.publication_uuid,'dependencies':[vars(v) for v in dependencies]})
-            return NativeSnapshot('',identity,session,row['uuid'],entities,immutable({row['uuid']:()}),schema,immutable({}),immutable({}),None,dependencies,digest,0,())
+            start = monotonic()
+            with self.repository.read_pass(session, cancel=cancel):
+                start = record('graph checks', start)
+                self._budget(session, cancel, deadline)
+                schema = self.repository.schema(session=session, cancel=cancel)
+                start = record('schema', start)
+                row = self.repository.publication_root(identity, schema, session=session, cancel=cancel)
+                start = record('publication and parents', start)
+                result = self.header_from_row(identity, session, schema, row)
+                start = record('decode and fingerprint', start)
+            record('graph checks', start)
+            return result
         for attempt in range(1,self.max_attempts+1):
             first=capture()
             if not self.verify_consistency:
@@ -88,10 +231,6 @@ class SnapshotAcquirer:
             if first.fingerprint==second.fingerprint:
                 self.gateway.assert_current(session,cancel=cancel);return replace(second,snapshot_id=str(uuid4()),attempts=attempt)
         raise NativeDataError('SNAPSHOT_UNSTABLE',identity.publication_uuid)
-    def _require_publication(self,row,schema,identity,*,session,cancel):
-        repo=self.repository
-        if repo.is_outline_node(row) and 'publication' in repo.kinds(row,schema) and not repo.recycled(row,session=session,cancel=cancel):return
-        raise NativeDataError('PUBLICATION_TAG_REQUIRED',identity.publication_uuid)
     def _included(self,row,schema):
         if self.target is None:return True
         decoder=NativeDecoder(SimpleNamespace(entities={**schema.entities,row['id']:row},schema=schema))
@@ -230,13 +369,16 @@ class SnapshotAcquirer:
     def _capture(self,identity,session,cancel,deadline,*,schema=None):
         with self.repository.read_pass(session,cancel=cancel):
             return self._capture_data(identity,session,cancel,deadline,schema=schema)
-    def _capture_data(self,identity,session,cancel,deadline,*,schema=None):
+    def _capture_data(self,identity,session,cancel,deadline,*,schema=None,observed=None):
         repo=self.repository;self._budget(session,cancel,deadline)
-        schema=schema or repo.schema(session=session,cancel=cancel);root=repo.pull_uuids([identity.publication_uuid],session=session,cancel=cancel).get(identity.publication_uuid)
-        if root is None:raise NativeDataError('PUBLICATION_MISSING',identity.publication_uuid)
-        self._require_publication(root,schema,identity,session=session,cancel=cancel)
+        schema=schema or repo.schema(session=session,cancel=cancel)
+        pages = repo.prefetch_lookup(identity, 'page', session=session, cancel=cancel) if observed is None else None
+        root=repo.publication_root(identity,schema,session=session,cancel=cancel)
         rows={root['id']:root};children={root['uuid']:[]};pending=[root['id']] if self._included(root,schema) else [];seen=set()
-        outline=repo.page_outline(root,session=session,cancel=cancel)
+        if observed is not None:
+            page = root['id'] if 'name' in root else entity_id(root.get('page'))
+            pages = {page: observed.values()}
+        outline=repo.page_outline(root,session=session,cancel=cancel,prefetched=pages)
         profile_id=entity_id(root.get(PROFILE_FIELD))
         profile=None
         if type(profile_id) is int and profile_id>0:
@@ -351,6 +493,8 @@ class SnapshotAcquirer:
         assets=tuple(self.asset_reader(session,immutable(support),immutable(children)) if self.asset_reader else ())
         dependencies=tuple(Dependency('schema' if key in schema.entities else 'node',r['uuid'],fingerprint(r)) for key,r in sorted(support.items()))
         dependencies+=tuple(Dependency('asset',a.identity,a.sha256) for a in assets)
-        digest=fingerprint({'graph':identity.graph_uuid,'publication':identity.publication_uuid,'dependencies':[vars(v) for v in dependencies],'children':children,'slideReferences':reference_digest,**({'logos':[row['uuid'] for row in logos]} if logos else {})})
+        digest = _metadata_digest(identity, dependencies, children, reference_digest, logos)
         self.gateway.assert_current(session,cancel=cancel)
+        page = root['id'] if 'name' in root else entity_id(root.get('page'))
+        repo.remember_lookup(identity, 'page', {page}, support, schema, session=session)
         return NativeSnapshot('',identity,session,root['uuid'],immutable(support),immutable(children),schema,immutable(external),immutable(sources),profile,dependencies,digest,0,assets,slide_references=immutable(slide_references),slide_reference_fingerprint=reference_digest,logos=tuple(logos))

@@ -13,6 +13,17 @@ class CompositionTests(unittest.TestCase):
   manifests=[ArtifactManifest('a',ArtifactType.TEMPLATE,defaults=CompositionDefaults(plugins=('base','one')),authoring_defaults={'default_block_view':'card'}),ArtifactManifest('b',ArtifactType.TEMPLATE),ArtifactManifest('preset',ArtifactType.PRESET,preset=PresetSpec(template='a',plugins_add=('two',),plugins_remove=('one',))),*[ArtifactManifest(id,ArtifactType.PLUGIN,outputs=('presentation',)) for id in ['base','one','two']],ArtifactManifest('app',ArtifactType.APP,aliases=('old-app',))]
   self.catalog=TemplateCatalog.from_manifests(manifests,root=Path('.'));self.resolver=TemplateCompositionResolver(self.catalog,TemplateDefaults(template='a',plugins=(),apps=(),runtimes=()))
  def pub(self,fields):return AuthoringPublication(PublicationIdentity(G,P),ContentNode(P,'publication','Title',fields=fields),'snapshot','fp')
+ def test_design_reuse_rechecks_the_current_selection(self):
+  resolver = TemplateCompositionResolver(self.catalog, self.resolver.defaults, reuse_selections=True)
+  def resolve(fields, **options):
+   return resolver.resolve_native(self.pub(fields), requested_output='presentation', **options)
+  first = resolve({})
+  self.assertIs(first, resolve({}))
+  self.assertEqual(resolve({'template_id': f('b')}).template.id, 'b')
+  self.assertEqual(resolve({'template_id': f('b')}, request=PageHeaderSelection(template='a')).template.id, 'a')
+  with self.assertRaisesRegex(NativeDataError, 'DESIGN_PROFILE_INVALID'):
+   resolve({'design_profile': f({'uuid': R})})
+
  def test_replacement_empty_and_add_remove_order(self):
   base=self.resolver.resolve(PageHeaderSelection(preset='preset'));self.assertEqual([p.id for p in base.plugins],['base','two'])
   empty=self.resolver.resolve(PageHeaderSelection(preset='preset',plugins=()));self.assertEqual(empty.plugins,())

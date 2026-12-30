@@ -8,7 +8,8 @@ import {completeLength} from './authoring-contract.js';
 import {retiredInputDiagnostics} from './authoring-scope.js';
 import {createFirstSlideResolver} from './structure-context.js';
 import {formatSlideReference} from './slide-reference.js';
-import {outlineReadSnapshot,OutlineWorkQueue} from './outline-snapshot.js';
+import {plainParagraph,parentFacts,changedDependencies,sameParent} from './refresh-scope.js';
+import {outlineReadSnapshot,OutlineWorkQueue,trackOutlineReads,taggedBaseline} from './outline-snapshot.js';
 import {StructuralTagResolver} from './native-structural-tags.js';
 /** Desktop outline adapter. Only plugin-owned controls are inserted. No graph
  * writes during rendering. Native rows are hidden only on a known node, with an
@@ -165,6 +166,8 @@ export class OutlineControls {
       // Observe only; the original Logseq click/keyboard handler must run.
       this.schedule();
     };
+    this.onScroll=()=>{this.lastScroll=Date.now();};
+    this.doc.addEventListener('scroll',this.onScroll,{capture:true,passive:true});
     this.doc.addEventListener('click',this.onNativeToggle,true);
     this.onFocusOut=e=>{if(e.relatedTarget?.nodeType===1)this.trackActivity(e.relatedTarget);if(nativeToggle(e.target)||e.target.closest?.('.ls-new-property'))this.schedule();};
     this.doc.addEventListener('pointerdown',this.onActivity,true);
@@ -173,6 +176,8 @@ export class OutlineControls {
     this.style=el(this.doc,'style',OUTLINE_STYLE);this.style.dataset.llOutlineStyle='true';this.doc.head.append(this.style);
     const Observer=this.doc.defaultView.MutationObserver;
     this.observer=new Observer(records=>{
+      if(!this.settings().inlineControls||this.inventory?.inv.tags.size===0&&!this.states.size)return;
+      if(this.deferScrollingWindow())return;
       const hosts=new Set();
       const add=node=>{
         if(node?.nodeType!==1)return;
@@ -231,7 +236,8 @@ export class OutlineControls {
   updateContextActivity(state){
     const focused=this.doc.activeElement?.closest?.(HOST);
     const active=this.activity?this.activity.host===state.host:focused===state.host||!focused&&state.host.classList?.contains('selected');
-    state.root.dataset.llActive=String(Boolean(active));
+    const value=String(Boolean(active));
+    if(state.root.dataset.llActive!==value)state.root.dataset.llActive=value;
   }
   collapseInactive(){
     if(!this.automatic()||!this.activity||this.disposed)return;
@@ -256,13 +262,132 @@ export class OutlineControls {
   }
   headerPlaced(host,root){return headerPlaced(host,root,'ll-layout-guide');}
   validHost(host){return host.isConnected&&hostUuid(host)&&!isReferenceSurface(host)&&!host.closest('.ll-outline-controls,[contenteditable=true]');}
-  dataChanged(){
-    this.revision++;this.snapshot=null;this.modelCache.clear();this.jobs.clear();this.busyRetries=0;
+  beginBaseline(){
+    const pending=this.baselineRead=new Map();
+    return (graph,tags,nodes)=>{
+      if(this.baselineRead!==pending)return;
+      this.baselineRead=null;
+      if(this.disposed||!this.settings().inlineControls)return;
+      const result=taggedBaseline(graph,tags,nodes);
+      if(result&&[...pending].some(([id,uuid])=>result.byId.has(id)||result.byUuid.has(uuid)))return;
+      this.baseline=result;
+      const current=this.snapshot?.value;
+      if(current?.graph===graph)current.reads.baseline=this.baseline;
+    };
+  }
+  dataChanged(scope){
+    // With no installed tags there are no block models or style hosts to age.
+    // Unknown events, installation and graph changes still drop discovery.
+    if(scope?.plain && this.snapshot?.value?.inv.tags.size===0 && !this.states.size)return false;
+    // A native reference view is hidden metadata, not its viewFor target.
+    // Avoid cancelling slow, independent Slide discovery on page entry.
+    if(scope?.nativeView && ![...this.modelCache.values()].some(entry=>
+        scope.uuids.has(entry.uuid)||[...scope.ids].some(id=>entry.references.has(id)||entry.parents.has(id)||entry.structure?.has(id))))return false;
+    // A native Journal can appear while the initial tagged read is in flight.
+    // Accept that read only if every intervening ordinary identity is disjoint.
+    if(this.baselineRead){
+      if(!scope?.plain||this.baselineRead.size+scope.rows.length>1000)this.baselineRead=null;
+      else for(const row of scope.rows){
+        if(this.baselineRead.has(row.id)&&this.baselineRead.get(row.id)!==row.uuid){this.baselineRead=null;break;}
+        this.baselineRead.set(row.id,row.uuid);
+      }
+    }
+    if(this.baseline&&(!scope||scope.rows.some(row=>{
+      const prior=this.baseline.byId.get(row.id);
+      if(!scope.tagged?.has(row.uuid))return prior||this.baseline.byUuid.has(row.uuid);
+      // A reported Slide parent may be unchanged. Only keep its initial
+      // row behind the same full native verification as the loaded model.
+      return !prior||!this.inventory||scope.rows.length===scope.tagged.size||
+        prior!==this.modelCache.get(row.uuid)?.model?.node;
+    })))this.baseline=null;
+    const settled=!this.running&&!this.jobs.size&&!this.pendingParents&&!this.commitQueue.length;
+    this.revision++;
+    this.snapshot=null;
+    this.jobs.clear();
+    this.busyRetries=0;
+    if(!scope){this.inventory=null;this.inventoryRead=null;}
+    if(!scope || !this.inventory){
+      this.pendingParents=null;
+      this.modelCache.clear();
+      return true;
+    }
+    if(scope.tagged){
+      // A move under a Slide reports the Slide alongside its children. Delay
+      // reuse until the independent native parent read confirms its inputs.
+      for(const uuid of scope.tagged){
+        const node=this.modelCache.get(uuid)?.model?.node;
+        if(!node || scope.rows.length===scope.tagged.size){
+          this.pendingParents=null;
+          this.modelCache.clear();
+          return true;
+        }
+        (this.pendingParents??=new Map()).set(uuid,node);
+      }
+    }
+    const dependencies=changedDependencies(scope,this.modelCache);
+    const changed=scope.rows.filter(row=>!scope.tagged?.has(row.uuid));
+    const ids=changed.map(row=>row.id),uuids=new Set(changed.map(row=>row.uuid));
+    // If plain text cannot produce controls, keep a negative result without
+    // sending it back over the bridge. Do not mask changes to dependants.
+    // The classifier has already separated any tagged parents. Their
+    // verification must still run even if every other row is plain.
+    const plain=settled&&(scope.plain||scope.tagged?.size)&&!this.installer.busy&&!this.lastError&&
+      ![...this.states.values()].some(state=>uuids.has(state.uuid))&&
+      changed.every(row=>{
+        const old=this.modelCache.get(row.uuid);
+        if(old?.model||old?.facts&&old.facts.id!==row.id)return false;
+        if(!row.parent)return !dependencies.has(row.id);
+        return plainParagraph(row) && (old?.facts||this.modelCache.get(row.parent.uuid)?.facts?.id===row.parent.id);
+      });
+    let affected=Boolean(scope.tagged?.size);
+    // Every revision gets fresh native reads. Only finished models whose actual
+    // inputs survived the entire batch can be retained across revisions.
+    for(const [uuid,entry] of this.modelCache){
+      if(uuids.has(uuid)){
+        if(!plain)this.modelCache.delete(uuid);
+      }else if(ids.includes(entry.facts?.id)||
+          ids.some(id=>entry.references.has(id)||entry.structure?.has(id))||
+          ids.some(id=>dependencies.has(id)&&entry.parents.has(id))){
+        this.modelCache.delete(uuid);
+        affected=true;
+      }
+    }
+    if(!plain)return true;
+    for(const row of changed){
+      if(!row.parent)continue;
+      if(this.modelCache.size>=1000&&!this.modelCache.has(row.uuid))
+        this.modelCache.delete(this.modelCache.keys().next().value);
+      this.modelCache.set(row.uuid,{uuid:row.uuid,model:null,facts:parentFacts(row),
+        parents:new Set(),references:new Set()});
+    }
+    return affected;
+  }
+  // Logseq replaces entire windows of blocks while scrolling. When nothing
+  // is mounted, discover the surviving window once after the burst. Bound
+  // the delay for a continuous scroll and never postpone active controls.
+  deferScrollingWindow(){
+    if(this.lastScroll==null||this.states.size||this.pendingAuto.size||!this.snapshot?.value)return false;
+    const now=Date.now();
+    // A scroll event can arrive between a mutation and the next paint.
+    // Recheck the latest scroll time before reading a window that may be gone.
+    const remaining=this.lastScroll+300-now;
+    if(remaining<=0)return false;
+    if(this.scrollTimer!=null)return true;
+    this.scrollDeadline??=now+750;
+    this.scrollTimer=setTimeout(()=>{
+      this.scrollTimer=null;
+      if(Date.now()<this.scrollDeadline&&this.deferScrollingWindow())return;
+      this.scrollDeadline=null;
+      void this.refresh();
+    },Math.max(0,Math.min(remaining,this.scrollDeadline-now)));
+    return true;
   }
   scheduleDOM(hosts){
     if(this.disposed||!this.doc||!this.settings().inlineControls)return;
+    if(this.snapshot?.value?.inv?.tags.size===0&&!this.states.size)return;
     const targets=hosts??new Set([...this.doc.querySelectorAll(HOST)]);
     for(const host of targets){
+      if(!this.states.has(host)&&this.modelCache.get(hostUuid(host))?.model===null)continue;
       if(!this.validHost(host)){
         if(this.states.has(host)&&isReferenceSurface(host))this.pendingHosts.add(host);
         continue;
@@ -274,7 +399,17 @@ export class OutlineControls {
         this.hideDuplicates(state,snapshot.labels);
       }else if(!snapshot||state||!this.modelCache.has(hostUuid(host))||this.modelCache.get(hostUuid(host)).model)this.pendingHosts.add(host);
     }
-    if(this.pendingHosts.size&&!this.domTimer)this.domTimer=setTimeout(()=>{this.domTimer=null;void this.refresh(false);},16);
+    if(this.pendingHosts.size&&!this.domTimer&&this.editDeadline==null)this.domTimer=setTimeout(()=>{this.domTimer=null;if(!this.deferScrollingWindow())void this.refresh(false);},16);
+  }
+  // A new block can produce several DB events and DOM mutations. Keep the
+  // revision invalidation immediate, but share one read after the burst.
+  scheduleEdit(){
+    if(this.disposed||!this.doc||!this.settings().inlineControls)return;
+    const now=Date.now();
+    this.editDeadline??=now+1500;
+    clearTimeout(this.domTimer);this.domTimer=null;
+    clearTimeout(this.timer);this.timer=null;
+    this.schedule(Math.max(0,Math.min(500,this.editDeadline-now)),false);
   }
   schedule(delay=220,data=true){
     if(this.disposed||!this.doc)return;
@@ -282,20 +417,17 @@ export class OutlineControls {
     const due=Date.now()+delay;
     if(this.timer&&this.timerDue<=due)return;
     clearTimeout(this.timer);this.timerDue=due;
-    this.timer=setTimeout(()=>{this.timer=null;void this.refresh();},delay);
+    this.timer=setTimeout(()=>{this.timer=null;this.editDeadline=null;void this.refresh();},delay);
   }
-  invalidate(){this.dataChanged();this.guides?.clear();this.pendingHosts.clear();this.pendingAuto.clear();this.activity=null;clearTimeout(this.activityTimer);this.menu?.close(false);this.picker?.close(false);this.generation++;this.lastError=null;for(const s of this.states.values())this.remove(s);this.states.clear();this.schedule(220,false);}
+  invalidate(){clearTimeout(this.scrollTimer);this.scrollTimer=this.scrollDeadline=this.lastScroll=null;this.dataChanged();this.guides?.clear();this.pendingHosts.clear();this.pendingAuto.clear();this.activity=null;clearTimeout(this.activityTimer);this.menu?.close(false);this.picker?.close(false);this.generation++;this.lastError=null;for(const s of this.states.values())this.remove(s);this.states.clear();this.schedule(220,false);}
   remove(state){
     if(state.drafts?.size)this.detachedDrafts.set(JSON.stringify([state.graph,state.uuid]),state.drafts);
     if(state.root.contains(this.menu?.trigger))this.menu.close(false);if(state.root.contains(this.picker?.trigger))this.picker.close(false);state.host.querySelectorAll('.ll-outline-native-duplicate,.ll-outline-native-redundant').forEach(n=>{if(owned(state.host,n))n.classList.remove('ll-outline-native-duplicate','ll-outline-native-redundant');});state.documentFallback?.remove();state.root.remove();state.host.classList.remove('ll-outline-header-host');}
-  async readSnapshot(){
-    if(this.snapshot)return this.snapshot.promise;
-    const revision=this.revision,generation=this.generation,slot={};this.snapshot=slot;
-    slot.promise=(async()=>{
-      const graph=await this.gateway.graphToken(),runtime=await this.getRuntime();
-      if(this.disposed||revision!==this.revision||generation!==this.generation)return null;
-      const reads=outlineReadSnapshot(this.gateway);
-      const [edges,allProperties,freshTags]=await Promise.all([reads.parentEdges(),reads.allProperties(),reads.pullMany([...runtime.tags.values()].map(entityId))]);
+  async readInventory(graph,reads){
+      const runtime=await this.getRuntime();
+      const [edges,allProperties,freshTags]=runtime.tags.size?await Promise.all([
+        reads.parentEdges(),reads.allProperties(),reads.pullMany([...runtime.tags.values()].map(entityId))
+      ]):[[],[],[]];
       const propertiesById=new Map(allProperties.map(p=>[entityId(p),p]));
       const inv={...runtime,properties:new Map([...runtime.properties].map(([key,p])=>{
         const fresh=propertiesById.get(entityId(p));return [key,fresh&&entityUuid(fresh)===entityUuid(p)?{...p,...fresh}:p];
@@ -307,14 +439,58 @@ export class OutlineControls {
       const counts=new Map();for(const p of allProperties)counts.set(entityTitle(p),(counts.get(entityTitle(p))??0)+1);
       const labels=new Map([...inv.properties].filter(([,p])=>counts.get(entityTitle(p))===1).map(([key,p])=>[entityTitle(p),key]));
       const definitions=new Set([...inv.tags.values(),...inv.properties.values(),...inv.choices.values()].map(entityUuid));
-      reads.firstSlideContext=createFirstSlideResolver(inv,reads,{schema:this.schema,edges});
-      const value={revision,generation,graph,inv,nativeInv,reads,edges,labels,definitions,work:new OutlineWorkQueue()};
+      return {graph,inv,nativeInv,edges,labels,definitions};
+  }
+  async definitionsFor(graph,reads){
+    if(this.inventory?.graph===graph)return this.inventory;
+    if(this.inventoryRead?.graph===graph)return this.inventoryRead.promise;
+    this.inventory=null;
+    this.modelCache.clear();
+    const slot={graph};
+    this.inventoryRead=slot;
+    slot.promise=this.readInventory(graph,reads).then(value=>{
+      if(!this.disposed&&this.inventoryRead===slot)this.inventory=value;
+      return value;
+    }).finally(()=>{if(this.inventoryRead===slot)this.inventoryRead=null;});
+    return slot.promise;
+  }
+  async readSnapshot(){
+    if(this.snapshot)return this.snapshot.promise;
+    const revision=this.revision,generation=this.generation,slot={};this.snapshot=slot;
+    slot.promise=(async()=>{
+      const graph=await this.gateway.graphToken();
+      if(this.disposed||revision!==this.revision||generation!==this.generation)return null;
+      const reads=outlineReadSnapshot(this.gateway);
+      const inventory=await this.definitionsFor(graph,reads);
+      if(this.disposed||revision!==this.revision||generation!==this.generation)return null;
+      if(this.pendingParents){
+        const pending=this.pendingParents;
+        const rows=await this.gateway.blocks([...pending.keys()]);
+        if(this.disposed||revision!==this.revision||generation!==this.generation)return null;
+        const current=new Map(rows.map(node=>[entityUuid(node),node]));
+        if([...pending].some(([uuid,node])=>!sameParent(node,current.get(uuid)))){
+          this.modelCache.clear();
+          this.baseline=null;
+        }
+        this.pendingParents=null;
+      }
+      if(this.baseline?.graph===graph)reads.baseline=this.baseline;
+      const {inv,edges}=inventory;
+      const structure=new Set();
+      reads.firstSlideContext=createFirstSlideResolver(inv,trackOutlineReads(reads,structure),{schema:this.schema,edges});
+      const value={...inventory,revision,generation,reads,structure,work:new OutlineWorkQueue()};
       if(this.disposed||revision!==this.revision||generation!==this.generation)return null;
       slot.value=value;this.inv=inv;this.lastGraph=graph;return value;
     })().catch(error=>{if(this.snapshot===slot)this.snapshot=null;throw error;});
     return slot.promise;
   }
-  current(snapshot){return !this.disposed&&snapshot.revision===this.revision&&snapshot.generation===this.generation&&!this.installer.busy&&this.settings().inlineControls;}
+  current(snapshot){
+    if(this.disposed||snapshot.revision!==this.revision||snapshot.generation!==this.generation||!this.settings().inlineControls)return false;
+    // A native read-back can acquire the installer lock after discovery
+    // starts. It need not write anything or emit another DB notification.
+    if(this.installer.busy){this.schedule(220,false);return false;}
+    return true;
+  }
   queueCommit(host,entry,snapshot){
     return new Promise(resolve=>{
       this.commitQueue.push({host,entry,snapshot,resolve});
@@ -339,7 +515,7 @@ export class OutlineControls {
           if(!this.headerPlaced(host,state.root))this.attachRoot(host,state.root);
           const signature=modelSignature(entry.model,snapshot.inv),opened=this.consumeAuto(state);
           if((opened||signature!==state.signature||state.viewStale)&&!state.saving&&!state.dirty&&!(this.doc.activeElement?.matches?.('input[type=text],input[type=url],textarea')&&state.root.contains(this.doc.activeElement))){state.model=entry.model;state.signature=signature;this.render(state,snapshot.inv);}
-          state.nativeLecturerOnly=entry.lecturerOnly;state.revision=snapshot.revision;
+          state.entry=state.signature===signature?entry:null;state.nativeLecturerOnly=entry.lecturerOnly;state.revision=snapshot.revision;
           this.hideDuplicates(state,snapshot.labels);resolve(true);
         }catch(error){resolve(false);this.reportRefreshError(error,snapshot.generation);}
       }
@@ -352,8 +528,11 @@ export class OutlineControls {
   }
   reportRefreshError(error,generation){if(!this.disposed&&generation===this.generation&&this.lastError!==error.message){this.lastError=error.message;this.onMessage('Inline controls paused: '+error.message);}}
   /** A read that timed out while Logseq was busy is repeated with a growing delay; any other error is not. */
-  retryBusyRead(error,generation){
-    if(this.disposed||generation!==this.generation||!isTimeoutError(error))return false;
+  retryBusyRead(error,generation,revision,attempt){
+    // Concurrent DOM waves can await the same native request. Only the first
+    // timeout of a round schedules its retry and advances the backoff.
+    if(this.disposed||generation!==this.generation||revision!==this.revision||
+        attempt!==this.busyRetries||!isTimeoutError(error))return false;
     const delay=BUSY_READ_RETRY_DELAYS_MS[this.busyRetries];if(delay==null)return false;
     this.busyRetries++;this.schedule(delay,false);return true;
   }
@@ -362,27 +541,58 @@ export class OutlineControls {
     if(!this.settings().inlineControls){this.guides?.clear();for(const s of this.states.values())this.remove(s);this.states.clear();return;}
     if(this.installer.busy){this.schedule(220,false);return;}
     const hosts=all?[...this.doc.querySelectorAll(HOST)]:[...this.pendingHosts];
-    for(const host of hosts)this.pendingHosts.delete(host);
+    this.pendingHosts.clear();
     const candidates=hosts.filter(h=>this.validHost(h));
     for(const [host,state]of this.states)if(!host.isConnected||isReferenceSurface(host)){this.remove(state);this.states.delete(host);}
     if(!candidates.length){this.refreshGuides();return;}
-    this.activeRefreshes++;this.running=true;const generation=this.generation;
+    this.activeRefreshes++;this.running=true;
+    const generation=this.generation,revision=this.revision,attempt=this.busyRetries;
     try{
-      const snapshot=await this.readSnapshot();if(!snapshot||!snapshot.inv.tags.size||!this.current(snapshot))return;
-      const targets=candidates.filter(h=>!snapshot.definitions.has(hostUuid(h)));
+      const snapshot=await this.readSnapshot();if(!snapshot||!this.current(snapshot))return;
+      if(!snapshot.inv.tags.size){
+        this.guides?.clear();
+        for(const state of this.states.values())this.remove(state);
+        this.states.clear();
+        return;
+      }
+      const targets=candidates.filter(host=>{
+        const uuid=hostUuid(host);
+        if(snapshot.definitions.has(uuid))return false;
+        const entry=this.modelCache.get(uuid),state=this.states.get(host);
+        if(!entry)return true;
+        if(!entry.model&&!state)return false;
+        if(state?.entry===entry && state.signature && state.uuid===uuid && state.graph===snapshot.graph &&
+            !state.viewStale&&!state.saving&&!state.dirty&&!this.pendingAuto.has(uuid)&&
+            this.headerPlaced(host,state.root)){
+          state.revision=snapshot.revision;
+          return false;
+        }
+        return true;
+      });
       const uuids=[...new Set(targets.map(hostUuid))];
       const missing=uuids.filter(uuid=>!this.modelCache.has(uuid)&&!this.jobs.has(uuid));
       // Publish job promises before awaiting the batch, so another DOM wave
       // can join existing reads while independently loading its new children.
       if(missing.length){
-        const raw=this.gateway.blocks(missing).then(nodes=>new Map(nodes.map(n=>[entityUuid(n),n])));
+        // Let confirmed tagged hosts render immediately. A slow read for
+        // ordinary siblings must not delay the visible Slide controls.
+        const known=snapshot.reads.baseline?.byUuid;
+        const unknown=known?missing.filter(uuid=>!known.has(uuid)):missing;
+        const raw=unknown.length?this.gateway.blocks(unknown).then(nodes=>{
+          snapshot.reads.rememberBlocks(nodes);
+          return new Map(nodes.map(n=>[entityUuid(n),n]));
+        }):null;
         for(const uuid of missing){
-          const job=raw.then(nodes=>snapshot.work.run(async()=>{
+          const batch=known?.has(uuid)?Promise.resolve(known):raw;
+          const job=batch.then(nodes=>snapshot.work.run(async()=>{
             if(!this.current(snapshot))return null;
-            const node=nodes.get(uuid),model=node?await outlineModel(node,this.schema,snapshot.inv,snapshot.reads,snapshot.edges):null;
-            const structural=new StructuralTagResolver(snapshot.reads,snapshot.nativeInv.tags,this.settings().nativeStructuralTags);
+            const node=nodes.get(uuid),references=new Set(),parents=new Set();
+            const reads=trackOutlineReads(snapshot.reads,references,parents);
+            const model=node?await outlineModel(node,this.schema,snapshot.inv,reads,snapshot.edges):null;
+            const structural=new StructuralTagResolver(reads,snapshot.nativeInv.tags,this.settings().nativeStructuralTags);
             const context=model?await structural.resolveForNode(model.node):null;
-            const entry={uuid,model,lecturerOnly:model?lecturerOnlyNode(model.node,{...snapshot.nativeInv,structuralContext:context}):false};
+            const structure=model?.types.some(type=>type==='slide'||type==='chapter')?snapshot.structure:null;
+            const entry={uuid,model,facts:parentFacts(node),parents,references,structure,lecturerOnly:model?lecturerOnlyNode(model.node,{...snapshot.nativeInv,structuralContext:context}):false};
             if(this.current(snapshot)){
               if(this.modelCache.size>=1000)this.modelCache.delete(this.modelCache.keys().next().value);
               this.modelCache.set(uuid,entry);
@@ -400,8 +610,10 @@ export class OutlineControls {
         }catch(error){failed??=error;this.reportRefreshError(error,generation);}
       }));
       await Promise.all(commits);
-      if(failed)this.retryBusyRead(failed,generation);else this.busyRetries=0;
-    }catch(error){this.reportRefreshError(error,generation);this.retryBusyRead(error,generation);}
+      if(!commits.length&&this.current(snapshot))this.refreshGuides();
+      if(failed)this.retryBusyRead(failed,generation,revision,attempt);
+      else if(all&&this.current(snapshot)&&this.busyRetries===attempt)this.busyRetries=0;
+    }catch(error){this.reportRefreshError(error,generation);this.retryBusyRead(error,generation,revision,attempt);}
     finally{this.activeRefreshes--;this.running=this.activeRefreshes>0;}
   }
   refreshGuides(){
@@ -851,5 +1063,5 @@ export class OutlineControls {
     if(state.mode==='edit')updateIndicators();
     this.placeDocumentFallback(state);
   }
-  dispose(){disposeRibbonDetails(this.doc);disposePropertyHelp(this.doc);this.guides?.clear();clearTimeout(this.activityTimer);this.pendingAuto.clear();this.doc?.removeEventListener('click',this.onNativeToggle,true);this.doc?.removeEventListener('pointerdown',this.onActivity,true);this.doc?.removeEventListener('focusin',this.onActivity,true);this.doc?.removeEventListener('focusout',this.onFocusOut,true);this.menu?.dispose();this.picker?.dispose();this.disposed=true;this.generation++;clearTimeout(this.timer);clearTimeout(this.domTimer);clearTimeout(this.commitTimer);for(const item of this.commitQueue.splice(0))item.resolve(false);this.modelCache.clear();this.jobs.clear();this.snapshot=null;this.observer?.disconnect();for(const s of this.states.values())this.remove(s);this.states.clear();this.style?.remove();}
+  dispose(){clearTimeout(this.scrollTimer);this.doc?.removeEventListener('scroll',this.onScroll,true);disposeRibbonDetails(this.doc);disposePropertyHelp(this.doc);this.guides?.clear();clearTimeout(this.activityTimer);this.pendingAuto.clear();this.doc?.removeEventListener('click',this.onNativeToggle,true);this.doc?.removeEventListener('pointerdown',this.onActivity,true);this.doc?.removeEventListener('focusin',this.onActivity,true);this.doc?.removeEventListener('focusout',this.onFocusOut,true);this.menu?.dispose();this.picker?.dispose();this.disposed=true;this.generation++;clearTimeout(this.timer);clearTimeout(this.domTimer);clearTimeout(this.commitTimer);for(const item of this.commitQueue.splice(0))item.resolve(false);this.baseline=null;this.inventory=null;this.inventoryRead=null;this.modelCache.clear();this.jobs.clear();this.snapshot=null;this.observer?.disconnect();for(const s of this.states.values())this.remove(s);this.states.clear();this.style?.remove();}
 }

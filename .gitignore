@@ -20,3 +20,4 @@
 !apps/lecturer-plugin/dist/
 **/logseq_lecturer-*/
 /apps/lecturer-app/app/licenses/notices.json
+/apps/lecturer-app/app/fonts/.uuid

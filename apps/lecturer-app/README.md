@@ -78,7 +78,7 @@ The current build names the PDF after the Logseq lecture title, such as `documen
 
 Fresh live and pinned previews use the full viewport without a status header. Stale, reconnecting and unavailable states appear as overlays without resizing the presentation. Theme-owned decorative rails are hidden on title and bare slides.
 
-The artifact browser resolves actions from the current published output. Live preview uses a compact stable lecture URL (`/preview/…`) that stays valid across title changes, and reusable Presentation resources are addressed per Lecture so browsers can cache unchanged resources across revisions; a changed resource always gets a new address. Already-open previews follow successful commits, reconcile after reconnect and display an unavailable state after withdrawal. Carried unchanged HTML does not trigger a misleading reload.
+The artifact browser resolves actions from the current published output. Live preview uses a compact stable lecture URL (`/preview/…`) that stays valid across title changes, and the browser can reuse the same resource directory across HTML edits. Changing any dependency gives the whole set a new address. Already-open previews follow successful commits, reconcile after reconnect and display an unavailable state after withdrawal. Carried unchanged HTML does not trigger a misleading reload.
 
 Runtime processes, credentials, ports, logs and tool output live in private session storage outside published output. Opening a preview never patches committed HTML or assets. Both in-process and detached preview modes use the same manifest service.
 
@@ -86,7 +86,7 @@ The Lecturer caches the Logseq schema for the current connection. Choose **Logse
 
 Exports read each output's document once by default. In **File › Settings… › Advanced**, enable **Verify export consistency** to reread and compare document/asset data. Enable **Development: verify application and template hashes** only when checking that stored resources still match their recorded hashes. Both options default to off (`export.verify-consistency` and `development.verify-hashes` in YAML). Content fingerprints used for incremental generation and stored output files remain in use.
 
-Automatic generation hashes native content, profile, source, label and asset dependencies along with template and composition bytes. Changes debounce into fresh export jobs and use the same incremental build update as manual generation.
+Automatic generation hashes native content, profile, source, label and asset dependencies along with template and composition bytes. By default, Auto Generate checks every 200 ms (`watcher.poll-interval-ms`) and waits 100 ms after the last change (`watcher.debounce-delay-ms`). Explicit settings override these defaults. The intervals control detection and scheduling. Generation and browser rendering take additional time.
 
 Unreferenced owned output can be collected explicitly:
 
@@ -155,6 +155,20 @@ closure sizes and Linux process I/O counters when available. The browser report 
 Slide, records completed resource timings and verifies the expected text in each
 measured edit. It reports driver-to-visible timings and excludes the desktop click,
 native host edit acknowledgement and watcher detection from those fixture timings.
+
+To compare plain text edits with full reloads, run the following command from
+`apps/lecturer-app`. Repeat it with `--mode history` for Generation History.
+
+```sh
+node scripts/benchmark_preview.mjs --variant small --warm 0 --cold 0 --edits 40 --compare-reloads
+```
+
+The driver alternates 20 in-place edits with 20 forced reloads in the same tab.
+It checks the edited text and whether the same Reveal instance survived. Compare
+`comparison.persistent.commitToReady` and `comparison.reload.commitToReady` in
+milliseconds. These times end when the deck reports readiness or finishes
+applying text. They exclude the subsequent paint and the time spent exporting.
+The `total` samples include the fixture export.
 
 List loading runs outside Tk's event loop. Export acquisition confirms metadata
 and asset bytes before accepting a snapshot. Bounded process-local caches reuse

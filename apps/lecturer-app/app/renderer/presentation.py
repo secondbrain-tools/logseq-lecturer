@@ -9,6 +9,26 @@ from app.logseq.native import NativeDataError
 from .block_renderer import BlockRenderer,HtmlRenderResult,attr,TONES
 
 
+EMPTY_DELIVERY = '00000000-0000-4000-8000-000000000000'
+
+
+def context_attribute(context):
+    return '<html data-lecturer-context="' + attr(json.dumps(context, separators=(',', ':'))) + '"'
+
+
+def bind_delivery(html, identity, generation_id):
+    """Replace only the renderer-owned context, never a UUID in authored text."""
+    from app.artifacts.publisher import graph_key
+    from app.logseq.native import native_uuid
+    context = dict(graphKey=graph_key(identity.graph_uuid), publicationUuid=identity.publication_uuid,
+                   generationId=EMPTY_DELIVERY)
+    marker = context_attribute(context).encode()
+    if html.count(marker) != 1:
+        raise NativeDataError('PRESENTATION_CONTEXT_INVALID')
+    context['generationId'] = native_uuid(generation_id)
+    return html.replace(marker, context_attribute(context).encode())
+
+
 def font_faces(families):
     """One @font-face rule per face of a shipped family; the source is the file's captured path."""
     rules=[]
@@ -117,7 +137,7 @@ class PresentationRenderer(BlockRenderer):
             from app.logseq.native import native_uuid
             if not interactive or set(context)!={'graphKey','publicationUuid','generationId'} or context['graphKey']!=graph_key(plan.publication.identity.graph_uuid) or context['publicationUuid']!=plan.publication.identity.publication_uuid:raise NativeDataError('PRESENTATION_CONTEXT_INVALID')
             data={**context,'generationId':native_uuid(context['generationId'])}
-            html,count=re.subn(r'<html(?=[\s>])',lambda match:'<html data-lecturer-context="'+attr(json.dumps(data,separators=(',',':'))) +'"',html,count=1,flags=re.I)
+            html,count=re.subn(r'<html(?=[\s>])',lambda match:context_attribute(data),html,count=1,flags=re.I)
             if count!=1:raise NativeDataError('PRESENTATION_CONTEXT_INVALID')
         from .tables import bundle_presentation_table_styles, table_resources
         from app.compiler import font_resources

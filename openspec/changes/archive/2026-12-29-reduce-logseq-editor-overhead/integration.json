@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "change": "reduce-logseq-editor-overhead",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "03a3e448394fcfb279ebcf21cadc6080e04b718584802eb18d21eb17116286fc"
+    },
+    {
+      "path": "README.md",
+      "sha256": "78bbba7b2192f630ad5e76960be62634bc571668c113fec9bc2d9cd2ef498018"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "54b9377d3fa1bcad8c7bdafdd1c3b5263d3baf8b4d832a554cbc2da76a5340dc"
+    },
+    {
+      "path": "design.md",
+      "sha256": "3ddf56c05deca593fbe05acd0e7d046db936c246686047cb01bf19a775b68304"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "aba7340900c5e3d3eea78e91d405851e908e75869b600489a734b08a0ae2ce60"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "f37be944241e291157934e3ce3212a0798a3d173e9626db707666fc286ce8a00"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "5896dc97ed0aac3063edd33d25e52145e7ae94cace41327b99c931bebee2ff9e"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "d19eedd5281ccf93e1f350d87daad8710a701ca5a99a963d0a86d9d9151d294e"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "d2593bfe35739327a9c5d9bb0834f6c82a29f0636f3962e1c4d2f9e2587d7e8a"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "403bdb8008e1b28df1fa31e1b78368bd83306ae8ebf8e4a4f8a7f2add82337be"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "773ef86cb6b10460a811be6aa93a7e7b88a8563df69a3534960e7199e46d59bd"
+    }
+  ],
+  "requirements": {
+    "status": "complete",
+    "reason": "Added two Authoring requirements with seven scenarios and two Publishing requirements with five scenarios. Existing native editing, discovery, Slide eligibility, observation and publication safeguards remain in force.",
+    "files": [
+      {
+        "source": "specs/authoring-ribbons/spec.md",
+        "target": "openspec/specs/authoring-ribbons/spec.md",
+        "sha256": "eb7716b96ec3a3f4d41ae632100fad274b6fa8b0196f61f9a8d7212b10ffcbb7"
+      },
+      {
+        "source": "specs/suite-foundation/spec.md",
+        "target": "openspec/specs/suite-foundation/spec.md",
+        "sha256": "f0f996af1748b9018220b75e2ef08548bb913b7dc89e97a59ab1218618a5771d"
+      }
+    ]
+  },
+  "companions": {
+    "status": "complete",
+    "reason": "Published the bindings from the design, including the desktop queue and both architecture controls. Reused the foundation model and decisions without changing the domain language or contracts.",
+    "files": [
+      {
+        "action": "publish",
+        "source": "design.md",
+        "target": "openspec/specs/suite-foundation/architecture/implementation-map.md",
+        "sha256": "5bb94cd7a41c6219cdddf123571e369a76823bc8a77cc33ff3fb81b28f3b2d18"
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "complete",
+    "reason": "Reconciled the handbook views, navigation, author guidance, SDK event tests and composition. The maintained Lecture names, persisted identifiers, configuration, projections, glossary, catalog and accepted decisions remain applicable.",
+    "files": [
+      {
+        "path": "openspec/specs/suite-foundation/domain-model.md",
+        "sha256": "6244ac382b44708223e2158e7f98281d5197e2b403364225483a7b391263cd01"
+      },
+      {
+        "path": "openspec/catalog.json",
+        "sha256": "21d421cceeeead7ca1172eb12bbdf64da93cc65e0516ff0b3ec4305b370cf165"
+      },
+      {
+        "path": "openspec/system-architecture/runtime.md",
+        "sha256": "a09a2ea0d535ce5c17a56da29db15df6010c808cb0ec3d4509226eea87fe5a24"
+      },
+      {
+        "path": "openspec/system-architecture/quality-requirements.md",
+        "sha256": "b90525cce9b1a395719b43ad83c7ee6d465c082d9edd37b7ca98ebba591acf78"
+      },
+      {
+        "path": "openspec/system-architecture/domain-model.md",
+        "sha256": "d976043fa719be0690186bf146ef11cbf20cc40c19ce9c8413e1ae7cefd25673"
+      },
+      {
+        "path": "openspec/system-architecture/implementation-map.md",
+        "sha256": "17ba5657de5e98e1bafcfd819a1716c4c5f19c074aa093e9e72e090543189439"
+      },
+      {
+        "path": "openspec/system-architecture/glossary.md",
+        "sha256": "8d39071af6be95ab3502c7dc05f85092d5ad43582935e3db3408a3fae82b3129"
+      },
+      {
+        "path": "openspec/system-architecture/architectural-decisions.md",
+        "sha256": "1bab9043e14b2d30743fe060d01b134d09c860f1e6e52d8be36877c6da290310"
+      },
+      {
+        "path": "user-doc/edit.md",
+        "sha256": "cd997ab05d030609e7bd7282af72eb58d885d32003ae2a372b5256b8aba1d5b5"
+      },
+      {
+        "path": "user-doc/troubleshooting.md",
+        "sha256": "984d704a22b61000d1fc6d314fc933502b7026cdf949040faf2a50c9373accbc"
+      },
+      {
+        "path": "user-doc/present.md",
+        "sha256": "91392f8b70def3fe5bae157602efb907a1db006d2673dcfd24144e75cb84f48a"
+      },
+      {
+        "path": "user-doc/SUMMARY.md",
+        "sha256": "3fb8bb03affc19b8ddbc949c19cb947b7096bbef4789563d53566f9672d73363"
+      },
+      {
+        "path": "apps/lecturer-plugin/tests/e2e/README.md",
+        "sha256": "ea75593a4701d5c3862e768c786ca18e7c6b73bf50607da172249887cb8c657f"
+      },
+      {
+        "path": "apps/lecturer-plugin/docs/schema-manifest.json",
+        "sha256": "98c0a0306b393331f3994cc17c6a0f2ed93de6e23a657d0194e984600a2015b7"
+      },
+      {
+        "path": "apps/lecturer-app/app/contracts/manifest.json",
+        "sha256": "f59fad09142fc24b8457dd29e5f249d8d321e26cc0c48464c0ff5d35e33178a4"
+      }
+    ],
+    "references": [
+      "openspec/specs/authoring-ribbons/spec.md",
+      "openspec/specs/suite-foundation/spec.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-001.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-008.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-010.md",
+      "openspec/specs/suite-foundation/architecture/ADR-suite-023.md",
+      "openspec/specs/authoring-setup/spec.md",
+      "openspec/specs/slide-context-formatting/spec.md",
+      "openspec/specs/presentation-selection/spec.md",
+      "openspec/specs/generation-notices/spec.md"
+    ]
+  }
+}

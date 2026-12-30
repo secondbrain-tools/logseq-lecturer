@@ -22,6 +22,7 @@
 - [Incremental filesystem build decision](adr-suite-004.md)
 - [Original Slide reference decision](adr-suite-005.md)
 - [Chapter-start Slide reference decision](adr-suite-007.md)
+- [Preview delivery decision](adr-suite-008.md)
 - [Readable artifact location decision](adr-suite-009.md)
 - [Direct publication and Generation history decision](adr-suite-010.md)
 - [Authoring field revision decision](adr-suite-011.md)
@@ -34,3 +35,4 @@
 - [ADR-suite-019: Take an image from the block that holds it, not from a text field](adr-suite-019.md)
 - [ADR-suite-020: Generate without capability receipts](adr-suite-020.md)
 - [ADR-suite-022: Retire ongoing import accounting](adr-suite-022.md)
+- [Automatic Presentation before PDF](adr-suite-023.md)

@@ -399,14 +399,13 @@ class ConfigEditor:
         )
 
     def _build_auto_generate_page(self, page):
-        watcher_config = self.yaml_config.config.get('watcher', {})
         group = self._group(page, "Change detection", 0)
         self.poll_interval_entry = ttk.Entry(group, width=10)
-        self.poll_interval_entry.insert(0, str(watcher_config.get('poll-interval-ms', 200)))
+        self.poll_interval_entry.insert(0, str(settings_rules.watcher_ms(self.yaml_config.config, 'poll-interval-ms')))
         self._field(group, 0, "Poll Interval (ms)", self.poll_interval_entry,
                     "How often to check for page changes. Minimum 100.", sticky="w")
         self.debounce_delay_entry = ttk.Entry(group, width=10)
-        self.debounce_delay_entry.insert(0, str(watcher_config.get('debounce-delay-ms', 100)))
+        self.debounce_delay_entry.insert(0, str(settings_rules.watcher_ms(self.yaml_config.config, 'debounce-delay-ms')))
         self._field(group, 2, "Debounce Delay (ms)", self.debounce_delay_entry,
                     "Delay before triggering generation after a change. Minimum 50.", sticky="w")
         problems = self._group(page, "Problems", 1)
@@ -939,28 +938,9 @@ class ConfigEditor:
         self.yaml_config.set_artifact_enabled_runtimes(selected_runtime_ids)
         self.yaml_config.set_artifact_last_activation(selected_runtime_ids)
 
-        # Watcher settings with validation
-        try:
-            poll_interval = int(self.poll_interval_entry.get())
-            debounce_delay = int(self.debounce_delay_entry.get())
-
-            # The minimums (100 ms poll, 50 ms debounce) are shared with `settings set`.
-            poll_interval = settings_rules.clamp_watcher('poll-interval-ms', poll_interval)
-            debounce_delay = settings_rules.clamp_watcher('debounce-delay-ms', debounce_delay)
-
-            # Ensure watcher section exists
-            if 'watcher' not in self.yaml_config.config:
-                self.yaml_config.config['watcher'] = {}
-
-            self.yaml_config.config['watcher']['poll-interval-ms'] = poll_interval
-            self.yaml_config.config['watcher']['debounce-delay-ms'] = debounce_delay
-
-        except ValueError:
-            # If invalid values, use defaults
-            if 'watcher' not in self.yaml_config.config:
-                self.yaml_config.config['watcher'] = {}
-            self.yaml_config.config['watcher']['poll-interval-ms'] = 5000
-            self.yaml_config.config['watcher']['debounce-delay-ms'] = 1000
+        watcher = self.yaml_config.config.setdefault('watcher', {})
+        watcher['poll-interval-ms'] = settings_rules.watcher_form_ms('poll-interval-ms', self.poll_interval_entry.get())
+        watcher['debounce-delay-ms'] = settings_rules.watcher_form_ms('debounce-delay-ms', self.debounce_delay_entry.get())
 
         # Save callback and close window
         self.save_callback()

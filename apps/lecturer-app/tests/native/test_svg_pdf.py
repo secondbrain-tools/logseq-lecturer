@@ -71,7 +71,7 @@ def test_native_document_media_selects_pdf_and_preserves_svg_for_presentation(tm
             return SimpleNamespace(path=path,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
     monkeypatch.setattr(module,'NativeMediaProcessor',Processor)
     processor=object.__new__(module.NativeProcessor)
-    processor.root=tmp_path;processor.config={}
+    processor.root=tmp_path;processor.config={};processor.tool_cache=None
     for target in (Target.DOCUMENT,Target.PRESENTATION):
         prepared=SimpleNamespace(snapshot=SimpleNamespace(assets=[asset()]),plan=SimpleNamespace(target=target,roots=[]),aliases={})
         media,files=processor._media(prepared)

@@ -4,11 +4,43 @@ The Lecturer app captures the selected Lecture, plans the enabled targets and st
 
 Both modes capture the configured number of ancestor labels with the selected Lecture and allocate readable paths. Ownership metadata keeps the graph and Lecture identities available for directory checks. Generation location metadata maps immutable Generation identities to the stored directories. On the first readable commit for a legacy Lecture, the store activates the prepared location atomically. Pinned lookups still resolve earlier retained Generations. The [implementation map](implementation-map.md) owns the publication and Preview bindings.
 
-Follow preview resolves the selected Lecture's committed pointer directly and serves the exact revision HTML and reusable Presentation resources from its committed closure. Reusable resource addresses are scoped by Lecture and the resource set, so an unchanged stylesheet or module keeps its browser cache entry across revisions while a changed resource gets a new address. Shells, availability, HTML revision selection and runtime session responses are resolved independently of the browser's resource cache. After a successful commit, composition wakes the in-process preview service, and the detached delivery observes the authoritative pointer with a cached shared check per active Lecture. Bounded process-local caches reuse validated manifests and verified file versions; every storage read still verifies the served bytes against the declared digest.
+## Following an edit in Preview
 
-Opening checks the completed result and the selected HTML entrypoint. The delivery adapter checks other declared resources when requested. Publishing reuses digest evidence for matching opened regular file versions when validating output or comparing a Current build. A missing or changed file triggers verification and the applicable repair or failure path. The browser can load bundled table styles without following their import chain.
+[Follow preview](domain-model.md#follow-preview) opens a live link for the selected Lecture. The first desktop Preview of each Lecture in a session requests slides even if output already exists. Later openings reuse available slides. [ADR-suite-010](adr-suite-010.md) explains how the completed Direct Output build or the current Generation supplies the live result. A pin keeps its retained Generation.
+
+Generate and Preview report progress through a queue for each run. The Tk thread can read the published output to refresh available actions while the worker checks the graph. The worker can release the publication lock without waiting for Tk to display progress. The desktop processes queued updates in order and stops polling the queue when the run ends.
+
+After a successful result, the desktop wakes the in-process service. The service checks the completed output again. Periodic checks allow a detached server or a reconnecting tab to catch up after missed notifications. An unchanged Presentation can show a new freshness warning without reloading. Withdrawal makes the live view unavailable.
+
+For a compatible text edit, the live shell compares the new HTML with the original deck source. It binds the session to the new revision and updates the affected text in the running Reveal deck. A change to slide structure, a different resource directory or a failed compatibility check makes the shell load the new deck in the frame. Preview preserves the numbered slide and fragment where possible. If the deck is shorter, Preview moves to its last slide.
+
+A text edit can change the HTML while keeping the same stylesheet and modules. [ADR-suite-008](adr-suite-008.md) separates the HTML revision from the resource directory. Changing any dependency changes the directory address. The [delivery adapter](implementation-map.md#preview-delivery) verifies requested files and handles session and availability checks independently of browser caching.
+
+Opening checks the selected HTML entrypoint. The delivery adapter checks other declared resources on request. Publishing reuses digest evidence for matching opened regular file versions when validating output or comparing a Current build. A missing or changed file triggers verification and the applicable repair or failure path. The browser can load bundled table styles without following their import chain.
+
+## Automatic updates
+
+An edit can reach the app through a change notice even when the plugin has no controls on that page. Auto Generate checks the selected outline and its dependencies independently. Multiple notices can share a pending check. A gap requires reconciliation, and an unannounced move into the selection remains observable by polling.
+
+If successive edits to the same Lecture interrupt two automatic runs before either delivers fresh slides, the worker spaces further starts at least 1.5 seconds apart. The configured debounce still applies. The worker keeps checking for changes during the wait. A new selection, a different session or a file or template change clears the delay. Interrupting PDF compilation after fresh slides are available does not count toward this delay.
+
+Before enabling Auto Generate, the desktop takes a nonblocking file lock per selected Lecture under the artifact root. Another desktop requesting an overlapping selection reports the conflict before starting its monitors. The worker updates its locks for changed selections before export and releases them on exit. Explicit exports still participate in the ordinary job sequence.
+
+### Slides before PDF
+
+When desktop Auto Generate requests both enabled outputs, it publishes changed slides first. The desktop wakes live Preview before the PDF compiler starts. The browser can display the edit while the previous PDF remains available with its recorded freshness. On a first run there may be no PDF yet.
+
+An unchanged Presentation can be reused. A fresh Document needs no further work. Otherwise, the worker checks that the original job still owns the request in the same session before reserving the Document job. Completing the PDF leaves the displayed slide and fragment in place. A failed compilation leaves the published slides available. If the previous PDF cannot be retained safely, the worker rebuilds both outputs together.
+
+[ADR-suite-023](adr-suite-023.md) explains why one edit can produce two Generations. The [implementation map](implementation-map.md#ordered-automatic-publication) traces the checks between jobs. Manual Generate and CLI export still publish the requested outputs together.
+
+## Editing in Logseq
 
 During Edit lecture, Authoring derives formatting eligibility from current outline containment and selects a field subset from own content, including native code display metadata. Ordinary text has no contextual surface. Explicit Lecturer-tagged content uses its existing editor, including Table captions; general Block settings are excluded from the new untagged menu. Outline controls and the inspector share typed saves that recheck graph, Slide context, applicable fields and concurrent values before a native write and read-back. Discovery does not add tags or values. Contextual eligibility does not suppress unrelated native editors.
+
+On a native DB change, Authoring distinguishes complete ordinary rows from changes that may affect definitions. A move can include a page and both parents. Authoring rechecks the affected rows and dependent models across views. A complete plain paragraph can retain a negative result without another read. Authoring keeps unrelated results within the same graph and replaces the native read cache for the new revision. Unknown changes invalidate discovery. Styles use the last confirmed projection to avoid rescanning tagged content for unrelated text. These decisions never authorize a save.
+
+The initial tagged rows for start values can also supply Slide controls while ordinary blocks load. Authoring checks coverage and intervening changes before reuse. When a move also reports a tagged parent, a full read must confirm that parent before reuse. A read-only exclusive check can delay an outline update without producing a DB event. In that case the outline schedules another attempt.
 
 The loaded editing model also supplies a pure ribbon description for header controls, task groups and default-state captions. Navigation and detail opening reuse the loaded data. Leaving an edited text field can submit its draft for guarded read-back. The shared application queue orders saves within the plugin, and each confirmed write acknowledges the draft revision it submitted. Displaying a normal fallback does not run a second effective-export resolver in Authoring.
 

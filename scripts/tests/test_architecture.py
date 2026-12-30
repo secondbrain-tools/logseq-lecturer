@@ -2,6 +2,15 @@ import importlib.util,pathlib,unittest
 from unittest.mock import patch
 p=pathlib.Path(__file__).resolve().parents[1]/'architecture.py';s=importlib.util.spec_from_file_location('architecture',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 class ArchitectureTests(unittest.TestCase):
+ def test_capture_snapshot_cannot_import_the_desktop(self):
+  monitor = m.ROOT / 'apps/lecturer-app/app/watcher/page_monitor.py'
+  read = pathlib.Path.read_text
+  def injected(path, *args, **kwargs):
+   source = read(path, *args, **kwargs)
+   return source + '\nfrom ..ui import ui_calls as desktop\n' if path == monitor else source
+  with patch.object(pathlib.Path, 'read_text', injected):
+   with self.assertRaisesRegex(ValueError, 'app.watch.+page_monitor.+app.ui.ui_calls'):
+    m.check()
  def test_tone_resolution_does_not_depend_on_renderers(self):
   for target in m.imports('from ..renderer.block_renderer import TONES','app.authoring.resolver'):
    self.assertEqual(m.forbidden('app.authoring.resolver',target),'core-outward')

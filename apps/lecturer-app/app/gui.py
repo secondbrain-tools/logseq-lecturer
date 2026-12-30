@@ -1,5 +1,8 @@
+import sys
 import time
 from datetime import datetime
+from functools import partial
+from queue import Empty, SimpleQueue
 from copy import deepcopy
 import tkinter as tk
 from tkinter import ttk, filedialog
@@ -16,6 +19,7 @@ from app.ui.live_server_ui import LiveServerUI
 from app.ui.auto_generate_ui import AutoGenerateUI
 from app.config import ConfigurationIssue, YamlConfig
 from app.watcher.auto_generator import AutoGenerator
+from app.logseq.change_notice import listen
 from app.state import AppState
 from app.presentation.opening import committed_generation
 from app.ui.failure_text import describe as describe_failure, failure
@@ -222,7 +226,7 @@ class PresentationApp(tk.Tk):
         self.auto_generator = AutoGenerator(
             self.uiCalls,
             self.yaml_config,
-            live_server=None,  # Will be set by LiveServerUI
+            change_feed=listen, live_server=None,  # Will be set by LiveServerUI
             is_live_server_running_func=lambda: self.live_server_ui.is_live_server_running(),
         )
 
@@ -833,7 +837,7 @@ class PresentationApp(tk.Tk):
             self.show_status(error_message)
             return
         self._begin_run()
-        threading.Thread(target=self.generate, daemon=True).start()
+        self._start_export_worker(self.generate)
 
     def start_generate_and_present(self):
         """Generate the one selected Presentation's slides incrementally, then present them
@@ -854,7 +858,7 @@ class PresentationApp(tk.Tk):
         state.selected_presentations = state.selected_presentations[:1]
         state.update_presentation_only(True)
         self._begin_run()
-        threading.Thread(target=self.generate, args=(state, True), daemon=True).start()
+        self._start_export_worker(self.generate, state, True)
 
     def _begin_run(self):
         self._running = True
@@ -937,14 +941,47 @@ class PresentationApp(tk.Tk):
         self._update_tray()
         return count
 
-    def generate(self, state=None, then_present=False):
-        """Worker body of a generation. Tk is not thread-safe: every UI effect is
-        scheduled on the main thread with ``after`` (F21). With ``state`` the run is the
-        incremental generation of Generate and Present, which presents when it succeeds."""
-        cancel = self._cancel if self._cancel is not None else threading.Event()
+    def _start_export_worker(self, target, *args):
+        """Keep Generate and Preview progress independent of Tk while publishing.
 
-        def on_main(callback, *args, **kwargs):
-            self.after(0, lambda: callback(*args, **kwargs))
+        Even after() waits for the Tk thread. That thread can be reading the
+        same output whose lock the worker holds during the final graph check.
+        """
+        updates = SimpleQueue()
+
+        def post(callback, *values, **kwargs):
+            updates.put(partial(callback, *values, **kwargs))
+
+        def work():
+            try:
+                target(post, *args)
+            finally:
+                updates.put(None)
+
+        def drain():
+            # Only poll during this run. Finish in order, even after an error.
+            for _ in range(100):
+                try:
+                    callback = updates.get_nowait()
+                except Empty:
+                    self.after(25, drain)
+                    return
+                if callback is None:
+                    return
+                try:
+                    callback()
+                except Exception:
+                    self.report_callback_exception(*sys.exc_info())
+            self.after(0, drain)
+
+        worker = threading.Thread(target=work, daemon=True)
+        worker.start()
+        self.after(0, drain)
+        return worker
+
+    def generate(self, on_main, state=None, then_present=False):
+        """Generate the selection or run Generate and Present with a frozen state."""
+        cancel = self._cancel if self._cancel is not None else threading.Event()
 
         def log(message):
             on_main(self.log_text.insert, tk.END, message)
@@ -1092,9 +1129,7 @@ class PresentationApp(tk.Tk):
 
         self._begin_opening("preview", "Opening the preview…")
         self.log_text.heading("Preview")
-        threading.Thread(
-            target=self.preview_selected_presentation_window, args=(state,), daemon=True
-        ).start()
+        self._start_export_worker(self.preview_selected_presentation_window, state)
 
     def _begin_opening(self, action, status):
         self._opening = action
@@ -1114,17 +1149,17 @@ class PresentationApp(tk.Tk):
             page.show_progress(True)
         self._raise_progress(percent)
 
-    def preview_selected_presentation_window(self, state):
+    def preview_selected_presentation_window(self, on_main, state):
         identity = state.selected_presentations[0]
 
         def progress_callback(percent, message):
             # The first Preview's generation shows its steps like a run (critique 2, F7).
-            self.after(0, self._show_preview_step, percent, message)
+            on_main(self._show_preview_step, percent, message)
             if message:
-                self.after(0, self.log_text.insert, tk.END, message + "\n")
+                on_main(self.log_text.insert, tk.END, message + "\n")
 
-        # The first Preview of a Lecture in this session always generates it, so it never
-        # shows output older than the session (suite-foundation, "Follow direct output in Preview").
+        # A first Preview needs a generation in this session. A matching
+        # automatic export can supply it without a competing job reservation.
         previewed = getattr(self, "_previewed", None)
         if previewed is None:
             previewed = self._previewed = set()
@@ -1132,33 +1167,39 @@ class PresentationApp(tk.Tk):
             artifact_root = self.yaml_config.get_artifact_root(state.export_directory)
             available = committed_generation(artifact_root, identity, allow_missing=True,
                                              output_directory=state.export_directory) is not None
-            if identity not in previewed or not available:
+            needs_generation = identity not in previewed or not available
+            automatic = getattr(self, "auto_generator", None)
+            if needs_generation and automatic is not None and automatic.wait_for_presentation(
+                    state, lambda: progress_callback(0, "Waiting for Auto-generate to publish the Presentation.")):
+                committed_generation(artifact_root, identity, output_directory=state.export_directory)
+                needs_generation = False
+            if needs_generation:
                 progress_callback(0, "Generating Presentation for preview.")
                 results = self.uiCalls.generate_for_preview(
                     identity, progress_callback, state,
-                    steps=lambda step: self.after(0, self._show_run_step, step))
+                    steps=lambda step: on_main(self._show_run_step, step))
                 warnings = _problem_groups(d for result in results for d in result.report.diagnostics)
-                self.after(0, self._show_problems, warnings)
-                self.after(0, self.refresh_artifacts)
+                on_main(self._show_problems, warnings)
+                on_main(self.refresh_artifacts)
                 committed_generation(artifact_root, identity, output_directory=state.export_directory)
 
             if self.export_dir.get() != state.export_directory or self.yaml_config.get_artifact_root(self.export_dir.get()) != artifact_root:
                 raise ValueError("The export directory changed. Select Preview again.")
             preview_url = self.live_server_ui.preview_presentation(identity, self.yaml_config.config)
-            self.after(0, previewed.add, identity)
-            self.after(0, self.log_text.insert, tk.END, f"Preview opened in browser: {preview_url}\n")
-            self.after(0, self.show_status, "Preview opened in the browser.")
-            self.after(0, self.live_server_ui.update_live_server_status)
+            on_main(previewed.add, identity)
+            on_main(self.log_text.insert, tk.END, f"Preview opened in browser: {preview_url}\n")
+            on_main(self.show_status, "Preview opened in the browser.")
+            on_main(self.live_server_ui.update_live_server_status)
         except PreflightError as error:
-            self.after(0, self._show_problems, _problem_groups(error.report.diagnostics))
-            self.after(0, self.show_status, "Preview stopped: problems prevented it. See Problems.")
-            self.after(0, self.notebook.select, self.problem_list)
+            on_main(self._show_problems, _problem_groups(error.report.diagnostics))
+            on_main(self.show_status, "Preview stopped: problems prevented it. See Problems.")
+            on_main(self.notebook.select, self.problem_list)
         except Exception as error:
             message = str(error)
-            self.after(0, self.log_text.details, f"Preview failed: {message}", traceback.format_exc())
-            self.after(0, self.show_status, failure("Preview", error), ("Show Log", lambda: self.show_tab("log")))
+            on_main(self.log_text.details, f"Preview failed: {message}", traceback.format_exc())
+            on_main(self.show_status, failure("Preview", error), ("Show Log", lambda: self.show_tab("log")))
         finally:
-            self.after(0, self._end_opening)
+            on_main(self._end_opening)
 
     def open_selected_presentation_window(self, identity, export_dir, artifact_root=None):
         """Worker body of Present: only ``after`` touches Tk (F21, F39)."""
@@ -1799,7 +1840,7 @@ class PresentationApp(tk.Tk):
         last_epoch=None
         while not self.stop_thread:
             try:
-                connected = self.uiCalls.is_connected()
+                connected = self.uiCalls.is_connected(observation_interval=CONNECTION_CHECK_INTERVAL)
                 epoch=self.uiCalls.gateway.session.epoch if connected else None
             except Exception:
                 connected = False
