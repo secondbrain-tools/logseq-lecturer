@@ -14,7 +14,9 @@ from pathlib import Path
 import shutil
 import stat
 import tempfile
+from time import time_ns
 from collections.abc import Mapping
+from app.application.file_version import digest_outside_write_tick
 from app.logseq.native import NativeDataError, plain
 from app.performance import report_progress
 from .models import ArtifactManifest, ArtifactType, AssetMode, ResolvedComposition
@@ -265,6 +267,12 @@ def _source_identity(info):
     return (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
 
 
+def _reusable_source(version, started):
+    # Admit only observations that were already stable when the read began.
+    _, inode, _, _, mtime_ns, ctime_ns = version
+    return bool(inode and ctime_ns) and digest_outside_write_tick(started, mtime_ns, ctime_ns)
+
+
 @contextmanager
 def _stable_source(path):
     try:
@@ -323,6 +331,7 @@ class TemplateMaterializer:
                                 return obj, sha, size
                         except OSError:
                             pass
+        started = time_ns()
         obj, sha, size = cache.capture_file(entry)
         try:
             closed_fd = os.open(key, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
@@ -335,9 +344,10 @@ class TemplateMaterializer:
             self._verify_cache_object(obj, sha, size)
             if object_identity != _source_identity(obj.lstat()):
                 raise NativeDataError('CACHE_INTEGRITY_ERROR', sha)
-            self._file_versions[(key, identity)] = (obj, sha, size, object_identity)
-            while len(self._file_versions) > 64:
-                self._file_versions.pop(next(iter(self._file_versions)))
+            if _reusable_source(identity, started):
+                self._file_versions[(key, identity)] = (obj, sha, size, object_identity)
+                while len(self._file_versions) > 64:
+                    self._file_versions.pop(next(iter(self._file_versions)))
         return obj, sha, size
 
     def _capture_once(self, composition):
@@ -350,6 +360,7 @@ class TemplateMaterializer:
         key = ('template-resources', tuple((m.type.value, m.id, m.source) for m in artifacts))
         previous = (reuse.get(key) or {}) if reuse is not None else {}
         versions = {}
+        started = time_ns()
         for manifest in artifacts:
             if manifest.manifest_path is not None:
                 data = self._read_regular(manifest.manifest_path)
@@ -399,7 +410,8 @@ class TemplateMaterializer:
                     if reuse is not None:
                         if version != _source_identity(entry.lstat()):
                             raise NativeDataError('COMPOSITION_RESOURCES_CHANGED', str(entry))
-                        versions[entry] = (version, data, sha)
+                        if _reusable_source(version, started):
+                            versions[entry] = (version, data, sha)
                     total += len(data)
                     resource = CapturedResource(path, data, sha, manifest.id,
                                                 manifest.type.value, self._generated(entry))

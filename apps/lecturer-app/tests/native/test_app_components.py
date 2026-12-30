@@ -45,6 +45,10 @@ def test_verified_source_version_reuse_and_conservative_fallback(tmp_path, monke
             for manifest in catalog.manifests.values()
         ], root=catalog.root)
         request = {'presentation': PageHeaderSelection(preset='fixture-explainer-preset')}
+        # Exercise the stable source fast path after the write margin.
+        from app.template_architecture import materializer
+        started = materializer.time_ns() + 3_000_000_000
+        monkeypatch.setattr(materializer, 'time_ns', lambda: started)
         calls = _capture_calls(monkeypatch)
         processor.export(identity, requested=('presentation',), requests=request)
         priming = len(calls)

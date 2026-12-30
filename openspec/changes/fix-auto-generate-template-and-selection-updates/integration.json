@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "change": "fix-auto-generate-template-and-selection-updates",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "2f47cc95905903cd75fb5f0d62b46f420635ac475845a1d4b6a93f27d85738e3"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "0b1d479e624a971ea1b3e3e02eb746a3a8dad6b37d705c0787ec657419568fc6"
+    },
+    {
+      "path": "design.md",
+      "sha256": "ac828d39aa37fe7ca2098085c4368cb7896cea17635cb297c734d8b8dc50aa6c"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "3b7f227fca362e391a83bf7797a64038f1af140faad93cec70223c235f1d80a1"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "d0d0d634071c8a6b611898b5033949fe7d008277f7ea6ca326508e5bc5087e76"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "84174587b4a75d1f95764ae41a1eebd50a65b825ea5238526f25fe3045c88374"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "a5633c853678eac3ca92e61e82e545f6c56754e698e8ced42b5d9dcf2ef8fc58"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "7db29b246709690f519f2432d1ec68f69687d35c52ea66a0f77eba1d63b86184"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "5db98381ce99828dd95f3f8358bd91dacd149f18bc9b049f77d2d8a34c8ad259"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "The two suite-foundation requirement updates await authorized integration.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "The model and decision assessments propose reuse. Confirm the companion scope during integration.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Review the maintained targets in design.md against the integration baseline and check catalog references.",
+    "files": [],
+    "references": []
+  }
+}

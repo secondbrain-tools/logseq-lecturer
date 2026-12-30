@@ -261,3 +261,42 @@ def test_desktop_auto_generate_refuses_second_monitor_and_releases_on_switch(tmp
         first.disable()
         second.disable()
     assert 'newer export' in describe(NativeDataError('GENERATION_SUPERSEDED'))
+
+
+@pytest.mark.parametrize('group', [False, True])
+def test_auto_generate_releases_last_selection_and_can_reacquire_it(tmp_path, group):
+    from threading import Event
+    from app.logseq.native import NativeDataError
+
+    config = YamlConfig(tmp_path / 'config.yaml')
+    state = AppState(export_directory=str(tmp_path / 'export'), selected_presentations=[IDENTITY.key])
+    ui = UiCalls(config, state)
+    other = UiCalls(config, AppState(export_directory=state.export_directory, selected_presentations=[IDENTITY.key]))
+    if group:
+        state.selected_type = 'Publication Group'
+        state.update_selected_groups([IDENTITY.key])
+    select = state.update_selected_groups if group else state.update_selected_presentations
+    catalog = Mock()
+    catalog.publications.return_value = [IDENTITY.key]
+    with patch.object(ui, 'refresh_selection', return_value=catalog) as lookup, \
+            patch('app.ui.ui_calls.generation.generate', return_value=[]) as export, \
+            ui.automatic_session([IDENTITY.key]) as run:
+        # Invalid settings alone do not release an actively selected Lecture.
+        state.change_presentation_template = True
+        with pytest.raises(ValueError, match='Choose a slides template'):
+            run(Mock(), state, cancel=Event(), completed=Mock())
+        with pytest.raises(NativeDataError, match='AUTO_GENERATE_IN_USE'), other.automatic_session([IDENTITY.key]):
+            pytest.fail('The selected Lecture should still be held.')
+        state.change_presentation_template = False
+        select([])
+        with pytest.raises(ValueError, match='Select at least one'):
+            run(Mock(), state, cancel=Event(), completed=Mock())
+        export.assert_not_called()
+        with other.automatic_session([IDENTITY.key]):
+            assert ui.selected_keys() == []
+            lookup.assert_not_called()
+        select([IDENTITY.key])
+        run(Mock(), state, cancel=Event(), completed=Mock())
+        export.assert_called_once()
+        with pytest.raises(NativeDataError, match='AUTO_GENERATE_IN_USE'), other.automatic_session([IDENTITY.key]):
+            pytest.fail('The first desktop should own the Lecture again.')
