@@ -133,7 +133,11 @@ class UiCalls:
 
     def selected_keys(self,state=None):
         state=state or self.app_state
-        return self.refresh_selection().publications(group_keys=state.selected_groups) if state.get_publish_type()=='group' else list(state.selected_presentations)
+        if state.get_publish_type() != 'group':
+            return list(state.selected_presentations)
+        # NativeSelection treats an empty group filter as all Lectures.
+        groups = list(state.selected_groups)
+        return self.refresh_selection().publications(group_keys=groups) if groups else []
 
     def _artifact_store(self, directory):
         root = self.yaml_config.get_artifact_root(directory)
@@ -202,7 +206,11 @@ class UiCalls:
         (suite-distribution, "Show the progress of a desktop generation")."""
         state=app_state or self.app_state
         valid,message=state.is_valid_for_generation()
-        if not valid:raise ValueError(message)
+        if not valid:
+            if claims is not None and not state.has_selection():
+                # The worker has finished the previous export and can give up its locks.
+                claims.close()
+            raise ValueError(message)
         keys=self.selected_keys(state)
         if claims is not None:
             self._claim_automatic(claims, state, keys)

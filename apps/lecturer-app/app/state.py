@@ -244,6 +244,9 @@ class AppState:
             return "group"
         return self.selected_type.lower()
 
+    def has_selection(self) -> bool:
+        return bool(self.selected_groups if self.get_publish_type() == "group" else self.selected_presentations)
+
     def is_valid_for_generation(self) -> tuple[bool, str]:
         """
         Check if current state is valid for generation.
@@ -257,12 +260,9 @@ class AppState:
         if not self.export_directory:
             return False, "Choose an output folder."
 
-        if self.selected_type == "Publication Group":
-            if not self.selected_groups:
-                return False, "Select at least one Lecture group."
-        else:
-            if not self.selected_presentations:
-                return False, f"Select at least one {self.selected_type}."
+        if not self.has_selection():
+            item = "Lecture group" if self.get_publish_type() == "group" else self.selected_type
+            return False, f"Select at least one {item}."
 
         if self.change_presentation_template and not self.selected_presentation_template:
             return False, "Choose a slides template under Advanced, or set it to From Logseq (default)."

@@ -212,10 +212,13 @@ def test_direct_stage_reuses_generated_resources_with_copy_fallback(tmp_path, mo
     assert not (tmp_path / 'ordinary/theme.css').is_symlink()
 
 
-def test_auto_resources_reuse_regular_files_and_detect_replacements(tmp_path):
+def test_auto_resources_reuse_regular_files_and_detect_replacements(tmp_path, monkeypatch):
     from app.performance import ContentCache
     cache = ContentCache()
     template = composition(tmp_path)
+    # Start capture after the fixture's write margin without sleeping.
+    started = resource_storage.time_ns() + 3_000_000_000
+    monkeypatch.setattr(resource_storage, 'time_ns', lambda: started)
     initial = TemplateMaterializer(resource_cache=cache).capture(template)
     warm = TemplateMaterializer(resource_cache=cache)
     with patch.object(warm, '_read_regular', wraps=warm._read_regular) as read:
@@ -233,3 +236,50 @@ def test_auto_resources_reuse_regular_files_and_detect_replacements(tmp_path):
         warm.verify_hashes = True
         warm.capture(template)
         assert any(call.args[0] == css for call in read.call_args_list)
+
+
+@pytest.mark.parametrize('streamed', [False, True])
+def test_auto_generate_captures_same_tick_edit_with_incomplete_monitor_coverage(tmp_path, monkeypatch, streamed):
+    from app.performance import ContentCache
+    from app.watcher import template_monitor
+
+    template = composition(tmp_path)
+    root = template.template.source
+    (root / '.cache').mkdir()  # The monitor still observes the stylesheet but cannot cover this root.
+    if streamed:
+        source = root / 'app'
+        source.mkdir()
+        template = replace(template, apps=(ArtifactManifest('app', ArtifactType.APP, source=source),))
+        monkeypatch.setattr(resource_storage, 'APP_DISK_THRESHOLD', 2)
+    else:
+        source = root
+    css = source / 'color.css'
+    css.write_bytes(b'red')
+    monitor = template_monitor.TemplateMonitor()
+    monitor.roots = (root,)
+
+    # Model two writes to the same inode with identical coarse mtime and ctime.
+    tick = css.stat().st_mtime_ns
+    clock = tick
+    identity = resource_storage._source_identity
+    version = template_monitor._file_version
+    monkeypatch.setattr(resource_storage, '_source_identity', lambda info: (*identity(info)[:-2], tick, tick))
+    monkeypatch.setattr(template_monitor, '_file_version', lambda path: (*version(path)[:-2], tick, tick))
+    monkeypatch.setattr(template_monitor, '_now', lambda: clock)
+    monkeypatch.setattr(resource_storage, 'time_ns', lambda: clock)
+
+    monitor._observe(monitor.stop)
+    revision = monitor.revision
+    assert not revision.roots
+    materializer = TemplateMaterializer(cache_dir=tmp_path / 'cache', resource_cache=ContentCache(),
+                                        monitored_roots=revision.roots)
+    initial = materializer.capture(template)
+    css.write_bytes(b'tan')
+    clock += 3_000_000_000  # A delayed lookup cannot make the first capture trustworthy.
+    monitor._observe(monitor.stop)
+    assert monitor.revision is not revision
+    changed = materializer.capture(template)
+    captured = next(r for r in changed.resources if r.relative_path.name == css.name)
+    assert captured.read_bytes() == b'tan'
+    assert changed.fingerprint != initial.fingerprint
+    assert changed.fingerprint == TemplateMaterializer().capture(template).fingerprint
