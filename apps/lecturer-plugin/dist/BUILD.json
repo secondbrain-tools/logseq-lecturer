@@ -1,10 +1,10 @@
 {
   "version": "0.11.0",
   "entry": "dist/index.js",
-  "fingerprint": "d7dbc0b28db6e623",
+  "fingerprint": "c19e1e63b3bd44ab",
   "compiler": "TypeScript 5.8.3",
   "sdk": "Official SDK injected by the Logseq desktop JS-entry loader; no bundled SDK replacement.",
-  "sha256": "3cf50e1638773adcd18f3dfbe0180875a38792f0fbc7aa08a55ace0ff9aedf9c",
+  "sha256": "2bd42cf27ed598bce2c191515842f31762e97783e06fd69b979deab8363fa659",
   "sources": {
     "src/main.js": "7ea6d1e51737df18ee0b5344b3c0cd753326ebeb4d244d7916f6136314997e80",
     "src/refresh-scope.js": "3bb11166763ea58eb39be936c71701c30458a6c975685f98eaac7b2fcb3e8e98",
