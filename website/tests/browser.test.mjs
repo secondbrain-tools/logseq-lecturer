@@ -27,7 +27,7 @@ async function checkInstallation(page,base) {
     const boundary = text.lastIndexOf(heading);
     const main = text.slice(0,boundary);
     inOrder(main,['Marketplace','Lecturer','Installed','enabled','version','AppImage',
-      'Setup','Review and install','Install now','Up to date','HTTP API','token','F5','Logseq: connected']);
+      'Settings…','Setup','Review and install','Install now','Up to date','HTTP API','token','F5','Logseq: connected']);
     assert.doesNotMatch(main,/developer mode|unpacked|\.zip|npm run/i);
     inOrder(main,['Marketplace','cached','All','Refresh lists','quit Logseq','search for Lecturer again']);
     inOrder(text.slice(boundary),['ZIP','logseq-lecturer-plugin.zip','source']);
@@ -48,7 +48,7 @@ async function checkInstallation(page,base) {
   await page.goBack();
   await article.getByRole('link',{name:'upgrade instructions'}).press('Enter');
   await page.waitForURL(base+'/docs/updates.html');
-  inOrder(await chapter.innerText(),['Back up','Marketplace','Check update','unpacked','replace','desktop app','Setup']);
+  inOrder(await chapter.innerText(),['Back up','Marketplace','Check update','unpacked','replace','desktop app','Settings…','Setup']);
 }
 const mime = {'.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.pdf':'application/pdf','.ttf':'font/ttf','.woff':'font/woff','.txt':'text/plain'};
 

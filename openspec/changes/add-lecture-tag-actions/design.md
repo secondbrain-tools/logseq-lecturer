@@ -9,6 +9,7 @@ OutlineControls tracks an inline assignment in memory by graph and block from ac
 | Reader and need | Basis and delivery | Check |
 | --- | --- | --- |
 | New authors entering Setup | Toolbar routing in authoring-setup. Update user-doc/install.md. | Check Settings in the host and verify navigation. |
+| Marketplace and ZIP users looking for Setup | Align website/content/installation.md and apps/lecturer-plugin/README.md with the toolbar menu. Allow for earlier Marketplace versions that open Setup directly. | Review both entry points and run the website checks. |
 | Returning authors and CLI users | Reconcile panel entry steps in user-doc/updates.md, user-doc/command-line.md and user-doc/troubleshooting.md. | Inspect the routes and check links. |
 | Authors tagging existing outlines | Inline choices in authoring-ribbons. Update user-doc/first-lecture.md alongside manual entry. | Exercise both modes and check the rendered tutorial and links. |
 | Maintainers tracing writes | Extend openspec/system-architecture/runtime.md with the interaction and prepare the owned implementation map addition for integration. | Compare guarded writes, refreshed reads and module checks with the code. |

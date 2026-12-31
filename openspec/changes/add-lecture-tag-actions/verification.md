@@ -12,6 +12,10 @@ The two host tests below passed again. The Slide check sampled the disabled butt
 
 The build, input hashes, all 64 plugin test files, project checks, JavaScript dependency checks and strict validation of all 32 OpenSpec items passed. Both documentation checks passed and the rendered tutorial includes the pending state. The protected inventory still matches the recorded after snapshot. The full desktop suite and separate browser smoke suite were not repeated for this feedback change.
 
+## Pull request preparation on 2026-12-31
+
+The PR starts from 27efb20 on main, which has the same Git tree as 9c82470. The Slide reference review covered four registered paths and the dependency comparison checked 58 records. The website installation page allows for an older plugin that opens Setup directly. The plugin README describes the new menu. All four website tests passed with `npm run website:check`, including browser checks for Settings before Setup on the website, in the installation chapter and in the update procedure. These checks cover the instructions, not installation through the Marketplace.
+
 ## Initial results on 2026-12-31 for df5f0b38237f7ea7
 
 | Boundary | Method | Result |
