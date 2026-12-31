@@ -47,5 +47,36 @@ try{
   await page.waitForFunction(()=>document.querySelectorAll('#scroll-fixture .ll-outline-controls').length===30);
   assert.equal(await page.evaluate(()=>[...document.querySelectorAll('#scroll-fixture .ls-block')].every(h=>h.getAttribute('blockid')===h.querySelector('.ll-outline-controls')?.dataset.llNode)),true);
   console.log('PASS: replacing the virtualized host window mounts the correct controls');
+  await page.evaluate(()=>{
+    const memory=__fixture.memory;
+    const tag=name=>[...memory.entities.values()].find(e=>e.kind==='tag'&&e['block/title']==='ll.'+name)['db/id'];
+    const lecture=memory.insert({'block/name':'lecture','block/tags':[tag('Lecture')]});
+    const chapter=memory.insert({'block/parent':lecture['db/id'],'block/tags':[tag('Chapter')]});
+    const slide=memory.insert({'block/parent':chapter['db/id'],'block/title':'New Slide'});
+    window.mountSlide=()=>{
+      const row=document.createElement('section');
+      row.className='ls-block';
+      row.setAttribute('blockid',slide['block/uuid']);
+      row.innerHTML='<div class="block-main-container">New Slide</div>';
+      document.getElementById('scroll-fixture').replaceChildren(row);
+    };
+    const write=logseq.Editor.addBlockTag;
+    logseq.Editor.addBlockTag=(...args)=>new Promise(resolve=>{window.finishTag=()=>resolve(write(...args));});
+    mountSlide();
+  });
+  const action=page.locator('#scroll-fixture .ll-tag-action');
+  await action.click({timeout:10000});
+  await page.waitForFunction(()=>window.finishTag,null,{timeout:10000});
+  const pending=await page.evaluate(async()=>{
+    const reads=__reads;
+    mountSlide();
+    await new Promise(resolve=>queueMicrotask(resolve));
+    const button=document.querySelector('#scroll-fixture .ll-tag-action');
+    return {disabled:button?.disabled,busy:button?.getAttribute('aria-busy'),reads:__reads-reads};
+  });
+  assert.deepEqual(pending,{disabled:true,busy:'true',reads:0});
+  await page.evaluate(()=>finishTag());
+  await action.waitFor({state:'detached',timeout:10000});
+  console.log('PASS: a replacement row restores the pending Slide without waiting for the locked graph');
   assert.deepEqual(errors,[]);
 }finally{await browser.close();}

@@ -1,6 +1,7 @@
 import {refreshScope} from './refresh-scope.js';
 import {changeNotice} from './change-notice.js';
 import {RibbonSaves} from './ribbon-saves.js';
+import {assignStructureTag,structureAction} from './structure-actions.js';
 import {saveTextOnLeave} from './ribbon-text-input.js';
 import {formattingEntry,codeDetail} from './formatting-presentation.js';
 import {ribbonModel,ribbonPosition,fieldValueState,ribbonPlacement,ribbonFieldLabel,ribbonFieldSize,ribbonChoiceLabel,ribbonHelpProperty,ribbonSelectState,ribbonEmptyLabel,ribbonControl,ribbonFieldScope,ribbonRetiredValues} from './ribbon-model.js';
@@ -123,7 +124,7 @@ async function main({ sdk, note }) {
   const getDefaults=token=>defaultService.get(token);
   const authoring=new AuthoringController({gateway,installer,schema,getRuntime:runtime,beginBaseline:()=>outline.beginBaseline(),enabled:()=>settings.nativeAuthoring,getDefaultSettings:getDefaults,onTagged:event=>outline.requestAutoEdit(event),onMessage:routineAware,onComplete:()=>{decorator.schedule();outline.schedule();}});
   const ribbonSaves = new RibbonSaves();
-  const outline=new OutlineControls({ribbonSaves,sdk,gateway,installer,schema,getRuntime:runtime,settings:()=>settings,openInspector:(uuid,key)=>openField(uuid,key),visibilityMigration,onMessage:append,getDefaultSettings:getDefaults,onDiagnostics:publishNativeDiagnostics});
+  const outline=new OutlineControls({ribbonSaves,sdk,gateway,installer,schema,getRuntime:runtime,settings:()=>settings,openInspector:(uuid,key)=>openField(uuid,key),visibilityMigration,onMessage:append,getDefaultSettings:getDefaults,onDiagnostics:publishNativeDiagnostics,assignTag});
   outline.start();
   const defaultsUI=new DefaultsUI({schema,service:defaultService,gateway,onMessage:append,onSaved:async()=>{runtimePromise=null;outline.schedule();}});
   const saveSettings = patch => { settings = { ...settings, ...patch }; sdk.updateSettings(patch); };
@@ -216,7 +217,48 @@ async function main({ sdk, note }) {
     for(let p=input.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
     input.scrollIntoView({block:'nearest'});input.focus({preventScroll:true});
   }
+  async function assignTag(action) {
+    try {
+      await ribbonSaves.enqueue(()=>installer.exclusive(async()=>{
+        const session=await installer.session();
+        const inv=await runtime(true);
+        const node=await assignStructureTag(action,schema,inv,gateway,session);
+        outline.tagAssigned(action);
+        if(settings.nativeAuthoring){
+          authoring.acknowledgeTag(node,inv.tags.get(action.key),session.token);
+          await initializeDefaults(gateway,session,action.uuid,schema,inv,[action.key],append,{overrides:getDefaults(session.token)});
+        }
+      }));
+    } catch(error) {
+      journal.error(errorDetails(error));
+      sdk.UI.showMsg(errorText(error),'error');
+    } finally {
+      decorator.schedule();
+      outline.schedule(0);
+    }
+  }
+
+  async function openToolbar() {
+    const trigger=outline.doc?.querySelector('.ll-toolbar-trigger');
+    if(!trigger || !outline.menu)return open();
+    if(outline.menu.trigger===trigger)return outline.menu.close();
+    const showPageAction=outline.menu.openToolbar(trigger,()=>open());
+    try {
+      const graph=await gateway.graphToken();
+      const uuid=await gateway.currentPageUuid();
+      if(uuid){
+        // Opening Settings must not trigger full schema discovery.
+        const inv=outline.inventory?.graph===graph?outline.inventory.inv:await installer.inventory({tags:schema.tags,properties:[]});
+        if(inv.tags.has('publication')){
+          const action=await structureAction(await gateway.block(uuid),schema,inv,await gateway.parentEdges(),gateway,true);
+          if(action && graph===await gateway.graphToken())return showPageAction(()=>assignTag({...action,graph}));
+        }
+      }
+    } catch(error) { note('Page action unavailable: '+errorText(error)); }
+    showPageAction(null);
+  }
   async function open(tab = 'setup', uuid) {
+    if(tab==='toolbar')return openToolbar();
     // Start capturing context before focus moves, but never await it to show Setup.
     const captured = tab === 'inspector' ? captureSelection(uuid).catch(error => {
       selection = null; selectionToken = null; throw error;
@@ -1175,6 +1217,18 @@ async function main({ sdk, note }) {
     } catch (error) { note('Optional hook: ' + errorText(error)); }
   };
   const changes = changeNotice(globalThis.fetch, sdk);
+  function closeToolbar(){
+    if(outline.menu?.trigger?.matches('.ll-toolbar-trigger'))outline.menu.close(false);
+  }
+  function toolbarKey(event){
+    if(event.target.matches?.('.ll-toolbar-trigger') && ['Enter',' ','ArrowDown'].includes(event.key)){
+      event.preventDefault();
+      event.stopPropagation();
+      void openToolbar();
+    }
+  }
+  outline.doc?.addEventListener('keydown',toolbarKey,true);
+  off.push(()=>outline.doc?.removeEventListener('keydown',toolbarKey,true));
   off.push(changes.dispose);
   keepOff(() => sdk.DB.onChanged(event => {
     changes.notify(event);
@@ -1189,14 +1243,16 @@ async function main({ sdk, note }) {
   }));
   // The stylesheet is graph-wide. Navigation only changes the visible hosts.
   keepOff(() => sdk.App.onRouteChanged(() => {
+    closeToolbar();
     if (decorator.lastError) decorator.schedule();
     outline.schedule(80,false);
   }));
   keepOff(() => sdk.App.onCurrentGraphChanged(handled(async () => {
+    closeToolbar();
     changes.reset();
     hideInstallProgress(); closeReview(); setupResult(''); currentGraph = null; renderSetupStatus();
     authoring.invalidate(); ribbonSaves.invalidate(); installer.graphChanged(); runtimePromise = null; selection = null; selectionToken = null; migrationPreview=null;
-    decorator.reset(); outline.invalidate();
+    decorator.reset(); outline.graphChanged();
     graphProbe = null; await probeGraph();
     if(document.getElementById('defaults').classList.contains('active'))await defaultsUI.load({discard:true});
   })));
@@ -1239,6 +1295,7 @@ async function main({ sdk, note }) {
   // lifecycle work, not an automatic schema install. Every rejection is handled.
   const initialProbe = setTimeout(() => { if (!disposed) void probeGraph(); }, 100);
   return { open, close, dispose() {
+    ribbonSaves.invalidate();
     disposed = true; clearTimeout(initialProbe); hideInstallProgress();
     for (const fn of off) { try { fn(); } catch {} }
     disposePropertyHelp(document);inspectorPicker?.dispose(); authoring.dispose(); outline.dispose(); decorator.dispose(); theme.dispose();

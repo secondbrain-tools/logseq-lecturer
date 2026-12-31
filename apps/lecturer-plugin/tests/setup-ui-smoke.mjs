@@ -160,6 +160,35 @@ try{
     assert.ok(await page.locator('#diagnostics').isVisible());
     assert.deepEqual(errors,[]);
     pass('Help holds the tag catalogue and Diagnostics; footer, commands and the contextual Selected node tab reach their views');
+    await page.evaluate(()=>{
+      document.getElementById('app').hidden=true;
+      __fixture.current['block/name']='test page';
+      document.body.insertAdjacentHTML('beforeend',__fixture.registrations.toolbar[0].template+'<textarea id="editor"></textarea>');
+      window.openDelayedMenu=()=>{
+        logseq.Editor.getCurrentPage=()=>new Promise(resolve=>{
+          window.finishRead=()=>{
+            logseq.Editor.getCurrentPage=async()=>__fixture.current;
+            resolve(__fixture.current);
+          };
+        });
+        window.opening=__models.openLecturer();
+      };
+    });
+    const menu=page.locator('.ll-outline-menu');
+    for(const cancel of ['Escape','focus']){
+      await page.evaluate(()=>{window.finishRead=null;openDelayedMenu();});
+      await page.waitForFunction(()=>window.finishRead);
+      assert.equal(await menu.locator('button:enabled').innerText(),'Settings…');
+      if(cancel==='Escape')await page.keyboard.press('Escape');
+      await page.locator('#editor').focus();
+      await page.evaluate(async()=>{finishRead();await opening;});
+      assert.equal(await menu.count(),0);
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'editor');
+      await page.keyboard.press('Enter');
+    }
+    assert.equal(await page.locator('#editor').inputValue(),'\n\n');
+    assert.deepEqual(errors,[]);
+    pass('a delayed toolbar lookup cannot reopen a dismissed menu or steal Enter from the editor');
     await page.close();
   }
   {

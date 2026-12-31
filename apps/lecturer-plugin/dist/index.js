@@ -1,6 +1,6 @@
 /* Lecturer 0.11.0. Generated; edit src/ and config/, then npm run build. */
 (function() { 'use strict';
-  globalThis.__logseqLecturerBuild = {"version":"0.11.0","entry":"dist/index.js","fingerprint":"b9aa664449f0f59b"};
+  globalThis.__logseqLecturerBuild = {"version":"0.11.0","entry":"dist/index.js","fingerprint":"d7dbc0b28db6e623"};
   document.title = 'Lecturer';
   document.body.innerHTML = "<main id=\"app\">\n  <header><h1>Lecturer</h1><button id=\"close\" aria-label=\"Close Lecturer\">Close</button></header>\n  <p id=\"graph\" class=\"muted\">Connecting to Logseq...</p>\n  <nav aria-label=\"Lecturer sections\" role=\"tablist\">\n    <button data-tab=\"setup\" id=\"tab-setup\" role=\"tab\" aria-controls=\"setup\" aria-selected=\"true\" class=\"active\">Setup</button><button data-tab=\"defaults\" id=\"tab-defaults\" role=\"tab\" aria-controls=\"defaults\" aria-selected=\"false\" tabindex=\"-1\">Start values</button><button data-tab=\"styles\" id=\"tab-styles\" role=\"tab\" aria-controls=\"styles\" aria-selected=\"false\" tabindex=\"-1\">Appearance</button><button data-tab=\"help\" id=\"tab-help\" role=\"tab\" aria-controls=\"help\" aria-selected=\"false\" tabindex=\"-1\">Help</button><button data-tab=\"inspector\" id=\"inspector-tab\" role=\"tab\" aria-controls=\"inspector\" aria-selected=\"false\" tabindex=\"-1\" hidden>Selected node</button>\n  </nav>\n  <section id=\"setup\" class=\"tab active\" role=\"tabpanel\" aria-labelledby=\"tab-setup\">\n    <div id=\"legacy-notice\" class=\"setup-notice\" role=\"status\" hidden><span id=\"legacy-notice-text\"></span><button id=\"open-legacy-conversion\">Review conversion</button></div>\n    <div id=\"setup-status\" class=\"status-card\">\n      <h2 id=\"setup-status-title\" aria-live=\"polite\">Connecting to Logseq...</h2>\n      <p id=\"setup-status-text\" class=\"muted\"></p>\n      <div class=\"actions\"><button id=\"setup-primary\" class=\"primary\" hidden></button><button id=\"setup-secondary\" hidden></button></div>\n      <p id=\"setup-content-note\" class=\"muted\" hidden>Your content stays unchanged.</p>\n      <p id=\"setup-result\" class=\"muted\" role=\"status\" hidden></p>\n      <div id=\"setup-review\" class=\"setup-review\" hidden>\n        <p id=\"setup-review-status\" role=\"status\"></p>\n        <ul id=\"setup-review-lines\"></ul>\n        <p id=\"setup-review-notes\" class=\"muted\" hidden></p>\n        <ul id=\"setup-review-conflicts\" class=\"setup-conflicts\" hidden></ul>\n        <p id=\"setup-review-safe\" class=\"muted\" hidden>Existing content is not modified.</p>\n        <details id=\"setup-review-details\" hidden><summary>Show details</summary><pre id=\"setup-review-report\"></pre></details>\n        <p id=\"setup-backup-note\" class=\"warning-text\" hidden>Back up your graph before you continue.</p>\n        <div class=\"actions\"><button id=\"confirm-install\" class=\"primary\" hidden>Update now</button><button id=\"review-again\" hidden>Review again</button><button id=\"review-verify\" hidden>Check installation</button><button id=\"cancel-review\">Cancel</button></div>\n      </div>\n      <div id=\"install-progress\" hidden>\n        <p id=\"install-progress-status\" role=\"status\"></p>\n        <progress id=\"install-progress-bar\" aria-label=\"Installation progress\" value=\"0\"></progress>\n        <p id=\"install-progress-step\"></p>\n        <p id=\"install-progress-note\" role=\"status\"></p>\n      </div>\n    </div>\n    <details id=\"setup-options\" class=\"setup-section\"><summary>Options <span id=\"options-changed\" class=\"muted\" hidden>(changed)</span></summary>\n      <label class=\"check\"><input id=\"reset-names\" type=\"checkbox\">Restore renamed tags to their default names</label>\n      <label class=\"check\"><input id=\"hide-empty-lecturer\" type=\"checkbox\" checked>Hide empty Lecturer fields in Logseq</label>\n      <div class=\"actions\"><button id=\"apply-options\">Review and apply</button></div>\n    </details>\n    <details id=\"setup-maintenance\" class=\"setup-section\"><summary>Maintenance</summary>\n      <div class=\"actions\"><button id=\"verify-schema\">Check installation</button><button id=\"hide-empty-fields\">Apply hide-empty setting only</button></div>\n      <p class=\"muted\">Checking reads the graph and changes nothing. The hide-empty button reapplies the Options setting to Logseq's display without reinstalling tags.</p>\n      <p id=\"maintenance-result\" class=\"action-result\" role=\"status\" hidden></p>\n      <details id=\"rename-prefix\" class=\"migration-panel\"><summary>Rename tag prefix</summary>\n        <p class=\"muted\">Current prefix: <code id=\"current-prefix\">ll.</code>. Tag assignments and links follow the rename; text that only mentions an old tag title does not.</p>\n        <label for=\"prefix\">New prefix</label><input id=\"prefix\" value=\"ll.\" maxlength=\"33\" placeholder=\"pub.\" aria-describedby=\"prefix-error prefix-example-line\">\n        <p id=\"prefix-example-line\" class=\"muted\">Tags will look like <code id=\"prefix-example\">#ll.Slide</code>.</p>\n        <p id=\"prefix-error\" class=\"field-error\" role=\"alert\" hidden></p>\n        <div class=\"actions\"><button id=\"review-rename\">Review rename</button></div>\n      </details>\n      <details id=\"visibility-migration\" class=\"migration-panel\"><summary>Convert legacy visibility values</summary>\n        <p class=\"muted\">Preview finds old Presentation/Document visibility values without changing them.</p>\n        <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Apply converts only unambiguous values and keeps a local backup record.</p></details>\n        <div class=\"actions\"><button id=\"preview-visibility\">Preview conversion</button><button id=\"save-migration\">Save conversion report</button></div>\n        <p id=\"migration-status\" class=\"action-result\" role=\"status\">No preview yet.</p><div id=\"migration-review\" class=\"actions\"></div>\n        <label class=\"check\"><input type=\"checkbox\" id=\"migration-backup\">I have backed up this graph. Local records do not replace a graph backup.</label>\n        <div class=\"actions\"><button id=\"apply-visibility\" disabled aria-describedby=\"apply-visibility-guard\">Apply exact conversions</button></div>\n        <p id=\"apply-visibility-guard\" class=\"muted\">Run Preview conversion and confirm the backup first.</p>\n      </details>\n      <details id=\"uninstall-panel\" class=\"danger\"><summary>Remove Lecturer from this graph</summary>\n        <p class=\"warning-text\">Back up your graph first. Removal deletes only unused Lecturer tags and fields and refuses while content still uses them.</p>\n        <p class=\"muted\">Disabling the plugin instead leaves your content intact.</p>\n        <div class=\"actions\"><button id=\"preview-uninstall\">Check what blocks removal</button></div>\n        <p id=\"uninstall-check-result\" class=\"action-result\" role=\"status\" hidden></p>\n        <label for=\"confirm-uninstall\">Type <code>UNINSTALL</code> to confirm</label><input id=\"confirm-uninstall\" autocomplete=\"off\" spellcheck=\"false\" aria-describedby=\"uninstall-guard\">\n        <div class=\"actions\"><button id=\"uninstall\" class=\"destructive\" disabled>Remove unused Lecturer tags and fields</button></div>\n        <p id=\"uninstall-guard\" class=\"muted\">Enabled once the confirmation matches exactly.</p>\n      </details>\n      <p id=\"uninstall-result\" class=\"action-result\" role=\"status\" hidden></p>\n    </details>\n  </section>\n  <section id=\"defaults\" class=\"tab\" role=\"tabpanel\" aria-labelledby=\"tab-defaults\">\n    <div class=\"section-heading\"><h2>Start values</h2><button class=\"link-button help-link\" data-help=\"help-start-values\">Help</button></div>\n    <p>Choose the values a newly added tag starts with. Existing content is never backfilled.</p>\n    <details class=\"more\"><summary>How this works</summary>\n      <p class=\"muted\">Only missing values on newly added tags are initialized while the plugin is active. Saving these preferences never backfills existing content.</p>\n      <p class=\"muted\">Preferences are scoped to the current graph and stored in this plugin's settings, not a synced graph profile. An explicit Structure start value also updates its native Logseq default. The Block type field follows the actual tag and cannot be a separate default.</p>\n    </details>\n    <div class=\"defaults-toolbar\">\n      <div><label for=\"defaults-tag\">Content type</label><select id=\"defaults-tag\"></select></div>\n      <label class=\"check\"><input type=\"checkbox\" id=\"defaults-only-set\">Only fields with a start value</label>\n    </div>\n    <div id=\"defaults-fields\"></div>\n    <p id=\"defaults-empty\" class=\"muted\" hidden>No field of this content type has its own start value. Clear the filter to set one.</p>\n    <div class=\"sticky-actions\">\n      <p id=\"defaults-status\" class=\"muted\" role=\"status\"></p>\n      <div class=\"actions\"><button id=\"save-defaults\" class=\"primary\" aria-keyshortcuts=\"Control+S Meta+S\">Save start values</button><button id=\"reload-defaults\">Discard changes and reload</button></div>\n    </div>\n  </section>\n  <section id=\"inspector\" class=\"tab\" role=\"tabpanel\" aria-labelledby=\"inspector-tab\">\n    <h2>Selected node</h2><p id=\"selected-title\">Use the Lecturer block context menu or select a block and open this panel.</p>\n    <button id=\"refresh-selection\">Use current Logseq selection</button>\n    <div id=\"tag-picker\"></div><div id=\"property-editor\"></div>\n  </section>\n  <section id=\"styles\" class=\"tab\" role=\"tabpanel\" aria-labelledby=\"tab-styles\">\n    <div class=\"section-heading\"><h2>Appearance</h2><button class=\"link-button help-link\" data-help=\"help-appearance\">Help</button></div>\n    <p id=\"theme-status\" class=\"muted\">Connecting to the Logseq theme...</p>\n    <div class=\"appearance-controls\">\n      <h3>In the outline <span class=\"muted applies-now\">Applies immediately</span></h3>\n      <label class=\"check\"><input type=\"checkbox\" id=\"inline-controls\" checked>Inline Lecturer controls</label>\n      <p class=\"muted check-help\">Show Lecturer's fields and menu directly on tagged blocks.</p>\n      <label class=\"check\"><input type=\"checkbox\" id=\"compact-native-controls\" checked>Hide redundant native property controls</label>\n      <p class=\"muted check-help\">Hide Logseq's own controls for fields Lecturer already shows. Use the three-dot menu / Native fields to add any Logseq property.</p>\n      <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Only on verified Lecturer nodes. Page and Root are the default structural exceptions. Other tags, unrelated fields, expanded native sections and unknown markup stay accessible.</p></details>\n      <details class=\"native-structural-config\">\n        <summary>Structural tag allowlist</summary>\n        <p class=\"muted\">Recognize basic Logseq type tags without treating them as unrelated content tags.</p>\n        <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Exact built-in identifiers only; never display names or wildcards. Their attached fields and parents are still checked. Custom fields, unknown tags, expanded sections and Native fields remain protected.</p></details>\n        <label for=\"native-structural-tags\">Allowed structural tags</label>\n        <textarea id=\"native-structural-tags\" rows=\"3\" spellcheck=\"false\" aria-describedby=\"native-structural-help\"></textarea>\n        <p id=\"native-structural-help\" class=\"muted\">One identifier per line, for example logseq.class/Page. Include logseq.class/Root for the native parent. An empty list restores strict classification. Saved locally for this plugin installation, not to the graph.</p>\n        <div class=\"actions\"><button id=\"apply-native-structural-tags\">Save structural tags</button><button id=\"reset-native-structural-tags\">Restore Page + Root</button><span id=\"native-structural-dirty\" class=\"dirty-mark\" hidden>Unsaved changes</span></div>\n        <p id=\"native-structural-status\" class=\"muted\" aria-live=\"polite\"></p>\n      </details>\n      <label for=\"outline-mode\">Default outline view</label>\n      <select id=\"outline-mode\"><option value=\"auto\">Automatic - edit new tags, then compact</option><option value=\"minimal\">Minimal - stored values only</option><option value=\"edit\">Edit - show form fields</option></select>\n      <p class=\"muted\">Automatic opens fields after tagging and collapses clean forms when you move to another block.</p>\n      <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Automatic opens fields after tagging without taking the text cursor. Moving to another block collapses clean forms. Dirty, saving or failed forms stay open. The pencil and three-dot menu remain available. Inactive or unset values stay out of the minimal view. Text drafts are kept until saved or explicitly discarded.</p></details>\n      <h3>Editor styles <span class=\"muted applies-now\">Applies immediately</span></h3>\n      <label class=\"check\"><input type=\"checkbox\" id=\"enable-styles\" checked>Enable tag-based editor styles</label>\n      <label class=\"check\"><input type=\"checkbox\" id=\"show-labels\" checked>Show concept labels</label>\n      <p class=\"muted check-help\">Label tagged blocks with their type, such as Slide or Question.</p>\n      <p id=\"style-status\" class=\"muted\"></p>\n    </div>\n    <h3>Style configuration</h3>\n    <p class=\"muted\">Edit the JSON below or <code>config/styles.js</code>. It controls the Logseq editor only, not Reveal.js or Typst.</p>\n    <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Tag keys and property choice keys are stable machine keys, not display labels. Conditional styling reads local stored values, not an export/profile inheritance cascade.</p></details>\n    <details id=\"style-keys\" class=\"more\"><summary>Tag and choice keys</summary><div id=\"style-key-list\" class=\"key-list\"></div></details>\n    <textarea id=\"styles-json\" spellcheck=\"false\" aria-label=\"Style configuration JSON\" aria-describedby=\"styles-error\" aria-keyshortcuts=\"Control+Enter Meta+Enter\"></textarea>\n    <p id=\"styles-error\" class=\"field-error\" role=\"alert\" hidden></p>\n    <div class=\"actions\"><button id=\"apply-styles\" class=\"primary\">Validate and apply styles</button><button id=\"reset-styles\">Restore shipped styles</button><button id=\"undo-reset-styles\" hidden>Undo restore</button><span id=\"styles-dirty\" class=\"dirty-mark\" hidden>Unsaved changes</span></div>\n    <p id=\"styles-result\" class=\"action-result\" role=\"status\" hidden></p>\n  </section>\n  <section id=\"help\" class=\"tab\" role=\"tabpanel\" aria-labelledby=\"tab-help\">\n    <h2>Help</h2>\n    <details id=\"catalogue-panel\" class=\"setup-section\"><summary>Tag catalogue</summary>\n      <p class=\"muted\">Parent tags express <em>is a kind of</em>, not outline nesting. Click a tag to open its page.</p>\n      <div id=\"catalogue-tree\"></div>\n    </details>\n    <h3>Get started</h3>\n    <ol class=\"task-list\">\n      <li>Install the tags in <strong>Setup</strong> with <strong>Review and install</strong>.</li>\n      <li>Tag a page as a Lecture, then tag its blocks as slides, chapters or other content types.</li>\n      <li>Use the pencil or three-dot menu on a tagged block to set its fields.</li>\n    </ol>\n    <h3 id=\"help-content\">Content and design</h3>\n    <p>Choose a content type, a View for its appearance and an optional Tone. Layout arranges direct children, so groups can describe nested layouts. Transitions, reveal steps and sequences have their own controls.</p>\n    <p>Images and code are recognized from block content. Use + to reveal their fields, table options, captions and source settings. Inactive values remain stored. Common settings and presentation/document overrides are separate; Layout keeps its presentation scope.</p>\n    <p>Use Property actions / Preview preset to stage a warning, comparison or other preset, then save the displayed changes. Existing Callout, Question and Exercise tags remain supported for compatibility. New hints use View and Tone.</p>\n    <p>Ordinary text needs no special tag. LectureGroup collects references to Lectures for batch generation. OutputNote and Callout have different meanings.</p>\n    <h3 id=\"help-start-values\">Start values</h3>\n    <p>Start values fill missing fields when you add a Lecturer tag. Choose <strong>No start value</strong> to leave a field empty, or set a custom value per content type.</p>\n    <h3 id=\"help-appearance\">Appearance</h3>\n    <p>Outline settings change how Lecturer controls appear in Logseq. Editor styles color and label tagged blocks in the editor; they do not change exported output.</p>\n    <details class=\"more\"><summary>For plugin maintainers</summary>\n      <dl><dt>config/schema.js</dt><dd>Tag hierarchy, descriptions, contexts, fields, datatypes and native choices.</dd><dt>config/styles.js</dt><dd>Per-tag frames, labels, priorities and property-based variants.</dd><dt>src/api.js</dt><dd>All host API and DB serialization assumptions.</dd><dt>src/installer.js</dt><dd>Preflight, stable ownership, installation and guarded removal.</dd><dt>src/style-engine.js</dt><dd>Condition matching and UUID-targeted CSS generation.</dd></dl>\n      <p>Add a tag with a new permanent key, a name, parents and fields; add an optional style entry under that key. Rebuild, reload the plugin and run Review and install in Setup.</p>\n      <p>See README.md and docs/ARCHITECTURE.md for examples, migration notes and the live-host test checklist.</p>\n      <p class=\"note\">This is an authoring extension, not the Lecturer app. Schema ownership differs from the earlier Python HTTP demo; no silent adoption is performed.</p>\n    </details>\n    <h3>Troubleshooting</h3>\n    <p class=\"muted\">Diagnostics explains which native controls are hidden and shows the start-up report.</p>\n    <div class=\"actions\"><button id=\"help-diagnostics\">Open diagnostics</button></div>\n  </section>\n  <section id=\"diagnostics\" class=\"tab\" aria-labelledby=\"diagnostics-title\">\n    <div class=\"section-heading\"><h2 id=\"diagnostics-title\">Diagnostics</h2><button id=\"diagnostics-back\" class=\"small\">Back</button></div>\n    <p id=\"build-identity\" class=\"muted\"></p>\n    <h3>Native controls</h3>\n    <p>Explain why Add property and hidden-property controls are retained or suppressed. This inspection changes nothing.</p>\n    <details class=\"more\"><summary>How this works</summary><p class=\"muted\">This on-demand inspection keeps the existing hiding policy, native disclosure state, drafts and graph values unchanged. The page-title hover action is not modified.</p></details>\n    <div class=\"actions\"><button id=\"diagnose-native-controls\">Diagnose native controls</button><button id=\"copy-native-diagnostics\" disabled>Copy native report</button><button id=\"save-native-diagnostics\" disabled>Save native report</button></div>\n    <p id=\"native-diagnostics-status\" class=\"muted\" role=\"status\">Inspects up to 25 currently mounted Lecturer surfaces. Use a block's three-dot menu for that exact surface.</p>\n    <p class=\"muted\">The native report includes node UUIDs and tag/property identifiers, which may contain custom names. It omits page text, field values and raw DOM. Review before sharing. Copy report below includes the wider existing operation history.</p>\n    <pre id=\"native-diagnostics-report\" aria-live=\"polite\">No native-control snapshot collected yet.</pre>\n    <h3>Start-up</h3>\n    <p>The report can contain schema titles, graph identifiers and node UUIDs. Migration exports include old property values. Review reports before sharing.</p>\n    <button id=\"retry-graph\">Retry graph connection</button>\n    <pre id=\"startup-diagnostics\"></pre>\n  </section>\n  <section class=\"log-area\" aria-label=\"Operation report\">\n    <div class=\"log-heading\">\n      <button id=\"toggle-report\" class=\"disclosure\" aria-expanded=\"false\" aria-controls=\"report-body\"><span class=\"disclosure-mark\" aria-hidden=\"true\"></span>Operation report</button>\n      <span id=\"report-latest\" class=\"report-latest muted\"></span>\n      <div class=\"report-buttons\"><button id=\"copy-report\" class=\"small\">Copy report</button><button id=\"save-report\" class=\"small\">Save report</button></div>\n    </div>\n    <div id=\"report-body\" hidden><p class=\"muted\">Operation history is appended, not replaced by errors. Use Clear history to reset it. Local history is capped at 512 KiB.</p><pre id=\"report\">Starting Lecturer...</pre><div class=\"actions\"><button id=\"clear-report\" class=\"small\">Clear history</button></div></div>\n  </section>\n  <footer class=\"panel-footer\"><span id=\"loaded-build\">Loading version...</span><button id=\"footer-diagnostics\" class=\"link-button\">Diagnostics</button></footer>\n</main>\n<!-- Source template. Load package.json via Logseq, which runs the built dist/index.js. -->";
   const css = document.createElement('style'); css.textContent = "/* Panel roles follow host theme tokens copied by ThemeBridge. No custom.css edits. */\n:root,#app{\n --ll-panel-bg:var(--ll-ui-bg,Canvas);\n --ll-panel-surface:var(--ll-ui-surface,color-mix(in srgb,CanvasText 4%,Canvas));\n --ll-panel-text:var(--ll-ui-text,CanvasText);\n --ll-panel-muted:var(--ll-ui-muted,color-mix(in srgb,CanvasText 62%,Canvas));\n --ll-panel-border:var(--ll-ui-border,color-mix(in srgb,CanvasText 20%,Canvas));\n --ll-panel-accent:var(--ll-ui-accent,LinkText);\n --ll-panel-hover:var(--ll-ui-hover,color-mix(in srgb,CanvasText 7%,Canvas));\n --ll-panel-danger:var(--ll-ui-danger,FireBrick);\n font-family:var(--ll-ui-font,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif);\n color:var(--ll-panel-text);background:var(--ll-panel-bg);color-scheme:inherit\n}\n:root{font-size:var(--ll-ui-root-size,16px)}\n[data-ll-theme=dark]{color-scheme:dark}[data-ll-theme=light]{color-scheme:light}\n/* Sizes follow Logseq's own UI chrome (Tailwind/shui scale on a 16px root):\n   text-sm body, text-xs meta, h-8 controls, h-6 compact controls. */\n:root,#app{\n --ll-fs-xs:.75rem;--ll-fs-sm:.8125rem;--ll-fs-md:.875rem;--ll-fs-lg:1rem;--ll-fs-xl:1.125rem;\n --ll-control-h:2rem;--ll-control-h-sm:1.5rem;--ll-radius:var(--ll-ui-radius,6px)\n}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--ll-panel-bg);color:var(--ll-panel-text);font-family:var(--ll-ui-font,system-ui,sans-serif);font-size:var(--ll-fs-md);line-height:1.5;-webkit-font-smoothing:antialiased}\n::selection{background:color-mix(in srgb,var(--ll-panel-accent) 28%,transparent)}\nmain{padding:16px 20px 20px;max-width:960px;margin:auto}\nheader{display:flex;align-items:center;justify-content:space-between;gap:16px}\nh1{font-size:var(--ll-fs-xl);font-weight:600;margin:0;letter-spacing:-.005em}\nh2{font-size:var(--ll-fs-lg);font-weight:600;margin:0 0 6px}\nh3{font-size:var(--ll-fs-md);font-weight:600;margin:20px 0 6px}\np{line-height:1.55;margin:8px 0;max-width:72ch}\nnav{display:flex;gap:2px;align-items:flex-end;border-bottom:1px solid var(--ll-panel-border);margin:10px 0 16px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:none;white-space:nowrap}\nnav button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--ll-panel-muted);padding:8px 10px 7px;margin-bottom:-1px;font-weight:500}\nnav button:hover{background:none;color:var(--ll-panel-text)}\nnav button.active,nav button.active:hover{background:none;color:var(--ll-panel-text);border-bottom-color:var(--ll-panel-accent);filter:none}\nbutton{padding:5px 12px;border:1px solid var(--ll-panel-border);background:var(--ll-panel-surface);color:var(--ll-panel-text);border-radius:var(--ll-radius);cursor:pointer;font:inherit;font-size:var(--ll-fs-md);font-weight:500;line-height:20px;vertical-align:middle;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}\nbutton:hover{background:var(--ll-panel-hover)}\nbutton:active{filter:brightness(.97)}\nbutton:disabled{opacity:.5;cursor:not-allowed}\nbutton.small{padding:2px 8px;line-height:18px;font-size:var(--ll-fs-xs)}\nbutton.primary{background:var(--ll-panel-accent);color:var(--ll-panel-bg);border-color:var(--ll-panel-accent)}\nbutton.destructive{border-color:var(--ll-panel-danger);color:var(--ll-panel-danger)}\n#close{background:none;border-color:transparent;color:var(--ll-panel-muted)}#close:hover{background:var(--ll-panel-hover);color:var(--ll-panel-text)}\nlabel{display:block;font-weight:500;font-size:var(--ll-fs-md);margin:14px 0 6px}\ninput:not([type=checkbox]),textarea,select{display:block;width:100%;font:inherit;font-size:var(--ll-fs-md);min-height:var(--ll-control-h);padding:5px 10px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);background:var(--ll-panel-bg);color:var(--ll-panel-text)}\n#prefix{max-width:240px}\ninput[type=checkbox]{margin:0 8px 0 0;width:14px;height:14px;flex:none}\n.check{font-weight:400;display:flex;gap:2px;align-items:center;margin:10px 0}\ntextarea{min-height:340px;font-family:ui-monospace,monospace;font-size:var(--ll-fs-xs);line-height:1.5;tab-size:2;padding:8px 10px}\n.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}\n.tab{display:none}.tab.active{display:block}\n.muted{color:var(--ll-panel-muted);font-size:var(--ll-fs-sm)}\n.note{background:var(--ll-panel-surface);padding:10px 12px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);font-size:var(--ll-fs-sm)}\n.danger{margin:16px 0;border:1px solid color-mix(in srgb,var(--ll-panel-danger) 40%,var(--ll-panel-border));border-radius:var(--ll-radius);padding:12px 14px}\nsummary{cursor:pointer;font-weight:500;color:var(--ll-panel-text);padding:2px 0}\nsummary:hover{color:var(--ll-panel-accent)}\n.danger>summary{color:var(--ll-panel-danger)}\ncode{font-family:ui-monospace,monospace;font-size:.92em}\n.log-area{border-top:1px solid var(--ll-panel-border);margin-top:20px;padding-top:8px}\n.log-heading{display:flex;align-items:center;gap:8px;min-width:0}\npre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:var(--ll-fs-xs);line-height:1.5;max-height:260px;overflow:auto;padding:10px 12px;background:var(--ll-panel-surface);border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius)}\n.tag-entry{border-inline-start:1px solid var(--ll-panel-border);padding:8px 0 8px 14px;margin:4px 0}.tag-entry button{text-align:left;font-weight:600}.tag-entry p{margin:4px 0}.tag-entry .fields{font-size:var(--ll-fs-xs);color:var(--ll-panel-muted)}\n.base-badge{font-size:10px;text-transform:uppercase;margin-left:8px;letter-spacing:.06em;color:var(--ll-panel-muted)}\n.field-row{padding:12px 0;border-bottom:1px solid var(--ll-panel-border)}\n.field-actions{display:flex;align-items:center;gap:8px;margin-top:8px}.field-actions button{padding:2px 8px;line-height:18px;font-size:var(--ll-fs-xs)}\n.tag-choices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.tag-choices .suggested{border-color:var(--ll-panel-accent);box-shadow:inset 0 0 0 1px var(--ll-panel-accent)}.tag-choices .applied{background:var(--ll-panel-accent);color:var(--ll-panel-bg)}\ndt{font-family:ui-monospace,monospace;font-size:var(--ll-fs-sm);margin-top:12px;font-weight:600}dd{margin:4px 0;line-height:1.45}\nselect[multiple]{min-height:100px}\n.field-note{font-size:var(--ll-fs-xs);color:var(--ll-panel-muted);margin-top:4px}\nbutton:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ll-panel-accent);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){button{transition:none}}\n\n.report-buttons{display:flex;gap:4px;flex:none;margin-inline-start:auto}#report{max-height:420px;margin-top:4px}#report-body>.muted{margin:6px 0}\nbutton.disclosure{display:inline-flex;align-items:center;border:0;background:none;padding:2px 6px 2px 0;gap:6px;font-weight:500;flex:none}button.disclosure:hover{background:var(--ll-panel-hover)}\n.disclosure-mark{width:0;height:0;border-block:4.5px solid transparent;border-inline-start:7px solid currentColor;margin-inline-end:-1px;transition:transform .15s ease-out}\nbutton.disclosure[aria-expanded=true] .disclosure-mark{transform:rotate(90deg)}\n.report-latest{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--ll-fs-xs)}\n\n#install-progress{max-inline-size:42rem;margin-block:12px 18px}\n#install-progress p{margin:0;overflow-wrap:anywhere}\n#install-progress-status{font-weight:600}\n#install-progress-bar{display:block;inline-size:100%;block-size:1rem;margin-block-start:4px;accent-color:var(--ll-panel-accent)}\n#install-progress-step,#install-progress-note{font-size:.93rem}\n#install-progress-step:not(:empty),#install-progress-note:not(:empty){margin-block-start:5px}\n\n[hidden]{display:none!important}.field-group{border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);padding:10px 14px;margin:12px 0}.field-group>h3{margin:0;font-size:var(--ll-fs-md)}.field-group>summary,.migration-panel>summary{cursor:pointer;color:var(--ll-panel-text);font-weight:500}.field-group .field-row:last-child{border-bottom:0}.type-selector{padding:15px;background:var(--ll-panel-surface);border:1px solid var(--ll-panel-border);border-radius:var(--ll-ui-radius,8px)}.type-selector>button{margin-top:12px}.type-selector>label{margin-top:0}.migration-panel{padding:12px 14px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-ui-radius,8px);margin:20px 0}.field-note{line-height:1.5}\n\n.other-types{margin:15px 0}.other-types>summary{color:var(--ll-panel-muted);font-size:var(--ll-fs-sm);cursor:pointer}\n\nbutton.primary:hover{filter:brightness(.95);background:var(--ll-panel-accent)}\ninput,select,textarea{accent-color:var(--ll-panel-accent);color-scheme:inherit}\npre,code{font-family:var(--ls-font-family-code,ui-monospace,monospace)}\n#app .appearance-controls{max-width:520px;margin-bottom:18px}#app .appearance-controls select{max-width:320px}\n@media(max-width:560px){main{padding:12px 16px 16px}nav button{padding:8px 8px 7px}header{gap:10px}.field-group{padding:12px}.log-heading{flex-wrap:wrap}.report-latest{order:2;flex-basis:100%}.report-buttons{order:3;margin-inline-start:0}}\n\n/* Start-value preferences reuse the panel theme. */\n.default-row{padding:10px 0;border-bottom:1px solid var(--ll-panel-border);display:grid;grid-template-columns:minmax(120px,1fr) minmax(210px,2fr);gap:6px 16px;align-items:start}.default-row label{margin:8px 0}.default-row .default-value,.default-row .muted{grid-column:2}.default-row .muted{margin:2px 0 10px}.default-row [hidden]{display:none!important}@media(max-width:620px){.default-row{display:block}.default-row label{margin-top:12px}.default-value{margin-top:8px}}\n/* Shared property indicators: monochrome, theme-inherited, no icon font. */\n.ll-property-label{display:flex;align-items:center;gap:5px}\n.ll-property-glyph{width:1em;height:1em;flex:none;display:inline-block;vertical-align:middle;color:inherit;pointer-events:none}\n\n/* Exact structural-tag exceptions: keep the local list compact and themed. */\n#app .native-structural-config{margin:12px 0;padding:10px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius)}#app .native-structural-config summary{color:var(--ll-panel-text)}#app #native-structural-tags{min-height:82px;max-height:240px}\n/* Property help uses native disclosure for keyboard and touch access. */\n/* Inspector menus live in the plugin iframe, independently of outline styles. */\n:root,#property-editor{\n --ll-c-bg:var(--ll-panel-bg);--ll-c-text:var(--ll-panel-text);\n --ll-c-muted:var(--ll-panel-muted);--ll-c-border:var(--ll-panel-border);\n --ll-c-hover:var(--ll-panel-hover);--ll-c-focus:var(--ll-panel-accent);\n --ll-c-popover:var(--ll-panel-surface);--ll-c-popover-text:var(--ll-panel-text);\n --ll-c-radius:var(--ll-ui-radius,6px)\n}\n.ll-outline-menu{position:fixed;z-index:2147483000;max-width:calc(100vw - 12px);max-height:calc(100vh - 12px);overflow:auto;padding:7px;border:1px solid var(--ll-c-border);border-radius:var(--ll-c-radius);background:var(--ll-c-popover);color:var(--ll-c-popover-text)}\n.ll-property-picker{width:310px}\n.ll-property-picker input{margin:0 0 5px}\n.ll-property-picker button{display:block;width:100%;text-align:start;padding:6px 10px;border:0;background:transparent}\n.ll-property-picker button:hover{background:var(--ll-c-hover)}\n.ll-property-picker .ll-picker-group,.ll-property-picker .ll-picker-status{padding:7px 8px;color:var(--ll-c-muted)}\n.ll-property-picker .ll-picker-hint{display:block;margin:2px 0 0 20px;color:var(--ll-c-muted)}\n.ll-picker-intro{padding:3px 6px 6px}\n.ll-document-fallback{margin:8px 0;font-size:13px;line-height:1.5;color:var(--ll-panel-text);overflow-wrap:anywhere}\n.ll-document-fallback strong{display:block}\nheader{margin-bottom:4px}.status-card{border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);padding:14px 16px;margin:0 0 12px}.status-card h2{margin:0 0 2px;font-size:var(--ll-fs-lg)}.status-card p{margin:4px 0}.status-card .actions{margin:12px 0 4px}\n.setup-section{border-top:1px solid var(--ll-panel-border);padding:8px 0}.setup-section>summary,#setup-maintenance details>summary{color:var(--ll-panel-text)}#setup-maintenance .danger>summary{color:var(--ll-panel-danger)}\n.setup-review{margin-top:12px;padding:12px 14px;background:var(--ll-panel-surface);border-radius:var(--ll-ui-radius,6px)}.setup-review ul{margin:6px 0;padding-inline-start:20px;line-height:1.7}.setup-conflicts{color:var(--ll-panel-danger)}\n.setup-notice{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;margin:0 0 12px;border:1px solid color-mix(in srgb,var(--ll-panel-accent) 35%,var(--ll-panel-border));background:color-mix(in srgb,var(--ll-panel-accent) 6%,var(--ll-panel-bg));border-radius:var(--ll-radius);font-size:var(--ll-fs-sm)}\n.panel-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:8px;border-top:1px solid var(--ll-panel-border);font-size:var(--ll-fs-xs);color:var(--ll-panel-muted)}.panel-footer #loaded-build{font-family:ui-monospace,monospace}.link-button{border:0;background:none;padding:0;min-height:0;color:var(--ll-panel-accent);text-decoration:underline;text-underline-offset:2px;font-size:var(--ll-fs-xs)}.link-button:hover{background:none}\n.setup-review summary{color:var(--ll-panel-text);font-weight:500;font-size:var(--ll-fs-sm)}\n.field-error{color:var(--ll-panel-danger);font-size:var(--ll-fs-sm);margin:4px 0}\n\n/* Outcomes, warnings and progressive disclosure. */\n.action-result{margin:8px 0;padding:8px 12px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);background:var(--ll-panel-surface);font-size:var(--ll-fs-sm);color:var(--ll-panel-text)}\n.action-result.failed{border-color:color-mix(in srgb,var(--ll-panel-danger) 45%,var(--ll-panel-border));color:var(--ll-panel-danger)}\n#defaults-status.failed{color:var(--ll-panel-danger)}\n.warning-text{font-size:var(--ll-fs-sm);font-weight:500;color:var(--ll-panel-text)}\ndetails.more{margin:4px 0 10px}details.more>summary{font-size:var(--ll-fs-sm);font-weight:400;color:var(--ll-panel-muted)}details.more>summary:hover{color:var(--ll-panel-accent)}details.more[open]>summary{margin-bottom:2px}\n.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.section-heading h2{margin-bottom:6px}\n.applies-now{font-size:var(--ll-fs-xs);font-weight:400;margin-inline-start:6px}\n#app .appearance-controls h3:first-child{margin-top:12px}\n.check-help{margin:-6px 0 10px 22px}\n.dirty-mark{font-size:var(--ll-fs-xs);color:var(--ll-panel-muted)}\n.dirty-mark::before{content:\"\";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ll-panel-accent);margin-inline-end:6px;vertical-align:middle}\n.defaults-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:8px 20px}.defaults-toolbar>div{flex:1 1 240px;max-width:360px}.defaults-toolbar .check{margin:0 0 6px}\n.sticky-actions{position:sticky;bottom:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin-top:8px;padding:8px 0;background:var(--ll-panel-bg);border-top:1px solid var(--ll-panel-border)}.sticky-actions .actions{margin:0}.sticky-actions p{margin:0}\n.task-list{padding-inline-start:20px;margin:6px 0 12px;line-height:1.6;max-width:72ch}\n.key-list{max-height:220px;overflow:auto;font-size:var(--ll-fs-sm);padding:4px 0}.key-row{padding:2px 0}\n#diagnostics-back{flex:none}\n"; document.head.appendChild(css);
@@ -11,6 +11,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const refresh_scope_js_1 = require("./refresh-scope.js");
 const change_notice_js_1 = require("./change-notice.js");
 const ribbon_saves_js_1 = require("./ribbon-saves.js");
+const structure_actions_js_1 = require("./structure-actions.js");
 const ribbon_text_input_js_1 = require("./ribbon-text-input.js");
 const formatting_presentation_js_1 = require("./formatting-presentation.js");
 const ribbon_model_js_1 = require("./ribbon-model.js");
@@ -162,7 +163,7 @@ async function main({ sdk, note }) {
     const getDefaults = token => defaultService.get(token);
     const authoring = new authoring_controller_js_1.AuthoringController({ gateway, installer, schema, getRuntime: runtime, beginBaseline: () => outline.beginBaseline(), enabled: () => settings.nativeAuthoring, getDefaultSettings: getDefaults, onTagged: event => outline.requestAutoEdit(event), onMessage: routineAware, onComplete: () => { decorator.schedule(); outline.schedule(); } });
     const ribbonSaves = new ribbon_saves_js_1.RibbonSaves();
-    const outline = new outline_controls_js_1.OutlineControls({ ribbonSaves, sdk, gateway, installer, schema, getRuntime: runtime, settings: () => settings, openInspector: (uuid, key) => openField(uuid, key), visibilityMigration, onMessage: append, getDefaultSettings: getDefaults, onDiagnostics: publishNativeDiagnostics });
+    const outline = new outline_controls_js_1.OutlineControls({ ribbonSaves, sdk, gateway, installer, schema, getRuntime: runtime, settings: () => settings, openInspector: (uuid, key) => openField(uuid, key), visibilityMigration, onMessage: append, getDefaultSettings: getDefaults, onDiagnostics: publishNativeDiagnostics, assignTag });
     outline.start();
     const defaultsUI = new defaults_ui_js_1.DefaultsUI({ schema, service: defaultService, gateway, onMessage: append, onSaved: async () => { runtimePromise = null; outline.schedule(); } });
     const saveSettings = patch => { settings = { ...settings, ...patch }; sdk.updateSettings(patch); };
@@ -296,7 +297,56 @@ async function main({ sdk, note }) {
         input.scrollIntoView({ block: 'nearest' });
         input.focus({ preventScroll: true });
     }
+    async function assignTag(action) {
+        try {
+            await ribbonSaves.enqueue(() => installer.exclusive(async () => {
+                const session = await installer.session();
+                const inv = await runtime(true);
+                const node = await (0, structure_actions_js_1.assignStructureTag)(action, schema, inv, gateway, session);
+                outline.tagAssigned(action);
+                if (settings.nativeAuthoring) {
+                    authoring.acknowledgeTag(node, inv.tags.get(action.key), session.token);
+                    await (0, authoring_defaults_js_1.initializeDefaults)(gateway, session, action.uuid, schema, inv, [action.key], append, { overrides: getDefaults(session.token) });
+                }
+            }));
+        }
+        catch (error) {
+            journal.error((0, errors_js_1.errorDetails)(error));
+            sdk.UI.showMsg((0, startup_js_1.errorText)(error), 'error');
+        }
+        finally {
+            decorator.schedule();
+            outline.schedule(0);
+        }
+    }
+    async function openToolbar() {
+        const trigger = outline.doc?.querySelector('.ll-toolbar-trigger');
+        if (!trigger || !outline.menu)
+            return open();
+        if (outline.menu.trigger === trigger)
+            return outline.menu.close();
+        const showPageAction = outline.menu.openToolbar(trigger, () => open());
+        try {
+            const graph = await gateway.graphToken();
+            const uuid = await gateway.currentPageUuid();
+            if (uuid) {
+                // Opening Settings must not trigger full schema discovery.
+                const inv = outline.inventory?.graph === graph ? outline.inventory.inv : await installer.inventory({ tags: schema.tags, properties: [] });
+                if (inv.tags.has('publication')) {
+                    const action = await (0, structure_actions_js_1.structureAction)(await gateway.block(uuid), schema, inv, await gateway.parentEdges(), gateway, true);
+                    if (action && graph === await gateway.graphToken())
+                        return showPageAction(() => assignTag({ ...action, graph }));
+                }
+            }
+        }
+        catch (error) {
+            note('Page action unavailable: ' + (0, startup_js_1.errorText)(error));
+        }
+        showPageAction(null);
+    }
     async function open(tab = 'setup', uuid) {
+        if (tab === 'toolbar')
+            return openToolbar();
         // Start capturing context before focus moves, but never await it to show Setup.
         const captured = tab === 'inspector' ? captureSelection(uuid).catch(error => {
             selection = null;
@@ -1894,6 +1944,19 @@ async function main({ sdk, note }) {
         }
     };
     const changes = (0, change_notice_js_1.changeNotice)(globalThis.fetch, sdk);
+    function closeToolbar() {
+        if (outline.menu?.trigger?.matches('.ll-toolbar-trigger'))
+            outline.menu.close(false);
+    }
+    function toolbarKey(event) {
+        if (event.target.matches?.('.ll-toolbar-trigger') && ['Enter', ' ', 'ArrowDown'].includes(event.key)) {
+            event.preventDefault();
+            event.stopPropagation();
+            void openToolbar();
+        }
+    }
+    outline.doc?.addEventListener('keydown', toolbarKey, true);
+    off.push(() => outline.doc?.removeEventListener('keydown', toolbarKey, true));
     off.push(changes.dispose);
     keepOff(() => sdk.DB.onChanged(event => {
         changes.notify(event);
@@ -1910,11 +1973,13 @@ async function main({ sdk, note }) {
     }));
     // The stylesheet is graph-wide. Navigation only changes the visible hosts.
     keepOff(() => sdk.App.onRouteChanged(() => {
+        closeToolbar();
         if (decorator.lastError)
             decorator.schedule();
         outline.schedule(80, false);
     }));
     keepOff(() => sdk.App.onCurrentGraphChanged(handled(async () => {
+        closeToolbar();
         changes.reset();
         hideInstallProgress();
         closeReview();
@@ -1929,7 +1994,7 @@ async function main({ sdk, note }) {
         selectionToken = null;
         migrationPreview = null;
         decorator.reset();
-        outline.invalidate();
+        outline.graphChanged();
         graphProbe = null;
         await probeGraph();
         if (document.getElementById('defaults').classList.contains('active'))
@@ -2003,6 +2068,7 @@ async function main({ sdk, note }) {
     const initialProbe = setTimeout(() => { if (!disposed)
         void probeGraph(); }, 100);
     return { open, close, dispose() {
+            ribbonSaves.invalidate();
             disposed = true;
             clearTimeout(initialProbe);
             hideInstallProgress();
@@ -2039,7 +2105,7 @@ window.__logseqLecturer = (0, startup_js_1.launch)(window.logseq, main, {
     }
 });
 
-}, {"./refresh-scope.js":"src/refresh-scope.js","./change-notice.js":"src/change-notice.js","./ribbon-saves.js":"src/ribbon-saves.js","./ribbon-text-input.js":"src/ribbon-text-input.js","./formatting-presentation.js":"src/formatting-presentation.js","./ribbon-model.js":"src/ribbon-model.js","./ribbon-view.js":"src/ribbon-view.js","./ribbon-linking.js":"src/ribbon-linking.js","./property-picker.js":"src/property-picker.js","./native-structural-tags.js":"src/native-structural-tags.js","../config/native-controls.js":"config/native-controls.js","./native-diagnostics.js":"src/native-diagnostics.js","./property-glyph.js":"src/property-glyph.js","./default-settings.js":"src/default-settings.js","./defaults-ui.js":"src/defaults-ui.js","./theme.js":"src/theme.js","../config/appearance.js":"config/appearance.js","./outline-controls.js":"src/outline-controls.js","./authoring-controller.js":"src/authoring-controller.js","./authoring-defaults.js":"src/authoring-defaults.js","./native-type.js":"src/native-type.js","./publication-metadata.js":"src/publication-metadata.js","./visibility.js":"src/visibility.js","./tag-selector.js":"src/tag-selector.js","./field-ui.js":"src/field-ui.js","./property-help.js":"src/property-help.js","./content-context.js":"src/content-context.js","./authoring-contract.js":"src/authoring-contract.js","./authoring-scope.js":"src/authoring-scope.js","./authoring-presets.js":"src/authoring-presets.js","./outline-fields.js":"src/outline-fields.js","./artifact-list-control.js":"src/artifact-list-control.js","./app-component-display.js":"src/app-component-display.js","./report.js":"src/report.js","./errors.js":"src/errors.js","./startup.js":"src/startup.js","../config/schema.js":"config/schema.js","../config/styles.js":"config/styles.js","./model.js":"src/model.js","./api.js":"src/api.js","./installer.js":"src/installer.js","./setup-status.js":"src/setup-status.js","./store.js":"src/store.js","./style-engine.js":"src/style-engine.js","./node-candidates.js":"src/node-candidates.js"}],
+}, {"./refresh-scope.js":"src/refresh-scope.js","./change-notice.js":"src/change-notice.js","./ribbon-saves.js":"src/ribbon-saves.js","./structure-actions.js":"src/structure-actions.js","./ribbon-text-input.js":"src/ribbon-text-input.js","./formatting-presentation.js":"src/formatting-presentation.js","./ribbon-model.js":"src/ribbon-model.js","./ribbon-view.js":"src/ribbon-view.js","./ribbon-linking.js":"src/ribbon-linking.js","./property-picker.js":"src/property-picker.js","./native-structural-tags.js":"src/native-structural-tags.js","../config/native-controls.js":"config/native-controls.js","./native-diagnostics.js":"src/native-diagnostics.js","./property-glyph.js":"src/property-glyph.js","./default-settings.js":"src/default-settings.js","./defaults-ui.js":"src/defaults-ui.js","./theme.js":"src/theme.js","../config/appearance.js":"config/appearance.js","./outline-controls.js":"src/outline-controls.js","./authoring-controller.js":"src/authoring-controller.js","./authoring-defaults.js":"src/authoring-defaults.js","./native-type.js":"src/native-type.js","./publication-metadata.js":"src/publication-metadata.js","./visibility.js":"src/visibility.js","./tag-selector.js":"src/tag-selector.js","./field-ui.js":"src/field-ui.js","./property-help.js":"src/property-help.js","./content-context.js":"src/content-context.js","./authoring-contract.js":"src/authoring-contract.js","./authoring-scope.js":"src/authoring-scope.js","./authoring-presets.js":"src/authoring-presets.js","./outline-fields.js":"src/outline-fields.js","./artifact-list-control.js":"src/artifact-list-control.js","./app-component-display.js":"src/app-component-display.js","./report.js":"src/report.js","./errors.js":"src/errors.js","./startup.js":"src/startup.js","../config/schema.js":"config/schema.js","../config/styles.js":"config/styles.js","./model.js":"src/model.js","./api.js":"src/api.js","./installer.js":"src/installer.js","./setup-status.js":"src/setup-status.js","./store.js":"src/store.js","./style-engine.js":"src/style-engine.js","./node-candidates.js":"src/node-candidates.js"}],
 "src/refresh-scope.js": [function(module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -2876,6 +2942,183 @@ exports.RibbonSaves = RibbonSaves;
 _RibbonSaves_tail = new WeakMap(), _RibbonSaves_pending = new WeakMap(), _RibbonSaves_generation = new WeakMap();
 
 }, {}],
+"src/structure-actions.js": [function(module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.structureAction = structureAction;
+exports.assignStructureTag = assignStructureTag;
+const model_js_1 = require("./model.js");
+const formatting_context_js_1 = require("./formatting-context.js");
+function ordinary(node) {
+    return (0, model_js_1.entityUuid)(node) && !(0, model_js_1.entityIdent)(node) && !(0, model_js_1.attr)(node, 'block/link') &&
+        !(0, model_js_1.attr)(node, 'block/closed-value-property') && !(0, model_js_1.attr)(node, 'logseq.property/created-from-property');
+}
+// Check cardinality before referenceIds discards unresolved entries.
+function singleReference(value) {
+    if (Array.isArray(value) && value.length !== 1)
+        return null;
+    const [id] = (0, model_js_1.referenceIds)(value);
+    return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+async function structure(lecture, schema, inv, reads) {
+    const property = inv.properties.get('structure');
+    const spec = schema.properties.find(field => field.key === 'structure');
+    if (!property || !spec)
+        return null;
+    const raw = (0, model_js_1.attr)(lecture, (0, model_js_1.entityIdent)(property));
+    if (raw == null || (0, model_js_1.entityIdent)(raw) === 'logseq.property/empty-placeholder')
+        return spec.nativeDefaultChoice;
+    const id = singleReference(raw);
+    if (id === null)
+        return null;
+    const choice = spec.choices.find(item => (0, model_js_1.entityId)(inv.choices.get(item.uuid)) === id);
+    if (choice)
+        return choice.key;
+    // Logseq can store a reference to the empty placeholder after a reset.
+    return (0, model_js_1.entityIdent)(await reads.pull(id)) === 'logseq.property/empty-placeholder' ? spec.nativeDefaultChoice : null;
+}
+function structuralRole(node, inv, edges) {
+    const roles = (0, formatting_context_js_1.formattingTypes)(node, inv, edges).filter(key => key !== 'structure' && key !== 'node');
+    return roles.length === 1 ? roles[0] : null;
+}
+async function parent(node, reads) {
+    const id = singleReference((0, model_js_1.attr)(node, 'block/parent') ?? (0, model_js_1.attr)(node, 'block/page'));
+    if (id === null || id === (0, model_js_1.entityId)(node))
+        return null;
+    const row = await reads.pull(id);
+    return ordinary(row) && (0, model_js_1.entityId)(row) === id ? row : null;
+}
+// Suggestions use direct native parents. Never infer containment from the rendered depth.
+async function structureAction(node, schema, inv, edges, reads, page = false) {
+    if (!ordinary(node) || !inv.tags.has('publication') || (0, formatting_context_js_1.formattingTypes)(node, inv, edges).length)
+        return null;
+    const uuid = (0, model_js_1.entityUuid)(node);
+    if (page)
+        return (0, model_js_1.attr)(node, 'block/name') ? { uuid, key: 'publication' } : null;
+    if ((0, model_js_1.attr)(node, 'block/name') || !inv.properties.has('structure'))
+        return null;
+    const owner = await parent(node, reads);
+    if (!owner)
+        return null;
+    const role = structuralRole(owner, inv, edges);
+    if (role !== 'publication' && role !== 'chapter')
+        return null;
+    const chapter = role === 'chapter';
+    const lecture = chapter ? await parent(owner, reads) : owner;
+    if (chapter) {
+        if (!lecture || (0, model_js_1.entityUuid)(lecture) === uuid)
+            return null;
+        if (structuralRole(lecture, inv, edges) !== 'publication')
+            return null;
+    }
+    const mode = await structure(lecture, schema, inv, reads);
+    if (mode !== 'chapters' && (mode !== 'flat' || chapter))
+        return null;
+    const key = chapter || mode === 'flat' ? 'slide' : 'chapter';
+    return inv.tags.has(key) ? { uuid, key, parent: (0, model_js_1.entityUuid)(owner), lecture: (0, model_js_1.entityUuid)(lecture) } : null;
+}
+// A rendered offer is only a hint. Re-read all inputs inside the exclusive graph session.
+async function assignStructureTag(action, schema, inv, reads, session) {
+    if (session.token !== action.graph)
+        throw new Error('Graph changed. Select the page or block again.');
+    const { uuid, key } = action;
+    const node = await reads.block(uuid);
+    const current = await structureAction(node, schema, inv, await reads.parentEdges(), reads, key === 'publication');
+    if (current?.uuid !== uuid || current.key !== key || current.parent !== action.parent ||
+        current.lecture !== action.lecture || (key === 'publication' && await reads.currentPageUuid() !== uuid)) {
+        throw new Error('The page or block changed. Check its position and tags before trying again.');
+    }
+    const tag = inv.tags.get(key);
+    await session.write(() => reads.addBlockTag(uuid, tag));
+    const after = await reads.block(uuid);
+    await session.check();
+    if ((0, model_js_1.entityUuid)(after) !== uuid || !(0, model_js_1.referenceIds)((0, model_js_1.attr)(after, 'block/tags')).includes((0, model_js_1.entityId)(tag))) {
+        throw new Error('Could not verify the new tag. Check the block in Logseq.');
+    }
+    return after;
+}
+
+}, {"./model.js":"src/model.js","./formatting-context.js":"src/formatting-context.js"}],
+"src/formatting-context.js": [function(module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.formattingTypes = formattingTypes;
+exports.contextualFieldKeys = contextualFieldKeys;
+exports.formattingAncestor = formattingAncestor;
+exports.resolveFormattingContext = resolveFormattingContext;
+/** Derived editing scope, never native tag membership. All host reads are injected. */
+const model_js_1 = require("./model.js");
+function formattingTypes(node, inv, edges = []) {
+    const known = new Map([...inv.tags].map(([key, e]) => [(0, model_js_1.entityId)(e), key]));
+    const seen = new Set(), pending = [...(0, model_js_1.referenceIds)((0, model_js_1.attr)(node, 'block/tags'))], types = [];
+    while (pending.length) {
+        const id = pending.pop();
+        if (seen.has(id))
+            continue;
+        seen.add(id);
+        if (known.has(id))
+            types.push(known.get(id));
+        for (const [child, parent] of edges)
+            if (child === id)
+                pending.push(parent);
+    }
+    return types;
+}
+/** Content classification is independent of native Block schema membership.
+ * Keep conditional fields in the set so drafts can disclose their dependants;
+ * fieldIsRelevant still governs their current activation. */
+function contextualFieldKeys(schema, values = {}) {
+    const content = new Set(values.$content ?? []), available = new Set((0, model_js_1.inheritedPropertyKeys)(schema, ['block']));
+    const media = ['image', 'video', 'diagram'].some(kind => content.has(kind));
+    const figure = ['image', 'diagram', 'table'].some(kind => content.has(kind));
+    const code = new Set(['code_line_numbers', 'code_highlights', 'code_width', 'code_max_height', 'code_break_lines']);
+    return schema.properties.filter(p => available.has(p.key) && !p.deprecated && (content.has('code') && code.has(p.key) ||
+        media && /^(?:(?:presentation_|document_)?media_)/.test(p.key) ||
+        (content.has('image') || content.has('diagram')) && p.key === 'lightbox' ||
+        content.has('video') && p.key === 'video_loop' ||
+        content.has('diagram') && p.key.startsWith('drawio_') ||
+        figure && ['figure_caption', 'presentation_figure_caption', 'document_figure_caption', 'figure_label', 'figure_reference'].includes(p.key))).map(p => p.key);
+}
+function formattingAncestor(types) {
+    if (types.includes('publication'))
+        return 'boundary';
+    if (types.includes('slide'))
+        return types.some(t => ['chapter', 'configuration', 'source', 'source-contributor'].includes(t)) ? 'boundary' : 'slide';
+    return types.some(t => ['chapter', 'configuration', 'source', 'source-contributor'].includes(t)) ? 'boundary' : 'container';
+}
+async function resolveFormattingContext(node, inv, edges, reads, { maxDepth = 128 } = {}) {
+    const unavailable = reason => ({ kind: 'unavailable', reason });
+    if (!node || (0, model_js_1.entityIdent)(node) || (0, model_js_1.attr)(node, 'block/link'))
+        return unavailable('unsupported-node');
+    const visited = new Set([(0, model_js_1.entityId)(node)]);
+    let current = node;
+    try {
+        for (let depth = 0; depth < maxDepth; depth++) {
+            const raw = (0, model_js_1.attr)(current, 'block/parent'), items = Array.isArray(raw) ? raw : raw == null ? [] : [raw];
+            const ids = (0, model_js_1.referenceIds)(raw);
+            if (items.length !== 1 || ids.length !== 1)
+                return unavailable('parent-unavailable');
+            const id = ids[0];
+            if (visited.has(id))
+                return unavailable('parent-cycle');
+            visited.add(id);
+            current = await reads.pull(id);
+            if (!current || (0, model_js_1.entityId)(current) !== id || (0, model_js_1.entityIdent)(current) || (0, model_js_1.attr)(current, 'block/link'))
+                return unavailable('parent-unavailable');
+            const role = formattingAncestor(formattingTypes(current, inv, edges));
+            if (role === 'boundary')
+                return unavailable('structural-boundary');
+            if (role === 'slide')
+                return { kind: 'contextual', slideId: id };
+        }
+        return unavailable('depth-limit');
+    }
+    catch (error) {
+        return { ...unavailable('parent-read-failed'), error };
+    }
+}
+
+}, {"./model.js":"src/model.js"}],
 "src/ribbon-text-input.js": [function(module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -5110,6 +5353,7 @@ exports.PROPERTY_GLYPHS = exports.GLYPHS = void 0;
  * graph labels and values are never interpreted as SVG/HTML.
  */
 exports.GLYPHS = {
+    tag: ['M3 3h9l9 9a1.5 1.5 0 0 1 0 2l-7 7a1.5 1.5 0 0 1-2 0l-9-9z', 'M9 7.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0'],
     image: ['M3 4h18v16H3z', 'm3 17 5-5 4 4 3-3 6 5', 'M15 8h1'],
     code: ['m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18'],
     book: ['M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3z', 'M12 6v16'],
@@ -5319,7 +5563,29 @@ var property_glyph_js_1 = require("./property-glyph.js");
 Object.defineProperty(exports, "icon", { enumerable: true, get: function () { return property_glyph_js_1.glyph; } });
 class OutlineMenu {
     constructor(doc) { this.doc = doc; this.win = doc.defaultView; }
-    open(trigger, items, source) {
+    openToolbar(trigger, openSettings) {
+        // Reserve the first row so a slow lookup cannot move a new action under
+        // the pointer. Settings receives focus immediately and keeps it.
+        const page = { label: 'Checking page…', disabled: true };
+        this.open(trigger, [page, { separator: true }, { label: 'Settings…', run: openSettings }], trigger, this.doc.body);
+        const menu = this.menu;
+        return action => {
+            if (!menu || this.menu !== menu)
+                return;
+            const button = menu.querySelector('button');
+            if (action) {
+                page.run = action;
+                button.textContent = 'Set page as Lecture';
+                button.disabled = false;
+            }
+            else {
+                button.remove();
+                menu.querySelector('[role=separator]').remove();
+            }
+            this.position();
+        };
+    }
+    open(trigger, items, source, fontSource = source) {
         this.close(false);
         this.trigger = trigger;
         const menu = this.doc.createElement('div');
@@ -5332,8 +5598,9 @@ class OutlineMenu {
             const style = this.win.getComputedStyle(source);
             for (const key of ['--ll-c-bg', '--ll-c-text', '--ll-c-muted', '--ll-c-border', '--ll-c-hover', '--ll-c-focus', '--ll-c-popover', '--ll-c-popover-text', '--ll-c-radius'])
                 menu.style.setProperty(key, style.getPropertyValue(key));
-            menu.style.fontFamily = style.fontFamily;
-            menu.style.fontSize = style.fontSize;
+            const font = fontSource === source ? style : this.win.getComputedStyle(fontSource);
+            menu.style.fontFamily = font.fontFamily;
+            menu.style.fontSize = font.fontSize;
             menu.style.colorScheme = style.colorScheme;
         };
         this.copyTheme();
@@ -6913,6 +7180,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.OutlineControls = exports.OUTLINE_STYLE = void 0;
 exports.slideReferenceBadge = slideReferenceBadge;
 const ribbon_saves_js_1 = require("./ribbon-saves.js");
+const structure_actions_js_1 = require("./structure-actions.js");
 const ribbon_text_input_js_1 = require("./ribbon-text-input.js");
 const formatting_presentation_js_1 = require("./formatting-presentation.js");
 const ribbon_model_js_1 = require("./ribbon-model.js");
@@ -6961,7 +7229,7 @@ exports.OUTLINE_STYLE = `
 .ll-outline-controls .ll-formatting-scope{margin:4px 0 10px;color:var(--ll-c-muted);font-size:12px}
 .ll-outline-controls details[data-ll-code-detail]{flex-basis:100%;margin-top:8px}
 .ll-outline-controls details[data-ll-code-detail]>summary{cursor:pointer;padding:4px 0;color:var(--ll-c-text);font-weight:500}
-.ll-outline-controls{
+.ll-outline-controls,.ll-tag-action,.ll-toolbar-trigger{
  --ll-c-bg:var(--lx-gray-01,var(--ls-primary-background-color,hsl(var(--background,0 0% 100%))));
  --ll-c-text:var(--lx-gray-12,var(--ls-primary-text-color,hsl(var(--foreground,220 15% 15%))));
  --ll-c-muted:var(--lx-gray-11,var(--ls-secondary-text-color,hsl(var(--muted-foreground,220 8% 45%))));
@@ -6971,6 +7239,29 @@ exports.OUTLINE_STYLE = `
  --ll-c-popover:var(--ls-secondary-background-color,var(--lx-gray-02,hsl(var(--popover,0 0% 100%))));
  --ll-c-popover-text:var(--lx-gray-12,var(--ls-primary-text-color,hsl(var(--popover-foreground,220 15% 15%))));
  --ll-c-radius:var(--ls-border-radius-low,var(--radius,5px));
+}
+.block-main-container > button.ll-tag-action{
+ display:inline-flex;align-self:flex-start;align-items:center;gap:4px;flex:none;margin:0 0 0 auto;
+ font:inherit;font-size:.81em;line-height:1.5;min-height:1.85em;white-space:nowrap;cursor:pointer;
+ padding:0 2px 0 8px;border:0;background:transparent;box-shadow:none;color:var(--ll-c-muted);opacity:0;
+}
+.ll-tag-action svg{width:14px;height:14px}
+.block-main-container:hover > button.ll-tag-action,.block-main-container:focus-within > button.ll-tag-action,
+body:not(:has(.block-main-container:hover,.block-main-container:focus-within)) button.ll-tag-action[data-hint]{opacity:1}
+.block-main-container > button.ll-tag-action:enabled:is(:hover,:focus-visible){
+ color:var(--lx-accent-11,var(--ls-link-text-color,hsl(var(--primary,210 70% 45%))));
+}
+.block-main-container > button.ll-tag-action:disabled{opacity:1;cursor:progress}
+.ll-tag-action:disabled svg{display:none}
+.ll-tag-action:disabled::before{content:"…";width:14px;text-align:center}
+.ll-tag-action:disabled:not([data-slow])::before{
+ content:"";height:14px;box-sizing:border-box;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;
+}
+@keyframes ll-tag-spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:no-preference){.ll-tag-action:disabled:not([data-slow])::before{animation:ll-tag-spin .8s linear infinite}}
+.ll-tag-action:focus-visible{outline:2px solid var(--ll-c-focus);outline-offset:2px}
+@media(hover:none){.block-main-container > button.ll-tag-action{opacity:1}}
+.ll-outline-controls{
  font:inherit;font-size:max(.78em,12px);line-height:1.45;margin:0 0 .35rem;padding:0;max-width:100%;color:var(--ll-c-text);color-scheme:inherit
 }
 .ll-outline-controls *,.ll-outline-menu *{box-sizing:border-box}
@@ -7065,10 +7356,24 @@ function slideReferenceBadge(doc, model, settings) {
 function el(doc, tag, text) { const n = doc.createElement(tag); if (text != null)
     n.textContent = text; return n; }
 function hostUuid(host) { const u = host.getAttribute('originalblockid') || host.getAttribute('blockid'); return model_js_1.UUID_RE.test(u ?? '') ? u : null; }
+function tagTarget({ graph, uuid }) { return JSON.stringify([graph, uuid]); }
+function showTagStatus(button, pending) {
+    const label = button.textContent;
+    button.disabled = Boolean(pending);
+    button.toggleAttribute('data-slow', Boolean(pending?.slow));
+    button.setAttribute('aria-busy', String(button.disabled));
+    button.title = pending ? 'Setting as ' + label + '…' : 'Set as ' + label;
+    if (pending?.slow)
+        button.title = 'Still waiting for Logseq to set this block as ' + label + '…';
+    button.setAttribute('aria-label', button.title);
+}
 function owned(host, node) { return node.closest(outline_host_js_1.OUTLINE_HOST) === host; }
 function modelSignature(model, inv) { return JSON.stringify([model.types, model.context, model.values, model.storedValues, model.suggestedAppIds, model.conflict, model.all.map(p => [p.key, (0, model_js_1.entityTitle)(inv.properties.get(p.key))])]); }
 class OutlineControls {
-    constructor({ ribbonSaves = new ribbon_saves_js_1.RibbonSaves(), sdk, gateway, installer, schema, getRuntime, settings, openInspector, visibilityMigration, onMessage = () => { }, hostDocument, getDefaultSettings = () => ({}), onDiagnostics = () => { } }) {
+    constructor({ ribbonSaves = new ribbon_saves_js_1.RibbonSaves(), sdk, gateway, installer, schema, getRuntime, settings, openInspector, visibilityMigration, onMessage = () => { }, hostDocument, getDefaultSettings = () => ({}), onDiagnostics = () => { }, assignTag }) {
+        this.assignTag = assignTag;
+        this.tagButtons = new Map();
+        this.pendingTags = new Map();
         Object.assign(this, { ribbonSaves, sdk, gateway, installer, schema, getRuntime, settings, openInspector, visibilityMigration, onMessage, getDefaultSettings, onDiagnostics });
         this.revision = 0;
         this.snapshot = null;
@@ -7163,7 +7468,7 @@ class OutlineControls {
                     if (record.attributeName === 'class' && target.matches(outline_host_js_1.OUTLINE_HOST)) {
                         if (target.classList.contains('selected'))
                             this.trackActivity(target);
-                        if (this.states.has(target) && (0, outline_host_js_1.isReferenceSurface)(target))
+                        if ((this.states.has(target) || this.tagButtons.has(target)) && (0, outline_host_js_1.isReferenceSurface)(target))
                             hosts.add(target);
                     }
                     if (['blockid', 'originalblockid', 'data-property-title'].includes(record.attributeName) || (0, native_properties_js_1.nativeToggle)(target)) {
@@ -7182,7 +7487,7 @@ class OutlineControls {
                     for (const node of [...record.addedNodes, ...record.removedNodes]) {
                         if (node.nodeType !== 1 || node.matches?.('.ll-layout-guide,.ll-outline-menu,.ll-document-fallback'))
                             continue;
-                        if (node.matches?.('.ll-outline-controls') && !record.removedNodes.length)
+                        if (node.matches?.('.ll-outline-controls,.ll-tag-action') && !record.removedNodes.length)
                             continue;
                         const host = target.closest?.(outline_host_js_1.OUTLINE_HOST);
                         if (host)
@@ -7191,6 +7496,7 @@ class OutlineControls {
                             add(node);
                         else
                             for (const removed of [node, ...(node.querySelectorAll?.(outline_host_js_1.OUTLINE_HOST) ?? [])]) {
+                                this.removeTagButton(removed);
                                 const state = this.states.get(removed);
                                 if (state) {
                                     this.remove(state);
@@ -7256,6 +7562,93 @@ class OutlineControls {
                 this.render(state, this.inv);
             }
         }
+    }
+    tagAssigned(action) {
+        // The verified tag can precede both Start values and the next outline refresh.
+        const target = tagTarget(action);
+        const pending = this.pendingTags.get(target);
+        if (pending) {
+            pending.verified = true;
+            clearTimeout(pending.timer);
+            for (const [host, button] of this.tagButtons)
+                if (button.targetKey === target)
+                    this.removeTagButton(host);
+        }
+        if (action.key === 'publication') {
+            this.hintLecture = action.uuid;
+            this.activity = null;
+        }
+        else if (action.key === 'slide')
+            this.hintLecture = null;
+        this.requestAutoEdit(action);
+    }
+    removeTagButton(host) {
+        this.tagButtons.get(host)?.remove();
+        this.tagButtons.delete(host);
+    }
+    clearTagButtons() {
+        this.hintLecture = null;
+        for (const host of this.tagButtons.keys())
+            this.removeTagButton(host);
+    }
+    async startTagAssignment(action) {
+        const target = tagTarget(action);
+        if (this.pendingTags.has(target))
+            return;
+        const pending = { action, slow: false };
+        const update = () => {
+            for (const button of this.tagButtons.values()) {
+                if (button.targetKey === target)
+                    showTagStatus(button, this.pendingTags.get(target));
+            }
+        };
+        this.pendingTags.set(target, pending);
+        update();
+        pending.timer = setTimeout(() => { pending.slow = true; update(); }, 30000);
+        try {
+            await this.assignTag(action);
+        }
+        finally {
+            clearTimeout(pending.timer);
+            this.pendingTags.delete(target);
+            update();
+        }
+    }
+    syncTagButton(host, entry, graph) {
+        const previous = this.tagButtons.get(host);
+        // Keep keyboard focus while a text edit refreshes the same suggestion.
+        const prior = previous?.action;
+        if (previous?.isConnected && entry.action && prior.graph === graph && prior.uuid === entry.uuid &&
+            prior.key === entry.action.key && prior.parent === entry.action.parent && prior.lecture === entry.action.lecture)
+            return;
+        this.removeTagButton(host);
+        if (!entry.action)
+            return;
+        const row = host.querySelector(':scope > .block-main-container');
+        if (!row || row.isContentEditable)
+            return;
+        const action = { ...entry.action, graph };
+        const target = tagTarget(action);
+        const pending = this.pendingTags.get(target);
+        if (pending?.verified)
+            return;
+        const button = el(this.doc, 'button');
+        button.className = 'll-tag-action';
+        button.type = 'button';
+        button.action = action;
+        button.targetKey = target;
+        button.append((0, outline_menu_js_1.icon)(this.doc, 'tag'), action.key === 'chapter' ? 'Chapter' : 'Slide');
+        showTagStatus(button, pending);
+        for (const event of ['pointerdown', 'mousedown', 'keydown', 'keyup', 'keypress'])
+            button.addEventListener(event, e => e.stopPropagation());
+        button.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            if (button.disabled || this.tagButtons.get(host) !== button || !this.validHost(host) || hostUuid(host) !== action.uuid)
+                return;
+            await this.startTagAssignment(action);
+        });
+        row.append(button);
+        this.tagButtons.set(host, button);
     }
     requestAutoEdit({ uuid, graph }) {
         if (this.disposed || !this.automatic() || !this.settings().inlineControls || !model_js_1.UUID_RE.test(uuid))
@@ -7371,8 +7764,13 @@ class OutlineControls {
             ![...this.states.values()].some(state => uuids.has(state.uuid)) &&
             changed.every(row => {
                 const old = this.modelCache.get(row.uuid);
-                if (old?.model || old?.facts && old.facts.id !== row.id)
+                if (old?.model || old?.action || old?.facts && old.facts.id !== row.id)
                     return false;
+                if (this.assignTag && row.parent && this.inventory.inv.properties.has('structure')) {
+                    const owner = this.modelCache.get(row.parent.uuid);
+                    if (owner?.model?.types.some(t => t === 'publication' || t === 'chapter') || (!owner && old?.facts?.parent !== row.parent.id))
+                        return false;
+                }
                 if (!row.parent)
                     return !dependencies.has(row.id);
                 return (0, refresh_scope_js_1.plainParagraph)(row) && (old?.facts || this.modelCache.get(row.parent.uuid)?.facts?.id === row.parent.id);
@@ -7408,7 +7806,7 @@ class OutlineControls {
     // is mounted, discover the surviving window once after the burst. Bound
     // the delay for a continuous scroll and never postpone active controls.
     deferScrollingWindow() {
-        if (this.lastScroll == null || this.states.size || this.pendingAuto.size || !this.snapshot?.value)
+        if (this.lastScroll == null || this.states.size || this.pendingAuto.size || this.pendingTags.size || !this.snapshot?.value)
             return false;
         const now = Date.now();
         // A scroll event can arrive between a mutation and the next paint.
@@ -7435,7 +7833,21 @@ class OutlineControls {
             return;
         const targets = hosts ?? new Set([...this.doc.querySelectorAll(outline_host_js_1.OUTLINE_HOST)]);
         for (const host of targets) {
-            if (!this.states.has(host) && this.modelCache.get(hostUuid(host))?.model === null)
+            const uuid = hostUuid(host), cached = this.modelCache.get(uuid), button = this.tagButtons.get(host);
+            if (button && (!this.validHost(host) || button.action.uuid !== uuid))
+                this.removeTagButton(host);
+            // The write lock blocks normal discovery. Restore only a disabled
+            // indicator from the current graph, even if a DB event cleared the cache.
+            if (this.pendingTags.size && this.lastGraph && this.validHost(host)) {
+                const pending = this.pendingTags.get(tagTarget({ graph: this.lastGraph, uuid }));
+                if (pending && !pending.verified) {
+                    this.syncTagButton(host, { uuid, action: pending.action }, this.lastGraph);
+                    continue;
+                }
+            }
+            // Logseq can replace a row without a DB event. A row without a ribbon
+            // may still own a structural action that needs to be mounted again.
+            if (!this.states.has(host) && cached?.model === null && !cached.action && !button)
                 continue;
             if (!this.validHost(host)) {
                 if (this.states.has(host) && (0, outline_host_js_1.isReferenceSurface)(host))
@@ -7454,7 +7866,7 @@ class OutlineControls {
                     this.attachRoot(host, state.root);
                 this.hideDuplicates(state, snapshot.labels);
             }
-            else if (!snapshot || state || !this.modelCache.has(hostUuid(host)) || this.modelCache.get(hostUuid(host)).model)
+            else if (!snapshot || state || !cached || cached.model || cached.action || button)
                 this.pendingHosts.add(host);
         }
         if (this.pendingHosts.size && !this.domTimer && this.editDeadline == null)
@@ -7486,8 +7898,9 @@ class OutlineControls {
         this.timerDue = due;
         this.timer = setTimeout(() => { this.timer = null; this.editDeadline = null; void this.refresh(); }, delay);
     }
-    invalidate() { clearTimeout(this.scrollTimer); this.scrollTimer = this.scrollDeadline = this.lastScroll = null; this.dataChanged(); this.guides?.clear(); this.pendingHosts.clear(); this.pendingAuto.clear(); this.activity = null; clearTimeout(this.activityTimer); this.menu?.close(false); this.picker?.close(false); this.generation++; this.lastError = null; for (const s of this.states.values())
+    invalidate() { this.clearTagButtons(); clearTimeout(this.scrollTimer); this.scrollTimer = this.scrollDeadline = this.lastScroll = null; this.dataChanged(); this.guides?.clear(); this.pendingHosts.clear(); this.pendingAuto.clear(); this.activity = null; clearTimeout(this.activityTimer); this.menu?.close(false); this.picker?.close(false); this.generation++; this.lastError = null; for (const s of this.states.values())
         this.remove(s); this.states.clear(); this.schedule(220, false); }
+    graphChanged() { this.lastGraph = null; this.invalidate(); }
     remove(state) {
         if (state.drafts?.size)
             this.detachedDrafts.set(JSON.stringify([state.graph, state.uuid]), state.drafts);
@@ -7618,6 +8031,7 @@ class OutlineControls {
                         continue;
                     }
                     let state = this.states.get(host);
+                    this.syncTagButton(host, entry, graph);
                     if (state && (state.uuid !== entry.uuid || state.graph !== graph)) {
                         this.remove(state);
                         this.states.delete(host);
@@ -7658,6 +8072,11 @@ class OutlineControls {
                     this.reportRefreshError(error, snapshot.generation);
                 }
             }
+            if (this.hintLecture) {
+                const first = [...this.doc.querySelectorAll('.ll-tag-action')].find(button => button.action?.lecture === this.hintLecture);
+                for (const button of this.tagButtons.values())
+                    button.toggleAttribute('data-hint', button === first);
+            }
             this.guides ?? (this.guides = new layout_guides_js_1.LayoutGuides(this.doc));
             this.refreshGuides();
         }
@@ -7694,6 +8113,7 @@ class OutlineControls {
         if (this.disposed || !this.doc)
             return;
         if (!this.settings().inlineControls) {
+            this.clearTagButtons();
             this.guides?.clear();
             for (const s of this.states.values())
                 this.remove(s);
@@ -7707,6 +8127,9 @@ class OutlineControls {
         const hosts = all ? [...this.doc.querySelectorAll(outline_host_js_1.OUTLINE_HOST)] : [...this.pendingHosts];
         this.pendingHosts.clear();
         const candidates = hosts.filter(h => this.validHost(h));
+        for (const [host, button] of this.tagButtons)
+            if (!this.validHost(host) || hostUuid(host) !== button.action.uuid)
+                this.removeTagButton(host);
         for (const [host, state] of this.states)
             if (!host.isConnected || (0, outline_host_js_1.isReferenceSurface)(host)) {
                 this.remove(state);
@@ -7724,6 +8147,7 @@ class OutlineControls {
             if (!snapshot || !this.current(snapshot))
                 return;
             if (!snapshot.inv.tags.size) {
+                this.clearTagButtons();
                 this.guides?.clear();
                 for (const state of this.states.values())
                     this.remove(state);
@@ -7737,7 +8161,7 @@ class OutlineControls {
                 const entry = this.modelCache.get(uuid), state = this.states.get(host);
                 if (!entry)
                     return true;
-                if (!entry.model && !state)
+                if (!entry.model && !state && !entry.action && !this.tagButtons.has(host))
                     return false;
                 if (state?.entry === entry && state.signature && state.uuid === uuid && state.graph === snapshot.graph &&
                     !state.viewStale && !state.saving && !state.dirty && !this.pendingAuto.has(uuid) &&
@@ -7771,7 +8195,8 @@ class OutlineControls {
                         const structural = new native_structural_tags_js_1.StructuralTagResolver(reads, snapshot.nativeInv.tags, this.settings().nativeStructuralTags);
                         const context = model ? await structural.resolveForNode(model.node) : null;
                         const structure = model?.types.some(type => type === 'slide' || type === 'chapter') ? snapshot.structure : null;
-                        const entry = { uuid, model, facts: (0, refresh_scope_js_1.parentFacts)(node), parents, references, structure, lecturerOnly: model ? (0, native_properties_js_1.lecturerOnlyNode)(model.node, { ...snapshot.nativeInv, structuralContext: context }) : false };
+                        const action = this.assignTag && !model && node ? await (0, structure_actions_js_1.structureAction)(node, this.schema, snapshot.nativeInv, snapshot.edges, reads) : null;
+                        const entry = { uuid, model, action, facts: (0, refresh_scope_js_1.parentFacts)(node), parents, references, structure, lecturerOnly: model ? (0, native_properties_js_1.lecturerOnlyNode)(model.node, { ...snapshot.nativeInv, structuralContext: context }) : false };
                         if (this.current(snapshot)) {
                             if (this.modelCache.size >= 1000)
                                 this.modelCache.delete(this.modelCache.keys().next().value);
@@ -8723,13 +9148,47 @@ class OutlineControls {
             updateIndicators();
         this.placeDocumentFallback(state);
     }
-    dispose() { clearTimeout(this.scrollTimer); this.doc?.removeEventListener('scroll', this.onScroll, true); (0, ribbon_view_js_1.disposeRibbonDetails)(this.doc); (0, property_help_js_1.disposePropertyHelp)(this.doc); this.guides?.clear(); clearTimeout(this.activityTimer); this.pendingAuto.clear(); this.doc?.removeEventListener('click', this.onNativeToggle, true); this.doc?.removeEventListener('pointerdown', this.onActivity, true); this.doc?.removeEventListener('focusin', this.onActivity, true); this.doc?.removeEventListener('focusout', this.onFocusOut, true); this.menu?.dispose(); this.picker?.dispose(); this.disposed = true; this.generation++; clearTimeout(this.timer); clearTimeout(this.domTimer); clearTimeout(this.commitTimer); for (const item of this.commitQueue.splice(0))
-        item.resolve(false); this.baseline = null; this.inventory = null; this.inventoryRead = null; this.modelCache.clear(); this.jobs.clear(); this.snapshot = null; this.observer?.disconnect(); for (const s of this.states.values())
-        this.remove(s); this.states.clear(); this.style?.remove(); }
+    dispose() {
+        for (const pending of this.pendingTags.values())
+            clearTimeout(pending.timer);
+        this.pendingTags.clear();
+        this.clearTagButtons();
+        clearTimeout(this.scrollTimer);
+        this.doc?.removeEventListener('scroll', this.onScroll, true);
+        (0, ribbon_view_js_1.disposeRibbonDetails)(this.doc);
+        (0, property_help_js_1.disposePropertyHelp)(this.doc);
+        this.guides?.clear();
+        clearTimeout(this.activityTimer);
+        this.pendingAuto.clear();
+        this.doc?.removeEventListener('click', this.onNativeToggle, true);
+        this.doc?.removeEventListener('pointerdown', this.onActivity, true);
+        this.doc?.removeEventListener('focusin', this.onActivity, true);
+        this.doc?.removeEventListener('focusout', this.onFocusOut, true);
+        this.menu?.dispose();
+        this.picker?.dispose();
+        this.disposed = true;
+        this.generation++;
+        clearTimeout(this.timer);
+        clearTimeout(this.domTimer);
+        clearTimeout(this.commitTimer);
+        for (const item of this.commitQueue.splice(0))
+            item.resolve(false);
+        this.baseline = null;
+        this.inventory = null;
+        this.inventoryRead = null;
+        this.modelCache.clear();
+        this.jobs.clear();
+        this.snapshot = null;
+        this.observer?.disconnect();
+        for (const s of this.states.values())
+            this.remove(s);
+        this.states.clear();
+        this.style?.remove();
+    }
 }
 exports.OutlineControls = OutlineControls;
 
-}, {"./ribbon-saves.js":"src/ribbon-saves.js","./ribbon-text-input.js":"src/ribbon-text-input.js","./formatting-presentation.js":"src/formatting-presentation.js","./ribbon-model.js":"src/ribbon-model.js","./ribbon-view.js":"src/ribbon-view.js","./ribbon-linking.js":"src/ribbon-linking.js","./authoring-contract.js":"src/authoring-contract.js","./authoring-scope.js":"src/authoring-scope.js","./structure-context.js":"src/structure-context.js","./slide-reference.js":"src/slide-reference.js","./refresh-scope.js":"src/refresh-scope.js","./outline-snapshot.js":"src/outline-snapshot.js","./native-structural-tags.js":"src/native-structural-tags.js","./model.js":"src/model.js","./outline-fields.js":"src/outline-fields.js","./compact-values.js":"src/compact-values.js","./artifact-list-control.js":"src/artifact-list-control.js","./app-component-display.js":"src/app-component-display.js","./outline-menu.js":"src/outline-menu.js","./auto-editor.js":"src/auto-editor.js","./native-properties.js":"src/native-properties.js","./native-diagnostics.js":"src/native-diagnostics.js","./property-picker.js":"src/property-picker.js","./property-glyph.js":"src/property-glyph.js","./additional-fields.js":"src/additional-fields.js","./field-ui.js":"src/field-ui.js","./property-help.js":"src/property-help.js","./layout-guides.js":"src/layout-guides.js","./outline-host.js":"src/outline-host.js","./async.js":"src/async.js","./authoring-presets.js":"src/authoring-presets.js","../config/appearance.js":"config/appearance.js"}],
+}, {"./ribbon-saves.js":"src/ribbon-saves.js","./structure-actions.js":"src/structure-actions.js","./ribbon-text-input.js":"src/ribbon-text-input.js","./formatting-presentation.js":"src/formatting-presentation.js","./ribbon-model.js":"src/ribbon-model.js","./ribbon-view.js":"src/ribbon-view.js","./ribbon-linking.js":"src/ribbon-linking.js","./authoring-contract.js":"src/authoring-contract.js","./authoring-scope.js":"src/authoring-scope.js","./structure-context.js":"src/structure-context.js","./slide-reference.js":"src/slide-reference.js","./refresh-scope.js":"src/refresh-scope.js","./outline-snapshot.js":"src/outline-snapshot.js","./native-structural-tags.js":"src/native-structural-tags.js","./model.js":"src/model.js","./outline-fields.js":"src/outline-fields.js","./compact-values.js":"src/compact-values.js","./artifact-list-control.js":"src/artifact-list-control.js","./app-component-display.js":"src/app-component-display.js","./outline-menu.js":"src/outline-menu.js","./auto-editor.js":"src/auto-editor.js","./native-properties.js":"src/native-properties.js","./native-diagnostics.js":"src/native-diagnostics.js","./property-picker.js":"src/property-picker.js","./property-glyph.js":"src/property-glyph.js","./additional-fields.js":"src/additional-fields.js","./field-ui.js":"src/field-ui.js","./property-help.js":"src/property-help.js","./layout-guides.js":"src/layout-guides.js","./outline-host.js":"src/outline-host.js","./async.js":"src/async.js","./authoring-presets.js":"src/authoring-presets.js","../config/appearance.js":"config/appearance.js"}],
 "src/authoring-scope.js": [function(module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -9250,6 +9709,7 @@ class LogseqGateway {
     async removeTag(tag) { return this.sdk.Editor.deletePage((0, model_js_1.entityUuid)(tag)); }
     async addBlockTag(uuid, tag) { return this.sdk.Editor.addBlockTag(uuid, (0, model_js_1.entityUuid)(tag)); }
     async removeBlockTag(uuid, tag) { return this.sdk.Editor.removeBlockTag(uuid, (0, model_js_1.entityUuid)(tag)); }
+    async currentPageUuid() { return (0, model_js_1.entityUuid)(await this.read('Editor.getCurrentPage', () => this.sdk.Editor.getCurrentPage())); }
     async block(uuid) { return this.byUuid(uuid); }
     async blocks(uuids, { attributes = null } = {}) {
         const pattern = attributes ? '[' + ['db/id', ...attributes].map(identLiteral).join(' ') + ']' : '[*]';
@@ -10436,86 +10896,6 @@ async function saveOutlineField({ gateway, installer, schema, inv, model, graph,
 }
 
 }, {"./formatting-context.js":"src/formatting-context.js","./model.js":"src/model.js","./api.js":"src/api.js","./style-engine.js":"src/style-engine.js","./field-ui.js":"src/field-ui.js","./structure-context.js":"src/structure-context.js","./publication-metadata.js":"src/publication-metadata.js","./tag-selector.js":"src/tag-selector.js","./native-type.js":"src/native-type.js","./visibility.js":"src/visibility.js","./authoring-defaults.js":"src/authoring-defaults.js","./content-context.js":"src/content-context.js","./authoring-contract.js":"src/authoring-contract.js","./authoring-scope.js":"src/authoring-scope.js","./artifact-list.js":"src/artifact-list.js"}],
-"src/formatting-context.js": [function(module, exports, require) {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.formattingTypes = formattingTypes;
-exports.contextualFieldKeys = contextualFieldKeys;
-exports.formattingAncestor = formattingAncestor;
-exports.resolveFormattingContext = resolveFormattingContext;
-/** Derived editing scope, never native tag membership. All host reads are injected. */
-const model_js_1 = require("./model.js");
-function formattingTypes(node, inv, edges = []) {
-    const known = new Map([...inv.tags].map(([key, e]) => [(0, model_js_1.entityId)(e), key]));
-    const seen = new Set(), pending = [...(0, model_js_1.referenceIds)((0, model_js_1.attr)(node, 'block/tags'))], types = [];
-    while (pending.length) {
-        const id = pending.pop();
-        if (seen.has(id))
-            continue;
-        seen.add(id);
-        if (known.has(id))
-            types.push(known.get(id));
-        for (const [child, parent] of edges)
-            if (child === id)
-                pending.push(parent);
-    }
-    return types;
-}
-/** Content classification is independent of native Block schema membership.
- * Keep conditional fields in the set so drafts can disclose their dependants;
- * fieldIsRelevant still governs their current activation. */
-function contextualFieldKeys(schema, values = {}) {
-    const content = new Set(values.$content ?? []), available = new Set((0, model_js_1.inheritedPropertyKeys)(schema, ['block']));
-    const media = ['image', 'video', 'diagram'].some(kind => content.has(kind));
-    const figure = ['image', 'diagram', 'table'].some(kind => content.has(kind));
-    const code = new Set(['code_line_numbers', 'code_highlights', 'code_width', 'code_max_height', 'code_break_lines']);
-    return schema.properties.filter(p => available.has(p.key) && !p.deprecated && (content.has('code') && code.has(p.key) ||
-        media && /^(?:(?:presentation_|document_)?media_)/.test(p.key) ||
-        (content.has('image') || content.has('diagram')) && p.key === 'lightbox' ||
-        content.has('video') && p.key === 'video_loop' ||
-        content.has('diagram') && p.key.startsWith('drawio_') ||
-        figure && ['figure_caption', 'presentation_figure_caption', 'document_figure_caption', 'figure_label', 'figure_reference'].includes(p.key))).map(p => p.key);
-}
-function formattingAncestor(types) {
-    if (types.includes('publication'))
-        return 'boundary';
-    if (types.includes('slide'))
-        return types.some(t => ['chapter', 'configuration', 'source', 'source-contributor'].includes(t)) ? 'boundary' : 'slide';
-    return types.some(t => ['chapter', 'configuration', 'source', 'source-contributor'].includes(t)) ? 'boundary' : 'container';
-}
-async function resolveFormattingContext(node, inv, edges, reads, { maxDepth = 128 } = {}) {
-    const unavailable = reason => ({ kind: 'unavailable', reason });
-    if (!node || (0, model_js_1.entityIdent)(node) || (0, model_js_1.attr)(node, 'block/link'))
-        return unavailable('unsupported-node');
-    const visited = new Set([(0, model_js_1.entityId)(node)]);
-    let current = node;
-    try {
-        for (let depth = 0; depth < maxDepth; depth++) {
-            const raw = (0, model_js_1.attr)(current, 'block/parent'), items = Array.isArray(raw) ? raw : raw == null ? [] : [raw];
-            const ids = (0, model_js_1.referenceIds)(raw);
-            if (items.length !== 1 || ids.length !== 1)
-                return unavailable('parent-unavailable');
-            const id = ids[0];
-            if (visited.has(id))
-                return unavailable('parent-cycle');
-            visited.add(id);
-            current = await reads.pull(id);
-            if (!current || (0, model_js_1.entityId)(current) !== id || (0, model_js_1.entityIdent)(current) || (0, model_js_1.attr)(current, 'block/link'))
-                return unavailable('parent-unavailable');
-            const role = formattingAncestor(formattingTypes(current, inv, edges));
-            if (role === 'boundary')
-                return unavailable('structural-boundary');
-            if (role === 'slide')
-                return { kind: 'contextual', slideId: id };
-        }
-        return unavailable('depth-limit');
-    }
-    catch (error) {
-        return { ...unavailable('parent-read-failed'), error };
-    }
-}
-
-}, {"./model.js":"src/model.js"}],
 "src/style-engine.js": [function(module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -11239,11 +11619,14 @@ function eventEdits(event) {
         const key = a.replace(/^:/, '');
         if (key !== 'block/tags' && !(key.startsWith('plugin.property.logseq-lecturer/') && (key.endsWith('/logseq_lecturer_block_type') || key.endsWith('/logseq-lecturer-block-type'))))
             continue;
-        const item = out.get(id) ?? { id, tags: false, type: false, addedTags: [] };
+        const item = out.get(id) ?? { id, tags: false, type: false, addedTags: [], removedTags: [] };
         if (key === 'block/tags') {
             item.tags = true;
-            if (added === true && Number.isInteger((0, model_js_1.entityId)(v)))
-                item.addedTags.push((0, model_js_1.entityId)(v));
+            const tag = (0, model_js_1.entityId)(v);
+            if (Number.isInteger(tag) && added === true)
+                item.addedTags.push(tag);
+            if (Number.isInteger(tag) && added === false)
+                item.removedTags.push(tag);
         }
         else
             item.type = true;
@@ -11768,6 +12151,7 @@ class AuthoringController {
         this.disposed = false;
         this.generation = 0;
         this.activeIds = new Set();
+        this.assignedTags = new Map();
         this.snapshots = new Map();
         this.baselineGraph = null;
         this.priming = null;
@@ -11813,6 +12197,13 @@ class AuthoringController {
                 this.priming = null;
         }
     }
+    // The explicit action already owns Start values for this verified addition.
+    // Keep the notification queued so other edits on this node are still observed.
+    acknowledgeTag(node, tag, graph) {
+        if (this.disposed || !this.enabled())
+            return;
+        this.assignedTags.set((0, model_js_1.entityId)(node), { uuid: (0, model_js_1.entityUuid)(node), tag: (0, model_js_1.entityId)(tag), graph });
+    }
     enqueue(id, next) {
         if (this.activeIds.has(id))
             return; // exclude our own writes, not all DB writes
@@ -11846,8 +12237,11 @@ class AuthoringController {
         // main.js cannot schedule its normal refresh during exclusive operations.
         if (this.installer.busy)
             this.refreshAfterBusy = true;
-        for (const [id, next] of (0, native_type_js_1.eventEdits)(event))
+        for (const [id, next] of (0, native_type_js_1.eventEdits)(event)) {
+            if (next.removedTags.includes(this.assignedTags.get(id)?.tag))
+                this.assignedTags.delete(id);
             this.enqueue(id, next);
+        }
         const ids = (0, authoring_changes_js_1.changedSnapshotIds)(event);
         if (ids.length && !this.snapshotNotice) {
             this.snapshotNotice = true;
@@ -11856,17 +12250,21 @@ class AuthoringController {
         for (const id of ids)
             this.enqueue(id, { id, tags: false, type: false, addedTags: [], snapshot: true });
         const deleted = new Set(event?.deletedBlockUuids ?? event?.['deleted-block-uuids'] ?? []);
-        if (deleted.size)
+        if (deleted.size) {
             for (const [id, s] of this.snapshots)
                 if (deleted.has(s.uuid)) {
                     this.snapshots.delete(id);
                     this.pending.delete(id);
                 }
+            for (const [id, s] of this.assignedTags)
+                if (deleted.has(s.uuid))
+                    this.assignedTags.delete(id);
+        }
         this.schedule();
     }
     schedule() { if (!this.pending.size || this.timer || this.disposed)
         return; this.timer = setTimeout(() => { this.timer = null; void this.flush(); }, 180); }
-    invalidate() { this.refreshAfterBusy = false; this.generation++; this.pending.clear(); this.snapshots.clear(); this.typeIdent = null; this.baselineGraph = null; this.priming = null; clearTimeout(this.timer); this.timer = null; }
+    invalidate() { this.refreshAfterBusy = false; this.generation++; this.pending.clear(); this.assignedTags.clear(); this.snapshots.clear(); this.typeIdent = null; this.baselineGraph = null; this.priming = null; clearTimeout(this.timer); this.timer = null; }
     async flush() {
         if (!this.enabled()) {
             this.pending.clear();
@@ -11898,6 +12296,8 @@ class AuthoringController {
                     throw new Error('Cannot establish a read-only baseline. Use Apply missing start values for the selected node.');
             }
             while (this.pending.size && !this.disposed && generation === this.generation) {
+                if (this.installer.busy)
+                    break;
                 const [id, queued] = this.pending.entries().next().value;
                 this.pending.delete(id);
                 this.activeIds.add(id);
@@ -11906,6 +12306,7 @@ class AuthoringController {
                         const session = await this.installer.session(), node = await this.gateway.pull(id);
                         if (!node) {
                             this.snapshots.delete(id);
+                            this.assignedTags.delete(id);
                             return;
                         }
                         if ((0, model_js_1.entityIdent)(node) || definitions.has(id))
@@ -11926,6 +12327,16 @@ class AuthoringController {
                         const snapshot = (0, authoring_changes_js_1.authoringSnapshot)(node, inv);
                         if (snapshot)
                             this.snapshots.set(id, snapshot);
+                        const assigned = this.assignedTags.get(id);
+                        if (assigned) {
+                            if (assigned.graph !== session.token || assigned.uuid !== uuid || !snapshot?.tags.includes(assigned.tag)) {
+                                this.assignedTags.delete(id);
+                            }
+                            else {
+                                // Snapshot and datom notifications can arrive in separate batches.
+                                edit.addedTags = edit.addedTags.filter(tag => tag !== assigned.tag);
+                            }
+                        }
                         // The incoming DB event already scheduled an outline and style refresh.
                         // No tag/type work means no writes to read back and no second refresh.
                         if (!edit.tags && !edit.type && !edit.addedTags.length)
@@ -12212,8 +12623,8 @@ function launch(sdk, initialize, view = {}, { handshakeWarningMs = 12000 } = {})
         note('SDK connected. Registering settings and entry points before graph queries.');
         register('Settings schema', () => sdk.useSettingsSchema(exports.SETTINGS));
         register('Panel position', () => sdk.setMainUIInlineStyle({ position: 'fixed', zIndex: 100, left: '50%', top: '5vh', transform: 'translateX(-50%)', width: 'min(860px, 94vw)', height: '90vh', borderRadius: '12px', boxShadow: '0 12px 60px rgba(0,0,0,0.25)' }));
-        register('Toolbar model', () => sdk.provideModel({ openLecturer: () => invoke() }));
-        register('Toolbar', () => sdk.App.registerUIItem('toolbar', { key: 'lecturer-toolbar', template: '<a class="button" data-on-click="openLecturer" title="Lecturer" aria-label="Lecturer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 9v11a2 2 0 0 0 2 2h15M4 6v11a2 2 0 0 0 2 2h15"/><rect x="7" y="2" width="16" height="14" rx="2.5"/><path d="M14 6.8h5.5m-3.5 4.4h3.5"/></g><g fill="currentColor"><circle cx="10.8" cy="6.8" r="1.35"/><circle cx="12.8" cy="11.2" r="1.15"/></g></svg></a>' }));
+        register('Toolbar model', () => sdk.provideModel({ openLecturer: () => invoke('toolbar') }));
+        register('Toolbar', () => sdk.App.registerUIItem('toolbar', { key: 'lecturer-toolbar', template: '<a class="button ll-toolbar-trigger" role="button" tabindex="0" aria-haspopup="menu" data-on-click="openLecturer" title="Lecturer" aria-label="Lecturer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 9v11a2 2 0 0 0 2 2h15M4 6v11a2 2 0 0 0 2 2h15"/><rect x="7" y="2" width="16" height="14" rx="2.5"/><path d="M14 6.8h5.5m-3.5 4.4h3.5"/></g><g fill="currentColor"><circle cx="10.8" cy="6.8" r="1.35"/><circle cx="12.8" cy="11.2" r="1.15"/></g></svg></a>' }));
         register('Configuration command', () => sdk.App.registerCommandPalette({ key: 'lecturer-open', label: 'Lecturer: open configuration' }, () => invoke()));
         register('Inspector command', () => sdk.App.registerCommandPalette({ key: 'lecturer-inspect', label: 'Lecturer: edit selected node' }, () => invoke('inspector')));
         register('Diagnostics command', () => sdk.App.registerCommandPalette({ key: 'lecturer-diagnostics', label: 'Lecturer: diagnostics' }, () => invoke('diagnostics')));

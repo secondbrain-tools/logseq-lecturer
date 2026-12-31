@@ -3,6 +3,7 @@
  * graph labels and values are never interpreted as SVG/HTML.
  */
 export const GLYPHS = {
+  tag: ['M3 3h9l9 9a1.5 1.5 0 0 1 0 2l-7 7a1.5 1.5 0 0 1-2 0l-9-9z','M9 7.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0'],
   image:['M3 4h18v16H3z','m3 17 5-5 4 4 3-3 6 5','M15 8h1'],
   code:['m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18'],
   book:['M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3z','M12 6v16'],

@@ -16,7 +16,7 @@ On Linux x86-64, find that version in [GitHub Releases](https://github.com/secon
 
 ## 3. Prepare your graph and connect
 
-In Logseq, open **Lecturer › Setup**. Check the graph name and choose **Review and install**. Back up existing work before you choose **Install now**. Leave the graph open until you see **Up to date**. This can take several minutes.
+In the Logseq toolbar, open **Lecturer**. If a menu appears, choose **Settings…**. On **Setup**, check the graph name and choose **Review and install**. Back up existing work before you choose **Install now**. Leave the graph open until you see **Up to date**. This can take several minutes.
 
 Follow [Install and connect](/docs/install.html) to start Logseq’s HTTP API server and create a token. In the desktop app, enter the local API address and token under **File › Settings… › Connection**. Keep the token private.
 
