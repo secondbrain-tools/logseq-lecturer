@@ -1,10 +1,15 @@
 """Build-once release candidates, executable qualification and read-only validation."""
 import contextlib
+import re
 import argparse,hashlib,json,os,pathlib,platform,shutil,subprocess,sys,tempfile,zipfile
 R=pathlib.Path(__file__).resolve().parents[1];D=R/'dist'
 # uv installs the Xft-enabled interpreter from this pinned list until a uv release lists it (ADR-suite-013).
 os.environ.setdefault('UV_PYTHON_DOWNLOADS_JSON_URL',str(R/'scripts/uv-python-downloads.json'))
-def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def sha(p):
+ digest=hashlib.sha256()
+ with p.open('rb') as stream:
+  while chunk:=stream.read(1024*1024):digest.update(chunk)
+ return digest.hexdigest()
 def read(p):return json.loads(p.read_text())
 def write(p,value):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(value,indent=2)+'\n')
 def run(*args,**kw):
@@ -115,7 +120,8 @@ def qualify():
   if os.environ.get('DISPLAY'):
    fonts=[]
    for exe in [python,moved/'python/bin/python3.13']:
-    result=run(exe,'-I',smoke,version(),'--gui',cwd=tmp,env={**os.environ,'PYTHONPATH':'','HOME':str(tmp/'home'),'XDG_CONFIG_HOME':str(tmp/'config'),'XDG_DATA_HOME':str(tmp/'data')},capture_output=True,text=True)
+    options=['--gui'] if exe==python else ['--gui','--diagrams']
+    result=run(exe,'-I',smoke,version(),*options,cwd=tmp,env={**os.environ,'PYTHONPATH':'','HOME':str(tmp/'home'),'XDG_CONFIG_HOME':str(tmp/'config'),'XDG_DATA_HOME':str(tmp/'data')},capture_output=True,text=True)
     print(result.stdout);logs.append(result.stdout);fonts.append(desktop_fonts(result.stdout))
   else:raise RuntimeError('GUI qualification requires DISPLAY (use xvfb-run in CI)')
  write(R/f'build/qualification/{label}.json',{'version':version(),'status':'passed','kind':'installed','platform':label,'artifacts':c['artifacts'],'candidateSha256':sha(D/'candidate.json'),'mountedAppImage':mounted,'relinkedLauncher':mounted,'smokeLogs':logs,'desktopFonts':fonts,'qualificationScope':'Fresh installed/core smoke plus separately required native suite; historical feature receipt sources are audited, not re-sealed','checks':['wheel isolated','embedded Python isolated','Typst child process','packaged resources and hashes','relocated AppRun','offline CLI','Tk GUI','Xft desktop fonts']})
@@ -139,10 +145,16 @@ def check_receipts(c,receipt_dir):
   x=read(receipt_dir/(name+'.json'))
   if x.get('status')!='passed' or x.get('kind')!=kind or x.get('version')!=version() or x.get('artifacts')!=c['artifacts'] or x.get('candidateSha256')!=sha(D/'candidate.json'):raise ValueError('Missing/stale qualification: '+name)
  for name in ['ubuntu-22.04','ubuntu-24.04']:
-  if read(receipt_dir/(name+'.json')).get('mountedAppImage') is not True:raise ValueError('Mounted AppImage qualification missing: '+name)
-  if read(receipt_dir/(name+'.json')).get('relinkedLauncher') is not True:raise ValueError('Launcher relink qualification missing: '+name)
-  reports=read(receipt_dir/(name+'.json')).get('desktopFonts') or []
+  receipt=read(receipt_dir/(name+'.json'))
+  if receipt.get('mountedAppImage') is not True:raise ValueError('Mounted AppImage qualification missing: '+name)
+  if receipt.get('relinkedLauncher') is not True:raise ValueError('Launcher relink qualification missing: '+name)
+  reports=receipt.get('desktopFonts') or []
   if len(reports)!=2 or any(r.get('fontSystem')!='xft' for r in reports):raise ValueError('Xft desktop font qualification missing: '+name)
+  logs=receipt.get('smokeLogs',[])
+  if not any(re.search(r'^Packaged mermaid SVG: [0-9a-f]{64}$',log,re.MULTILINE) for log in logs):
+   raise ValueError('Packaged mermaid qualification missing: '+name)
+  if not any('Unconfigured Draw.io: DRAWIO_TOOL_UNQUALIFIED' in log.splitlines() for log in logs):
+   raise ValueError('External Draw.io qualification missing: '+name)
  return expected
 
 def check(assemble=False):

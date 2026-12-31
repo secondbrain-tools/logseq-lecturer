@@ -17,7 +17,7 @@ from app.authoring.content import ContentParser
 from app.authoring.models import ContentPart,InvalidField,Presence
 from app.authoring.diagnostics import Diagnostic,DiagnosticReport,PreflightError
 from app.template_architecture.materializer import TemplateMaterializer
-from .assets import NativeAssetReader,address_request,native_asset_request
+from .assets import NativeAssetReader,SnapshotAsset,address_request,native_asset_request
 from .snapshot import SnapshotAcquirer,Dependency
 from .native import NativeDataError,fingerprint
 
@@ -25,10 +25,13 @@ from .native import NativeDataError,fingerprint
 class AssetSelection:
     requests:tuple
     aliases:Mapping
+    inline:tuple
 
 def required_assets(plan,snapshot,logos=()):
     """Only rendered parts, logos and an active custom source style can require IO."""
     by_uuid={row['uuid']:row for row in snapshot.entities.values()};requests=[];aliases={}
+    mermaid = plan.generated.get('mermaid', {})
+    owners = {}
     def value(address,owner):
         if not isinstance(address,str):raise NativeDataError('ASSET_ADDRESS_REQUIRED',owner)
         uuid=address[2:-2] if address.startswith('[[') and address.endswith(']]') else address
@@ -39,6 +42,9 @@ def required_assets(plan,snapshot,logos=()):
     def part(part,owner):
         if part.kind.value not in ('image','video','diagram'):return
         identity=part.asset_identity
+        if identity in mermaid:
+            owners.setdefault(identity, set()).add(owner)
+            return
         if identity.startswith('graph-file:'):request=value(identity.removeprefix('graph-file:'),owner)
         elif identity.startswith('url:'):request=value(identity.removeprefix('url:'),owner)
         elif identity in by_uuid:request=value(identity,owner)
@@ -56,7 +62,10 @@ def required_assets(plan,snapshot,logos=()):
     if plan.roots:
         root=plan.roots[0]
         if root.settings.get('sources.enabled') and root.settings.get('sources.style')=='custom':value(root.settings.get('sources.styleCustom'),root.source.source_uuid)
-    return AssetSelection(tuple(requests),immutable(aliases))
+    inline = tuple(SnapshotAsset(key, key, 'mermaid', key.removeprefix('mermaid:'),
+                                 mermaid[key].encode(), tuple(sorted(uuids)))
+                   for key, uuids in owners.items())
+    return AssetSelection(tuple(requests),immutable(aliases),inline)
 
 def logo_blocks(snapshot):
     """Decode the snapshot's Logo blocks; each holds exactly one image."""
@@ -190,6 +199,8 @@ class TargetSnapshotBuilder:
         resolver, selection = preflight.resolver, preflight.selection
         profile, composition = preflight.profile, preflight.composition
         captured, logos = preflight.captured, preflight.logos
+        if selection.inline:
+            assets = (*assets, *selection.inline)
         dependencies=metadata.dependencies+tuple(Dependency('asset',a.identity,a.sha256) for a in assets)
         accepted=replace(metadata,attempts=attempt+1,assets=assets,dependencies=dependencies,fingerprint=fingerprint({'metadata':metadata.fingerprint,'assets':[(a.identity,a.sha256) for a in assets]}))
         with timed_step(target+': validate content and format bibliography'):

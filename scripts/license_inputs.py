@@ -48,6 +48,18 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def stream_digest(stream):
+    sha = hashlib.sha256()
+    while chunk := stream.read(1024 * 1024):
+        sha.update(chunk)
+    return sha.hexdigest()
+
+
+def file_digest(path):
+    with path.open("rb") as stream:
+        return stream_digest(stream)
+
+
 def encode(value):
     return json.dumps(
         value, sort_keys=True, ensure_ascii=False, separators=(",", ":")
@@ -101,9 +113,11 @@ def collect_inputs():
     )
     paths = [
         ROOT / "scripts/appimage-toolchain.json",
+        ROOT / "scripts/diagram-converters.json",
         ROOT / "demo/tools/build-three.mjs",
         ROOT / "scripts/tone_icons.py",
         APP / "requirements.txt",
+        *APP.glob("app/media/**/*.js"),
         APP / "LICENSE",
         ROOT / "apps/lecturer-plugin/LICENSE",
         ROOT / "apps/lecturer-plugin/config/tone-icons.js",
@@ -304,6 +318,22 @@ def check_package_evidence(site, rows):
             )
 
 
+def check_converters(root):
+    """Check the private runtime and reject any unreviewed converter payload."""
+    tools = root / "converters"
+    expected = json.loads((DATA / "texts/diagram-files.json").read_text())
+    actual = {}
+    if tools.is_symlink():
+        raise ValueError("Linked AppImage converter directory")
+    for path in tools.rglob("*"):
+        if path.is_symlink() or not (path.is_dir() or path.is_file()):
+            raise ValueError(f"Unexpected converter entry: {path}")
+        if path.is_file():
+            name = str(path.relative_to(tools))
+            actual[name] = [file_digest(path), bool(path.stat().st_mode & 0o111)]
+    compare_files(actual, expected, "AppImage diagram converters")
+
+
 def inspect_image(image, rows):
     # Read the SquashFS filesystem without executing a candidate launcher.
     runtime = json.loads((ROOT / "scripts/appimage-toolchain.json").read_text())[
@@ -342,6 +372,7 @@ def inspect_image(image, rows):
             ],
             check=True,
         )
+        check_converters(root)
         (site,) = root.glob("python/lib/python*/site-packages")
         check_package_evidence(site, rows)
         (info,) = site.glob("logseq_lecturer-*.dist-info")
@@ -373,7 +404,8 @@ def inspect_image(image, rows):
         native = {
             str(f.relative_to(root)): digest(f.read_bytes())
             for f in root.rglob("*")
-            if f.is_file()
+            if not f.is_relative_to(root / "converters")
+            and f.is_file()
             and not f.is_symlink()
             and (".so" in f.name or f.name == "python3.13")
         }
@@ -388,7 +420,7 @@ def inspect_products(folder, hashes, rows):
     certifi = None
     for name, sha in hashes.items():
         file = folder / name
-        if digest(file.read_bytes()) != sha:
+        if file_digest(file) != sha:
             raise ValueError("Changed product " + name)
         scope = SCOPE[file.suffix]
         if scope == "plugin":

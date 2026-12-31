@@ -22,7 +22,7 @@ export function detectContent(text='') {
   }
   if(/<video\b/i.test(body))kinds.add('video');
   if(/<img\b/i.test(body))kinds.add('image');
-  if(/\{\{\s*renderer\s+:?(drawio|mermaid)\b/i.test(body))kinds.add('diagram');
+  if(/\{\{\s*renderer\s+:?drawio\b/i.test(body)||/^\s*\{\{\s*renderer\s*:(bermaid|mermaid(?:_[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12})?)\s*(?:,[^{}]*)?\}\}\s*$/i.test(body))kinds.add('diagram');
   if(/\$[^$\n]+\$|\$\$[\s\S]*?\$\$|\\\(|\\\[/.test(body))kinds.add('math');
   if(/^\s*\|?.+\|.+\n\s*\|?\s*:?-{3,}:?\s*\|/m.test(body))kinds.add('table');
   return {kinds:[...kinds],languages:[...languages]};
@@ -31,7 +31,10 @@ export function withContentContext(values,node,types=[],references=new Map()) {
   const text=node?.['block/title']??node?.[':block/title']??node?.title??node?.content??'';
   const display=String(attr(node,'logseq.property.node/display-type')??'').replace(/^:/,'');
   const language=attr(node,'logseq.property.code/lang');
-  const content=display==='code'?{kinds:['code'],languages:typeof language==='string'?[language.toLowerCase()]:[]}:display==='math'?{kinds:['math'],languages:[]}:detectContent(text);
+  const lang=typeof language==='string'?language.toLowerCase():'';
+  const content=display==='code'
+    ? lang==='mermaid'?{kinds:['diagram'],languages:[]}:{kinds:['code'],languages:lang?[lang]:[]}
+    : display==='math'?{kinds:['math'],languages:[]}:detectContent(text);
   for(const entity of [node,...references.values()]) {
     const extension=String(attr(entity,'logseq.property.asset/type')??'').toLowerCase().replace(/^:/,'');
     const kind=['mp4','webm','mov','ogg','m4v'].includes(extension)?'video':['svg','drawio'].includes(extension)?'diagram':['png','jpg','jpeg','gif','webp'].includes(extension)?'image':null;

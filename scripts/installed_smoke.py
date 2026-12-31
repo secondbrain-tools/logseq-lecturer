@@ -17,6 +17,48 @@ with tempfile.TemporaryDirectory() as tmp:
  for name,data in font_resources().items():(fonts/name).write_bytes(data)
  source=root/'main.typ';source.write_text('#set text(font:"DejaVu Sans")\nInstalled suite qualification')
  assert compile_bounded(source,root=root,timestamp=datetime(2026,11,18,tzinfo=timezone.utc)).startswith(b'%PDF-')
+if '--diagrams' in sys.argv:
+ import os
+ import xml.etree.ElementTree as ET
+ from app.authoring.content import mermaid_source
+ from app.logseq.assets import SnapshotAsset
+ from app.logseq.native import NativeDataError
+ from app.media.converters import NativeMediaProcessor
+ # Use the same snapshot inputs and conversion options as a Presentation.
+ flow=mermaid_source(['graph LR','Start --> Finish']).encode()
+ drawing=b'''<mxfile><diagram name="Page-1"><mxGraphModel><root>
+ <mxCell id="0"/><mxCell id="1" parent="0"/>
+ <mxCell id="2" parent="1" vertex="1" value="Lecture" style="html=0;">
+ <mxGeometry x="10" y="10" width="100" height="40" as="geometry"/>
+ </mxCell></root></mxGraphModel></diagram></mxfile>'''
+ with tempfile.TemporaryDirectory() as tmp:
+  original_path=os.environ.get('PATH','')
+  os.environ['PATH']=''
+  processor=NativeMediaProcessor(pathlib.Path(tmp),timeout=90)
+  digest=hashlib.sha256(flow).hexdigest()
+  address='mermaid:'+digest
+  result=processor.convert(SnapshotAsset(address,address,'mermaid',digest,flow,('slide',)))
+  data=result.path.read_bytes()
+  assert hashlib.sha256(data).hexdigest()==result.sha256
+  svg=ET.fromstring(data)
+  assert b'var(' not in data and b'color-mix(' not in data
+  edges,=svg.findall('.//*[@class="pele-edges"]')
+  marker,=edges.findall('.//*[@class="pele-marker"]')
+  assert marker.get('fill')=='#0969da'
+  text=''.join(svg.itertext())
+  assert svg.tag.split('}')[-1]=='svg' and 'Start' in text and 'Finish' in text,text
+  assert any(e.tag.split('}')[-1] in ('path','rect','polygon') for e in svg.iter())
+  print(f'Packaged mermaid SVG: {result.sha256}')
+  assert processor.drawio is None,'Draw.io must not resolve to a bundled converter'
+  address='assets/lecture.drawio'
+  asset=SnapshotAsset(address,address,'drawio',hashlib.sha256(drawing).hexdigest(),drawing,('slide',))
+  try:
+   processor.convert(asset,all_layers=True)
+  except NativeDataError as error:
+   if error.code!='DRAWIO_TOOL_UNQUALIFIED':raise
+   print(f'Unconfigured Draw.io: {error.code}')
+  else:raise AssertionError('Draw.io conversion succeeded without an external tool')
+  os.environ['PATH']=original_path
 if '--gui' in sys.argv:
  from app.config import get_user_config_dir
  config_path=pathlib.Path(get_user_config_dir())/'config.yaml'

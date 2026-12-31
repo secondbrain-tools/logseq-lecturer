@@ -36,6 +36,11 @@ test('mixed media is detected without turning code examples into image fields',(
   assert.deepEqual(detectContent('~~~md\n![image](x.png)\n~~~').kinds,['code']);
   assert.deepEqual(detectContent('![film](demo.webm)\n{{renderer :drawio, diagram.svg}}').kinds,['video','diagram']);
   assert.deepEqual(detectContent('```mermaid\ngraph LR\n```').kinds,['diagram']);
+  for(const macro of ['bermaid, 445','bermaid','mermaid_66b0fcff-ea9e-4909-9aab-554186001e73, 3']){
+    assert.deepEqual(detectContent(`{{renderer :${macro}}}`).kinds,['diagram']);
+    assert.deepEqual(detectContent('`{{renderer :'+macro+'}}`').kinds,[]);
+  }
+  assert.deepEqual(withContentContext({}, {':logseq.property.node/display-type':':code',':logseq.property.code/lang':'Mermaid'}).$content,['diagram']);
   assert.ok(detectContent('| Name | Value |\n| --- | --- |\n| A | 1 |').kinds.includes('table'));
 });
 test('content hints gate fields but revealing fields never changes the content',()=>{

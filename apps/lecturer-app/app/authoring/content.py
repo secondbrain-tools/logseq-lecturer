@@ -1,12 +1,28 @@
 """Typed content parts retain one authored node and never expand native refs."""
 from dataclasses import replace
+import re
 from urllib.parse import unquote,urlsplit
 from app.logseq.native import NativeDataError,entity_id,native_display_type
 from app.logseq.native_identity import field_ident
-from .lexing import lex_content,drawio_address
+from .lexing import UUID,lex_content,drawio_address
 from .models import ContentPart
 from .native_adapter import NormalizedNodes
 from app.contracts import immutable
+
+# Logseq's Mermaid plugin adds a UUID to the renderer name. Bermaid uses
+# the first argument for preview width. Neither value is diagram source.
+_MERMAID_RENDERER = re.compile(
+    r'\{\{\s*renderer\s*:(bermaid|mermaid(?:_'+UUID+r')?)\s*(?:,[^{}]*)?\}\}', re.I)
+
+
+def mermaid_source(lines):
+    source = '\n'.join(lines).strip()
+    if source.startswith(('```', '~~~')):
+        tokens = lex_content(source)
+        if len(tokens) == 1 and tokens[0].kind == 'code' and (tokens[0].language or '').lower() in ('', 'mermaid'):
+            source = tokens[0].text.strip()
+    return source
+
 
 class ContentParser:
     def __init__(self,snapshot,*,metadata_only=False):
@@ -75,6 +91,9 @@ class ContentParser:
                 from app.logseq.assets import native_asset_request
                 asset=native_asset_request(row,row['uuid'])
             return (ContentPart(self.media_kind(asset.kind),row.get('title',''),asset_identity=asset.identity,block=True),)
+        renderer = _MERMAID_RENDERER.fullmatch(row.get('title','').strip())
+        if renderer:
+            return (ContentPart('macro', macro=renderer[1].lower().split('_')[0], block=True),)
         native_refs={entity_id(v) for v in row.get('refs',())};result=[]
         for token in lex_content(row.get('title','')):
             common={'source_range':(token.start,token.end),'block':token.block}
@@ -100,7 +119,7 @@ class ContentParser:
                     asset=self._asset(drawio_address(token.text),row['uuid'])
                     if asset is None:raise NativeDataError('ASSET_REFERENCE_UNAVAILABLE',row['uuid'])
                     result.append(ContentPart('diagram','',asset_identity=asset.identity,macro=token.macro,**common))
-                elif token.macro in ('mermaid','puppeteer','browser','code-example'):
+                elif token.macro in ('puppeteer','browser','code-example'):
                     result.append(ContentPart('macro',token.text,macro=token.macro,**common))
                 else:raise NativeDataError('RENDERER_MACRO_UNSUPPORTED',row['uuid'])
             else:result.append(ContentPart('markdown',token.raw,**common))

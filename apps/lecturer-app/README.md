@@ -13,7 +13,9 @@ This is the native DB migration release candidate. It reads native entities, typ
 
 Typst 0.15.0, fonts, renderer resources, contracts and built-in artifacts are packaged with the Lecturer app. Export and preview do not require Node.js, an extension source checkout, a Typst CLI or a network font/package download. Node.js and Playwright are development dependencies for the Electron tests.
 
-Video conversion needs FFmpeg. Draw.io conversion needs the separately qualified Draw.io 32.6.1 executable/bundle. PDF exports of SVGs with HTML labels (including Draw.io `foreignObject` labels) use a Chromium PDF intermediate to preserve complete text and vector graphics. Chrome/Chromium is detected automatically, or can be set with `tools.chromium`. These tools receive captured input bytes and private working directories. Optional interactive runtimes, such as code-server, start only after explicit selection when opening a presentation; their executables must be installed separately.
+The app includes Pele 1.6.0 to render [Mermaid and Bermaid](../../user-doc/supported-content.md#mermaid-and-bermaid) locally in both outputs. The Linux AppImage includes QuickJS-NG to run Pele. With the Python wheel, put QuickJS-NG 0.19.0 on `PATH` as `qjs` for Mermaid and Bermaid. For Draw.io drawings, [configure Draw.io Desktop 32.6.1](../../user-doc/troubleshooting.md#set-up-drawio-ffmpeg-and-chromium) separately with either installation.
+
+Video conversion needs external FFmpeg. PDF exports of Draw.io diagrams and SVGs with HTML labels use Chrome or Chromium, detected automatically or set with `tools.chromium`. These tools receive captured input bytes and private working directories. Optional interactive runtimes, such as code-server, start only after explicit selection when opening a presentation; their executables must be installed separately.
 
 ## Install and run
 

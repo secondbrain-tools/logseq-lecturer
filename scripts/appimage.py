@@ -1,18 +1,27 @@
 """Build a relocatable AppDir using hash-pinned inputs and the uv runtime lock."""
-import hashlib,json,os,pathlib,shutil,subprocess,tarfile,urllib.request
+import json,os,pathlib,shutil,subprocess,tarfile,tempfile,urllib.request
 R=pathlib.Path(__file__).resolve().parents[1]
+CONVERTERS=json.loads((R/'scripts/diagram-converters.json').read_text())
 def run(*args,**kw):subprocess.run([str(a) for a in args],check=True,**kw)
 def cached(spec):
+ from license_inputs import file_digest
  p=R/'.cache/toolchain'/spec['filename'];p.parent.mkdir(parents=True,exist_ok=True)
  if not p.exists():
-  tmp=p.with_suffix('.download')
-  try:
+  # The test runner, development launcher and AppImage build share this cache.
+  with tempfile.TemporaryDirectory(dir=p.parent) as stage:
+   tmp=pathlib.Path(stage)/p.name
    with urllib.request.urlopen(spec['url'],timeout=120) as src,tmp.open('wb') as dst:shutil.copyfileobj(src,dst)
-   if hashlib.sha256(tmp.read_bytes()).hexdigest()!=spec['sha256']:raise ValueError('Download digest mismatch')
+   if file_digest(tmp)!=spec['sha256']:raise ValueError('Download digest mismatch')
    tmp.replace(p)
-  finally:tmp.unlink(missing_ok=True)
- if hashlib.sha256(p.read_bytes()).hexdigest()!=spec['sha256']:raise ValueError('Cached tool digest mismatch')
+ elif file_digest(p)!=spec['sha256']:raise ValueError('Cached tool digest mismatch: '+p.name)
  return p
+
+def install_quickjs(tools):
+ tools.mkdir(exist_ok=True)
+ qjs=tools/'qjs'
+ shutil.copyfile(cached(CONVERTERS['qjs']),qjs)
+ qjs.chmod(0o755)
+ return qjs
 
 def require_xft_tk(lib):
  """Reject an embedded Tk without Xft: it would draw X11 core bitmap fonts (ADR-suite-013).
@@ -102,7 +111,10 @@ def main():
  requirements=base/'requirements.txt'
  run('uv','export','--project',R/'apps/lecturer-app','--frozen','--no-dev','--no-emit-project','--no-hashes','--output-file',requirements)
  run('uv','pip','install','--python',python,'--no-deps','-r',requirements,wheel[0])
+ install_quickjs(app/'converters')
  slim_appdir(app);require_slim(app);require_xft_tk(app/'python/lib')
+ from license_inputs import check_converters
+ check_converters(app)
  run(python,'-I','-B','-c',"""
 import dbm, importlib.util, tempfile
 from pathlib import Path

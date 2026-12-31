@@ -658,6 +658,96 @@
     "version": "2.2.2"
   },
   {
+    "changes": "Unmodified global JavaScript bundle, used locally to generate SVG.",
+    "compatibility": "compatible",
+    "evidence": "The npm archive contains dist/pele.global.js and the MIT license with the Lucide ISC notice. The package declares no runtime dependencies. The release includes the notices but does not embed the renderer in exported lectures.",
+    "inputs": {
+      "apps/lecturer-app/app/media/pele.global.js": "b82d1bcd435302779a945e1e0f4a54ea56fb26e010ce3f2122f4216fcfc095d7",
+      "licenses/texts/Pele": "311bccc30de6f7b9cbfb64232bb0c911ccb2191abe316550813ae25b2c7925b9"
+    },
+    "license": "MIT AND ISC",
+    "name": "Pele",
+    "notices": ["licenses/texts/Pele"],
+    "obligations": "Preserve the copyright and permission notices for Pele and the Lucide icon.",
+    "reviewer": "Codex technical inspection",
+    "scope": ["wheel", "sdist", "appimage"],
+    "url": "https://www.npmjs.com/package/pele/v/1.6.0",
+    "version": "1.6.0"
+  },
+  {
+    "changes": "The AppImage strips symbols from the Linux x86-64 CLI and runs it as a separate process.",
+    "compatibility": "compatible",
+    "evidence": "The official static qjs-linux-x86_64 executable is pinned before and after stripping. The tagged source includes the MIT grant and Unicode License v3. See licenses/provenance.md for attribution of linked libraries.",
+    "inputs": {
+      "licenses/texts/diagram-files.json": "dfff4fc9a2048460e89838ff3d60ccc43ce8981f78a995493b0447f8373a4785",
+      "licenses/texts/QuickJS-NG": "defed71903d3c833cc17ab872d394d1e39ae483c21bbd4d00f1f839f0ea03365",
+      "scripts/diagram-converters.json": "a350d573364afadfeb66c8ef013adc068b5aa2703d741deca47813dcc14ac11f"
+    },
+    "license": "MIT AND Unicode-3.0",
+    "name": "QuickJS-NG",
+    "notices": ["licenses/texts/QuickJS-NG"],
+    "obligations": "Preserve the MIT and Unicode notices. Do not use copyright holder names for promotion without permission.",
+    "reviewer": "Codex technical inspection",
+    "scope": ["appimage"],
+    "url": "https://github.com/quickjs-ng/quickjs/releases/tag/v0.19.0",
+    "version": "0.19.0"
+  },
+  {
+    "changes": "Statically linked by QuickJS-NG.",
+    "compatibility": "compatible",
+    "evidence": "The upstream Linux build enables static mimalloc. The mi_version result in the pinned executable matches the tagged header.",
+    "inputs": {
+      "licenses/texts/diagram-files.json": "dfff4fc9a2048460e89838ff3d60ccc43ce8981f78a995493b0447f8373a4785",
+      "licenses/texts/qjs-mimalloc": "82ade5d7d9b029044b5fbbc326207fc47c2d44ee4dd71e8a559c36d728217de9"
+    },
+    "license": "MIT",
+    "name": "mimalloc (QuickJS-NG)",
+    "notices": ["licenses/texts/qjs-mimalloc"],
+    "obligations": "Keep the MIT license and copyright notice.",
+    "parent": "QuickJS-NG",
+    "reviewer": "Codex technical inspection",
+    "scope": ["appimage"],
+    "url": "https://github.com/microsoft/mimalloc/tree/v3.6.1",
+    "version": "3.6.1"
+  },
+  {
+    "changes": "Statically linked by QuickJS-NG.",
+    "compatibility": "compatible",
+    "evidence": "The original executable contains Alpine musl-1.2.6 source paths. The upstream COPYRIGHT and notices for linked math functions accompany the binary.",
+    "inputs": {
+      "licenses/texts/diagram-files.json": "dfff4fc9a2048460e89838ff3d60ccc43ce8981f78a995493b0447f8373a4785",
+      "licenses/texts/qjs-musl": "6b32225565b509160f6eb0ccabd79be383168b37c3265b23ed1a8f36e60af7cf"
+    },
+    "license": "MIT and additional terms",
+    "name": "musl (QuickJS-NG)",
+    "notices": ["licenses/texts/qjs-musl"],
+    "obligations": "Preserve the license and additional attributions.",
+    "parent": "QuickJS-NG",
+    "reviewer": "Codex technical inspection",
+    "scope": ["appimage"],
+    "url": "https://musl.libc.org/releases/musl-1.2.6.tar.gz",
+    "version": "1.2.6"
+  },
+  {
+    "changes": "Runtime routines linked by the upstream QuickJS-NG build.",
+    "compatibility": "compatible",
+    "evidence": "The unstripped executable names GCC 15.2.0 libgcc unwind sources. The upstream grant covers the static executable under the GCC Runtime Library Exception. See the compilation assessment in licenses/provenance.md.",
+    "inputs": {
+      "apps/lecturer-app/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "licenses/texts/diagram-files.json": "dfff4fc9a2048460e89838ff3d60ccc43ce8981f78a995493b0447f8373a4785",
+      "licenses/texts/qjs-libgcc": "4e085fa96abacea367cbab8747a2a73c9d32f319e80fe79c04adb9c8ecd03fef"
+    },
+    "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+    "name": "libgcc (QuickJS-NG)",
+    "notices": ["licenses/texts/qjs-libgcc", "apps/lecturer-app/LICENSE"],
+    "obligations": "Preserve GPLv3 and the GCC Runtime Library Exception. Recheck the compiler and build process when updating the runtime.",
+    "parent": "QuickJS-NG",
+    "reviewer": "Codex technical inspection",
+    "scope": ["appimage"],
+    "url": "https://github.com/gcc-mirror/gcc/tree/releases/gcc-15.2.0/libgcc",
+    "version": "15.2.0"
+  },
+  {
     "changes": "The stripped runtime omits the optional _dbm extension linked to Berkeley DB. Tk retains symbols.",
     "compatibility": "compatible",
     "evidence": "The 3.13.18 standalone distribution dated 20261208 supplies the matching LICENSE.txt. The AppImage retains 67 matching native files after stripping with the Tk exception. It omits the optional Berkeley DB extension and retains the SQLite backend.",
@@ -1428,7 +1518,7 @@
     "version": "0.10.0"
   },
   {
-    "evidence": "The desktop app and Logseq plugin retain GPL-3.0-only. The build configuration packages the renderer notice. The new catalog digest includes the component notices. Reusable export files have their own MIT record. Changesets CLI 2.30.0 and its locked development dependencies prepare versions and changelog entries. They are excluded from the installed products. The catalog manifest records the revised Rectdraw script with the same set of files. The runtime manifest pins the Reveal speaker plugin and the accompanying Marked notice.",
+    "evidence": "The desktop app and Logseq plugin retain GPL-3.0-only. The build configuration packages the renderer notice and the separately reviewed Pele bundle. The new catalog digest includes the component notices. Reusable export files have their own MIT record. Changesets CLI 2.30.0 and its locked development dependencies prepare versions and changelog entries. The build tools are excluded from the installed products. Draw.io Desktop is an external prerequisite and no editor repacking tool is required. The catalog manifest records the revised Rectdraw script with the same set of files. The runtime manifest pins the Reveal speaker plugin and the accompanying Marked notice.",
     "inputs": {
       "apps/lecturer-app/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
       "apps/lecturer-app/app/builtin_artifacts/lecturer-builtin-manifest.json": "43dd112588502db4ba4d1d4eb7ffa788b27698b7e499022ed7aa69b96e7b29ab",
@@ -1613,7 +1703,7 @@
       "npm/node_modules/zod": "b5fcbc9789a211623ce4cca5c147cd46d6dd5e55af6651ee5c687a5aa1988156",
       "npm/root": "c8295db9501516a07837ef5947a46c1192625f2b679d65bc642984326ccd391a",
       "package.json": "ff1912cd121b278d2591b00040cf70899237f22611a8fbd1fc5cd4bfc293a6c5",
-      "pyproject": "7178b549d8edb1e6ecf3950cbefd134a75b10e8b435093eb4a832dd0ea968789",
+      "pyproject": "ad349023c03823f046e6899e933782516538752c4039c54bd1248984f06b708f",
       "python/logseq-lecturer": "b0b4d7315da7348f195cb5a8e5c1b5d6e0d0f9eda21851a574f51450b50e14d1"
     },
     "name": "Build inputs and first-party assets",

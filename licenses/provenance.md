@@ -4,6 +4,118 @@ The first technical inspection used the Linux x86_64 build of 0.10.0. The
 inventory reflects the working catalog including Tabler Icons, the Three.js
 subset and Source Sans 3. It does not certify other platforms.
 
+## Linux diagram converters: distribution scope on 2026-12-31
+
+The reviewed distribution keeps Pele and the AppImage's QuickJS-NG runtime
+with its linked libraries. Draw.io Desktop is an external prerequisite for
+drawings, like FFmpeg for videos. Neither the development launcher nor the
+build downloads or repacks Draw.io. The editor, Electron, Chromium, their
+codec and the associated source archives are outside the distribution.
+The two unresolved redistribution checks below apply only to the discarded
+preview. They are not approvals to include those files in a future product.
+
+The rebuilt 0.11.0 preview AppImage (SHA-256
+`4848552ea8168427d21adbeac5dcf39ab396a2a22e8efe5daae17e7fd7b94fa2`)
+contained only the reviewed `qjs` under `converters/`. The Pele bundle and
+application notices matched across the wheel, source distribution and
+AppImage. All five retained converter records appeared in the SBOM with
+their texts in the installed and HTML notices. Product inspection and the
+source archive check found no Draw.io distribution. A relocated installation
+exported a drawing to SVG and PDF using a separately supplied editor.
+
+### Earlier preview with Draw.io (not approved)
+
+Codex inspected the 0.11.0 preview, not a release. The AppImage SHA-256 was
+`91e0b85adbc3208ddc51c33432b20fc0eeabe8a75952505058e1775057cd18dd`
+and the corresponding-source archive SHA-256 was
+`2a9aee3aec92dd4a1cbfb15819c6b0c380c724f1f7c0df3b6da98f22b8d5321f`.
+The wheel, source distribution and extracted AppImage had identical application
+notices. The application and runtime notices in the AppImage and the standalone
+HTML notices contained all the texts listed for the eight converter records.
+
+### Pele and QuickJS-NG
+
+- The wheel, source distribution and AppImage carry `dist/pele.global.js`
+  unchanged from [Pele 1.6.0](https://registry.npmjs.org/pele/-/pele-1.6.0.tgz)
+  (archive SHA-256 `0945cbff58d4c9c4959a15e18b1e6743c76ab40525de856fc478fdc4ed989a63`).
+  The three copies of `app/media/pele.global.js` matched the npm bundle byte
+  for byte. The npm `package/LICENSE` matched `texts/Pele`.
+  Keep the MIT and Lucide ISC notices. The package declares no runtime
+  dependencies. No JavaScript engine accompanies the standalone wheel.
+- The [QuickJS-NG release](https://github.com/quickjs-ng/quickjs/releases/tag/v0.19.0)
+  supplies `qjs-linux-x86_64`. The original matched the digest in
+  `scripts/diagram-converters.json`. GNU `strip --strip-all` reproduced the
+  installed executable byte for byte. `texts/QuickJS-NG` preserves the tagged MIT
+  license, additional source copyrights and the Unicode License v3 from
+  `libunicode-table.h`.
+- The [Linux release workflow](https://github.com/quickjs-ng/quickjs/blob/v0.19.0/.github/workflows/release.yml)
+  builds a static CLI on Alpine edge with mimalloc v3. In the original binary,
+  `objdump --disassemble=mi_version` shows `0x7789` (30601), matching
+  [mimalloc 3.6.1](https://github.com/microsoft/mimalloc/tree/v3.6.1).
+  Source paths in the unstripped executable identify
+  [musl 1.2.6](https://musl.libc.org/releases/musl-1.2.6.tar.gz) and
+  [GCC 15.2.0](https://github.com/gcc-mirror/gcc/tree/releases/gcc-15.2.0/libgcc)
+  unwind routines. `texts/qjs-mimalloc` is the tagged license. `texts/qjs-musl`
+  includes COPYRIGHT and notices from `src/math`. `texts/qjs-libgcc` accompanies
+  the GPLv3 text with the GCC Runtime Library Exception. These texts matched
+  the upstream license files. The linked libraries are distinct from the launcher's.
+- The [GCC unwind source](https://github.com/gcc-mirror/gcc/blob/releases/gcc-15.2.0/libgcc/unwind-dw2.c)
+  grants exception 3.1. The published workflow and
+  [CMake configuration](https://github.com/quickjs-ng/quickjs/blob/v0.19.0/CMakeLists.txt)
+  compile independent modules with the Alpine GCC toolchain and link the
+  runtime into `qjs`. Neither specifies a non-GPL-compatible compiler plugin
+  or intermediate-code processor. Lecturer strips symbols after compilation.
+  On that evidence the linked executable qualifies under section 1 of the
+  exception. This assessment does not establish exact Alpine package revisions
+  or reproduce the upstream compilation.
+
+### Draw.io Desktop in the discarded preview
+
+The extracted `converters/drawio` tree had the same 74 file paths as the
+Debian package's `opt/drawio`. Six native files differed only by stripping.
+The only other difference was `resources/app.asar`. Comparing both unpacked
+archives isolated the change to `drawio/src/main/webapp/js/extensions.min.js`.
+
+- The [Draw.io Desktop release](https://github.com/jgraph/drawio-desktop/releases/tag/v32.6.1)
+  provides the Debian package. Its GPL text matches `apps/lecturer-app/LICENSE`.
+  The [release workflow](https://github.com/jgraph/drawio-desktop/blob/v32.6.1/.github/workflows/electron-builder.yml)
+  overlays a private editor build. The shipped `extensions.min.js` is replaced
+  with the [public editor's file](https://github.com/jgraph/drawio/blob/84487b4891cbc0f32d7e30f34cf878c87cb1f414/src/main/webapp/js/extensions.min.js).
+  The remaining four top-level minified JavaScript files match that revision.
+  The editor's separate stencil restriction concerns Atlassian products, not
+  diagrams exported by end users. Lecturer is not distributed for Atlassian
+  products. The templates carry separate CC BY 4.0 terms.
+- `texts/drawio-desktop` includes license files from the packaged Node modules.
+  The `lazy-val` package declares MIT and names its author but omits a license
+  file. Its entry uses the standard MIT grant. `texts/drawio-editor` includes
+  the editor, artwork, template and libavoid notices. The Electron MIT notice
+  and `LICENSES.chromium.html` remain next to the executable. The locked
+  Electron release is 44.9.3. `libffmpeg.so` is part of that runtime, not a
+  bundled FFmpeg CLI.
+- The Debian codec and both runtime license files matched the full
+  [Electron Linux x64 archive](https://github.com/electron/electron/releases/tag/v44.9.3),
+  not the separate FFmpeg download for that release. Stripping the default
+  codec reproduced the installed `libffmpeg.so` (SHA-256
+  `1e557bd5c979bdbd64c09ddd92a97cc4217211e91191fe3fbd717afa07b96f99`).
+
+### Why the Draw.io preview was rejected
+
+The source companion includes the public desktop and editor snapshots and
+repack instructions. It does not close either of these checks:
+
+- The shipped `extensions.min.js` contains `libavoid.min.js` verbatim.
+  The [editor's build notes](https://github.com/jgraph/drawio/blob/84487b4891cbc0f32d7e30f34cf878c87cb1f414/src/main/webapp/js/libavoid-js/README.md)
+  describe a patched VPSC implementation and an embind interface. The archive
+  contains the generated JavaScript and routing wrapper, not the modified C++
+  sources, binding and build scripts. [JGraph identifies the build repository as private](https://github.com/jgraph/drawio/blob/201a90053406cd9773275b785e05cdcc626bdf1c/docs/claude/native-bundles.md).
+  The LGPL 2.1 text alone does not let recipients rebuild and replace this library.
+- [Electron's dependency file](https://github.com/electron/electron/blob/v44.9.3/DEPS)
+  pins Chromium 152.0.7977.167, whose [dependency file](https://chromium.googlesource.com/chromium/src/+/152.0.7977.167/DEPS)
+  pins FFmpeg `2b68d2babae73714846961fb0ee47e3b3d2e39a9`.
+  Those references and the Chromium notices identify upstream inputs, not
+  the complete build configuration, source delivery or replacement procedure
+  for the covered libraries in this runtime.
+
 ## Review of the performance branch on 2026-12-29
 
 Codex completed the delegated technical review of all 58 records in
