@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "change": "render-bermaid-diagrams",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "c64229e80aed7a975aa594473261909503c41f8e1f7ac1d9369d9fc1d95f15ef"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "11579de68dc8342ba5b41a294a571d364aa789401d4b1970990f542581da84f1"
+    },
+    {
+      "path": "design.md",
+      "sha256": "209f9df3d4b2b1662ae4ee6abdc935073aec3657d8c56fd9217480a53ab788ce"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "18ec444541f3964be12a04f2c8192cd94649494d63fe16302691bc26cf93371d"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "8e22541226f99543fcddb0e1264b23ae4b73b24fe4cde651e92c123b32b4d347"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "8e27473cb85fd8952274290b27f08c752ebc8783a8f783c844c792b6cb7319e5"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "face65eb5dcba33f2f4b58d991a23900e71880e74daad624764d9ce67122e0d0"
+    },
+    {
+      "path": "specs/suite-foundation/spec.md",
+      "sha256": "ca3137d140106dd2603e4574e9bc53d5f3785f52295ec42f0abb48f37ed64af6"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "c9262aafdd9c860b080277f0cbfe2fcc58b5003f8f3144c18647683430dc49aa"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "3308961a884c5dc74c510b31cb40a9ada1515786649779268489587e1cd7cc17"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "The suite-foundation addition awaits authorized synchronization.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "Publish the implementation map binding in design.md at integration. Review the model and ADR reuse assessments.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Check the current baseline, handbook include, glossary and catalog references against design.md.",
+    "files": [],
+    "references": []
+  }
+}

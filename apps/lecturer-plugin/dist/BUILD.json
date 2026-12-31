@@ -1,10 +1,10 @@
 {
   "version": "0.11.0",
   "entry": "dist/index.js",
-  "fingerprint": "d7dbc0b28db6e623",
+  "fingerprint": "c19e1e63b3bd44ab",
   "compiler": "TypeScript 5.8.3",
   "sdk": "Official SDK injected by the Logseq desktop JS-entry loader; no bundled SDK replacement.",
-  "sha256": "3cf50e1638773adcd18f3dfbe0180875a38792f0fbc7aa08a55ace0ff9aedf9c",
+  "sha256": "2bd42cf27ed598bce2c191515842f31762e97783e06fd69b979deab8363fa659",
   "sources": {
     "src/main.js": "7ea6d1e51737df18ee0b5344b3c0cd753326ebeb4d244d7916f6136314997e80",
     "src/refresh-scope.js": "3bb11166763ea58eb39be936c71701c30458a6c975685f98eaac7b2fcb3e8e98",
@@ -63,7 +63,7 @@
     "src/tag-selector.js": "f991de2d855bae934dcb7112c17950194c9123b6c466ee6eee45a326884d8e0c",
     "src/native-type.js": "8b2bea518cc97de8b64608c4c4bb0657bdaadeb963a425dabe4ba52c97ed0583",
     "src/authoring-defaults.js": "122ddc0c364512cee3ce3b5311add72c761e959026130d247610b58893a517f8",
-    "src/content-context.js": "87b9d91204e0ee949f842ac1a7e5bb2bc8720b52737ad2249f02515e613e0c22",
+    "src/content-context.js": "c76f2ed8dd0d4dc5dc45e0f750416a22cc6892e8afa90d7263a5b7c60c4ca63c",
     "src/artifact-list-control.js": "b7f080e1ed2433d5e2b580ab6ff23803e51d055f13da4d5f40667fb2693d2f30",
     "src/app-component-display.js": "a2b3ea296234e066748a8459e5b6afd82768e83ade4c4cd4630db663be7925a4",
     "src/auto-editor.js": "c975812aa1c73dd43b976b6cafa85374b1a03f1a47f2c9caa8ac8f7337f46d3e",

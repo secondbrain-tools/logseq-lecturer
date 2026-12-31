@@ -12,7 +12,11 @@ npm run build
 npm run build:appimage
 ```
 
-`npm run dev:app` starts the app without reviewing dependencies. Run `npm run check` to check the inventory. Run `npm run build` to generate or refresh the notices for the desktop Help menu.
+On Linux x86-64, `npm run dev:app` prepares the same QuickJS-NG executable as the AppImage. Pele 1.6.0 ships with the app and runs under QuickJS-NG for both Mermaid and Bermaid. The first launch needs network access and GNU binutils. The launcher caches the runtime under `.cache/` for offline use. Restart the command after pulling converter changes. There is no need to change `PATH` for the launcher.
+
+On Linux x86-64, `npm test` downloads the pinned QuickJS-NG executable once into the development toolchain cache and reuses it for the Mermaid publication tests. For direct Python runs, including direct pytest runs, put [QuickJS-NG 0.19.0 on `PATH` as `qjs`](user-doc/supported-content.md#mermaid-and-bermaid). To export Draw.io diagrams, [configure a separate Draw.io Desktop installation](user-doc/troubleshooting.md#set-up-drawio-ffmpeg-and-chromium), including when using the launcher. Use `npm run dev:app -- settings set` in place of `logseq-lecturer settings set` in the examples.
+
+The development launcher checks converter bytes, not release approval. Run `npm run check` to check the inventory. Run `npm run build` to generate or refresh the notices for the desktop Help menu.
 
 Load apps/lecturer-plugin as an unpacked Logseq plugin after building. For a released version, follow [Install and connect](user-doc/install.md) instead. Enable the Logseq HTTP API and configure its token in the Lecturer app. Runtime identity, typed fields and existing user configuration remain stable.
 

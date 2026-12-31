@@ -2,6 +2,7 @@ import importlib.util,pathlib,tempfile,unittest,json
 from unittest.mock import patch
 p=pathlib.Path(__file__).resolve().parents[1]/'release.py';s=importlib.util.spec_from_file_location('release',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 XFT_REPORT={'fontSystem':'xft','TkDefaultFont':'DejaVu Sans','TkFixedFont':'DejaVu Sans Mono','userFontFiles':[]}
+DIAGRAM_LOG='Packaged mermaid SVG: '+'a'*64+'\nUnconfigured Draw.io: DRAWIO_TOOL_UNQUALIFIED\n'
 def smoke_log(**changes):return 'Installed product smoke passed\nDesktop fonts: '+json.dumps({**XFT_REPORT,**changes})+'\n'
 class ReleaseTests(unittest.TestCase):
  def test_reject_stale_standalone_launcher_archive(self):
@@ -32,6 +33,7 @@ class ReleaseTests(unittest.TestCase):
      m.write(root/'build/qualification'/(platform+'.json'),{
       **c,'status':'passed','kind':'native' if platform=='native' else 'installed',
       'mountedAppImage':True,'relinkedLauncher':True,'desktopFonts':[XFT_REPORT,XFT_REPORT],
+      'smokeLogs':[DIAGRAM_LOG] if platform!='native' else [],
       'candidateSha256':m.sha(folder/'candidate.json')})
     m.check(assemble=True)
     def snapshot():return {f.name:m.sha(f) for f in folder.iterdir()}
@@ -80,7 +82,9 @@ class ReleaseTests(unittest.TestCase):
    with patch.object(m,'D',root),patch.object(m,'version',return_value='0.9.0'):
     for name,kind in [('ubuntu-22.04','installed'),('ubuntu-24.04','installed'),('native','native')]:
      data={'mountedAppImage':True,'relinkedLauncher':True,'status':'passed','kind':kind,'version':'0.9.0','artifacts':art,'candidateSha256':m.sha(root/'candidate.json')}
-     if kind=='installed':data['desktopFonts']=[XFT_REPORT,XFT_REPORT]
+     if kind=='installed':
+      data['desktopFonts']=[XFT_REPORT,XFT_REPORT]
+      data['smokeLogs']=[DIAGRAM_LOG]
      if name==target:mutate(data)
      (root/(name+'.json')).write_text(json.dumps(data))
     return m.check_receipts({'artifacts':art},root)
@@ -105,6 +109,18 @@ class ReleaseTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'ubuntu-24.04'):self.scenario(lambda d:d.update(desktopFonts=[XFT_REPORT,{**XFT_REPORT,'fontSystem':'x11'}]),target='ubuntu-24.04')
  def test_receipt_without_a_font_report_cannot_promote(self):
   with self.assertRaisesRegex(ValueError,'ubuntu-22.04'):self.scenario(lambda d:d.pop('desktopFonts'),target='ubuntu-22.04')
+ def test_missing_diagram_proof_cannot_promote(self):
+  mermaid,drawio=DIAGRAM_LOG.splitlines()
+  for missing,other in [('mermaid',drawio),('External Draw.io',mermaid)]:
+   with self.assertRaisesRegex(ValueError,missing+' qualification missing: ubuntu-24.04'):
+    self.scenario(lambda d:d.update(smokeLogs=[other]),target='ubuntu-24.04')
+ def test_malformed_mermaid_digest_cannot_promote(self):
+  for digest in ('','a'*63,'a'*65,'g'*64):
+   with self.subTest(digest=digest),self.assertRaisesRegex(ValueError,'mermaid qualification missing: ubuntu-22.04'):
+    self.scenario(lambda d:d.update(smokeLogs=[DIAGRAM_LOG.replace('a'*64,digest)]),target='ubuntu-22.04')
+ def test_wrong_drawio_diagnostic_cannot_promote(self):
+  with self.assertRaisesRegex(ValueError,'External Draw.io qualification missing: ubuntu-22.04'):
+   self.scenario(lambda d:d.update(smokeLogs=[DIAGRAM_LOG.replace('DRAWIO_TOOL_UNQUALIFIED','DRAWIO_TOOL_UNQUALIFIED_EXTRA')]),target='ubuntu-22.04')
  def test_unverified_launcher_cannot_promote(self):
   with self.assertRaisesRegex(ValueError,'Launcher relink'):self.scenario(lambda d:d.pop('relinkedLauncher'),target='ubuntu-22.04')
  def test_unmounted_platform_cannot_promote(self):

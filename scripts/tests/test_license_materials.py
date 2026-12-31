@@ -69,11 +69,16 @@ class DistributionChecks(unittest.TestCase):
         self.assertNotIn("requests", edges["wheel"])
         self.assertNotIn("PyQt6", str(bom))
         self.assertIn("Three.js", edges["wheel"])
+        self.assertIn("QuickJS-NG", edges["appimage"])
+        self.assertNotIn("Draw.io Desktop", edges)
+        for scope in ("wheel", "sdist"):
+            self.assertNotIn("QuickJS-NG", edges[scope])
         assets = "Logseq Lecturer template and export resources"
         component = next(c for c in bom["components"] if c["bom-ref"] == assets)
         self.assertEqual(component["licenses"], [{"license": {"id": "MIT"}}])
         for scope in ("wheel", "sdist", "appimage"):
             self.assertIn(assets, edges[scope])
+            self.assertIn("Pele", edges[scope])
         self.assertNotIn(assets, edges["plugin"])
         self.assertEqual("incomplete", bom["compositions"][0]["aggregate"])
         self.assertEqual(set(edges), {c["bom-ref"] for c in bom["components"]})
@@ -170,6 +175,7 @@ class DistributionChecks(unittest.TestCase):
             "builtin_artifacts/templates/suite-default/template/LICENSE",
             "builtin_artifacts/templates/suite-default/manifest.yaml",
             "builtin_artifacts/apps/lecturer-demo/app/three.js",
+            "media/pele.global.js",
             "renderer/resources/runtime/new.js",
         ):
             path = prefix + suffix
@@ -238,6 +244,62 @@ class DistributionChecks(unittest.TestCase):
                 sources.check_certifi(source, {"core.py": b"modified"})
             with self.assertRaisesRegex(ValueError, "Unsafe"):
                 sources.write_sources(archive, {"../secret": b"bad"})
+
+    def test_converter_inspection_rejects_unapproved_payloads_and_unusable_qjs(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(inputs, "DATA", Path(tmp)):
+            root = Path(tmp)
+            tools = root / "converters"
+            tools.mkdir()
+            executable = tools / "qjs"
+            executable.write_bytes(b"program")
+            executable.chmod(0o755)
+            (root / "texts").mkdir()
+            (root / "texts/diagram-files.json").write_text(
+                json.dumps({"qjs": [inputs.digest(b"program"), True]})
+            )
+            inputs.check_converters(root)
+            extra = tools / "unexpected"
+            extra.write_bytes(b"unreviewed")
+            with self.assertRaisesRegex(ValueError, "unexpected"):
+                inputs.check_converters(root)
+            extra.unlink()
+            executable.chmod(0o644)
+            with self.assertRaisesRegex(ValueError, "qjs"):
+                inputs.check_converters(root)
+            executable.chmod(0o755)
+            executable.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "qjs"):
+                inputs.check_converters(root)
+            executable.unlink()
+            target = root / "external"
+            target.write_bytes(b"program")
+            target.chmod(0o755)
+            executable.symlink_to(target)
+            with self.assertRaisesRegex(ValueError, "Unexpected converter entry"):
+                inputs.check_converters(root)
+
+    def test_changed_source_download_fails_before_packaging(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            changed = root / "changed"
+            changed.write_bytes(b"not the requested source")
+            with self.assertRaisesRegex(ValueError, "Source digest mismatch"):
+                sources.build_sources(root, {}, lambda spec: changed)
+            self.assertFalse((root / sources.SOURCE_ARCHIVE).exists())
+
+    def test_source_verification_rejects_unapproved_third_party_archive(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            materials, "project_sources", return_value={"VERSION": b"1"}
+        ):
+            root = Path(tmp)
+            sources.write_sources(
+                root / sources.SOURCE_ARCHIVE,
+                {"VERSION": b"1", "third-party/extra.tar.gz": b"unreviewed"},
+            )
+            with self.assertRaisesRegex(
+                ValueError, "Unexpected source archive member third-party/extra"
+            ):
+                materials.verify_sources(root, {})
 
     def test_changed_launcher_rejected_before_extraction(self):
         with tempfile.TemporaryDirectory() as tmp:

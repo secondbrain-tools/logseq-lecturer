@@ -13,6 +13,7 @@ if __package__:
         SCOPE,
         digest,
         encode,
+        file_digest,
         inspect_products,
         notice_data,
         records,
@@ -20,6 +21,7 @@ if __package__:
         typst_sbom_path,
     )
     from .license_sources import (
+        LAUNCHER_DIR,
         SOURCE_ARCHIVE,
         SOURCES,
         archive_files,
@@ -36,6 +38,7 @@ else:
         SCOPE,
         digest,
         encode,
+        file_digest,
         inspect_products,
         notice_data,
         records,
@@ -43,6 +46,7 @@ else:
         typst_sbom_path,
     )
     from license_sources import (
+        LAUNCHER_DIR,
         SOURCE_ARCHIVE,
         SOURCES,
         archive_files,
@@ -260,17 +264,26 @@ def verify_launcher(launcher):
 
 
 def verify_sources(folder, certifi):
-    source = dict(archive_files(folder / SOURCE_ARCHIVE))
-    check_certifi(source, certifi)
-    for name, data in project_sources().items():
-        if source.get(name) != data:
+    project = project_sources()
+    source = {}
+    for name, data in archive_files(folder / SOURCE_ARCHIVE):
+        if name.startswith((LAUNCHER_DIR + "/", "third-party/certifi/")):
+            source[name] = data
+        elif name not in project:
+            raise ValueError("Unexpected source archive member " + name)
+        elif project.pop(name) != data:
             raise ValueError("Source mismatch: " + name)
+    if project:
+        raise ValueError("Missing source: " + next(iter(project)))
+    check_certifi(source, certifi)
     verify_launcher(launcher_files(source.items()))
 
 
 def prepare_launcher(folder, target):
     """Validate the entire launcher subtree before staging a rebuild."""
-    launcher = launcher_files(archive_files(folder / SOURCE_ARCHIVE))
+    launcher = launcher_files(
+        archive_files(folder / SOURCE_ARCHIVE, prefix=LAUNCHER_DIR + "/")
+    )
     verify_launcher(launcher)
     target.mkdir()
     for name, data in launcher.items():
@@ -302,7 +315,7 @@ def materials(folder, candidate, fetch=None, preview=False):
                 raise ValueError("Inconsistent companion " + name)
         verify_sources(folder, certifi)
     return {
-        "companions": {name: digest((folder / name).read_bytes()) for name in FILES},
+        "companions": {name: file_digest(folder / name) for name in FILES},
         "reviewSha256": digest(REVIEW.read_bytes()),
         "approvalSha256": approval,
     }

@@ -5,9 +5,9 @@ import tarfile
 from pathlib import PurePosixPath
 
 if __package__:
-    from .license_inputs import ROOT, DATA, digest, is_local_metadata
+    from .license_inputs import ROOT, DATA, file_digest, is_local_metadata
 else:
-    from license_inputs import ROOT, DATA, digest, is_local_metadata
+    from license_inputs import ROOT, DATA, file_digest, is_local_metadata
 
 SOURCE_ARCHIVE = "corresponding-source.tar.xz"
 LAUNCHER_DIR = "appimage-runtime"
@@ -38,7 +38,8 @@ def safe_name(name):
     return name
 
 
-def archive_files(path):
+def archive_files(path, *, prefix=""):
+    """Validate file entries before selecting the requested subtree."""
     with tarfile.open(path) as archive:
         seen = set()
         for member in archive:
@@ -48,15 +49,16 @@ def archive_files(path):
             if not member.isfile() or name in seen:
                 raise ValueError("Unexpected source archive member " + name)
             seen.add(name)
-            yield name, archive.extractfile(member).read()
+            if name.startswith(prefix):
+                yield name, archive.extractfile(member).read()
 
 
 def write_sources(path, entries):
     with tarfile.open(path, "w:xz", preset=3) as archive:
         for name, data in sorted(entries.items()):
             member = tarfile.TarInfo(safe_name(name))
-            member.size = len(data)
             member.mode = 0o755 if name.endswith(".sh") else 0o644
+            member.size = len(data)
             archive.addfile(member, io.BytesIO(data))
 
 
@@ -140,7 +142,7 @@ def build_sources(folder, certifi, fetch):
     sources = {}
     for name, (url, sha) in SOURCES.items():
         path = fetch({"filename": name, "sha256": sha, "url": url})
-        if digest(path.read_bytes()) != sha:
+        if file_digest(path) != sha:
             raise ValueError("Source digest mismatch " + name)
         sources[name] = path
     launcher = {

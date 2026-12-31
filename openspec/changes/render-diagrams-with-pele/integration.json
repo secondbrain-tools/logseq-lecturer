@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "change": "render-diagrams-with-pele",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "c64229e80aed7a975aa594473261909503c41f8e1f7ac1d9369d9fc1d95f15ef"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "57ff422fc778e09ad8abf8fbe229b25a9fcd0a0853cbf0268d34d1db9853f1f5"
+    },
+    {
+      "path": "design.md",
+      "sha256": "7e8e1df1bbfe41f36ddeaabb49f7413980311676a68f78eb8681fd3fcc779d1f"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "ed4f84757d8885ca1e020fbd703c3de30702d4dec04f378e716e735ecb662d96"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "666f114033ef9362d1f3416accdc6a8faed75cc3fec6e30537ee6bba2209666f"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "853e988215efb46b021610a5ecc39661246365fa52c9b989e1af45c6a5ff3d06"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "aeb4bf4b44336b22fde15997d89fc065071c22b5ff981a8f8c96647a8a88c941"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "0f1d349644a4d974b2fdaab720bf8bcc3291a747b97af06816ae96187c15c4fa"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "1ec7aa9a50d32c44b024b6128fc5b03cf358fac6b15547c5589f61ad406744ba"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "f1a34cbc0a08fedbbab794a580294a5fcf0734b4ce1a26ecacf9ae279483f751"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "Apply the complete replacement after the addition from bundle-diagram-converters, or reconcile both as a single addition before synchronization.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "Integrate the proposed ADR-suite-002 amendment and media adapter mapping with the pending packaging and capture changes.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Reconcile the current baseline, integration order, dependent handbook links, decision index, implementation map and catalog under separate authorization.",
+    "files": [],
+    "references": []
+  }
+}

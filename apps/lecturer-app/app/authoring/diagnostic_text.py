@@ -30,6 +30,13 @@ class DiagnosticView:
 M=MessageSpec
 SUPPORT=' If the cause is unclear, use Copy for support.'
 MESSAGES:Mapping[str,MessageSpec]={
+    'MERMAID_SOURCE_REQUIRED':M('This Mermaid diagram has no source.','Lecturer needs Mermaid code, not the Logseq preview.','Enter Mermaid code in the code block or add it as a visible child of the Bermaid or Mermaid renderer.'),
+    'MERMAID_CHILD_INVALID':M('This diagram contains a block that cannot be used as Mermaid code.','A Bermaid or Mermaid renderer reads its direct children as source lines.','Put the code directly under the renderer and move other content outside it.'),
+    'MERMAID_TOOL_UNAVAILABLE':M('Lecturer cannot start the Mermaid converter.','Bermaid and Mermaid diagrams use Pele with the QuickJS-NG runtime.','Restart npm run dev:app for a Linux checkout, replace a damaged AppImage, or install QuickJS-NG (qjs) on PATH for a Python wheel.'),
+    'DRAWIO_TOOL_UNQUALIFIED':M('Lecturer cannot use Draw.io Desktop.','Draw.io diagrams need a separate installation of Draw.io Desktop 32.6.1.','Set tools.drawio.executable to the installed program path and tools.drawio.version to 32.6.1.'),
+    'DRAWIO_BUNDLE_UNAVAILABLE':M('The Draw.io installation is incomplete.','Lecturer cannot find resources/app.asar beside the Draw.io executable.','Point tools.drawio.executable to the program in a complete Draw.io Desktop installation.'),
+    'MERMAID_RENDER_FAILED':M('Lecturer could not render this Mermaid diagram.','Pele could not produce a usable SVG from the saved code.','Check the diagram syntax and Pele support, or replace the diagram with an exported image.'),
+    'RENDERER_MACRO_UNSUPPORTED':M('Lecturer does not recognize this renderer.','Logseq plugins do not run in the generated files.','Use a supported renderer on its own block or replace the preview with an image.'),
     'APP_COMPONENT_IN_NOTE':M('An app component is inside a speaker note.','App components can only be placed on slides, not in notes.','Move the app component out of the note into the slide content.'),
     'ASSET_REFERENCE_UNAVAILABLE':M('An image or file reference cannot be resolved.','The block refers to an asset that Lecturer cannot find in the graph.','Re-insert the image or file in Logseq, or remove the reference.'),
     'AUTHORING_CONTENT_TYPE_UNSUPPORTED':M('This element cannot be part of a lecture.','Lecture groups, sources, source contributors and design profiles are configuration elements, not content.','Move the element out of the Lecture outline.'),

@@ -1,10 +1,11 @@
 """Basic target visibility, note routing and stable authored occurrences."""
 from dataclasses import replace
+from hashlib import sha256
 import re
 from app.contracts import load_contracts
 from app.logseq.decoding import NativeDecoder
 from app.logseq.native import NativeDataError,NativeDiagnostic,entity_id
-from .content import ContentParser
+from .content import ContentParser,mermaid_source
 from .sources import read_sources,web_source
 from .lexing import lex_content
 from .backgrounds import BACKGROUND_KINDS,background_media
@@ -82,6 +83,28 @@ class TargetPlanner:
         def hide(node):
             hidden.add(node.source_uuid)
             for child in node.children:hide(child)
+        mermaid = {}
+        def diagram(source, owner):
+            source = source.strip()
+            if not source:
+                raise NativeDataError('MERMAID_SOURCE_REQUIRED', owner)
+            identity = 'mermaid:' + sha256(source.encode()).hexdigest()
+            mermaid[identity] = source
+            return ContentPart('diagram', 'Mermaid diagram', asset_identity=identity, block=True)
+
+        def renderer_source(node, ancestors):
+            lines = []
+            for child in node.children:
+                hide(child)
+                policy = getattr(settings_for, 'policy', settings_for)(child, ancestors)
+                if not visible_in_target(policy.get('visibility') or 'show', target.value):
+                    continue
+                row = by_uuid[child.source_uuid]
+                if child.kind != 'block' or child.children or 'link' in row or ':logseq.property.asset/type' in row:
+                    raise NativeDataError('MERMAID_CHILD_INVALID', child.source_uuid)
+                lines.append(child.title)
+            return mermaid_source(lines)
+
         def build(node,chain,ancestors,parent_layout='flow',nearest_structure=None,in_note=False):
             # Loose, untagged outline branches are not presentation content.
             # Keep ordinary blocks inside slides and notes, and all document content.
@@ -110,6 +133,13 @@ class TargetPlanner:
             # Native heading metadata belongs to content, not a nested title.
             parts=self.parser.parts(by_uuid[node.source_uuid],heading=node.kind not in ('publication','chapter','slide',*BACKGROUND_KINDS)) if self.parser else node.parts
             if node.kind=='app-component':parts=()
+            elif len(parts) == 1 and parts[0].macro in ('bermaid', 'mermaid'):
+                parts = (diagram(renderer_source(node, ancestors+(node,)), node.source_uuid),)
+                node = replace(node, children=())
+            elif any(p.language and p.language.lower() == 'mermaid' for p in parts):
+                parts = tuple(diagram(p.text, node.source_uuid)
+                              if p.kind.value == 'code' and p.block and (p.language or '').lower() == 'mermaid'
+                              else p for p in parts)
             source=replace(node,parts=parts);settings=dict(settings_for(source,ancestors));has_body=any(p.text.strip() or p.asset_identity or p.target_uuid for p in parts) or bool(node.title.strip())
             if node.kind=='app-component' and target==Target.PRESENTATION:
                 for key,path in (('app_component_app_id','appComponent.appId'),('app_component_id','appComponent.id')):
@@ -244,4 +274,7 @@ class TargetPlanner:
         native_cited=[uuid for uuid in cited if uuid not in web_sources]
         sources={**(read_sources(self.snapshot,native_cited) if native_cited else {}),**web_sources}
         diagnostics=(*(d for d in structure.diagnostics if d.source_uuid in visible),*omissions)
-        return OutputPlan(publication,target,roots,canonical_occurrences=canonical,generated={'source_records':sources,'citation_order':cited},diagnostics=diagnostics)
+        generated = {'source_records':sources,'citation_order':cited}
+        if mermaid:
+            generated['mermaid'] = mermaid
+        return OutputPlan(publication,target,roots,canonical_occurrences=canonical,generated=generated,diagnostics=diagnostics)

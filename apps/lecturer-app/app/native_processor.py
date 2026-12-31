@@ -374,9 +374,9 @@ class NativeProcessor:
                 path='assets/'+asset.sha256+'.'+asset.kind;files[path]=asset.data;value={'url':path,'path':path}
                 if prepared.plan.target==Target.DOCUMENT and asset.kind in ('gif','webp'):
                     derivative=processor.convert(asset,thumbnail=(16384,16384));document='assets/'+derivative.sha256+'.png';files[document]=derivative.path.read_bytes();value['documentPath']=document
-            elif asset.kind in ('svg','drawio'):
+            elif asset.kind in ('svg','drawio','mermaid'):
                 derivative=processor.convert(asset,all_layers=asset.kind=='drawio');path='assets/'+derivative.sha256+'.svg';data=derivative.path.read_bytes();files[path]=data;value={'url':path,'path':path,'svgBytes':data}
-                if prepared.plan.target==Target.DOCUMENT:
+                if prepared.plan.target==Target.DOCUMENT and asset.kind!='mermaid':
                     document=processor.convert(asset,all_layers=asset.kind=='drawio',document_svg=True)
                     if document.path.suffix=='.pdf':
                         document_path='assets/'+document.sha256+'.pdf';files[document_path]=document.path.read_bytes();value['documentPath']=document_path

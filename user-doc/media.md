@@ -1,5 +1,7 @@
 # Format content inside a Slide
 
+See [Supported content](supported-content.md) for accepted formats, required tools and a Bermaid example.
+
 Place an image inside a Slide, then select its block. Choose **Image formatting** above the block or focus the button and press **Enter**. In the **Image** tab, start with **Fit** for slides and **Text width** for the handout. Generate both files and check the result.
 
 Pictures, videos, diagrams, code and Markdown tables inside a Slide can use these controls without an `ll.Block` tag. They also work inside ordinary nested blocks. Formatting covers all matching items in the same Logseq block. Put two pictures in separate blocks if they need different settings.

@@ -1,7 +1,7 @@
 """Media conversions consume snapshot-owned inputs; no graph-directory access."""
 from __future__ import annotations
 from dataclasses import dataclass
-import hashlib,json,os,shutil,signal,stat,subprocess,tempfile
+import hashlib,json,os,shutil,stat,subprocess,sys,tempfile
 from app.artifacts.filesystem import file_version, open_regular
 from time import monotonic, time_ns
 from pathlib import Path
@@ -10,9 +10,28 @@ from functools import partial
 from app.application.file_version import digest_outside_write_tick
 from app.performance import report_progress, timed_step
 from .transforms import transform
+from .mermaid import PELE, mermaid_executable, render_mermaid
 from PIL import Image
 from app.logseq.assets import SnapshotAsset,SnapshotAssetStore
 from app.logseq.native import NativeDataError,fingerprint
+
+_DRAWIO_VERSION = '32.6.1'
+
+
+def _bundled_converters():
+    """Use only the development launcher's private tree or the embedded installation."""
+    dev = os.environ.get('LECTURER_DEV_CONVERTERS')
+    if dev and sys.prefix != sys.base_prefix:
+        return Path(dev)
+    prefix = Path(sys.prefix)
+    if sys.prefix != sys.base_prefix or prefix.name != 'python':
+        return None
+    appdir = prefix.parent
+    if (Path(__file__).resolve().is_relative_to(prefix)
+            and (appdir / 'AppRun').is_file() and (appdir / 'lecturer.desktop').is_file()):
+        return appdir / 'converters'
+    return None
+
 
 @dataclass(frozen=True)
 class Derivative:
@@ -28,7 +47,9 @@ def run_converter(args,*,timeout=30,env=None,cancel=None):
     with tempfile.TemporaryDirectory(prefix='lecturer-converter-') as directory:
         environment={key:value for key,value in (env or os.environ).items() if key in allowed}
         if env is None:environment.update(HOME=directory,XDG_CONFIG_HOME=directory+'/config',XDG_CACHE_HOME=directory+'/cache')
-        owner=str(uuid4());environment['LECTURER_RUNTIME_OWNER']=owner
+        owner = str(uuid4())
+        # Draw.io Desktop checks for updates even with a fresh export profile.
+        environment.update(LECTURER_RUNTIME_OWNER=owner, DRAWIO_DISABLE_UPDATE='true')
         try:process=subprocess.Popen(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True,env=environment,cwd=directory)
         except OSError as error:raise NativeDataError('MEDIA_TOOL_UNAVAILABLE') from error
         from app.presentation.sessions import RuntimeSessionService,RuntimeLaunch
@@ -67,8 +88,8 @@ _V2_MODULES = {
 
 
 def _derivative_keys(asset, tools, settings, kind, browser):
-    modules = ['transforms.py']
-    if kind in ('diagram', 'svg'):
+    modules = ['mermaid.py' if kind == 'mermaid' else 'transforms.py']
+    if kind in ('diagram', 'svg', 'mermaid'):
         modules.append('diagrams.py')
     if browser:
         modules.append('svg_pdf.py')
@@ -76,7 +97,7 @@ def _derivative_keys(asset, tools, settings, kind, browser):
                       for name in modules}
     version = fingerprint(tools)
     yield asset.derivative_key('native-media-v3', version, dict(settings, implementation=implementation))
-    if all(digest == _V2_MODULES[name] for name, digest in implementation.items()):
+    if all(digest == _V2_MODULES.get(name) for name, digest in implementation.items()):
         for converter in _V2_CONVERTERS:
             legacy = [converter, _V2_MODULES['diagrams.py'], _V2_MODULES['svg_pdf.py']]
             yield asset.derivative_key('native-media-v2', version, dict(settings, implementation=legacy))
@@ -85,7 +106,10 @@ def _derivative_keys(asset, tools, settings, kind, browser):
 class NativeMediaProcessor:
     def __init__(self,cache,*,ffmpeg='ffmpeg',drawio=None,drawio_version=None,timeout=30,cancel=None,chromium=None,tool_cache=None):
         self.tool_cache = tool_cache
-        self.chromium=chromium;self.cancel=cancel;self.cache=Path(cache).absolute();self.sources=SnapshotAssetStore(self.cache/'sources');self.ffmpeg=ffmpeg;self.drawio=Path(drawio).resolve() if drawio else None;self.drawio_version=drawio_version;self.timeout=timeout
+        self.chromium=chromium;self.cancel=cancel;self.cache=Path(cache).absolute();self.sources=SnapshotAssetStore(self.cache/'sources');self.ffmpeg=ffmpeg;self.timeout=timeout
+        self._bundled = _bundled_converters()
+        self.drawio = Path(drawio).resolve() if drawio else None
+        self.drawio_version = drawio_version
         if not 0<timeout<=120:raise ValueError('MEDIA_TIMEOUT_INVALID')
 
     @staticmethod
@@ -149,17 +173,30 @@ class NativeMediaProcessor:
             cache.put(key, (version, digest))
         return digest
 
+    def _mermaid_descriptor(self, executable):
+        return {'qjsSha256': self._tool_digest(executable), 'peleSha256': self._tool_digest(PELE)}
+
+    def _drawio_descriptor(self):
+        if not self.drawio or not self.drawio.is_file() or self.drawio_version != _DRAWIO_VERSION:
+            raise NativeDataError('DRAWIO_TOOL_UNQUALIFIED')
+        archive = self.drawio.parent / 'resources/app.asar'
+        if not archive.is_file():
+            raise NativeDataError('DRAWIO_BUNDLE_UNAVAILABLE')
+        return {'version': self.drawio_version, 'executableSha256': self._tool_digest(self.drawio),
+                'appAsarSha256': self._tool_digest(archive)}
+
     def tool_descriptors(self,assets,*,document_svg=False):
         result={}
+        diagram = next((a for a in assets if a.kind == 'mermaid'), None)
+        if diagram:
+            executable = mermaid_executable(diagram.owner_uuids[0], self._bundled)
+            result['pele'] = self._mermaid_descriptor(executable)
         if any(a.kind in ('mp4','webm','mov') for a in assets):
             executable=Path(shutil.which(str(self.ffmpeg)) or str(self.ffmpeg)).absolute()
             if not executable.is_file():raise NativeDataError('MEDIA_TOOL_UNAVAILABLE')
             result['ffmpeg']={'version':run_converter([str(executable),'-version'],timeout=min(self.timeout,8),cancel=self.cancel).splitlines()[0],'executableSha256':self._tool_digest(executable)}
         if any(a.kind=='drawio' for a in assets):
-            if not self.drawio or not self.drawio.is_file() or self.drawio_version!='32.6.1':raise NativeDataError('DRAWIO_TOOL_UNQUALIFIED')
-            archive=self.drawio.parent/'resources/app.asar'
-            if not archive.is_file():raise NativeDataError('DRAWIO_BUNDLE_UNAVAILABLE')
-            result['drawio']={'version':self.drawio_version,'executableSha256':self._tool_digest(self.drawio),'appAsarSha256':self._tool_digest(archive)}
+            result['drawio'] = self._drawio_descriptor()
         if document_svg:
             from .svg_pdf import has_html_labels,chromium_tool
             if any(a.kind=='drawio' or (a.kind=='svg' and has_html_labels(a.data)) for a in assets):
@@ -171,14 +208,17 @@ class NativeMediaProcessor:
         source=self.sources.materialize(asset);tools={'pillow':Image.__version__}
         if asset.kind in ('png','jpg','jpeg','gif','webp'):kind='image';filename='thumbnail.png'
         elif asset.kind=='svg':kind='svg';filename='image.svg'
+        elif asset.kind=='mermaid':
+            kind='mermaid';filename='diagram.svg'
+            executable = mermaid_executable(asset.owner_uuids[0], self._bundled)
+            tools.update(self._mermaid_descriptor(executable))
         elif asset.kind in ('mp4','webm','mov'):
             kind='video';filename='video.webm' if browser_video else 'poster.png';tools['ffmpeg']=run_converter([self.ffmpeg,'-version'],timeout=self.timeout,cancel=self.cancel).splitlines()[0]
         elif asset.kind=='drawio':
             kind='diagram';filename='diagram.svg'
-            if not self.drawio or not self.drawio.is_file() or self.drawio_version!='32.6.1':raise NativeDataError('DRAWIO_TOOL_UNQUALIFIED')
-            archive=self.drawio.parent/'resources/app.asar'
-            if not archive.is_file():raise NativeDataError('DRAWIO_BUNDLE_UNAVAILABLE')
-            tools.update(drawio=self.drawio_version,drawioBundleSha256=fingerprint([self._tool_digest(self.drawio),self._tool_digest(archive)]))
+            descriptor = self._drawio_descriptor()
+            tools.update(drawio=descriptor['version'], drawioBundleSha256=fingerprint(
+                [descriptor['executableSha256'], descriptor['appAsarSha256']]))
         else:raise NativeDataError('MEDIA_KIND_UNQUALIFIED')
         browser=None
         if document_svg and asset.kind in ('svg','drawio'):
@@ -208,13 +248,16 @@ class NativeMediaProcessor:
             labels = {'video.webm': 'Encode presentation video with FFmpeg',
                       'poster.png': 'Extract video poster with FFmpeg',
                       'diagram.pdf': 'Render diagram PDF with Chromium',
-                      'diagram.svg': 'Export diagram with Draw.io'}
+                      'diagram.svg': 'Render Mermaid diagram' if kind == 'mermaid' else 'Export diagram with Draw.io'}
             with timed_step(labels.get(filename, 'Convert ' + filename)):
-                transform(kind, source, output,
-                          run=partial(run_converter, timeout=self.timeout, cancel=self.cancel),
-                          thumbnail=thumbnail, browser=browser, browser_video=browser_video,
-                          ffmpeg=self.ffmpeg, poster_frame=poster_frame, drawio=self.drawio,
-                          all_layers=all_layers)
+                run = partial(run_converter, timeout=self.timeout, cancel=self.cancel)
+                if kind == 'mermaid':
+                    render_mermaid(source, output, executable, run, asset.owner_uuids[0])
+                else:
+                    transform(kind, source, output, run=run,
+                              thumbnail=thumbnail, browser=browser, browser_video=browser_video,
+                              ffmpeg=self.ffmpeg, poster_frame=poster_frame, drawio=self.drawio,
+                              all_layers=all_layers)
             data=output.read_bytes();digest=hashlib.sha256(data).hexdigest();(staging/'derivative.json').write_text(json.dumps({'sha256':digest,'key':key,'sourceSha256':asset.sha256,'tools':tools})+'\n')
             for file in staging.iterdir():file.chmod(0o444)
             target.parent.mkdir(parents=True,exist_ok=True)

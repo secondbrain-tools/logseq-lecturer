@@ -82,6 +82,15 @@ and check the AppImage's package metadata and notice. A copied script needs the
 same review even when no package manager sees it. The bundled Three.js subset
 uses demo/tools/build-three.mjs and its local MIT notice.
 
+For Mermaid and Bermaid, compare the wheel and source distribution's
+`app/media/pele.global.js` and notices with the pinned Pele npm package.
+Only the AppImage supplies QuickJS-NG. Compare the upstream download with
+`scripts/diagram-converters.json` and the stripped executable and its permissions
+with `licenses/texts/diagram-files.json`. Review the QuickJS-NG and static
+library notices described in [the provenance record](licenses/provenance.md).
+Draw.io Desktop and FFmpeg are host prerequisites for their respective formats.
+Neither program belongs in the AppImage or its source companion.
+
 ## Release review
 
 Keep `approved` set to `false` in [the approval record](licenses/approval.json)

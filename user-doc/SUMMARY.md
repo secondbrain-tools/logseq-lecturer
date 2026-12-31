@@ -31,5 +31,6 @@
 
 # Reference
 
+- [Supported content](supported-content.md)
 - [Command line](command-line.md)
 - [Release procedure for maintainers](releases.md)

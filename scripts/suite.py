@@ -6,7 +6,7 @@ APP=ROOT/'apps/lecturer-app';PLUGIN=ROOT/'apps/lecturer-plugin';DIST=ROOT/'dist'
 os.environ.setdefault('UV_PYTHON_DOWNLOADS_JSON_URL',str(ROOT/'scripts/uv-python-downloads.json'))
 def run(*args,cwd=ROOT,env=None):
  subprocess.run([str(a) for a in args],cwd=cwd,env=env,check=True)
-def py(*args):run('uv','run','--frozen','--extra','dev','python',*args,cwd=APP)
+def py(*args,env=None):run('uv','run','--frozen','--extra','dev','python',*args,cwd=APP,env=env)
 def version(sync=False):
  v=(ROOT/'VERSION').read_text().strip()
  if not re.fullmatch(r'\d+\.\d+\.\d+(?:-(?:rc|beta|alpha)\.\d+)?',v):raise ValueError('Invalid SemVer')
@@ -57,19 +57,33 @@ def build():
 def release_check():
  run('python3','scripts/release.py','check')
 
+def _app_tests(*paths):
+ # Supply the pinned qjs only to the renderer tests, not the rest of the build.
+ args=('-m','pytest','-q',*paths)
+ if sys.platform!='linux' or os.uname().machine!='x86_64':
+  return py(*args)
+ from appimage import install_quickjs
+ with tempfile.TemporaryDirectory() as tools:
+  install_quickjs(pathlib.Path(tools))
+  py(*args,env=dict(os.environ,PATH=tools+os.pathsep+os.environ['PATH']))
+
 def main():
  cmd=sys.argv[1]
  if cmd=='version-sync':version(True)
  elif cmd=='setup':
   run('npm','ci');run('uv','sync','--frozen','--extra','dev',cwd=APP)
- elif cmd=='dev-app':py('-m','app',*sys.argv[2:])
+ elif cmd=='dev-app':
+  args=sys.argv[2:]
+  if sys.platform=='linux' and os.uname().machine=='x86_64' and not set(args)&{'--help','-h','--version'}:
+   py(ROOT/'scripts/dev_app.py',*args)
+  else:py('-m','app',*args)
  elif cmd=='dev-plugin':run('npm','run','build','--workspace','logseq-plugin-lecturer');print('Load unpacked plugin:',PLUGIN)
  elif cmd=='contracts-check':contracts()
  elif cmd=='docs-check':docs()
  elif cmd=='check':
   run('python3','scripts/license_inputs.py')
   version();run('python3','scripts/tone_icons.py');run('python3','scripts/builtin_inventory.py');run('npm','run','check','--workspace','logseq-plugin-lecturer');run('npm','run','check:build','--workspace','logseq-plugin-lecturer');contracts();run('python3','scripts/architecture.py');run('node','scripts/architecture-js.mjs');docs()
- elif cmd=='test':run('npm','test','--workspace','logseq-plugin-lecturer');run('npm','test','--workspace','lecturer-demo-tools');py('-m','pytest','-q','tests');run('python3','-m','unittest','discover','-s','scripts/tests')
+ elif cmd=='test':run('npm','test','--workspace','logseq-plugin-lecturer');run('npm','test','--workspace','lecturer-demo-tools');_app_tests('tests');run('python3','-m','unittest','discover','-s','scripts/tests')
  elif cmd=='e2e':run('python3','scripts/release.py','native')
  elif cmd=='build':build()
  elif cmd=='candidate':run('python3','scripts/release.py','candidate')

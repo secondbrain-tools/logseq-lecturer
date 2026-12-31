@@ -2,6 +2,10 @@
 
 Logseq installs the Lecturer plugin from the Marketplace. For a manual installation, Logseq loads the extracted plugin ZIP. The desktop app runs separately from the matching release as an AppImage or an installed wheel. Release qualification and publication are separate operations.
 
+The wheel includes Pele for Mermaid and Bermaid. The desktop and CLI run Pele locally under QuickJS-NG to produce static diagrams for both outputs, without Node.js or a browser. The Linux x86-64 AppImage supplies a private QuickJS-NG executable alongside the embedded Python runtime. A standalone wheel installation uses `qjs` on `PATH`.
+
+Both installations use a separately configured Draw.io Desktop for drawings, a host FFmpeg executable for video and a host browser for PDF conversion of Draw.io diagrams and SVGs with HTML labels.
+
 The Lecturer app wheel contains the generated public artifact catalog. AppImage includes that same wheel. The release procedure checks the catalog against the reviewed source and file inventory. The default Theme and Suite Default Template are resolved in the installed package. A user-owned catalog can be included through Settings and a copied Template lives at the destination selected by its maintainer. The theme guide explains selection and copying.
 
 ## Distribution materials

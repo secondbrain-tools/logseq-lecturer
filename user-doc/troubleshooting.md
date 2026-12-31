@@ -11,7 +11,8 @@ Start with the message or the action you were trying to use.
 | The files look out of date | [Last successful run](#my-changes-are-missing) |
 | The text looks too small | [Content size](#the-slide-looks-too-small) |
 | A run reports a warning or error | [Problems and Log](#read-and-resolve-export-problems) |
-| A video or diagram fails | [Conversion tools](#set-up-drawio-ffmpeg-and-chromium) |
+| A Mermaid or Bermaid diagram fails | [Check the source blocks and diagram setup](supported-content.md#mermaid-and-bermaid) |
+| A video, Draw.io diagram or SVG fails | [Conversion tools](#set-up-drawio-ffmpeg-and-chromium) |
 | A banner appears above the tabs | [Settings](#configuration-recovery) |
 
 ## The app cannot connect
@@ -91,16 +92,18 @@ For plugin issues in Logseq, open **Lecturer › Settings… › Help › Open d
 
 ## Set up Draw.io, FFmpeg and Chromium
 
-The Two dice lesson works without conversion tools. For other lessons, run `logseq-lecturer paths` to find the settings file. Check these values under `tools`.
+Install only the tools your lecture needs. For Draw.io drawings, install [Draw.io Desktop 32.6.1](https://github.com/jgraph/drawio-desktop/releases/tag/v32.6.1) separately and set both Draw.io values below. This applies to the Linux AppImage and the Python wheel. Neither includes FFmpeg or a browser for PDF conversion. [Mermaid and Bermaid](supported-content.md#mermaid-and-bermaid) need none of these tools.
+
+Run `logseq-lecturer paths` to find the settings file. Check these values under `tools`.
 
 | Setting | Needed for | Value |
 | --- | --- | --- |
 | `tools.ffmpeg` | Videos | The FFmpeg program. Without the setting, the app uses `ffmpeg` from the program path. |
-| `tools.drawio.executable` | Draw.io diagrams | The program of Draw.io Desktop, in its unpacked installation. The folder `resources` with the file `app.asar` must lie beside it. |
+| `tools.drawio.executable` | Draw.io diagrams | The Draw.io Desktop executable. The folder `resources` with the file `app.asar` must lie beside it. |
 | `tools.drawio.version` | Draw.io diagrams | `32.6.1`. The app converts diagrams only with this version of Draw.io Desktop, the one it was tested with. |
-| `tools.chromium` | SVG pictures whose labels are HTML, in the PDF | Chrome or Chromium. Without the setting, the app looks for an installed one. |
+| `tools.chromium` | Draw.io diagrams and SVG pictures with HTML labels in the PDF | Chrome or Chromium. Without the setting, the app looks for an installed one. |
 
-For example, adjust the paths below to match your computer.
+Adjust these paths to match your installation. With the AppImage, replace `logseq-lecturer` with the path to your AppImage. Run the first two commands for Draw.io. The last command is only for videos when `ffmpeg` is not on the program path.
 
 ```sh
 logseq-lecturer settings set tools.drawio.executable /opt/drawio/drawio
@@ -108,7 +111,8 @@ logseq-lecturer settings set tools.drawio.version 32.6.1
 logseq-lecturer settings set tools.ffmpeg /usr/bin/ffmpeg
 ```
 
-- `DRAWIO_TOOL_UNQUALIFIED` means Draw.io or its version setting is missing or the version differs from 32.6.1.
+- `DRAWIO_TOOL_UNQUALIFIED` means the executable is missing, a setting is missing or the version differs from 32.6.1. Check both settings against the installed program.
+- `MERMAID_TOOL_UNAVAILABLE` means Lecturer could not run the local diagram renderer. With the AppImage, replace it with a fresh copy from the matching release. With the wheel, [check that QuickJS-NG is available as `qjs`](supported-content.md#mermaid-and-bermaid).
 - `DRAWIO_BUNDLE_UNAVAILABLE` means `resources/app.asar` is missing beside the program.
 - `MEDIA_TOOL_UNAVAILABLE` can mean FFmpeg was not found.
 
