@@ -203,8 +203,17 @@ class BlockRenderer:
     def fragment_html(body,behavior):
         return '<div class="pub-fragment fragment '+' '.join(behavior.classes)+'" data-id="'+attr(behavior.identity)+'"'+(' data-fragment-index="'+str(behavior.index)+'"' if behavior.index is not None else '')+'>'+body+'</div>'
 
+    @staticmethod
+    def _text_alignment(node):
+        horizontal=node.settings.get('layout.halign')
+        return 'text-align:'+horizontal if horizontal in ('left','center','right') else ''
+
     def children(self,node,*,bounded=False):
         layout=html_layout(node.settings,len(node.children),bounded=bounded)
+        css=layout.css
+        # The slide section also contains the template's chapter heading and title.
+        if node.source.kind=='slide' and (alignment:=self._text_alignment(node)):
+            css+=';'+alignment
         for code in layout.diagnostics:self.diagnostic(node,code)
         cells=[]
         from app.authoring.behavior import sequence
@@ -216,7 +225,7 @@ class BlockRenderer:
             cells.append('<div class="pub-cell"'+step+(' role="listitem"' if node.settings.get('text.bullets') else '')+'>'+self.node(child,parent_layout=layout.mode)+'</div>')
         bullets=node.settings.get('text.bullets',False)
         seq=(' data-sequence="'+attr(json.dumps({'mode':behavior.mode,'automatic':behavior.automatic,'intervalMs':behavior.interval_ms,'durationMs':behavior.duration_ms},allow_nan=False,separators=(',',':'))) +'"') if behavior else ''
-        return '<div class="pub-children'+(' pub-bullets' if bullets else '')+'"'+seq+(' role="list"' if bullets else '')+' data-layout="'+attr(layout.mode)+'" style="'+attr(layout.css)+'">'+''.join(cells)+'</div>'
+        return '<div class="pub-children'+(' pub-bullets' if bullets else '')+'"'+seq+(' role="list"' if bullets else '')+' data-layout="'+attr(layout.mode)+'" style="'+attr(css)+'">'+''.join(cells)+'</div>'
 
     def notes(self,node):
         return ''.join('<aside class="pub-note notes" role="note">'+self.node(note)+'</aside>' for note in node.notes)
@@ -232,7 +241,6 @@ class BlockRenderer:
                 if key in node.settings:styles.append(f'{box}-{side}:'+convert_length(node.settings[key],allow_negative=box=='margin').css)
         if 'box.background' in node.settings:styles.append('background:'+color(node.settings['box.background']))
         if (font:=self.text_size(node,1.35 if view=='hero' else 1)):styles.append(font)
-        if node.settings.get('layout.halign') in ('left','center','right'):styles.append('text-align:'+node.settings['layout.halign'])
         # Custom block position and Floating position are retired inputs
         # (refine-content-ribbons): a Block renders at its ordinary place.
         if node.settings.get('placeholder'):styles.append('min-height:1px')
@@ -277,6 +285,7 @@ class BlockRenderer:
             font=self.text_size(node)
             return '<div class="pub-node pub-generated-host" style="'+attr(font)+'">'+html+'</div>' if font else html
         view,tone,styles,status=self.appearance(node,parent_layout=parent_layout)
+        if alignment:=self._text_alignment(node):styles.append(alignment)
         if kind=='app-component':
             return ('<div id="'+attr(node.occurrence.anchor)+'" class="pub-node pub-app-component pub-view-'+view+' pub-tone-'+tone+
                     '" style="'+attr(';'.join(styles))+'" data-app-id="'+attr(node.settings['appComponent.appId'])+
