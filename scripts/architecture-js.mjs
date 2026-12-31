@@ -5,7 +5,7 @@ const root=path.resolve(import.meta.dirname,'..'),plugin=path.join(root,'apps/le
 export function scan(file,source,base=plugin){
  const ast=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS),edges=[],errors=[];
  const presentation=new Set(['ribbon-model.js','ribbon-linking.js','ribbon.js','field-ui.js','compact-values.js','additional-fields.js','formatting-presentation.js','setup-status.js']);
- const core=new Set(['refresh-scope.js','model.js','conditions.js','sha1.js','authoring-contract.js','source-record-contract.js','formatting-context.js','artifact-list.js','ribbon-saves.js','slide-reference.js','chapter-start-reference.js','contents-settings.js','date-format.js']);
+ const core=new Set(['structure-actions.js','refresh-scope.js','model.js','conditions.js','sha1.js','authoring-contract.js','source-record-contract.js','formatting-context.js','artifact-list.js','ribbon-saves.js','slide-reference.js','chapter-start-reference.js','contents-settings.js','date-format.js']);
  function visit(n){
   let spec=n.moduleSpecifier?.text;
   if(ts.isCallExpression(n)&&(n.expression.kind===ts.SyntaxKind.ImportKeyword||n.expression.getText(ast)==='require')&&ts.isStringLiteral(n.arguments[0]))spec=n.arguments[0].text;
@@ -44,7 +44,7 @@ if(process.argv[1]===import.meta.filename){
   if(!scan(path.join(plugin,'src/ribbon-saves.js'),statement).errors.some(e=>e.startsWith('core-outward')))throw Error('Ribbon saves negative control failed: '+statement);
  }
  if(!scan(path.join(plugin,'src/artifact-list.js'),"import './artifact-list-control.js'").errors.some(e=>e.startsWith('core-outward')))throw Error('Artifact list negative control failed');
- for(const file of ['slide-reference.js','chapter-start-reference.js']){
+ for(const file of ['structure-actions.js','slide-reference.js','chapter-start-reference.js']){
   for(const statement of ["import './api.js'","export * from './outline-controls.js'","import('./main.js')"]){
    if(!scan(path.join(plugin,'src',file),statement).errors.some(e=>e.startsWith('core-outward')))throw Error(file+' negative control failed: '+statement);
   }

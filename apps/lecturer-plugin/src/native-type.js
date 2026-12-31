@@ -38,8 +38,13 @@ export function eventEdits(event) {
     const [id,a,v,,added]=Array.isArray(d)?d:[d.e,d.a,d.v,d.tx,d.added];
     if(!Number.isInteger(id)||typeof a!=='string')continue;
     const key=a.replace(/^:/,'');if(key!=='block/tags'&&!(key.startsWith('plugin.property.logseq-lecturer/')&&(key.endsWith('/logseq_lecturer_block_type')||key.endsWith('/logseq-lecturer-block-type'))))continue;
-    const item=out.get(id)??{id,tags:false,type:false,addedTags:[]};
-    if(key==='block/tags'){item.tags=true;if(added===true&&Number.isInteger(entityId(v)))item.addedTags.push(entityId(v));}else item.type=true;
+    const item=out.get(id)??{id,tags:false,type:false,addedTags:[],removedTags:[]};
+    if(key==='block/tags'){
+      item.tags=true;
+      const tag=entityId(v);
+      if(Number.isInteger(tag)&&added===true)item.addedTags.push(tag);
+      if(Number.isInteger(tag)&&added===false)item.removedTags.push(tag);
+    }else item.type=true;
     out.set(id,item);
   }
   return out;

@@ -8,9 +8,9 @@ In the Logseq Marketplace, search for **Lecturer** and install it. Check that Le
 
 **Back up an existing graph before updating.** Update a Marketplace installation through Logseq. For a manually loaded plugin only, disable it, replace the contents of its folder with the extracted release ZIP and reload it. Keep the plugin ID `logseq-lecturer`.
 
-[Update both parts together](https://logseq-lecturer.pages.dev/docs/updates.html). Check the graph name and review changes in **Lecturer › Setup**. Reloading the plugin alone leaves the graph unchanged.
+[Update both parts together](https://logseq-lecturer.pages.dev/docs/updates.html). Check the graph name and review changes in **Lecturer › Settings… › Setup**. Reloading the plugin alone leaves the graph unchanged.
 
-The qualified DB host is Logseq 2.0.2. Create or apply Lecture on a page/block and use explicit Chapter and Slide tags for presentation structure. Configure output targets through the typed controls. Enable Logseq's HTTP API and configure its endpoint/token in the Lecturer app before exporting.
+The qualified DB host is Logseq 2.0.2. On a new page, choose **Lecturer › Set page as Lecture**. Hover over a block to see the **Chapter** or **Slide** action where the Lecture structure allows it. You can also apply the tags manually. Configure output targets through the typed controls. Enable Logseq's HTTP API and configure its endpoint/token in the Lecturer app before exporting.
 
 Recognized code, media and Markdown tables inside a Slide offer content-specific formatting without an ll.Block tag, including through ordinary containers. Plain text has no new entry. Captions describe the whole Logseq block; explicit Lecturer types, including Table, use their single existing editor. General Block settings remain in tagged editing.
 

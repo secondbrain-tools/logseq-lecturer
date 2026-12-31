@@ -37,7 +37,7 @@ Close the plugin list. Look for the stacked pages beside the Plugins puzzle piec
 
 Lecturer adds tags and fields to the graph. These let you mark a page as a Lecture and choose how its content appears.
 
-1. Open **Lecturer** in the toolbar and select **Setup**. Check the graph name. Logseq may show `Practice` as `logseq_db_Practice`.
+1. Open **Lecturer** in the toolbar and choose **Settings…**. On **Setup**, check the graph name. Logseq may show `Practice` as `logseq_db_Practice`.
 2. Choose **Review and install**. Review shows the proposed changes without saving them. The counts depend on your graph.
 
 <!-- Capture: review. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Crop 850x554+275+44. -->

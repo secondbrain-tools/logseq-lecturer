@@ -13,6 +13,7 @@ export class AuthoringController {
   constructor({gateway,installer,schema,getRuntime,enabled=()=>true,onMessage=()=>{},onComplete=()=>{},getDefaultSettings=()=>({}),onTagged=()=>{},beginBaseline=()=>null}) {
     Object.assign(this,{gateway,installer,schema,getRuntime,enabled,onMessage,onComplete,getDefaultSettings,onTagged,beginBaseline});
     this.pending=new Map();this.running=false;this.timer=null;this.disposed=false;this.generation=0;this.activeIds=new Set();
+    this.assignedTags=new Map();
     this.snapshots=new Map();this.baselineGraph=null;this.priming=null;this.snapshotNotice=false;this.refreshAfterBusy=false;
   }
   async prime() {
@@ -38,6 +39,12 @@ export class AuthoringController {
     })();
     this.priming=work;
     try{return await work;}finally{if(this.priming===work)this.priming=null;}
+  }
+  // The explicit action already owns Start values for this verified addition.
+  // Keep the notification queued so other edits on this node are still observed.
+  acknowledgeTag(node,tag,graph) {
+    if(this.disposed||!this.enabled())return;
+    this.assignedTags.set(entityId(node),{uuid:entityUuid(node),tag:entityId(tag),graph});
   }
   enqueue(id,next) {
     if(this.activeIds.has(id))return; // exclude our own writes, not all DB writes
@@ -65,16 +72,22 @@ export class AuthoringController {
     // made until exclusive processing. Dropping these events loses page tags.
     // main.js cannot schedule its normal refresh during exclusive operations.
     if(this.installer.busy)this.refreshAfterBusy=true;
-    for(const [id,next] of eventEdits(event))this.enqueue(id,next);
+    for(const [id,next] of eventEdits(event)){
+      if(next.removedTags.includes(this.assignedTags.get(id)?.tag))this.assignedTags.delete(id);
+      this.enqueue(id,next);
+    }
     const ids=changedSnapshotIds(event);
     if(ids.length&&!this.snapshotNotice){this.snapshotNotice=true;this.onMessage('DB changed-node events detected without transaction datoms; using stored tag snapshots for start values and type controls.');}
     for(const id of ids)this.enqueue(id,{id,tags:false,type:false,addedTags:[],snapshot:true});
     const deleted=new Set(event?.deletedBlockUuids??event?.['deleted-block-uuids']??[]);
-    if(deleted.size)for(const [id,s]of this.snapshots)if(deleted.has(s.uuid)){this.snapshots.delete(id);this.pending.delete(id);}
+    if(deleted.size){
+      for(const [id,s]of this.snapshots)if(deleted.has(s.uuid)){this.snapshots.delete(id);this.pending.delete(id);}
+      for(const [id,s]of this.assignedTags)if(deleted.has(s.uuid))this.assignedTags.delete(id);
+    }
     this.schedule();
   }
   schedule(){if(!this.pending.size||this.timer||this.disposed)return;this.timer=setTimeout(()=>{this.timer=null;void this.flush();},180);}
-  invalidate(){this.refreshAfterBusy=false;this.generation++;this.pending.clear();this.snapshots.clear();this.typeIdent=null;this.baselineGraph=null;this.priming=null;clearTimeout(this.timer);this.timer=null;}
+  invalidate(){this.refreshAfterBusy=false;this.generation++;this.pending.clear();this.assignedTags.clear();this.snapshots.clear();this.typeIdent=null;this.baselineGraph=null;this.priming=null;clearTimeout(this.timer);this.timer=null;}
   async flush() {
     if(!this.enabled()){this.pending.clear();return;}
     if(this.disposed||this.running||!this.pending.size)return;
@@ -94,12 +107,13 @@ export class AuthoringController {
         if(!this.baselineGraph)throw new Error('Cannot establish a read-only baseline. Use Apply missing start values for the selected node.');
       }
       while(this.pending.size&&!this.disposed&&generation===this.generation) {
+        if(this.installer.busy)break;
         const [id,queued]=this.pending.entries().next().value;this.pending.delete(id);
         this.activeIds.add(id);
         try {
           await this.installer.exclusive(async()=>{
             const session=await this.installer.session(),node=await this.gateway.pull(id);
-            if(!node){this.snapshots.delete(id);return;}
+            if(!node){this.snapshots.delete(id);this.assignedTags.delete(id);return;}
             if(entityIdent(node)||definitions.has(id))return;
             if(generation!==this.generation)return;
             const uuid=entityUuid(node);if(!uuid)return;
@@ -111,6 +125,15 @@ export class AuthoringController {
                 addedTags:[...new Set([...queued.addedTags,...delta.addedTags])]};
             }
             const snapshot=authoringSnapshot(node,inv);if(snapshot)this.snapshots.set(id,snapshot);
+            const assigned=this.assignedTags.get(id);
+            if(assigned){
+              if(assigned.graph!==session.token||assigned.uuid!==uuid||!snapshot?.tags.includes(assigned.tag)){
+                this.assignedTags.delete(id);
+              }else{
+                // Snapshot and datom notifications can arrive in separate batches.
+                edit.addedTags=edit.addedTags.filter(tag=>tag!==assigned.tag);
+              }
+            }
             // The incoming DB event already scheduled an outline and style refresh.
             // No tag/type work means no writes to read back and no second refresh.
             if(!edit.tags&&!edit.type&&!edit.addedTags.length)return;

@@ -211,6 +211,7 @@ export class LogseqGateway {
   async removeTag(tag) { return this.sdk.Editor.deletePage(entityUuid(tag)); }
   async addBlockTag(uuid, tag) { return this.sdk.Editor.addBlockTag(uuid, entityUuid(tag)); }
   async removeBlockTag(uuid, tag) { return this.sdk.Editor.removeBlockTag(uuid, entityUuid(tag)); }
+  async currentPageUuid() { return entityUuid(await this.read('Editor.getCurrentPage', () => this.sdk.Editor.getCurrentPage())); }
   async block(uuid) { return this.byUuid(uuid); }
   async blocks(uuids, {attributes=null} = {}) {
     const pattern=attributes?'['+['db/id',...attributes].map(identLiteral).join(' ')+']':'[*]';
