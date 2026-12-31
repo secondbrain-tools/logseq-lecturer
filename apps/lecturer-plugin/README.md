@@ -4,9 +4,11 @@ Author native Logseq DB lectures for Logseq Lecturer. The plugin installs typed 
 
 ## Install or update
 
-Extract the release plugin ZIP. In Logseq developer mode, choose **Load unpacked plugin** and select the extracted folder containing package.json. The entry dist/index.js is already compiled; Node.js and npm are not needed to use the package.
+In the Logseq Marketplace, search for **Lecturer** and install it. Check that Lecturer is enabled under **Installed**. Download the matching desktop app from [GitHub Releases](https://github.com/secondbrain-tools/logseq-lecturer/releases). Follow [Install and connect](https://logseq-lecturer.pages.dev/docs/install.html) to prepare a DB graph and connect the app.
 
-For an existing installation, back up the graph, disable the plugin, replace the same plugin folder's contents and reload. Preserve the logseq-lecturer plugin identity. Open Setup to preview and install additive schema updates; plugin reload alone does not migrate graph content. Existing authored values and identities remain in place.
+**Back up an existing graph before updating.** Update a Marketplace installation through Logseq. For a manually loaded plugin only, disable it, replace the contents of its folder with the extracted release ZIP and reload it. Keep the plugin ID `logseq-lecturer`.
+
+[Update both parts together](https://logseq-lecturer.pages.dev/docs/updates.html). Check the graph name and review changes in **Lecturer › Setup**. Reloading the plugin alone leaves the graph unchanged.
 
 The qualified DB host is Logseq 2.0.2. Create or apply Lecture on a page/block and use explicit Chapter and Slide tags for presentation structure. Configure output targets through the typed controls. Enable Logseq's HTTP API and configure its endpoint/token in the Lecturer app before exporting.
 
@@ -20,7 +22,7 @@ Diagnostics inspect native control state without changing graph content. Plugin 
 
 From the suite root: npm run setup, npm run dev:plugin, npm test. Load apps/lecturer-plugin after building. The source docs directory retains historical authoring guides and test records; those records describe their original versions.
 
-See the [suite documentation](https://github.com/staeff777/logseq-lecturer#readme) for current installation, export and release procedures.
+See the [suite documentation](https://logseq-lecturer.pages.dev/docs/) for current installation, export and release procedures.
 
 ## License and source
 

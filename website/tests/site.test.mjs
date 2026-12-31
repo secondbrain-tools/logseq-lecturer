@@ -31,6 +31,11 @@ test('standalone build is reproducible and rejects a missing or corrupted module
   assert.ok(home.includes('href="https://github.com/secondbrain-tools/logseq-lecturer/blob/main/user-doc/README.md">User guide</a>'));
   const dice = await readFile(path.join(cwd,'dist/examples/dice/index.html'),'utf8');
   assert.match(dice,/user-doc\/app-components\.md/);
+  const installation = await readFile(path.join(cwd,'dist/installation/index.html'),'utf8');
+  for (const chapter of ['install','updates','ribbons']) {
+    assert.ok(installation.includes('href="https://github.com/secondbrain-tools/logseq-lecturer/blob/main/user-doc/'+chapter+'.md"'));
+  }
+  assert.doesNotMatch(installation,/href="\/docs\//);
   assert.ok(first['installation/index.html'] && first['examples/dice/presentation/index.html']);
   build();
   assert.deepEqual(await inventory(),first);

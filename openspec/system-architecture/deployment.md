@@ -1,6 +1,6 @@
 # Deployment
 
-Install the plugin ZIP in Logseq. Install the Lecturer app wheel or use the candidate AppImage. Release qualification and publishing are separate operations; see the release guide.
+Logseq installs the Lecturer plugin from the Marketplace. For a manual installation, Logseq loads the extracted plugin ZIP. The desktop app runs separately from the matching release as an AppImage or an installed wheel. Release qualification and publication are separate operations.
 
 The Lecturer app wheel contains the generated public artifact catalog. AppImage includes that same wheel. The release procedure checks the catalog against the reviewed source and file inventory. The default Theme and Suite Default Template are resolved in the installed package. A user-owned catalog can be included through Settings and a copied Template lives at the destination selected by its maintainer. The theme guide explains selection and copying.
 

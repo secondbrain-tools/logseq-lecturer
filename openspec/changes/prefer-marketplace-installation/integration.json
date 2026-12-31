@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "change": "prefer-marketplace-installation",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "2f47cc95905903cd75fb5f0d62b46f420635ac475845a1d4b6a93f27d85738e3"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "532f8ce90361d0fee21d22d892f92b5d5c61b06ca366a2344024928969d14438"
+    },
+    {
+      "path": "design.md",
+      "sha256": "94b901c44f6554e177497e656601b3cbe27adb40caae522705038f840c84ede8"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "9798d654f602c7a70fa9fe150c48d0f729cb7c876ccf06caa4f733cbc1b4b282"
+    },
+    {
+      "path": "evidence/protected-before.sha256",
+      "sha256": "74264b26b9108152626c7168ecd1abd320bac44b4f96de63c2b2e531c44b9c70"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "8ae556dd0872a3bfec01cf222649b343e33ac2714d165fd08c6d79832d11e8cb"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "dd0ade9dd1056d0969b06c1c89bc53efd18956373a33700ba0669dc05f818d43"
+    },
+    {
+      "path": "specs/product-website/spec.md",
+      "sha256": "25df2b5962c0c8b99c80d06cc0c754115c5defc32525df4015d8ab2497242919"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "ecba0c05796944d05f7545229403037c57588a06fb794dced43867f399d19cec"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "aa93d9f95f63fc364aa080147e55f716bc72a986cd1ad21a94c0c03a6a003bd7"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "The website delta awaits separately authorized integration. See design.md, Publication and reconciliation mapping.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "Review the no-change assessments in domain-model-changes.md and architectural-decisions.md against the integration baseline.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Recheck the mapped reader paths, supporting sections, implementation map, definitions, navigation and catalog after integration.",
+    "files": [],
+    "references": [
+      "openspec/catalog.json",
+      "openspec/specs/product-website/spec.md",
+      "openspec/specs/suite-foundation/architecture/implementation-map.md",
+      "openspec/system-architecture/deployment.md",
+      "openspec/system-architecture/glossary.md",
+      "user-doc/install.md",
+      "user-doc/updates.md",
+      "user-doc/ribbons.md",
+      "website/content/installation.md",
+      "README.md",
+      "apps/lecturer-plugin/README.md",
+      "DEVELOPMENT.md"
+    ]
+  }
+}

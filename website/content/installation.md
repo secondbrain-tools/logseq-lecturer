@@ -1,54 +1,32 @@
 # Installation
 
-Logseq Lecturer has two parts. The **Lecturer plugin** adds editing tools to Logseq. The **Logseq Lecturer desktop app** reads the open graph and generates the presentation and PDF.
+Use a native DB graph in **Logseq 2.x**. File-based Markdown graphs are unsupported. The **Lecturer** plugin lets you write your lessons in Logseq. The separate **Logseq Lecturer** desktop app generates slides and PDF handouts.
 
-Use a native DB graph in **Logseq 2.x**. File-based Markdown graphs are unsupported.
+**Already using Lecturer?** Back up your graph and follow the [upgrade instructions](/docs/updates.html) before changing anything.
 
-**Already using Lecturer?** Back up your graph before making changes. Update both parts together and follow the [upgrade instructions](/docs/updates.html) before changing any tags.
+## 1. Install Lecturer from the Logseq Marketplace
 
-## Install from a release
+Open your DB graph and choose **… › Plugins › Marketplace**. Search for **Lecturer** and choose **Install**. Under **Installed**, check that Lecturer is enabled and note the version beside its name.
 
-On Linux x86-64, download `logseq-lecturer-plugin.zip` and the AppImage from the [same release](https://github.com/secondbrain-tools/logseq-lecturer/releases/latest). Follow [Install and connect](/docs/install.html) to load the plugin, prepare your graph and start the app.
+**Can’t find Lecturer?** Logseq may be showing a cached list. Set the Marketplace filter to **All** and choose **⋮ › Refresh lists**. If Lecturer is still missing, quit Logseq completely, reopen it and search for Lecturer again.
 
-If **Lecturer** appears in the Logseq Marketplace, you can install the plugin there and skip the ZIP. Download the [matching desktop app](https://github.com/secondbrain-tools/logseq-lecturer/releases) separately.
+## 2. Get the matching desktop app
 
-## 1. Build both parts from source
+On Linux x86-64, find that version in [GitHub Releases](https://github.com/secondbrain-tools/logseq-lecturer/releases) and download its AppImage. Allow it to run as a program and open it. If the versions differ, get the matching release before preparing your graph.
 
-Start with Git, Node.js 24.15.0, npm, uv and Python 3.13. In a terminal on Linux, run the following commands together.
+## 3. Prepare your graph and connect
 
-```sh
-git clone https://github.com/secondbrain-tools/logseq-lecturer.git
-cd logseq-lecturer
-npm run setup
-npm run build
-```
+In Logseq, open **Lecturer › Setup**. Check the graph name and choose **Review and install**. Back up existing work before you choose **Install now**. Leave the graph open until you see **Up to date**. This can take several minutes.
 
-Look in `dist/` for the plugin ZIP and the desktop app wheel. These are local builds. See the [release guide](/docs/releases.html) for the status checks used for distributed packages.
+Follow [Install and connect](/docs/install.html) to start Logseq’s HTTP API server and create a token. In the desktop app, enter the local API address and token under **File › Settings… › Connection**. Keep the token private.
 
-## 2. Add the plugin to Logseq
+Choose **Save**, then press **F5**. Check for **Logseq: connected** and the name of your graph.
 
-Open a new DB graph for your first test. If you use an existing graph, back it up before installing the schema.
+If Lecturer reports **Inline controls unavailable**, you can [edit blocks in the inspector](/docs/ribbons.html).
 
-1. Extract `dist/logseq-lecturer-plugin.zip`.
-2. Enable developer mode in Logseq and load the unpacked plugin folder containing `package.json`.
-3. Open **Lecturer** in the toolbar. Choose **Review and install**, check the proposed changes, then confirm with **Install now**.
+## Other ways to install
 
-## 3. Start the desktop app
-
-From the repository root, install the wheel in a separate Python environment.
-
-```sh
-uv venv --python 3.13 .venv
-uv pip install --python .venv/bin/python dist/logseq_lecturer-*.whl
-.venv/bin/logseq-lecturer
-```
-
-## 4. Connect your graph
-
-Keep the graph open. In the desktop app, choose **Help › Set up the Logseq HTTP API…** and follow the instructions to enable the server in Logseq.
-
-Enter the endpoint and token in **File › Settings… › Connection**. Keep the token private. It belongs in the desktop app.
-
-Choose **Logseq › Refresh** or press **F5**. Check the connection result in the status line. If the app still says it is disconnected, check that the server is running and that the endpoint and token match.
+- **Manual ZIP installation.** If the plugin is missing from search, get `logseq-lecturer-plugin.zip` and the AppImage from the same published release. Follow [Load the plugin in Logseq](/docs/install.html).
+- **Build from source.** If no matching pair is available, [build both parts on Linux](/docs/install.html) from the same checkout. The [release guide](/docs/releases.html) explains how maintainers verify packages.
 
 [Continue to the user guide](/docs/)
