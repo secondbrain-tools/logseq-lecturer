@@ -5,7 +5,7 @@
   "task": "M1-02",
   "freeze": "M1-07",
   "exportIntegration": "qualified",
-  "schemaVersion": 29,
+  "schemaVersion": 31,
   "sourceTag": {
     "key": "source",
     "name": "Source",

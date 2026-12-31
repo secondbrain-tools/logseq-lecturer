@@ -8,6 +8,10 @@ Both installations use a separately configured Draw.io Desktop for drawings, a h
 
 The Lecturer app wheel contains the generated public artifact catalog. AppImage includes that same wheel. The release procedure checks the catalog against the reviewed source and file inventory. The default Theme and Suite Default Template are resolved in the installed package. A user-owned catalog can be included through Settings and a copied Template lives at the destination selected by its maintainer. The theme guide explains selection and copying.
 
+## Optional presentation services
+
+The installed catalog supplies runtime declarations and a small HTML exercise. The presentation computer supplies the executables or a local Docker CLI and Engine 28 or later over a Unix socket. Docker uses a reviewed local image, a per-launch network, a loopback host port and a bind mount of session files. Image preparation is a separate operator action. An independently operated HTTP(S) endpoint can also provide a service. Generation has no dependency on these providers.
+
 ## Distribution materials
 
 The desktop Help reader uses packaged notices. The AppImage adds the embedded

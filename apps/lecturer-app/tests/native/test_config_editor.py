@@ -259,3 +259,37 @@ def test_only_custom_directories_follows_the_list(editor, tmp_path):
     dialog.root_dirs_listbox.selection_set(0)
     dialog.remove_selected_root_directory()
     assert not dialog.only_custom_var.get() and str(dialog.only_custom_check.cget('state')) == 'disabled'
+
+
+def test_service_settings_keep_reviewed_profiles(editor,monkeypatch):
+    from app.ui.presentation_services import ServiceWindow
+    import time
+    import gc
+    # Finalize any Tk images from earlier tests on the Tk thread.
+    gc.collect()
+    dialog,config,*_=editor
+    window=ServiceWindow(dialog.edit_window,config,save=lambda value:setattr(dialog,'service_settings',value))
+    def wait():
+        deadline=time.monotonic()+10
+        while window.busy and time.monotonic()<deadline:
+            window.update()
+            time.sleep(.02)
+        window.update()
+        assert not window.busy
+    wait()
+    assert window.table.get_children()==('code-server','vite')
+    monkeypatch.setattr('tkinter.messagebox.askokcancel',lambda *args,**kwargs:True)
+    def descendants(parent):
+        for child in parent.winfo_children():
+            yield child
+            yield from descendants(child)
+    def click(text):
+        next(w for w in descendants(window) if isinstance(w,ttk.Button) and w.cget('text')==text).invoke()
+        wait()
+    click('Review and save')
+    assert window.profiles['code-server']['approval']
+    click('Check all')
+    assert 'Not checked' not in window.table.set('vite','result')
+    window.destroy()
+    dialog.save_and_close()
+    assert config.config['presentation-frontend']['service-profiles']['code-server']['provider']=='local'

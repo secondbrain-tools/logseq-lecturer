@@ -206,7 +206,7 @@ def native():
   cwd=root/'tests/e2e'
   run('node','cli.mjs','prepare',cwd=cwd,env=env);run('node','cli.mjs','init',cwd=cwd,env=env)
   try:
-   run(R/'node_modules/.bin/playwright','test','--config','production.config.mjs','release-native.spec.mjs','pipeline-native.spec.mjs','presentation-selection.spec.mjs','content-fit.spec.mjs',cwd=cwd,env=env)
+   run(R/'node_modules/.bin/playwright','test','--config','production.config.mjs','release-native.spec.mjs','pipeline-native.spec.mjs','presentation-selection.spec.mjs','content-fit.spec.mjs','browser-panes.spec.mjs',cwd=cwd,env=env)
   finally:
    diagnostics=R/'build/qualification/native-diagnostics'
    if diagnostics.exists():remove_owned_tree(diagnostics)

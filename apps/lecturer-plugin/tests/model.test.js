@@ -21,7 +21,7 @@ test('raw Datalog and SDK entity representations are supported', () => {
   assert.equal(propertyCardinality({'db/cardinality':':db.cardinality/many'}),'many');
 });
 test('schema validates all shipped tags and fields', async () => {
-  const s = await resolveSchema(definition); assert.equal(s.tags.length,25); assert.ok(s.properties.length > 30);
+  const s = await resolveSchema(definition); assert.equal(s.tags.length,26); assert.ok(s.properties.length > 30);
   const choices = s.properties.flatMap(p => p.choices ?? []); assert.equal(new Set(choices.map(c => c.uuid)).size,choices.length);
 });
 test('inheritance cycle and missing parent are rejected', () => {

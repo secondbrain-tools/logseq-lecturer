@@ -15,7 +15,11 @@ Typst 0.15.0, fonts, renderer resources, contracts and built-in artifacts are pa
 
 The app includes Pele 1.6.0 to render [Mermaid and Bermaid](../../user-doc/supported-content.md#mermaid-and-bermaid) locally in both outputs. The Linux AppImage includes QuickJS-NG to run Pele. With the Python wheel, put QuickJS-NG 0.19.0 on `PATH` as `qjs` for Mermaid and Bermaid. For Draw.io drawings, [configure Draw.io Desktop 32.6.1](../../user-doc/troubleshooting.md#set-up-drawio-ffmpeg-and-chromium) separately with either installation.
 
-Video conversion needs external FFmpeg. PDF exports of Draw.io diagrams and SVGs with HTML labels use Chrome or Chromium, detected automatically or set with `tools.chromium`. These tools receive captured input bytes and private working directories. Optional interactive runtimes, such as code-server, start only after explicit selection when opening a presentation; their executables must be installed separately.
+Video conversion needs external FFmpeg. PDF exports of Draw.io diagrams and SVGs with HTML labels use Chrome or Chromium, detected automatically or set with `tools.chromium`. These tools receive captured input bytes and private working directories. Install optional local programs such as code-server and Vite separately.
+
+For [Live Coding](../../user-doc/presentation-services.md), use **Settings → Services → Configure and check…**. Review the command, enable the service and test it before a presentation. The built-in editor uses an unauthenticated loopback port. Use trusted projects on a private host. The paired Vite preview uses the same session copy at `work/runtimes/code-server/demo`. A fixed Local preview port still expects an independently running program.
+
+Under `presentation-frontend`, `artifact-enabled-runtimes` lists machine permissions. The desktop keeps reviewed provider settings in `service-profiles` and optional per-Lecture choices in `service-selection`. Keep this configuration local. Docker needs local engine access and an explicitly prepared image. External endpoints remain under their operator's control.
 
 ## Install and run
 

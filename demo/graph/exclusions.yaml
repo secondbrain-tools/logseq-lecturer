@@ -6,10 +6,20 @@ types:
   callout: A legacy type. A Block with the view Callout and a tone replaces it.
   question: A legacy type. A Block with a view and a tone replaces it.
   exercise: A legacy type. A Block with a view and a tone replaces it.
+  browser: The interactive Browser examples require live destinations outside the offline graph.
   browser-pane: A Browser Pane shows a page from a server that runs beside the Presentation. The Demo graph has to generate and open from files alone.
   logo: &logo The tour shows the look of the bundled Theme, which has no logo. The user guide describes how to add one.
 
 fields:
+  browser_display: The offline graph omits Browser controls.
+  browser_size: The offline graph omits Browser viewport sizing.
+  browser_height: The offline graph omits custom Browser heights.
+  browser_initial: The offline graph omits initial tabs.
+  browser_locked: The offline graph omits locked panes.
+  browser_session: The offline graph omits shared sessions.
+  browser_page_key: The offline graph omits shared live pages.
+  browser_service: The offline graph runs without a presentation service.
+  browser_source: The offline graph omits external page sources.
   browser_url: A setting of the Browser Pane type, which the Demo graph leaves out.
   domain_preset: A setting of the Browser Pane type, which the Demo graph leaves out.
   project_directory: A setting of the Browser Pane type, which the Demo graph leaves out.

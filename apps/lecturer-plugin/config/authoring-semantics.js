@@ -1,6 +1,6 @@
 /** M1-01 draft semantics. Independent of inspector disclosure and native labels. */
 export function extendAuthoringSemantics(schema) {
-  schema.version=29;
+  schema.version=31;
   for(const key of ['outputs','note_outputs']) {
     const p=schema.properties.find(p=>p.key===key);
     p.choices.push({key:'none',label:'No outputs',help:'Explicitly disables all outputs. Choose this value alone. An unset field uses export defaults.'});
@@ -33,6 +33,12 @@ export function extendAuthoringSemantics(schema) {
   const active={};
   const eq=(property,equals)=>({property,equals}),one=(property,oneOf)=>({property,oneOf}),all=(...all)=>({all}),exists=property=>({property,exists:true});
   const assign=(keys,condition)=>keys.forEach(key=>active[key]=condition);
+  active.browser_height=eq('browser_size','custom');
+  const sourceOrLegacy=value=>({any:[{property:'browser_source',exists:false},eq('browser_source',value)]});
+  active.browser_service=eq('browser_source','service');
+  active.browser_url=sourceOrLegacy('website');
+  active.project_directory=sourceOrLegacy('code-server');
+  assign(['port','domain_preset'],sourceOrLegacy('preview'));
   active.publication_date=eq('date_mode','fixed');active.date_label=eq('date_mode','custom');
   for(const [prefix,mode]of [['','slide_layout'],['shared_','layout_common'],['document_','document_layout']]) {
     const layout=one(mode,['stack','columns','rows','split-x','split-y','centered-stack']);

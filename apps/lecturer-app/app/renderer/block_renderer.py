@@ -261,7 +261,7 @@ class BlockRenderer:
         from app.authoring.behavior import fragment
         html=self.render_node(node,parent_layout=parent_layout)
         from app.authoring.tables import markdown_model
-        if '__background__' in node.settings and (node.source.kind in ('table','browser-pane','contents','bibliography') or markdown_model(node) is not None):
+        if '__background__' in node.settings and (node.source.kind in ('table','browser','browser-pane','contents','bibliography') or markdown_model(node) is not None):
             from .backgrounds import background_layer
             html='<div class="pub-background-host">'+background_layer(self,node,'block')+'<div class="pub-background-content">'+html+'</div></div>'
         behavior=fragment(node)
@@ -273,7 +273,7 @@ class BlockRenderer:
         if kind=='table' or markdown_model(node) is not None:
             from .tables import HtmlTableRenderer
             return (self.table_renderer or HtmlTableRenderer())(node,self)
-        if kind=='browser-pane':
+        if kind in ('browser', 'browser-pane'):
             if self.browser_renderer is None:raise NativeDataError('BROWSER_RENDERER_REQUIRED',node.source.source_uuid)
             previous=getattr(self,'_browser_parent_layout','flow');self._browser_parent_layout=parent_layout
             try:return self.browser_renderer(node,self)

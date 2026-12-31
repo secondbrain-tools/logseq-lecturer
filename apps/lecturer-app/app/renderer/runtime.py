@@ -3,9 +3,9 @@ from importlib import resources
 import hashlib,json
 from app.logseq.native import NativeDataError
 
-NAMES=('reveal.js','reveal.css','notes.js','MARKED-LICENSE.txt','highlight.js','highlight.css','content-fit.js','native-runtime.js','native-runtime.css','native-session.js','libraries.json','REVEAL-LICENSE.txt','HIGHLIGHT-LICENSE.txt')
+NAMES=('reveal.js','reveal.css','notes.js','MARKED-LICENSE.txt','highlight.js','highlight.css','content-fit.js','browser-layout.js','browser-controller.js','browser-view.js','native-runtime.js','native-runtime.css','native-session.js','libraries.json','REVEAL-LICENSE.txt','HIGHLIGHT-LICENSE.txt')
 # Lecturer-owned runtime files; the pinned third-party digests in libraries.json exclude them.
-OWNED={'content-fit.js','native-runtime.js','native-runtime.css','native-session.js','libraries.json'}
+OWNED={'content-fit.js','browser-layout.js','browser-controller.js','browser-view.js','native-runtime.js','native-runtime.css','native-session.js','libraries.json'}
 
 def runtime_resources(bundle=None):
     from .resource_bundle import resource
@@ -20,4 +20,9 @@ def runtime_resources(bundle=None):
 def stage_runtime_html(html):
     if html.count('</head>')!=1 or html.count('</body>')!=1:raise NativeDataError('RUNTIME_HTML_BOUNDARY_INVALID')
     html=html.replace('</head>','<link rel="stylesheet" href="resources/runtime/reveal.css"><link rel="stylesheet" href="resources/runtime/highlight.css"><link rel="stylesheet" href="resources/runtime/native-runtime.css"></head>')
-    return html.replace('</body>','<script src="resources/runtime/reveal.js"></script><script src="resources/runtime/notes.js"></script><script src="resources/runtime/native-session.js"></script><script src="resources/runtime/content-fit.js"></script><script src="resources/runtime/native-runtime.js"></script></body>')
+    scripts = ['reveal.js','notes.js','native-session.js','content-fit.js']
+    if ' data-browser-plan="' in html:
+        scripts += ['browser-layout.js','browser-controller.js','browser-view.js']
+    scripts.append('native-runtime.js')
+    tags = ''.join(f'<script src="resources/runtime/{name}"></script>' for name in scripts)
+    return html.replace('</body>', tags + '</body>')

@@ -71,6 +71,10 @@ class LiveServerUI:
         return self.live_server.publisher.root
     def preview_presentation(self,identity,config):
         self.ensure_live_server_for_current_selection()
-        url=self.live_server.open_publication(publication_identity(identity),enabled_runtimes=self.app.yaml_config.get_artifact_enabled_runtimes());webbrowser.open(url);return url
+        from app.presentation.service_catalog import opening_options
+        key=publication_identity(identity)
+        url=self.live_server.open_publication(key,enabled_runtimes=self.app.yaml_config.get_artifact_enabled_runtimes(),**opening_options(config,key))
+        webbrowser.open(url)
+        return url
     def copy_server_url(self):
         if self.is_live_server_running():self.app.clipboard_clear();self.app.clipboard_append(self.live_server.url)

@@ -67,6 +67,7 @@ class ArtifactManifest:
     scope: str | None = None
     ui_label: str | None = None
     start: tuple[str, ...] = ()
+    service: Mapping = field(default_factory=dict)
     health_url: str | None = None
     same_origin_path: str | None = None
     env: dict[str, str] = field(default_factory=dict)
@@ -97,7 +98,7 @@ class ArtifactManifest:
         if self.include_paths is not None:object.__setattr__(self,'include_paths',tuple(self.include_paths))
         for name in ('theme_tokens','tokens','fonts'):
             if isinstance(getattr(self,name),Mapping):object.__setattr__(self,name,immutable(dict(getattr(self,name))))
-        for name in ('entrypoints','scripts','env','tools','authoring_defaults','resources'):
+        for name in ('entrypoints','scripts','env','tools','service','authoring_defaults','resources'):
             object.__setattr__(self,name,immutable(dict(getattr(self,name))))
         for name in ('aliases','outputs','dependencies','mounts','component_ids','keyboard_component_ids',
                      'html_head','html_head_raw','html_body_end','html_body_end_raw','start','presentation_libs','presentation_inject_html'):

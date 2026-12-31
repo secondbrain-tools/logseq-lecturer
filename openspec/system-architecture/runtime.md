@@ -50,6 +50,20 @@ The loaded editing model also supplies a pure ribbon description for header cont
 
 `logseq-lecturer generate` loads the desktop settings, or the file named by `--config` or `LOGSEQ_LECTURER_CONFIG`, and validates them before it connects. It connects through the same gateway and refreshes the same Lecture selection as the desktop list. It resolves each Lecture reference to exactly one Lecture key, or stops with a reference error before any write. The request then follows the desktop Generate path through `NativeProcessor`, so incremental decisions, staging, direct installation and its interruption recovery are identical. With `--into`, an explicit build writer claims the destination before staging and installs the build flat into that folder, keeping its bookkeeping under `.lecturer`. Check lecture captures and prepares the same request without creating a job or writing output. `watch` and `preview` reuse automatic generation and the preview service until SIGINT or SIGTERM.
 
+## Present browser panes
+
+During Plan output, Publishing filters entries by target, resolves the initial splits and checks shared destinations. A Presentation carries the initial tree and public addresses. The Document keeps the ordered explanations and website links. The private runtime specification binds each source UUID to its session inputs.
+
+Reveal establishes the Slide occurrences before the browser view attaches. Selecting a tab submits a command to the occurrence controller. The layout function checks locks and capacity, then the view replaces the controls and measures the visible page positions. A deck owns the frames independently of those controls. Unopened tabs allocate no frame. A session name and a page key let matching occurrences use the same live page on different Slides.
+
+Preview supplies runtime destinations after it verifies the delivery. The code-server working copy belongs to that session. Expiry or a changed binding removes affected frames. A Presentation with Browser Panes reloads as a complete deck on live replacement. The existing text-only update path remains available to compatible decks without Browser Panes.
+
+## Run presentation services
+
+Publishing captures the runtime manifests, resource hashes and pane references during generation. The desktop supplies local permissions, reviewed profiles and the Lecture selection at opening. The Preview controller resolves these against the authorized delivery. It separates live Preview from each pinned opening, even for the same delivery in the same browser. A failed launch requires a fresh opening. Lease renewal cannot launch a service. It copies verified resources into the session and starts prerequisites first. The editor and Vite share the selected project directory. A successful readiness probe supplies the corresponding Browser Pane binding.
+
+The desktop controls the in-process Preview directly and uses authenticated requests for the detached server. A restart can replace one binding while preserving independent frames. Session shutdown releases managed processes and containers and removes the connection to external services. Recovery checks recorded ownership before removing abandoned instances.
+
 ## Interactive slide components
 
 Publishing resolves visible App Component blocks against the selected apps

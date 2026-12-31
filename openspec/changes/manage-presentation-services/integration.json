@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "change": "manage-presentation-services",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "c64229e80aed7a975aa594473261909503c41f8e1f7ac1d9369d9fc1d95f15ef"
+    },
+    {
+      "path": "README.md",
+      "sha256": "8d04fff2e155e11931c4c3b0eabc8ebc728ca0ade03c9765a61b7ab79d6d9bfd"
+    },
+    {
+      "path": "architectural-decisions/ADR-presentation-services-001.md",
+      "sha256": "6e7a36e5d224e6abefbd1b9a7d7e5dae3d94ab980bb2e616148eb4302d053848"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "2666bd41afa481671628ebf3d48a35b630d7ae1bf2b3c65a5e719c56b0350407"
+    },
+    {
+      "path": "design.md",
+      "sha256": "d7490c40480101987eeb1889a74dde73708042f466e8ab7f38d19cdededaae18"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "85629cc8c32dc32d6480fb890de8b68ec956714b6294a4d585517c63d1b9707c"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "50a4f3c00a9f8bd067ec5f59ec9661894092e5db2967121be99ca4a0eed45b39"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "a7df054e7ac7e66ea6c1caf04687fc747311dcb018fd2144996423803862527a"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "9e75696f5050cebbcfd1fc539d7088df9339f2011b844596ce39ee2cf4281c66"
+    },
+    {
+      "path": "specs/presentation-services/spec.md",
+      "sha256": "6de86df1b2441579d643f32da7eaa4b646b996f6a96f2d31a639e5da1aadc785"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "5396251ad5745411691e5ffb966f20987688adefdd880156cbc2f207c6a3633b"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "775cbaf5559f7bd20ec9f8348cf0b0e1af02703b1ac1dbaaec1e78e022928634"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "Separate authorization is pending for integration of specs/presentation-services/spec.md against the current baseline. See design.md#publication-and-reconciliation.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "The proposed decision and protected model, contract and implementation map publication await authorization. See domain-model-changes.md#publication-mapping, architectural-decisions.md#records-and-publication-mapping and design.md#prepared-companion-text.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Reconcile the catalog, language links, handbook indexes, configuration and API references after publication as mapped in design.md#publication-and-reconciliation. See verification.md for outstanding qualification.",
+    "files": [],
+    "references": []
+  }
+}

@@ -35,8 +35,9 @@ const appFields = new Map();
 const appTypes = new Map();
 for (const revision of revisions) {
  if (!revision.producerProjections && !revision.candidateProducerProjections) continue;
- for (const {after, keys} of revision.insertProperties ?? []) {
+ for (const {owner, after, keys} of revision.insertProperties ?? []) {
   for (const type of appTypes.values()) {
+   if (owner && owner !== type.key) continue;
    const added = keys.filter(key => revision.fields.some(f => f.key === key && f.allowedTypes.includes(type.key)));
    if (!added.length) continue;
    const index = type.properties.indexOf(after);

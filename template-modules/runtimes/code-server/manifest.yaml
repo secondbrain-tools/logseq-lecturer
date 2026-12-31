@@ -7,3 +7,5 @@ output-root: runtimes/code-server
 start: [code-server, --bind-addr, "127.0.0.1:{port}", --auth, none, "{session_dir}/work"]
 health-url: /healthz
 stop-mode: terminate
+service:
+  version-args: [--version]

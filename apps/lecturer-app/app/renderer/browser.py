@@ -1,18 +1,43 @@
-"""BrowserPane values are data; explicit runtime sessions resolve destinations."""
+"""Escaped presentation shell. Runtime bindings are delivered separately."""
 from html import escape
-from urllib.parse import urlsplit
-from app.logseq.native import NativeDataError
+import json
 
-def browser_data(node):
-    s=node.settings;url=s.get('browser.url')
-    if url and (urlsplit(url).scheme not in ('http','https') or not urlsplit(url).hostname or urlsplit(url).username is not None or urlsplit(url).password is not None or any(ord(c)<32 for c in url)):raise NativeDataError('BROWSER_URL_INVALID',node.source.source_uuid)
-    port=s.get('browser.port')
-    if port is not None and (type(port)is not int or not 0<port<=65535):raise NativeDataError('BROWSER_PORT_INVALID',node.source.source_uuid)
-    return {'sourceUuid':node.source.source_uuid,'url':url,'domainPreset':s.get('browser.domainPreset'),'project':s.get('browser.project',''),'port':port,'icon':s.get('browser.icon','')}
+from app.authoring.browser_layout import browser_data, plan_browser
+from app.logseq.native import plain
 
-def browser_pane(node,renderer):
-    data=browser_data(node);attr=lambda value:escape(str(value),quote=True)
-    source=' src="'+attr(data['url'])+'"' if data['url'] else ''
-    title=node.source.title or 'Browser'
-    view,tone,styles,status=renderer.appearance(node,parent_layout=getattr(renderer,'_browser_parent_layout','flow'))
-    return '<div id="'+attr(node.occurrence.anchor)+'" class="pub-node pub-browser-pane pub-view-'+view+' pub-tone-'+tone+'" style="'+attr(';'.join(styles))+'" data-browser-node="'+attr(data['sourceUuid'])+'" data-project="'+attr(data['project'])+'" data-domain="'+attr(data['domainPreset'] or '')+'">'+status+'<div class="pub-browser-label">'+('<span class="pub-browser-icon" aria-hidden="true">'+attr(data['icon'])+'</span> ' if data['icon'] else '')+renderer.body(node)+'</div><iframe class="pub-browser-frame"'+source+' title="'+attr(title)+'" referrerpolicy="no-referrer" loading="lazy"></iframe>'+renderer.children(node)+renderer.notes(node)+'</div>'
+
+def browser_pane(node, renderer):
+    plan = node.settings.get('__browser__') or plan_browser(node)
+    mode = plan['display']
+    view, tone, styles, status = renderer.appearance(node, parent_layout=getattr(renderer, '_browser_parent_layout', 'flow'))
+    label = notes = extra = children = fallback = ''
+    if plan['height']:
+        styles.append('--browser-height:' + plan['height'])
+    if mode == 'legacy':
+        data = browser_data(node)
+        icon = '<span class="pub-browser-icon" aria-hidden="true">' + escape(data['icon']) + '</span> ' if data['icon'] else ''
+        label = '<div class="pub-browser-label">' + icon + renderer.body(node) + '</div>'
+        if not data['source']:
+            extra = ' data-project="' + escape(data['project']) + '"'
+        if data['url']:
+            fallback = ('<noscript><iframe class="pub-browser-frame" src="' + escape(data['url']) +
+                        '" title="' + escape(node.source.title or 'Browser') + '" referrerpolicy="no-referrer" loading="lazy"></iframe></noscript>')
+
+    def content(item):
+        nonlocal notes
+        notes += renderer.notes(item)
+        anchor = item.occurrence.anchor
+        if item.source.kind == 'browser-pane':
+            body = renderer.children(item) if item.children else ''
+            if item is node:
+                return body
+            return '<div id="' + anchor + '" data-browser-caption hidden>' + body + '</div>'
+        body = ''.join(content(child) for child in item.children)
+        return body if item is node else '<span id="' + anchor + '"></span>' + body
+
+    children = content(node)
+    config = escape(json.dumps(plain(plan), separators=(',', ':'), allow_nan=False))
+    return (f'<div id="{node.occurrence.anchor}" class="pub-node pub-browser-pane pub-view-{view} pub-tone-{tone}" '
+            f'style="{escape(";".join(styles))}" data-browser-node="{node.source.source_uuid}" '
+            f'data-browser-size="{plan["size"]}" data-browser-plan="{config}"{extra}>'
+            f'{status}{label}<div class="pub-browser-surface">{fallback}</div>{children}{notes}</div>')

@@ -58,6 +58,24 @@ export async function typeContext(node,inv,edges,gateway) {
   return owner?tagKeyClosure(directTagIds(owner),new Map([...inv.tags].map(([key,e])=>[entityId(e),key])),edges):[];
 }
 
+export async function browserContext(node,inv,edges,gateway) {
+  const seen=new Set();
+  const known=new Map([...inv.tags].map(([key,e])=>[entityId(e),key]));
+  let direct;
+  while(node){
+    const id=referenceIds(attr(node,'block/parent'))[0];
+    if(id==null||seen.has(id))break;
+    seen.add(id);
+    node=await gateway.pull(id);
+    if(!node)throw Error('Browser parent unavailable. Refresh before editing.');
+    const types=tagKeyClosure(directTagIds(node),known,edges);
+    direct??=types;
+    if(types.includes('browser'))return {$insideBrowser:true,$context:direct,$browserOwner:entityUuid(node)};
+    if(!types.includes('group'))break;
+  }
+  return {$insideBrowser:false,$context:direct??[]};
+}
+
 export async function outlineModel(node,schema,inv,gateway,edges) {
   node=structuredClone(node);
   const known=new Map([...inv.tags].map(([key,e])=>[entityId(e),key]));
@@ -94,7 +112,8 @@ export async function outlineModel(node,schema,inv,gateway,edges) {
     if(state.conflict)conflict='Multiple Lecturer block types. Select one type to resolve.';
     // Actual tag governs fields. Never pretend that an unsynchronized native choice is applied.
     values.block_type=state.key;
-    values.$context=await typeContext(node,inv,edges,gateway);
+    if(['browser-pane','group'].includes(state.key))Object.assign(values,await browserContext(node,inv,edges,gateway));
+    else values.$context=await typeContext(node,inv,edges,gateway);
   }
   Object.assign(values,withContentContext(values,node,types,media));
   if(types.includes('slide')||types.includes('chapter')){
@@ -192,6 +211,17 @@ export async function saveOutlineField({gateway,installer,schema,inv,model,graph
       if(!slideDefinition||entityId(slideDefinition)!==entityId(inv.tags.get('slide'))||entityIdent(slideDefinition)!==entityIdent(inv.tags.get('slide'))||attr(slideDefinition,'logseq.property/deleted-at')!=null)throw new Error('Slide schema definition changed. Refresh Setup before editing.');
       if(!definition||entityId(definition)!==entityId(property)||entityUuid(definition)!==entityUuid(property)||entityIdent(definition)!==entityIdent(property)||attr(definition,'logseq.property/deleted-at')!=null||propertyType(definition)!==spec.type||propertyCardinality(definition)!==spec.cardinality)throw new Error('Property schema definition changed. Refresh Setup before editing.');
       if(input!=null&&input!==''&&!fieldIsRelevant(spec,current.values))throw new Error('This field is no longer applicable to the content. Refresh and reopen formatting.');
+    }
+    if(spec.export?.path?.startsWith('browser.')){
+      const latest=await outlineModel(node,schema,inv,gateway,edges);
+      if(!latest||!fieldIsRelevant(spec,latest.values)||
+          JSON.stringify(attr(node,'block/parent'))!==JSON.stringify(attr(model.node,'block/parent'))||
+          model.values && model.values.$browserOwner!==latest.values.$browserOwner)
+        throw Error('Browser placement or source changed. Refresh before saving.');
+      if(key==='browser_initial' && input==='tab' && latest.values.browser_locked)
+        throw Error('Unlock this pane before switching to Tab only.');
+      if(key==='browser_locked' && input===true && latest.values.browser_initial==='tab')
+        throw Error('Choose Shown before locking a Tab only pane.');
     }
     if(spec.deprecated)throw new Error('Retired Lecturer field: use Native fields to inspect preserved data.');
     const oldValue=await readOutlineField(node,spec,inv,gateway);

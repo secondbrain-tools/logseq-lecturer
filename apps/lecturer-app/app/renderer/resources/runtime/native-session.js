@@ -10,35 +10,49 @@
     stop();
     delete document.documentElement.dataset.lecturerSession;
     const endpoint='/api/session/'+context.graphKey+'/'+context.publicationUuid+'/'+context.generationId;
-    let stopped=false,timer;
+    const pin=new URLSearchParams(location.search).get('pin');
+    const scope=pin && uuid.test(pin) ? '?pin='+pin : '';
+    let stopped=false,timer,expiry,request=0;
+    function revoke(){
+      clearTimeout(expiry);
+      window.LecturerSession.current=null;
+      document.documentElement.dataset.lecturerSession='unavailable';
+      window.dispatchEvent(new CustomEvent('lecturer-session-config',{detail:null}));
+    }
     async function refresh(){
+      const sequence=++request;
+      try{return await readConfig(sequence);}
+      catch(error){
+        if(!stopped && sequence===request)revoke();
+        throw error;
+      }
+    }
+    async function readConfig(sequence){
       if(stopped)return;
-      const response=await fetch(endpoint,{credentials:'same-origin',cache:'no-store'});
+      const response=await fetch(endpoint+scope,{credentials:'same-origin',cache:'no-store'});
       if(!response.ok)throw Error('Runtime session unavailable');
       const config=await response.json();
-      if(stopped)return;
+      if(stopped||sequence!==request)return;
       if(config.graphKey!==context.graphKey||config.publicationUuid!==context.publicationUuid||config.generationId!==context.generationId||config.state!=='active'||!Number.isFinite(config.expiresAt)||config.expiresAt*1000<=Date.now())throw Error('Runtime session context mismatch');
-      for(const pane of document.querySelectorAll('[data-browser-node]')){
-        const settings=config.browsers[pane.dataset.browserNode],frame=pane.querySelector('iframe.pub-browser-frame');
-        if(!settings||!frame||!settings.url)continue;
-        const url=new URL(settings.url,location.href);
-        if(!['http:','https:'].includes(url.protocol)||url.username||url.password)throw Error('Invalid browser destination');
-        if(frame.src!==url.href)frame.src=url.href;
-        pane.dataset.runtimeState='ready';
-      }
+      clearTimeout(expiry);
+      window.LecturerSession.current=config;
+      expiry=setTimeout(revoke,Math.min(2147483647, config.expiresAt*1000-Date.now()));
       document.documentElement.dataset.lecturerSession='ready';
       window.dispatchEvent(new CustomEvent('lecturer-session-config',{detail:config}));
       return config;
     }
     async function heartbeat(){
       if(stopped)return;
-      try{await fetch(endpoint+'/renew',{method:'POST',credentials:'same-origin',cache:'no-store'});await refresh();}
-      catch{if(!stopped)document.documentElement.dataset.lecturerSession='unavailable';}
+      try {
+        const response=await fetch(endpoint+'/renew'+scope,{method:'POST',credentials:'same-origin',cache:'no-store'});
+        if(!response.ok)throw Error('Runtime session unavailable');
+        await refresh();
+      } catch { if(!stopped)revoke(); }
       if(!stopped)timer=setTimeout(heartbeat,20000);
     }
-    stop=()=>{stopped=true;clearTimeout(timer);};
+    stop=()=>{revoke();stopped=true;clearTimeout(timer);};
     window.LecturerSession={refresh,rebind:bind,context:Object.freeze({...context})};
-    refresh().catch(()=>{if(!stopped)document.documentElement.dataset.lecturerSession='unavailable';});
+    refresh().catch(()=>{});
     timer=setTimeout(heartbeat,20000);
   }
   bind(JSON.parse(raw));

@@ -33,6 +33,8 @@ def forbidden(src,target):
   return 'release-policy-outward'
  if src=='scripts.license_review' and target not in ('collections','collections.Counter'):
   return 'release-review-outward'
+ if src=='app.application.presentation_services' and _within(target,('subprocess','socket','urllib.request','docker','pathlib','shutil')):
+  return 'service-policy-outward'
  a,b=layer(src),layer(target)
  if _within(src,TK_FREE) and _within(target,('tkinter','app.ui','app.gui')):return 'toolkit-in-cli'
  if (src=='app.gui' or src.startswith('app.ui.') and src!='app.ui.ui_calls') and any(target==x or target.startswith(x+'.') for x in ('app.logseq.gateway','app.logseq.repository','app.native_processor','app.artifacts.publisher','app.renderer','app.compiler')):return 'driving-bypass'
@@ -77,6 +79,16 @@ def findings(root=ROOT):
 
 def check(root=ROOT):
  modules,found=findings(root);p=root/'scripts/architecture-exceptions.json';exceptions=json.loads(p.read_text())['edges']
+ policy='app.application.presentation_services'
+ if policy not in modules or 'app.presentation.service_providers' not in modules:raise ValueError('Missing service boundary')
+ for fixture in ('import subprocess as run','from tkinter import Button','from ..presentation import service_providers','importlib.import_module("docker")'):
+  if not any(forbidden(policy,t) for t in imports(fixture,policy)):raise ValueError('Service dependency control failed')
+ planner='app.authoring.browser_layout'
+ if planner not in modules:raise ValueError('Browser planner missing from production graph')
+ for fixture in ('from ..renderer import browser as view', 'import app.renderer as view',
+                 'importlib.import_module("app.renderer.browser")','if TYPE_CHECKING:\n from app.renderer import browser'):
+  if not any(forbidden(planner,t)=='core-outward' for t in imports(fixture,planner)):
+   raise ValueError('Browser planner dependency control failed')
  allowed={(e['source'],e['target'],e['rule']) for e in exceptions}
  for e in exceptions:
   if not all(e.get(k) for k in ['owner','rationale','removalTrigger']):raise ValueError('Incomplete architecture exception')

@@ -148,7 +148,7 @@ def test_runtimes_are_shown_read_only_and_changed_in_settings(root, publisher):
     assert page.runtime_text.get() == 'Presentation runtimes: Code Server'
     assert not any(w.winfo_class() == 'Listbox' for w in _descendants(page))
     page.runtime_button.invoke()
-    assert calls['settings'] == ['presentation']
+    assert calls['settings'] == ['runtime-options']
 
 
 def _descendants(widget):

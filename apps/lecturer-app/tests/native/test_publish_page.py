@@ -868,7 +868,7 @@ def test_artifacts_tab_leads_to_publish_and_to_the_runtime_setting(app):
     editors = [w for w in window.winfo_children() if isinstance(w, tk.Toplevel) and w.title() == 'Settings']
     assert editors
     from app.ui.config_ui import ConfigEditor
-    assert ConfigEditor._last_page == 'presentation'
+    assert ConfigEditor._last_page == 'runtime-options'
     for editor in editors:
         editor.destroy()
 
@@ -1772,7 +1772,7 @@ def test_preview_and_present_tooltips_say_how_they_differ(app):
     assert 'generated slides' in present and 'class' in present
     from app.ui.tooltip import tooltip_text
     assert 'apps, plugins and runtimes' in tooltip_text(window.publish_page.look_boxes['preset'])
-    assert 'open a presentation' in tooltip_text(window.artifacts_page.runtime_button)
+    assert 'presentation services' in tooltip_text(window.artifacts_page.runtime_button)
 
 
 def test_the_disconnected_list_explains_the_automatic_connection_and_offers_help(app):

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "change": "add-interactive-browser-panes",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "c64229e80aed7a975aa594473261909503c41f8e1f7ac1d9369d9fc1d95f15ef"
+    },
+    {
+      "path": "architectural-decisions/ADR-interactive-browser-panes-001.md",
+      "sha256": "3fe993f99f917fdd5071a8eeedacd46e668d593a1b76329e4afaf4aef0035063"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "eb554f1252984ae22327687524af89775dac5ed4ab6fbe41fa439afd2c64b690"
+    },
+    {
+      "path": "design.md",
+      "sha256": "5ce98f375d1277260b969e43c8ebbca1d3166639f282c7ad5ef94518d0366a9a"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "48cbb277210dff99680f98a7ac90f35bf478b98481e505a2600402bc3528a432"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "50a4f3c00a9f8bd067ec5f59ec9661894092e5db2967121be99ca4a0eed45b39"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "a5757ef084099ab51d06871a6c5a42783d907d106aaf896582e12ee96f4c48d6"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "4af1f97bb84119a67ae91286fc015106c3c1bace3f8e0d3e17401843346c4ddc"
+    },
+    {
+      "path": "specs/interactive-browser-panes/spec.md",
+      "sha256": "8944a1971b5d77dba550e872c9ef378fc67737f1ab2a189a971c67ca89b5c1aa"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "459146d8965e4263139c2672a1c30977296b868ce51cf58922dc9ee8b34760a7"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "c10694d935bad4310e8050dc5f930d6e6abc1f3ea8fbfe177f1e2ffd883ac3cc"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "Separate authorization is pending for integration of specs/interactive-browser-panes/spec.md against the current baseline. See design.md#publication-and-reconciliation.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "The proposed decision and protected model, contract and implementation map publication await authorization. See domain-model-changes.md#consequences-and-publication-mapping, architectural-decisions.md#records-and-publication-mapping and design.md#prepared-companion-text.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Reconcile the catalog, language links, handbook indexes, configuration and API references after publication as mapped in design.md#publication-and-reconciliation. See verification.md for outstanding qualification.",
+    "files": [],
+    "references": []
+  }
+}

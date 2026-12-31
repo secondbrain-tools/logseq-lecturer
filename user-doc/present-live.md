@@ -2,6 +2,8 @@
 
 Open your slides with [Preview or Present](present.md#choose-an-action). Click an empty part of the slide to give it keyboard focus. Press **?** to see the shortcuts available in this presentation. Press **Escape** to close the list.
 
+For a live demonstration, [check the services](presentation-services.md#control-a-demonstration), then [switch tabs, group pages and resize splits](browser-panes.md#present-and-rearrange).
+
 ## Keyboard shortcuts
 
 | Key | What it does |

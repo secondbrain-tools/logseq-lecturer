@@ -256,6 +256,9 @@ class PublishPage(ttk.Frame):
         self.output_entry.pack(side="left", fill="x", expand=True)
         self.output_entry.bind("<Return>", self.app.commit_output_folder)
         self.output_entry.bind("<FocusOut>", self.app.commit_output_folder)
+        from app.ui.presentation_services import publish_services
+        self.service_button=ttk.Button(frame,text="Services…",command=lambda:publish_services(self.app))
+        self.service_button.pack(side="left",padx=(8,0))
         self.output_buttons = [
             ttk.Button(frame, text="Change…", command=self.app.browse_export_dir),
             ttk.Button(frame, text="Open folder", command=self.app.open_export_dir),

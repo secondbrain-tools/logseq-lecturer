@@ -1,0 +1,13 @@
+id: vite
+type: runtime
+name: Vite
+scope: presentation
+outputs: [presentation]
+output-root: runtimes/vite
+start: [vite, "{project_dir}", --host, "{host}", --port, "{port}", --strictPort]
+health-url: /
+stop-mode: terminate
+service:
+  version-args: [--version]
+  requires: [code-server]
+  project-from: code-server
