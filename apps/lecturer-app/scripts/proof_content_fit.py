@@ -108,6 +108,9 @@ def slides():
         slide('p-original','Original size stays within the column',[image('p-image','wide',presentation_media_size='original')]),
         slide('q-left','Left-aligned narrow picture',[image('q-image','portrait',media_align='left')]),
         slide('m-plain','Plain text slide',[node('m-plain-text',text='A short paragraph that fits.')]),
+        node('alignment','chapter','Alignment',children=[
+            slide('center','Centered content',[node('center-text',text='A centered paragraph.')],halign='center',valign='center'),
+        ]),
     ]
 
 

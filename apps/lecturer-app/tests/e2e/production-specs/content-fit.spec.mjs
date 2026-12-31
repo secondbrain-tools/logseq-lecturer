@@ -82,6 +82,23 @@ async function measure(page,title){await go(page,title);return settle(page);}
 const aligned=m=>expect(Math.abs(m.contentLeft-m.titleLeft)).toBeLessThanOrEqual(1);
 const unscrolled=m=>expect(m.scrollable).toEqual([]);
 
+test('Slide alignment centers only the content, not the template headings',async()=>{
+ const {page}=await open();
+ await measure(page,'Centered content');
+ const slide=page.locator('section.present');
+ await expect(slide.locator('.pub-slide-header')).toHaveCSS('text-align','left');
+ await expect(slide.locator('.pub-slide-title')).toHaveCSS('text-align','left');
+ const offset=await slide.locator('.pub-content').evaluate(content=>{
+  const body=content.querySelector('.pub-body'),range=document.createRange();
+  range.selectNodeContents(body);
+  const area=content.getBoundingClientRect(),text=range.getBoundingClientRect(),line=body.getBoundingClientRect();
+  return {x:text.x+text.width/2-area.x-area.width/2,y:line.y+line.height/2-area.y-area.height/2};
+ });
+ expect(Math.abs(offset.x)).toBeLessThanOrEqual(1);
+ expect(Math.abs(offset.y)).toBeLessThanOrEqual(1);
+ await page.close();
+});
+
 test('Fixed size: a heading margin no longer shrinks a fitting Slide, and real overflow scales once',async()=>{
  const {page,errors}=await open();
  // The replica of Slide 6 fits. Before this change its H3 cell reported 3 px of
