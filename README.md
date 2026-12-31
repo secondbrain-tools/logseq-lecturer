@@ -15,9 +15,9 @@ Logseq Lecturer has two parts that work together with a native DB graph in Logse
 
 ## Install Lecturer
 
-For Linux x86-64, download `logseq-lecturer-plugin.zip` and the desktop AppImage from the [same release](https://github.com/secondbrain-tools/logseq-lecturer/releases/latest). Follow [Install and connect](user-doc/install.md) to load the plugin, prepare your DB graph and connect the app.
+Search for **Lecturer** in the Logseq Marketplace and install the plugin. On Linux x86-64, download the **Logseq Lecturer** AppImage from the [release matching your plugin version](https://github.com/secondbrain-tools/logseq-lecturer/releases).
 
-If you find **Lecturer** in the Logseq Marketplace, you can install the plugin there and skip the ZIP. You still need the [matching desktop app](https://github.com/secondbrain-tools/logseq-lecturer/releases) to generate slides and PDF handouts.
+Follow [Install and connect](user-doc/install.md) to prepare your DB graph, connect the desktop app or choose another installation method.
 
 ## How it works
 

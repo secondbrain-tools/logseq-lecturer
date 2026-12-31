@@ -9,6 +9,47 @@ import {chromium,expect} from '@playwright/test';
 import {digest} from '../src/files.mjs';
 
 const root = path.join(import.meta.dirname,'../dist');
+const releases = 'https://github.com/secondbrain-tools/logseq-lecturer/releases';
+
+async function checkInstallation(page,base) {
+  function inOrder(text,steps) {
+    let start = 0;
+    for (const step of steps) {
+      const index = text.indexOf(step,start);
+      assert.ok(index >= 0,'Missing or out of order: '+step);
+      start = index + step.length;
+    }
+  }
+  const checkRoute = async content => {
+    const text = await content.innerText();
+    const heading = 'Other ways to install';
+    await expect(content.getByRole('heading',{name:heading})).toBeVisible();
+    const boundary = text.lastIndexOf(heading);
+    const main = text.slice(0,boundary);
+    inOrder(main,['Marketplace','Lecturer','Installed','enabled','version','AppImage',
+      'Setup','Review and install','Install now','Up to date','HTTP API','token','F5','Logseq: connected']);
+    assert.doesNotMatch(main,/developer mode|unpacked|\.zip|npm run/i);
+    inOrder(main,['Marketplace','cached','All','Refresh lists','quit Logseq','search for Lecturer again']);
+    inOrder(text.slice(boundary),['ZIP','logseq-lecturer-plugin.zip','source']);
+    await expect(content.getByRole('link',{name:'GitHub Releases',exact:true})).toHaveAttribute('href',releases);
+  };
+  const article = page.locator('article');
+  await checkRoute(article);
+  const guide = article.getByRole('link',{name:'Install and connect',exact:true});
+  await expect(guide).toHaveAttribute('href','/docs/install.html');
+  await guide.press('Enter');
+  await page.waitForURL(base+'/docs/install.html');
+  const chapter = page.locator('main');
+  await checkRoute(chapter);
+  await expect(chapter.locator('#load-the-plugin-in-logseq')).toBeVisible();
+  await expect(chapter.locator('a[href="ribbons.html#save-your-edits"]')).toBeVisible();
+  await expect(chapter).toContainText('Load unpacked plugin');
+  await expect(chapter).toContainText('npm run build');
+  await page.goBack();
+  await article.getByRole('link',{name:'upgrade instructions'}).press('Enter');
+  await page.waitForURL(base+'/docs/updates.html');
+  inOrder(await chapter.innerText(),['Back up','Marketplace','Check update','unpacked','replace','desktop app','Setup']);
+}
 const mime = {'.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.pdf':'application/pdf','.ttf':'font/ttf','.woff':'font/woff','.txt':'text/plain'};
 
 test('a visitor can try the dice, read the handout and find installation',async t=>{
@@ -83,6 +124,7 @@ test('a visitor can try the dice, read the handout and find installation',async 
     await page.waitForURL(base+'/installation/');
     await expect(page.locator('article')).toContainText('native DB graph');
     await expect(page.locator('article')).toContainText('F5');
+    if (width === 375 || width === 1280) await checkInstallation(page,base);
   }
   for (const width of [320,375,1280]) {
     await page.setViewportSize({width,height:900});
