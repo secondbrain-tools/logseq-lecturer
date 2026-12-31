@@ -1,4 +1,5 @@
 import {RibbonSaves} from './ribbon-saves.js';
+import {structureAction} from './structure-actions.js';
 import {saveTextOnLeave} from './ribbon-text-input.js';
 import {formattingEntry,codeDetail} from './formatting-presentation.js';
 import {ribbonModel,ribbonPosition,fieldValueState,ribbonPlacement,ribbonFieldLabel,ribbonFieldSize,ribbonChoiceLabel,ribbonHelpProperty,ribbonSelectState,ribbonFieldUsesNativeEditor,ribbonControl,ribbonFieldScope,ribbonRetiredValues,ribbonEmptyLabel} from './ribbon-model.js';
@@ -47,7 +48,7 @@ export const OUTLINE_STYLE=`
 .ll-outline-controls .ll-formatting-scope{margin:4px 0 10px;color:var(--ll-c-muted);font-size:12px}
 .ll-outline-controls details[data-ll-code-detail]{flex-basis:100%;margin-top:8px}
 .ll-outline-controls details[data-ll-code-detail]>summary{cursor:pointer;padding:4px 0;color:var(--ll-c-text);font-weight:500}
-.ll-outline-controls{
+.ll-outline-controls,.ll-tag-action,.ll-toolbar-trigger{
  --ll-c-bg:var(--lx-gray-01,var(--ls-primary-background-color,hsl(var(--background,0 0% 100%))));
  --ll-c-text:var(--lx-gray-12,var(--ls-primary-text-color,hsl(var(--foreground,220 15% 15%))));
  --ll-c-muted:var(--lx-gray-11,var(--ls-secondary-text-color,hsl(var(--muted-foreground,220 8% 45%))));
@@ -57,6 +58,29 @@ export const OUTLINE_STYLE=`
  --ll-c-popover:var(--ls-secondary-background-color,var(--lx-gray-02,hsl(var(--popover,0 0% 100%))));
  --ll-c-popover-text:var(--lx-gray-12,var(--ls-primary-text-color,hsl(var(--popover-foreground,220 15% 15%))));
  --ll-c-radius:var(--ls-border-radius-low,var(--radius,5px));
+}
+.block-main-container > button.ll-tag-action{
+ display:inline-flex;align-self:flex-start;align-items:center;gap:4px;flex:none;margin:0 0 0 auto;
+ font:inherit;font-size:.81em;line-height:1.5;min-height:1.85em;white-space:nowrap;cursor:pointer;
+ padding:0 2px 0 8px;border:0;background:transparent;box-shadow:none;color:var(--ll-c-muted);opacity:0;
+}
+.ll-tag-action svg{width:14px;height:14px}
+.block-main-container:hover > button.ll-tag-action,.block-main-container:focus-within > button.ll-tag-action,
+body:not(:has(.block-main-container:hover,.block-main-container:focus-within)) button.ll-tag-action[data-hint]{opacity:1}
+.block-main-container > button.ll-tag-action:enabled:is(:hover,:focus-visible){
+ color:var(--lx-accent-11,var(--ls-link-text-color,hsl(var(--primary,210 70% 45%))));
+}
+.block-main-container > button.ll-tag-action:disabled{opacity:1;cursor:progress}
+.ll-tag-action:disabled svg{display:none}
+.ll-tag-action:disabled::before{content:"…";width:14px;text-align:center}
+.ll-tag-action:disabled:not([data-slow])::before{
+ content:"";height:14px;box-sizing:border-box;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;
+}
+@keyframes ll-tag-spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:no-preference){.ll-tag-action:disabled:not([data-slow])::before{animation:ll-tag-spin .8s linear infinite}}
+.ll-tag-action:focus-visible{outline:2px solid var(--ll-c-focus);outline-offset:2px}
+@media(hover:none){.block-main-container > button.ll-tag-action{opacity:1}}
+.ll-outline-controls{
  font:inherit;font-size:max(.78em,12px);line-height:1.45;margin:0 0 .35rem;padding:0;max-width:100%;color:var(--ll-c-text);color-scheme:inherit
 }
 .ll-outline-controls *,.ll-outline-menu *{box-sizing:border-box}
@@ -145,10 +169,23 @@ export function slideReferenceBadge(doc,model,settings){
 }
 function el(doc,tag,text){const n=doc.createElement(tag);if(text!=null)n.textContent=text;return n;}
 function hostUuid(host){const u=host.getAttribute('originalblockid')||host.getAttribute('blockid');return UUID_RE.test(u??'')?u:null;}
+function tagTarget({graph,uuid}){return JSON.stringify([graph,uuid]);}
+function showTagStatus(button,pending){
+  const label=button.textContent;
+  button.disabled=Boolean(pending);
+  button.toggleAttribute('data-slow',Boolean(pending?.slow));
+  button.setAttribute('aria-busy',String(button.disabled));
+  button.title=pending?'Setting as '+label+'…':'Set as '+label;
+  if(pending?.slow)button.title='Still waiting for Logseq to set this block as '+label+'…';
+  button.setAttribute('aria-label',button.title);
+}
 function owned(host,node){return node.closest(HOST)===host;}
 function modelSignature(model,inv){return JSON.stringify([model.types,model.context,model.values,model.storedValues,model.suggestedAppIds,model.conflict,model.all.map(p=>[p.key,entityTitle(inv.properties.get(p.key))])]);}
 export class OutlineControls {
-  constructor({ribbonSaves=new RibbonSaves(),sdk,gateway,installer,schema,getRuntime,settings,openInspector,visibilityMigration,onMessage=()=>{},hostDocument,getDefaultSettings=()=>({}),onDiagnostics=()=>{}}) {
+  constructor({ribbonSaves=new RibbonSaves(),sdk,gateway,installer,schema,getRuntime,settings,openInspector,visibilityMigration,onMessage=()=>{},hostDocument,getDefaultSettings=()=>({}),onDiagnostics=()=>{},assignTag}) {
+    this.assignTag=assignTag;
+    this.tagButtons=new Map();
+    this.pendingTags=new Map();
     Object.assign(this,{ribbonSaves,sdk,gateway,installer,schema,getRuntime,settings,openInspector,visibilityMigration,onMessage,getDefaultSettings,onDiagnostics});
     this.revision=0;this.snapshot=null;this.modelCache=new Map();this.jobs=new Map();this.pendingHosts=new Set();this.commitQueue=[];this.activeRefreshes=0;this.domTimer=null;this.states=new Map();this.detachedDrafts=new Map();this.timer=null;this.running=false;this.again=false;this.generation=0;this.disposed=false;this.inv=null;this.pendingAuto=new Map();this.activity=null;this.activityTimer=null;this.nativeRequests=new WeakMap();this.busyRetries=0;
     try{this.doc=hostDocument??window.parent.document;}catch{this.doc=null;}
@@ -192,7 +229,7 @@ export class OutlineControls {
         }else if(record.type==='attributes'){
           if(record.attributeName==='class'&&target.matches(HOST)){
             if(target.classList.contains('selected'))this.trackActivity(target);
-            if(this.states.has(target)&&isReferenceSurface(target))hosts.add(target);
+            if((this.states.has(target)||this.tagButtons.has(target))&&isReferenceSurface(target))hosts.add(target);
           }
           if(['blockid','originalblockid','data-property-title'].includes(record.attributeName)||nativeToggle(target)){const host=target.closest(HOST);if(host)hosts.add(host);}
         }else{
@@ -200,10 +237,11 @@ export class OutlineControls {
           if(target.closest?.('.property-k')){const host=target.closest(HOST);if(host)hosts.add(host);}
           for(const node of [...record.addedNodes,...record.removedNodes]){
             if(node.nodeType!==1||node.matches?.('.ll-layout-guide,.ll-outline-menu,.ll-document-fallback'))continue;
-            if(node.matches?.('.ll-outline-controls')&&!record.removedNodes.length)continue;
+            if(node.matches?.('.ll-outline-controls,.ll-tag-action')&&!record.removedNodes.length)continue;
             const host=target.closest?.(HOST);if(host)hosts.add(host);
             if(node.isConnected)add(node);
             else for(const removed of [node,...(node.querySelectorAll?.(HOST)??[])]){
+              this.removeTagButton(removed);
               const state=this.states.get(removed);if(state){this.remove(state);this.states.delete(removed);}
             }
           }
@@ -248,6 +286,78 @@ export class OutlineControls {
         state.mode='minimal';state.autoOpened=false;state.leaveRequested=false;this.render(state,this.inv);
       }
     }
+  }
+  tagAssigned(action){
+    // The verified tag can precede both Start values and the next outline refresh.
+    const target=tagTarget(action);
+    const pending=this.pendingTags.get(target);
+    if(pending){
+      pending.verified=true;
+      clearTimeout(pending.timer);
+      for(const [host,button] of this.tagButtons)if(button.targetKey===target)this.removeTagButton(host);
+    }
+    if(action.key==='publication'){
+      this.hintLecture=action.uuid;
+      this.activity=null;
+    }else if(action.key==='slide')this.hintLecture=null;
+    this.requestAutoEdit(action);
+  }
+  removeTagButton(host){
+    this.tagButtons.get(host)?.remove();
+    this.tagButtons.delete(host);
+  }
+  clearTagButtons(){
+    this.hintLecture=null;
+    for(const host of this.tagButtons.keys())this.removeTagButton(host);
+  }
+  async startTagAssignment(action){
+    const target=tagTarget(action);
+    if(this.pendingTags.has(target))return;
+    const pending={slow:false};
+    const update=()=>{
+      for(const button of this.tagButtons.values()){
+        if(button.targetKey===target)showTagStatus(button,this.pendingTags.get(target));
+      }
+    };
+    this.pendingTags.set(target,pending);
+    update();
+    pending.timer=setTimeout(()=>{pending.slow=true;update();},30_000);
+    try{await this.assignTag(action);}
+    finally{
+      clearTimeout(pending.timer);
+      this.pendingTags.delete(target);
+      update();
+    }
+  }
+  syncTagButton(host,entry,graph){
+    const previous=this.tagButtons.get(host);
+    // Keep keyboard focus while a text edit refreshes the same suggestion.
+    const prior=previous?.action;
+    if(previous?.isConnected && entry.action && prior.graph===graph && prior.uuid===entry.uuid &&
+       prior.key===entry.action.key && prior.parent===entry.action.parent && prior.lecture===entry.action.lecture)return;
+    this.removeTagButton(host);
+    if(!entry.action)return;
+    const row=host.querySelector(':scope > .block-main-container');
+    if(!row || row.isContentEditable)return;
+    const action={...entry.action,graph};
+    const target=tagTarget(action);
+    const pending=this.pendingTags.get(target);
+    if(pending?.verified)return;
+    const button=el(this.doc,'button');
+    button.className='ll-tag-action';
+    button.type='button';
+    button.action=action;
+    button.targetKey=target;
+    button.append(icon(this.doc,'tag'),action.key==='chapter'?'Chapter':'Slide');
+    showTagStatus(button,pending);
+    for(const event of ['pointerdown','mousedown','keydown','keyup','keypress'])button.addEventListener(event,e=>e.stopPropagation());
+    button.addEventListener('click',async e=>{
+      e.stopPropagation();
+      if(button.disabled || this.tagButtons.get(host)!==button || !this.validHost(host) || hostUuid(host)!==action.uuid)return;
+      await this.startTagAssignment(action);
+    });
+    row.append(button);
+    this.tagButtons.set(host,button);
   }
   requestAutoEdit({uuid,graph}){
     if(this.disposed||!this.automatic()||!this.settings().inlineControls||!UUID_RE.test(uuid))return;
@@ -335,7 +445,11 @@ export class OutlineControls {
       ![...this.states.values()].some(state=>uuids.has(state.uuid))&&
       changed.every(row=>{
         const old=this.modelCache.get(row.uuid);
-        if(old?.model||old?.facts&&old.facts.id!==row.id)return false;
+        if(old?.model||old?.action||old?.facts&&old.facts.id!==row.id)return false;
+        if(this.assignTag && row.parent && this.inventory.inv.properties.has('structure')){
+          const owner=this.modelCache.get(row.parent.uuid);
+          if(owner?.model?.types.some(t=>t==='publication'||t==='chapter') || (!owner && old?.facts?.parent!==row.parent.id))return false;
+        }
         if(!row.parent)return !dependencies.has(row.id);
         return plainParagraph(row) && (old?.facts||this.modelCache.get(row.parent.uuid)?.facts?.id===row.parent.id);
       });
@@ -387,7 +501,11 @@ export class OutlineControls {
     if(this.snapshot?.value?.inv?.tags.size===0&&!this.states.size)return;
     const targets=hosts??new Set([...this.doc.querySelectorAll(HOST)]);
     for(const host of targets){
-      if(!this.states.has(host)&&this.modelCache.get(hostUuid(host))?.model===null)continue;
+      const cached=this.modelCache.get(hostUuid(host)),button=this.tagButtons.get(host);
+      if(button && (!this.validHost(host)||button.action.uuid!==hostUuid(host)))this.removeTagButton(host);
+      // Logseq can replace a row without a DB event. A row without a ribbon
+      // may still own a structural action that needs to be mounted again.
+      if(!this.states.has(host)&&cached?.model===null&&!cached.action&&!button)continue;
       if(!this.validHost(host)){
         if(this.states.has(host)&&isReferenceSurface(host))this.pendingHosts.add(host);
         continue;
@@ -397,7 +515,7 @@ export class OutlineControls {
       if(state&&state.uuid===hostUuid(host)&&state.revision===this.revision&&snapshot&&state.graph===snapshot.graph&&!this.installer.busy){
         if(!this.headerPlaced(host,state.root))this.attachRoot(host,state.root);
         this.hideDuplicates(state,snapshot.labels);
-      }else if(!snapshot||state||!this.modelCache.has(hostUuid(host))||this.modelCache.get(hostUuid(host)).model)this.pendingHosts.add(host);
+      }else if(!snapshot||state||!cached||cached.model||cached.action||button)this.pendingHosts.add(host);
     }
     if(this.pendingHosts.size&&!this.domTimer&&this.editDeadline==null)this.domTimer=setTimeout(()=>{this.domTimer=null;if(!this.deferScrollingWindow())void this.refresh(false);},16);
   }
@@ -419,7 +537,7 @@ export class OutlineControls {
     clearTimeout(this.timer);this.timerDue=due;
     this.timer=setTimeout(()=>{this.timer=null;this.editDeadline=null;void this.refresh();},delay);
   }
-  invalidate(){clearTimeout(this.scrollTimer);this.scrollTimer=this.scrollDeadline=this.lastScroll=null;this.dataChanged();this.guides?.clear();this.pendingHosts.clear();this.pendingAuto.clear();this.activity=null;clearTimeout(this.activityTimer);this.menu?.close(false);this.picker?.close(false);this.generation++;this.lastError=null;for(const s of this.states.values())this.remove(s);this.states.clear();this.schedule(220,false);}
+  invalidate(){this.clearTagButtons();clearTimeout(this.scrollTimer);this.scrollTimer=this.scrollDeadline=this.lastScroll=null;this.dataChanged();this.guides?.clear();this.pendingHosts.clear();this.pendingAuto.clear();this.activity=null;clearTimeout(this.activityTimer);this.menu?.close(false);this.picker?.close(false);this.generation++;this.lastError=null;for(const s of this.states.values())this.remove(s);this.states.clear();this.schedule(220,false);}
   remove(state){
     if(state.drafts?.size)this.detachedDrafts.set(JSON.stringify([state.graph,state.uuid]),state.drafts);
     if(state.root.contains(this.menu?.trigger))this.menu.close(false);if(state.root.contains(this.picker?.trigger))this.picker.close(false);state.host.querySelectorAll('.ll-outline-native-duplicate,.ll-outline-native-redundant').forEach(n=>{if(owned(state.host,n))n.classList.remove('ll-outline-native-duplicate','ll-outline-native-redundant');});state.documentFallback?.remove();state.root.remove();state.host.classList.remove('ll-outline-header-host');}
@@ -509,6 +627,7 @@ export class OutlineControls {
         try{
           if(!this.current(snapshot)||graph!==snapshot.graph||!this.validHost(host)||hostUuid(host)!==entry.uuid){resolve(false);continue;}
           let state=this.states.get(host);
+          this.syncTagButton(host,entry,graph);
           if(state&&(state.uuid!==entry.uuid||state.graph!==graph)){this.remove(state);this.states.delete(host);state=null;}
           if(!entry.model){if(state){this.remove(state);this.states.delete(host);}resolve(true);continue;}
           if(!state){state=this.mount(host,entry.model,graph);if(!state){resolve(false);continue;}this.states.set(host,state);}
@@ -518,6 +637,10 @@ export class OutlineControls {
           state.entry=state.signature===signature?entry:null;state.nativeLecturerOnly=entry.lecturerOnly;state.revision=snapshot.revision;
           this.hideDuplicates(state,snapshot.labels);resolve(true);
         }catch(error){resolve(false);this.reportRefreshError(error,snapshot.generation);}
+      }
+      if(this.hintLecture){
+        const first=[...this.doc.querySelectorAll('.ll-tag-action')].find(button=>button.action?.lecture===this.hintLecture);
+        for(const button of this.tagButtons.values())button.toggleAttribute('data-hint',button===first);
       }
       this.guides??=new LayoutGuides(this.doc);this.refreshGuides();
     }catch(error){for(const item of this.commitQueue.splice(0))item.resolve(false);this.reportRefreshError(error,this.generation);}
@@ -538,11 +661,12 @@ export class OutlineControls {
   }
   async refresh(all=true) {
     if(this.disposed||!this.doc)return;
-    if(!this.settings().inlineControls){this.guides?.clear();for(const s of this.states.values())this.remove(s);this.states.clear();return;}
+    if(!this.settings().inlineControls){this.clearTagButtons();this.guides?.clear();for(const s of this.states.values())this.remove(s);this.states.clear();return;}
     if(this.installer.busy){this.schedule(220,false);return;}
     const hosts=all?[...this.doc.querySelectorAll(HOST)]:[...this.pendingHosts];
     this.pendingHosts.clear();
     const candidates=hosts.filter(h=>this.validHost(h));
+    for(const [host,button] of this.tagButtons)if(!this.validHost(host)||hostUuid(host)!==button.action.uuid)this.removeTagButton(host);
     for(const [host,state]of this.states)if(!host.isConnected||isReferenceSurface(host)){this.remove(state);this.states.delete(host);}
     if(!candidates.length){this.refreshGuides();return;}
     this.activeRefreshes++;this.running=true;
@@ -550,6 +674,7 @@ export class OutlineControls {
     try{
       const snapshot=await this.readSnapshot();if(!snapshot||!this.current(snapshot))return;
       if(!snapshot.inv.tags.size){
+        this.clearTagButtons();
         this.guides?.clear();
         for(const state of this.states.values())this.remove(state);
         this.states.clear();
@@ -560,7 +685,7 @@ export class OutlineControls {
         if(snapshot.definitions.has(uuid))return false;
         const entry=this.modelCache.get(uuid),state=this.states.get(host);
         if(!entry)return true;
-        if(!entry.model&&!state)return false;
+        if(!entry.model&&!state&&!entry.action&&!this.tagButtons.has(host))return false;
         if(state?.entry===entry && state.signature && state.uuid===uuid && state.graph===snapshot.graph &&
             !state.viewStale&&!state.saving&&!state.dirty&&!this.pendingAuto.has(uuid)&&
             this.headerPlaced(host,state.root)){
@@ -592,7 +717,8 @@ export class OutlineControls {
             const structural=new StructuralTagResolver(reads,snapshot.nativeInv.tags,this.settings().nativeStructuralTags);
             const context=model?await structural.resolveForNode(model.node):null;
             const structure=model?.types.some(type=>type==='slide'||type==='chapter')?snapshot.structure:null;
-            const entry={uuid,model,facts:parentFacts(node),parents,references,structure,lecturerOnly:model?lecturerOnlyNode(model.node,{...snapshot.nativeInv,structuralContext:context}):false};
+            const action=this.assignTag && !model && node?await structureAction(node,this.schema,snapshot.nativeInv,snapshot.edges,reads):null;
+            const entry={uuid,model,action,facts:parentFacts(node),parents,references,structure,lecturerOnly:model?lecturerOnlyNode(model.node,{...snapshot.nativeInv,structuralContext:context}):false};
             if(this.current(snapshot)){
               if(this.modelCache.size>=1000)this.modelCache.delete(this.modelCache.keys().next().value);
               this.modelCache.set(uuid,entry);
@@ -1063,5 +1189,8 @@ export class OutlineControls {
     if(state.mode==='edit')updateIndicators();
     this.placeDocumentFallback(state);
   }
-  dispose(){clearTimeout(this.scrollTimer);this.doc?.removeEventListener('scroll',this.onScroll,true);disposeRibbonDetails(this.doc);disposePropertyHelp(this.doc);this.guides?.clear();clearTimeout(this.activityTimer);this.pendingAuto.clear();this.doc?.removeEventListener('click',this.onNativeToggle,true);this.doc?.removeEventListener('pointerdown',this.onActivity,true);this.doc?.removeEventListener('focusin',this.onActivity,true);this.doc?.removeEventListener('focusout',this.onFocusOut,true);this.menu?.dispose();this.picker?.dispose();this.disposed=true;this.generation++;clearTimeout(this.timer);clearTimeout(this.domTimer);clearTimeout(this.commitTimer);for(const item of this.commitQueue.splice(0))item.resolve(false);this.baseline=null;this.inventory=null;this.inventoryRead=null;this.modelCache.clear();this.jobs.clear();this.snapshot=null;this.observer?.disconnect();for(const s of this.states.values())this.remove(s);this.states.clear();this.style?.remove();}
+  dispose(){
+    for(const pending of this.pendingTags.values())clearTimeout(pending.timer);
+    this.pendingTags.clear();
+    this.clearTagButtons();clearTimeout(this.scrollTimer);this.doc?.removeEventListener('scroll',this.onScroll,true);disposeRibbonDetails(this.doc);disposePropertyHelp(this.doc);this.guides?.clear();clearTimeout(this.activityTimer);this.pendingAuto.clear();this.doc?.removeEventListener('click',this.onNativeToggle,true);this.doc?.removeEventListener('pointerdown',this.onActivity,true);this.doc?.removeEventListener('focusin',this.onActivity,true);this.doc?.removeEventListener('focusout',this.onFocusOut,true);this.menu?.dispose();this.picker?.dispose();this.disposed=true;this.generation++;clearTimeout(this.timer);clearTimeout(this.domTimer);clearTimeout(this.commitTimer);for(const item of this.commitQueue.splice(0))item.resolve(false);this.baseline=null;this.inventory=null;this.inventoryRead=null;this.modelCache.clear();this.jobs.clear();this.snapshot=null;this.observer?.disconnect();for(const s of this.states.values())this.remove(s);this.states.clear();this.style?.remove();}
 }

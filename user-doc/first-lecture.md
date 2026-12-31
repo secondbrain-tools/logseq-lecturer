@@ -19,7 +19,9 @@ Start in the [graph you connected to the desktop app](install.md#connect-the-des
 The tags below use the standard `ll.` prefix. If your graph uses a different prefix, use it for all four tags.
 
 1. In Logseq, open Search and type **your presentation title**. Choose the option to create a page with that name.
-2. Click the **page title** above the first bullet. At the end of the title, type a space and `#ll.Lec`. Select the existing **ll.Lecture** suggestion.
+2. In the Logseq toolbar, open **Lecturer** and choose **Set page as Lecture**. This adds the installed Lecture tag to the page.
+
+You can also tag the page by hand. Click the **page title** above the first bullet. At the end of the title, type a space and `#ll.Lec`. Select the existing **ll.Lecture** suggestion.
 
 <!-- Capture: tag-search. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Crop 770x265+29+78. -->
 <figure style="break-inside: avoid; margin-inline: 0">
@@ -33,9 +35,9 @@ The tags below use the standard `ll.` prefix. If your graph uses a different pre
 </figcaption>
 </figure>
 
-Click outside the title. You should see **LECTURE** above your page title. If the tag was missing from the list, [check the graph and its setup](troubleshooting.md#my-lecture-is-missing).
+If you typed the tag, click outside the title. You should see **LECTURE** above your page title. If the tag was missing from the list, [check the graph and its setup](troubleshooting.md#my-lecture-is-missing).
 
-3. Choose the pencil **Edit properties** beside the Lecture. The strip of settings that opens is the **ribbon**. It changes depending on what you select.
+3. The strip of settings above the Lecture is the **ribbon**. If it is closed, choose the pencil **Edit properties** beside the Lecture. The ribbon changes depending on what you select.
 4. On the **Lecture** tab, check that **Outputs** shows **Both** and **Structure** shows **Chapters and slides**. Select the missing output if necessary. These choices save as you make them. Use the check mark to finish.
 
 <!-- Capture: lecture-outputs. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Full view. -->
@@ -54,13 +56,17 @@ Click outside the title. You should see **LECTURE** above your page title. If th
 
 Each bullet in Logseq is a block. Indentation tells Lecturer what belongs together. A Slide sits inside a Chapter, and the text you want to show sits inside the Slide.
 
-1. **Name your first chapter.** In the first bullet, write a heading for this part of your talk. Type a space and `#ll.Chapter`, then select the existing tag.
-2. **Add a slide.** At the end of the chapter heading, press **Enter**, then **Tab**. Write your slide title and add `#ll.Slide`.
+1. **Name your first chapter.** In the first bullet, write a heading for this part of your talk. Move the pointer over the row and choose the tag symbol labelled **Chapter** on the right.
+2. **Add a slide.** At the end of the chapter heading, press **Enter**, then **Tab**. Write your slide title. On that row, choose the tag symbol labelled **Slide**.
 3. **Include the slide in both files.** Open the Slide’s pencil. If **Slide type** says **Title**, choose **Standard**. A Title Slide normally appears only on screen. Check that **Visibility** says **Always**, then use the check mark to finish.
 4. **Ask your question.** At the end of the slide title, press **Enter**, then **Tab**. Write the prompt your audience should see. Leave it as ordinary text.
 5. **Add your explanation.** Press **Enter** once so the new bullet lines up with the prompt. Write your answer or a short explanation and add `#ll.Block`. This tag gives the answer its own ribbon.
 
+A small ring replaces the tag symbol while Logseq saves your **Chapter** or **Slide**. If it changes to three dots after 30 seconds, the request is still pending. You can keep working on other blocks.
+
 If a bullet is too far to the right, press **Shift+Tab** at the start of the line to move it back one level.
+
+With **Flat slides**, choose **Slide** directly on a top-level bullet. Changing **Structure** leaves existing tags and indentation in place. If you have turned off inline controls, you can still type `#ll.Chapter` or `#ll.Slide` and select the existing tag.
 
 ## Keep the answer in the handout
 

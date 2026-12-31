@@ -10,7 +10,7 @@ Update Lecturer the same way you installed it.
 Updating the plugin leaves the graph unchanged.
 
 1. Install the desktop app from the [release matching the plugin version](https://github.com/secondbrain-tools/logseq-lecturer/releases). If you cannot find a match, wait before changing the graph.
-2. Open the graph in Logseq. Choose **Lecturer › Setup** and check its name. Keep the existing tag prefix.
+2. Open the graph in Logseq. Choose **Lecturer › Settings… › Setup** and check its name. Keep the existing tag prefix.
 3. [Read the status](#read-the-setup-status) and review the proposed changes. You can cancel the review without changing the graph. If you change a setup option, review again.
 4. If you previously used **Publication**, check the [tag names](#upgrade-from-publication) before confirming. For an update, choose **Update now**. For a first installation on this device, use **Install now** after checking the review.
 5. Wait for **Up to date**. In the desktop app, choose **Logseq › Reload schema** after changes to installed definitions. Generate a familiar Lecture and [check older settings](#check-older-content).

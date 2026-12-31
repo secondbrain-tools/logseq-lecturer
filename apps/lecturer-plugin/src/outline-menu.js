@@ -3,13 +3,14 @@ let nextMenu = 0;
 export {glyph as icon} from './property-glyph.js';
 export class OutlineMenu {
   constructor(doc){this.doc=doc;this.win=doc.defaultView;}
-  open(trigger,items,source) {
+  open(trigger,items,source,fontSource=source) {
     this.close(false);this.trigger=trigger;
     const menu=this.doc.createElement('div');this.menu=menu;menu.className='ll-outline-menu';menu.id=`ll-actions-${++nextMenu}`;menu.setAttribute('role','menu');menu.setAttribute('aria-label','Lecturer actions');
     this.copyTheme=()=>{
       const style=this.win.getComputedStyle(source);
       for(const key of ['--ll-c-bg','--ll-c-text','--ll-c-muted','--ll-c-border','--ll-c-hover','--ll-c-focus','--ll-c-popover','--ll-c-popover-text','--ll-c-radius'])menu.style.setProperty(key,style.getPropertyValue(key));
-      menu.style.fontFamily=style.fontFamily;menu.style.fontSize=style.fontSize;menu.style.colorScheme=style.colorScheme;
+      const font=fontSource===source?style:this.win.getComputedStyle(fontSource);
+      menu.style.fontFamily=font.fontFamily;menu.style.fontSize=font.fontSize;menu.style.colorScheme=style.colorScheme;
     };
     this.copyTheme();
     this.themeObserver=new this.win.MutationObserver(()=>this.copyTheme());

@@ -58,6 +58,82 @@ test('DOM remount keeps the existing editor and dirty draft without database rea
   c.scheduleDOM(new Set([host]));assert.deepEqual(attached,[host,root]);assert.equal(state.drafts.get('title'),'unsaved');assert.equal(calls.graph,0);
   attached=null;host.getAttribute=()=>uuid(2);c.scheduleDOM(new Set([host]));assert.equal(attached,null);clearTimeout(c.domTimer);
 });
+test('a replaced row with a cached tag action is rediscovered even without a ribbon',async()=>{
+  const {c,calls}=fixture(2);
+  const [eligible,plain]=c.doc.querySelectorAll();
+  await c.readSnapshot();
+  const action={uuid:uuid(0),key:'chapter'};
+  c.modelCache.set(uuid(0),{uuid:uuid(0),model:null,action});
+  c.modelCache.set(uuid(1),{uuid:uuid(1),model:null});
+  const received=[];
+  c.syncTagButton=(host,entry)=>received.push([host,entry.action]);
+  c.scheduleDOM(new Set([eligible,plain]));
+  clearTimeout(c.domTimer);
+  assert.deepEqual([...c.pendingHosts],[eligible]);
+  await c.refresh(false);
+  assert.deepEqual(received,[[eligible,action]]);
+  assert.equal(calls.blocks,0);
+});
+test('a pending tag follows the block across remounts, including after 30 seconds',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  const {c}=fixture(0);
+  c.settings=()=>({inlineControls:true,outlineMode:'minimal'});
+  c.doc.createElementNS=()=>({setAttribute(){},append(){}});
+  c.doc.createElement=()=>({
+    isConnected:true,attrs:{},
+    setAttribute(k,v){this.attrs[k]=v;},
+    toggleAttribute(k,on){if(on)this.attrs[k]='';else delete this.attrs[k];},
+    append(icon,label){this.textContent=label;},
+    addEventListener(type,fn){if(type==='click')this.click=()=>fn({stopPropagation(){}});},
+    remove(){this.isConnected=false;}
+  });
+  const mount=(id=0,graph='a',key='slide')=>{
+    const host={isConnected:true,getAttribute:()=>uuid(id),closest:()=>null,querySelector:()=>({append(){}})};
+    c.syncTagButton(host,{uuid:uuid(id),action:{uuid:uuid(id),key}},graph);
+    return c.tagButtons.get(host);
+  };
+  const requests=[];
+  c.assignTag=action=>new Promise(resolve=>requests.push({action,resolve}));
+  const original=mount(),copy=mount(),sibling=mount(1),otherGraph=mount(0,'b');
+  const save=original.click();
+  assert.equal(original.attrs['aria-busy'],'true');
+  assert.equal(copy.disabled,true);
+  assert.equal(sibling.disabled,false);
+  assert.equal(otherGraph.disabled,false);
+  t.mock.timers.tick(29_999);
+  c.clearTagButtons();
+  const replacement=mount();
+  assert.equal(replacement.title,'Setting as Slide…');
+  assert.equal(replacement.disabled,true);
+  t.mock.timers.tick(1);
+  assert.ok('data-slow' in replacement.attrs);
+  const late=mount();
+  assert.ok('data-slow' in late.attrs);
+  await late.click();
+  assert.equal(requests.length,1);
+  c.tagAssigned(requests[0].action);
+  assert.equal(replacement.isConnected,false);
+  assert.equal(late.isConnected,false);
+  assert.equal(mount(),undefined,'a stale row cannot restore the offer during Start values');
+  requests[0].resolve();
+  await save;
+  assert.equal(c.pendingTags.size,0);
+
+  const chapter=mount(2,'a','chapter');
+  const failed=chapter.click();
+  assert.equal(chapter.title,'Setting as Chapter…');
+  // The host reports failures and returns without the verified tag callback.
+  requests[1].resolve();
+  await failed;
+  assert.equal(chapter.disabled,false);
+  assert.equal(chapter.title,'Set as Chapter');
+  const retry=chapter.click();
+  assert.equal(requests.length,3);
+  requests[2].resolve();
+  await retry;
+  t.mock.timers.tick(30_000);
+  assert.equal(chapter.attrs['aria-busy'],'false');
+});
 test('a DOM change has its own urgent queue without postponing a pending data refresh',()=>{
   const {c}=fixture(1);
   try{c.schedule();const slow=c.timer;c.scheduleDOM();assert.ok(c.domTimer);assert.equal(c.timer,slow);}finally{clearTimeout(c.timer);clearTimeout(c.domTimer);}

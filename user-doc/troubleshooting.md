@@ -87,7 +87,7 @@ The app lists up to 50 errors per output in a pass. Before the first run, **Go t
 - **Copy location** includes titles and excerpts. **Technical details** in Problems shows the selected code and identifiers.
 - **Copy** in the Log includes hidden technical details. The [command line](command-line.md) also reports problems under `problems` in JSON.
 
-For plugin issues in Logseq, open **Lecturer › Help › Open diagnostics** or use **Lecturer: diagnostics**. Help also lists tags. Check **Appearance** for editor display options.
+For plugin issues in Logseq, open **Lecturer › Settings… › Help › Open diagnostics** or use **Lecturer: diagnostics**. Help also lists tags. Check **Appearance** for editor display options.
 
 ## Set up Draw.io, FFmpeg and Chromium
 

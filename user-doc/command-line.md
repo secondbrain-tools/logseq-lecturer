@@ -140,7 +140,7 @@ For a Template the result lists each Theme token with its type, its outputs and 
 
 ## Versions
 
-`logseq-lecturer --version` prints one line. `logseq-lecturer version` reports the versions of the app, the plugin it was released with, Typst, Python, the qualified Logseq version and the authoring revision. If Logseq is reachable, it also reports the Logseq version, the installed Lecturer plugin version and whether the graph's Lecturer tags and properties are complete. If they are out of date, open **Lecturer › Setup** in Logseq and choose **Install / update**. `version --check` exits with code 1 if the installed plugin is missing or differs from the one released with the app, or if anything else needs an update, and with code 3 if Logseq is not reachable.
+`logseq-lecturer --version` prints one line. `logseq-lecturer version` reports the versions of the app, the plugin it was released with, Typst, Python, the qualified Logseq version and the authoring revision. If Logseq is reachable, it also reports the Logseq version, the installed Lecturer plugin version and whether the graph's Lecturer tags and properties are complete. If they are out of date, open **Lecturer › Settings… › Setup** in Logseq and choose **Install / update**. `version --check` exits with code 1 if the installed plugin is missing or differs from the one released with the app, or if anything else needs an update, and with code 3 if Logseq is not reachable.
 
 ## Scripts and exit codes
 
