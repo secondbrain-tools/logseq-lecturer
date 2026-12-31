@@ -9,6 +9,11 @@ The toolbar button SHALL open a menu with Settings. On an eligible current page,
 - **WHEN** the author chooses Settings from the Lecturer toolbar menu
 - **THEN** the panel shows the tabs Setup, Start values, Appearance and Help with Setup selected, and no Selected node or Diagnostics tab
 
+#### Scenario: Dismiss the menu during a slow page read
+
+- **WHEN** an author opens the toolbar menu, presses Escape, then resumes editing before the current page is known
+- **THEN** Settings was available immediately, the menu stays closed when the read completes and pressing Enter in the editor leaves the page untagged.
+
 #### Scenario: Open a node's editor
 
 - **WHEN** the author chooses "Lecturer: type and properties" in a block context menu

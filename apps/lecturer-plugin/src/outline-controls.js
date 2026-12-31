@@ -313,7 +313,7 @@ export class OutlineControls {
   async startTagAssignment(action){
     const target=tagTarget(action);
     if(this.pendingTags.has(target))return;
-    const pending={slow:false};
+    const pending={action,slow:false};
     const update=()=>{
       for(const button of this.tagButtons.values()){
         if(button.targetKey===target)showTagStatus(button,this.pendingTags.get(target));
@@ -480,7 +480,7 @@ export class OutlineControls {
   // is mounted, discover the surviving window once after the burst. Bound
   // the delay for a continuous scroll and never postpone active controls.
   deferScrollingWindow(){
-    if(this.lastScroll==null||this.states.size||this.pendingAuto.size||!this.snapshot?.value)return false;
+    if(this.lastScroll==null||this.states.size||this.pendingAuto.size||this.pendingTags.size||!this.snapshot?.value)return false;
     const now=Date.now();
     // A scroll event can arrive between a mutation and the next paint.
     // Recheck the latest scroll time before reading a window that may be gone.
@@ -501,8 +501,17 @@ export class OutlineControls {
     if(this.snapshot?.value?.inv?.tags.size===0&&!this.states.size)return;
     const targets=hosts??new Set([...this.doc.querySelectorAll(HOST)]);
     for(const host of targets){
-      const cached=this.modelCache.get(hostUuid(host)),button=this.tagButtons.get(host);
-      if(button && (!this.validHost(host)||button.action.uuid!==hostUuid(host)))this.removeTagButton(host);
+      const uuid=hostUuid(host),cached=this.modelCache.get(uuid),button=this.tagButtons.get(host);
+      if(button && (!this.validHost(host)||button.action.uuid!==uuid))this.removeTagButton(host);
+      // The write lock blocks normal discovery. Restore only a disabled
+      // indicator from the current graph, even if a DB event cleared the cache.
+      if(this.pendingTags.size && this.lastGraph && this.validHost(host)){
+        const pending=this.pendingTags.get(tagTarget({graph:this.lastGraph,uuid}));
+        if(pending&&!pending.verified){
+          this.syncTagButton(host,{uuid,action:pending.action},this.lastGraph);
+          continue;
+        }
+      }
       // Logseq can replace a row without a DB event. A row without a ribbon
       // may still own a structural action that needs to be mounted again.
       if(!this.states.has(host)&&cached?.model===null&&!cached.action&&!button)continue;
@@ -538,6 +547,7 @@ export class OutlineControls {
     this.timer=setTimeout(()=>{this.timer=null;this.editDeadline=null;void this.refresh();},delay);
   }
   invalidate(){this.clearTagButtons();clearTimeout(this.scrollTimer);this.scrollTimer=this.scrollDeadline=this.lastScroll=null;this.dataChanged();this.guides?.clear();this.pendingHosts.clear();this.pendingAuto.clear();this.activity=null;clearTimeout(this.activityTimer);this.menu?.close(false);this.picker?.close(false);this.generation++;this.lastError=null;for(const s of this.states.values())this.remove(s);this.states.clear();this.schedule(220,false);}
+  graphChanged(){this.lastGraph=null;this.invalidate();}
   remove(state){
     if(state.drafts?.size)this.detachedDrafts.set(JSON.stringify([state.graph,state.uuid]),state.drafts);
     if(state.root.contains(this.menu?.trigger))this.menu.close(false);if(state.root.contains(this.picker?.trigger))this.picker.close(false);state.host.querySelectorAll('.ll-outline-native-duplicate,.ll-outline-native-redundant').forEach(n=>{if(owned(state.host,n))n.classList.remove('ll-outline-native-duplicate','ll-outline-native-redundant');});state.documentFallback?.remove();state.root.remove();state.host.classList.remove('ll-outline-header-host');}

@@ -222,9 +222,12 @@ async function main({ sdk, note }) {
       await ribbonSaves.enqueue(()=>installer.exclusive(async()=>{
         const session=await installer.session();
         const inv=await runtime(true);
-        await assignStructureTag(action,schema,inv,gateway,session);
+        const node=await assignStructureTag(action,schema,inv,gateway,session);
         outline.tagAssigned(action);
-        if(settings.nativeAuthoring)await initializeDefaults(gateway,session,action.uuid,schema,inv,[action.key],append,{overrides:getDefaults(session.token)});
+        if(settings.nativeAuthoring){
+          authoring.acknowledgeTag(node,inv.tags.get(action.key),session.token);
+          await initializeDefaults(gateway,session,action.uuid,schema,inv,[action.key],append,{overrides:getDefaults(session.token)});
+        }
       }));
     } catch(error) {
       journal.error(errorDetails(error));
@@ -235,13 +238,11 @@ async function main({ sdk, note }) {
     }
   }
 
-  let toolbarRequest=0;
   async function openToolbar() {
     const trigger=outline.doc?.querySelector('.ll-toolbar-trigger');
     if(!trigger || !outline.menu)return open();
-    const request=++toolbarRequest;
     if(outline.menu.trigger===trigger)return outline.menu.close();
-    const items=[{label:'Settings…',run:()=>open()}];
+    const showPageAction=outline.menu.openToolbar(trigger,()=>open());
     try {
       const graph=await gateway.graphToken();
       const uuid=await gateway.currentPageUuid();
@@ -250,12 +251,11 @@ async function main({ sdk, note }) {
         const inv=outline.inventory?.graph===graph?outline.inventory.inv:await installer.inventory({tags:schema.tags,properties:[]});
         if(inv.tags.has('publication')){
           const action=await structureAction(await gateway.block(uuid),schema,inv,await gateway.parentEdges(),gateway,true);
-          if(action && graph===await gateway.graphToken())items.unshift({label:'Set page as Lecture',run:()=>assignTag({...action,graph})},{separator:true});
+          if(action && graph===await gateway.graphToken())return showPageAction(()=>assignTag({...action,graph}));
         }
       }
     } catch(error) { note('Page action unavailable: '+errorText(error)); }
-    // The toolbar uses icon sizing. Match Logseq's body text in the menu.
-    if(!disposed && request===toolbarRequest && trigger.isConnected)outline.menu.open(trigger,items,trigger,outline.doc.body);
+    showPageAction(null);
   }
   async function open(tab = 'setup', uuid) {
     if(tab==='toolbar')return openToolbar();
@@ -1218,7 +1218,6 @@ async function main({ sdk, note }) {
   };
   const changes = changeNotice(globalThis.fetch, sdk);
   function closeToolbar(){
-    toolbarRequest++;
     if(outline.menu?.trigger?.matches('.ll-toolbar-trigger'))outline.menu.close(false);
   }
   function toolbarKey(event){
@@ -1253,7 +1252,7 @@ async function main({ sdk, note }) {
     changes.reset();
     hideInstallProgress(); closeReview(); setupResult(''); currentGraph = null; renderSetupStatus();
     authoring.invalidate(); ribbonSaves.invalidate(); installer.graphChanged(); runtimePromise = null; selection = null; selectionToken = null; migrationPreview=null;
-    decorator.reset(); outline.invalidate();
+    decorator.reset(); outline.graphChanged();
     graphProbe = null; await probeGraph();
     if(document.getElementById('defaults').classList.contains('active'))await defaultsUI.load({discard:true});
   })));

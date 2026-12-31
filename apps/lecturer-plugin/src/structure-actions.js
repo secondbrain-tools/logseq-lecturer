@@ -6,18 +6,25 @@ function ordinary(node) {
     !attr(node,'block/closed-value-property') && !attr(node,'logseq.property/created-from-property');
 }
 
+// Check cardinality before referenceIds discards unresolved entries.
+function singleReference(value) {
+  if(Array.isArray(value) && value.length!==1)return null;
+  const [id]=referenceIds(value);
+  return Number.isSafeInteger(id) && id>0?id:null;
+}
+
 async function structure(lecture, schema, inv, reads) {
   const property=inv.properties.get('structure');
   const spec=schema.properties.find(field=>field.key==='structure');
   if(!property || !spec)return null;
   const raw=attr(lecture,entityIdent(property));
   if(raw==null || entityIdent(raw)==='logseq.property/empty-placeholder')return spec.nativeDefaultChoice;
-  const ids=referenceIds(raw);
-  if(ids.length!==1)return null;
-  const choice=spec.choices.find(item=>entityId(inv.choices.get(item.uuid))===ids[0]);
+  const id=singleReference(raw);
+  if(id===null)return null;
+  const choice=spec.choices.find(item=>entityId(inv.choices.get(item.uuid))===id);
   if(choice)return choice.key;
   // Logseq can store a reference to the empty placeholder after a reset.
-  return entityIdent(await reads.pull(ids[0]))==='logseq.property/empty-placeholder'?spec.nativeDefaultChoice:null;
+  return entityIdent(await reads.pull(id))==='logseq.property/empty-placeholder'?spec.nativeDefaultChoice:null;
 }
 
 function structuralRole(node,inv,edges) {
@@ -26,10 +33,10 @@ function structuralRole(node,inv,edges) {
 }
 
 async function parent(node, reads) {
-  const ids=referenceIds(attr(node,'block/parent')??attr(node,'block/page'));
-  if(ids.length!==1 || ids[0]===entityId(node))return null;
-  const row=await reads.pull(ids[0]);
-  return ordinary(row) && entityId(row)===ids[0] ? row : null;
+  const id=singleReference(attr(node,'block/parent')??attr(node,'block/page'));
+  if(id===null || id===entityId(node))return null;
+  const row=await reads.pull(id);
+  return ordinary(row) && entityId(row)===id ? row : null;
 }
 
 // Suggestions use direct native parents. Never infer containment from the rendered depth.
@@ -71,4 +78,5 @@ export async function assignStructureTag(action, schema, inv, reads, session) {
   if(entityUuid(after)!==uuid || !referenceIds(attr(after,'block/tags')).includes(entityId(tag))){
     throw new Error('Could not verify the new tag. Check the block in Logseq.');
   }
+  return after;
 }

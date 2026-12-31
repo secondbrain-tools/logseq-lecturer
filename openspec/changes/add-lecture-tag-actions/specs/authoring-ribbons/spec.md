@@ -13,6 +13,11 @@ An inline action SHALL immediately replace its tag symbol with a waiting indicat
 - **WHEN** an author activates Slide on Predictions and Logseq replaces the row while the request is queued
 - **THEN** the replacement shows the pending Slide without accepting a second request. After 30 seconds it shows an ellipsis. The author can still activate Slide on Results. Once Logseq confirms the tag on Predictions, its action disappears.
 
+#### Scenario: Clear an initialized Slide type
+
+- **WHEN** the first Slide receives the Title Start value through the inline action and the author clears it before the DB notification is processed
+- **THEN** processing the notification leaves Slide type empty and does not repeat the search for the first Slide.
+
 #### Scenario: Organize a page into Chapters
 
 - **WHEN** an author sets Two dice as a Lecture with Chapters and slides and marks Predictions as Chapter

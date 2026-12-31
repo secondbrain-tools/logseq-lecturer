@@ -2,11 +2,19 @@
 
 ## Current conclusion
 
-On 2026-12-31 the isolated Logseq checks confirmed the three new assignments, immediate feedback during assignment and the Settings route in the local plugin. The working tree is based on 9c82470 with the authoring-setup and authoring-ribbons deltas in this change. The final tested plugin fingerprint is 24c03f626ca8dd5f. The checks do not publish the change, establish acceptance or qualify a release.
+On 2026-12-31 the isolated Logseq checks confirmed the three new assignments, immediate feedback during assignment and the Settings route in build d7dbc0b28db6e623. The PR uses base 27efb20 with the authoring-setup and authoring-ribbons deltas in this change. The checks do not publish the change, establish acceptance or qualify a release.
 
-The full suite is not green. The unchanged desktop test at `apps/lecturer-app/tests/native/test_problem_list.py:84` calls `app.generate()` without the required `on_main` argument. Both the test and the signature in `app/gui.py` match HEAD. No desktop code or tests were changed.
+The earlier local full suite exposed a desktop test issue. The unchanged test at `apps/lecturer-app/tests/native/test_problem_list.py:84` calls `app.generate()` without the required `on_main` argument. No desktop code or tests were changed. [Suite CI for the pre-review commit](https://github.com/secondbrain-tools/logseq-lecturer/actions/runs/52956657080) passed.
 
-## Pending assignment checks on 2026-12-31
+## Review corrections on 2026-12-31
+
+The two isolated Logseq tests passed again, including keyboard dismissal, focus and reopening. All 64 plugin test files, project checks and strict validation of 32 OpenSpec items passed. In the controller test a verified Slide caused one search for the first Slide. A queued snapshot and delayed transaction preserved a cleared Slide type, unrelated additions were processed, and removal followed by a new manual addition ran initialization again. Mixed valid and unresolved references produced no offer and a stale action could not write.
+
+In the compiled SDK fixture the earlier delayed toolbar response moved focus from a text field and Enter tagged the simulated page. The corrected menu stayed closed. A delayed write previously lost its busy indicator on row replacement. The replacement now shows it while the write is still blocked. A simulated reset between the first Slide type write and the delayed DB notification previously triggered a second write. The corrected build issued one write. These delay experiments simulate host timing and do not measure throughput on a large graph.
+
+All eight compiled browser checks passed under `npm run test:ribbon --workspace logseq-plugin-lecturer`. The Setup test covers Escape and moving focus outside the pending menu. The outline performance test replaces the row while a native tag request is blocked and checks that the replacement indicator needs no database queries. The protected inventory still matches the recorded after snapshot.
+
+## Pending assignment checks on 2026-12-31 for 24c03f626ca8dd5f
 
 The two host tests below passed again. The Slide check sampled the disabled button, busy accessible label, visible ring and hidden tag symbol in the same click task, then verified the stored tag and absence of the action. All 19 outline performance tests passed. A controlled clock and deferred assignment covered simultaneous copies, row replacement just before 30 seconds, the transition to three dots, graph and sibling isolation, verification before Start values, failure and retry. The native run used a small test graph. The delay test simulated a slow write and did not measure throughput on a large presentation.
 

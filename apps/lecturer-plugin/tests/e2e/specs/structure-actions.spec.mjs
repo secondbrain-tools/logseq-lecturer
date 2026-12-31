@@ -35,6 +35,12 @@ test('Lecture Ribbon opens after toolbar assignment and inline actions tag Chapt
     const menu=page.locator('.ll-outline-menu');
     await expect(menu.getByText('Settings…')).toBeVisible();
     await expect(menu.getByText('Settings…')).toHaveCSS('font-size',await page.locator('body').evaluate(body=>getComputedStyle(body).fontSize));
+    await expect(menu.getByText('Set page as Lecture')).toBeEnabled();
+    await expect(menu.getByText('Settings…')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
+    await expect(toolbar).toBeFocused();
+    await toolbar.press('Enter');
     await menu.getByText('Set page as Lecture').click();
     await tagged(pub,'publication');
     await expect(page.locator('.ll-outline-controls[data-ll-node="'+pub+'"]').first()).toHaveAttribute('data-ll-mode','edit');
@@ -88,6 +94,7 @@ test('Lecture Ribbon opens after toolbar assignment and inline actions tag Chapt
     expect(attr(await editor('getBlock',body),'block/title')).toBe('Roll two dice.');
     await toolbar.press('Enter');
     await expect(menu.getByText('Settings…')).toBeVisible();
+    await expect(menu.getByText('Checking page…')).toHaveCount(0);
     await expect(menu.getByText('Set page as Lecture')).toHaveCount(0);
     await menu.getByText('Settings…').click();
     await expect(frame.locator('#setup')).toBeVisible();

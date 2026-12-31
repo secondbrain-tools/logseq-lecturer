@@ -5,6 +5,7 @@
 - [x] Show pending inline assignments across row replacements and verify slow completion, failure and retry.
 - [x] Exercise policy, dependencies, plugin and isolated host. Review mapped documentation and record results.
 - [x] Prepare the implementation map addition and compare protected snapshots.
+- [x] Verify menu cancellation, a single Start value initialization, row replacement during a write and rejection of ambiguous references.
 
 ## Integration handoff
 

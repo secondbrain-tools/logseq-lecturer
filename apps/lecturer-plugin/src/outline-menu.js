@@ -3,6 +3,26 @@ let nextMenu = 0;
 export {glyph as icon} from './property-glyph.js';
 export class OutlineMenu {
   constructor(doc){this.doc=doc;this.win=doc.defaultView;}
+  openToolbar(trigger,openSettings) {
+    // Reserve the first row so a slow lookup cannot move a new action under
+    // the pointer. Settings receives focus immediately and keeps it.
+    const page={label:'Checking page…',disabled:true};
+    this.open(trigger,[page,{separator:true},{label:'Settings…',run:openSettings}],trigger,this.doc.body);
+    const menu=this.menu;
+    return action=>{
+      if(!menu || this.menu!==menu)return;
+      const button=menu.querySelector('button');
+      if(action){
+        page.run=action;
+        button.textContent='Set page as Lecture';
+        button.disabled=false;
+      }else{
+        button.remove();
+        menu.querySelector('[role=separator]').remove();
+      }
+      this.position();
+    };
+  }
   open(trigger,items,source,fontSource=source) {
     this.close(false);this.trigger=trigger;
     const menu=this.doc.createElement('div');this.menu=menu;menu.className='ll-outline-menu';menu.id=`ll-actions-${++nextMenu}`;menu.setAttribute('role','menu');menu.setAttribute('aria-label','Lecturer actions');

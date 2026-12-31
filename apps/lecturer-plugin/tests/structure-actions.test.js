@@ -34,11 +34,15 @@ test('direct structure decisions never tag descendants or rely on indentation or
   assert.equal(await offer({...heading,'block/link':123}),null);
   assert.equal(await offer({...heading,'db/ident':'logseq.class/Tag'}),null);
   assert.equal(await offer({...heading,'block/parent':[entityId(page),entityId(chapter)]}),null);
+  assert.equal(await offer({...heading,'block/parent':[entityId(page),{uuid:'unresolved'}]}),null);
   assert.equal(await offer(child(g.insert({'block/tags':[id('chapter'),id('publication')]}))),null);
   edges.push([9000,id('slide')]);
   assert.equal(await offer({...heading,'block/tags':[9000]}),null);
   page[field]=flat;
   assert.equal((await offer(heading)).key,'slide');
+  page[field]=[flat,{uuid:'unresolved'}];
+  assert.equal(await offer(heading),null);
+  page[field]=flat;
   assert.equal(await offer(title),null);
   inv.tags.delete('slide');
   assert.equal(await offer(heading),null);
@@ -63,6 +67,8 @@ test('refuse stale page, graph, parent, mode, or newly assigned type before writ
   const heading=child(page),before=g.writes.length;
   const action=await offer(heading);
   await assert.rejects(assign({...action,graph:'other'}),/Graph changed/);
+  heading.parent=[entityId(page),{uuid:'unresolved'}];
+  await assert.rejects(assign(action),/changed/);
   heading.parent=entityId(chapter);
   await assert.rejects(assign(action),/changed/);
   heading.parent=entityId(page);

@@ -3,6 +3,8 @@ import definition from '../config/schema.js';
 import {resolveSchema,entityId,entityIdent,entityUuid} from '../src/model.js';
 import {MemoryGateway,MemoryStore} from './mock-gateway.js';import {SchemaInstaller} from '../src/installer.js';
 import {AuthoringController} from '../src/authoring-controller.js';
+import {initializeDefaults} from '../src/authoring-defaults.js';
+import {assignStructureTag,structureAction} from '../src/structure-actions.js';
 import {authoringSnapshot,snapshotEdit,changedSnapshotIds} from '../src/authoring-changes.js';
 async function setup(options={}){
  const g=new MemoryGateway(),s=await resolveSchema(definition),i=new SchemaInstaller(g,s,new MemoryStore());await i.install('ll.');const inv=await i.inventory(),logs=[];
@@ -31,6 +33,60 @@ test('priming and revisiting existing empty publications are read-only',async t=
 test('clearing defaults is not undone by a subsequent changed-node event',async t=>{
  const {g,c,prop,tag,emit}=await setup();t.after(()=>c.dispose());await c.prime();const n=g.insert({'block/tags':[tag('publication')]});await emit(n);
  delete n[prop('outputs')];await emit(n);n['block/title']='Renamed';await emit(n);assert.equal(n[prop('outputs')],undefined);
+});
+test('one verified Slide addition initializes once across queued snapshots and delayed datoms',async t=>{
+  const {g,c,i,s,inv,prop,tag,choice,emit}=await setup();
+  t.after(()=>c.dispose());
+  const lecture=g.insert({'block/tags':[tag('publication')]});
+  const chapter=g.insert({'block/parent':entityId(lecture),'block/order':'a','block/tags':[tag('chapter')]});
+  const slide=g.insert({'block/parent':entityId(chapter),'block/order':'b'});
+  const other=g.insert({});
+  await c.prime();
+  let scans=0;
+  const tagged=g.taggedNodes.bind(g);
+  g.taggedNodes=ids=>{scans++;return tagged(ids);};
+  const id=entityId(slide),tagId=tag('slide'),field=prop('slide_type');
+  const action=await structureAction(slide,s,inv,await g.parentEdges(),g);
+  await i.exclusive(async()=>{
+    const session=await i.session();
+    const after=await assignStructureTag({...action,graph:session.token},s,inv,g,session);
+    c.notify({blocks:[{id}],txData:[]});
+    c.acknowledgeTag(after,inv.tags.get('slide'),session.token);
+    await initializeDefaults(g,session,action.uuid,s,inv,['slide']);
+    assert.equal(slide[field],choice('slide_type','title'));
+    delete slide[field];
+    other['block/tags']=[tag('publication')];
+    c.notify({blocks:[{id},{id:entityId(other)}],txData:[]});
+  });
+  await c.flush();
+  c.notify({txData:[[id,'block/tags',tagId,1,true]]});
+  await c.flush();
+  assert.equal(slide[field],undefined);
+  assert.equal(scans,1);
+  assert.ok(other[prop('outputs')]);
+  // Only the assigned tag is acknowledged, even on a shared entity.
+  const observed=[];
+  c.onTagged=event=>observed.push(event);
+  slide['block/tags'].push(tag('source'));
+  c.notify({txData:[[id,'block/tags',tagId,1,true],[id,'block/tags',tag('source'),1,true]]});
+  await c.flush();
+  assert.equal(observed.length,1);
+  assert.ok(observed[0].tagKeys.includes('source'));
+  assert.ok(!observed[0].tagKeys.includes('slide'));
+  slide['block/tags']=[tagId];
+  await emit(slide);
+  // A fresh manual addition is independent even if removal and re-addition
+  // are batched together before the controller next reads the node.
+  c.notify({txData:[[id,'block/tags',tagId,2,false],[id,'block/tags',tagId,3,true]]});
+  await c.flush();
+  assert.equal(slide[field],choice('slide_type','title'));
+  assert.equal(scans,2);
+  slide['block/tags']=[];
+  delete slide[field];
+  await emit(slide);
+  slide['block/tags']=[tagId];
+  await emit(slide);
+  assert.equal(scans,3);
 });
 test('page start values honor graph preferences and preserve explicit values',async t=>{
  const {g,c,prop,tag,choice,emit}=await setup({getDefaultSettings:()=>({publication:{outputs:['document'],author:'Default author'}})});t.after(()=>c.dispose());await c.prime();

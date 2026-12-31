@@ -87,9 +87,10 @@ test('a pending tag follows the block across remounts, including after 30 second
     addEventListener(type,fn){if(type==='click')this.click=()=>fn({stopPropagation(){}});},
     remove(){this.isConnected=false;}
   });
-  const mount=(id=0,graph='a',key='slide')=>{
+  const mount=(id=0,graph='a',key='slide',fromDOM=false)=>{
     const host={isConnected:true,getAttribute:()=>uuid(id),closest:()=>null,querySelector:()=>({append(){}})};
-    c.syncTagButton(host,{uuid:uuid(id),action:{uuid:uuid(id),key}},graph);
+    if(fromDOM)c.scheduleDOM(new Set([host]));
+    else c.syncTagButton(host,{uuid:uuid(id),action:{uuid:uuid(id),key}},graph);
     return c.tagButtons.get(host);
   };
   const requests=[];
@@ -102,19 +103,25 @@ test('a pending tag follows the block across remounts, including after 30 second
   assert.equal(otherGraph.disabled,false);
   t.mock.timers.tick(29_999);
   c.clearTagButtons();
-  const replacement=mount();
+  c.lastGraph='a';
+  c.installer.busy=true;
+  c.dataChanged();
+  const remount=()=>mount(0,'a','slide',true);
+  const replacement=remount();
   assert.equal(replacement.title,'Setting as Slide…');
   assert.equal(replacement.disabled,true);
   t.mock.timers.tick(1);
   assert.ok('data-slow' in replacement.attrs);
-  const late=mount();
+  const late=remount();
   assert.ok('data-slow' in late.attrs);
   await late.click();
   assert.equal(requests.length,1);
   c.tagAssigned(requests[0].action);
   assert.equal(replacement.isConnected,false);
   assert.equal(late.isConnected,false);
-  assert.equal(mount(),undefined,'a stale row cannot restore the offer during Start values');
+  assert.equal(remount(),undefined,'a replaced row cannot restore the offer during Start values');
+  assert.equal(mount(),undefined,'a stale read cannot restore the offer during Start values');
+  c.installer.busy=false;
   requests[0].resolve();
   await save;
   assert.equal(c.pendingTags.size,0);
