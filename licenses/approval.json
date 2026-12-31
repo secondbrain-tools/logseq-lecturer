@@ -1,6 +1,6 @@
 {
   "approved": false,
-  "reviewSha256": "b3f8b0d0136a7c6df03cbe458f87f80f83a5ffc4fc1cff4f319899fe9b9686d6",
+  "reviewSha256": "aa0b614539ac89c507f55a63336c69528768a4195739901116c403c88a9b53ee",
   "nativeEvidence": "licenses/provenance.md",
   "pending": [
     "Review the three new first-party Browser scripts in the built products and exported notices before release.",
