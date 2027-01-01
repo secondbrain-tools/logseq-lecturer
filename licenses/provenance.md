@@ -4,6 +4,25 @@ The first technical inspection used the Linux x86_64 build of 0.10.0. The
 inventory reflects the working catalog including Tabler Icons, the Three.js
 subset and Source Sans 3. It does not certify other platforms.
 
+## Project source classification on 2027-01-01
+
+The comparison with `07b076c` retained all external inputs, scopes, terms
+and notice references. The 61 paths in [the source list](project-sources.json)
+cover original renderer and catalog files, host launch settings and the
+generated catalog index. The three Browser scripts use browser APIs. The
+example uses inline styles and system fonts. The catalog supplies launch
+settings for code-server and Vite. Neither executable nor a container image
+ships with the catalog.
+
+The suite build refreshed the bundled notices. Inspection of the wheel and
+source distribution matched the local resources, and the plugin ZIP matched
+the expected license and bundle. An export generated with the installed wheel
+contained the same three scripts, the renderer MIT notice and the Reveal,
+Marked and highlight.js notices. The two runtime manifests and the example
+matched the modules in the checkout. The existing native evidence below
+remains applicable to the unchanged external inputs. AppImage qualification
+for a new release remains a separate check.
+
 ## Linux diagram converters: distribution scope on 2026-12-31
 
 The reviewed distribution keeps Pele and the AppImage's QuickJS-NG runtime

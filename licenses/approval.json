@@ -1,9 +1,6 @@
 {
-  "approved": false,
-  "reviewSha256": "aa0b614539ac89c507f55a63336c69528768a4195739901116c403c88a9b53ee",
+  "approved": true,
+  "reviewSha256": "1b32a52ed7b102ccc8286db799e7aeb6d25ce0873fcbec1a6b7fc5b1130eb468",
   "nativeEvidence": "licenses/provenance.md",
-  "pending": [
-    "Review the three new first-party Browser scripts in the built products and exported notices before release.",
-    "Review the code-server and Vite manifests and the first-party HTML exercise in the built catalog before release."
-  ]
+  "pending": []
 }

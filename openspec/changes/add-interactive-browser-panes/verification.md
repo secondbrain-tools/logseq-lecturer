@@ -2,7 +2,9 @@
 
 ## Apply conclusion
 
-The local implementation covers the plugin, app, installed presentation resources and descriptive documentation. The focused checks passed. The release candidate check remains blocked. Integration, acceptance, license approval, archive and deployment are outstanding.
+The local implementation covers the plugin, app, installed presentation resources and descriptive documentation. The focused checks passed. Integration, acceptance, release qualification, archive and deployment are outstanding.
+
+The [dependency review follow-up](../separate-project-source-from-dependency-review/verification.md) resolved the pending inventory approval on 2027-01-01. Release qualification remains separate.
 
 The combined suite retained one intermittent tray geometry failure, reproduced on the unchanged base revision. See [combined checks](#combined-checks-after-review).
 

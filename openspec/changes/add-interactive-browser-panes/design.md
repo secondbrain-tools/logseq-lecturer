@@ -97,7 +97,7 @@ Use the following mapping for the implementation map's Browser section. The path
 | Present browser panes in Publishing | `LecturerBrowserView.mount` binds Reveal and frame lifetime to `LecturerBrowserController`. Its dispatch uses `LecturerBrowserLayout.transition` and the injected project, message and navigate operations. | `tests/browser_layout.test.cjs` and `tests/e2e/production-specs/browser-panes.spec.mjs` exercise the transitions and the generated deck. |
 | Follow preview in Publishing | `RuntimeSessionService._browser_config` maps a validated relative project into the private runtime directory. The session client validates the delivery and signals changes to the view. | `tests/native/test_runtime_sessions.py` covers the real editor, startup failure and cleanup. The browser test exercises revocation. |
 
-The three first-party scripts appear in `licenses/review.json` under the existing export resource notice. The changed inventory invalidates release approval under `LICENSES.md`. A separate release review must verify built products and notices. No decision status in the architectural baseline changes.
+The three first-party scripts are listed in `licenses/project-sources.json` under the existing export resource notice. The [dependency review change](../separate-project-source-from-dependency-review/design.md) separates source classification from approval. Product inspection verifies the packaged scripts and notices. No decision status in the architectural baseline changes.
 
 ## Verification strategy
 

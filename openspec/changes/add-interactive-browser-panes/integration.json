@@ -17,7 +17,7 @@
     },
     {
       "path": "design.md",
-      "sha256": "5ce98f375d1277260b969e43c8ebbca1d3166639f282c7ad5ef94518d0366a9a"
+      "sha256": "0a50608c38067f3912e41e3e149401f51a76851d436a52efcb9a85909f269dd5"
     },
     {
       "path": "domain-model-changes.md",
@@ -45,7 +45,7 @@
     },
     {
       "path": "verification.md",
-      "sha256": "c10694d935bad4310e8050dc5f930d6e6abc1f3ea8fbfe177f1e2ffd883ac3cc"
+      "sha256": "62adea7bc5bb47b7ab42dbc434b637896ecfbcfbb40131b1bcb6cbc30371c325"
     }
   ],
   "requirements": {

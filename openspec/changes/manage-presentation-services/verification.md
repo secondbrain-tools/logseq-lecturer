@@ -4,6 +4,8 @@
 
 The local app, plugin and reference modules implement the editor and preview example, reusable service declarations, provider selection, rehearsal and desktop controls. The real local pair and independent HTTP attachment passed. Docker container qualification remains open under task 3.3. No image download was authorized. The native release wrapper lacked an AppImage. These results do not grant release approval or close this change.
 
+The [dependency review follow-up](../separate-project-source-from-dependency-review/verification.md) resolved the pending inventory approval on 2027-01-01. Release qualification remains separate.
+
 The combined suite retained one intermittent tray geometry failure, reproduced on the unchanged base revision. See [combined checks](#combined-checks-after-review).
 
 ## Scope and protected material

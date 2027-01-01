@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "change": "separate-project-source-from-dependency-review",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "9c23d3961e7e06804e9ddc2aed297cd98dedac0df220e1a4fc550761c0634fd6"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "afcaed7cdece853876e76f8c8ea1aaf2f123d88a91196405099d54ff9cfc3cc4"
+    },
+    {
+      "path": "design.md",
+      "sha256": "3681d520aa8fda658d719014e1454e966d41301d79355bce0f5909dcae833932"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "9181f2886e654e9ecea799838bc05cdf75ef7d3b6ebbe1100f051b4105819b93"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "50a4f3c00a9f8bd067ec5f59ec9661894092e5db2967121be99ca4a0eed45b39"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "8788f1b70716cd59f56d3e54a46bc769efa3d83bd5ca149ffc459834ef92658f"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "f446612bab0b48975a9630fd5766fb43d990853e24b649aa6ad5ccb7a9379f1f"
+    },
+    {
+      "path": "specs/suite-release-ci/spec.md",
+      "sha256": "6966f9e618eafa7a123bcff3b2fdecedda51b51c64eb3e324f4b183b418cb817"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "195be5f0dff24af3db881fecd3f3af73b8183127c47598881fc7b9f07a1d2190"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "2aa286ba175d0892df66302f1e41aac2ce6f5bdf8f85512d3d9254e789e7e75b"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "Integrate specs/suite-release-ci/spec.md against the reviewed baseline only with separate authorization.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "The implementation map update in design.md#publication-and-reconciliation-mapping awaits authorization. The current model and decisions remain applicable.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Recheck CI, the source classification adapter and the implementation map after publication as described in design.md#publication-and-reconciliation-mapping.",
+    "files": [],
+    "references": []
+  }
+}
