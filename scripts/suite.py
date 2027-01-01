@@ -45,11 +45,9 @@ def docs():
 def build():
  from license_inputs import prepare,plugin_license
  rows=prepare()
- v=version();DIST.mkdir(exist_ok=True)
+ version();DIST.mkdir(exist_ok=True)
  run('npm','run','build','--workspace','logseq-plugin-lecturer')
- run('python3', ROOT/'scripts/builtin_inventory.py')
  py('-m','build','--outdir',DIST)
- run('python3', ROOT/'scripts/builtin_inventory.py', *sorted(DIST.glob('*.whl')), *sorted(DIST.glob('*.tar.gz')))
  with zipfile.ZipFile(DIST/'logseq-lecturer-plugin.zip','w',zipfile.ZIP_DEFLATED) as z:
   for rel in ['package.json','icon.svg','dist/index.js','dist/BUILD.json','README.md','LICENSE']:
    info=zipfile.ZipInfo(rel,(2026,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644 << 16;z.writestr(info,plugin_license(rows) if rel=='LICENSE' else (PLUGIN/rel).read_bytes())
