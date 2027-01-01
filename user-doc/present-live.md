@@ -1,6 +1,6 @@
 # Present your slides
 
-Open your slides with [Preview or Present](present.md#choose-an-action). Click an empty part of the slide to give it keyboard focus. Press **?** to see the shortcuts available in this presentation. Press **Escape** to close the list.
+Before sharing your screen, choose [Present](present.md#choose-an-action) to check for edits and open the presentation window. To show a previously checked export, use **Present ▾ → Present existing slides**. Share only the presentation window. A separate live Preview can remain open on your own screen. Click an empty part of the slide to give it keyboard focus. Press **?** to see the shortcuts available in this presentation. Press **Escape** to close the list.
 
 For a live demonstration, [check the services](presentation-services.md#control-a-demonstration), then [switch tabs, group pages and resize splits](browser-panes.md#present-and-rearrange).
 

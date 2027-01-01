@@ -68,14 +68,15 @@ class ArtifactsPage(ttk.Frame):
     def _create_widgets(self):
         bar = ttk.Frame(self)
         bar.pack(fill="x", pady=(0, 6))
-        self.present_button = ttk.Button(bar, text="Present", command=self.present)
+        self.present_button = ttk.Button(bar, text="Present existing slides", command=self.present)
         self.open_pdf_button = ttk.Button(bar, text="Open PDF", command=self.open_pdf)
         self.folder_button = ttk.Button(bar, text="Show in folder", command=self.show_in_folder)
         self.remove_button = ttk.Button(bar, text="Remove from list", command=self.remove_selected)
         self.action_buttons = (self.present_button, self.open_pdf_button, self.folder_button, self.remove_button)
         for button in self.action_buttons:
+            button.configure(style="Toolbar.TButton")
             button.pack(side="left", padx=(0, 6))
-        self.refresh_button = ttk.Button(bar, text="Refresh", command=self.refresh)
+        self.refresh_button = ttk.Button(bar, text="Refresh", style="Toolbar.TButton", command=self.refresh)
         self.refresh_button.pack(side="right")
 
         self.message = tk.StringVar(value="")

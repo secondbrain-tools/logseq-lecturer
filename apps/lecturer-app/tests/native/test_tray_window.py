@@ -206,6 +206,7 @@ def test_minimizing_hides_the_window_in_the_tray(tmp_path):
         geometry = window.wm_geometry()
         _minimize(window)
         assert window.state() == 'withdrawn'
+        assert not window.live_server_ui.preview_window.closed
         window.tray.on_activate()
         window.update()
         assert window.state() == 'normal'
@@ -360,3 +361,4 @@ def test_closing_removes_the_tray_icon(app):
     with patch.object(window, 'destroy'), patch.object(window.uiCalls, 'save_state'):
         window.on_closing()
     assert tray.destroyed and window.tray is None
+    assert window.live_server_ui.preview_window.closed

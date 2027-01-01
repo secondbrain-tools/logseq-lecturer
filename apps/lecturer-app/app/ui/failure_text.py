@@ -14,7 +14,7 @@ NOT_WRITABLE = "The output folder cannot be written. Choose another Output folde
 
 # Codes that reach the window as exceptions but have no entry in the diagnostic catalogue.
 CODES = {
-    "PRESENTATION_UNAVAILABLE": "No generated slides were found. Use Generate and Present.",
+    "PRESENTATION_UNAVAILABLE": "No generated slides were found. Use Present.",
     "NO_NATIVE_PUBLICATIONS_SELECTED": "Select at least one Lecture first.",
     "NATIVE_GRAPH_CHANGED": "The active Logseq graph changed. Switch back to the original graph and reconnect.",
     "GENERATION_SESSION_CHANGED": "The Logseq session changed. Reconnect and generate again.",

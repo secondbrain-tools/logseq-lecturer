@@ -42,6 +42,7 @@ class AppState:
     window_geometry: Optional[str] = None
     # The user's last choice of the Auto-generate switch, restored once Generate is ready.
     auto_generate: bool = False
+    preview_destination: str = "single-window"
     # The grouped publication list and the groups the user opened, by their row identifiers
     # (presentation-selection, "Select presentations by parent page").
     group_by_parent_page: bool = False
@@ -63,6 +64,8 @@ class AppState:
 
     def __post_init__(self):
         """Initialize mutable default values."""
+        if self.preview_destination not in ("single-window", "browser"):
+            self.preview_destination = "single-window"
         if self.selected_groups is None:
             self.selected_groups = []
         if self.selected_presentations is None:
@@ -94,6 +97,7 @@ class AppState:
         """
         try:
             state_file = self.get_state_file_path()
+            state_file.parent.mkdir(parents=True, exist_ok=True)
 
             # Create a copy of state without search filters (they're session-only)
             state_dict = asdict(self)

@@ -7,8 +7,8 @@ key listed here is bound and shown in the menus.
 SHORTCUTS = (
     ("Ctrl+Enter", "Generate the checked Lectures"),
     ("Ctrl+P", "Preview the selected Presentation"),
-    ("Ctrl+Shift+P", "Present the selected Presentation"),
-    ("Ctrl+Shift+Enter", "Generate and Present the selected Presentation"),
+    ("Ctrl+Shift+P", "Update slides if needed and present"),
+    ("Ctrl+Shift+Enter", "Generate and Present (same as Ctrl+Shift+P)"),
     ("Ctrl+O", "Open the PDF of the selected Lecture"),
     ("Ctrl+F", "Search the Lectures"),
     ("Space", "Check or uncheck the Lecture at the cursor"),

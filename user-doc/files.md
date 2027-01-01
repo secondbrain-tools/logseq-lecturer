@@ -2,7 +2,7 @@
 
 Open **Artifacts** in the desktop app. Select the row for your Lecture to enable its actions.
 
-<!-- Capture: artifacts-pdf. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Crop 1080x210+0+0. -->
+<!-- Capture: artifacts-pdf. Desktop fixture with the Practice example, c95f6da with streamline-desktop-preview-and-present, Lecturer 0.11.0, Linux, English, light, 96 DPI. Crop 1080x225+0+0. -->
 <figure style="break-inside: avoid; margin-inline: 0">
 
 ![The selected Two dice row in Artifacts shows Slides and PDF up to date. Open PDF and Show in folder are available.](images/artifacts-pdf.png)
@@ -14,7 +14,7 @@ Open **Artifacts** in the desktop app. Select the row for your Lecture to enable
 </figcaption>
 </figure>
 
-- **Open PDF** opens the handout. **Present** opens the slides.
+- **Open PDF** opens the handout. **Present existing slides** opens the selected slides without generating. Check the status before class. For a row with slides, Enter or a double-click does the same thing.
 - **Show in folder** takes you to the files on disk.
 - **Remove from list** removes the entry and leaves the files on disk.
 

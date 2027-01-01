@@ -40,6 +40,20 @@ def test_manifest_routes_history_auth_range_and_no_html_mutation(preview):
     assert service.leases.active()[0]['generationId']==old.manifest['generationId']
 
 
+def test_only_the_redeemed_live_opening_can_be_reused(preview):
+    _, server, _ = preview
+    http = opener()
+    grant, delivery = server.prepare_opening(IDENTITY)
+    http.open(server.issue_opening(IDENTITY, grant)).close()
+    assert server.opening_active(IDENTITY, grant, delivery)
+    replacement, _ = server.prepare_opening(IDENTITY)
+    assert grant == replacement and grant is not replacement
+    assert not server.opening_active(IDENTITY, replacement, delivery)
+    http.open(server.issue_opening(IDENTITY, replacement)).close()
+    assert not server.opening_active(IDENTITY, grant, delivery)
+    assert server.opening_active(IDENTITY, replacement, delivery)
+
+
 def test_compact_live_url_serves_leased_shell_and_retains_legacy_routes(preview):
     p,service,old=preview;http=opener()
     url=service.open_publication(IDENTITY)

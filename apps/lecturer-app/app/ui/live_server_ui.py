@@ -3,6 +3,7 @@ import tkinter as tk
 from threading import current_thread
 from pathlib import Path
 import webbrowser
+from app.presentation.preview_window import PreviewWindow
 from app.presentation.native_preview import NativePreviewService
 from app.presentation.opening import publication_identity
 
@@ -11,6 +12,7 @@ class LiveServerUI:
         # on_status(running, url) updates the window's Preview status item.
         self.app=app_instance;self.export_dir=export_dir_var;self.log_text=log_text;self.auto_generator=auto_generator;self.on_status=on_status;self.live_server=None;self._processor=None
         self._ui_thread = current_thread()
+        self.preview_window = PreviewWindow()
 
     def _server_changed(self, message=None):
         # Preview can start the server on a worker. The connection timer
@@ -69,12 +71,27 @@ class LiveServerUI:
         if not self.is_live_server_running():self.start_live_server()
         if not self.is_live_server_running():raise RuntimeError('PREVIEW_START_FAILED')
         return self.live_server.publisher.root
-    def preview_presentation(self,identity,config):
-        self.ensure_live_server_for_current_selection()
+    def preview_presentation(self, identity, config, destination):
         from app.presentation.service_catalog import opening_options
-        key=publication_identity(identity)
-        url=self.live_server.open_publication(key,enabled_runtimes=self.app.yaml_config.get_artifact_enabled_runtimes(),**opening_options(config,key))
-        webbrowser.open(url)
-        return url
+        self.ensure_live_server_for_current_selection()
+        server = self.live_server
+        key = publication_identity(identity)
+        options = dict(enabled_runtimes=self.app.yaml_config.get_artifact_enabled_runtimes(),
+                       **opening_options(config, key))
+        if destination == "single-window":
+            runtime = config.get("presentation-frontend", {}).get("runtime", {})
+            if self.preview_window.show(server, key, options, runtime):
+                return "Preview opened in Single Window."
+        url = server.open_publication(key, **options)
+        try:
+            accepted = webbrowser.open(url)
+        except Exception:
+            accepted = False
+        if not accepted:
+            raise RuntimeError("The default browser could not open Preview.")
+        if destination == "single-window":
+            return "Chromium unavailable. Preview opened in Browser for this request."
+        return "Preview opened in the browser."
+
     def copy_server_url(self):
         if self.is_live_server_running():self.app.clipboard_clear();self.app.clipboard_append(self.live_server.url)

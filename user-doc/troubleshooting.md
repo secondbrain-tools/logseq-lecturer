@@ -50,7 +50,11 @@ After a failed start, correct the settings and use [Test start](presentation-ser
 
 Check the connection and enable the presentation under the Lecture's **Outputs** in Logseq. In **Publish**, choose **Presentation**, then **Select none**. Check just the Lecture you want and choose **Preview**.
 
-The first Preview of that Lecture in this session generates slides. If the browser does not open, read the status line and [check Problems or Show Log](#read-and-resolve-export-problems).
+The first Preview of that Lecture in this session generates slides. If it fails, read the status line and [check Problems or Show Log](#read-and-resolve-export-problems).
+
+If the dedicated window stops responding, close it and press **Preview** again. To use your default browser, [choose Browser](present.md#choose-where-preview-opens) and retry. If Chromium is missing, Lecturer tries the default browser automatically. If that also fails, check your desktop’s default browser.
+
+If **Present** fails while updating slides, fix the reported problem or explicitly [open the last successful slides](present.md#choose-an-action). Check for an out-of-date warning before showing them.
 
 ## My PDF or part of it is missing
 

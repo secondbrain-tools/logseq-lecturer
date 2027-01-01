@@ -316,7 +316,9 @@ def test_first_preview_generates_html_and_reopening_reuses_it(native_case, histo
         with urlopen(url, timeout=5) as response:
             assert response.status == 200 and b'<iframe' in response.read()
         opened.append(url)
+        return True
 
+    state.preview_destination = "browser"
     try:
         with patch('app.ui.live_server_ui.webbrowser.open', side_effect=open_browser), \
                 patch('app.gui.tk.messagebox.showerror') as show_error, \
@@ -338,7 +340,7 @@ def test_first_preview_generates_html_and_reopening_reuses_it(native_case, histo
             PresentationApp.preview_selected_presentation_window(app, app.on_main, state)
             show_error.assert_not_called()
             assert app.show_status.call_args.args[0] == \
-                'Preview failed. No generated slides were found. Use Generate and Present.'
+                'Preview failed. No generated slides were found. Use Present.'
             generate.assert_called_once()
             # The real first-Preview export reports its five slide steps to the window.
             assert [call.args[0].label for call in app._show_run_step.call_args_list][-1] == 'Writing the output files'
@@ -983,7 +985,8 @@ def test_tool_versions_share_only_verified_executable_bytes(native_case, monkeyp
         assert probe(True) == probe(True)
         assert reads.call_count == 5
 
-    replacement.write_bytes(b'abc')
+    # Change the size so the read runs even when both writes share a timestamp.
+    replacement.write_bytes(b'abcd')
     def during_read(source, algorithm):
         result = digest(source, algorithm)
         replacement.write_bytes(b'changed during read')
@@ -1147,7 +1150,7 @@ def test_first_preview_joins_auto_start_and_opens_before_pdf(native_case):
             release.set()
             assert compiling.wait(30), events[-3:]
             preview.result(timeout=5)
-            app.live_server_ui.preview_presentation.assert_called_once_with(case.identity.key, config.config)
+            app.live_server_ui.preview_presentation.assert_called_once_with(case.identity.key, config.config, 'single-window')
             duplicate.assert_not_called()
             assert not completed.is_set()
             finish.set()

@@ -33,7 +33,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: '0.8.4'
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils squashfs-tools python3-jsonschema
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils squashfs-tools python3-jsonschema openbox xvfb xauth
       - run: npm run setup
       - name: Review changed dependency inputs
         if: github.event_name == 'pull_request'
@@ -49,6 +49,15 @@ jobs:
       - name: Verify the public catalog in the wheel and source archive
         run: python3 scripts/builtin_inventory.py dist/*.whl dist/*.tar.gz
       - run: npx --no-install playwright install --with-deps chromium
+      - name: Exercise desktop slide actions and Chromium app window
+        run: |
+          export LECTURER_TEST_CHROMIUM="$(node -p "require('playwright').chromium.executablePath()")"
+          test -x "$LECTURER_TEST_CHROMIUM"
+          cd apps/lecturer-app
+          xvfb-run -a -s "-screen 0 1600x1000x24 -dpi 96" sh -ec '
+            openbox &
+            exec .venv/bin/python -m pytest -q tests/native/test_preview_window.py tests/native/test_publish_page.py
+          '
       - run: npm ci --prefix website --ignore-scripts
       - run: npm run website:check
       - run: npm run test:ribbon --workspace logseq-plugin-lecturer

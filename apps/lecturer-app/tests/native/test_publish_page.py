@@ -274,8 +274,10 @@ def test_menu_bar_offers_every_window_action_with_accelerators(app):
     assert _menu_labels(menus['View']) == ['Publish', 'Artifacts', 'Problems', 'Log']
     assert [menus['View'].entrycget(i, 'accelerator') for i in range(4)] == ['Ctrl+1', 'Ctrl+2', 'Ctrl+3', 'Ctrl+4']
     assert _menu_labels(menus['Logseq']) == ['Refresh', 'Reload schema', 'Connection details…']
-    assert _menu_labels(menus['Publish']) == ['Generate', 'Preview', 'Present', 'Open PDF', 'Generate and Present']
-    assert [menus['Publish'].entrycget(i, 'accelerator') for i in range(5)] == \
+    assert _menu_labels(menus['Publish']) == ['Generate', 'Preview', 'Present', 'Open PDF',
+                                               'Preview destination', 'Generate and Present',
+                                               'Present existing slides — Logseq is not connected.']
+    assert [menus['Publish'].entrycget(i, 'accelerator') for i in (0, 1, 2, 3, 6)] == \
         ['Ctrl+Enter', 'Ctrl+P', 'Ctrl+Shift+P', 'Ctrl+O', 'Ctrl+Shift+Enter']
     assert _menu_labels(menus['Help']) == ['Keyboard shortcuts', 'Set up the Logseq HTTP API…', 'Third-party licenses', 'About Logseq Lecturer']
     for sequence in ('<Control-comma>', '<Control-q>', '<F5>', '<Control-Key-1>', '<Control-Key-4>',
@@ -445,7 +447,8 @@ def test_widgets_take_focus_in_visual_order_starting_at_search(app):
         if widget is None or widget in order:
             break
     landmarks = [page.type_buttons[0], page.search_entry, page.publication_list, page.look_boxes['presentation'],
-                 page.advanced_toggle, page.output_entry, window.generate_button]
+                 page.advanced_toggle, page.output_entry, page.preview_button, page.preview_arrow,
+                 page.present_button, page.present_arrow, window.generate_button]
     positions = [order.index(widget) for widget in landmarks]
     assert positions == sorted(positions)
     window.generate_button.focus_set()
@@ -633,8 +636,8 @@ def test_footer_holds_outputs_auto_generate_and_the_actions(app):
     window, _ui = app
     page = window.publish_page
     assert _labels(page.output_choice_buttons) == ['Slides + PDF', 'Slides only', 'PDF only']
-    footer = [page.preview_button, page.present_button, page.generate_present_button, page.generate_button]
-    assert _labels(footer) == ['Preview', 'Present', 'Generate and Present', 'Generate']
+    footer = [page.preview_button, page.preview_arrow, page.present_button, page.present_arrow, page.generate_button]
+    assert _labels(footer) == ['Preview', '', 'Present', '', 'Generate']
     assert [str(w) for w in footer[0].master.pack_slaves()] == [str(w) for w in footer]
     assert str(window.generate_button.cget('style')) == 'Accent.TButton'
     assert str(page.auto_generate_switch.cget('style')) == 'Switch.TCheckbutton'
@@ -895,8 +898,9 @@ def test_publish_menu_entries_follow_readiness(app):
         return [str(menu.entrycget(i, 'state')) for i in range(4)]
     assert states() == ['disabled'] * 4
     _connected(window)
-    # Present waits for generated slides (resolve-main-window-critique, task 2.1).
-    assert states() == ['normal', 'normal', 'disabled', 'disabled']
+    assert states() == ['normal', 'normal', 'normal', 'disabled']
+    assert menu.entrycget(7, 'state') == 'disabled'
+    assert 'No slides yet' in menu.entrycget(7, 'label')
     with patch.object(window, '_slides_action', return_value=object()):
         window.update_readiness()
         assert states() == ['normal', 'normal', 'normal', 'disabled']
@@ -1073,7 +1077,7 @@ def test_the_first_preview_of_a_session_generates_an_available_presentation(app)
     ui.generate_for_preview = Mock(return_value=[])
     with patch('app.gui.threading.Thread', SyncThread), \
             patch('app.gui.committed_generation', return_value=object()), \
-            patch.object(window.live_server_ui, 'preview_presentation', return_value='http://127.0.0.1:1/preview/x') as opened:
+            patch.object(window.live_server_ui, 'preview_presentation', return_value='Preview opened in the browser.') as opened:
         window.start_preview_selected_presentation()
         window.update()
         window.start_preview_selected_presentation()
@@ -1269,14 +1273,73 @@ def test_generate_and_present_does_not_present_after_a_failure(app):
     assert 'Present · ' not in window.log_text.get('1.0', 'end')
 
 
-def test_generate_and_present_is_a_secondary_footer_action(app):
+def test_existing_choice_uses_checked_identity_without_export_and_recovery_cannot_switch_lectures(app):
     window, _ui = app
     _connected(window)
     page = window.publish_page
-    assert page.generate_present_button.cget('text') == 'Generate and Present'
-    assert str(page.generate_present_button.cget('style')) != 'Accent.TButton'
-    assert page.generate_present_button.instate(['!disabled'])
-    assert str(page.generate_button.cget('style')) == 'Accent.TButton'
+    stale = SimpleNamespace(manifest={'targets': {'presentation': {'status': 'stale'}}})
+    with patch('app.gui.threading.Thread', SyncThread), \
+            patch('app.gui.committed_generation', return_value=stale), \
+            patch('app.presentation.opening.open_detached_presentation') as opened, \
+            patch.object(window, '_slides_action', return_value=object()), \
+            patch.object(window, '_start_export_worker') as export:
+        window.update_readiness()
+        page.present_menu.invoke(1)
+        window.update()
+        assert opened.call_args.args[1] == KEY
+        _connected(window, (KEY[:-1] + '3',))
+        page.status_action.invoke()
+        assert 'select only' in page.status_text.get()
+        export.assert_not_called()
+
+
+def test_present_defaults_to_generation_and_keeps_existing_slides_in_menu(app):
+    window, _ui = app
+    _connected(window)
+    page = window.publish_page
+    assert page.present_button.instate(['!disabled'])
+    assert page.present_arrow.instate(['!disabled'])
+    assert str(page.present_button.cget('style')) != 'Accent.TButton'
+    assert page.present_menu.entrycget(0, 'label') == 'Generate and Present'
+    assert page.present_menu.entrycget(1, 'state') == 'disabled'
+    assert 'No slides yet' in page.present_menu.entrycget(1, 'label')
+    with patch.object(window, '_start_export_worker') as start:
+        page.output_choice_buttons[2].invoke()
+        page.present_button.invoke()
+        start.assert_called_once()
+        assert start.call_args.args[1].presentation_only
+        assert window.app_state.document_only
+
+
+def test_preview_choice_persists_without_opening_and_is_shared_with_menu(app, tmp_path):
+    from app.state import AppState
+    window, _ui = app
+    _connected(window)
+    page = window.publish_page
+    assert _menu_labels(page.preview_menu) == ['Single Window', 'Browser']
+    assert window.preview_destination.get() == 'single-window'
+    with patch.object(AppState, 'get_state_file_path', return_value=tmp_path / 'state.json'), \
+            patch.object(window, '_start_export_worker') as start:
+        page.preview_menu.invoke(1)
+        assert AppState.load_from_file().preview_destination == 'browser'
+        assert 'Browser' in tooltip_text(page.preview_button)
+        destination = window.nametowidget(window.publish_menu.entrycget(5, 'menu'))
+        destination.invoke(0)
+        assert window.preview_destination.get() == 'single-window'
+        start.assert_not_called()
+        window.preview_shortcut()
+        assert start.call_args.args[1].preview_destination == 'single-window'
+
+
+def test_present_does_not_open_after_errors_or_late_cancel(app):
+    window, _ui = app
+    _connected(window)
+    def cancel(*args, **kwargs):
+        kwargs['cancel'].set()
+        return []
+    _generate_and_present(window, cancel).assert_not_called()
+    report = DiagnosticReport((outside(severity='error'),))
+    _generate_and_present(window, Mock(return_value=[SimpleNamespace(report=report)])).assert_not_called()
 
 
 # --------------------------------------------------------------- resolve-main-window-critique, task 3.2
@@ -1723,7 +1786,7 @@ def test_ctrl_p_with_caps_lock_previews_and_does_not_present(app):
     with patch.object(window, '_slides_action', return_value=object()):
         window.update_readiness()
         with patch.object(window, 'start_preview_selected_presentation') as preview, \
-                patch.object(window, 'start_open_selected_presentation') as present:
+                patch.object(window, 'start_generate_and_present') as present:
             assert window.present_shortcut(SimpleNamespace(state=caps_lock | control)) == 'break'
             preview.assert_called_once()
             present.assert_not_called()
@@ -1768,8 +1831,8 @@ def test_preview_and_present_tooltips_say_how_they_differ(app):
     with patch.object(window, '_slides_action', return_value=object()):
         window.update_readiness()
         preview, present = window._action_tip('preview'), window._action_tip('present')
-    assert 'follows your edits' in preview and 'checking' in preview
-    assert 'generated slides' in present and 'class' in present
+    assert 'Single Window' in preview and 'Ctrl+P' in preview
+    assert 'Update slides if needed' in present and 'Ctrl+Shift+P' in present
     from app.ui.tooltip import tooltip_text
     assert 'apps, plugins and runtimes' in tooltip_text(window.publish_page.look_boxes['preset'])
     assert 'presentation services' in tooltip_text(window.artifacts_page.runtime_button)
@@ -1840,7 +1903,7 @@ def test_outputs_sit_with_the_configuration_and_the_footer_holds_the_actions(app
         abs(y(page.output_choice_buttons[0]) - y(page.auto_generate_switch)) < 12
     assert y(page.output_entry) < y(page.status_label)
     footer_buttons = page.preview_button.master.pack_slaves()
-    assert [b.cget('text') for b in footer_buttons] == ['Preview', 'Present', 'Generate and Present', 'Generate']
+    assert [b.cget('text') for b in footer_buttons] == ['Preview', '', 'Present', '', 'Generate']
     assert page.auto_generate_switch.winfo_toplevel() == window
     assert page.auto_generate_switch.master.master is not page.status_label.master.master
 
@@ -2138,7 +2201,7 @@ def _tooltip_controls(window):
                 page.refresh_button, page.group_by_parent_page_toggle, *page.look_boxes.values(),
                 page.same_theme_toggle, page.reset_look_button, page.advanced_toggle, *page.output_buttons,
                 *page.output_choice_buttons, page.auto_generate_switch, page.preview_button,
-                page.present_button, page.generate_present_button, page.generate_button,
+                page.preview_arrow, page.present_button, page.present_arrow, page.generate_button,
                 *window.artifacts_page.action_buttons, window.artifacts_page.runtime_button,
                 *window.log_view.buttons, window.problem_list.open_button, window.problem_list.copy_button,
                 window.problem_list.support_button, window.problem_list.details_toggle]

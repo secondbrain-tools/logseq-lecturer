@@ -86,6 +86,7 @@ def _open_url(url):
     return webbrowser.open(url)
 
 
+from app.application.desktop_slides import presentation_outcome  # noqa: E402
 from app.application.diagnostics import problem_groups as _problem_groups  # noqa: E402
 from app.application.environment import app_version as _app_version  # noqa: E402
 
@@ -143,6 +144,7 @@ class PresentationApp(tk.Tk):
         self.connection_thread = None
         self._restoring_state = False
 
+        self.preview_destination = tk.StringVar(value=self.app_state.preview_destination)
         self.create_menu()
         self.create_header()
 
@@ -326,7 +328,7 @@ class PresentationApp(tk.Tk):
         self.presentation_selection_count = page.count_label
         self.effective_template_text = page.effective_template_text
         self.generate_button, self.progress = page.generate_button, page.progress
-        self.preview_presentation_button, self.open_presentation_button = page.preview_button, page.present_button
+        self.preview_presentation_button = page.preview_button
         self.bind("<Control-f>", page.focus_search)
         self.bind("<Control-Return>", self.generate_shortcut)
         self.bind("<Control-KP_Enter>", self.generate_shortcut)
@@ -670,7 +672,7 @@ class PresentationApp(tk.Tk):
                            single and self._has_pdf())
         self._readiness = result
         buttons = {"generate": page.generate_button, "preview": page.preview_button,
-                   "present": page.present_button, "generate_present": page.generate_present_button}
+                   "present": page.present_button}
         for name, button in buttons.items():
             # While a run is going, Generate is its Cancel button and the other actions wait;
             # while Preview or Present opens, every action waits.
@@ -679,6 +681,7 @@ class PresentationApp(tk.Tk):
             else:
                 enabled = not self._opening and result.actions[name].enabled
             button.state(["!disabled"] if enabled else ["disabled"])
+        page.present_arrow.state(["disabled"] if page.present_button.instate(["disabled"]) else ["!disabled"])
         auto_on = bool(page.auto_generate_var.get())
         page.auto_generate_switch.state(["!disabled"] if auto_on or result.actions["generate"].enabled else ["disabled"])
         busy = self._running or self._opening
@@ -692,10 +695,13 @@ class PresentationApp(tk.Tk):
                 and not busy and not self.auto_generator.is_enabled:
             self._resume_auto_generate = False
             self.after_idle(self.toggle_auto_generate)
-        if hasattr(self, "publish_menu"):
-            for index, name in enumerate(("generate", "preview", "present", "open_pdf", "generate_present")):
-                enabled = not busy and result.actions[name].enabled
-                self.publish_menu.entryconfigure(index, state="normal" if enabled else "disabled")
+        for menu, index, name in self.publish_entries:
+            action = result.actions[name]
+            enabled = not busy and action.enabled
+            entry = {"state": "normal" if enabled else "disabled"}
+            if name == "present_existing":
+                entry["label"] = "Present existing slides" + (f" — {action.reason}" if action.reason else "")
+            menu.entryconfigure(index, **entry)
         self._update_tray()
 
     def toggle_auto_generate(self):
@@ -709,12 +715,9 @@ class PresentationApp(tk.Tk):
     # Footer actions: what they do when enabled; why not when disabled (suite-distribution, tooltips).
     ACTION_TIPS = {
         "generate": "Generate the chosen outputs for the checked Lectures (Ctrl+Enter).",
-        "preview": "Open the selected Presentation in the browser; it follows your edits while you are checking "
-                   "it (Ctrl+P). The first Preview in a session generates it.",
-        "present": "Show the generated slides of the selected Presentation in the presentation window, "
-                   "as for class (Ctrl+Shift+P).",
+        "preview": "Preview in {destination} (Ctrl+P). The first Preview in a session generates slides.",
+        "present": "Update slides if needed, then present them (Ctrl+Shift+P).",
         "open_pdf": "Open the generated PDF of the selected Lecture.",
-        "generate_present": "Generate the selected Presentation's slides if it changed, then present them.",
     }
 
     def _action_tip(self, name):
@@ -725,16 +728,21 @@ class PresentationApp(tk.Tk):
             return "Stop the run after the current step." if name == "generate" else "Wait until the run ends."
         result = getattr(self, "_readiness", None)
         action = result.actions[name] if result is not None else None
-        return self.ACTION_TIPS[name] if action is None or action.enabled else action.reason
+        if action and not action.enabled:
+            return action.reason
+        destination = "Browser" if self.preview_destination.get() == "browser" else "Single Window"
+        return self.ACTION_TIPS[name].format(destination=destination)
 
     def _attach_tooltips(self):
         """Short explanations where a label alone does not say enough (design, "Tooltips")."""
         from app.ui.tooltip import tooltip
         page = self.publish_page
         for name, button in (("generate", page.generate_button), ("preview", page.preview_button),
-                             ("present", page.present_button), ("generate_present", page.generate_present_button)):
+                             ("present", page.present_button)):
             tooltip(button, lambda n=name: self._action_tip(n))
         tips = [
+            (page.preview_arrow, "Choose Single Window or Browser for future previews."),
+            (page.present_arrow, "Choose Generate and Present or Present existing slides."),
             (self.logseq_status, "The connection to the Logseq HTTP API. Click for details, Refresh and Settings."),
             (self.preview_status, "The local server behind Preview. Idle means it starts with the first Preview; "
                                   "click to start or stop it yourself."),
@@ -797,17 +805,15 @@ class PresentationApp(tk.Tk):
         # With Caps Lock on, Ctrl+P arrives as <Control-P>; only a held Shift means Present (critique 2, N39).
         if event is not None and not getattr(event, "state", 0) & 0x1:
             return self.preview_shortcut(event)
-        if self.open_presentation_button.instate(["!disabled"]):
-            self.start_open_selected_presentation()
-        return "break"
+        return self.generate_and_present_shortcut()
 
     def open_pdf_shortcut(self, _event=None):
-        if str(self.publish_menu.entrycget(3, "state")) != "disabled":
+        if not (self._running or self._opening) and self._readiness.actions["open_pdf"].enabled:
             self.open_selected_pdf()
         return "break"
 
     def generate_and_present_shortcut(self, _event=None):
-        if self.publish_page.generate_present_button.instate(["!disabled"]):
+        if self.publish_page.present_button.instate(["!disabled"]):
             self.start_generate_and_present()
         return "break"
 
@@ -846,18 +852,19 @@ class PresentationApp(tk.Tk):
         self.sync_ui_to_state()
         self._outcome = None
         self.update_readiness()
-        if not self.publish_page.generate_present_button.instate(["!disabled"]):
-            return
-        is_valid, error_message = self.app_state.is_valid_for_generation()
-        if not is_valid:
-            self.show_status(error_message)
+        if not self._readiness.actions["present"].enabled:
             return
         state = deepcopy(self.app_state)
         state.export_directory = self.export_dir.get()
-        state.selected_presentations = state.selected_presentations[:1]
         state.update_presentation_only(True)
+        state.change_typst_template = False
+        is_valid, error_message = state.is_valid_for_generation()
+        if not is_valid:
+            self.show_status(error_message)
+            return
+        artifact_root = self.yaml_config.get_artifact_root(state.export_directory)
         self._begin_run()
-        self._start_export_worker(self.generate, state, True)
+        self._start_export_worker(self.generate, state, True, artifact_root)
 
     def _begin_run(self):
         self._running = True
@@ -978,7 +985,7 @@ class PresentationApp(tk.Tk):
         self.after(0, drain)
         return worker
 
-    def generate(self, on_main, state=None, then_present=False):
+    def generate(self, on_main, state=None, then_present=False, artifact_root=None):
         """Generate the selection or run Generate and Present with a frozen state."""
         cancel = self._cancel if self._cancel is not None else threading.Event()
 
@@ -1054,13 +1061,26 @@ class PresentationApp(tk.Tk):
                 traceback.print_exc()
             return
 
-        warnings = _problem_groups(
-            d for result in (results or ()) for d in getattr(getattr(result, "report", None), "diagnostics", ())
-        )
+        diagnostics = [d for result in (results or ())
+                       for d in getattr(getattr(result, "report", None), "diagnostics", ())]
+        groups = _problem_groups(diagnostics)
         when = at()
-        on_main(finish, f"Completed at {when} · {{problems}}", warnings, finished_at=when, refresh=True)
-        if then_present and not cancel.is_set():
-            on_main(self.present_identity, state.selected_presentations[0], state.export_directory)
+
+        def complete():
+            # Check Cancel again on Tk and hand off without yielding to another action.
+            outcome = presentation_outcome(cancelled=cancel.is_set(), diagnostics=diagnostics) if then_present else None
+            if outcome == "cancelled":
+                finish(f"Cancelled at {when}.", refresh=True)
+                return
+            if outcome == "failed":
+                finish(f"Stopped at {when}: {{problems}} prevented the run. See Problems.",
+                       groups, finished_at=when, select_problems=True)
+                return
+            finish(f"Completed at {when} · {{problems}}", groups, finished_at=when, refresh=True)
+            if outcome == "present":
+                self.present_identity(state.selected_presentations[0], state.export_directory, artifact_root)
+
+        on_main(complete)
 
     def _set_clipboard(self, text):
         self.clipboard_clear()
@@ -1076,6 +1096,8 @@ class PresentationApp(tk.Tk):
 
     def start_open_selected_presentation(self):
         """Present: read the selection on the main thread, open the presentation on a worker."""
+        if self._running or self._opening:
+            return
         self.sync_ui_to_state()
         selected = list(self.app_state.selected_presentations or [])
         export_dir = self.export_dir.get()
@@ -1119,6 +1141,8 @@ class PresentationApp(tk.Tk):
             self.show_status(error)
 
     def start_preview_selected_presentation(self):
+        if self._running or self._opening:
+            return
         self.sync_ui_to_state()
         state = deepcopy(self.app_state)
         state.export_directory = self.export_dir.get()
@@ -1184,11 +1208,12 @@ class PresentationApp(tk.Tk):
 
             if self.export_dir.get() != state.export_directory or self.yaml_config.get_artifact_root(self.export_dir.get()) != artifact_root:
                 raise ValueError("The export directory changed. Select Preview again.")
-            preview_url = self.live_server_ui.preview_presentation(identity, self.yaml_config.config)
+            message = self.live_server_ui.preview_presentation(
+                identity, self.yaml_config.config, state.preview_destination)
             on_main(previewed.add, identity)
-            on_main(self.log_text.insert, tk.END, f"Preview opened in browser: {preview_url}\n")
-            on_main(self.show_status, "Preview opened in the browser.")
             on_main(self.live_server_ui.update_live_server_status)
+            on_main(self.log_text.insert, tk.END, f"{message} ({identity})\n")
+            on_main(self.show_status, message)
         except PreflightError as error:
             on_main(self._show_problems, _problem_groups(error.report.diagnostics))
             on_main(self.show_status, "Preview stopped: problems prevented it. See Problems.")
@@ -1217,7 +1242,7 @@ class PresentationApp(tk.Tk):
             if stale:
                 # Recorded as out of date: say so and offer the combined action (critique 2, N12).
                 message = "Presentation opened. Its slides are out of date."
-                action = ("Generate and Present", self.start_generate_and_present)
+                action = ("Generate and Present", partial(self._regenerate_presented, identity, export_dir, artifact_root))
             else:
                 message, action = "Presentation opened in the browser.", None
             self.after(0, self.log_text.insert, tk.END, message + "\n")
@@ -1226,6 +1251,17 @@ class PresentationApp(tk.Tk):
             self.after(0, self.update_presentation_server_status)
         finally:
             self.after(0, self._end_opening)
+
+    def _regenerate_presented(self, identity, directory, root):
+        key = getattr(identity, "key", identity)
+        if (self.publish_type.get() != "presentation" or self.app_state.selected_presentations != [key]
+                or self.export_dir.get() != str(directory) or self.yaml_config.get_artifact_root(directory) != root
+                or not self.connection_status):
+            title = self._publication_title(identity) or "the displayed Presentation"
+            self.show_tab("publish")
+            self.show_status(f"Connect to Logseq and select only {title} in {directory} to update its slides.")
+            return
+        self.start_generate_and_present()
 
     @staticmethod
     def _slides_out_of_date(artifact_root, identity, export_dir):
@@ -1492,6 +1528,28 @@ class PresentationApp(tk.Tk):
             editor.show_page(page)
         return editor
 
+    def preview_choices(self, parent):
+        menu = tk.Menu(parent, tearoff=False)
+        for label, value in (("Single Window", "single-window"), ("Browser", "browser")):
+            menu.add_radiobutton(label=label, variable=self.preview_destination, value=value,
+                                 command=self._remember_preview_destination)
+        return menu
+
+    def _remember_preview_destination(self):
+        self.app_state.preview_destination = self.preview_destination.get()
+        if not self.uiCalls.save_state():
+            self.show_status("Could not save the Preview choice. It applies only to this session.")
+
+    def _publish_command(self, menu, name, label, command, shortcut=""):
+        menu.add_command(label=label, command=command, accelerator=shortcut)
+        self.publish_entries.append((menu, menu.index("end"), name))
+
+    def add_present_choices(self, menu):
+        self._publish_command(menu, "present", "Generate and Present",
+                              self.generate_and_present_shortcut, "Ctrl+Shift+Enter")
+        self._publish_command(menu, "present_existing", "Present existing slides",
+                              self.start_open_selected_presentation)
+
     def create_menu(self):
         """Window menu bar with accelerators (design, "Main window structure")."""
         menubar = tk.Menu(self)
@@ -1509,12 +1567,14 @@ class PresentationApp(tk.Tk):
         logseq_menu.add_command(label="Connection details…", command=self.on_connection_status_click)
         # The footer actions with their shortcuts (F38); update_readiness keeps the states.
         self.publish_menu = publish_menu = tk.Menu(menubar, tearoff=0)
-        publish_menu.add_command(label="Generate", accelerator="Ctrl+Enter", command=self.generate_shortcut)
-        publish_menu.add_command(label="Preview", accelerator="Ctrl+P", command=self.preview_shortcut)
-        publish_menu.add_command(label="Present", accelerator="Ctrl+Shift+P", command=self.present_shortcut)
-        publish_menu.add_command(label="Open PDF", accelerator="Ctrl+O", command=lambda: self.open_selected_pdf())
-        publish_menu.add_command(label="Generate and Present", accelerator="Ctrl+Shift+Enter",
-                                 command=self.start_generate_and_present)
+        self.publish_entries = []
+        self._publish_command(publish_menu, "generate", "Generate", self.generate_shortcut, "Ctrl+Enter")
+        self._publish_command(publish_menu, "preview", "Preview", self.preview_shortcut, "Ctrl+P")
+        self._publish_command(publish_menu, "present", "Present", self.present_shortcut, "Ctrl+Shift+P")
+        self._publish_command(publish_menu, "open_pdf", "Open PDF", self.open_selected_pdf, "Ctrl+O")
+        publish_menu.add_separator()
+        publish_menu.add_cascade(label="Preview destination", menu=self.preview_choices(publish_menu))
+        self.add_present_choices(publish_menu)
         help_menu = tk.Menu(menubar, tearoff=0)
         help_menu.add_command(label="Keyboard shortcuts", command=self.show_shortcuts)
         help_menu.add_command(label="Set up the Logseq HTTP API…", command=self.show_logseq_setup)
@@ -1529,6 +1589,7 @@ class PresentationApp(tk.Tk):
         self.bind("<F5>", lambda _e: self.refresh_from_logseq())
         self.bind("<Control-p>", self.preview_shortcut)
         self.bind("<Control-P>", self.present_shortcut)
+        self.bind("<Control-Shift-p>", self.present_shortcut)
         self.bind("<Control-o>", self.open_pdf_shortcut)
         self.bind("<Control-O>", self.open_pdf_shortcut)
         self.bind("<Control-Shift-Return>", self.generate_and_present_shortcut)
@@ -1964,6 +2025,7 @@ class PresentationApp(tk.Tk):
         self._stop_colour_scheme_watch()
         self._destroy_tray(show_window=False)
 
+        self.live_server_ui.preview_window.close()
         # Stop the live server even if startup is still in progress
         try:
             self.live_server_ui.stop_live_server()

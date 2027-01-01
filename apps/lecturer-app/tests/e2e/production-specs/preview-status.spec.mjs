@@ -157,6 +157,7 @@ finally:
      if (new URL(request.url()).pathname.endsWith('/model.bin')) modelRequests.push(request.url());
     });
     await page.goto(url+'#/2/0');
+    await expect(page).not.toHaveURL(/[?&]open=/);
     const selected = page.frameLocator('iframe').locator('section.present');
     await expect(selected).toHaveAttribute('id','second');
     await expect(selected.locator('.fragment.visible')).toHaveText('Second Slide fragment');
