@@ -773,9 +773,8 @@ class PresentationApp(tk.Tk):
             "Open the PDF of the selected entry.",
             "Open the entry's folder in the file manager.",
             "Remove the entry from this list. Its files stay in the output folder.")))
-        tips.append((artifacts.runtime_button, "Presentation runtimes are the programs that open a presentation, "
-                                               "such as a browser window. Choose them in Settings, on the "
-                                               "Presentation page."))
+        tips.append((artifacts.runtime_button, "Configure presentation services and local permissions in Settings."))
+        tips.append((page.service_button, "Check the selected Lecture's services and manage running instances."))
         tips += list(zip(self.log_view.buttons, (
             "Copy the whole Log, including hidden technical details.",
             "Empty the Log. Generated files are not affected.")))

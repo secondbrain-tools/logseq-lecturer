@@ -66,7 +66,8 @@ def test_empty_problem_list_tells_whether_a_run_happened():
         root.destroy()
 
 
-def test_gui_shows_preflight_errors_in_problem_list(tmp_path):
+@pytest.mark.parametrize('code',['PRESENTATION_SLIDE_REQUIRED','BROWSER_CAPACITY'])
+def test_gui_shows_preflight_errors_in_problem_list(tmp_path,code):
     tk_root().destroy()
     from app.config import YamlConfig
     from app.state import AppState
@@ -75,13 +76,13 @@ def test_gui_shows_preflight_errors_in_problem_list(tmp_path):
     config=YamlConfig(tmp_path/'config.yaml');config.config['output-dir']=str(tmp_path/'output')
     state=AppState(export_directory=str(tmp_path/'output'))
     ui=UiCalls(config,state);app=None
-    def fail(progress_callback,*args,**kwargs):raise PreflightError(DiagnosticReport((outside(),outside(node='00000000-0000-0000-0000-000000000043',slide=(8,'Results')))))
+    def fail(progress_callback,*args,**kwargs):raise PreflightError(DiagnosticReport((outside(code),outside(node='00000000-0000-0000-0000-000000000043',slide=(8,'Results')))))
     try:
         with patch('app.gui.YamlConfig',return_value=config),patch('app.gui.UiCalls',return_value=ui),patch('app.gui.AppState.load_from_file',return_value=state),patch('app.ui.fonts.prepare_environment'):
             app=PresentationApp();app.withdraw()
         ui.generate=fail
         with patch.object(app.app_state,'is_valid_for_generation',return_value=(True,'')),patch.object(app,'sync_ui_to_state'):
-            app.generate()
+            app.generate(lambda fn,*args,**kwargs:fn(*args,**kwargs))
         app.update()
         assert app.notebook.select()==str(app.problem_list)
         assert app.problem_list.summary.get()=='2 errors prevented the Presentation.'

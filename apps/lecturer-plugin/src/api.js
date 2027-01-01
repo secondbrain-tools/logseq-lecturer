@@ -212,6 +212,13 @@ export class LogseqGateway {
   async addBlockTag(uuid, tag) { return this.sdk.Editor.addBlockTag(uuid, entityUuid(tag)); }
   async removeBlockTag(uuid, tag) { return this.sdk.Editor.removeBlockTag(uuid, entityUuid(tag)); }
   async currentPageUuid() { return entityUuid(await this.read('Editor.getCurrentPage', () => this.sdk.Editor.getCurrentPage())); }
+  async browserChildren(parent) {
+    const rows=await this.rows(`[:find (pull ?c [*]) :in $ :where [?c :block/parent ${idLiteral(entityId(parent))}]]`);
+    return rows.map(([node])=>node).sort((a,b)=>attr(a,'block/order')<attr(b,'block/order')?-1:1);
+  }
+  async appendBrowserPane(parent,title) {
+    return this.sdk.Editor.insertBlock(parent,title,{sibling:false,end:true});
+  }
   async block(uuid) { return this.byUuid(uuid); }
   async blocks(uuids, {attributes=null} = {}) {
     const pattern=attributes?'['+['db/id',...attributes].map(identLiteral).join(' ')+']':'[*]';

@@ -140,7 +140,7 @@
       "diagnostic": "VIEW_KIND_MISMATCH"
     }
   ],
-  "schemaVersion": 29,
+  "schemaVersion": 31,
   "types": [
     {
       "key": "node",
@@ -1313,7 +1313,16 @@
         "domain_preset",
         "project_directory",
         "port",
-        "icon"
+        "icon",
+        "browser_display",
+        "browser_size",
+        "browser_height",
+        "browser_initial",
+        "browser_locked",
+        "browser_session",
+        "browser_page_key",
+        "browser_source",
+        "browser_service"
       ]
     },
     {
@@ -1663,7 +1672,9 @@
         "block_background",
         "position",
         "float_position",
-        "legacy_column_width"
+        "legacy_column_width",
+        "browser_initial",
+        "browser_locked"
       ]
     },
     {
@@ -2435,6 +2446,131 @@
         "legacy_column_width",
         "logo_use",
         "logo_slides"
+      ]
+    },
+    {
+      "key": "browser",
+      "uuid": "3e028404-2ebb-5f1e-b7e9-621dc1cf6250",
+      "legacy": false,
+      "abstract": false,
+      "parents": [
+        "block"
+      ],
+      "contexts": [
+        "slide"
+      ],
+      "contextPolicy": "nearest structure ancestor; ordinary content containers are transparent",
+      "nativeObjects": [
+        "page",
+        "block"
+      ],
+      "initialValues": {},
+      "properties": [
+        "block_type",
+        "visibility",
+        "reveal_effect",
+        "reveal_step",
+        "child_reveal",
+        "view",
+        "tone",
+        "presentation_view",
+        "presentation_tone",
+        "document_view",
+        "document_tone",
+        "slide_layout",
+        "placement",
+        "column_tracks",
+        "row_tracks",
+        "layout_common",
+        "document_layout",
+        "layout_gap",
+        "layout_gap_custom",
+        "layout_ratio",
+        "shared_layout_gap",
+        "shared_layout_gap_custom",
+        "shared_layout_ratio",
+        "shared_column_tracks",
+        "shared_row_tracks",
+        "shared_placement",
+        "document_layout_gap",
+        "document_layout_gap_custom",
+        "document_layout_ratio",
+        "document_column_tracks",
+        "document_row_tracks",
+        "document_placement",
+        "layout_position",
+        "halign",
+        "valign",
+        "reveal_custom",
+        "sequence_mode",
+        "advance_mode",
+        "advance_interval",
+        "animation_duration",
+        "presentation_media_size",
+        "document_media_size",
+        "presentation_media_preferred_height",
+        "presentation_media_min_height",
+        "document_media_max_height",
+        "presentation_media_width",
+        "presentation_media_height",
+        "document_media_width",
+        "document_media_height",
+        "media_fit",
+        "media_align",
+        "media_shadow",
+        "media_border",
+        "media_width",
+        "media_height",
+        "presentation_media_autoscale",
+        "media_shadow_custom",
+        "media_border_custom",
+        "media_blend",
+        "lightbox",
+        "video_loop",
+        "code_line_numbers",
+        "code_highlights",
+        "code_width",
+        "code_max_height",
+        "code_break_lines",
+        "figure_caption",
+        "presentation_figure_caption",
+        "document_figure_caption",
+        "figure_label",
+        "figure_reference",
+        "figure_all_columns",
+        "drawio_steps",
+        "drawio_viewport",
+        "drawio_padding",
+        "drawio_max_scale",
+        "drawio_min_scale",
+        "drawio_duration",
+        "drawio_easing",
+        "page_break",
+        "document_columns",
+        "column_break",
+        "all_columns",
+        "presentation_bullets",
+        "document_bullets",
+        "font_scale",
+        "font_size",
+        "margin",
+        "margin_top",
+        "margin_right",
+        "margin_bottom",
+        "margin_left",
+        "padding",
+        "padding_top",
+        "padding_right",
+        "padding_bottom",
+        "padding_left",
+        "block_background",
+        "position",
+        "float_position",
+        "legacy_column_width",
+        "browser_display",
+        "browser_size",
+        "browser_height",
+        "browser_session"
       ]
     },
     {
@@ -3653,7 +3789,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -3806,7 +3943,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -4103,7 +4241,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -4186,7 +4325,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -4273,7 +4413,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -4570,7 +4711,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -4859,7 +5001,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": 0,
@@ -5021,7 +5164,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -5206,7 +5350,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -5313,7 +5458,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -5428,7 +5574,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": 0,
@@ -5536,7 +5683,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": 0,
@@ -5883,7 +6031,16 @@
           "presentation"
         ],
         "activation": {
-          "always": true
+          "any": [
+            {
+              "property": "browser_source",
+              "exists": false
+            },
+            {
+              "property": "browser_source",
+              "equals": "website"
+            }
+          ]
         },
         "contentKinds": [],
         "defaultScopes": [],
@@ -5941,7 +6098,16 @@
           "presentation"
         ],
         "activation": {
-          "always": true
+          "any": [
+            {
+              "property": "browser_source",
+              "exists": false
+            },
+            {
+              "property": "browser_source",
+              "equals": "preview"
+            }
+          ]
         },
         "contentKinds": [],
         "defaultScopes": [],
@@ -6000,7 +6166,16 @@
           "presentation"
         ],
         "activation": {
-          "always": true
+          "any": [
+            {
+              "property": "browser_source",
+              "exists": false
+            },
+            {
+              "property": "browser_source",
+              "equals": "code-server"
+            }
+          ]
         },
         "contentKinds": [],
         "defaultScopes": [],
@@ -6029,7 +6204,7 @@
         "order": 70,
         "inline": false,
         "glyph": "folder",
-        "help": "Project directory used by the browser-pane export workflow."
+        "help": "Relative project directory under the selected code-server runtime resources."
       }
     },
     {
@@ -6059,7 +6234,16 @@
           "presentation"
         ],
         "activation": {
-          "always": true
+          "any": [
+            {
+              "property": "browser_source",
+              "exists": false
+            },
+            {
+              "property": "browser_source",
+              "equals": "preview"
+            }
+          ]
         },
         "contentKinds": [],
         "defaultScopes": [],
@@ -6147,7 +6331,7 @@
         "order": 70,
         "inline": false,
         "glyph": "property",
-        "help": "Icon identifier or asset understood by the browser-pane template."
+        "help": "A short text symbol for this page."
       }
     },
     {
@@ -6295,7 +6479,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": 1,
@@ -6377,7 +6562,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -7079,7 +7265,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -7467,7 +7654,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -7700,7 +7888,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -8079,7 +8268,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -8308,7 +8498,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -8687,7 +8878,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -8914,7 +9106,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -9063,7 +9256,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -9202,7 +9396,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -9366,7 +9561,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -9492,7 +9688,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -9634,7 +9831,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -9797,7 +9995,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -9924,7 +10123,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -10067,7 +10267,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -10158,7 +10359,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -10249,7 +10451,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -10402,7 +10605,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -10564,7 +10768,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -10690,7 +10895,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -10832,7 +11038,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -10922,7 +11129,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -11012,7 +11220,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -11166,7 +11375,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": 0,
@@ -11248,7 +11458,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -11367,7 +11578,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -12762,7 +12974,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -12909,7 +13122,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -13035,7 +13249,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -13151,7 +13366,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -13264,7 +13480,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -13377,7 +13594,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -13484,7 +13702,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -13575,7 +13794,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -13666,7 +13886,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -13757,7 +13978,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -13846,7 +14068,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -14035,7 +14258,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -14154,7 +14378,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -14274,7 +14499,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -14391,7 +14617,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -14476,7 +14703,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -14561,7 +14789,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -14676,7 +14905,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -14764,7 +14994,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -14854,7 +15085,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -14940,7 +15172,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -15024,7 +15257,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -15106,7 +15340,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -15189,7 +15424,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -15272,7 +15508,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -15354,7 +15591,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -15436,7 +15674,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -15519,7 +15758,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -15594,7 +15834,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -15668,7 +15909,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -15748,7 +15990,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -15846,7 +16089,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -15947,7 +16191,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -16037,7 +16282,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -16119,7 +16365,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -16228,7 +16475,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": 0,
@@ -16331,7 +16579,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": 0.01,
@@ -16434,7 +16683,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": 0.01,
@@ -16537,7 +16787,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": 0,
@@ -16640,7 +16891,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -17627,7 +17879,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -17705,7 +17958,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -17851,7 +18105,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -17935,7 +18190,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -18015,7 +18271,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": 0.01,
@@ -18095,7 +18352,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -18172,7 +18430,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -18250,7 +18509,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -18328,7 +18588,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -18406,7 +18667,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -18484,7 +18746,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -18562,7 +18825,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -18640,7 +18904,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -18718,7 +18983,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -18796,7 +19062,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -18874,7 +19141,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -18952,7 +19220,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -19622,7 +19891,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -19699,7 +19969,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -19828,7 +20099,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": 0.01,
@@ -23056,6 +23328,681 @@
         "advanced": true,
         "glyph": "plug",
         "help": "Choose how committed resources are materialized. Copy uses verified files; Symlink and Hybrid link only to Lecturer-owned immutable digest objects. Auto uses verified cache links or falls back to Copy. Mutable checkout links are forbidden."
+      }
+    },
+    {
+      "key": "browser_display",
+      "apiKey": "logseq_lecturer_browser_display",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.display",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane",
+        "browser"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.display"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "browser",
+          "uuid": "00164198-0ff5-56fa-9ebb-735a435fb86d",
+          "label": "Browser",
+          "help": "Browser — Browser shows named tabs and addresses. Focus starts with compact tabs. Embed shows one page alone.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "focus",
+          "uuid": "0d79c941-f593-57e7-8bcd-ac18ac1c999f",
+          "label": "Focus",
+          "help": "Focus — Browser shows named tabs and addresses. Focus starts with compact tabs. Embed shows one page alone.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "embed",
+          "uuid": "1068017c-6607-5ee5-8da9-26822e8fdaf6",
+          "label": "Embed",
+          "help": "Embed — Browser shows named tabs and addresses. Focus starts with compact tabs. Embed shows one page alone.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Browser shows named tabs and addresses. Focus starts with compact tabs. Embed shows one page alone."
+      }
+    },
+    {
+      "key": "browser_size",
+      "apiKey": "logseq_lecturer_browser_size",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.size",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane",
+        "browser"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.size"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "fill",
+          "uuid": "7af69df1-d3ec-5521-aa72-8085447d963e",
+          "label": "Fill free space",
+          "help": "Fill free space — Fill shares the space left on the Slide. Fit caps the page at 380 px.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "fit",
+          "uuid": "1174cdf5-4f9b-5bd2-9986-2d57dacfa26b",
+          "label": "Fit to slide",
+          "help": "Fit to slide — Fill shares the space left on the Slide. Fit caps the page at 380 px.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "custom",
+          "uuid": "47c716c7-7a14-52ce-9182-eb613a297c58",
+          "label": "Custom",
+          "help": "Custom — Fill shares the space left on the Slide. Fit caps the page at 380 px.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Fill shares the space left on the Slide. Fit caps the page at 380 px."
+      }
+    },
+    {
+      "key": "browser_height",
+      "apiKey": "logseq_lecturer_browser_height",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.height",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane",
+        "browser"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": "length",
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "browser_size",
+          "equals": "custom"
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.height"
+        },
+        "units": "target-qualified-length"
+      },
+      "validation": "length",
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "showWhen": {
+          "property": "browser_size",
+          "equals": "custom"
+        },
+        "glyph": "property",
+        "help": "Enter a positive length such as 320px or 18rem."
+      }
+    },
+    {
+      "key": "browser_initial",
+      "apiKey": "logseq_lecturer_browser_initial",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.initial",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane",
+        "group"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.initial"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "shown",
+          "uuid": "157e8c15-738a-5248-a6f2-40f64b55c132",
+          "label": "Shown",
+          "help": "Shown — Shown entries occupy space immediately. Tab only entries open on demand.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "tab",
+          "uuid": "10586cd5-e580-59f2-9e81-1f595c588942",
+          "label": "Tab only",
+          "help": "Tab only — Shown entries occupy space immediately. Tab only entries open on demand.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Shown entries occupy space immediately. Tab only entries open on demand."
+      }
+    },
+    {
+      "key": "browser_locked",
+      "apiKey": "logseq_lecturer_browser_locked",
+      "type": "checkbox",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.locked",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane",
+        "group"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": false
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.locked"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Keep this visible entry in place when switching tabs."
+      }
+    },
+    {
+      "key": "browser_session",
+      "apiKey": "logseq_lecturer_browser_session",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.session",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane",
+        "browser"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.session"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "property",
+        "help": "Name a session to share keyed pages across Slides in this deck."
+      }
+    },
+    {
+      "key": "browser_page_key",
+      "apiKey": "logseq_lecturer_browser_page_key",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.pageKey",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.pageKey"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "property",
+        "help": "Give matching destinations in the same Browser session the same key to keep their state."
+      }
+    },
+    {
+      "key": "browser_source",
+      "apiKey": "logseq_lecturer_browser_source",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.source",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.source"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "website",
+          "uuid": "0f7c054b-0b4d-5a9d-8ff2-af3e802ac77d",
+          "label": "Website",
+          "help": "Website — Choose a destination. Preview and Code server need an authorized session.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "preview",
+          "uuid": "21b980c9-d2f4-5e3b-aaf7-26b9ecfcc81d",
+          "label": "Local preview",
+          "help": "Local preview — Choose a destination. Preview and Code server need an authorized session.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "code-server",
+          "uuid": "064f77c4-84d1-5f29-9b72-bbd15360b279",
+          "label": "Code server",
+          "help": "Code server — Choose a destination. Preview and Code server need an authorized session.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "service",
+          "uuid": "a7a2a771-75e5-5ca4-8e89-87b08f40c428",
+          "label": "Service",
+          "help": "Service — Choose a destination. Preview and Code server need an authorized session.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Choose a destination. Preview and Code server need an authorized session."
+      }
+    },
+    {
+      "key": "browser_service",
+      "apiKey": "logseq_lecturer_browser_service",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.service",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "browser_source",
+          "equals": "service"
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.service"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Use a runtime ID selected in Composition, such as vite. Enable it in the desktop app."
       }
     },
     {
@@ -26502,7 +27449,8 @@
         "bibliography",
         "slide-background",
         "block-background",
-        "logo"
+        "logo",
+        "browser"
       ],
       "constraints": {
         "min": null,
@@ -26689,6 +27637,16 @@
           "uuid": "8d93fa16-48d8-532f-add7-276b358f880d",
           "label": "Logo",
           "help": "Use this block’s single image as the logo of every Lecture that refers to the Design profile. Place the block directly under the Design profile.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "browser",
+          "uuid": "b697f48e-d995-5ee7-944b-8b9c0311fda9",
+          "label": "Browser",
+          "help": "Present up to three live pages side by side or in rows. Add Browser Panes or Groups as tabs.",
           "legacy": false,
           "activation": {
             "always": true

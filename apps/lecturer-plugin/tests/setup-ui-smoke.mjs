@@ -106,7 +106,7 @@ try{
     const renameWrites=await writes(page);
     await page.click('#review-rename');
     await page.locator('#confirm-install').waitFor();
-    assert.deepEqual(await page.locator('#setup-review-lines li').allInnerTexts(),['22 renamed tags, for example ll.Node → pub.Node']);
+    assert.deepEqual(await page.locator('#setup-review-lines li').allInnerTexts(),['23 renamed tags, for example ll.Node → pub.Node']);
     assert.equal(await page.locator('#confirm-install').innerText(),'Rename now');
     assert.equal(await writes(page),renameWrites,'reviewing a rename writes nothing');
     await page.click('#confirm-install');
@@ -115,7 +115,7 @@ try{
     const renamed=await page.evaluate(uuid=>[...__fixture.memory.entities.values()].find(e=>e['block/uuid']===uuid)['block/title'],slideUuid);
     assert.equal(renamed,'pub.Slide','the same tag entity carries the new title');
     assert.ok(!(await page.evaluate(()=>[...__fixture.memory.entities.values()].some(e=>e.kind==='tag'&&String(e['block/title']).startsWith('ll.')))));
-    pass('Rename tag prefix rejects unchanged or invalid input without queries, reviews 22 renames with an example, and renames tags with stable UUIDs');
+    pass('Rename tag prefix rejects unchanged or invalid input without queries, reviews 23 renames with an example, and renames tags with stable UUIDs');
 
     await page.locator('#setup-options').evaluate(e=>{e.open=true;});
     await page.click('#hide-empty-lecturer');

@@ -5,8 +5,11 @@ const root=path.resolve(import.meta.dirname,'..'),plugin=path.join(root,'apps/le
 export function scan(file,source,base=plugin){
  const ast=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS),edges=[],errors=[];
  const presentation=new Set(['ribbon-model.js','ribbon-linking.js','ribbon.js','field-ui.js','compact-values.js','additional-fields.js','formatting-presentation.js','setup-status.js']);
- const core=new Set(['structure-actions.js','refresh-scope.js','model.js','conditions.js','sha1.js','authoring-contract.js','source-record-contract.js','formatting-context.js','artifact-list.js','ribbon-saves.js','slide-reference.js','chapter-start-reference.js','contents-settings.js','date-format.js']);
+ const core=new Set(['browser-fields.js','browser-layout.js','browser-controller.js','structure-actions.js','refresh-scope.js','model.js','conditions.js','sha1.js','authoring-contract.js','source-record-contract.js','formatting-context.js','artifact-list.js','ribbon-saves.js','slide-reference.js','chapter-start-reference.js','contents-settings.js','date-format.js']);
  function visit(n){
+  if (core.has(path.basename(file)) && path.basename(file).startsWith('browser-') &&
+      ts.isIdentifier(n) && ['document','window','Reveal','LecturerBrowserView','fetch','process','logseq'].includes(n.text))
+    errors.push('core-outward: '+n.text);
   let spec=n.moduleSpecifier?.text;
   if(ts.isCallExpression(n)&&(n.expression.kind===ts.SyntaxKind.ImportKeyword||n.expression.getText(ast)==='require')&&ts.isStringLiteral(n.arguments[0]))spec=n.arguments[0].text;
   if(spec){
@@ -22,6 +25,22 @@ if(process.argv[1]===import.meta.filename){
  const files=['src','config'].flatMap(dir=>fs.readdirSync(path.join(plugin,dir),{recursive:true}).filter(f=>f.endsWith('.js')).map(f=>path.join(plugin,dir,f)));
  if(files.length<40)throw Error('Incomplete production graph');
  for(const f of files){const {errors}=scan(f,fs.readFileSync(f,'utf8'));if(errors.length)throw Error(`${f}: ${errors.join(', ')}`);}
+ const runtime=path.join(root,'apps/lecturer-app/app/renderer/resources/runtime');
+ const order=['browser-layout.js','browser-controller.js','browser-view.js','native-runtime.js'];
+ const injection=fs.readFileSync(path.resolve(runtime,'../../runtime.py'),'utf8').split('def stage_runtime_html').at(-1);
+ let last=-1;
+ for(const name of order){
+  const file=path.join(runtime,name), index=injection.indexOf(`'${name}'`);
+  if(index<=last)throw Error('Missing or unordered runtime: '+name);
+  last=index;
+  const {errors}=scan(file,fs.readFileSync(file,'utf8'),runtime);
+  if(errors.length)throw Error(name+': '+errors.join(', '));
+ }
+ for(const source of ["import {mount as run} from './browser-view.js'","export * from './browser-view.js'",
+    "import('./browser-view.js')","globalThis.LecturerBrowserView.mount()", "const d=document"]){
+  if(!scan(path.join(runtime,'browser-layout.js'),source,runtime).errors.some(e=>e.startsWith('core-outward')))
+    throw Error('Browser dependency negative control failed: '+source);
+ }
  const refresh=path.join(plugin,'src/refresh-scope.js');
  if(!files.includes(refresh))throw Error('Missing Edit lecture scope decision');
  for(const statement of ["export * from './api.js'","import('./main.js')","import './outline-controls.js'"]){

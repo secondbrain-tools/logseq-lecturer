@@ -34,8 +34,10 @@
     "plugins/scalemenu/manifest.yaml": "087873007a73c3346d8f1837d9cd0484e61f930243691687aba91de03aa759a8",
     "plugins/scalemenu/native-plugin.js": "0c82fe1cbba6bf96cd946c3fb1d592f01c243575f1bafe9487ec69b8741b6232",
     "plugins/scalemenu/scalemenu.js": "fff3d446369dd586cfc1eeaf40ec0b75bd3a40feae62f4ea5a588ad49c47a693",
-    "runtimes/code-server/manifest.yaml": "541ad495ab46c807176c1f2ab70bb43f31ecf696bd6ab8e843703617a536efbd",
+    "runtimes/code-server/demo/index.html": "25edf9c31529d8ebbdc219e47de8d48035768dada5aea9e35a0bdd0e4d7202a3",
+    "runtimes/code-server/manifest.yaml": "e82642f1f7325cf5ae8d8c915b472aa7d8539c151a4ce5f3bd2b50b7988708bd",
     "runtimes/code-server/serve.sh": "35f5e5dcbde8b89ce81afa96505028e186503e28c1f1484edeaf73923166b900",
+    "runtimes/vite/manifest.yaml": "aaf24a2c69ce043950af12685996b731ea0bc37a664ec69d3ca3aa98766ddb3c",
     "templates/suite-default/README.md": "9375f609c796e15a8a5a8d11347a23368af24e49b4db00af27f456569926ea3f",
     "templates/suite-default/manifest.yaml": "f607ec9b897d0a34492111a6a2820afd97128ca07c62e6e8ef654a6c6309c713",
     "templates/suite-default/presentation.html": "987d2a3c3a9dffd4c12ffb498238da0719aa19705df4cdbd6b2f8a89f82c123d",
@@ -99,7 +101,7 @@
     "themes/default/LICENSE": "b260cf8758d668e8a32e4d52daf3443f9a7aa9ccff45a85c45ce2818889a6b73",
     "themes/default/manifest.yaml": "e1067665a80013e4ae3ceb0997266e64b095b1960e10dc0b79492ff5c559988d"
   },
-  "bytes": 4017265,
+  "bytes": 4017960,
   "artifacts": [
     {
       "id": "suite-default",
@@ -139,6 +141,10 @@
     },
     {
       "id": "code-server",
+      "type": "runtime"
+    },
+    {
+      "id": "vite",
       "type": "runtime"
     },
     {

@@ -438,6 +438,7 @@ class TemplateCatalog:
             scope=str(data.get("scope") or data.get("activation-scope") or data.get("activation_scope") or "").strip().lower() or None,
             ui_label=str(data.get("ui-label") or data.get("ui_label") or "").strip() or None,
             start=_parse_command(data.get("start")),
+            service=data.get("service") or {},
             health_url=str(data.get("health-url") or data.get("health_url") or "").strip() or None,
             same_origin_path=str(data.get("same-origin-path") or data.get("same_origin_path") or "").strip() or None,
             stop_mode=str(data.get("stop-mode") or data.get("stop_mode") or "").strip().lower() or None,

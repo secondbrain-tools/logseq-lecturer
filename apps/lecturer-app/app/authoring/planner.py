@@ -5,6 +5,7 @@ import re
 from app.contracts import load_contracts
 from app.logseq.decoding import NativeDecoder
 from app.logseq.native import NativeDataError,NativeDiagnostic,entity_id
+from .browser_layout import plan_browser, validate_url
 from .content import ContentParser,mermaid_source
 from .sources import read_sources,web_source
 from .lexing import lex_content
@@ -57,6 +58,13 @@ class BasicSettings:
         resolved={path:self.resolve(node,path) for path in self.PATHS}
         return {**{path:value[0] for path,value in resolved.items()},'__provenance__':{path:value[1] for path,value in resolved.items()}}
 
+def basic_field(node, key):
+    value = node.fields.get(key)
+    if isinstance(value, InvalidField):
+        raise NativeDataError(value.code, node.source_uuid, field=key)
+    return value.value if value and value.state == Presence.VALUE else None
+
+
 def plain_reference_label(title,uuid):
     line=str(title).splitlines()[0] if title else ''
     return ' '.join(re.sub(r'\[\[[0-9a-f-]{36}\]\]','',line,flags=re.I).split())[:160] or uuid
@@ -83,6 +91,7 @@ class TargetPlanner:
         def hide(node):
             hidden.add(node.source_uuid)
             for child in node.children:hide(child)
+        browser_keys = {}
         mermaid = {}
         def diagram(source, owner):
             source = source.strip()
@@ -181,6 +190,19 @@ class TargetPlanner:
                     else:omitted[0]+=1
                     continue
                 if planned is not None:(notes if child.kind=='output-note' else children).append(planned)
+            managed = any(parent.kind == 'browser' for parent in ancestors)
+            if target == Target.PRESENTATION:
+                if node.kind == 'browser' and (managed or is_note):
+                    raise NativeDataError('BROWSER_MEMBER_INVALID', node.source_uuid)
+                if (node.kind == 'browser' or managed and node.kind == 'group') and not children:
+                    hide(node)
+                    return None
+            elif node.kind == 'browser-pane':
+                # The static output deliberately reads only an authored public URL.
+                browser_source = basic_field(node, 'browser_source')
+                url = basic_field(node, 'browser_url') if browser_source in (None, 'website') else None
+                if url:
+                    settings['browser.url'] = validate_url(url, node.source_uuid)
             if node.kind=='app-component' and target==Target.DOCUMENT and not children and not notes:
                 hide(node)
                 return None
@@ -193,7 +215,12 @@ class TargetPlanner:
             settings.update(placeholder=placeholder,empty_container=not has_body and not children,is_note=is_note)
             occurrence=OccurrenceIdentity(publication.identity,target,node.source_uuid,chain)
             canonical[node.source_uuid]=occurrence.anchor;visible.add(node.source_uuid)
-            return PlannedNode(source,occurrence,settings,tuple(children),tuple(notes))
+            planned = PlannedNode(source,occurrence,settings,tuple(children),tuple(notes))
+            if target == Target.PRESENTATION and (node.kind == 'browser' or node.kind == 'browser-pane' and not managed):
+                slide = next((p.source_uuid for p in reversed(ancestors) if p.kind == 'slide'), None)
+                layout = plan_browser(planned, browser_keys, slide)
+                planned = replace(planned, settings={**settings, '__browser__':layout})
+            return planned
         root=build(publication.root,(publication.identity.publication_uuid,),())
         if errors:raise PlanErrors(errors,omitted[0])
         def external_visible(raw):

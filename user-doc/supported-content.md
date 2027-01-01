@@ -14,6 +14,7 @@ Lecturer reads the blocks and files saved in Logseq. It does not copy the Logseq
 | Tables | A Markdown table with a header and separator row | [Format the table](media.md) in its own block. |
 | Code | Inline code, a native code block or a fenced block | Use `text` instead of `mermaid` to show the source as an example. |
 | Math | A Logseq math block or a formula between `$` or `$$` delimiters | Use single delimiters for inline math and double delimiters for a separate formula. |
+| Web pages | A [Browser Pane](browser-panes.md) or a Browser with several panes | Live tabs and splits in the slides. The PDF retains explanatory text and authored links. |
 | Interactive components | A configured [app component](app-components.md) | Interaction is available in the presentation, not in the PDF. |
 
 ## Mermaid and Bermaid

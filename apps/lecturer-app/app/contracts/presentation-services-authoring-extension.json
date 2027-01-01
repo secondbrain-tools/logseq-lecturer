@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 31,
+  "types": [],
+  "fields": [
+    {
+      "key": "browser_service",
+      "apiKey": "logseq_lecturer_browser_service",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.service",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "browser_source",
+          "equals": "service"
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.service"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Use a runtime ID selected in Composition, such as vite. Enable it in the desktop app."
+      }
+    }
+  ],
+  "insertProperties": [
+    {
+      "after": "browser_source",
+      "keys": [
+        "browser_service"
+      ]
+    }
+  ],
+  "extendFields": [],
+  "reviseFields": [
+    {
+      "key": "browser_source",
+      "apiKey": "logseq_lecturer_browser_source",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.source",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.source"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "website",
+          "uuid": "0f7c054b-0b4d-5a9d-8ff2-af3e802ac77d",
+          "label": "Website",
+          "help": "Website — Choose a destination. Preview and Code server need an authorized session.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "preview",
+          "uuid": "21b980c9-d2f4-5e3b-aaf7-26b9ecfcc81d",
+          "label": "Local preview",
+          "help": "Local preview — Choose a destination. Preview and Code server need an authorized session.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "code-server",
+          "uuid": "064f77c4-84d1-5f29-9b72-bbd15360b279",
+          "label": "Code server",
+          "help": "Code server — Choose a destination. Preview and Code server need an authorized session.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "service",
+          "uuid": "a7a2a771-75e5-5ca4-8e89-87b08f40c428",
+          "label": "Service",
+          "help": "Service — Choose a destination. Preview and Code server need an authorized session.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Choose a destination. Preview and Code server need an authorized session."
+      }
+    }
+  ],
+  "producerProjections": {
+    "schema-manifest.json": "79b2db599b07dc6dc46a593c845ccd108124b995d657b712694edc1188238946",
+    "authoring-contract.json": "4973b4ea802ad7631428c4e8abb343da80fca049aa5a01fd2ff70587ac23e56e",
+    "source-record-contract.json": "3ae91aa53732d3d43e61c7d999ba9f0aac2ea047d94a5c8e879b73b2d7a18160"
+  }
+}

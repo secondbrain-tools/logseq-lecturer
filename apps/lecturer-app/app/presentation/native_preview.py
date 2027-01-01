@@ -1,4 +1,5 @@
 """Manifest-aware live shells, pinned resources and external runtime sessions."""
+from app.application.presentation_services import Opening
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from http.cookies import SimpleCookie
 from pathlib import Path
@@ -66,7 +67,7 @@ function compatible(doc){
   if(!doc.querySelector('slide-deck')||doc.querySelector(
       '.pub-app-component,[data-browser-node],[data-sequence],iframe,base,template'))return false;
   const scripts=['template/layout.js','resources/runtime/reveal.js','resources/runtime/notes.js',
-                 'resources/runtime/native-session.js','resources/runtime/content-fit.js','resources/runtime/native-runtime.js'];
+                 'resources/runtime/native-session.js','resources/runtime/content-fit.js','resources/runtime/browser-layout.js','resources/runtime/browser-controller.js','resources/runtime/browser-view.js','resources/runtime/native-runtime.js'];
   return [...doc.scripts].every(s=>s.type==='application/json'||scripts.includes(s.getAttribute('src')));
 }
 function endsWithRuntime(doc){
@@ -237,6 +238,8 @@ class NativePreviewService:
         if host not in ('127.0.0.1','localhost'):raise NativeDataError('PREVIEW_LOOPBACK_REQUIRED')
         self.publisher=publisher;self.sessions=sessions;self.state_root=Path(state_root or publisher.root.parent/'.lecturer-preview').absolute();self.leases=LeaseStore(self.state_root/'leases')
         self.control_token=secrets.token_hex(32)
+        self.operations={}
+        self.service_failures={}
         self.host=host;self.port=port;self.lock=RLock();self.close_lock=RLock();self.clients={};self.openings={};self.view_leases={};self.runtime_sessions={};self.stop_event=Event();self.server=None;self.thread=None;self.server_id=secrets.token_hex(16)
         # Bounded process-local reuse: validated manifest views and retained
         # generation registrations for Lecture-scoped resource addresses.
@@ -273,7 +276,17 @@ class NativePreviewService:
                 server.shutdown();server.server_close();self.thread.join(timeout=2);self.server=None
             if self.sessions is not None:self.sessions.close()
             if hasattr(self,'expirer') and self.expirer is not __import__('threading').current_thread():self.expirer.join(timeout=2)
-    def open_publication(self,identity,*,enabled_runtimes=()):
+    def _opening(self,target,enabled,profiles,selection):
+        # A later live build can only narrow the services this opening granted.
+        permitted = tuple(enabled)
+        if self.sessions and permitted:
+            digest = next((v['sha256'] for v in target.get('inputs',())
+                           if v['identity']=='native-runtime-spec'),None)
+            runtimes = self.sessions.specs.get(digest)['runtimes'] if digest else ()
+            permitted = tuple(Opening(permitted,profiles or {},selection).effective(runtimes))
+        return Opening(permitted,{k:v for k,v in (profiles or {}).items() if k in permitted},selection)
+
+    def open_publication(self,identity,*,enabled_runtimes=(),profiles=None,selection=None):
         self.start()
         with self.publisher.lock(identity):
             current = self.publisher.published(identity, verify_files=False)
@@ -287,7 +300,8 @@ class NativePreviewService:
             except (OSError, ValueError, StopIteration) as error:
                 raise NativeDataError('PRESENTATION_UNAVAILABLE') from error
         ticket=secrets.token_hex(32)
-        with self.lock:self.openings[ticket]={'identity':identity.key,'enabled':tuple(enabled_runtimes),'expiresAt':time.time()+60}
+        grant=self._opening(target,enabled_runtimes,profiles,selection)
+        with self.lock:self.openings[ticket]={'identity':identity.key,'enabled':grant,'expiresAt':time.time()+60}
         return self.url+'/preview/'+compact_identity(identity)+'/?open='+ticket
     def _authoritative_pointer(self, identity, generation_id=None):
         if generation_id is None:
@@ -393,14 +407,18 @@ class NativePreviewService:
             fd = self._open_resource(output, current)
         return self._send_resource(handler, output, name, current, cacheable=name != target['entrypoint'], fd=fd)
 
-    def open_pinned(self,identity,generation_id,*,enabled_runtimes=()):
+    def open_pinned(self,identity,generation_id,*,enabled_runtimes=(),profiles=None,selection=None):
         self.start()
         with self.publisher.lock(identity):
             generation=self.publisher.generation(identity,native_uuid(generation_id))
             if generation is None or generation.manifest['targets']['presentation']['status'] not in ('fresh','stale'):raise NativeDataError('PRESENTATION_UNAVAILABLE')
             self.leases.acquire(identity,generation_id,kind='pinned',ttl=300,owner='opening')
         ticket=secrets.token_hex(32)
-        with self.lock:self.openings[ticket]={'identity':identity.key,'enabled':tuple(enabled_runtimes),'expiresAt':time.time()+60}
+        grant=self._opening(generation.manifest['targets']['presentation'],enabled_runtimes,profiles,selection)
+        with self.lock:
+            self.openings[ticket]={'identity':identity.key,'generation':generation_id,
+                                   'enabled':grant,
+                                   'expiresAt':time.time()+60}
         return self.url+'/pin/'+graph_key(identity.graph_uuid)+'/'+identity.publication_uuid+'/'+generation_id+'/?open='+ticket
     def _identity(self, key, uuid):
         return self.publisher.resolve_identity(key, uuid)
@@ -434,9 +452,21 @@ class NativePreviewService:
         path = '/direct/' if direct else '/r/'
         suffix = '/' + record['entrypoint'] + ('?d=' if direct else '?g=') + token
         delivery_id = presentation_delivery_id(record)
+        # A pin and the live shell may have the same cookie and delivery.
+        # Only the desktop ticket creates a grant. Polls bind that grant to
+        # the matching shell, never to another opening of the same version.
+        pin = client_id if generation_id else None
+        if pin and self.sessions:
+            suffix += '&pin=' + pin
+        with self.lock:
+            grants = self.clients[client]['authorizations']
+            grant = grants.get((identity.key, generation_id, pin))
+            if grant is not None:
+                grants[identity.key,delivery_id,pin] = grant
+                grants[identity.key,token,pin] = grant
         if not direct and delivery_id != token:
             with self.lock:
-                self.runtime_outputs[client, identity.key, delivery_id] = token
+                self.runtime_outputs[client, identity.key, delivery_id, pin] = token
                 while len(self.runtime_outputs) > self.resource_capacity:
                     self.runtime_outputs.pop(next(iter(self.runtime_outputs)))
         data.update(freshness=record['status'], builtGeneration=record['builtGeneration'],
@@ -452,29 +482,79 @@ class NativePreviewService:
                 except NativeDataError:lease=None
             if lease is None:lease=self.leases.acquire(identity,current.manifest['generationId'],kind='pinned' if generation_id else 'preview',ttl=ttl,owner=hashlib.sha256((client+client_id).encode()).hexdigest())
             self.view_leases[key]=lease
-    def _runtime(self,identity,generation_id,client,*,renew=False):
-        with self.publisher.lock(identity):return self._runtime_locked(identity,generation_id,client,renew=renew)
-    def _runtime_locked(self,identity,generation_id,client,*,renew=False):
+    def control_services(self,identity,body):
+        if not self.sessions:raise ValueError('No service controller')
+        if body.get('operation'):
+            operation=self.operations.get(body['operation'])
+            if not operation or operation['identity']!=identity.key:
+                raise ValueError('Unknown operation')
+            return operation['result']
+        sessions={s.id:s for s in list(self.sessions.sessions.values())
+                  if s.identity==identity and s.state=='active' and s.expires_at>time.time() and s.enabled}
+        if 'action' not in body:
+            with self.lock:
+                errors = [message for key,(_,message) in self.service_failures.items() if key[1]==identity.key]
+            errors.extend(self.sessions.pending_cleanup(identity))
+            return {'failure': ' · '.join(dict.fromkeys(errors)) or None, 'sessions':{key:{'delivery':s.generation_id,'services':self.sessions.status(s)}
+                                for key,s in sessions.items()}}
+        s=sessions.get(body.get('session'))
+        if not s or s.generation_id!=body.get('delivery'):
+            raise ValueError('Refresh the active services')
+        token=secrets.token_hex(16)
+        operation=dict(identity=identity.key,result={'operation':token},expires=time.time()+180)
+        self.operations={k:v for k,v in self.operations.items() if v['expires']>time.time()}
+        self.operations[token]=operation
+        def run():
+            try:
+                result=self.sessions.operate(s.id,body['key'],body['action'],confirmed=body.get('confirmed') is True)
+                operation['result']=result if 'confirm' in result else {'done':True}
+            except (ValueError,OSError,KeyError) as error:
+                operation['result']={'error':str(error)[:500]}
+        Thread(target=run,daemon=True).start()
+        return {'operation':token}
+
+    def _runtime(self,identity,generation_id,client,*,renew=False,pin=None):
+        with self.publisher.lock(identity):
+            return self._runtime_locked(identity,generation_id,client,renew=renew,pin=pin)
+    def _runtime_locked(self,identity,generation_id,client,*,renew=False,pin=None):
         if self.sessions is None:raise NativeDataError('RUNTIME_SERVICE_UNAVAILABLE')
-        key=(client,identity.key,generation_id)
+        key=(client,identity.key,generation_id,pin)
         with self.lock:
             session=self.runtime_sessions.get(key)
+            grant=self.clients[client]['authorizations'].get((identity.key,generation_id,pin))
+            failure=self.service_failures.get(key)
+            # Each redeemed ticket creates a distinct Opening, even if its
+            # settings compare equal. Only a fresh opening retries a failure.
+            if failure and failure[0] is grant:
+                raise NativeDataError('RUNTIME_START_FAILED')
+            enabled=grant or Opening((),{})
+            if renew and (not session or session.state!='active' or session.expires_at<=time.time()
+                          or session.opening != enabled):
+                raise NativeDataError('RUNTIME_SESSION_UNAVAILABLE')
+            if session and session.state=='active' and session.opening != enabled:
+                self.sessions.stop(session.id)
             if session is None or session.state!='active' or session.expires_at<=time.time():
-                generation = self.publisher.generation(identity, generation_id)
+                bound = self.runtime_outputs.get(key)
+                generation = self.publisher.generation(identity, bound or generation_id)
                 if generation is None:
                     current = self.publisher.published(identity, verify_files=False)
                     if isinstance(current, DirectOutput) and presentation_delivery_id(current.manifest['targets']['presentation']) == generation_id:
                         generation = current
-                    else:
-                        bound = self.runtime_outputs.get(key)
-                        if bound is not None:
-                            generation = self.publisher.generation(identity, bound)
                 if generation is None:
                     raise FileNotFoundError()
-                enabled=self.clients[client]['authorizations'].get(identity.key,())
-                session=self.sessions.open(generation,enabled=enabled,delivery_id=generation_id)
-                try:self.sessions.run_auto_tools(session.id,identity=identity,generation_id=generation_id,token=session.token)
-                except BaseException:self.sessions.stop(session.id);raise
+                try:
+                    session=self.sessions.open(generation,enabled=enabled,delivery_id=generation_id)
+                    try:
+                        self.sessions.run_auto_tools(session.id,identity=identity,generation_id=generation_id,token=session.token)
+                    except BaseException:
+                        self.sessions.stop(session.id)
+                        raise
+                except (OSError,ValueError) as error:
+                    description='Pin '+pin[:8] if pin else 'Live preview'
+                    self.service_failures[key]=(grant,description+' · '+str(error)[:350])
+                    raise
+                self.service_failures.pop(key,None)
+                session.opening=enabled
                 self.runtime_sessions[key]=session
             parameters={'identity':identity,'generation_id':generation_id,'token':session.token}
             if renew:self.sessions.renew(session.id,**parameters)
@@ -567,15 +647,18 @@ class NativePreviewService:
             if handler.headers.get('Origin') not in (None,self.url):raise PermissionError()
             parsed=urlsplit(handler.path);path=unquote(parsed.path,errors='strict');query=parse_qs(parsed.query)
             if any(v in ('.','..') for v in path.split('/')) or '%' in path or '\\' in path or any(ord(c)<32 for c in path):raise NativeDataError('PREVIEW_PATH_INVALID')
-            if path in ('/control/open','/control/stop') and method=='POST':
+            if path in ('/control/open','/control/stop','/control/services') and method=='POST':
                 if not hmac.compare_digest(handler.headers.get('Authorization',''),'Bearer '+self.control_token):raise PermissionError()
                 length=int(handler.headers.get('Content-Length','0'))
-                if not 0<length<=16384:raise ValueError('CONTROL_BODY_INVALID')
+                if not 0<length<=262144:raise ValueError('CONTROL_BODY_INVALID')
                 body=json.loads(handler.rfile.read(length))
                 if path=='/control/stop':
                     self._send(handler,200,{'ok':True});Thread(target=self.close,daemon=True).start();return
                 identity=PublicationIdentity(body['graphUuid'],body['publicationUuid'])
-                url=self.open_pinned(identity,native_uuid(body['generationId']),enabled_runtimes=body.get('enabledRuntimes',())) if body.get('generationId') else self.open_publication(identity,enabled_runtimes=body.get('enabledRuntimes',()))
+                if path=='/control/services':
+                    return self._send(handler,200,self.control_services(identity,body))
+                options=dict(enabled_runtimes=body.get('enabledRuntimes',()),profiles=body.get('profiles'),selection=body.get('selection'))
+                url=self.open_pinned(identity,native_uuid(body['generationId']),**options) if body.get('generationId') else self.open_publication(identity,**options)
                 return self._send(handler,200,{'url':url})
             if path=='/health'  and method=='GET':return self._send(handler,200,{'ok':True,'serverId':self.server_id,'root':str(self.publisher.root)})
             match=re.fullmatch(r'/preview/([A-Za-z0-9_-]{44})/',path)
@@ -583,10 +666,13 @@ class NativePreviewService:
                 key,uuid=decode_compact_identity(match.group(1));mode='preview';generation_id=None
                 identity=self._identity(key,uuid)
                 client,cookie=self._client(handler,create=True);ticket=query.get('open',[''])[0]
+                client_id=str(uuid4())
                 with self.lock:
                     opening=self.openings.pop(ticket,None)
-                    if opening and opening['identity']==identity.key and opening['expiresAt']>time.time():self.clients[client]['authorizations'][identity.key]=opening['enabled']
-                client_id=str(uuid4())
+                    if (opening and opening['identity']==identity.key and opening['expiresAt']>time.time()
+                            and opening.get('generation')==generation_id):
+                        pin = client_id if generation_id else None
+                        self.clients[client]['authorizations'][identity.key,generation_id,pin]=opening['enabled']
                 try:initial=self._view(identity,client,client_id,generation_id)
                 except (FileNotFoundError,NativeDataError):initial=None
                 data={'graphKey':key,'publicationUuid':uuid,'generationId':generation_id,'clientId':client_id,'initial':initial}
@@ -596,10 +682,13 @@ class NativePreviewService:
                 mode,key,uuid,generation_id=match.groups();identity=self._identity(key,uuid)
                 if (mode=='pin')!=(generation_id is not None):raise FileNotFoundError()
                 client,cookie=self._client(handler,create=True);ticket=query.get('open',[''])[0]
+                client_id=str(uuid4())
                 with self.lock:
                     opening=self.openings.pop(ticket,None)
-                    if opening and opening['identity']==identity.key and opening['expiresAt']>time.time():self.clients[client]['authorizations'][identity.key]=opening['enabled']
-                client_id=str(uuid4())
+                    if (opening and opening['identity']==identity.key and opening['expiresAt']>time.time()
+                            and opening.get('generation')==generation_id):
+                        pin = client_id if generation_id else None
+                        self.clients[client]['authorizations'][identity.key,generation_id,pin]=opening['enabled']
                 try:initial=self._view(identity,client,client_id,generation_id)
                 except (FileNotFoundError,NativeDataError):initial=None
                 data={'graphKey':key,'publicationUuid':uuid,'generationId':generation_id,'clientId':client_id,'initial':initial}
@@ -609,7 +698,19 @@ class NativePreviewService:
                 identity=self._identity(*match.groups());client,cookie=self._client(handler,create=True);data=self._view(identity,client,query.get('client',[''])[0],query.get('generation',[None])[0]);return self._send(handler,200,data,cookie=cookie)
             match=re.fullmatch(r'/api/session/([a-f0-9]{64})/([a-f0-9-]{36})/([a-f0-9-]{36})(/renew)?',path)
             if match and method==('POST' if match[4] else 'GET'):
-                key,uuid,generation_id,renew=match.groups();identity=self._identity(key,uuid);client,_=self._client(handler);return self._send(handler,200,self._runtime(identity,native_uuid(generation_id),client,renew=bool(renew)))
+                key,uuid,generation_id,renew=match.groups()
+                identity=self._identity(key,uuid)
+                client,_=self._client(handler)
+                pin=query.get('pin',[None])[0]
+                # Previously generated decks predate the explicit pin parameter.
+                # A same-origin resource referrer can identify their shell.
+                # This never grants access without the browser's own ticket.
+                referrer=handler.headers.get('Referer','')
+                if pin is None and referrer.startswith(self.url+'/r/'):
+                    pin=parse_qs(urlsplit(referrer).query).get('pin',[None])[0]
+                if pin is not None:
+                    pin=native_uuid(pin)
+                return self._send(handler,200,self._runtime(identity,native_uuid(generation_id),client,renew=bool(renew),pin=pin))
             match=re.fullmatch(r'/events/([a-f0-9]{64})/([a-f0-9-]{36})',path)
             if match and method=='GET':
                 identity=self._identity(*match.groups());self._client(handler);handler.send_response(200);handler.send_header('Content-Type','text/event-stream');handler.send_header('Cache-Control','no-store');handler.send_header('Connection','close');handler.end_headers();last=None;deadline=time.monotonic()+20

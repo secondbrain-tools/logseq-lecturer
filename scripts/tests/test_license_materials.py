@@ -163,6 +163,10 @@ class DistributionChecks(unittest.TestCase):
         prefix = "apps/lecturer-app/app/"
         for suffix in (
             "renderer/resources/runtime/native-session.js",
+            "builtin_artifacts/lecturer-builtin-manifest.json",
+            "builtin_artifacts/runtimes/code-server/manifest.yaml",
+            "builtin_artifacts/runtimes/vite/manifest.yaml",
+            "builtin_artifacts/runtimes/code-server/demo/index.html",
             "builtin_artifacts/templates/suite-default/template/layout.css",
             "builtin_artifacts/templates/suite-default/presentation.html",
             "builtin_artifacts/templates/suite-default/presentation.typ",
@@ -185,6 +189,81 @@ class DistributionChecks(unittest.TestCase):
         missing = prefix + "renderer/resources/runtime/native-session.js"
         del facts[missing]
         self.assertIn(missing, str(review_dependencies(facts, self.rows)))
+
+    def test_source_lifecycle_preserves_approval_but_rejects_mixed_changes(self):
+        facts = inputs.collect_inputs()
+        original = "apps/lecturer-app/app/renderer/resources/runtime/browser-view.js"
+        renamed = original.replace("browser-view", "renamed-view")
+        sources = json.loads(inputs.PROJECT_SOURCES.read_text())
+        paths = next(paths for paths in sources.values() if original in paths)
+        base = "b" * 40
+        review = inputs.REVIEW.read_bytes()
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            inputs, "PROJECT_SOURCES", Path(tmp) / "sources.json"
+        ), patch.object(inputs, "collect_inputs", return_value=facts), patch.object(
+            inputs.subprocess, "check_output", return_value=review
+        ), patch.object(inputs, "require_review", side_effect=AssertionError("unexpected review")):
+            def check():
+                inputs.PROJECT_SOURCES.write_text(json.dumps(sources))
+                return inputs.records(base)
+
+            paths.remove(original)
+            paths.append(renamed)
+            facts[renamed] = facts.pop(original)
+            check()
+            paths.remove(renamed)
+            with self.assertRaisesRegex(ValueError, "renamed-view"):
+                check()
+            del facts[renamed]
+            check()
+            paths.append(original)
+            with self.assertRaisesRegex(ValueError, "browser-view"):
+                check()
+            facts[original] = inputs.digest(b"new local script")
+            check()
+            reveal = original.replace("browser-view", "reveal")
+            paths.append(reveal)
+            with self.assertRaisesRegex(ValueError, "reveal.js"):
+                check()
+            paths.remove(reveal)
+            facts[reveal] = inputs.digest(b"changed upstream")
+            with self.assertRaisesRegex(ValueError, "reveal.js"):
+                check()
+
+    def test_project_list_rejects_duplicate_and_non_source_paths(self):
+        sources = json.loads(inputs.PROJECT_SOURCES.read_text())
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            inputs, "PROJECT_SOURCES", Path(tmp) / "sources.json"
+        ):
+            paths = next(iter(sources.values()))
+            for path in (paths[0], "python/example", "licenses/texts/example",
+                         "apps/lecturer-app/app/builtin_artifacts/templates/new/font.ttf"):
+                with self.subTest(path=path):
+                    paths.append(path)
+                    inputs.PROJECT_SOURCES.write_text(json.dumps(sources))
+                    with self.assertRaises(ValueError) as error:
+                        inputs.records()
+                    self.assertIn(path, str(error.exception))
+                    paths.pop()
+
+    def test_reviewed_external_update_still_needs_explicit_approval(self):
+        prior = json.loads(inputs.REVIEW.read_bytes())
+        row = next(item for item in prior if item["name"] == "reveal.js")
+        path = next(p for p in row["inputs"] if p.endswith("/reveal.js"))
+        row["inputs"][path] = "0" * 64
+        row["evidence"] = "Review of earlier upstream version."
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            inputs, "APPROVAL", Path(tmp) / "approval.json"
+        ), patch.object(inputs.subprocess, "check_output", return_value=json.dumps(prior).encode()):
+            decision = {
+                "approved": True,
+                "reviewSha256": inputs.digest(json.dumps(prior).encode()),
+                "nativeEvidence": "evidence.md",
+                "pending": [],
+            }
+            inputs.APPROVAL.write_text(json.dumps(decision))
+            with self.assertRaisesRegex(ValueError, "reviewSha256 is missing or stale"):
+                inputs.records("a" * 40)
 
     def test_source_exclusion_does_not_cover_notice_references(self):
         facts = inputs.collect_inputs()

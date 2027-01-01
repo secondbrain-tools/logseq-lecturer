@@ -1,3 +1,4 @@
+import {liveCodingPair,applyLiveCodingPreset} from './browser-fields.js';
 import {refreshScope} from './refresh-scope.js';
 import {changeNotice} from './change-notice.js';
 import {RibbonSaves} from './ribbon-saves.js';
@@ -29,7 +30,7 @@ import { withContentContext } from './content-context.js';
 import { validateAuthoringValue, completeLength } from './authoring-contract.js';
 import { retiredInputDiagnostics, withoutRetiredValues } from './authoring-scope.js';
 import { availablePresets, preparePreset } from './authoring-presets.js';
-import { appIdSuggestions, outlineModel, saveOutlineField, saveRibbonText, isOutputCaption, typeContext } from './outline-fields.js';
+import { browserContext, appIdSuggestions, outlineModel, saveOutlineField, saveRibbonText, isOutputCaption, typeContext } from './outline-fields.js';
 import {artifactListControl,showAppIdSuggestions} from './artifact-list-control.js';
 import {appComponentTitle,documentFallbackHint} from './app-component-display.js';
 import { OperationReport, availableReportStorage, coalesce, summaryLine, ROUTINE_MESSAGE } from './report.js';
@@ -816,6 +817,7 @@ async function main({ sdk, note }) {
     const liveValues=withoutRetiredValues(structuredClone(storedValues));
     liveValues.date_mode=resolvedDateMode(liveValues);
     if(effective.includes('block'))liveValues.block_type=familyState(node,schema,schema.selectors.find(s=>s.nativeProperty==='block_type'),inv).key;
+    if(['browser-pane','group'].includes(liveValues.block_type))Object.assign(liveValues,await browserContext(node,inv,edges,gateway));
     Object.assign(liveValues,withContentContext(liveValues,node,effective,referenceNodes));
     if(effective.includes('publication')&&storedValues.visibility!=null&&storedValues.visibility!=='show'){
       const notice=element('p','Existing Lecture visibility restricts export: '+String(storedValues.visibility)+'. Use Logseq native properties to inspect or reset this value.','ll-publication-restriction');editor.append(notice);
@@ -1170,6 +1172,77 @@ async function main({ sdk, note }) {
       save.addEventListener('click',handled(fieldState.save));
       clear.addEventListener('click',handled(()=>saveValue(true)));
       buttons.append(save);if(!listControl)buttons.append(clear);row.append(buttons);groupFor(p).append(row);
+    }
+    if(liveValues.block_type==='browser'){
+      const box=element('details'),project=element('input'),port=element('input');
+      const preview=element('p',null,'muted'),apply=element('button','Create live coding pair');
+      project.placeholder='Relative project folder';
+      const mode=element('select');
+      mode.setAttribute('aria-label','Preview source');
+      mode.append(new Option('Local preview port','port'),new Option('Presentation service','service'));
+      port.placeholder='Preview port';
+      for(const field of [project,port])field.setAttribute('aria-label',field.placeholder);
+      const describe=()=>{
+        try{
+          const [a,b]=liveCodingPair(project.value,port.value,mode.value);
+          preview.textContent='Locked Editor · '+a.values.project_directory+' | Preview · '+(b.values.browser_service?'Service '+b.values.browser_service+' (select in Composition and enable in the app)':'localhost:'+b.values.port)+'. Starts no services.';
+          apply.disabled=false;
+        }catch(error){preview.textContent=error.message;apply.disabled=true;}
+      };
+      mode.onchange=()=>{
+        port.placeholder=mode.value==='service'?'Service ID':'Preview port';
+        port.setAttribute('aria-label',port.placeholder);
+        port.value=mode.value==='service'?'vite':'';
+        describe();
+      };
+      project.oninput=port.oninput=describe;
+      describe();
+      box.append(element('summary','Live Coding'),project,mode,port,preview,apply);
+      editor.append(box);
+      apply.onclick=handled(async()=>{
+        const pair=liveCodingPair(project.value,port.value,mode.value);
+        const guard=async()=>{
+          if(selection!==renderTarget||selectionToken!==renderToken||await gateway.graphToken()!==renderToken)
+            throw Error('Graph or selection changed.');
+          const parent=await gateway.block(renderTarget);
+          if(!parent||!directTagIds(parent).includes(entityId(inv.tags.get('browser')))||
+              JSON.stringify(attr(parent,'block/parent'))!==JSON.stringify(attr(node,'block/parent')))
+            throw Error('Browser changed. Refresh before creating the pair.');
+          return parent;
+        };
+        const write=fn=>installer.exclusive(async()=>{
+          const session=await installer.session();
+          if(session.token!==renderToken)throw Error('Graph changed.');
+          await guard();
+          await session.write(fn);
+        });
+        const read=async()=>{
+          const children=await gateway.browserChildren(await guard());
+          return Promise.all(children.map(async child=>{
+            const model=await outlineModel(child,schema,inv,gateway,edges);
+            const values=Object.fromEntries(schema.properties.filter(p=>p.export?.path?.startsWith('browser.'))
+              .map(p=>[p.key,model?.storedValues[p.key]]));
+            return {title:entityTitle(child),uuid:entityUuid(child),kind:model?.values.block_type,model,values};
+          }));
+        };
+        apply.disabled=true;
+        try{
+          await applyLiveCodingPreset(pair,{read,
+            create:title=>write(()=>gateway.appendBrowserPane(renderTarget,title)),
+            tag:uuid=>write(()=>gateway.addBlockTag(uuid,inv.tags.get('browser-pane'))),
+            save:async(row,key,input)=>{
+              await guard();
+              return saveOutlineField({gateway,installer,schema,inv,model:row.model,graph:renderToken,key,input});
+            }});
+          preview.textContent='Editor and Preview saved and verified.';
+          outline.schedule();
+        }catch(error){
+          const observed=await read().catch(()=>null);
+          preview.textContent='Stopped. '+(observed?'Current blocks: '+observed.map(r=>r.title).join(', ')+'. ':'')+error.message;
+          apply.disabled=false;
+          throw error;
+        }
+      });
     }
     const presetModel={values:liveValues,types:effective,keys};
     const presets=availablePresets(schema,presetModel);

@@ -74,7 +74,7 @@ test('M1-07 explicit tracks remain active with a preset ratio, for both targets'
 
 test('a plain-number length is completed to em in every length field and validation is unchanged',()=>{
   const lengths=definition.properties.filter(p=>p.validation==='length');
-  assert.equal(lengths.length,13);
+  assert.equal(lengths.length,14);
   for(const spec of lengths){
     assert.equal(completeLength(spec,'18'),'18em',spec.key);assert.doesNotThrow(()=>validateAuthoringValue(spec,completeLength(spec,'18')),spec.key);
     for(const text of ['0','auto','60%','12px','calc(1em + 2px)'])assert.equal(completeLength(spec,text),text,spec.key+' '+text);

@@ -17,7 +17,7 @@ SETTINGS_PAGES = (
     ("output", "Output", "Where builds are written and how their folders are named."),
     ("auto-generate", "Auto-generate", "How quickly page changes trigger a new generation."),
     ("presentation", "Presentation", "The live server and the window that shows presentations."),
-    ("runtime-options", "Runtime options", "Settings declared by the installed presentation runtimes."),
+    ("runtime-options", "Services", "Presentation services, local permissions and runtime tools."),
     ("appearance", "Appearance", "How the Lecturer app's windows look. Slides and PDFs keep their Theme."),
     ("advanced", "Advanced", "Checks for troubleshooting and development. Leave them off for normal use."),
 )
@@ -166,7 +166,8 @@ class ConfigEditor:
         self._build_output_page(self.pages["output"].body)
         self._build_auto_generate_page(self.pages["auto-generate"].body)
         self._build_presentation_page(self.pages["presentation"].body)
-        self._build_runtime_options_ui(self.pages["runtime-options"].body, row=0)
+        self._build_service_options(self.pages["runtime-options"].body)
+        self._build_runtime_options_ui(self.pages["runtime-options"].body, row=1)
         self._build_appearance_page(self.pages["appearance"].body)
         self._build_advanced_page(self.pages["advanced"].body)
 
@@ -470,11 +471,14 @@ class ConfigEditor:
             window, 8, "Webview GUI", self.presentation_webview_gui_entry,
             "Optional: qt, gtk, edgechromium", sticky="w")
 
-        artifacts = self._group(page, "Artifacts page", 2)
+    def _build_service_options(self,page):
+        from copy import deepcopy
+        self.service_settings = deepcopy(self.yaml_config.config.get("presentation-frontend",{}))
+        artifacts = self._group(page, "Presentation services", 0)
         artifacts.columnconfigure(0, weight=1)
         artifacts.columnconfigure(1, weight=0)
         self._hint(
-            artifacts, "Only selected runtimes can be activated when opening from the Artifacts page."
+            artifacts, "Enable services on this computer. Each presentation uses only its selected runtimes."
         ).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 4))
         self.artifact_runtime_listbox = tk.Listbox(
             artifacts, selectmode="multiple", width=48, height=5, exportselection=False,
@@ -483,6 +487,25 @@ class ConfigEditor:
         runtime_scrollbar = ttk.Scrollbar(artifacts, orient=tk.VERTICAL, command=self.artifact_runtime_listbox.yview)
         runtime_scrollbar.grid(row=1, column=1, sticky="ns")
         self.artifact_runtime_listbox.configure(yscrollcommand=runtime_scrollbar.set)
+
+        ttk.Button(artifacts,text="Configure and check…",command=self._services).grid(row=2,column=0,sticky='w',pady=6)
+
+    def _services(self):
+        from copy import copy
+        from app.ui.presentation_services import ServiceWindow
+        def save(data):
+            self.service_settings=data
+            self.artifact_runtime_listbox.selection_clear(0,tk.END)
+            for i,key in enumerate(self._artifact_runtime_ids):
+                if key in data['artifact-enabled-runtimes']:
+                    self.artifact_runtime_listbox.selection_set(i)
+        draft=copy(self.yaml_config)
+        draft.config={**draft.config, 'presentation-frontend':dict(self.service_settings)}
+        draft.set_artifact_enabled_runtimes(self._selected_artifact_runtime_ids())
+        window=ServiceWindow(self.edit_window,draft,save=save)
+        window.grab_set()
+        self.edit_window.wait_window(window)
+        self.edit_window.grab_set()
 
     def _update_runtime_fields(self):
         selected = self.presentation_runtime_var.get() or "chromium"
@@ -972,6 +995,7 @@ class ConfigEditor:
             notes_cfg["upload-tool-path"] = upload_tool
 
         return {
+            **{k:v for k,v in self.service_settings.items() if k not in ('server','runtime','notes-server')},
             "server": {
                 "mode": "detached-process",
                 "host": self.presentation_server_host_entry.get() or "127.0.0.1",

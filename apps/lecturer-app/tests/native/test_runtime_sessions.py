@@ -106,3 +106,57 @@ def test_unknown_runtime_and_unbound_browser_data_are_not_started(setup):
  p,service,tmp=setup;committed,_=generation(p,service)
  with pytest.raises(NativeDataError,match='RUNTIME_NOT_IN_COMPOSITION'):service.open(committed,enabled=('foreign',))
  with pytest.raises(NativeDataError,match='RUNTIME_BROWSER_SPEC_MISMATCH'):service.open(committed,browsers=[])
+
+
+def test_real_editor_opens_only_the_session_copy_and_keeps_one_launch(setup):
+    import shutil
+    import yaml
+    from urllib.parse import parse_qs, urlsplit
+    if not shutil.which('code-server'):
+        pytest.skip('code-server is not installed')
+    p,service,tmp=setup
+    service.start_timeout=30
+    manifest_path=Path(__file__).parents[2]/'app/builtin_artifacts/runtimes/code-server/manifest.yaml'
+    manifest=yaml.safe_load(manifest_path.read_bytes())
+    payload=b'print(42)'
+    path='runtimes/code-server/sample project/lesson.py'
+    runtime=dict(id=manifest['id'],start=manifest['start'],healthUrl=manifest['health-url'],
+                 resources=[dict(path=path,runtimePath='sample project/lesson.py',sha256=sha(payload))])
+    editor=dict(sourceUuid=IDENTITY.publication_uuid,source='code-server',project='sample project',port=9999)
+    preview=dict(sourceUuid=IDENTITY.graph_uuid,source='preview',port=8080)
+    digest=service.specs.put(dict(schemaVersion=1,compositionFingerprint=FP,runtimes=[runtime],browsers=[editor,preview]))
+    with p.stage(begin(p,enabled=('presentation',),requested=('presentation',))) as stage:
+        output=fill(stage)
+        target=output['targets']['presentation']
+        target['dependencies'].append(stage.write('presentation/'+path,payload))
+        target['inputs'].append({'kind':'composition','identity':'native-runtime-spec','sha256':digest})
+        committed=stage.commit(output)
+    before=hashes(committed)
+    disabled=service.open(committed)
+    assert not disabled.launches and not disabled.browsers[IDENTITY.publication_uuid]['url']
+    service.stop(disabled.id)
+    from app.application.presentation_services import Opening
+    from app.presentation.service_catalog import opening_options
+    config={'presentation-frontend':{'artifact-enabled-runtimes':['code-server']}}
+    session=service.open(committed,enabled=Opening(('code-server',),**opening_options(config,IDENTITY)))
+    launch,=session.launches.values()
+    try:
+        config=service.config(session.id,**params(session))
+        url=config['browsers'][IDENTITY.publication_uuid]['url']
+        assert url.startswith(launch.base_url.rstrip('/')+'/?')
+        assert config['browsers'][IDENTITY.graph_uuid]['url']=='http://127.0.0.1:8080'
+        folder=Path(parse_qs(urlsplit(url).query)['folder'][0])
+        assert folder==session.directory/'work/runtimes/code-server/sample project'
+        assert (folder/'lesson.py').read_bytes()==payload
+        with urlopen(url,timeout=10) as response:
+            assert response.status==200
+        assert service.config(session.id,**params(session))['browsers']==config['browsers']
+        assert session.launches['code-server'] is launch
+        (folder.parent/'escape').symlink_to(tmp)
+        for project in ['escape','../','/tmp','absent']:
+            with pytest.raises(NativeDataError,match='BROWSER_PROJECT_INVALID'):
+                service._browser_config(session,[dict(editor,project=project)])
+    finally:
+        service.stop(session.id)
+    assert launch.process.poll() is not None
+    assert hashes(committed)==before

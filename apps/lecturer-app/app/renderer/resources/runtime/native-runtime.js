@@ -394,6 +394,7 @@
   }
   deck.initialize().then(()=>{
     numberCode();
+    if (stage.querySelector('[data-browser-plan]')) window.LecturerBrowserView.mount(deck, stage);
     document.documentElement.classList.add('pub-runtime-ready');update();window.dispatchEvent(new CustomEvent('lecturer-ready',{detail:{deck,slide:deck.getCurrentSlide()}}));
     if (!appComponentIds.size) return;
     // Visible placements start in update(). Give the deck a paint before

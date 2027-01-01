@@ -5,7 +5,7 @@ import {eventEdits,syncNativeType,nativeTypeKey} from '../src/native-type.js';im
 async function setup(){const g=new MemoryGateway(),s=await resolveSchema(definition),i=new SchemaInstaller(g,s,new MemoryStore());await i.install('ll.');const inv=await i.inventory(),session=await i.session(),selector=s.selectors[0];return{g,s,i,inv,session,selector};}
 const value=(s,inv,k)=>entityId(inv.choices.get(s.properties.find(p=>p.key==='block_type').choices.find(c=>c.key===k).uuid));
 test('native type choices derive from the actual configured Block descendants',async()=>{
- const {s,selector}=await setup();assert.equal(selector.nativeProperty,'block_type');assert.equal(s.properties.find(p=>p.key==='block_type').choices.length,15);
+ const {s,selector}=await setup();assert.equal(selector.nativeProperty,'block_type');assert.equal(s.properties.find(p=>p.key==='block_type').choices.length,16);
 });
 test('sync mirrors the actual tag and leaves unrelated tags and field values intact',async()=>{
  const {g,s,inv,session,selector}=await setup(),p=entityIdent(inv.properties.get('quote_author'));

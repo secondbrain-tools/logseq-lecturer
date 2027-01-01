@@ -2,6 +2,8 @@
 
 Open **Publish** in the desktop app. For a single lesson, choose **Presentation** under **Lecture type** and check its box. The status line explains why an action is unavailable. You can also focus a button or rest the pointer on it to see the reason.
 
+For a demonstration with an editor or web app, [prepare the services](presentation-services.md) on the computer that will present the slides.
+
 ## Choose an action
 
 | I want to… | Action | What happens |
@@ -25,6 +27,8 @@ Choose **Presentation**, **Document** or **Lecture group** under **Lecture type*
 In **Presentation**, turn on **Group by parent page** to browse the Logseq hierarchy. Expand a group or use the buttons beside the switch to open or close all groups. Search opens matching groups until you clear it. A Presentation on a block appears under its page. Look under **Ungrouped** for top-level items.
 
 After moving a Lecture in Logseq, choose **Refresh**. The selection follows it between groups and the flat list. The app remembers the grouping, expanded groups, **Outputs** and **Auto-generate on change**.
+
+For editor and preview panes, [set up Live Coding](browser-panes.md#set-up-live-coding) before opening the presentation.
 
 ## Follow changes in Preview
 

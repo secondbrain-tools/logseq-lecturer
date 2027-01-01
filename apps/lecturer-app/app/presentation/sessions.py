@@ -10,21 +10,30 @@ from uuid import uuid4
 from weakref import WeakSet
 from app.artifacts.published import DirectOutput
 from app.artifacts.publisher import graph_key,presentation_delivery_id,relative,sha,atomic_json,stream_digest
+from app.authoring.browser_layout import validate_url, validate_project
 from app.logseq.native import NativeDataError,PublicationIdentity,native_uuid,plain
 from .session_specs import RuntimeSpecStore
 from app.artifacts.leases import LeaseStore
 
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self,*args,**kwargs):return None
+from app.application.presentation_services import Opening, ordered, declaration, dependents, editor_directory, validate_profile
+from .service_providers import Container, healthy, reserve_port, require_approval, command as service_command
+from threading import Event
 
 @dataclass
 class RuntimeLaunch:
     id:str
-    process:subprocess.Popen=field(repr=False)
+    process:subprocess.Popen|None=field(repr=False)
     port:int
     base_url:str
     log:list=field(default_factory=list,repr=False)
     reader:Thread|None=field(default=None,repr=False)
+    container:Container|None=None
+    health:str|None=None
+    reachable:bool=True
+
+    @property
+    def ready(self):
+        return self.reachable and (self.process is None or self.process.poll() is None)
 
 @dataclass
 class RuntimeSession:
@@ -39,6 +48,9 @@ class RuntimeSession:
     launches:dict=field(default_factory=dict,repr=False)
     browsers:dict=field(default_factory=dict)
     state:str='starting'
+    profiles:dict=field(default_factory=dict,repr=False)
+    enabled:tuple=()
+    cancelled:Event=field(default_factory=Event,repr=False)
     tools_running:dict=field(default_factory=dict,repr=False)
 
 class RuntimeSessionService:
@@ -50,15 +62,27 @@ class RuntimeSessionService:
         self.root.mkdir(parents=True,exist_ok=True,mode=0o700);self.root.chmod(0o700)
         self.specs=RuntimeSpecStore(self.root);self.environment=dict(environment or {});self.ttl=ttl;self.start_timeout=start_timeout;self.domains=domains or {};self.sessions={};self.lock=RLock()
         self.leases=LeaseStore(self.root/'leases');self.controller={'pid':os.getpid(),'birth':self._birth(os.getpid())};self.recovery_diagnostics=[]
+        self.cleanup_pending={}
         self._recover_abandoned()
         self.instances.add(self)
     def _save(self,s):
-        atomic_json(s.directory/'session.json',{'schemaVersion':1,'sessionId':s.id,'graphUuid':s.identity.graph_uuid,'publicationUuid':s.identity.publication_uuid,'generationId':s.generation_id,'specSha256':getattr(s,'spec_sha',None),'expiresAt':s.expires_at,'state':s.state,'controller':self.controller,'processes':{key:{'pid':value.process.pid,'birth':getattr(value.process,'_runtime_birth',None),'port':value.port} for key,value in s.launches.items()}})
+        atomic_json(s.directory/'session.json',{'schemaVersion':1,'sessionId':s.id,'graphUuid':s.identity.graph_uuid,'publicationUuid':s.identity.publication_uuid,'generationId':s.generation_id,'specSha256':getattr(s,'spec_sha',None),'expiresAt':s.expires_at,'state':s.state,'controller':self.controller,'processes':{key:{'pid':value.process.pid,'birth':getattr(value.process,'_runtime_birth',None),'port':value.port} for key,value in s.launches.items() if value.process}})
         atomic_json(s.directory/'client-config.json',self._config_data(s))
         for id,launch in s.launches.items():(s.directory/('runtime-'+id+'.log')).write_text(''.join(launch.log))
-    @staticmethod
-    def _config_data(s):
-        return {'sessionId':s.id,'graphKey':graph_key(s.identity.graph_uuid),'publicationUuid':s.identity.publication_uuid,'generationId':s.generation_id,'expiresAt':s.expires_at,'state':s.state,'runtimes':{id:{'url':v.base_url,'healthy':v.process.poll() is None} for id,v in s.launches.items()},'browsers':s.browsers}
+    def _config_data(self,s):
+        browsers = dict(s.browsers)
+        if s.state=='stopped':
+            return dict(sessionId=s.id, state='stopped', browsers={}, runtimes={})
+        editor = s.launches.get('code-server')
+        if editor and not editor.ready:
+            for item in s.spec.get('browsers', []):
+                if item.get('source') == 'code-server':
+                    browsers[item['sourceUuid']] = {'url':None}
+        for item in s.spec.get('browsers',[]):
+            key = item.get('service') or self.domains.get(item.get('domainPreset'),{}).get('runtime')
+            if key and not item.get('url') and (key not in s.launches or not s.launches[key].ready):
+                browsers[item['sourceUuid']]={'url':None}
+        return {'sessionId':s.id,'graphKey':graph_key(s.identity.graph_uuid),'publicationUuid':s.identity.publication_uuid,'generationId':s.generation_id,'expiresAt':s.expires_at,'state':s.state,'runtimes':{id:{'url':v.base_url if v.ready else None,'healthy':v.ready} for id,v in s.launches.items()},'browsers':browsers}
     def _verify(self, session):
         if isinstance(session.committed, DirectOutput):
             current = self.publisher.published(session.identity, verify_files=False)
@@ -77,6 +101,28 @@ class RuntimeSessionService:
                 actual=stream_digest(source,stream)
             if actual!=(dependency['sha256'],dependency['bytes']):raise NativeDataError('SESSION_GENERATION_INPUT_CHANGED')
         return destination,entry.name,prefix
+    @staticmethod
+    def _copy_runtime(runtime, presentation, runtime_dir):
+        runtime_dir.mkdir(parents=True)
+        for resource in runtime['resources']:
+            source = presentation / relative(resource['path'])
+            output = runtime_dir / relative(resource['runtimePath'])
+            output.parent.mkdir(parents=True,exist_ok=True)
+            with source.open('rb') as input_stream, output.open('xb') as stream:
+                actual,_ = stream_digest(input_stream,stream)
+            if actual != resource['sha256']:
+                raise NativeDataError('RUNTIME_RESOURCE_INTEGRITY_ERROR')
+
+    def pending_cleanup(self, identity):
+        with self.lock:
+            return tuple(self.cleanup_pending.get(identity.key,{}).values())
+
+    def _cleanup_failed(self, identity, sid, key):
+        with self.lock:
+            self.recovery_diagnostics.append('SERVICE_CLEANUP_PENDING')
+            self.cleanup_pending.setdefault(identity.key,{})[sid,key] = (
+                f'{key} · cleanup pending for session {sid[:8]}. Check Docker access and ownership before restarting the server.')
+
     def _recover_abandoned(self):
         # Session ownership is independent of any GUI/server instance. A live
         # controller belonging to another window is left untouched.
@@ -84,10 +130,18 @@ class RuntimeSessionService:
             try:
                 if any(p.is_symlink() for p in (path,*path.parents)):raise ValueError()
                 value=json.loads(path.read_bytes());owner=value.get('controller',{})
-                if value['state'] not in ('starting','active'):continue
+                if value['state'] not in ('starting','active') and not any(path.parent.glob('container-*.json')):continue
                 if owner.get('birth') is None or self._birth(owner.get('pid'))==owner['birth']:continue
                 id=native_uuid(value['sessionId']);directory=path.parent
                 if directory.name!=id:raise ValueError()
+                for journal in directory.glob('container-*.json'):
+                    if journal.is_symlink():raise ValueError()
+                    try:
+                        Container(journal,json.loads(journal.read_bytes())).release()
+                    except (ValueError,OSError):
+                        identity=PublicationIdentity(value['graphUuid'],value['publicationUuid'])
+                        self._cleanup_failed(identity,id,journal.stem.removeprefix('container-'))
+                        raise
                 for process in value.get('processes',{}).values():
                     pid=process['pid']
                     if type(pid)is not int or process.get('birth') is None or self._birth(pid)!=process['birth']:continue
@@ -143,33 +197,30 @@ class RuntimeSessionService:
         if browsers is not None and plain(browsers)!=spec.get('browsers',[]):raise NativeDataError('RUNTIME_BROWSER_SPEC_MISMATCH')
         browsers=spec.get('browsers',[])
         allowed={v['id']:v for v in spec['runtimes']}
+        profiles = {}
+        if isinstance(enabled,Opening):
+            profiles = enabled.profiles
+            enabled = enabled.effective(spec['runtimes'])
         if set(enabled)-set(allowed):raise NativeDataError('RUNTIME_NOT_IN_COMPOSITION')
         id=str(uuid4());directory=self.root/'sessions'/graph_key(identity.graph_uuid)/identity.publication_uuid/delivery_id/id
         directory.mkdir(parents=True,mode=0o700)
         for name in ('home','config','cache','tmp'):(directory/name).mkdir(mode=0o700)
         s=RuntimeSession(id,identity,delivery_id,directory,committed,secrets.token_urlsafe(32),time.time()+self.ttl,spec)
         s.spec_sha=spec_sha
+        s.profiles=profiles
+        s.enabled=tuple(enabled)
         with self.lock:self.sessions[id]=s
         try:
             self._save(s)
             presentation,entry,prefix=self._copy_presentation(s)
             s.presentation=presentation;s.entrypoint=entry
-            for runtime in spec['runtimes']:
+            for runtime in ordered(spec['runtimes']):
                 if runtime['id'] not in enabled:continue
-                if not runtime['start'] and not runtime.get('tools'):raise NativeDataError('RUNTIME_LAUNCH_DECLARATION_REQUIRED',runtime['id'])
-                runtime_dir=directory/'work/runtimes'/runtime['id'];runtime_dir.mkdir(parents=True)
-                for resource in runtime['resources']:
-                    source=presentation/relative(resource['path'])
-                    output=runtime_dir/relative(resource['runtimePath']);output.parent.mkdir(parents=True,exist_ok=True)
-                    with source.open('rb') as input_stream, output.open('xb') as stream:
-                        actual,_=stream_digest(input_stream,stream)
-                    if actual!=resource['sha256']:raise NativeDataError('RUNTIME_RESOURCE_INTEGRITY_ERROR')
+                if not runtime['start'] and not runtime.get('tools') and not profiles.get(runtime['id']):raise NativeDataError('RUNTIME_LAUNCH_DECLARATION_REQUIRED',runtime['id'])
+                self._copy_runtime(runtime,presentation,directory/'work/runtimes'/runtime['id'])
                 if s.state!='starting':raise NativeDataError('RUNTIME_SESSION_STOPPED')
-                if runtime['start']:
-                    launch=self._start(s,runtime,runtime_dir)
-                    with self.lock:
-                        if s.state!='starting':self._stop_launch(launch);raise NativeDataError('RUNTIME_SESSION_STOPPED')
-                        s.launches[runtime['id']]=launch;self._save(s)
+                if runtime['start'] or profiles.get(runtime['id'],{}).get('provider') in ('external','docker'):
+                    self._activate(s,runtime)
             s.browsers=self._browser_config(s,browsers)
             with self.lock:
                 if s.state!='starting':raise NativeDataError('RUNTIME_SESSION_STOPPED')
@@ -190,6 +241,7 @@ class RuntimeSessionService:
         values={'port':str(port),'host':'127.0.0.1','runtime_dir':str(runtime_dir),'source':str(runtime_dir),'session_dir':str(s.directory),'repo_root':str(s.directory/'work'),'presentation_dir':str(s.presentation),'presentation_index':'/'+s.entrypoint,'html_path':str(s.presentation/s.entrypoint),'presentation_name':Path(s.entrypoint).stem,'reveal_dir':str(s.presentation/'resources/runtime'),'plugin_dir':str(s.presentation/'plugin')}
         def substitute(match):
             name=match[1]
+            if name=='project_dir':return str(self._project(s,runtime))
             if name.startswith('env.'):
                 key,_,default=name[4:].partition(':');return env.get(key,default)
             if name.startswith('runtime:') and name.endswith('.port'):
@@ -217,29 +269,165 @@ class RuntimeSessionService:
     def _birth(pid):
         try:return Path('/proc/'+str(pid)+'/stat').read_text().rsplit(')',1)[1].split()[19]
         except (OSError,IndexError):return None
+    @staticmethod
+    def _project(s, runtime):
+        key = runtime['id']
+        source = runtime.get('service', {}).get('project-from')
+        root = s.directory/'work/runtimes'/(source or key)
+        if source == 'code-server' or key == 'code-server':
+            panes = s.spec.get('browsers', [])
+            if source or any(p.get('source') == 'code-server' for p in panes):
+                try:
+                    relative_path = editor_directory(panes)
+                except ValueError:
+                    if source:
+                        raise
+                    return root
+                folder = (root / validate_project(relative_path, key)).resolve()
+                if not folder.is_relative_to(root) or not folder.is_dir():
+                    raise NativeDataError('BROWSER_PROJECT_INVALID', key, field='project_directory')
+                if source and (folder == root or not (folder/'index.html').is_file()
+                               or any(p.is_symlink() or p.name.startswith('.env') or p.name=='serve.sh'
+                                      for p in folder.rglob('*'))):
+                    raise ValueError('Choose a dedicated web folder containing index.html')
+                return folder
+        return root
+
     def _start(self,s,runtime,runtime_dir):
-        with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
-        command,env=self._command(s,runtime,runtime['start'],runtime_dir,port);process=self._process(command,env,runtime_dir)
-        launch=RuntimeLaunch(runtime['id'],process,port,'http://127.0.0.1:'+str(port));redactions=self._redactions(env)
-        def read():
-            for raw in iter(lambda:process.stdout.readline(4096),b''):
-                if len(launch.log)>=256:continue
-                value=raw.decode(errors='replace')[:4096]
-                for secret in redactions:value=value.replace(secret,'[redacted]')
-                launch.log.append(value)
-        launch.reader=Thread(target=read,daemon=True);launch.reader.start();deadline=time.monotonic()+self.start_timeout
-        health=runtime.get('healthUrl');url=urljoin(launch.base_url+'/',health.lstrip('/')) if health else None
-        if url and urlsplit(url).netloc!=urlsplit(launch.base_url).netloc:self._stop_launch(launch);raise NativeDataError('RUNTIME_HEALTH_ORIGIN_INVALID')
-        while time.monotonic()<deadline:
-            if s.state!='starting':self._stop_launch(launch);raise NativeDataError('RUNTIME_SESSION_STOPPED')
-            if process.poll() is not None:break
-            if url is None:return launch
+        # The child binds after the reservation closes. Retry only an observed
+        # collision on an automatic port, after cleaning up the previous child.
+        profile = s.profiles.get(runtime['id'],{})
+        for attempt in range(3):
             try:
-                with build_opener(NoRedirect).open(url,timeout=min(.5,self.start_timeout)) as response:
-                    if 200<=response.status<300:return launch
-            except OSError:pass
-            time.sleep(.05)
-        self._stop_launch(launch);(s.directory/('runtime-'+runtime['id']+'.log')).write_text(''.join(launch.log));raise NativeDataError('RUNTIME_HEALTH_FAILED',runtime['id'])
+                return self._launch_once(s,runtime,runtime_dir)
+            except NativeDataError as error:
+                if (error.code!='SERVICE_PORT_UNAVAILABLE' or attempt==2 or profile.get('port')
+                        or profile.get('provider','local')!='local'):
+                    raise
+
+    def _launch_once(self,s,runtime,runtime_dir):
+        key = runtime['id']
+        profile = s.profiles.get(key,{})
+        if s.cancelled.is_set() or s.expires_at <= time.time():
+            raise NativeDataError('RUNTIME_SESSION_STOPPED')
+        provider = validate_profile(profile)
+        if profile:
+            require_approval(runtime,profile,runtime_dir)
+        project = self._project(s,runtime)
+        timeout = profile.get('timeout', self.start_timeout)
+        health = profile.get('health-path') or runtime.get('healthUrl')
+        if any(p.get('service')==key for p in s.spec.get('browsers',[])):
+            health = health or '/'
+        if provider == 'external':
+            if key=='code-server' and any(p.get('source')=='code-server' for p in s.spec.get('browsers',[])):
+                raise ValueError('An external endpoint cannot open private editor files')
+            base = profile['external']['url']
+            launch = RuntimeLaunch(key,None,urlsplit(base).port or (443 if base.startswith('https:') else 80),base)
+            health = profile.get('health-path') or urlsplit(base).path or '/'
+        elif provider == 'docker':
+            container = Container.start(s,key,profile,project)
+            launch = RuntimeLaunch(key,None,container.port,f'http://127.0.0.1:{container.port}', container=container)
+            health = health or '/'
+        else:
+            port = reserve_port(profile.get('port',0))
+            parts = service_command(runtime,profile)
+            cmd, env = self._command(s,runtime,parts,runtime_dir,port)
+            process = self._process(cmd,env,runtime_dir)
+            launch = RuntimeLaunch(key,process,port,f'http://127.0.0.1:{port}')
+            redactions = self._redactions(env) + [str(s.directory),s.token]
+            def read():
+                for raw in iter(lambda:process.stdout.readline(4096),b''):
+                    value = raw.decode(errors='replace')[:4096]
+                    for secret in redactions:
+                        value = value.replace(secret,'[redacted]')
+                    launch.log.append(value)
+                    del launch.log[:-128]
+            launch.reader = Thread(target=read,daemon=True)
+            launch.reader.start()
+        launch.health = health
+        deadline = time.monotonic() + timeout
+        try:
+            if health and (urlsplit(health).netloc or urlsplit(health).scheme):
+                raise NativeDataError('RUNTIME_HEALTH_ORIGIN_INVALID')
+            while time.monotonic() < deadline:
+                if s.state not in ('starting','active') or s.cancelled.is_set() or s.expires_at <= time.time():
+                    raise NativeDataError('RUNTIME_SESSION_STOPPED')
+                if launch.process and launch.process.poll() is not None:
+                    break
+                if healthy(launch.base_url,health,min(.5,timeout)):
+                    return launch
+                time.sleep(.06)
+            if launch.process and launch.process.poll() is not None:
+                launch.reader.join(timeout=.2)
+                if re.search(r'EADDRINUSE|address already in use|port \d+ is already in use',
+                             ''.join(launch.log),re.IGNORECASE):
+                    raise NativeDataError('SERVICE_PORT_UNAVAILABLE',key,detail=str(launch.port))
+            raise NativeDataError('RUNTIME_HEALTH_FAILED',key,detail=health or 'process exited')
+        except BaseException:
+            self._stop_launch(launch)
+            (s.directory/('runtime-'+key+'.log')).write_text(''.join(launch.log))
+            raise
+
+    def _activate(self,s,runtime):
+        key = runtime['id']
+        if not set(declaration(runtime.get('service',{}))) <= s.launches.keys():
+            raise ValueError('Start the required services first')
+        if key in s.launches:
+            return
+        launch = self._start(s,runtime,s.directory/'work/runtimes'/key)
+        if s.state not in ('starting','active') or s.expires_at <= time.time():
+            self._stop_launch(launch)
+            raise NativeDataError('RUNTIME_SESSION_STOPPED')
+        s.launches[key] = launch
+        self._save(s)
+
+    def operate(self, session_id, key, action, *, confirmed=False):
+        """Desktop-only operations. Never accept commands through deck configuration."""
+        s = self.sessions.get(session_id)
+        if not s or key not in s.enabled:
+            raise NativeDataError('RUNTIME_NOT_IN_COMPOSITION')
+        with self.publisher.lock(s.identity):
+            if s.state != 'active' or s.expires_at <= time.time():
+                raise NativeDataError('RUNTIME_SESSION_UNAVAILABLE')
+            self._verify(s)
+            runtimes = {r['id']:r for r in ordered(s.spec['runtimes'])}
+            if not runtimes[key]['start'] and s.profiles.get(key,{}).get('provider','local')=='local':
+                raise ValueError('This runtime only provides tools')
+            if action=='status':
+                self.config(s.id,identity=s.identity,generation_id=s.generation_id,token=s.token)
+            active = dependents(s.spec['runtimes'],key).intersection(s.launches)
+            mode = s.profiles.get(key,{}).get('provider','local')
+            if action == 'restart' and mode == 'external':
+                raise ValueError('An external service can only be disconnected')
+            if action not in ('stop','restart','start','status'):
+                raise ValueError('Unknown service action')
+            if action in ('stop','restart') and active-{key} and not confirmed:
+                return {'confirm':sorted(active)}
+            try:
+                if action in ('stop','restart'):
+                    for name in reversed(list(runtimes)):
+                        if name in active:
+                            self._stop_launch(s.launches[name])
+                            del s.launches[name]
+                if action in ('start','restart'):
+                    for name,runtime in runtimes.items():
+                        if name==key or (action=='restart' and name in active):
+                            self._activate(s,runtime)
+            finally:
+                s.browsers = self._browser_config(s,s.spec.get('browsers',[]))
+                self._save(s)
+            return self.status(s)
+
+    @staticmethod
+    def status(s):
+        return {key:dict(provider=s.profiles.get(key,{}).get('provider','local'),
+                         state=('Ready' if v.ready else 'Unavailable') if v else 'Stopped',
+                         url=v.base_url if v and v.ready else None,
+                         log=''.join(v.log)[-2048:] if v else '')
+                for r in s.spec['runtimes'] for key in (r['id'],) if key in s.enabled
+                and (r['start'] or s.profiles.get(key,{}).get('provider') in ('external','docker'))
+                for v in [s.launches.get(key)]}
+
     @staticmethod
     def _group_owned(process):
         owned=RuntimeSessionService._birth(process.pid)==getattr(process,'_runtime_birth',None) and getattr(process,'_runtime_birth',None) is not None
@@ -261,7 +449,10 @@ class RuntimeSessionService:
         return owned
     @staticmethod
     def _stop_launch(launch):
+        if launch.container:
+            launch.container.release()
         process=launch.process
+        if process is None:return
         if getattr(process,'_runtime_stopped',False):return
         process._runtime_stopped=True
         # A completed parent may leave a child holding the output pipe open.
@@ -283,15 +474,36 @@ class RuntimeSessionService:
         result={}
         for item in browsers:
             id=native_uuid(item['sourceUuid']);url=item.get('url');domain=self.domains.get(item.get('domainPreset'),{})
+            if item.get('source') == 'service':
+                active=s.launches.get(item['service'])
+                result[id]={'url':active.base_url if active and active.ready else None}
+                continue
+            if item.get('source') == 'code-server':
+                url = None
+                project = validate_project(item.get('project'), id)
+                launch = s.launches.get('code-server')
+                if launch and launch.ready:
+                    root = s.directory / 'work/runtimes/code-server'
+                    folder = (root / project).resolve()
+                    if not folder.is_relative_to(root) or not folder.is_dir():
+                        raise NativeDataError('BROWSER_PROJECT_INVALID', id, field='project_directory')
+                    if launch.container:
+                        folder=Path(launch.container.target)/folder.relative_to(self._project(s,{'id':'code-server'}))
+                    url = launch.base_url.rstrip('/') + '/?' + urlencode({'folder': str(folder)})
+                result[id] = {'url':url}
+                continue
             if not url and domain.get('runtime') in s.launches:url=s.launches[domain['runtime']].base_url+str(domain.get('suffix',''))
             if not url and item.get('port'):url='http://127.0.0.1:'+str(int(item['port']))
-            if url and (urlsplit(url).scheme not in ('http','https') or not urlsplit(url).hostname or urlsplit(url).username is not None or urlsplit(url).password is not None or any(ord(c)<32 for c in url)):raise NativeDataError('BROWSER_URL_INVALID',id)
+            if url:validate_url(url,id)
             result[id]={'url':url,'project':str(item.get('project','')),'icon':str(item.get('icon',''))}
         return result
     def config(self,id,*,identity,generation_id,token):
         with self.lock:s=self.sessions.get(id)
         if s is None or s.state!='active' or s.expires_at<=time.time() or s.identity!=identity or s.generation_id!=generation_id or not hmac.compare_digest(s.token,token):raise NativeDataError('RUNTIME_SESSION_UNAVAILABLE')
         self._verify(s)
+        for launch in list(s.launches.values()):
+            if launch.health:
+                launch.reachable=healthy(launch.base_url,launch.health,.6)
         return self._config_data(s)
     def renew(self,id,*,identity,generation_id,token):
         with self.publisher.lock(identity):
@@ -339,7 +551,11 @@ class RuntimeSessionService:
     def _stop_locked(self,s):
         if s.state=='stopped':return
         s.state='stopped'
-        for launch in s.launches.values():self._stop_launch(launch)
+        s.cancelled.set()
+        for launch in reversed(list(s.launches.values())):
+            try:self._stop_launch(launch)
+            except (ValueError,OSError):self._cleanup_failed(s.identity,s.id,launch.id)
+        s.browsers.clear()
         for launch in list(s.tools_running.values()):self._stop_launch(launch)
         self._save(s)
         if not isinstance(s.committed, DirectOutput):

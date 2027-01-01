@@ -1,6 +1,6 @@
 {
   "pluginId": "logseq-lecturer",
-  "version": 29,
+  "version": 31,
   "properties": [
     {
       "key": "outputs",
@@ -2561,7 +2561,16 @@
           "presentation"
         ],
         "activation": {
-          "always": true
+          "any": [
+            {
+              "property": "browser_source",
+              "exists": false
+            },
+            {
+              "property": "browser_source",
+              "equals": "website"
+            }
+          ]
         },
         "contentKinds": [],
         "defaultScopes": [],
@@ -2610,7 +2619,16 @@
           "presentation"
         ],
         "activation": {
-          "always": true
+          "any": [
+            {
+              "property": "browser_source",
+              "exists": false
+            },
+            {
+              "property": "browser_source",
+              "equals": "preview"
+            }
+          ]
         },
         "contentKinds": [],
         "defaultScopes": [],
@@ -2651,7 +2669,7 @@
         "order": 70,
         "inline": false,
         "glyph": "folder",
-        "help": "Project directory used by the browser-pane export workflow."
+        "help": "Relative project directory under the selected code-server runtime resources."
       },
       "authoring": {
         "status": "implemented",
@@ -2659,7 +2677,16 @@
           "presentation"
         ],
         "activation": {
-          "always": true
+          "any": [
+            {
+              "property": "browser_source",
+              "exists": false
+            },
+            {
+              "property": "browser_source",
+              "equals": "code-server"
+            }
+          ]
         },
         "contentKinds": [],
         "defaultScopes": [],
@@ -2711,7 +2738,16 @@
           "presentation"
         ],
         "activation": {
-          "always": true
+          "any": [
+            {
+              "property": "browser_source",
+              "exists": false
+            },
+            {
+              "property": "browser_source",
+              "equals": "preview"
+            }
+          ]
         },
         "contentKinds": [],
         "defaultScopes": [],
@@ -2752,7 +2788,7 @@
         "order": 70,
         "inline": false,
         "glyph": "property",
-        "help": "Icon identifier or asset understood by the browser-pane template."
+        "help": "A short text symbol for this page."
       },
       "authoring": {
         "status": "implemented",
@@ -15386,6 +15422,537 @@
       "apiKey": "logseq_lecturer_asset_mode"
     },
     {
+      "key": "browser_display",
+      "label": "Browser display",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "browser",
+          "label": "Browser",
+          "help": "Browser — Browser shows named tabs and addresses. Focus starts with compact tabs. Embed shows one page alone.",
+          "uuid": "00164198-0ff5-56fa-9ebb-735a435fb86d"
+        },
+        {
+          "key": "focus",
+          "label": "Focus",
+          "help": "Focus — Browser shows named tabs and addresses. Focus starts with compact tabs. Embed shows one page alone.",
+          "uuid": "0d79c941-f593-57e7-8bcd-ac18ac1c999f"
+        },
+        {
+          "key": "embed",
+          "label": "Embed",
+          "help": "Embed — Browser shows named tabs and addresses. Focus starts with compact tabs. Embed shows one page alone.",
+          "uuid": "1068017c-6607-5ee5-8da9-26822e8fdaf6"
+        }
+      ],
+      "export": {
+        "target": "presentation",
+        "path": "browser.display",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Browser shows named tabs and addresses. Focus starts with compact tabs. Embed shows one page alone."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.display"
+        },
+        "units": "not-applicable"
+      },
+      "apiKey": "logseq_lecturer_browser_display"
+    },
+    {
+      "key": "browser_size",
+      "label": "Browser size",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "fill",
+          "label": "Fill free space",
+          "help": "Fill free space — Fill shares the space left on the Slide. Fit caps the page at 380 px.",
+          "uuid": "7af69df1-d3ec-5521-aa72-8085447d963e"
+        },
+        {
+          "key": "fit",
+          "label": "Fit to slide",
+          "help": "Fit to slide — Fill shares the space left on the Slide. Fit caps the page at 380 px.",
+          "uuid": "1174cdf5-4f9b-5bd2-9986-2d57dacfa26b"
+        },
+        {
+          "key": "custom",
+          "label": "Custom",
+          "help": "Custom — Fill shares the space left on the Slide. Fit caps the page at 380 px.",
+          "uuid": "47c716c7-7a14-52ce-9182-eb613a297c58"
+        }
+      ],
+      "export": {
+        "target": "presentation",
+        "path": "browser.size",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Fill shares the space left on the Slide. Fit caps the page at 380 px."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.size"
+        },
+        "units": "not-applicable"
+      },
+      "apiKey": "logseq_lecturer_browser_size"
+    },
+    {
+      "key": "browser_height",
+      "label": "Browser height",
+      "type": "default",
+      "cardinality": "one",
+      "validation": "length",
+      "export": {
+        "target": "presentation",
+        "path": "browser.height",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "showWhen": {
+          "property": "browser_size",
+          "equals": "custom"
+        },
+        "glyph": "property",
+        "help": "Enter a positive length such as 320px or 18rem."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "browser_size",
+          "equals": "custom"
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.height"
+        },
+        "units": "target-qualified-length"
+      },
+      "apiKey": "logseq_lecturer_browser_height"
+    },
+    {
+      "key": "browser_initial",
+      "label": "Initial placement",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "shown",
+          "label": "Shown",
+          "help": "Shown — Shown entries occupy space immediately. Tab only entries open on demand.",
+          "uuid": "157e8c15-738a-5248-a6f2-40f64b55c132"
+        },
+        {
+          "key": "tab",
+          "label": "Tab only",
+          "help": "Tab only — Shown entries occupy space immediately. Tab only entries open on demand.",
+          "uuid": "10586cd5-e580-59f2-9e81-1f595c588942"
+        }
+      ],
+      "export": {
+        "target": "presentation",
+        "path": "browser.initial",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Shown entries occupy space immediately. Tab only entries open on demand."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.initial"
+        },
+        "units": "not-applicable"
+      },
+      "apiKey": "logseq_lecturer_browser_initial"
+    },
+    {
+      "key": "browser_locked",
+      "label": "Lock pane",
+      "type": "checkbox",
+      "cardinality": "one",
+      "export": {
+        "target": "presentation",
+        "path": "browser.locked",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Keep this visible entry in place when switching tabs."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "value",
+            "value": false
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.locked"
+        },
+        "units": "not-applicable"
+      },
+      "apiKey": "logseq_lecturer_browser_locked"
+    },
+    {
+      "key": "browser_session",
+      "label": "Browser session",
+      "type": "default",
+      "cardinality": "one",
+      "export": {
+        "target": "presentation",
+        "path": "browser.session",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "property",
+        "help": "Name a session to share keyed pages across Slides in this deck."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.session"
+        },
+        "units": "not-applicable"
+      },
+      "apiKey": "logseq_lecturer_browser_session"
+    },
+    {
+      "key": "browser_page_key",
+      "label": "Page key",
+      "type": "default",
+      "cardinality": "one",
+      "export": {
+        "target": "presentation",
+        "path": "browser.pageKey",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": false,
+        "emptyLabel": "Standard / no local override",
+        "advanced": true,
+        "glyph": "property",
+        "help": "Give matching destinations in the same Browser session the same key to keep their state."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.pageKey"
+        },
+        "units": "not-applicable"
+      },
+      "apiKey": "logseq_lecturer_browser_page_key"
+    },
+    {
+      "key": "browser_source",
+      "label": "Page source",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "website",
+          "label": "Website",
+          "help": "Website — Choose a destination. Preview and Code server need an authorized session.",
+          "uuid": "0f7c054b-0b4d-5a9d-8ff2-af3e802ac77d"
+        },
+        {
+          "key": "preview",
+          "label": "Local preview",
+          "help": "Local preview — Choose a destination. Preview and Code server need an authorized session.",
+          "uuid": "21b980c9-d2f4-5e3b-aaf7-26b9ecfcc81d"
+        },
+        {
+          "key": "code-server",
+          "label": "Code server",
+          "help": "Code server — Choose a destination. Preview and Code server need an authorized session.",
+          "uuid": "064f77c4-84d1-5f29-9b72-bbd15360b279"
+        },
+        {
+          "key": "service",
+          "label": "Service",
+          "help": "Service — Choose a destination. Preview and Code server need an authorized session.",
+          "uuid": "a7a2a771-75e5-5ca4-8e89-87b08f40c428"
+        }
+      ],
+      "export": {
+        "target": "presentation",
+        "path": "browser.source",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Choose a destination. Preview and Code server need an authorized session."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "always": true
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.source"
+        },
+        "units": "not-applicable"
+      },
+      "apiKey": "logseq_lecturer_browser_source"
+    },
+    {
+      "key": "browser_service",
+      "label": "Service ID",
+      "type": "default",
+      "cardinality": "one",
+      "export": {
+        "target": "presentation",
+        "path": "browser.service",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Use a runtime ID selected in Composition, such as vite. Enable it in the desktop app."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "browser_source",
+          "equals": "service"
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.service"
+        },
+        "units": "not-applicable"
+      },
+      "apiKey": "logseq_lecturer_browser_service"
+    },
+    {
       "key": "document_contents",
       "label": "Document contents",
       "type": "checkbox",
@@ -18295,6 +18862,13 @@
           ],
           "help": "Use this block’s single image as the logo of every Lecture that refers to the Design profile. Place the block directly under the Design profile.",
           "uuid": "8d93fa16-48d8-532f-add7-276b358f880d"
+        },
+        {
+          "key": "browser",
+          "label": "Browser",
+          "legacy": false,
+          "help": "Present up to three live pages side by side or in rows. Add Browser Panes or Groups as tabs.",
+          "uuid": "b697f48e-d995-5ee7-944b-8b9c0311fda9"
         }
       ],
       "export": {
@@ -18834,7 +19408,16 @@
         "domain_preset",
         "project_directory",
         "port",
-        "icon"
+        "icon",
+        "browser_display",
+        "browser_size",
+        "browser_height",
+        "browser_initial",
+        "browser_locked",
+        "browser_session",
+        "browser_page_key",
+        "browser_source",
+        "browser_service"
       ],
       "description": "Browser-pane export metadata. The extension does not launch servers or embed sites.",
       "uuid": "91d989da-da19-5d52-a7db-55446dc4f137"
@@ -18963,7 +19546,9 @@
         "sequence_mode",
         "advance_mode",
         "advance_interval",
-        "animation_duration"
+        "animation_duration",
+        "browser_initial",
+        "browser_locked"
       ],
       "description": "A container whose direct children can have their own nested layouts.",
       "uuid": "64e7b550-d554-5345-a36c-60ab67b5b780"
@@ -19102,6 +19687,24 @@
       ],
       "description": "Use this block’s single image as the logo of every Lecture that refers to the Design profile. Place the block directly under the Design profile.",
       "uuid": "2cd64e98-81cc-5476-ade4-95b7fa6e0703"
+    },
+    {
+      "key": "browser",
+      "name": "Block.Browser",
+      "parents": [
+        "block"
+      ],
+      "contexts": [
+        "slide"
+      ],
+      "properties": [
+        "browser_display",
+        "browser_size",
+        "browser_height",
+        "browser_session"
+      ],
+      "description": "Present up to three live pages side by side or in rows. Add Browser Panes or Groups as tabs.",
+      "uuid": "3e028404-2ebb-5f1e-b7e9-621dc1cf6250"
     },
     {
       "key": "source",

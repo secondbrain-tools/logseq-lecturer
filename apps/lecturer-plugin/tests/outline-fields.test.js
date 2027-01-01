@@ -229,3 +229,29 @@ test('a parent read that fails while Logseq is busy is an error, not "no control
  const orphan=t.g.insert({'block/title':'```python\nx=1\n```'});
  assert.equal(await outlineModel(orphan,t.s,t.inv,t.g,await t.g.parentEdges()),null);
 });
+
+test('only direct Browser entries can save locks and changing the owner invalidates the edit',async()=>{
+ const {g,node,inv,read,save}=await setup('group');
+ const owner=g.insert({'block/title':'Browser','block/tags':[entityId(inv.tags.get('browser'))]});
+ assert.ok(!(await read()).visible.some(p=>p.key==='browser_locked'));
+ node['block/parent']={id:entityId(owner)};
+ const model=await read();
+ assert.ok(model.visible.some(p=>p.key==='browser_locked'));
+ assert.equal((await save('browser_locked',true,model)).stored,true);
+ const stale=await read();
+ delete node['block/parent'];
+ await assert.rejects(save('browser_locked',false,stale),/Browser placement/);
+});
+
+test('Tab only requires unlocking first and an existing conflicting lock stays editable',async()=>{
+ const {g,node,inv,read,save,set,choice}=await setup('browser-pane');
+ const owner=g.insert({'block/title':'Browser','block/tags':[entityId(inv.tags.get('browser'))]});
+ node['block/parent']={id:entityId(owner)};
+ await save('browser_locked',true);
+ await assert.rejects(save('browser_initial','tab'),/Unlock/);
+ set('browser_initial',choice('browser_initial','tab'));
+ assert.ok((await read()).visible.some(p=>p.key==='browser_locked'));
+ await save('browser_locked',false);
+ await assert.rejects(save('browser_locked',true),/Browser placement|Tab only/);
+ assert.equal((await save('browser_initial','tab')).stored,'tab');
+});

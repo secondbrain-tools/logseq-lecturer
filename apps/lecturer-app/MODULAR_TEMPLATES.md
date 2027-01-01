@@ -87,7 +87,9 @@ A **runtime** is a helper service or executable used by one or more apps.
 
 Runtime manifests can also describe presentation activation metadata such as `scope: presentation`, `ui-label`, `start`, `health-url`, `same-origin-path`, and `stop-mode`.
 
-Example: `code-server`, notes server, or other backend support.
+For an editor and preview example, compare the [code-server](../../template-modules/runtimes/code-server/manifest.yaml) and [Vite](../../template-modules/runtimes/vite/manifest.yaml) manifests. The optional `service.version-args` list supplies a reviewed version probe. List prerequisites under `service.requires`. Vite also sets `service.project-from: code-server` so that `{project_dir}` resolves to the same dedicated web folder as the editor.
+
+For a standalone application, supply a runtime with a command such as `start: ["./start.sh", "{host}", "{port}", "{project_dir}"]` and a relative health path such as `health-url: /healthz`. Include the script with the runtime resources. Bind to the supplied host and port and keep the process in the foreground. Serve only the intended public files. The script and declared resources can be published with the slides. Keep secrets elsewhere. [Review the command and test the service](../../user-doc/presentation-services.md) before using its ID in a pane.
 
 ### `presets/<id>`
 An **App Preset** is a Preset that selects apps and adds or removes plugins
@@ -161,7 +163,7 @@ Defined by manifests:
 - template defaults (`defaults:` in a template/app manifest)
 - preset composition (`template`, `apps`, `plugins-add`, `plugins-remove`, `runtimes-add`, `runtimes-remove`, `asset-mode`)
 
-- Settings-level runtime availability: `presentation-frontend.artifact-enabled-runtimes` in the user config decides which presentation runtimes can be toggled in the Artifacts UI
+- Machine permission comes from `presentation-frontend.artifact-enabled-runtimes` in the user configuration.
 
 ### 3) Page properties
 Set on the Logseq page:
@@ -200,7 +202,7 @@ Behavior:
 
 For plugins and runtimes, the `*-add` / `*-remove` properties are applied after the inherited list is built.
 
-At launch time, Lecturer filters resolved runtimes by the Settings-level enabled list and then applies the current session activation choice.
+At opening, Lecturer intersects the completed presentation's runtimes with machine permissions and any saved Lecture selection. A dependency must be permitted separately. A tool-only runtime does not need a web server.
 
 ## How template fusion works
 

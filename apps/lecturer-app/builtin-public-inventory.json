@@ -131,13 +131,21 @@
     "source": "template-modules/plugins/scalemenu/scalemenu.js",
     "sha256": "fff3d446369dd586cfc1eeaf40ec0b75bd3a40feae62f4ea5a588ad49c47a693"
   },
+  "runtimes/code-server/demo/index.html": {
+    "source": "template-modules/runtimes/code-server/demo/index.html",
+    "sha256": "25edf9c31529d8ebbdc219e47de8d48035768dada5aea9e35a0bdd0e4d7202a3"
+  },
   "runtimes/code-server/manifest.yaml": {
     "source": "template-modules/runtimes/code-server/manifest.yaml",
-    "sha256": "541ad495ab46c807176c1f2ab70bb43f31ecf696bd6ab8e843703617a536efbd"
+    "sha256": "e82642f1f7325cf5ae8d8c915b472aa7d8539c151a4ce5f3bd2b50b7988708bd"
   },
   "runtimes/code-server/serve.sh": {
     "source": "template-modules/runtimes/code-server/serve.sh",
     "sha256": "35f5e5dcbde8b89ce81afa96505028e186503e28c1f1484edeaf73923166b900"
+  },
+  "runtimes/vite/manifest.yaml": {
+    "source": "template-modules/runtimes/vite/manifest.yaml",
+    "sha256": "aaf24a2c69ce043950af12685996b731ea0bc37a664ec69d3ca3aa98766ddb3c"
   },
   "templates/suite-default/README.md": {
     "source": "template-modules/templates/suite-default/README.md",

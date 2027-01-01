@@ -11,14 +11,19 @@ from email.parser import BytesHeaderParser
 from pathlib import Path
 
 if __package__:
-    from .license_review import approval_problems, is_project_source, review_dependencies
+    from .license_review import (
+        approval_problems, is_project_source, review_dependencies, with_project_sources,
+    )
 else:
-    from license_review import approval_problems, is_project_source, review_dependencies
+    from license_review import (
+        approval_problems, is_project_source, review_dependencies, with_project_sources,
+    )
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "apps/lecturer-app"
 DATA = ROOT / "licenses"
 REVIEW = DATA / "review.json"
+PROJECT_SOURCES = DATA / "project-sources.json"
 APPROVAL = DATA / "approval.json"
 SCOPE = {".whl": "wheel", ".gz": "sdist", ".AppImage": "appimage", ".zip": "plugin"}
 PRODUCT_LICENSE = "GPL-3.0-only"
@@ -156,7 +161,8 @@ def require_review():
 
 
 def records(base=None):
-    rows = json.loads(REVIEW.read_text())
+    reviewed = json.loads(REVIEW.read_text())
+    rows = with_project_sources(reviewed, json.loads(PROJECT_SOURCES.read_text()))
     old = []
     if base:
         if not re.fullmatch("[a-f0-9]{40}", base):
@@ -177,7 +183,7 @@ def records(base=None):
                 problems.append(f"{row['name']}: pin local notice {path}")
     if problems:
         raise ValueError("Dependency review failed:\n" + "\n".join(problems))
-    if base and old and old != rows:
+    if base and old and old != reviewed:
         require_review()
     return rows
 

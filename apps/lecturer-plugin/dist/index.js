@@ -1,6 +1,6 @@
 /* Lecturer 0.11.0. Generated; edit src/ and config/, then npm run build. */
 (function() { 'use strict';
-  globalThis.__logseqLecturerBuild = {"version":"0.11.0","entry":"dist/index.js","fingerprint":"c19e1e63b3bd44ab"};
+  globalThis.__logseqLecturerBuild = {"version":"0.11.0","entry":"dist/index.js","fingerprint":"5c8f4303d90fe098"};
   document.title = 'Lecturer';
   document.body.innerHTML = "<main id=\"app\">\n  <header><h1>Lecturer</h1><button id=\"close\" aria-label=\"Close Lecturer\">Close</button></header>\n  <p id=\"graph\" class=\"muted\">Connecting to Logseq...</p>\n  <nav aria-label=\"Lecturer sections\" role=\"tablist\">\n    <button data-tab=\"setup\" id=\"tab-setup\" role=\"tab\" aria-controls=\"setup\" aria-selected=\"true\" class=\"active\">Setup</button><button data-tab=\"defaults\" id=\"tab-defaults\" role=\"tab\" aria-controls=\"defaults\" aria-selected=\"false\" tabindex=\"-1\">Start values</button><button data-tab=\"styles\" id=\"tab-styles\" role=\"tab\" aria-controls=\"styles\" aria-selected=\"false\" tabindex=\"-1\">Appearance</button><button data-tab=\"help\" id=\"tab-help\" role=\"tab\" aria-controls=\"help\" aria-selected=\"false\" tabindex=\"-1\">Help</button><button data-tab=\"inspector\" id=\"inspector-tab\" role=\"tab\" aria-controls=\"inspector\" aria-selected=\"false\" tabindex=\"-1\" hidden>Selected node</button>\n  </nav>\n  <section id=\"setup\" class=\"tab active\" role=\"tabpanel\" aria-labelledby=\"tab-setup\">\n    <div id=\"legacy-notice\" class=\"setup-notice\" role=\"status\" hidden><span id=\"legacy-notice-text\"></span><button id=\"open-legacy-conversion\">Review conversion</button></div>\n    <div id=\"setup-status\" class=\"status-card\">\n      <h2 id=\"setup-status-title\" aria-live=\"polite\">Connecting to Logseq...</h2>\n      <p id=\"setup-status-text\" class=\"muted\"></p>\n      <div class=\"actions\"><button id=\"setup-primary\" class=\"primary\" hidden></button><button id=\"setup-secondary\" hidden></button></div>\n      <p id=\"setup-content-note\" class=\"muted\" hidden>Your content stays unchanged.</p>\n      <p id=\"setup-result\" class=\"muted\" role=\"status\" hidden></p>\n      <div id=\"setup-review\" class=\"setup-review\" hidden>\n        <p id=\"setup-review-status\" role=\"status\"></p>\n        <ul id=\"setup-review-lines\"></ul>\n        <p id=\"setup-review-notes\" class=\"muted\" hidden></p>\n        <ul id=\"setup-review-conflicts\" class=\"setup-conflicts\" hidden></ul>\n        <p id=\"setup-review-safe\" class=\"muted\" hidden>Existing content is not modified.</p>\n        <details id=\"setup-review-details\" hidden><summary>Show details</summary><pre id=\"setup-review-report\"></pre></details>\n        <p id=\"setup-backup-note\" class=\"warning-text\" hidden>Back up your graph before you continue.</p>\n        <div class=\"actions\"><button id=\"confirm-install\" class=\"primary\" hidden>Update now</button><button id=\"review-again\" hidden>Review again</button><button id=\"review-verify\" hidden>Check installation</button><button id=\"cancel-review\">Cancel</button></div>\n      </div>\n      <div id=\"install-progress\" hidden>\n        <p id=\"install-progress-status\" role=\"status\"></p>\n        <progress id=\"install-progress-bar\" aria-label=\"Installation progress\" value=\"0\"></progress>\n        <p id=\"install-progress-step\"></p>\n        <p id=\"install-progress-note\" role=\"status\"></p>\n      </div>\n    </div>\n    <details id=\"setup-options\" class=\"setup-section\"><summary>Options <span id=\"options-changed\" class=\"muted\" hidden>(changed)</span></summary>\n      <label class=\"check\"><input id=\"reset-names\" type=\"checkbox\">Restore renamed tags to their default names</label>\n      <label class=\"check\"><input id=\"hide-empty-lecturer\" type=\"checkbox\" checked>Hide empty Lecturer fields in Logseq</label>\n      <div class=\"actions\"><button id=\"apply-options\">Review and apply</button></div>\n    </details>\n    <details id=\"setup-maintenance\" class=\"setup-section\"><summary>Maintenance</summary>\n      <div class=\"actions\"><button id=\"verify-schema\">Check installation</button><button id=\"hide-empty-fields\">Apply hide-empty setting only</button></div>\n      <p class=\"muted\">Checking reads the graph and changes nothing. The hide-empty button reapplies the Options setting to Logseq's display without reinstalling tags.</p>\n      <p id=\"maintenance-result\" class=\"action-result\" role=\"status\" hidden></p>\n      <details id=\"rename-prefix\" class=\"migration-panel\"><summary>Rename tag prefix</summary>\n        <p class=\"muted\">Current prefix: <code id=\"current-prefix\">ll.</code>. Tag assignments and links follow the rename; text that only mentions an old tag title does not.</p>\n        <label for=\"prefix\">New prefix</label><input id=\"prefix\" value=\"ll.\" maxlength=\"33\" placeholder=\"pub.\" aria-describedby=\"prefix-error prefix-example-line\">\n        <p id=\"prefix-example-line\" class=\"muted\">Tags will look like <code id=\"prefix-example\">#ll.Slide</code>.</p>\n        <p id=\"prefix-error\" class=\"field-error\" role=\"alert\" hidden></p>\n        <div class=\"actions\"><button id=\"review-rename\">Review rename</button></div>\n      </details>\n      <details id=\"visibility-migration\" class=\"migration-panel\"><summary>Convert legacy visibility values</summary>\n        <p class=\"muted\">Preview finds old Presentation/Document visibility values without changing them.</p>\n        <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Apply converts only unambiguous values and keeps a local backup record.</p></details>\n        <div class=\"actions\"><button id=\"preview-visibility\">Preview conversion</button><button id=\"save-migration\">Save conversion report</button></div>\n        <p id=\"migration-status\" class=\"action-result\" role=\"status\">No preview yet.</p><div id=\"migration-review\" class=\"actions\"></div>\n        <label class=\"check\"><input type=\"checkbox\" id=\"migration-backup\">I have backed up this graph. Local records do not replace a graph backup.</label>\n        <div class=\"actions\"><button id=\"apply-visibility\" disabled aria-describedby=\"apply-visibility-guard\">Apply exact conversions</button></div>\n        <p id=\"apply-visibility-guard\" class=\"muted\">Run Preview conversion and confirm the backup first.</p>\n      </details>\n      <details id=\"uninstall-panel\" class=\"danger\"><summary>Remove Lecturer from this graph</summary>\n        <p class=\"warning-text\">Back up your graph first. Removal deletes only unused Lecturer tags and fields and refuses while content still uses them.</p>\n        <p class=\"muted\">Disabling the plugin instead leaves your content intact.</p>\n        <div class=\"actions\"><button id=\"preview-uninstall\">Check what blocks removal</button></div>\n        <p id=\"uninstall-check-result\" class=\"action-result\" role=\"status\" hidden></p>\n        <label for=\"confirm-uninstall\">Type <code>UNINSTALL</code> to confirm</label><input id=\"confirm-uninstall\" autocomplete=\"off\" spellcheck=\"false\" aria-describedby=\"uninstall-guard\">\n        <div class=\"actions\"><button id=\"uninstall\" class=\"destructive\" disabled>Remove unused Lecturer tags and fields</button></div>\n        <p id=\"uninstall-guard\" class=\"muted\">Enabled once the confirmation matches exactly.</p>\n      </details>\n      <p id=\"uninstall-result\" class=\"action-result\" role=\"status\" hidden></p>\n    </details>\n  </section>\n  <section id=\"defaults\" class=\"tab\" role=\"tabpanel\" aria-labelledby=\"tab-defaults\">\n    <div class=\"section-heading\"><h2>Start values</h2><button class=\"link-button help-link\" data-help=\"help-start-values\">Help</button></div>\n    <p>Choose the values a newly added tag starts with. Existing content is never backfilled.</p>\n    <details class=\"more\"><summary>How this works</summary>\n      <p class=\"muted\">Only missing values on newly added tags are initialized while the plugin is active. Saving these preferences never backfills existing content.</p>\n      <p class=\"muted\">Preferences are scoped to the current graph and stored in this plugin's settings, not a synced graph profile. An explicit Structure start value also updates its native Logseq default. The Block type field follows the actual tag and cannot be a separate default.</p>\n    </details>\n    <div class=\"defaults-toolbar\">\n      <div><label for=\"defaults-tag\">Content type</label><select id=\"defaults-tag\"></select></div>\n      <label class=\"check\"><input type=\"checkbox\" id=\"defaults-only-set\">Only fields with a start value</label>\n    </div>\n    <div id=\"defaults-fields\"></div>\n    <p id=\"defaults-empty\" class=\"muted\" hidden>No field of this content type has its own start value. Clear the filter to set one.</p>\n    <div class=\"sticky-actions\">\n      <p id=\"defaults-status\" class=\"muted\" role=\"status\"></p>\n      <div class=\"actions\"><button id=\"save-defaults\" class=\"primary\" aria-keyshortcuts=\"Control+S Meta+S\">Save start values</button><button id=\"reload-defaults\">Discard changes and reload</button></div>\n    </div>\n  </section>\n  <section id=\"inspector\" class=\"tab\" role=\"tabpanel\" aria-labelledby=\"inspector-tab\">\n    <h2>Selected node</h2><p id=\"selected-title\">Use the Lecturer block context menu or select a block and open this panel.</p>\n    <button id=\"refresh-selection\">Use current Logseq selection</button>\n    <div id=\"tag-picker\"></div><div id=\"property-editor\"></div>\n  </section>\n  <section id=\"styles\" class=\"tab\" role=\"tabpanel\" aria-labelledby=\"tab-styles\">\n    <div class=\"section-heading\"><h2>Appearance</h2><button class=\"link-button help-link\" data-help=\"help-appearance\">Help</button></div>\n    <p id=\"theme-status\" class=\"muted\">Connecting to the Logseq theme...</p>\n    <div class=\"appearance-controls\">\n      <h3>In the outline <span class=\"muted applies-now\">Applies immediately</span></h3>\n      <label class=\"check\"><input type=\"checkbox\" id=\"inline-controls\" checked>Inline Lecturer controls</label>\n      <p class=\"muted check-help\">Show Lecturer's fields and menu directly on tagged blocks.</p>\n      <label class=\"check\"><input type=\"checkbox\" id=\"compact-native-controls\" checked>Hide redundant native property controls</label>\n      <p class=\"muted check-help\">Hide Logseq's own controls for fields Lecturer already shows. Use the three-dot menu / Native fields to add any Logseq property.</p>\n      <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Only on verified Lecturer nodes. Page and Root are the default structural exceptions. Other tags, unrelated fields, expanded native sections and unknown markup stay accessible.</p></details>\n      <details class=\"native-structural-config\">\n        <summary>Structural tag allowlist</summary>\n        <p class=\"muted\">Recognize basic Logseq type tags without treating them as unrelated content tags.</p>\n        <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Exact built-in identifiers only; never display names or wildcards. Their attached fields and parents are still checked. Custom fields, unknown tags, expanded sections and Native fields remain protected.</p></details>\n        <label for=\"native-structural-tags\">Allowed structural tags</label>\n        <textarea id=\"native-structural-tags\" rows=\"3\" spellcheck=\"false\" aria-describedby=\"native-structural-help\"></textarea>\n        <p id=\"native-structural-help\" class=\"muted\">One identifier per line, for example logseq.class/Page. Include logseq.class/Root for the native parent. An empty list restores strict classification. Saved locally for this plugin installation, not to the graph.</p>\n        <div class=\"actions\"><button id=\"apply-native-structural-tags\">Save structural tags</button><button id=\"reset-native-structural-tags\">Restore Page + Root</button><span id=\"native-structural-dirty\" class=\"dirty-mark\" hidden>Unsaved changes</span></div>\n        <p id=\"native-structural-status\" class=\"muted\" aria-live=\"polite\"></p>\n      </details>\n      <label for=\"outline-mode\">Default outline view</label>\n      <select id=\"outline-mode\"><option value=\"auto\">Automatic - edit new tags, then compact</option><option value=\"minimal\">Minimal - stored values only</option><option value=\"edit\">Edit - show form fields</option></select>\n      <p class=\"muted\">Automatic opens fields after tagging and collapses clean forms when you move to another block.</p>\n      <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Automatic opens fields after tagging without taking the text cursor. Moving to another block collapses clean forms. Dirty, saving or failed forms stay open. The pencil and three-dot menu remain available. Inactive or unset values stay out of the minimal view. Text drafts are kept until saved or explicitly discarded.</p></details>\n      <h3>Editor styles <span class=\"muted applies-now\">Applies immediately</span></h3>\n      <label class=\"check\"><input type=\"checkbox\" id=\"enable-styles\" checked>Enable tag-based editor styles</label>\n      <label class=\"check\"><input type=\"checkbox\" id=\"show-labels\" checked>Show concept labels</label>\n      <p class=\"muted check-help\">Label tagged blocks with their type, such as Slide or Question.</p>\n      <p id=\"style-status\" class=\"muted\"></p>\n    </div>\n    <h3>Style configuration</h3>\n    <p class=\"muted\">Edit the JSON below or <code>config/styles.js</code>. It controls the Logseq editor only, not Reveal.js or Typst.</p>\n    <details class=\"more\"><summary>How this works</summary><p class=\"muted\">Tag keys and property choice keys are stable machine keys, not display labels. Conditional styling reads local stored values, not an export/profile inheritance cascade.</p></details>\n    <details id=\"style-keys\" class=\"more\"><summary>Tag and choice keys</summary><div id=\"style-key-list\" class=\"key-list\"></div></details>\n    <textarea id=\"styles-json\" spellcheck=\"false\" aria-label=\"Style configuration JSON\" aria-describedby=\"styles-error\" aria-keyshortcuts=\"Control+Enter Meta+Enter\"></textarea>\n    <p id=\"styles-error\" class=\"field-error\" role=\"alert\" hidden></p>\n    <div class=\"actions\"><button id=\"apply-styles\" class=\"primary\">Validate and apply styles</button><button id=\"reset-styles\">Restore shipped styles</button><button id=\"undo-reset-styles\" hidden>Undo restore</button><span id=\"styles-dirty\" class=\"dirty-mark\" hidden>Unsaved changes</span></div>\n    <p id=\"styles-result\" class=\"action-result\" role=\"status\" hidden></p>\n  </section>\n  <section id=\"help\" class=\"tab\" role=\"tabpanel\" aria-labelledby=\"tab-help\">\n    <h2>Help</h2>\n    <details id=\"catalogue-panel\" class=\"setup-section\"><summary>Tag catalogue</summary>\n      <p class=\"muted\">Parent tags express <em>is a kind of</em>, not outline nesting. Click a tag to open its page.</p>\n      <div id=\"catalogue-tree\"></div>\n    </details>\n    <h3>Get started</h3>\n    <ol class=\"task-list\">\n      <li>Install the tags in <strong>Setup</strong> with <strong>Review and install</strong>.</li>\n      <li>Tag a page as a Lecture, then tag its blocks as slides, chapters or other content types.</li>\n      <li>Use the pencil or three-dot menu on a tagged block to set its fields.</li>\n    </ol>\n    <h3 id=\"help-content\">Content and design</h3>\n    <p>Choose a content type, a View for its appearance and an optional Tone. Layout arranges direct children, so groups can describe nested layouts. Transitions, reveal steps and sequences have their own controls.</p>\n    <p>Images and code are recognized from block content. Use + to reveal their fields, table options, captions and source settings. Inactive values remain stored. Common settings and presentation/document overrides are separate; Layout keeps its presentation scope.</p>\n    <p>Use Property actions / Preview preset to stage a warning, comparison or other preset, then save the displayed changes. Existing Callout, Question and Exercise tags remain supported for compatibility. New hints use View and Tone.</p>\n    <p>Ordinary text needs no special tag. LectureGroup collects references to Lectures for batch generation. OutputNote and Callout have different meanings.</p>\n    <h3 id=\"help-start-values\">Start values</h3>\n    <p>Start values fill missing fields when you add a Lecturer tag. Choose <strong>No start value</strong> to leave a field empty, or set a custom value per content type.</p>\n    <h3 id=\"help-appearance\">Appearance</h3>\n    <p>Outline settings change how Lecturer controls appear in Logseq. Editor styles color and label tagged blocks in the editor; they do not change exported output.</p>\n    <details class=\"more\"><summary>For plugin maintainers</summary>\n      <dl><dt>config/schema.js</dt><dd>Tag hierarchy, descriptions, contexts, fields, datatypes and native choices.</dd><dt>config/styles.js</dt><dd>Per-tag frames, labels, priorities and property-based variants.</dd><dt>src/api.js</dt><dd>All host API and DB serialization assumptions.</dd><dt>src/installer.js</dt><dd>Preflight, stable ownership, installation and guarded removal.</dd><dt>src/style-engine.js</dt><dd>Condition matching and UUID-targeted CSS generation.</dd></dl>\n      <p>Add a tag with a new permanent key, a name, parents and fields; add an optional style entry under that key. Rebuild, reload the plugin and run Review and install in Setup.</p>\n      <p>See README.md and docs/ARCHITECTURE.md for examples, migration notes and the live-host test checklist.</p>\n      <p class=\"note\">This is an authoring extension, not the Lecturer app. Schema ownership differs from the earlier Python HTTP demo; no silent adoption is performed.</p>\n    </details>\n    <h3>Troubleshooting</h3>\n    <p class=\"muted\">Diagnostics explains which native controls are hidden and shows the start-up report.</p>\n    <div class=\"actions\"><button id=\"help-diagnostics\">Open diagnostics</button></div>\n  </section>\n  <section id=\"diagnostics\" class=\"tab\" aria-labelledby=\"diagnostics-title\">\n    <div class=\"section-heading\"><h2 id=\"diagnostics-title\">Diagnostics</h2><button id=\"diagnostics-back\" class=\"small\">Back</button></div>\n    <p id=\"build-identity\" class=\"muted\"></p>\n    <h3>Native controls</h3>\n    <p>Explain why Add property and hidden-property controls are retained or suppressed. This inspection changes nothing.</p>\n    <details class=\"more\"><summary>How this works</summary><p class=\"muted\">This on-demand inspection keeps the existing hiding policy, native disclosure state, drafts and graph values unchanged. The page-title hover action is not modified.</p></details>\n    <div class=\"actions\"><button id=\"diagnose-native-controls\">Diagnose native controls</button><button id=\"copy-native-diagnostics\" disabled>Copy native report</button><button id=\"save-native-diagnostics\" disabled>Save native report</button></div>\n    <p id=\"native-diagnostics-status\" class=\"muted\" role=\"status\">Inspects up to 25 currently mounted Lecturer surfaces. Use a block's three-dot menu for that exact surface.</p>\n    <p class=\"muted\">The native report includes node UUIDs and tag/property identifiers, which may contain custom names. It omits page text, field values and raw DOM. Review before sharing. Copy report below includes the wider existing operation history.</p>\n    <pre id=\"native-diagnostics-report\" aria-live=\"polite\">No native-control snapshot collected yet.</pre>\n    <h3>Start-up</h3>\n    <p>The report can contain schema titles, graph identifiers and node UUIDs. Migration exports include old property values. Review reports before sharing.</p>\n    <button id=\"retry-graph\">Retry graph connection</button>\n    <pre id=\"startup-diagnostics\"></pre>\n  </section>\n  <section class=\"log-area\" aria-label=\"Operation report\">\n    <div class=\"log-heading\">\n      <button id=\"toggle-report\" class=\"disclosure\" aria-expanded=\"false\" aria-controls=\"report-body\"><span class=\"disclosure-mark\" aria-hidden=\"true\"></span>Operation report</button>\n      <span id=\"report-latest\" class=\"report-latest muted\"></span>\n      <div class=\"report-buttons\"><button id=\"copy-report\" class=\"small\">Copy report</button><button id=\"save-report\" class=\"small\">Save report</button></div>\n    </div>\n    <div id=\"report-body\" hidden><p class=\"muted\">Operation history is appended, not replaced by errors. Use Clear history to reset it. Local history is capped at 512 KiB.</p><pre id=\"report\">Starting Lecturer...</pre><div class=\"actions\"><button id=\"clear-report\" class=\"small\">Clear history</button></div></div>\n  </section>\n  <footer class=\"panel-footer\"><span id=\"loaded-build\">Loading version...</span><button id=\"footer-diagnostics\" class=\"link-button\">Diagnostics</button></footer>\n</main>\n<!-- Source template. Load package.json via Logseq, which runs the built dist/index.js. -->";
   const css = document.createElement('style'); css.textContent = "/* Panel roles follow host theme tokens copied by ThemeBridge. No custom.css edits. */\n:root,#app{\n --ll-panel-bg:var(--ll-ui-bg,Canvas);\n --ll-panel-surface:var(--ll-ui-surface,color-mix(in srgb,CanvasText 4%,Canvas));\n --ll-panel-text:var(--ll-ui-text,CanvasText);\n --ll-panel-muted:var(--ll-ui-muted,color-mix(in srgb,CanvasText 62%,Canvas));\n --ll-panel-border:var(--ll-ui-border,color-mix(in srgb,CanvasText 20%,Canvas));\n --ll-panel-accent:var(--ll-ui-accent,LinkText);\n --ll-panel-hover:var(--ll-ui-hover,color-mix(in srgb,CanvasText 7%,Canvas));\n --ll-panel-danger:var(--ll-ui-danger,FireBrick);\n font-family:var(--ll-ui-font,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif);\n color:var(--ll-panel-text);background:var(--ll-panel-bg);color-scheme:inherit\n}\n:root{font-size:var(--ll-ui-root-size,16px)}\n[data-ll-theme=dark]{color-scheme:dark}[data-ll-theme=light]{color-scheme:light}\n/* Sizes follow Logseq's own UI chrome (Tailwind/shui scale on a 16px root):\n   text-sm body, text-xs meta, h-8 controls, h-6 compact controls. */\n:root,#app{\n --ll-fs-xs:.75rem;--ll-fs-sm:.8125rem;--ll-fs-md:.875rem;--ll-fs-lg:1rem;--ll-fs-xl:1.125rem;\n --ll-control-h:2rem;--ll-control-h-sm:1.5rem;--ll-radius:var(--ll-ui-radius,6px)\n}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--ll-panel-bg);color:var(--ll-panel-text);font-family:var(--ll-ui-font,system-ui,sans-serif);font-size:var(--ll-fs-md);line-height:1.5;-webkit-font-smoothing:antialiased}\n::selection{background:color-mix(in srgb,var(--ll-panel-accent) 28%,transparent)}\nmain{padding:16px 20px 20px;max-width:960px;margin:auto}\nheader{display:flex;align-items:center;justify-content:space-between;gap:16px}\nh1{font-size:var(--ll-fs-xl);font-weight:600;margin:0;letter-spacing:-.005em}\nh2{font-size:var(--ll-fs-lg);font-weight:600;margin:0 0 6px}\nh3{font-size:var(--ll-fs-md);font-weight:600;margin:20px 0 6px}\np{line-height:1.55;margin:8px 0;max-width:72ch}\nnav{display:flex;gap:2px;align-items:flex-end;border-bottom:1px solid var(--ll-panel-border);margin:10px 0 16px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:none;white-space:nowrap}\nnav button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--ll-panel-muted);padding:8px 10px 7px;margin-bottom:-1px;font-weight:500}\nnav button:hover{background:none;color:var(--ll-panel-text)}\nnav button.active,nav button.active:hover{background:none;color:var(--ll-panel-text);border-bottom-color:var(--ll-panel-accent);filter:none}\nbutton{padding:5px 12px;border:1px solid var(--ll-panel-border);background:var(--ll-panel-surface);color:var(--ll-panel-text);border-radius:var(--ll-radius);cursor:pointer;font:inherit;font-size:var(--ll-fs-md);font-weight:500;line-height:20px;vertical-align:middle;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}\nbutton:hover{background:var(--ll-panel-hover)}\nbutton:active{filter:brightness(.97)}\nbutton:disabled{opacity:.5;cursor:not-allowed}\nbutton.small{padding:2px 8px;line-height:18px;font-size:var(--ll-fs-xs)}\nbutton.primary{background:var(--ll-panel-accent);color:var(--ll-panel-bg);border-color:var(--ll-panel-accent)}\nbutton.destructive{border-color:var(--ll-panel-danger);color:var(--ll-panel-danger)}\n#close{background:none;border-color:transparent;color:var(--ll-panel-muted)}#close:hover{background:var(--ll-panel-hover);color:var(--ll-panel-text)}\nlabel{display:block;font-weight:500;font-size:var(--ll-fs-md);margin:14px 0 6px}\ninput:not([type=checkbox]),textarea,select{display:block;width:100%;font:inherit;font-size:var(--ll-fs-md);min-height:var(--ll-control-h);padding:5px 10px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);background:var(--ll-panel-bg);color:var(--ll-panel-text)}\n#prefix{max-width:240px}\ninput[type=checkbox]{margin:0 8px 0 0;width:14px;height:14px;flex:none}\n.check{font-weight:400;display:flex;gap:2px;align-items:center;margin:10px 0}\ntextarea{min-height:340px;font-family:ui-monospace,monospace;font-size:var(--ll-fs-xs);line-height:1.5;tab-size:2;padding:8px 10px}\n.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}\n.tab{display:none}.tab.active{display:block}\n.muted{color:var(--ll-panel-muted);font-size:var(--ll-fs-sm)}\n.note{background:var(--ll-panel-surface);padding:10px 12px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);font-size:var(--ll-fs-sm)}\n.danger{margin:16px 0;border:1px solid color-mix(in srgb,var(--ll-panel-danger) 40%,var(--ll-panel-border));border-radius:var(--ll-radius);padding:12px 14px}\nsummary{cursor:pointer;font-weight:500;color:var(--ll-panel-text);padding:2px 0}\nsummary:hover{color:var(--ll-panel-accent)}\n.danger>summary{color:var(--ll-panel-danger)}\ncode{font-family:ui-monospace,monospace;font-size:.92em}\n.log-area{border-top:1px solid var(--ll-panel-border);margin-top:20px;padding-top:8px}\n.log-heading{display:flex;align-items:center;gap:8px;min-width:0}\npre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:var(--ll-fs-xs);line-height:1.5;max-height:260px;overflow:auto;padding:10px 12px;background:var(--ll-panel-surface);border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius)}\n.tag-entry{border-inline-start:1px solid var(--ll-panel-border);padding:8px 0 8px 14px;margin:4px 0}.tag-entry button{text-align:left;font-weight:600}.tag-entry p{margin:4px 0}.tag-entry .fields{font-size:var(--ll-fs-xs);color:var(--ll-panel-muted)}\n.base-badge{font-size:10px;text-transform:uppercase;margin-left:8px;letter-spacing:.06em;color:var(--ll-panel-muted)}\n.field-row{padding:12px 0;border-bottom:1px solid var(--ll-panel-border)}\n.field-actions{display:flex;align-items:center;gap:8px;margin-top:8px}.field-actions button{padding:2px 8px;line-height:18px;font-size:var(--ll-fs-xs)}\n.tag-choices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.tag-choices .suggested{border-color:var(--ll-panel-accent);box-shadow:inset 0 0 0 1px var(--ll-panel-accent)}.tag-choices .applied{background:var(--ll-panel-accent);color:var(--ll-panel-bg)}\ndt{font-family:ui-monospace,monospace;font-size:var(--ll-fs-sm);margin-top:12px;font-weight:600}dd{margin:4px 0;line-height:1.45}\nselect[multiple]{min-height:100px}\n.field-note{font-size:var(--ll-fs-xs);color:var(--ll-panel-muted);margin-top:4px}\nbutton:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ll-panel-accent);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){button{transition:none}}\n\n.report-buttons{display:flex;gap:4px;flex:none;margin-inline-start:auto}#report{max-height:420px;margin-top:4px}#report-body>.muted{margin:6px 0}\nbutton.disclosure{display:inline-flex;align-items:center;border:0;background:none;padding:2px 6px 2px 0;gap:6px;font-weight:500;flex:none}button.disclosure:hover{background:var(--ll-panel-hover)}\n.disclosure-mark{width:0;height:0;border-block:4.5px solid transparent;border-inline-start:7px solid currentColor;margin-inline-end:-1px;transition:transform .15s ease-out}\nbutton.disclosure[aria-expanded=true] .disclosure-mark{transform:rotate(90deg)}\n.report-latest{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--ll-fs-xs)}\n\n#install-progress{max-inline-size:42rem;margin-block:12px 18px}\n#install-progress p{margin:0;overflow-wrap:anywhere}\n#install-progress-status{font-weight:600}\n#install-progress-bar{display:block;inline-size:100%;block-size:1rem;margin-block-start:4px;accent-color:var(--ll-panel-accent)}\n#install-progress-step,#install-progress-note{font-size:.93rem}\n#install-progress-step:not(:empty),#install-progress-note:not(:empty){margin-block-start:5px}\n\n[hidden]{display:none!important}.field-group{border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);padding:10px 14px;margin:12px 0}.field-group>h3{margin:0;font-size:var(--ll-fs-md)}.field-group>summary,.migration-panel>summary{cursor:pointer;color:var(--ll-panel-text);font-weight:500}.field-group .field-row:last-child{border-bottom:0}.type-selector{padding:15px;background:var(--ll-panel-surface);border:1px solid var(--ll-panel-border);border-radius:var(--ll-ui-radius,8px)}.type-selector>button{margin-top:12px}.type-selector>label{margin-top:0}.migration-panel{padding:12px 14px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-ui-radius,8px);margin:20px 0}.field-note{line-height:1.5}\n\n.other-types{margin:15px 0}.other-types>summary{color:var(--ll-panel-muted);font-size:var(--ll-fs-sm);cursor:pointer}\n\nbutton.primary:hover{filter:brightness(.95);background:var(--ll-panel-accent)}\ninput,select,textarea{accent-color:var(--ll-panel-accent);color-scheme:inherit}\npre,code{font-family:var(--ls-font-family-code,ui-monospace,monospace)}\n#app .appearance-controls{max-width:520px;margin-bottom:18px}#app .appearance-controls select{max-width:320px}\n@media(max-width:560px){main{padding:12px 16px 16px}nav button{padding:8px 8px 7px}header{gap:10px}.field-group{padding:12px}.log-heading{flex-wrap:wrap}.report-latest{order:2;flex-basis:100%}.report-buttons{order:3;margin-inline-start:0}}\n\n/* Start-value preferences reuse the panel theme. */\n.default-row{padding:10px 0;border-bottom:1px solid var(--ll-panel-border);display:grid;grid-template-columns:minmax(120px,1fr) minmax(210px,2fr);gap:6px 16px;align-items:start}.default-row label{margin:8px 0}.default-row .default-value,.default-row .muted{grid-column:2}.default-row .muted{margin:2px 0 10px}.default-row [hidden]{display:none!important}@media(max-width:620px){.default-row{display:block}.default-row label{margin-top:12px}.default-value{margin-top:8px}}\n/* Shared property indicators: monochrome, theme-inherited, no icon font. */\n.ll-property-label{display:flex;align-items:center;gap:5px}\n.ll-property-glyph{width:1em;height:1em;flex:none;display:inline-block;vertical-align:middle;color:inherit;pointer-events:none}\n\n/* Exact structural-tag exceptions: keep the local list compact and themed. */\n#app .native-structural-config{margin:12px 0;padding:10px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius)}#app .native-structural-config summary{color:var(--ll-panel-text)}#app #native-structural-tags{min-height:82px;max-height:240px}\n/* Property help uses native disclosure for keyboard and touch access. */\n/* Inspector menus live in the plugin iframe, independently of outline styles. */\n:root,#property-editor{\n --ll-c-bg:var(--ll-panel-bg);--ll-c-text:var(--ll-panel-text);\n --ll-c-muted:var(--ll-panel-muted);--ll-c-border:var(--ll-panel-border);\n --ll-c-hover:var(--ll-panel-hover);--ll-c-focus:var(--ll-panel-accent);\n --ll-c-popover:var(--ll-panel-surface);--ll-c-popover-text:var(--ll-panel-text);\n --ll-c-radius:var(--ll-ui-radius,6px)\n}\n.ll-outline-menu{position:fixed;z-index:2147483000;max-width:calc(100vw - 12px);max-height:calc(100vh - 12px);overflow:auto;padding:7px;border:1px solid var(--ll-c-border);border-radius:var(--ll-c-radius);background:var(--ll-c-popover);color:var(--ll-c-popover-text)}\n.ll-property-picker{width:310px}\n.ll-property-picker input{margin:0 0 5px}\n.ll-property-picker button{display:block;width:100%;text-align:start;padding:6px 10px;border:0;background:transparent}\n.ll-property-picker button:hover{background:var(--ll-c-hover)}\n.ll-property-picker .ll-picker-group,.ll-property-picker .ll-picker-status{padding:7px 8px;color:var(--ll-c-muted)}\n.ll-property-picker .ll-picker-hint{display:block;margin:2px 0 0 20px;color:var(--ll-c-muted)}\n.ll-picker-intro{padding:3px 6px 6px}\n.ll-document-fallback{margin:8px 0;font-size:13px;line-height:1.5;color:var(--ll-panel-text);overflow-wrap:anywhere}\n.ll-document-fallback strong{display:block}\nheader{margin-bottom:4px}.status-card{border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);padding:14px 16px;margin:0 0 12px}.status-card h2{margin:0 0 2px;font-size:var(--ll-fs-lg)}.status-card p{margin:4px 0}.status-card .actions{margin:12px 0 4px}\n.setup-section{border-top:1px solid var(--ll-panel-border);padding:8px 0}.setup-section>summary,#setup-maintenance details>summary{color:var(--ll-panel-text)}#setup-maintenance .danger>summary{color:var(--ll-panel-danger)}\n.setup-review{margin-top:12px;padding:12px 14px;background:var(--ll-panel-surface);border-radius:var(--ll-ui-radius,6px)}.setup-review ul{margin:6px 0;padding-inline-start:20px;line-height:1.7}.setup-conflicts{color:var(--ll-panel-danger)}\n.setup-notice{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;margin:0 0 12px;border:1px solid color-mix(in srgb,var(--ll-panel-accent) 35%,var(--ll-panel-border));background:color-mix(in srgb,var(--ll-panel-accent) 6%,var(--ll-panel-bg));border-radius:var(--ll-radius);font-size:var(--ll-fs-sm)}\n.panel-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:8px;border-top:1px solid var(--ll-panel-border);font-size:var(--ll-fs-xs);color:var(--ll-panel-muted)}.panel-footer #loaded-build{font-family:ui-monospace,monospace}.link-button{border:0;background:none;padding:0;min-height:0;color:var(--ll-panel-accent);text-decoration:underline;text-underline-offset:2px;font-size:var(--ll-fs-xs)}.link-button:hover{background:none}\n.setup-review summary{color:var(--ll-panel-text);font-weight:500;font-size:var(--ll-fs-sm)}\n.field-error{color:var(--ll-panel-danger);font-size:var(--ll-fs-sm);margin:4px 0}\n\n/* Outcomes, warnings and progressive disclosure. */\n.action-result{margin:8px 0;padding:8px 12px;border:1px solid var(--ll-panel-border);border-radius:var(--ll-radius);background:var(--ll-panel-surface);font-size:var(--ll-fs-sm);color:var(--ll-panel-text)}\n.action-result.failed{border-color:color-mix(in srgb,var(--ll-panel-danger) 45%,var(--ll-panel-border));color:var(--ll-panel-danger)}\n#defaults-status.failed{color:var(--ll-panel-danger)}\n.warning-text{font-size:var(--ll-fs-sm);font-weight:500;color:var(--ll-panel-text)}\ndetails.more{margin:4px 0 10px}details.more>summary{font-size:var(--ll-fs-sm);font-weight:400;color:var(--ll-panel-muted)}details.more>summary:hover{color:var(--ll-panel-accent)}details.more[open]>summary{margin-bottom:2px}\n.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.section-heading h2{margin-bottom:6px}\n.applies-now{font-size:var(--ll-fs-xs);font-weight:400;margin-inline-start:6px}\n#app .appearance-controls h3:first-child{margin-top:12px}\n.check-help{margin:-6px 0 10px 22px}\n.dirty-mark{font-size:var(--ll-fs-xs);color:var(--ll-panel-muted)}\n.dirty-mark::before{content:\"\";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ll-panel-accent);margin-inline-end:6px;vertical-align:middle}\n.defaults-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:8px 20px}.defaults-toolbar>div{flex:1 1 240px;max-width:360px}.defaults-toolbar .check{margin:0 0 6px}\n.sticky-actions{position:sticky;bottom:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin-top:8px;padding:8px 0;background:var(--ll-panel-bg);border-top:1px solid var(--ll-panel-border)}.sticky-actions .actions{margin:0}.sticky-actions p{margin:0}\n.task-list{padding-inline-start:20px;margin:6px 0 12px;line-height:1.6;max-width:72ch}\n.key-list{max-height:220px;overflow:auto;font-size:var(--ll-fs-sm);padding:4px 0}.key-row{padding:2px 0}\n#diagnostics-back{flex:none}\n"; document.head.appendChild(css);
@@ -8,6 +8,7 @@
 "src/main.js": [function(module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const browser_fields_js_1 = require("./browser-fields.js");
 const refresh_scope_js_1 = require("./refresh-scope.js");
 const change_notice_js_1 = require("./change-notice.js");
 const ribbon_saves_js_1 = require("./ribbon-saves.js");
@@ -1176,6 +1177,8 @@ async function main({ sdk, note }) {
         liveValues.date_mode = (0, publication_metadata_js_1.resolvedDateMode)(liveValues);
         if (effective.includes('block'))
             liveValues.block_type = (0, tag_selector_js_1.familyState)(node, schema, schema.selectors.find(s => s.nativeProperty === 'block_type'), inv).key;
+        if (['browser-pane', 'group'].includes(liveValues.block_type))
+            Object.assign(liveValues, await (0, outline_fields_js_1.browserContext)(node, inv, edges, gateway));
         Object.assign(liveValues, (0, content_context_js_1.withContentContext)(liveValues, node, effective, referenceNodes));
         if (effective.includes('publication') && storedValues.visibility != null && storedValues.visibility !== 'show') {
             const notice = element('p', 'Existing Lecture visibility restricts export: ' + String(storedValues.visibility) + '. Use Logseq native properties to inspect or reset this value.', 'll-publication-restriction');
@@ -1852,6 +1855,84 @@ async function main({ sdk, note }) {
             row.append(buttons);
             groupFor(p).append(row);
         }
+        if (liveValues.block_type === 'browser') {
+            const box = element('details'), project = element('input'), port = element('input');
+            const preview = element('p', null, 'muted'), apply = element('button', 'Create live coding pair');
+            project.placeholder = 'Relative project folder';
+            const mode = element('select');
+            mode.setAttribute('aria-label', 'Preview source');
+            mode.append(new Option('Local preview port', 'port'), new Option('Presentation service', 'service'));
+            port.placeholder = 'Preview port';
+            for (const field of [project, port])
+                field.setAttribute('aria-label', field.placeholder);
+            const describe = () => {
+                try {
+                    const [a, b] = (0, browser_fields_js_1.liveCodingPair)(project.value, port.value, mode.value);
+                    preview.textContent = 'Locked Editor · ' + a.values.project_directory + ' | Preview · ' + (b.values.browser_service ? 'Service ' + b.values.browser_service + ' (select in Composition and enable in the app)' : 'localhost:' + b.values.port) + '. Starts no services.';
+                    apply.disabled = false;
+                }
+                catch (error) {
+                    preview.textContent = error.message;
+                    apply.disabled = true;
+                }
+            };
+            mode.onchange = () => {
+                port.placeholder = mode.value === 'service' ? 'Service ID' : 'Preview port';
+                port.setAttribute('aria-label', port.placeholder);
+                port.value = mode.value === 'service' ? 'vite' : '';
+                describe();
+            };
+            project.oninput = port.oninput = describe;
+            describe();
+            box.append(element('summary', 'Live Coding'), project, mode, port, preview, apply);
+            editor.append(box);
+            apply.onclick = handled(async () => {
+                const pair = (0, browser_fields_js_1.liveCodingPair)(project.value, port.value, mode.value);
+                const guard = async () => {
+                    if (selection !== renderTarget || selectionToken !== renderToken || await gateway.graphToken() !== renderToken)
+                        throw Error('Graph or selection changed.');
+                    const parent = await gateway.block(renderTarget);
+                    if (!parent || !(0, api_js_1.directTagIds)(parent).includes((0, model_js_1.entityId)(inv.tags.get('browser'))) ||
+                        JSON.stringify((0, model_js_1.attr)(parent, 'block/parent')) !== JSON.stringify((0, model_js_1.attr)(node, 'block/parent')))
+                        throw Error('Browser changed. Refresh before creating the pair.');
+                    return parent;
+                };
+                const write = fn => installer.exclusive(async () => {
+                    const session = await installer.session();
+                    if (session.token !== renderToken)
+                        throw Error('Graph changed.');
+                    await guard();
+                    await session.write(fn);
+                });
+                const read = async () => {
+                    const children = await gateway.browserChildren(await guard());
+                    return Promise.all(children.map(async (child) => {
+                        const model = await (0, outline_fields_js_1.outlineModel)(child, schema, inv, gateway, edges);
+                        const values = Object.fromEntries(schema.properties.filter(p => p.export?.path?.startsWith('browser.'))
+                            .map(p => [p.key, model?.storedValues[p.key]]));
+                        return { title: (0, model_js_1.entityTitle)(child), uuid: (0, model_js_1.entityUuid)(child), kind: model?.values.block_type, model, values };
+                    }));
+                };
+                apply.disabled = true;
+                try {
+                    await (0, browser_fields_js_1.applyLiveCodingPreset)(pair, { read,
+                        create: title => write(() => gateway.appendBrowserPane(renderTarget, title)),
+                        tag: uuid => write(() => gateway.addBlockTag(uuid, inv.tags.get('browser-pane'))),
+                        save: async (row, key, input) => {
+                            await guard();
+                            return (0, outline_fields_js_1.saveOutlineField)({ gateway, installer, schema, inv, model: row.model, graph: renderToken, key, input });
+                        } });
+                    preview.textContent = 'Editor and Preview saved and verified.';
+                    outline.schedule();
+                }
+                catch (error) {
+                    const observed = await read().catch(() => null);
+                    preview.textContent = 'Stopped. ' + (observed ? 'Current blocks: ' + observed.map(r => r.title).join(', ') + '. ' : '') + error.message;
+                    apply.disabled = false;
+                    throw error;
+                }
+            });
+        }
         const presetModel = { values: liveValues, types: effective, keys };
         const presets = (0, authoring_presets_js_1.availablePresets)(schema, presetModel);
         if (presets.length) {
@@ -2105,7 +2186,95 @@ window.__logseqLecturer = (0, startup_js_1.launch)(window.logseq, main, {
     }
 });
 
-}, {"./refresh-scope.js":"src/refresh-scope.js","./change-notice.js":"src/change-notice.js","./ribbon-saves.js":"src/ribbon-saves.js","./structure-actions.js":"src/structure-actions.js","./ribbon-text-input.js":"src/ribbon-text-input.js","./formatting-presentation.js":"src/formatting-presentation.js","./ribbon-model.js":"src/ribbon-model.js","./ribbon-view.js":"src/ribbon-view.js","./ribbon-linking.js":"src/ribbon-linking.js","./property-picker.js":"src/property-picker.js","./native-structural-tags.js":"src/native-structural-tags.js","../config/native-controls.js":"config/native-controls.js","./native-diagnostics.js":"src/native-diagnostics.js","./property-glyph.js":"src/property-glyph.js","./default-settings.js":"src/default-settings.js","./defaults-ui.js":"src/defaults-ui.js","./theme.js":"src/theme.js","../config/appearance.js":"config/appearance.js","./outline-controls.js":"src/outline-controls.js","./authoring-controller.js":"src/authoring-controller.js","./authoring-defaults.js":"src/authoring-defaults.js","./native-type.js":"src/native-type.js","./publication-metadata.js":"src/publication-metadata.js","./visibility.js":"src/visibility.js","./tag-selector.js":"src/tag-selector.js","./field-ui.js":"src/field-ui.js","./property-help.js":"src/property-help.js","./content-context.js":"src/content-context.js","./authoring-contract.js":"src/authoring-contract.js","./authoring-scope.js":"src/authoring-scope.js","./authoring-presets.js":"src/authoring-presets.js","./outline-fields.js":"src/outline-fields.js","./artifact-list-control.js":"src/artifact-list-control.js","./app-component-display.js":"src/app-component-display.js","./report.js":"src/report.js","./errors.js":"src/errors.js","./startup.js":"src/startup.js","../config/schema.js":"config/schema.js","../config/styles.js":"config/styles.js","./model.js":"src/model.js","./api.js":"src/api.js","./installer.js":"src/installer.js","./setup-status.js":"src/setup-status.js","./store.js":"src/store.js","./style-engine.js":"src/style-engine.js","./node-candidates.js":"src/node-candidates.js"}],
+}, {"./browser-fields.js":"src/browser-fields.js","./refresh-scope.js":"src/refresh-scope.js","./change-notice.js":"src/change-notice.js","./ribbon-saves.js":"src/ribbon-saves.js","./structure-actions.js":"src/structure-actions.js","./ribbon-text-input.js":"src/ribbon-text-input.js","./formatting-presentation.js":"src/formatting-presentation.js","./ribbon-model.js":"src/ribbon-model.js","./ribbon-view.js":"src/ribbon-view.js","./ribbon-linking.js":"src/ribbon-linking.js","./property-picker.js":"src/property-picker.js","./native-structural-tags.js":"src/native-structural-tags.js","../config/native-controls.js":"config/native-controls.js","./native-diagnostics.js":"src/native-diagnostics.js","./property-glyph.js":"src/property-glyph.js","./default-settings.js":"src/default-settings.js","./defaults-ui.js":"src/defaults-ui.js","./theme.js":"src/theme.js","../config/appearance.js":"config/appearance.js","./outline-controls.js":"src/outline-controls.js","./authoring-controller.js":"src/authoring-controller.js","./authoring-defaults.js":"src/authoring-defaults.js","./native-type.js":"src/native-type.js","./publication-metadata.js":"src/publication-metadata.js","./visibility.js":"src/visibility.js","./tag-selector.js":"src/tag-selector.js","./field-ui.js":"src/field-ui.js","./property-help.js":"src/property-help.js","./content-context.js":"src/content-context.js","./authoring-contract.js":"src/authoring-contract.js","./authoring-scope.js":"src/authoring-scope.js","./authoring-presets.js":"src/authoring-presets.js","./outline-fields.js":"src/outline-fields.js","./artifact-list-control.js":"src/artifact-list-control.js","./app-component-display.js":"src/app-component-display.js","./report.js":"src/report.js","./errors.js":"src/errors.js","./startup.js":"src/startup.js","../config/schema.js":"config/schema.js","../config/styles.js":"config/styles.js","./model.js":"src/model.js","./api.js":"src/api.js","./installer.js":"src/installer.js","./setup-status.js":"src/setup-status.js","./store.js":"src/store.js","./style-engine.js":"src/style-engine.js","./node-candidates.js":"src/node-candidates.js"}],
+"src/browser-fields.js": [function(module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.browserFieldAllowed = browserFieldAllowed;
+exports.liveCodingPair = liveCodingPair;
+exports.applyLiveCodingPreset = applyLiveCodingPreset;
+/** Browser placement depends on native containment, independent of tag inheritance. */
+function browserFieldAllowed(key, values) {
+    const parent = values.$context?.includes('browser');
+    if (key === 'browser_initial')
+        return !!parent;
+    if (key === 'browser_locked')
+        return !!parent && (values.browser_initial !== 'tab' || values.browser_locked === true);
+    if (['browser_display', 'browser_size', 'browser_height', 'browser_session'].includes(key))
+        return !values.$insideBrowser;
+    const source = values.browser_source;
+    if (key === 'browser_service')
+        return source === 'service';
+    if (!source)
+        return true;
+    if (key === 'browser_url')
+        return source === 'website';
+    if (key === 'port' || key === 'domain_preset')
+        return source === 'preview';
+    if (key === 'project_directory')
+        return source === 'code-server';
+    return true;
+}
+function liveCodingPair(project, port, mode = 'port') {
+    project = project.trim();
+    if (!project || /^(?:\/|[a-z]:)|\\|(?:^|\/)\.\.(?:\/|$)/i.test(project))
+        throw Error('Choose a project relative to the code-server runtime.');
+    if (mode === 'service' && !/^[a-z0-9_-]+$/.test(port))
+        throw Error('Enter a runtime ID such as vite.');
+    if (mode !== 'service' && (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535))
+        throw Error('Enter the port of the separate preview (1–65535).');
+    return [
+        { title: 'Editor', values: { browser_source: 'code-server', project_directory: project, browser_locked: true } },
+        { title: 'Preview', values: mode === 'service' ? { browser_source: 'service', browser_service: port } : { browser_source: 'preview', port: Number(port) } }
+    ];
+}
+/** Each operation must re-read the parent and children. Never replace an existing value. */
+async function applyLiveCodingPreset(pair, { read, create, tag, save }) {
+    function verify(rows) {
+        if (rows.length > pair.length)
+            throw Error('Use an empty Browser.');
+        for (const [index, row] of rows.entries()) {
+            const expected = pair[index];
+            if (row.title !== expected.title || row.kind && row.kind !== 'browser-pane' ||
+                Object.entries(row.values).some(([k, v]) => v != null && v !== expected.values[k]))
+                throw Error('Existing content differs from the preview. Review the Browser before retrying.');
+        }
+        return rows;
+    }
+    for (const [index, entry] of pair.entries()) {
+        let rows = verify(await read());
+        if (!rows[index]) {
+            await create(entry.title);
+            rows = verify(await read());
+        }
+        const uuid = rows[index]?.uuid;
+        if (!uuid)
+            throw Error('Could not verify the new block.');
+        const check = async () => {
+            const row = verify(await read())[index];
+            if (row?.uuid !== uuid)
+                throw Error('The child order changed.');
+            return row;
+        };
+        if (!rows[index].kind)
+            await tag(uuid);
+        for (const [field, input] of Object.entries(entry.values)) {
+            const row = await check();
+            if (row.kind !== 'browser-pane')
+                throw Error('Browser Pane tag was not stored.');
+            if (row.values[field] == null)
+                await save(row, field, input);
+            if ((await check()).values[field] !== input)
+                throw Error('Could not verify ' + field + '.');
+        }
+    }
+    const final = verify(await read());
+    if (!pair.every((entry, i) => final[i]?.kind === 'browser-pane' &&
+        Object.entries(entry.values).every(([k, v]) => final[i].values[k] === v)))
+        throw Error('The pair changed during creation.');
+}
+
+}, {}],
 "src/refresh-scope.js": [function(module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -3704,8 +3873,11 @@ exports.fieldIsRelevant = fieldIsRelevant;
 exports.availableChoices = availableChoices;
 exports.orderedFields = orderedFields;
 exports.emptyFieldLabel = emptyFieldLabel;
+const browser_fields_js_1 = require("./browser-fields.js");
 const conditions_js_1 = require("./conditions.js");
 function fieldIsInline(property, values = {}) {
+    if (values.browser_source && ['project_directory', 'port', 'domain_preset'].includes(property.key))
+        return true;
     if (property.key === 'slide_type' && values.$firstSlide !== true)
         return false;
     return Boolean(property.ui?.inline) && (!property.ui.inlineTypes || property.ui.inlineTypes.some(t => (values.$types ?? []).includes(t)));
@@ -3726,6 +3898,8 @@ function editorGroup(property, values = {}) {
     return { key: name, label: name };
 }
 function fieldIsRelevant(property, values, { showAll = false } = {}) {
+    if (!(0, browser_fields_js_1.browserFieldAllowed)(property.key, values))
+        return false;
     if (showAll)
         return true;
     if ((values.$types ?? []).includes('logo') && property.key !== 'block_type' && !property.export?.path?.startsWith('logo.'))
@@ -3745,7 +3919,12 @@ function fieldIsRelevant(property, values, { showAll = false } = {}) {
 /** Keep a stored legacy/inactive value visible, without offering it for new use. */
 function availableChoices(property, values = {}, current = values[property.key]) {
     const selected = new Set(Array.isArray(current) ? current : [current]);
+    if (property.key === 'browser_initial' && values.browser_locked)
+        return property.choices.filter(c => c.key !== 'tab' || selected.has(c.key));
     const kind = property.export?.path === 'defaults.table.view' ? 'table' : property.export?.path?.startsWith('defaults.block.') ? 'content' : values.$kind ?? (values.block_type === 'table' ? 'table' : 'content');
+    if (['slide_layout', 'layout_common'].includes(property.key) &&
+        (values.block_type === 'browser' || values.block_type === 'group' && values.$insideBrowser))
+        return property.choices.filter(c => ['columns', 'rows'].includes(c.key) || selected.has(c.key));
     return (property.choices ?? []).filter(c => selected.has(c.key) ||
         (!c.legacy && (!c.contexts || c.contexts.some(key => values.$context?.includes(key))) && (!c.kinds || c.kinds.includes(kind)) && (!c.when || (0, conditions_js_1.matches)(c.when, values))));
 }
@@ -3766,7 +3945,7 @@ function emptyFieldLabel(property) {
     return label;
 }
 
-}, {"./conditions.js":"src/conditions.js"}],
+}, {"./browser-fields.js":"src/browser-fields.js","./conditions.js":"src/conditions.js"}],
 "src/artifact-list.js": [function(module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -9710,6 +9889,13 @@ class LogseqGateway {
     async addBlockTag(uuid, tag) { return this.sdk.Editor.addBlockTag(uuid, (0, model_js_1.entityUuid)(tag)); }
     async removeBlockTag(uuid, tag) { return this.sdk.Editor.removeBlockTag(uuid, (0, model_js_1.entityUuid)(tag)); }
     async currentPageUuid() { return (0, model_js_1.entityUuid)(await this.read('Editor.getCurrentPage', () => this.sdk.Editor.getCurrentPage())); }
+    async browserChildren(parent) {
+        const rows = await this.rows(`[:find (pull ?c [*]) :in $ :where [?c :block/parent ${idLiteral((0, model_js_1.entityId)(parent))}]]`);
+        return rows.map(([node]) => node).sort((a, b) => (0, model_js_1.attr)(a, 'block/order') < (0, model_js_1.attr)(b, 'block/order') ? -1 : 1);
+    }
+    async appendBrowserPane(parent, title) {
+        return this.sdk.Editor.insertBlock(parent, title, { sibling: false, end: true });
+    }
     async block(uuid) { return this.byUuid(uuid); }
     async blocks(uuids, { attributes = null } = {}) {
         const pattern = attributes ? '[' + ['db/id', ...attributes].map(identLiteral).join(' ') + ']' : '[*]';
@@ -10584,6 +10770,7 @@ function trackOutlineReads(reads, dependencies, parents = dependencies) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.appIdSuggestions = appIdSuggestions;
 exports.typeContext = typeContext;
+exports.browserContext = browserContext;
 exports.outlineModel = outlineModel;
 exports.parseOutlineValue = parseOutlineValue;
 exports.isOutputCaption = isOutputCaption;
@@ -10655,6 +10842,27 @@ async function typeContext(node, inv, edges, gateway) {
     const owner = parent == null ? null : await gateway.pull(parent);
     return owner ? (0, style_engine_js_1.tagKeyClosure)((0, api_js_1.directTagIds)(owner), new Map([...inv.tags].map(([key, e]) => [(0, model_js_1.entityId)(e), key])), edges) : [];
 }
+async function browserContext(node, inv, edges, gateway) {
+    const seen = new Set();
+    const known = new Map([...inv.tags].map(([key, e]) => [(0, model_js_1.entityId)(e), key]));
+    let direct;
+    while (node) {
+        const id = (0, model_js_1.referenceIds)((0, model_js_1.attr)(node, 'block/parent'))[0];
+        if (id == null || seen.has(id))
+            break;
+        seen.add(id);
+        node = await gateway.pull(id);
+        if (!node)
+            throw Error('Browser parent unavailable. Refresh before editing.');
+        const types = (0, style_engine_js_1.tagKeyClosure)((0, api_js_1.directTagIds)(node), known, edges);
+        direct ?? (direct = types);
+        if (types.includes('browser'))
+            return { $insideBrowser: true, $context: direct, $browserOwner: (0, model_js_1.entityUuid)(node) };
+        if (!types.includes('group'))
+            break;
+    }
+    return { $insideBrowser: false, $context: direct ?? [] };
+}
 async function outlineModel(node, schema, inv, gateway, edges) {
     node = structuredClone(node);
     const known = new Map([...inv.tags].map(([key, e]) => [(0, model_js_1.entityId)(e), key]));
@@ -10713,7 +10921,10 @@ async function outlineModel(node, schema, inv, gateway, edges) {
             conflict = 'Multiple Lecturer block types. Select one type to resolve.';
         // Actual tag governs fields. Never pretend that an unsynchronized native choice is applied.
         values.block_type = state.key;
-        values.$context = await typeContext(node, inv, edges, gateway);
+        if (['browser-pane', 'group'].includes(state.key))
+            Object.assign(values, await browserContext(node, inv, edges, gateway));
+        else
+            values.$context = await typeContext(node, inv, edges, gateway);
     }
     Object.assign(values, (0, content_context_js_1.withContentContext)(values, node, types, media));
     if (types.includes('slide') || types.includes('chapter')) {
@@ -10838,6 +11049,17 @@ async function saveOutlineField({ gateway, installer, schema, inv, model, graph,
                 throw new Error('Property schema definition changed. Refresh Setup before editing.');
             if (input != null && input !== '' && !(0, field_ui_js_1.fieldIsRelevant)(spec, current.values))
                 throw new Error('This field is no longer applicable to the content. Refresh and reopen formatting.');
+        }
+        if (spec.export?.path?.startsWith('browser.')) {
+            const latest = await outlineModel(node, schema, inv, gateway, edges);
+            if (!latest || !(0, field_ui_js_1.fieldIsRelevant)(spec, latest.values) ||
+                JSON.stringify((0, model_js_1.attr)(node, 'block/parent')) !== JSON.stringify((0, model_js_1.attr)(model.node, 'block/parent')) ||
+                model.values && model.values.$browserOwner !== latest.values.$browserOwner)
+                throw Error('Browser placement or source changed. Refresh before saving.');
+            if (key === 'browser_initial' && input === 'tab' && latest.values.browser_locked)
+                throw Error('Unlock this pane before switching to Tab only.');
+            if (key === 'browser_locked' && input === true && latest.values.browser_initial === 'tab')
+                throw Error('Choose Shown before locking a Tab only pane.');
         }
         if (spec.deprecated)
             throw new Error('Retired Lecturer field: use Native fields to inspect preserved data.');
@@ -13093,6 +13315,19 @@ function extendDesignSchema(schema) {
         text('footer_' + side, 'Footer ' + side, 'Footer', ['publication', 'design-profile'], { target: 'presentation', path: 'footer.' + side });
     text('theme_id', 'Theme ID', 'Composition', ['design-profile', 'publication'], { path: 'composition.theme_id', ui: { advanced: true, help: 'Exact Theme ID in the Lecturer app catalog. Leave unset to inherit the default.' } });
     choice('asset_mode', 'Asset mode', ['copy', 'symlink', 'hybrid', 'auto'], 'Composition', ['design-profile', 'publication'], { path: 'composition.assetMode', legacy: ['publisher.asset-mode'], ui: { advanced: true } });
+    schema.tags.push({ key: 'browser', name: 'Block.Browser', parents: ['block'], contexts: ['slide'], properties: [],
+        description: 'Present up to three live pages side by side or in rows. Add Browser Panes or Groups as tabs.' });
+    const browserField = (name, ui = {}) => ({ target: 'presentation', path: 'browser.' + name, ui: { inline: true, ...ui } });
+    const containers = ['browser', 'browser-pane'], entries = ['group', 'browser-pane'];
+    choice('browser_display', 'Browser display', ['browser', 'focus', 'embed'], 'Browser', containers, browserField('display'));
+    choice('browser_size', 'Browser size', [['fill', 'Fill free space'], ['fit', 'Fit to slide'], ['custom', 'Custom']], 'Browser', containers, browserField('size'));
+    text('browser_height', 'Browser height', 'Browser', containers, { ...browserField('height', { showWhen: eq('browser_size', 'custom') }), validation: 'length' });
+    choice('browser_initial', 'Initial placement', [['shown', 'Shown'], ['tab', 'Tab only']], 'Browser', entries, browserField('initial'));
+    flag('browser_locked', 'Lock pane', 'Browser', entries, browserField('locked'));
+    text('browser_session', 'Browser session', 'Browser', containers, browserField('session', { advanced: true, inline: false }));
+    text('browser_page_key', 'Page key', 'Browser', ['browser-pane'], browserField('pageKey', { advanced: true, inline: false }));
+    choice('browser_source', 'Page source', [['website', 'Website'], ['preview', 'Local preview'], ['code-server', 'Code server'], ['service', 'Service']], 'Browser', ['browser-pane'], browserField('source'));
+    text('browser_service', 'Service ID', 'Browser', ['browser-pane'], browserField('service'));
     const existing = { outputs: ['publication.outputs', 'shared', ['publish']], design_profile: ['publication.profile', 'shared', []], structure: ['publication.structure', 'shared', ['p.chapter-mode']], author: ['metadata.author', 'shared', ['author', 'b.author']], subtitle: ['metadata.subtitle', 'shared', ['b.subtitle']], date_label: ['metadata.dateLabel', 'shared', ['p.date']], date_mode: ['metadata.dateMode', 'shared', []], publication_date: ['metadata.date', 'shared', []], preset_id: ['composition.preset', 'shared', ['publisher.preset']], description: ['metadata.description', 'shared', []], numbering: ['chapter.numbering', 'presentation', ['p.chapter-enum', 'b.chapter-enum']], chapter_heading: ['chapter.heading', 'presentation', ['p.chapter-heading']], repeat_chapter_heading: ['chapter.repeatHeading', 'presentation', ['p.chapter-heading-repeat']], slide_type: ['slide.type', 'presentation', ['p.title-page']], slide_layout: ['layout.mode', 'presentation', ['p.layout']], placement: ['layout.place', 'presentation', ['p.place']], column_tracks: ['layout.columns', 'presentation', ['p.columns']], row_tracks: ['layout.rows', 'presentation', ['p.rows']], transition: ['transition.effect', 'presentation', ['p.transition']], visibility: ['visibility', 'shared', ['p.hidden', 'd.hidden', 'b.hidden']], presentation_visibility: ['visibility', 'presentation', []], document_visibility: ['visibility', 'document', []], reveal_effect: ['reveal.effect', 'presentation', ['p.fragment']], reveal_step: ['reveal.step', 'presentation', ['p.fragment-index']], child_reveal: ['reveal.children', 'presentation', ['p.fragment-no-children']], sequence_mode: ['sequence.mode', 'presentation', ['p.sequence']], advance_mode: ['sequence.advance', 'presentation', []], advance_interval: ['sequence.interval', 'presentation', ['p.sequence-delay']], animation_duration: ['sequence.duration', 'presentation', ['p.sequence-speed']], callout_kind: ['legacy.calloutKind', 'shared', []], quote_author: ['quote.attribution', 'shared', ['quote-author']], note_outputs: ['note.outputs', 'shared', []], browser_url: ['browser.url', 'presentation', []], domain_preset: ['browser.domainPreset', 'presentation', []], project_directory: ['browser.project', 'presentation', []], port: ['browser.port', 'presentation', []], icon: ['browser.icon', 'presentation', []], document_columns: ['document.columns', 'document', ['d.columns']], page_break: ['document.pageBreak', 'document', ['d.pagebreak']] };
     for (const [key, [path, target, legacy]] of Object.entries(existing))
         byKey(key).export = { path, target, legacy };
@@ -13248,8 +13483,17 @@ const properties = {
     table_image_position: 'Place images within or beside table cells. Available positions depend on the row/column orientation.',
     quote_author: 'Attribution printed with this quotation. Citation references can remain in the authored text.',
     note_outputs: 'Choose whether the note is sent to presentation speaker notes, the document, or both.',
+    browser_display: 'Browser shows named tabs and addresses. Focus starts with compact tabs. Embed shows one page alone.',
+    browser_size: 'Fill shares the space left on the Slide. Fit caps the page at 380 px.',
+    browser_height: 'Enter a positive length such as 320px or 18rem.',
+    browser_initial: 'Shown entries occupy space immediately. Tab only entries open on demand.',
+    browser_locked: 'Keep this visible entry in place when switching tabs.',
+    browser_session: 'Name a session to share keyed pages across Slides in this deck.',
+    browser_page_key: 'Give matching destinations in the same Browser session the same key to keep their state.',
+    browser_service: 'Use a runtime ID selected in Composition, such as vite. Enable it in the desktop app.',
+    browser_source: 'Choose a destination. Preview and Code server need an authorized session.',
     browser_url: 'Absolute URL of the exported browser pane. The authoring extension does not open it or start a server.',
-    domain_preset: 'Named Lecturer preset for browser-pane domains.', project_directory: 'Project directory used by the browser-pane export workflow.', port: 'Port used by the browser-pane export workflow; from 1 to 65535.', icon: 'Icon identifier or asset understood by the browser-pane template.',
+    domain_preset: 'Named Lecturer preset for browser-pane domains.', project_directory: 'Relative project directory under the selected code-server runtime resources.', port: 'Port used by the browser-pane export workflow; from 1 to 65535.', icon: 'A short text symbol for this page.',
     chapter_heading: 'Control whether chapter headings appear in the presentation. Leave unset to use the lecture default.', repeat_chapter_heading: 'Choose whether a chapter heading appears on its first slide or on every slide.',
     toc_depth: 'Number of heading levels in this Contents block in document output. 1 lists chapters; larger values include subsections. Presentation uses its separate depth setting.', toc_highlight: 'Emphasize the chapter containing this Contents block in presentation output.',
     bibliography_enabled: 'Enable bibliography generation from citation references in the lecture.', bibliography_style: 'Select the bibliography formatting convention used by document output.', citation_style: 'Choose author/year citation markers or numeric citation markers for the presentation.',
@@ -13334,7 +13578,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.extendAuthoringSemantics = extendAuthoringSemantics;
 /** M1-01 draft semantics. Independent of inspector disclosure and native labels. */
 function extendAuthoringSemantics(schema) {
-    schema.version = 29;
+    schema.version = 31;
     for (const key of ['outputs', 'note_outputs']) {
         const p = schema.properties.find(p => p.key === key);
         p.choices.push({ key: 'none', label: 'No outputs', help: 'Explicitly disables all outputs. Choose this value alone. An unset field uses export defaults.' });
@@ -13367,6 +13611,12 @@ function extendAuthoringSemantics(schema) {
     const active = {};
     const eq = (property, equals) => ({ property, equals }), one = (property, oneOf) => ({ property, oneOf }), all = (...all) => ({ all }), exists = property => ({ property, exists: true });
     const assign = (keys, condition) => keys.forEach(key => active[key] = condition);
+    active.browser_height = eq('browser_size', 'custom');
+    const sourceOrLegacy = value => ({ any: [{ property: 'browser_source', exists: false }, eq('browser_source', value)] });
+    active.browser_service = eq('browser_source', 'service');
+    active.browser_url = sourceOrLegacy('website');
+    active.project_directory = sourceOrLegacy('code-server');
+    assign(['port', 'domain_preset'], sourceOrLegacy('preview'));
     active.publication_date = eq('date_mode', 'fixed');
     active.date_label = eq('date_mode', 'custom');
     for (const [prefix, mode] of [['', 'slide_layout'], ['shared_', 'layout_common'], ['document_', 'document_layout']]) {

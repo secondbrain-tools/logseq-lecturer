@@ -82,9 +82,10 @@ list before sharing any archive.
    the Release review section of `LICENSES.md` to record the evidence, inventory
    digest and explicit approval. An empty list alone does not grant approval.
    Do not approve incomplete native provenance or treat the preview as a verified
-   release. Review dependency, license and notice changes. Editing existing
-   project source or templates under the same terms preserves the inventory
-   approval. Rebuild and qualify any changed candidate bytes.
+   release. Review dependency, license and notice changes. Maintain the paths
+   of original renderer and catalog files in `licenses/project-sources.json`.
+   Adding, moving, editing or removing project code under the same terms
+   preserves approval. Rebuild and qualify any changed candidate bytes.
 
 ## Publish manually
 

@@ -35,12 +35,17 @@ def extend_authoring(base, extension, base_digest):
         keys = insertion['keys']
         if not set(keys) <= added or len(keys) != len(set(keys)):
             raise ContractError('AUTHORING_EXTENSION_PROPERTY_INVALID')
+        target = insertion.get('owner')
+        if target and (target not in types or any(target not in fields[k]['allowedTypes'] for k in keys)):
+            raise ContractError('AUTHORING_EXTENSION_PROPERTY_INVALID')
         for key in keys:
             for owner in fields[key]['allowedTypes']:
+                if target and owner != target:continue
                 properties = types[owner]['properties']
                 if insertion['after'] not in properties or key in properties:
                     raise ContractError('AUTHORING_EXTENSION_PROPERTY_INVALID')
         for owner, record in types.items():
+            if target and owner != target:continue
             applicable = [key for key in keys if owner in fields[key]['allowedTypes']]
             if applicable:
                 properties = record['properties']

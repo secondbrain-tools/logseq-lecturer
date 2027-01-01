@@ -1,5 +1,7 @@
+import {browserFieldAllowed} from './browser-fields.js';
 import { matches } from './conditions.js';
 export function fieldIsInline(property,values={}) {
+  if(values.browser_source && ['project_directory','port','domain_preset'].includes(property.key))return true;
   if(property.key==='slide_type'&&values.$firstSlide!==true)return false;
   return Boolean(property.ui?.inline)&&(!property.ui.inlineTypes||property.ui.inlineTypes.some(t=>(values.$types??[]).includes(t)));
 }
@@ -17,6 +19,7 @@ export function editorGroup(property,values={}) {
   const name=property.ui?.group??'Other';return {key:name,label:name};
 }
 export function fieldIsRelevant(property,values,{showAll=false}={}) {
+  if(!browserFieldAllowed(property.key,values))return false;
   if(showAll)return true;
   if((values.$types??[]).includes('logo')&&property.key!=='block_type'&&!property.export?.path?.startsWith('logo.'))return false;
   const background=(values.$types??[]).some(t=>['slide-background','block-background'].includes(t));
@@ -30,7 +33,12 @@ export function fieldIsRelevant(property,values,{showAll=false}={}) {
 /** Keep a stored legacy/inactive value visible, without offering it for new use. */
 export function availableChoices(property,values={},current=values[property.key]) {
   const selected=new Set(Array.isArray(current)?current:[current]);
+  if (property.key==='browser_initial' && values.browser_locked)
+    return property.choices.filter(c=>c.key!=='tab'||selected.has(c.key));
   const kind=property.export?.path==='defaults.table.view'?'table':property.export?.path?.startsWith('defaults.block.')?'content':values.$kind??(values.block_type==='table'?'table':'content');
+  if (['slide_layout','layout_common'].includes(property.key) &&
+      (values.block_type==='browser' || values.block_type==='group' && values.$insideBrowser))
+    return property.choices.filter(c=>['columns','rows'].includes(c.key)||selected.has(c.key));
   return (property.choices??[]).filter(c=>selected.has(c.key)||
     (!c.legacy&&(!c.contexts||c.contexts.some(key=>values.$context?.includes(key)))&&(!c.kinds||c.kinds.includes(kind))&&(!c.when||matches(c.when,values))));
 }

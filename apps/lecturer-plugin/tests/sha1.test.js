@@ -14,6 +14,6 @@ test('UUID generation works with global crypto completely absent',async()=>{
   try {
     Object.defineProperty(globalThis,'crypto',{value:undefined,configurable:true});
     assert.equal(await uuidV5('www.widgets.com','6ba7b810-9dad-11d1-80b4-00c04fd430c8'),'21f7f8de-8051-5b89-8680-0195ef798b6a');
-    assert.equal((await resolveSchema(schema)).tags.length,25);
+    assert.equal((await resolveSchema(schema)).tags.length,26);
   }finally{Object.defineProperty(globalThis,'crypto',descriptor);}
 });

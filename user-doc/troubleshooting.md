@@ -6,6 +6,7 @@ Start with the message or the action you were trying to use.
 | --- | --- |
 | The app says it is disconnected | [Server, URL and token](#the-app-cannot-connect) |
 | The page is missing from Publish | [Graph, tag and Lecture type](#my-lecture-is-missing) |
+| A service is unavailable | [Check programs, ports and permissions](#a-service-does-not-start) |
 | Preview is unavailable | [Checked Lectures](#preview-is-unavailable) |
 | There is no PDF, or a paragraph is missing | [Outputs and visibility](#my-pdf-or-part-of-it-is-missing) |
 | The files look out of date | [Last successful run](#my-changes-are-missing) |
@@ -28,6 +29,22 @@ Start with the message or the action you were trying to use.
 Check the graph name in both windows. In Logseq, [tag the page title](first-lecture.md#turn-a-logseq-page-into-a-lecture) with the installed Lecture tag. If it is missing, check the prefix and [Setup status](updates.md#read-the-setup-status). After changing installed definitions, use **Logseq › Reload schema** in the desktop app.
 
 In **Publish**, clear the search, choose the matching **Lecture type** and choose **Refresh**. For **Two dice**, choose **Presentation**.
+
+## A Browser Pane stays blank
+
+For a website, try **Open … in new tab**. A working external page can still refuse embedding. Switch from Embed to Browser and regenerate if you need the open action.
+
+For **Code server**, check the executable, the selected and enabled runtime, and the project within its session copy. For **Local preview**, check the actual service port. Reopen Preview after a session expires. See [Set up Live Coding](browser-panes.md#set-up-live-coding).
+
+## A service does not start
+
+If **Services…** reports pending cleanup, note the service and session ID. Check that the original Docker engine is accessible before restarting the preview server. Lecturer checks ownership again during recovery. Avoid deleting containers based on their port or image name.
+
+Open **Services…** for the selected Lecture after generating it. Compare the runtime IDs with Composition and the Service ID on the pane. Choose **Check all**. Enable and select each prerequisite. If the definition changed, review the new command or image and regenerate outdated slides.
+
+For a missing executable, browse to the installed program. For a busy host port, choose `0` for automatic allocation or release the fixed port yourself. For Docker, check local engine access and prepare the image before going offline. For External, verify the address and health path. A successful connection can still leave [a blank pane](#a-browser-pane-stays-blank) if the site blocks embedding.
+
+After a failed start, correct the settings and use [Test start](presentation-services.md). Open the presentation again from Lecturer to retry. The open page does not keep launching the failed service. Inspect **Logs** for an active local service. Remove private details before sharing any output.
 
 ## Preview is unavailable
 

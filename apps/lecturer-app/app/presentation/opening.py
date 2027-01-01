@@ -50,7 +50,8 @@ def open_committed_presentation(publisher,identity,preview,config,*,enabled_runt
     if committed is None or committed.manifest['targets']['presentation']['status'] not in ('fresh','stale'):raise NativeDataError('PRESENTATION_UNAVAILABLE')
     # Preview/session ownership is explicit. No template, HTML or runtime asset
     # is read from a mutable checkout or written beneath committed.directory.
-    url=preview.open_publication(identity,enabled_runtimes=tuple(enabled_runtimes))
+    from .service_catalog import opening_options
+    url=preview.open_publication(identity,enabled_runtimes=tuple(enabled_runtimes),**opening_options(config,identity))
     launch=(frontend or open_presentation_frontend_detailed)(url,committed.manifest['displayTitle'],config)
     return {'url':url,'generationId':None if isinstance(committed, DirectOutput) else committed.manifest['generationId'],'launch':launch}
 
@@ -61,6 +62,7 @@ def open_detached_presentation(artifact_root,identity,config,*,enabled_runtimes=
     directory = output_directory or config.get('output-dir')
     output = _presentation_generation(artifact_root, identity, output_directory=directory)
     server = ensure_detached_server(artifact_root, config, output_directory=directory)
-    url = open_publication(server, identity, enabled_runtimes=enabled_runtimes)
+    from .service_catalog import opening_options
+    url = open_publication(server, identity, enabled_runtimes=enabled_runtimes, **opening_options(config,identity))
     launch = (frontend or open_presentation_frontend_detailed)(url, output.manifest['displayTitle'], config)
     return {'url': url, 'generationId': None if isinstance(output, DirectOutput) else output.manifest['generationId'], 'launch': launch}

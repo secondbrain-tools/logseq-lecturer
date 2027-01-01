@@ -10,7 +10,7 @@ async function setup() { const schema = await resolveSchema(definition), gateway
 test('preview is read-only and install creates native hierarchy and choices', async () => {
   const {installer,gateway,schema} = await setup(); const preview = await installer.preview('ll.');
   assert.ok(preview.changes.length > 30); assert.equal(gateway.writes.length,0);
-  const result = await installer.install('ll.'); assert.equal(result.inventory.tags.size,22);
+  const result = await installer.install('ll.'); assert.equal(result.inventory.tags.size,23);
   assert.equal(result.inventory.properties.size,schema.properties.length-1);
   assert.ok((await gateway.parentEdges()).length > 10);
   assert.equal((await installer.preview('ll.')).changes.length,0);
@@ -58,7 +58,7 @@ test('Setup operations use the configured gateway while shared inventory uses th
 test('repeated installation creates no duplicate schema objects', async () => {
   const {installer,gateway} = await setup(); await installer.install('ll.'); const count = gateway.entities.size;
   await installer.install('ll.'); assert.equal(gateway.entities.size,count);
-  assert.equal(gateway.writes.filter(x => x === 'create-tag').length,22);
+  assert.equal(gateway.writes.filter(x => x === 'create-tag').length,23);
 });
 test('prefix change renames existing tags without changing UUIDs', async () => {
   const {installer} = await setup(); const first = await installer.install('ll.'); const slide = first.inventory.tags.get('slide');
@@ -246,7 +246,7 @@ test('repair resumes a tags-only installation, preserving UUIDs and author data'
   const result=await installer.install('ll.');
   assert.equal(entityId(result.inventory.tags.get('slide')),oldId);assert.equal(result.inventory.tags.get('slide')['block/uuid'],oldUuid);
   assert.equal(gateway.get(user)['block/title'],'Keep this slide');assert.deepEqual(gateway.get(user)['block/tags'],[oldId]);
-  assert.equal(gateway.writes.filter(x=>x==='create-tag').length,25);assert.equal(result.verification.ok,true);
+  assert.equal(gateway.writes.filter(x=>x==='create-tag').length,26);assert.equal(result.verification.ok,true);
 });
 test('Verify stored schema is read-only and reports missing assignments',async()=>{
   const {installer,gateway,schema}=await setup();const result=await installer.install('ll.');

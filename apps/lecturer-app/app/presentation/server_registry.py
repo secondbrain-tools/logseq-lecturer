@@ -29,7 +29,7 @@ def _owned(server):
 
 def _request(server,path,data=None):
     request=Request(server['url']+path,data=json.dumps(data).encode() if data is not None else None,headers={'Authorization':'Bearer '+server.get('controlToken',''),'Content-Type':'application/json'})
-    with build_opener(ProxyHandler({})).open(request,timeout=2) as response:return json.loads(response.read(32768))
+    with build_opener(ProxyHandler({})).open(request,timeout=2) as response:return json.loads(response.read(1048576))
 
 def _healthy(server,root=None):
     if not _owned(server) or root is not None and server.get('root')!=str(Path(root).absolute()):return False
@@ -60,9 +60,9 @@ def ensure_detached_server(root,config,*,stderr_log_path=None,output_directory=N
             except (ProcessLookupError,subprocess.TimeoutExpired):pass
         raise NativeDataError('PREVIEW_START_FAILED',str(log_path))
 
-def open_publication(server,identity,*,enabled_runtimes=(),generation_id=None):
+def open_publication(server,identity,*,enabled_runtimes=(),generation_id=None,profiles=None,selection=None):
     if not _healthy(server):raise NativeDataError('PREVIEW_SERVER_UNAVAILABLE')
-    return _request(server,'/control/open',{'graphUuid':identity.graph_uuid,'publicationUuid':identity.publication_uuid,'enabledRuntimes':list(enabled_runtimes),'generationId':generation_id})['url']
+    return _request(server,'/control/open',{'graphUuid':identity.graph_uuid,'publicationUuid':identity.publication_uuid,'enabledRuntimes':list(enabled_runtimes),'generationId':generation_id,'profiles':profiles,'selection':selection})['url']
 
 def get_registered_server(root=None, *, output_directory=None):
     path=registry_path(root, output_directory) if root is not None else _last

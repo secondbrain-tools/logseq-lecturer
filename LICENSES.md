@@ -23,20 +23,26 @@ notice includes the Reveal white theme and Tabler icon attributions. Fonts,
 reveal.js, highlight.js and Three.js keep their own terms. These grants do
 not assign a license to your slides, media or other lesson content.
 
-## Edit existing project source
+## Edit project source
 
-Ordinary edits to the project’s own source do not require renewed license
-approval. For the built-in catalog and renderer this covers HTML, Typst, CSS
-and JavaScript already listed under **Logseq Lecturer template and export
-resources**. Leave their review fingerprints at the reviewed revision.
-The package check compares the distributed files with the current checkout.
-Keep the separate built-in catalog inventory current.
+Changes to original Lecturer code under the same terms preserve the dependency
+approval. Leave `licenses/review.json` and `licenses/approval.json` unchanged
+for these edits. This applies to additions, renames and removals as well.
 
-Classify new files and reconcile removals. A manifest, license, attribution,
-notice reference or third-party component still requires review, even beside
-project source. If an edit copies third-party code or starts using a dependency
-in a new way, follow the procedure below. File ownership alone cannot detect
-code copied into an existing file.
+For packaged renderer and built-in resources, maintain the exact paths in
+[the project source list](licenses/project-sources.json). Use the existing
+template and export group for original HTML, Typst, CSS and JavaScript. Use
+the build group for the generated catalog index, original runtime examples
+and host launch settings. The code-server and Vite manifests describe how to
+launch programs supplied by the presenter. Keep the public catalog inventory
+current. The package check compares the listed files with the checkout.
+
+Run `python3 scripts/license_inputs.py` to find missing or conflicting paths.
+Each new file needs an ownership check. Keep vendored libraries, upstream
+assets, dependency declarations and notices in the dependency inventory.
+An external library copied into a project file, a changed distribution scope
+or a new use of an external component requires the review below. File paths
+alone cannot establish authorship.
 
 ## Review a dependency change
 
@@ -102,8 +108,9 @@ Record a reference to the reviewed build evidence in `nativeEvidence` and the
 SHA-256 of `licenses/review.json` in `reviewSha256`. Once `pending` is empty,
 set `approved` to `true` to grant release approval. No maintainer name is
 required. Keep reviewer details in the individual dependency records.
-An inventory change invalidates the decision. Reset `approved` to `false`
-and review the changes before approving the new digest. The scripts check
+A change to the dependency inventory invalidates the decision. Reset
+`approved` to `false` while reviewing that change. Changes confined to
+[project source](#edit-project-source) preserve the decision. The scripts check
 consistency. They cannot establish legal authority.
 
 The [MPL](https://www.mozilla.org/en-US/MPL/2.0/) applies to covered certifi

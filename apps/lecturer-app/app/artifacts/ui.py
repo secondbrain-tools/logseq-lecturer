@@ -85,8 +85,9 @@ class ArtifactsPage(ttk.Frame):
         runtime.pack(side="bottom", fill="x", pady=(8, 0))
         self.runtime_text = tk.StringVar(value="")
         ttk.Label(runtime, textvariable=self.runtime_text).pack(side="left")
-        self.runtime_button = ttk.Button(runtime, text="Change…", command=lambda: self._open_settings("presentation"))
+        self.runtime_button = ttk.Button(runtime, text="Change…", command=lambda: self._open_settings("runtime-options"))
         self.runtime_button.pack(side="left", padx=(8, 0))
+        ttk.Button(runtime,text="Services…",command=self.services).pack(side="right")
 
         body = ttk.Frame(self)
         body.pack(fill="both", expand=True, pady=(4, 0))
@@ -176,6 +177,17 @@ class ArtifactsPage(ttk.Frame):
         if entry is not None:
             self.present() if entry.has_html() else self.open_pdf()
         return "break"
+
+    def services(self):
+        from app.ui.presentation_services import ServiceWindow
+        entry=self.selected()
+        if not entry or not self.yaml_config:
+            self.message.set('Select a presentation first.')
+            return
+        publisher=self.store.publisher
+        output=publisher.build_writer.root.parent if publisher.build_writer else None
+        live=getattr(getattr(self.winfo_toplevel(),'live_server_ui',None),'live_server',None)
+        ServiceWindow(self,self.yaml_config,entry.identity,output,live=live,root=publisher.root)
 
     def present(self):
         entry = self.selected()
