@@ -54,6 +54,17 @@ class SlideReferenceImpactTests(unittest.TestCase):
     def review(self, *entries):
         self.write(self.impact, '## Slide reference impact\n\n' + '\n'.join(entries) + '\n')
 
+    def test_suite_workflow_alone_needs_no_assessment(self):
+        registry = CHECKER.parents[1] / gate.REGISTRY
+        self.write(gate.REGISTRY, registry.read_text())
+        base = self.commit()
+        self.write('.github/workflows/ci.yml', 'name: Suite CI')
+        self.assertEqual(gate.assess(base, self.commit()), 0)
+
+        self.write('apps/lecturer-app/app/authoring/slide_reference.py', 'changed')
+        with self.assertRaisesRegex(ValueError, 'Missing Slide reference impact assessment'):
+            gate.assess(base, self.commit())
+
     def test_change_needs_a_review_at_the_head(self):
         self.write(self.path, 'different')
         with self.assertRaisesRegex(ValueError, 'Missing Slide reference impact assessment'):

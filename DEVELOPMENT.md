@@ -41,6 +41,8 @@ Read [the demo walkthrough](demo/lessons.md) and [demo/README.md](demo/README.md
 
 Changes to Lecture Outputs, Visibility, Slide eligibility, Chapter-start mode, or Contents placement and suppression require a **Slide reference impact** section in the change's `impact.md`. The pull-request check uses the [reviewed path registry](scripts/slide-reference-impact-paths.json) and checks that every affected path has an assessment.
 
+An edit to `.github/workflows/ci.yml` alone needs no assessment. If the same pull request changes registered paths, assess those paths as usual.
+
 Use one bullet per touched path or registered pattern. A `changed` disposition links the applicable shared scenario by ID using `slide-reference-vectors.json#scenario-id`, plus implementation and test evidence. A `no-impact` disposition gives the reason the presentation projection stays the same. [OpenSpec review requirement](openspec/specs/suite-foundation/spec.md#requirement-review-slide-references-when-presentation-visibility-changes)
 
 An active change can use the following entries in `impact.md`.
@@ -48,8 +50,8 @@ An active change can use the following entries in `impact.md`.
 ```markdown
 ## Slide reference impact
 
-- `apps/lecturer-app/app/authoring/planner.py` changed - [Ancestor exclusion](../../../contracts/slide-reference-vectors.json#hidden-ancestor), [implementation](../../../apps/lecturer-app/app/authoring/planner.py), and [test](../../../apps/lecturer-app/tests/native/test_slide_reference.py).
-- `apps/lecturer-app/app/authoring/resolver.py` no-impact - The change applies to the PDF only and preserves presentation eligibility.
+- `apps/lecturer-app/app/authoring/planner.py` changed — [Ancestor exclusion](../../../contracts/slide-reference-vectors.json#hidden-ancestor), [implementation](../../../apps/lecturer-app/app/authoring/planner.py), and [test](../../../apps/lecturer-app/tests/native/test_slide_reference.py).
+- `apps/lecturer-app/app/authoring/resolver.py` no-impact — The change applies to the PDF only and preserves presentation eligibility.
 ```
 
 Run the same diff check locally with committed base and head revisions. `npm test` runs the [Authoring vectors](apps/lecturer-plugin/tests/slide-reference.test.js) and [Publishing vectors](apps/lecturer-app/tests/native/test_slide_reference.py).

@@ -13,7 +13,7 @@
     },
     {
       "path": "design.md",
-      "sha256": "16e82e63b2a3db2cda4a42fe6c462a47a0e400ac67b97381051313e9b096b8d9"
+      "sha256": "c844fc79cbdd79405cbdf8ba57d02547216352fef3d6ca6b12e4ce569ddbe670"
     },
     {
       "path": "domain-model-changes.md",
@@ -25,7 +25,7 @@
     },
     {
       "path": "impact.md",
-      "sha256": "e731d501ecedd8c48ddfd6f03ffa4cd88bd885cd3c349f27a3bbe4924f072b84"
+      "sha256": "00ad614f19a70b9e636afb15ca0af80af2c923cf7800f2a3836186508040a929"
     },
     {
       "path": "proposal.md",
@@ -37,11 +37,11 @@
     },
     {
       "path": "tasks.md",
-      "sha256": "f8c51eb1b012bbe09f3661664c9062ac9c6a3b119cb8347ba03ced615433d196"
+      "sha256": "ca0031f13f1868590193961855e1bc3dfc51e48dbe8aa63d7e4b84022fc48eda"
     },
     {
       "path": "verification.md",
-      "sha256": "8ccac4985355653c0ee8c453cc7ac942e13225b1855c76508d1e291e9590f19d"
+      "sha256": "1f81ba0c62f6310e068e6a70f20c4c866a9acc29cc6105fdcf1697a7f00e9808"
     }
   ],
   "requirements": {

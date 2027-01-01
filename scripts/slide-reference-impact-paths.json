@@ -1,10 +1,5 @@
 [
   {
-    "path": ".github/workflows/ci.yml",
-    "owner": "suite foundation",
-    "reason": "Pull-request enforcement and vector test execution."
-  },
-  {
     "path": "apps/lecturer-plugin/config/authoring-scope.js",
     "owner": "Authoring",
     "reason": "Applicable native node types and retired visibility controls."
