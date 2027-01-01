@@ -7,12 +7,35 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / 'apps/lecturer-app'
 
 
 class SuiteVerificationTests(unittest.TestCase):
+    def test_local_build_skips_catalog_checks_and_preserves_old_packages(self):
+        from scripts import license_inputs, suite
+
+        with tempfile.TemporaryDirectory() as directory:
+            dist = Path(directory)
+            old = [dist / 'previous.whl', dist / 'previous.tar.gz']
+            for archive in old:
+                archive.write_bytes(b'previous build')
+            with patch.object(suite, 'DIST', dist), patch.object(suite, 'run') as run, \
+                    patch.object(suite, 'py') as package, \
+                    patch.dict('sys.modules', {'license_inputs': license_inputs}), \
+                    patch.object(license_inputs, 'prepare', return_value=[]):
+                suite.build()
+
+            run.assert_called_once_with('npm', 'run', 'build', '--workspace', 'logseq-plugin-lecturer')
+            package.assert_called_once_with('-m', 'build', '--outdir', dist)
+            for archive in old:
+                self.assertEqual(archive.read_bytes(), b'previous build')
+            with zipfile.ZipFile(dist / 'logseq-lecturer-plugin.zip') as plugin:
+                self.assertEqual(json.loads(plugin.read('package.json'))['version'], suite.version())
+
     def test_published_bytes_require_explicit_approval(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

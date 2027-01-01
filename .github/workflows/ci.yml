@@ -46,6 +46,8 @@ jobs:
       - run: sh scripts/book.sh build
       - run: python3 openspec/schemas/ddd+arc42+user-doc/helpers/docs-check.py
       - run: npm run build
+      - name: Verify the public catalog in the wheel and source archive
+        run: python3 scripts/builtin_inventory.py dist/*.whl dist/*.tar.gz
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm ci --prefix website --ignore-scripts
       - run: npm run website:check

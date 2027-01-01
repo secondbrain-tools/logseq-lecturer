@@ -16,7 +16,9 @@ On Linux x86-64, `npm run dev:app` prepares the same QuickJS-NG executable as th
 
 On Linux x86-64, `npm test` downloads the pinned QuickJS-NG executable once into the development toolchain cache and reuses it for the Mermaid publication tests. For direct Python runs, including direct pytest runs, put [QuickJS-NG 0.19.0 on `PATH` as `qjs`](user-doc/supported-content.md#mermaid-and-bermaid). To export Draw.io diagrams, [configure a separate Draw.io Desktop installation](user-doc/troubleshooting.md#set-up-drawio-ffmpeg-and-chromium), including when using the launcher. Use `npm run dev:app -- settings set` in place of `logseq-lecturer settings set` in the examples.
 
-The development launcher checks converter bytes, not release approval. Run `npm run check` to check the inventory. Run `npm run build` to generate or refresh the notices for the desktop Help menu.
+The development launcher checks converter bytes. Run `npm run check` to verify the dependency inventory and the built-in catalog in the checkout.
+
+`npm run build` refreshes the desktop Help notices and writes the plugin ZIP, wheel and source archive to `dist/`. You can leave earlier versions there. CI and release qualification verify the packaged catalog separately. Before running `npm run build:appimage`, move older wheels out of `dist/` so only the current wheel remains.
 
 Load apps/lecturer-plugin as an unpacked Logseq plugin after building. For a released version, follow [Install and connect](user-doc/install.md) instead. Enable the Logseq HTTP API and configure its token in the Lecturer app. Runtime identity, typed fields and existing user configuration remain stable.
 
@@ -39,6 +41,8 @@ Read [the demo walkthrough](demo/lessons.md) and [demo/README.md](demo/README.md
 
 Changes to Lecture Outputs, Visibility, Slide eligibility, Chapter-start mode, or Contents placement and suppression require a **Slide reference impact** section in the change's `impact.md`. The pull-request check uses the [reviewed path registry](scripts/slide-reference-impact-paths.json) and checks that every affected path has an assessment.
 
+An edit to `.github/workflows/ci.yml` alone needs no assessment. If the same pull request changes registered paths, assess those paths as usual.
+
 Use one bullet per touched path or registered pattern. A `changed` disposition links the applicable shared scenario by ID using `slide-reference-vectors.json#scenario-id`, plus implementation and test evidence. A `no-impact` disposition gives the reason the presentation projection stays the same. [OpenSpec review requirement](openspec/specs/suite-foundation/spec.md#requirement-review-slide-references-when-presentation-visibility-changes)
 
 An active change can use the following entries in `impact.md`.
@@ -46,8 +50,8 @@ An active change can use the following entries in `impact.md`.
 ```markdown
 ## Slide reference impact
 
-- `apps/lecturer-app/app/authoring/planner.py` changed - [Ancestor exclusion](../../../contracts/slide-reference-vectors.json#hidden-ancestor), [implementation](../../../apps/lecturer-app/app/authoring/planner.py), and [test](../../../apps/lecturer-app/tests/native/test_slide_reference.py).
-- `apps/lecturer-app/app/authoring/resolver.py` no-impact - The change applies to the PDF only and preserves presentation eligibility.
+- `apps/lecturer-app/app/authoring/planner.py` changed — [Ancestor exclusion](../../../contracts/slide-reference-vectors.json#hidden-ancestor), [implementation](../../../apps/lecturer-app/app/authoring/planner.py), and [test](../../../apps/lecturer-app/tests/native/test_slide_reference.py).
+- `apps/lecturer-app/app/authoring/resolver.py` no-impact — The change applies to the PDF only and preserves presentation eligibility.
 ```
 
 Run the same diff check locally with committed base and head revisions. `npm test` runs the [Authoring vectors](apps/lecturer-plugin/tests/slide-reference.test.js) and [Publishing vectors](apps/lecturer-app/tests/native/test_slide_reference.py).

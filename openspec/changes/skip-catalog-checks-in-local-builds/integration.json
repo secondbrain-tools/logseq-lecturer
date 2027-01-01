@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "change": "skip-catalog-checks-in-local-builds",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "9c23d3961e7e06804e9ddc2aed297cd98dedac0df220e1a4fc550761c0634fd6"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "c734d075c73b137b8c706491e9fc9964543b8b6141e5d6b76804e10d28d8e5c5"
+    },
+    {
+      "path": "design.md",
+      "sha256": "c844fc79cbdd79405cbdf8ba57d02547216352fef3d6ca6b12e4ce569ddbe670"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "982d72855bd52d9d21bfdd02875e16e5e51960f1b53636936c5b1db76a263ed5"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "50a4f3c00a9f8bd067ec5f59ec9661894092e5db2967121be99ca4a0eed45b39"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "00ad614f19a70b9e636afb15ca0af80af2c923cf7800f2a3836186508040a929"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "c652f2a37ef2934c0202febe69bee69dd9cbd90c0764b493fb5f9d28a2c8a4ab"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "ab8e7706bd71796f25fe0901e340a038ed2d39612490ba96b027d8d05aa9803d"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "ca0031f13f1868590193961855e1bc3dfc51e48dbe8aa63d7e4b84022fc48eda"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "1f81ba0c62f6310e068e6a70f20c4c866a9acc29cc6105fdcf1697a7f00e9808"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "Integrate the local packaging requirement in suite-distribution under separate authorization.",
+    "files": []
+  },
+  "companions": {
+    "status": "not-needed",
+    "reason": "The check moved between wrappers. No maintained model, contract or architecture decision changed.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Review the developer guide and CI command against the integrated Distribution requirement as mapped in design.md.",
+    "files": [],
+    "references": []
+  }
+}
