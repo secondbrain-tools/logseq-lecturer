@@ -1,4 +1,4 @@
-"""Whether Generate, Preview, Present, Generate and Present and Open PDF can start, and why not.
+"""Readiness and reasons for the desktop actions and both Present choices.
 
 A pure function of the window's state, so it is tested without a display
 (suite-distribution, "Show why an action is unavailable").
@@ -6,13 +6,15 @@ A pure function of the window's state, so it is tested without a display
 
 from dataclasses import dataclass
 
-ACTIONS = ("generate", "preview", "present", "generate_present", "open_pdf")
+from app.application.desktop_slides import presentation_actions
+
+ACTIONS = ("generate", "preview", "present", "present_existing", "open_pdf")
 NOUNS = {"presentation": "Presentation", "document": "Document", "group": "Lecture group"}
 
 NOT_CONNECTED = "Logseq is not connected."
 SLIDES_NEED_ONE = "Preview and Present need exactly one Presentation."
 SLIDES_NEED_PRESENTATION = "Preview and Present need a Presentation."
-NO_SLIDES = "No slides yet. Use Generate and Present."
+NO_SLIDES = "No slides yet. Use Present."
 PDF_NEEDS_ONE = "Open PDF needs exactly one {noun}."
 PDF_MISSING = "No PDF yet. Generate one first."
 GROUP_NEEDS_ONE = "Preview, Present and Open PDF need one Presentation or Document."
@@ -48,7 +50,7 @@ def readiness(connected, publish_type, selected, has_slides, has_pdf):
 
     actions = {"generate": Action(True)}
     if publish_type == "group":
-        actions.update(dict.fromkeys(("preview", "present", "generate_present", "open_pdf"),
+        actions.update(dict.fromkeys(("preview", "present", "present_existing", "open_pdf"),
                                      Action(False, GROUP_NEEDS_ONE)))
     else:
         if publish_type != "presentation":
@@ -58,8 +60,10 @@ def readiness(connected, publish_type, selected, has_slides, has_pdf):
         else:
             slides = Action(True)
         actions["preview"] = slides
-        actions["present"] = Action(False, NO_SLIDES) if slides.enabled and not has_slides else slides
-        actions["generate_present"] = slides
+        update, existing = presentation_actions(connected=connected, presentation=publish_type == "presentation",
+                                                selected=selected, has_slides=has_slides)
+        actions["present"] = Action(update, slides.reason)
+        actions["present_existing"] = Action(existing, "" if existing else slides.reason or NO_SLIDES)
         if selected != 1:
             actions["open_pdf"] = Action(False, PDF_NEEDS_ONE.format(noun=noun))
         else:
@@ -68,8 +72,8 @@ def readiness(connected, publish_type, selected, has_slides, has_pdf):
     if publish_type == "presentation" and selected != 1:
         return Readiness(actions, f"{_plural(selected, noun)} selected. {SLIDES_NEED_ONE}")
     notes = [f"Ready: {_plural(selected, noun)} selected."]
-    if publish_type == "presentation" and not actions["present"].enabled:
-        notes.append(actions["present"].reason)
+    if publish_type == "presentation" and not actions["present_existing"].enabled:
+        notes.append(actions["present_existing"].reason)
     if publish_type != "group" and selected == 1 and not actions["open_pdf"].enabled:
         notes.append(actions["open_pdf"].reason)
     return Readiness(actions, " ".join(notes))

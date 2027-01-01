@@ -22,7 +22,7 @@ def test_nothing_selected_names_what_to_select():
 
 def test_one_presentation_enables_generate_preview_and_present():
     result = readiness(True, 'presentation', 1, True, True)
-    assert enabled(result) == {'generate', 'preview', 'present', 'generate_present', 'open_pdf'}
+    assert enabled(result) == {'generate', 'preview', 'present', 'present_existing', 'open_pdf'}
     assert result.summary == 'Ready: 1 Presentation selected.'
 
 
@@ -33,12 +33,12 @@ def test_two_presentations_disable_preview_and_present_with_the_reason():
     assert result.summary == '2 Presentations selected. Preview and Present need exactly one Presentation.'
 
 
-def test_a_never_generated_presentation_cannot_be_presented():
+def test_a_never_generated_presentation_can_be_updated_and_presented():
     """Scenario "Select a Presentation that was never generated"."""
     result = readiness(True, 'presentation', 1, False, False)
-    assert enabled(result) == {'generate', 'preview', 'generate_present'}
-    assert result.actions['present'].reason == 'No slides yet. Use Generate and Present.'
-    assert result.summary == ('Ready: 1 Presentation selected. No slides yet. Use Generate and Present. '
+    assert enabled(result) == {'generate', 'preview', 'present'}
+    assert result.actions['present_existing'].reason == 'No slides yet. Use Present.'
+    assert result.summary == ('Ready: 1 Presentation selected. No slides yet. Use Present. '
                               'No PDF yet. Generate one first.')
 
 
@@ -50,10 +50,10 @@ def test_present_does_not_depend_on_the_outputs_choice():
 
 
 def test_generate_and_present_needs_exactly_one_presentation():
-    assert readiness(True, 'presentation', 2, True, True).actions['generate_present'].reason == \
+    assert readiness(True, 'presentation', 2, True, True).actions['present_existing'].reason == \
         'Preview and Present need exactly one Presentation.'
-    assert not readiness(True, 'document', 1, True, True).actions['generate_present'].enabled
-    assert not readiness(True, 'group', 1, True, True).actions['generate_present'].enabled
+    assert not readiness(True, 'document', 1, True, True).actions['present_existing'].enabled
+    assert not readiness(True, 'group', 1, True, True).actions['present_existing'].enabled
 
 
 def test_open_pdf_waits_for_the_first_pdf():

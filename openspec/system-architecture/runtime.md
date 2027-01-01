@@ -8,6 +8,10 @@ Both modes capture the configured number of ancestor labels with the selected Le
 
 [Follow preview](domain-model.md#follow-preview) opens a live link for the selected Lecture. The first desktop Preview of each Lecture in a session requests slides even if output already exists. Later openings reuse available slides. [ADR-suite-010](adr-suite-010.md) explains how the completed Direct Output build or the current Generation supplies the live result. A pin keeps its retained Generation.
 
+The desktop keeps the Preview destination in its window state. Browser hands the live address to the default browser. Single Window controls an isolated Chromium app page over private pipes. Each Preview request verifies the entrypoint. A matching live opening with unchanged permissions can be activated in place. A different Lecture, server or invalid opening needs a fresh ticket before navigation. See the [Preview delivery bindings](implementation-map.md#preview-delivery).
+
+Present runs incremental slides-only generation before opening the detached presentation frontend. A failed or cancelled run stops before opening. Present existing slides and activation of a slide artifact go directly to the detached opening. The desktop can close its dedicated Preview without shutting down that presentation.
+
 Generate and Preview report progress through a queue for each run. The Tk thread can read the published output to refresh available actions while the worker checks the graph. The worker can release the publication lock without waiting for Tk to display progress. The desktop processes queued updates in order and stops polling the queue when the run ends.
 
 After a successful result, the desktop wakes the in-process service. The service checks the completed output again. Periodic checks allow a detached server or a reconnecting tab to catch up after missed notifications. An unchanged Presentation can show a new freshness warning without reloading. Withdrawal makes the live view unavailable.

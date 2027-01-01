@@ -105,14 +105,14 @@ Before switching programs, check your outline. The slide title should sit one le
 3. Under **Outputs**, choose **Slides + PDF**.
 4. Beside **Output folder**, choose **Change…** and select a folder for your files, or keep the suggested folder.
 
-<!-- Capture: generate. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Full view. -->
+<!-- Capture: generate. Desktop fixture with the Practice example, c95f6da with streamline-desktop-preview-and-present, Lecturer 0.11.0, Linux, English, light, 96 DPI. Full view. -->
 <figure style="break-inside: avoid; margin-inline: 0">
 
 ![Publish shows Two dice checked, Slides + PDF selected and Generate at the bottom.](images/generate.png)
 
 <figcaption>
 
-*The checked row shows the title you gave your Logseq page. Here it is Two dice.*
+*Two dice is checked. Choose Generate at the bottom right to create both files.*
 
 </figcaption>
 </figure>
@@ -121,7 +121,7 @@ Before switching programs, check your outline. The slide title should sit one le
 
 ## Compare the two versions
 
-With your presentation still checked, choose **Preview**. In the browser, find your slide title. You should see your prompt. The answer should stay hidden so your audience can think about the question.
+With your presentation still checked, choose **Preview**. Find your slide title in the [Preview window or browser](present.md#choose-where-preview-opens). You should see your prompt. The answer should stay hidden so your audience can think about the question.
 
 <!-- Capture: deck. Follow the adjacent steps in Practice. fddc8bf, Lecturer 0.10.0, plugin e028c4a841be5825, schema 29, Logseq 2.0.2, Linux, English, light, 100%. Full view. -->
 <figure style="break-inside: avoid; margin-inline: 0">

@@ -190,11 +190,15 @@ def test_failed_start_requires_explicit_reopen(setup):
         http=opener()
         route=preview.url+'/api/session/'+committed.manifest['graphKey']+'/'+IDENTITY.publication_uuid+'/'+committed.manifest['generationId']
         for expected in [1,2]:
-            http.open(preview.open_publication(IDENTITY,enabled_runtimes=['fixture'])).close()
+            grant, delivery = preview.prepare_opening(IDENTITY, enabled_runtimes=['fixture'])
+            assert not preview.opening_received(IDENTITY, grant)
+            http.open(preview.issue_opening(IDENTITY, grant)).close()
+            assert preview.opening_active(IDENTITY, grant, delivery)
             for suffix in ('','/renew',''):
                 with pytest.raises(HTTPError) as err:
                     http.open(Request(route+suffix,method='POST' if suffix else 'GET'))
                 assert err.value.code==409
+            assert not preview.opening_active(IDENTITY, grant, delivery)
             assert len(service.sessions)==expected
             assert 'RUNTIME_HEALTH_FAILED' in preview.control_services(IDENTITY,{})['failure']
     finally:

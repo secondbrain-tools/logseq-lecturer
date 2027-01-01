@@ -252,7 +252,7 @@ def _configure(style, marks, root):
                     bordercolor=t["control"], lightcolor=t["field"], darkcolor=t["field"])
     style.map("TMenubutton", background=[("active", t["accent_soft"])], bordercolor=[("focus", t["accent"])])
     style.configure("Status.TMenubutton", relief="flat", background=t["surface"], bordercolor=t["surface"],
-                    lightcolor=t["surface"], darkcolor=t["surface"], padding=(8, 3), arrowcolor=t["muted"])
+                    lightcolor=t["surface"], darkcolor=t["surface"], padding=(5, 3), arrowcolor=t["muted"])
     style.map("Status.TMenubutton", background=[("active", t["accent_soft"])],
               bordercolor=[("focus", t["accent"])], lightcolor=[("active", t["accent_soft"])],
               darkcolor=[("active", t["accent_soft"])])

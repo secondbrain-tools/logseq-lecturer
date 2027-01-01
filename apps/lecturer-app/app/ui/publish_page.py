@@ -294,15 +294,21 @@ class PublishPage(ttk.Frame):
         buttons = ttk.Frame(second)
         buttons.grid(row=0, column=1, sticky="ne", padx=(12, 0))
         self.preview_button = ttk.Button(buttons, text="Preview", command=self.app.start_preview_selected_presentation)
-        self.present_button = ttk.Button(buttons, text="Present", command=self.app.start_open_selected_presentation)
-        self.generate_present_button = ttk.Button(buttons, text="Generate and Present",
-                                                  command=self.app.start_generate_and_present)
+        self.preview_arrow = ttk.Menubutton(buttons, takefocus=True, width=0, padding=(4, 4))
+        self.preview_menu = self.app.preview_choices(self.preview_arrow)
+        self.preview_arrow.configure(menu=self.preview_menu)
+        self.present_button = ttk.Button(buttons, text="Present", command=self.app.start_generate_and_present)
+        self.present_arrow = ttk.Menubutton(buttons, takefocus=True, width=0, padding=(4, 4))
+        self.present_menu = tk.Menu(self.present_arrow, tearoff=False)
+        self.app.add_present_choices(self.present_menu)
+        self.present_arrow.configure(menu=self.present_menu)
         self.generate_button = ttk.Button(buttons, text="Generate", style="Accent.TButton", default="active",
                                           command=self.app.on_generate_button)
         # Open PDF is in the Publish menu and the Artifacts tab, so the footer fits 800 px (critique 2, N27).
-        for button in (self.preview_button, self.present_button, self.generate_present_button,
-                       self.generate_button):
+        for button, arrow in ((self.preview_button, self.preview_arrow), (self.present_button, self.present_arrow)):
             button.pack(side="left", padx=(8, 0))
+            arrow.pack(side="left", fill="y")
+        self.generate_button.pack(side="left", padx=(8, 0))
 
     def set_status_action(self, label=None, command=None):
         """Show a link-style action under the status line, or hide it when ``label`` is ``None``."""

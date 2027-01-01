@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "change": "streamline-desktop-preview-and-present",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "9c23d3961e7e06804e9ddc2aed297cd98dedac0df220e1a4fc550761c0634fd6"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "a4ca1303c144582cc37ab0a906f0b7d143c23cd10bf0b5fdc8716b1bf3f35fba"
+    },
+    {
+      "path": "design.md",
+      "sha256": "1adba45d78a2f7ab4ca03def70d487acd2614ce9c07d7547db73b2d7fb58186b"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "28a4fbfab9e025270bcb6b2ce4e81b354940f9317652b4e4940c366472beae62"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "50a4f3c00a9f8bd067ec5f59ec9661894092e5db2967121be99ca4a0eed45b39"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "5fa0bdc0870bdf7a06f9ee77f8630148bbc58afeb466d1342f3c0c9195d5b7a3"
+    },
+    {
+      "path": "implementation-map.md",
+      "sha256": "42cf1812de1e13f24ad01f4a86af6e17c7bbe680d9d8eb22fd243a2420814601"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "438f5e2aa5a2b78caef0e131a28c92eb275a567f667fb6be9173765e20e41c2d"
+    },
+    {
+      "path": "specs/suite-distribution/spec.md",
+      "sha256": "d7b66c0055cd88b87994ddf889b98b1a1ddaf0355732b2489034d4c1e48afc67"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "ca8cbfffe04438d31599156f4d4b103f7c1224c12302f898d700428cae3a39ec"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "6a22e88f115b9cc6575816c74a33871885a24690a35e23344f48d035b825ffd4"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "Integrate specs/suite-distribution/spec.md against the current baseline after authorization. See design.md#publication-and-reconciliation-mapping.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "Publish implementation-map.md into the owned Publishing map after authorization. The domain-model-changes.md and architectural-decisions.md assessments require no new model or decision record.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Reconcile the capability catalog, service and configuration references, language links, handbook include and dependent instructions after publication. See design.md#publication-and-reconciliation-mapping and verification.md for qualification limits.",
+    "files": [],
+    "references": []
+  }
+}

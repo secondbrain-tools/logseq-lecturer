@@ -83,16 +83,16 @@ def test_actions_follow_the_selection_and_use_full_labels(root, publisher):
     publish(publisher, PublicationIdentity(str(uuid4()), str(uuid4())), title='Handout',
             enabled=('document',), requested=('document',))
     page, calls = _page(root, publisher)
-    assert _buttons(page) == {'Present': 'disabled', 'Open PDF': 'disabled',
+    assert _buttons(page) == {'Present existing slides': 'disabled', 'Open PDF': 'disabled',
                               'Show in folder': 'disabled', 'Remove from list': 'disabled'}
     rows = {page.table.set(i, 'name'): i for i in page.table.get_children()}
     page.table.selection_set(rows['Handout'])
     root.update()
-    assert _buttons(page) == {'Present': 'disabled', 'Open PDF': 'normal',
+    assert _buttons(page) == {'Present existing slides': 'disabled', 'Open PDF': 'normal',
                               'Show in folder': 'normal', 'Remove from list': 'normal'}
     page.table.selection_set(rows['Lecture 1'])
     root.update()
-    assert _buttons(page)['Present'] == 'normal'
+    assert _buttons(page)['Present existing slides'] == 'normal'
     page.table.selection_set(rows['Handout'])
     page.open_pdf()
     assert calls['opened'] == [page.selected().pdf_path]

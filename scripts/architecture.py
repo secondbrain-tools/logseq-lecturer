@@ -33,6 +33,8 @@ def forbidden(src,target):
   return 'release-policy-outward'
  if src=='scripts.license_review' and target not in ('collections','collections.Counter'):
   return 'release-review-outward'
+ if src=='app.application.desktop_slides' and _within(target,('subprocess','socket','webbrowser','pathlib','os')):
+  return 'desktop-slides-outward'
  if src=='app.application.presentation_services' and _within(target,('subprocess','socket','urllib.request','docker','pathlib','shutil')):
   return 'service-policy-outward'
  a,b=layer(src),layer(target)
@@ -79,6 +81,11 @@ def findings(root=ROOT):
 
 def check(root=ROOT):
  modules,found=findings(root);p=root/'scripts/architecture-exceptions.json';exceptions=json.loads(p.read_text())['edges']
+ policy='app.application.desktop_slides'
+ if policy not in modules or 'app.presentation.preview_window' not in modules:raise ValueError('Missing desktop slide boundary')
+ for fixture in ('import subprocess as run','from tkinter import Button','from ..presentation import preview_window',
+                 'importlib.import_module("webbrowser")','if TYPE_CHECKING:\n from app.presentation.preview_window import PreviewWindow'):
+  if not any(forbidden(policy,t) for t in imports(fixture,policy)):raise ValueError('Desktop slide dependency control failed')
  policy='app.application.presentation_services'
  if policy not in modules or 'app.presentation.service_providers' not in modules:raise ValueError('Missing service boundary')
  for fixture in ('import subprocess as run','from tkinter import Button','from ..presentation import service_providers','importlib.import_module("docker")'):

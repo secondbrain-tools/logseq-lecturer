@@ -9,7 +9,7 @@ def test_a_native_code_becomes_its_catalogue_sentence():
 
 def test_codes_without_a_catalogue_entry_have_their_own_sentence():
     assert describe(NativeDataError('PRESENTATION_UNAVAILABLE')) == \
-        'No generated slides were found. Use Generate and Present.'
+        'No generated slides were found. Use Present.'
     # The Auto-generator raises plain ValueErrors whose message is a code.
     assert describe(ValueError('NO_NATIVE_PUBLICATIONS_SELECTED')) == 'Select at least one Lecture first.'
 
@@ -51,4 +51,4 @@ def test_other_messages_keep_their_first_line():
 def test_failure_names_the_action():
     assert failure('Preview', RuntimeError('port busy')) == 'Preview failed: port busy. Details are in the Log.'
     assert failure('Present', NativeDataError('PRESENTATION_UNAVAILABLE')) == \
-        'Present failed. No generated slides were found. Use Generate and Present.'
+        'Present failed. No generated slides were found. Use Present.'

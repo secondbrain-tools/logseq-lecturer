@@ -9,12 +9,14 @@ For a demonstration with an editor or web app, [prepare the services](presentati
 | I want to… | Action | What happens |
 | --- | --- | --- |
 | Write files to the output folder | **Generate** · Ctrl+Enter | Updates the checked Lectures using the selected outputs. |
-| Check slides while editing | **Preview** · Ctrl+P | Opens one Presentation in a browser. The first Preview of that Lecture in this app session generates slides. |
-| Show the existing slides in class | **Present** · Ctrl+Shift+P | Opens the presentation window. The slides must already exist. |
-| Show the latest version | **Generate and Present** · Ctrl+Shift+Enter | Updates the slides if necessary, then presents them. When the Log says “Lecture unchanged”, the existing slides open. |
+| Check slides while editing | **Preview** · Ctrl+P | Opens a live Preview. The first Preview of that Lecture in this app session generates slides. |
+| Show the latest version | **Present** · Ctrl+Shift+P or Ctrl+Shift+Enter | Checks for changes, updates slides if necessary and opens the presentation window. |
+| Show the last successful export | **Present ▾ → Present existing slides** | Opens the available slides without generating. They can be out of date. |
 | Read a generated handout | **Publish › Open PDF** · Ctrl+O | Opens the existing PDF for one selected Lecture. |
 
-**Preview** requests slides only. To update the handout as well, choose **Slides + PDF** and **Generate**. See [the first export](first-lecture.md#generate-both-files) or [find your saved files](files.md).
+**Present** runs **Generate and Present**. If the Log says “Lecture unchanged”, the existing slides open. If you cancel or generation fails, no presentation opens. To use the last successful slides anyway, open the arrow beside **Present** and choose **Present existing slides**. This choice applies once.
+
+**Preview** and **Present** request slides only, even when **PDF only** is selected. To update the handout as well, choose **Slides + PDF** and **Generate**. See [the first export](first-lecture.md#generate-both-files) or [find your saved files](files.md).
 
 Ready to present? [Present your slides](present-live.md) covers keyboard shortcuts, the laser pointer, drawing tools and speaker notes.
 
@@ -29,6 +31,17 @@ In **Presentation**, turn on **Group by parent page** to browse the Logseq hiera
 After moving a Lecture in Logseq, choose **Refresh**. The selection follows it between groups and the flat list. The app remembers the grouping, expanded groups, **Outputs** and **Auto-generate on change**.
 
 For editor and preview panes, [set up Live Coding](browser-panes.md#set-up-live-coding) before opening the presentation.
+
+## Choose where Preview opens
+
+Open the arrow beside **Preview** or use **Publish → Preview destination**. Your choice applies the next time you press **Preview** or Ctrl+P. Lecturer remembers it after you quit.
+
+- **Single Window** is the default. Place the window beside Logseq. Press Ctrl+P again to return to the same slide and step. If you closed the window, Lecturer opens another one. To switch Lectures, check only the new Lecture and press **Preview**. Save any edits you need from a [temporary demonstration project](presentation-services.md) before switching.
+- **Browser** sends the live link to your default browser. Choose this to see the address bar or bookmark a slide. Your browser decides how to open the link.
+
+Single Window uses Chromium. If Lecturer cannot find a usable Chromium executable, it opens Preview in your default browser for that request and explains the change in the status line. The selected destination stays the same.
+
+Changing the choice leaves open windows alone. Quitting Lecturer closes its dedicated Preview window. The presentation window opened with **Present** is separate.
 
 ## Follow changes in Preview
 

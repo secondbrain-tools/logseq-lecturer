@@ -288,6 +288,12 @@ class NativePreviewService:
 
     def open_publication(self,identity,*,enabled_runtimes=(),profiles=None,selection=None):
         self.start()
+        grant, _ = self.prepare_opening(identity, enabled_runtimes=enabled_runtimes,
+                                        profiles=profiles, selection=selection)
+        return self.issue_opening(identity, grant)
+
+    def prepare_opening(self, identity, *, enabled_runtimes=(), profiles=None, selection=None):
+        """Check the current entrypoint without issuing a new launch ticket."""
         with self.publisher.lock(identity):
             current = self.publisher.published(identity, verify_files=False)
             if current is None or current.manifest['targets']['presentation']['status'] not in ('fresh', 'stale'):
@@ -299,8 +305,31 @@ class NativePreviewService:
                     self._verify_resource(source, current, dependency)
             except (OSError, ValueError, StopIteration) as error:
                 raise NativeDataError('PRESENTATION_UNAVAILABLE') from error
+        return self._opening(target,enabled_runtimes,profiles,selection), presentation_delivery_id(target)
+
+    def opening_received(self, identity, grant):
+        with self.lock:
+            return any(c['authorizations'].get((identity.key, None, None)) is grant
+                       for c in self.clients.values())
+
+    def opening_active(self, identity, grant, delivery):
+        """Observe only this live delivery. Older revisions and pins have separate leases."""
+        with self.lock:
+            for client, record in self.clients.items():
+                if record['authorizations'].get((identity.key, None, None)) is not grant:
+                    continue
+                key = client, identity.key, delivery, None
+                failure = self.service_failures.get(key)
+                if failure and failure[0] is grant:
+                    return False
+                session = self.runtime_sessions.get(key)
+                # The deck can still be loading, or have no runtime at all.
+                return session is None or (session.opening == grant and session.state == 'active'
+                                           and session.expires_at > time.time())
+            return False
+
+    def issue_opening(self, identity, grant):
         ticket=secrets.token_hex(32)
-        grant=self._opening(target,enabled_runtimes,profiles,selection)
         with self.lock:self.openings[ticket]={'identity':identity.key,'enabled':grant,'expiresAt':time.time()+60}
         return self.url+'/preview/'+compact_identity(identity)+'/?open='+ticket
     def _authoritative_pointer(self, identity, generation_id=None):
@@ -660,6 +689,9 @@ class NativePreviewService:
                 options=dict(enabled_runtimes=body.get('enabledRuntimes',()),profiles=body.get('profiles'),selection=body.get('selection'))
                 url=self.open_pinned(identity,native_uuid(body['generationId']),**options) if body.get('generationId') else self.open_publication(identity,**options)
                 return self._send(handler,200,{'url':url})
+            if path == '/preview-window' and method == 'GET':
+                # A blank, same-origin Chromium app page with no opening credentials.
+                return self._send(handler, 200, b'<!doctype html><title>Preview</title>', 'text/html')
             if path=='/health'  and method=='GET':return self._send(handler,200,{'ok':True,'serverId':self.server_id,'root':str(self.publisher.root)})
             match=re.fullmatch(r'/preview/([A-Za-z0-9_-]{44})/',path)
             if match and method=='GET':
