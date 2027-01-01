@@ -985,7 +985,8 @@ def test_tool_versions_share_only_verified_executable_bytes(native_case, monkeyp
         assert probe(True) == probe(True)
         assert reads.call_count == 5
 
-    replacement.write_bytes(b'abc')
+    # Change the size so the read runs even when both writes share a timestamp.
+    replacement.write_bytes(b'abcd')
     def during_read(source, algorithm):
         result = digest(source, algorithm)
         replacement.write_bytes(b'changed during read')
