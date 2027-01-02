@@ -1,6 +1,17 @@
 import {TONE_ICONS} from '../config/tone-icons.js';
 import {GLYPHS} from '../config/glyphs.js';
 let serial=0;
+export function suggestSiteIcon(input) {
+  const list=input.ownerDocument.createElement('datalist');
+  list.id='ll-icon-suggestions-'+(++serial);
+  const option=input.ownerDocument.createElement('option');
+  option.value='favicon';
+  option.label='Site favicon';
+  list.append(option);
+  input.after(list);
+  input.placeholder='e.g. ∿ or favicon';
+  input.setAttribute('list',list.id);
+}
 const detailManagers=new WeakMap();
 function detailManager(doc){
   let manager=detailManagers.get(doc);if(manager)return manager;
@@ -41,6 +52,7 @@ export const RIBBON_STYLE=`
 .ll-task-group>legend>.ll-output-mark{margin-inline:0;font-weight:400}
 .ll-task-group[data-ll-folded]:not(:has(.ll-group-fields>:nth-child(2)))>legend{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ll-group-fields{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 10px;min-width:0;max-width:100%}
+.ll-task-group>.ll-group-note{flex-basis:100%;font-size:max(.92em,12px);line-height:1.35;color:var(--ll-c-muted,var(--ll-panel-muted,GrayText))}
 .ll-group-fields:has([data-ll-form=swatches]){align-items:flex-start}
 .ll-task-group:has([data-ll-form=swatches])>legend{align-self:center}
 .ll-task-group .ll-field-label,.ll-task-group .field-row>label{font-size:max(.92em,12px);line-height:1.3;color:var(--ll-c-muted,var(--ll-panel-muted,GrayText))}
@@ -160,7 +172,12 @@ export function markFieldValue(field,state) {
 export function ribbonGroup(doc,info){
   const group=doc.createElement('fieldset');group.className='ll-control-group ll-task-group';group.dataset.llGroup=info.key;group.dataset.ribbonTab=info.tab;
   const legend=doc.createElement('legend');legend.textContent=info.label;
-  const fields=doc.createElement('div');fields.className='ll-group-fields';group.append(legend,fields);return group;
+  const fields=doc.createElement('div');fields.className='ll-group-fields';group.append(legend,fields);
+  if(info.note){
+    const note=doc.createElement('small');note.className='ll-group-note';note.textContent=info.note;
+    group.append(note);
+  }
+  return group;
 }
 export function ribbonFieldContainer(doc,group,info,state){
   let fields=group.querySelector('.ll-group-fields');

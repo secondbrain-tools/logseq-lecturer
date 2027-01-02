@@ -30,11 +30,21 @@ Check the graph name in both windows. In Logseq, [tag the page title](first-lect
 
 In **Publish**, clear the search, choose the matching **Lecture type** and choose **Refresh**. For **Two dice**, choose **Presentation**.
 
+## A Browser Pane has no destination
+
+Open **Problems**, select the error and choose **Open in Logseq**. For “Browser Pane 4 (untitled)”, count the Browser Panes under that Browser in outline order, including panes inside Groups and tabs that start hidden. An untitled pane is a block without a title.
+
+Choose **Page source** and [fill in the matching fields](browser-panes.md#find-a-setting-in-the-ribbon). For example, **Website** needs a **URL**. For **Local preview**, open **Connection** and set a **Port** or **Domain preset**. Remove the pane if you added it by accident. Choosing **Tab only** still requires a destination.
+
 ## A Browser Pane stays blank
 
 For a website, try **Open … in new tab**. A working external page can still refuse embedding. Switch from Embed to Browser and regenerate if you need the open action.
 
 For **Code server**, check the executable, the selected and enabled runtime, and the project within its session copy. For **Local preview**, check the actual service port. Reopen Preview after a session expires. See [Set up Live Coding](browser-panes.md#set-up-live-coding).
+
+## A Project is unavailable
+
+Refresh Publish and check the graph, selected source and exact Project ID in [Workspaces](workspaces.md). Relink moved folders. A missing Lecture override takes priority over an existing shared folder. For prepared files, check the `steps` directory and [apply Replace](project-steps.md#apply-a-step) in the intended session. After changing a binding, open Preview again. If Add reports retained files, inspect those paths before retrying.
 
 ## A service does not start
 

@@ -33,7 +33,8 @@ from app.template_architecture.materializer import GeneratedFile, check_declared
 from app.renderer.resource_bundle import snapshot_bundle
 from app.renderer.presentation import EMPTY_DELIVERY, PresentationRenderer, bind_delivery
 from app.renderer.typst_renderer import DocumentRenderer
-from app.renderer.browser import browser_pane,browser_data
+from app.renderer.browser import browser_pane
+from app.authoring.projects import planned_pages
 from app.renderer.composition_static import staged_composition
 from app.media.converters import NativeMediaProcessor
 from app.media.math import render_math,math_identity
@@ -445,7 +446,8 @@ class NativeProcessor:
                 return descriptors == current
 
         metadata=clock.metadata(prepared.plan.publication.root,prepared.plan.roots[0].settings if prepared.plan.roots else {})
-        cache_key=fingerprint({'artifactRoot':str(self.root),'sessionRoot':str(self.session_root),'resourceCache':str(self.cache_root),
+        browsers=list(planned_pages(prepared.plan.roots)) if prepared.plan.target==Target.PRESENTATION else []
+        cache_key=fingerprint({'privatePages':browsers,'artifactRoot':str(self.root),'sessionRoot':str(self.session_root),'resourceCache':str(self.cache_root),
             'epoch':prepared.snapshot.session.epoch,'snapshot':prepared.snapshot.fingerprint,
             'target':prepared.plan.target.value,'composition':prepared.resources.fingerprint,'config':self.config,
             'implementation':inputs.implementation_sha256,'compiler':inputs.compiler,'tools':descriptors,
@@ -499,12 +501,10 @@ class NativeProcessor:
             rendered_source=payload['main.typ' if document else 'index.html'].data)
         spec=None
         if prepared.plan.target==Target.PRESENTATION:
-            browsers=[]
-            def visit(node):
-                if node.source.kind=='browser-pane':browsers.append(browser_data(node))
-                for child in (*node.children,*node.notes):visit(child)
-            for node in prepared.plan.roots:visit(node)
             spec=self.sessions.specs.put(capture_runtime_spec(composition,captured,browsers=browsers))
+            # The HTML intentionally omits the private Project instructions.
+            if any(p.get('projectKey') for p in browsers):
+                desired=fingerprint([desired,spec])
         result=TargetBuild(prepared,composition,captured,media,files,metadata,desired,spec,immutable(payload),tuple(renderer_diagnostics),tuple(sorted(observed.reads)))
         # Cache pure products only: retaining PreparedTarget would pin raw video
         # bytes and an obsolete snapshot/session along with every warm entry.

@@ -35,3 +35,13 @@ test('named preview uses a runtime ID without a port or executable',()=>{
   assert.equal(browserFieldAllowed('browser_service',{browser_source:'service'}),true);
   assert.equal(browserFieldAllowed('port',{browser_source:'service'}),false);
 });
+
+test('Workspace project and runtime directory have separate settings', () => {
+  const values={browser_source:'code-server',project_source:'project'};
+  assert.equal(browserFieldAllowed('project_key',values),true);
+  assert.equal(browserFieldAllowed('project_directory',values),false);
+  assert.equal(browserFieldAllowed('project_key',{...values,browser_source:'website'}),false);
+  assert.equal(browserFieldAllowed('project_key',{browser_source:'code-server'}),false);
+  for(const action of ['continue','add','replace',null])
+    assert.equal(browserFieldAllowed('project_step',{...values,project_action:action}),['add','replace'].includes(action));
+});

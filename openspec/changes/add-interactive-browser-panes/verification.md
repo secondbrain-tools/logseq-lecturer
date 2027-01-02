@@ -8,6 +8,44 @@ The [dependency review follow-up](../separate-project-source-from-dependency-rev
 
 The combined suite retained one intermittent tray geometry failure, reproduced on the unchanged base revision. See [combined checks](#combined-checks-after-review).
 
+## Missing Browser Pane destinations
+
+The 2027-01-01 follow-up on `c95f6da` exercised both publication modes with three configured panes followed by an untitled fourth pane. The readable report identifies Browser Pane 4 and its Page source field. Separate tests cover Groups, standalone website and preview fields, and the automatic failure path. Real Tk widgets displayed the corrective action and kept the UUID in technical details. Open in Logseq addressed the offending block through an injected URL opener. No live graph was edited.
+
+In the app, `.venv/bin/python -m pytest -q -rs --basetemp="$log/fresh" tests/native/test_{browser_layout,diagnostic_text,diagnostic_locations,failure_text,cli_problems,problem_list,watcher}.py` passed 105 tests with a display. Reusing the earlier export test directory had failed during fixture setup because its generated files were read-only. The fresh run used a separate directory.
+
+`npm run test:architecture` passed 119 tests. With access to the build caches, `npm run check`, `./scripts/book.sh build` and the rendered documentation check passed. The [troubleshooting instructions](../../../user-doc/troubleshooting.md#a-browser-pane-has-no-destination) rendered with the navigation action and example. All 70 protected files matched their initial hashes. This check did not repeat release qualification.
+
+## Site icon support
+
+The 2027-01-01 follow-up on `c95f6da` implements the optional `favicon` identifier in the [Browser Pane guide](../../../user-doc/browser-panes.md#place-a-page). A site that advertises only a custom icon path keeps the default glyph. The renderer does not inspect frame contents. Regenerate previously built decks to use the new resources.
+
+- `npm run build -w logseq-plugin-lecturer` and `npm test -w logseq-plugin-lecturer` passed. The native Logseq command in [Browser ribbon coverage](#browser-ribbon-coverage) also passed. The input offered the suggestion, saved the value and displayed it after a reload.
+- `node apps/lecturer-app/tests/browser_layout.test.cjs` passed eight tests. In the app, `.venv/bin/python -m pytest -q tests/native/test_browser_layout.py` passed 28 tests. Pytest reported cleanup warnings for old temporary directories after the run.
+- `uv build --offline` produced a wheel from a fresh source distribution. Its entries passed `scripts.license_inputs.check_entries`. In the app's `tests/e2e` directory, `LECTURER_ACCEPTANCE_PYTHON="$out/venv/bin/python" ../../../../node_modules/.bin/playwright test --config production.config.mjs browser-panes.spec.mjs content-fit.spec.mjs` passed 15 cases with the installed wheel. The initial test counted Playwright request events, which omit favicon requests. Playwright also aborted those requests when intercepting session data. The corrected test uses real local HTTP endpoints for both resources and observes the server directly.
+- The site received no icon request for an unopened tab or Embed. Opening Console requested the root icon without a referrer. A second port returned HTTP 404. The tab kept its name, showed the fallback and loaded the preview. Reset restored the image. Focus, standalone labels, text icons and service revocation also passed.
+- `npm run test:ribbon -w logseq-plugin-lecturer`, `npm run check`, `node scripts/architecture-js.mjs`, the source documentation check, `./scripts/book.sh build` and the rendered documentation check passed. The 70 protected files remained unchanged. The full desktop and release suites were outside this follow-up.
+
+## Browser ribbon coverage
+
+The 2027-01-01 follow-up on `c95f6da` checked the installed field inventory in an isolated Logseq graph. Before the UI changes, a direct Browser Pane already showed Initial placement and saved Tab only. Moving a standalone pane into a Browser exposed the field. Moving it under a Group hid it. The original symptom could not be reproduced on a direct entry in this fixture. The user's graph and installed plugin were not inspected.
+
+The revised ribbon puts Tab first, shows the default placement and explains control ownership on other panes. The [settings table](../../../user-doc/browser-panes.md#find-a-setting-in-the-ribbon) covers all 14 Browser fields. No native schema or export changes were needed.
+
+- `npm test -w logseq-plugin-lecturer` passed. The focused run of `node --test --test-isolation=none tests/{ribbon-model,outline-fields,browser-fields,field-ui,additional-fields}.test.js` in the plugin passed 63 tests. The ribbon model checks the exact Browser field sets across all four explicit sources, direct and nested entries, ordinary Groups, standalone pages, custom height and Tab only.
+- After `npm run build -w logseq-plugin-lecturer`, the plugin's `tests/e2e` command `LOGSEQ_E2E_PROFILE=browser-panes ../../../../node_modules/.bin/playwright test browser-panes.spec.mjs` passed with all Browser properties in the native fixture. It checked the hints, placement order, default marker, moves, lock visibility and persistence after reload.
+- A second native run verified Browser, Focus and Embed on a standalone Browser Pane. Selecting Focus and Custom exposed the height field alongside Browser session and Page key. Selecting Fill free space hid the height field again.
+- `npm run test:ribbon -w logseq-plugin-lecturer`, `npm run check`, `node scripts/architecture-js.mjs`, both documentation checks and `./scripts/book.sh build` passed. The 70 protected files remained unchanged. The full desktop and release suites were outside this plugin follow-up.
+
+## Live address editing
+
+The 2027-01-01 follow-up on `c95f6da` exercised editing in Browser and Focus, shared live pages and session-bound previews. The private code-server project remains read-only. The address row reports the last requested host and port. The editor reveals the full requested address. Navigation within a cross-origin frame cannot be observed. Previously generated presentations need regeneration.
+
+- `node apps/lecturer-app/tests/browser_layout.test.cjs` passed eight tests. The new controller case rejected invalid hosts, ports, credentials and non-HTTP schemes without navigating.
+- A direct wheel build included obsolete files from a previous local build. The regular `uv build --offline` path built a clean wheel from a fresh source distribution. The wheel passed `scripts.license_inputs.check_entries` against the checkout and was installed in an isolated virtual environment with frozen dependencies.
+- From the app's `tests/e2e` directory, `LECTURER_ACCEPTANCE_PYTHON="$out/venv/bin/python" ../../../../node_modules/.bin/playwright test --config production.config.mjs browser-panes.spec.mjs content-fit.spec.mjs` passed all 14 cases with the installed wheel. The first run exposed a focus-loss cancellation bug. The corrected test exercised Enter, Escape, Tab, Go, reload, a second HTTP port, opening in a new tab, reset and retention of an adjacent input. Separate checks verified the unchanged hidden page, shared page, session refresh, replacement and revocation.
+- `npm run check`, `node scripts/architecture-js.mjs`, the PR dependency comparison, the source-only documentation check, `./scripts/book.sh build` and the rendered documentation check passed. The protected inventory remained identical. The presenter instructions in [the Browser Pane guide](../../../user-doc/browser-panes.md#change-an-address-during-a-presentation) match the checked controls. The full suite was not repeated for this follow-up.
+
 ## Scope and baseline
 
 Apply started on `codex/lecture-tag-actions` at `42ddc334c956727fd5008e37218076881c5e6278` following the fast-forward to `origin/main`. The untracked planning directory for this change was the only pre-existing work. The results below apply to local changes on that revision. The editor arrangement work in `add-arrange-to-outlines` has a separate scope. The implementation uses native Group identities and authored labels.

@@ -6,6 +6,7 @@ import re
 from urllib.parse import urlsplit
 
 from app.logseq.native import NativeDataError
+from .projects import reference
 
 
 def valid_host(host):
@@ -57,12 +58,16 @@ def browser_data(node):
         validate_url(url, owner)
     if port is not None and (type(port) is not int or not 0 < port <= 65535):
         raise NativeDataError('BROWSER_PORT_INVALID', owner, field='port')
-    if source == 'code-server':
+    named = reference(s, owner)
+    if named:
+        project = ''
+    elif source == 'code-server':
         validate_project(project, owner)
     elif source and not (url or port or domain or service):
-        raise NativeDataError('BROWSER_DESTINATION_REQUIRED', owner)
+        field = 'browser_url' if source == 'website' else 'port'
+        raise NativeDataError('BROWSER_DESTINATION_REQUIRED', owner, field=field)
     return dict(sourceUuid=owner, source=source, service=service, url=url, port=port, domainPreset=domain,
-                project=project, icon=s.get('browser.icon', ''))
+                project=project, icon=s.get('browser.icon', ''), **named)
 
 
 def split(node, ids):
@@ -116,7 +121,7 @@ def plan_browser(node, shared=None, slide=None):
             data = browser_data(item)
             if not standalone:
                 if not any(data[k] for k in ('url','port','domainPreset','source')):
-                    raise NativeDataError('BROWSER_DESTINATION_REQUIRED', uid)
+                    raise NativeDataError('BROWSER_DESTINATION_REQUIRED', uid, field='browser_source')
                 def static(child):
                     if child.source.kind in ('browser','browser-pane','group','slide','chapter','app-component'):
                         raise NativeDataError('BROWSER_MEMBER_INVALID', child.source.source_uuid)
@@ -130,7 +135,7 @@ def plan_browser(node, shared=None, slide=None):
                 if not session:
                     raise NativeDataError('BROWSER_SESSION_REQUIRED', uid, field='browser_page_key')
                 identity = (session, page_key)
-                binding = tuple(data[k] for k in ('source','url','domainPreset','port','project','service'))
+                binding = tuple(data[k] for k in ('source','url','domainPreset','port','project','service')) + (data.get('projectKey'),)
                 previous, occurrences = shared.setdefault(identity, (binding, set()))
                 if previous != binding or slide in occurrences:
                     raise NativeDataError('BROWSER_PAGE_CONFLICT', uid, field='browser_page_key')

@@ -57,6 +57,8 @@ class ArtifactsPage(ttk.Frame):
         self._open_path = open_path
         self._present = present
         self._rows: dict[str, ArtifactEntry] = {}
+        self.workspace_stores = []
+        self._row_stores = {}
         self._max_name_len = 0
         if self.yaml_config is not None:
             self._max_name_len = self.yaml_config.get_output_filename_max_length()
@@ -118,22 +120,30 @@ class ArtifactsPage(ttk.Frame):
 
     def refresh(self, full=True):
         """Reload the table; ``full`` reconciles the whole index first."""
-        if full:
-            self.store.load()
         selected = self.selected()
+        previous = self._destination(self.selected_store()) if selected else None
+        entries = []
+        for label, store in self.workspace_stores or [("", self.store)]:
+            if full:
+                store.load()
+            entries.extend((entry, label, store) for entry in store.get_all())
         self.table.delete(*self.table.get_children())
         self._rows.clear()
-        entries = sorted(self.store.get_all(), key=lambda e: e.created_at or "", reverse=True)
-        for entry in entries:
+        self._row_stores.clear()
+        entries.sort(key=lambda row: row[0].created_at or "", reverse=True)
+        for entry, label, store in entries:
+            if getattr(self,'lecture_filter',None) is not None and entry.identity.key not in self.lecture_filter:
+                continue
             item = self.table.insert("", "end", values=(
-                _truncate_display_name(entry.name, self._max_name_len),
+                _truncate_display_name(entry.name, self._max_name_len) + (f" · {label}" if label else ""),
                 publication_type(entry),
                 updated_text(entry.created_at),
                 status_text(entry)))
             self._rows[item] = entry
-            if selected is not None and entry.identity == selected.identity:
+            self._row_stores[item] = store
+            if selected is not None and entry.identity == selected.identity and previous == self._destination(store):
                 self.table.selection_set(item)
-        if entries:
+        if self._rows:
             self.empty.place_forget()
         else:
             self.empty.place(relx=0.5, rely=0.4, anchor="center")
@@ -158,6 +168,15 @@ class ArtifactsPage(ttk.Frame):
     def selected(self) -> ArtifactEntry | None:
         selection = self.table.selection()
         return self._rows.get(selection[0]) if selection else None
+
+    @staticmethod
+    def _destination(store):
+        writer = store.publisher.build_writer
+        return store.publisher.root, writer.root if writer else None
+
+    def selected_store(self):
+        selection = self.table.selection()
+        return self._row_stores[selection[0]] if selection else self.store
 
     def _update_actions(self):
         entry = self.selected()
@@ -185,16 +204,22 @@ class ArtifactsPage(ttk.Frame):
         if not entry or not self.yaml_config:
             self.message.set('Select a presentation first.')
             return
-        publisher=self.store.publisher
+        publisher=self.selected_store().publisher
         output=publisher.build_writer.root.parent if publisher.build_writer else None
-        live=getattr(getattr(self.winfo_toplevel(),'live_server_ui',None),'live_server',None)
+        server_ui=getattr(self.winfo_toplevel(),'live_server_ui',None)
+        live=getattr(server_ui,'live_server',None)
+        if live and live.publisher.build_writer.root.parent!=output:
+            live=None
+        if not live and server_ui:
+            live=server_ui.parked.get(output)
         ServiceWindow(self,self.yaml_config,entry.identity,output,live=live,root=publisher.root)
 
     def present(self):
         entry = self.selected()
         if entry is None:
             return
-        writer = self.store.publisher.build_writer
+        publisher = self.selected_store().publisher
+        writer = publisher.build_writer
         output_directory = writer.root.parent if writer else None
         if self._present is not None:
             # The main window's Present command: status line, Log and opening state (critique 2, N15).
@@ -203,7 +228,7 @@ class ArtifactsPage(ttk.Frame):
         from app.presentation.opening import open_detached_presentation
         enabled = self.yaml_config.get_artifact_enabled_runtimes() if self.yaml_config else ()
         try:
-            open_detached_presentation(self.store.publisher.root, entry.identity, self.config,
+            open_detached_presentation(publisher.root, entry.identity, self.config,
                                        enabled_runtimes=enabled,
                                        output_directory=output_directory)
         except Exception as error:
@@ -215,7 +240,7 @@ class ArtifactsPage(ttk.Frame):
         entry = self.selected()
         if entry is None:
             return
-        action = self.store.action(entry.identity, "document")
+        action = self.selected_store().action(entry.identity, "document")
         if action is None:
             self.message.set(f"{entry.name} has no PDF any more. Generate it again.")
             self.refresh()
@@ -238,12 +263,13 @@ class ArtifactsPage(ttk.Frame):
         entry = self.selected()
         if entry is None:
             return
+        store = self.selected_store()
         if not messagebox.askyesno(
                 "Remove from list",
                 f"Remove “{entry.name}” from the Artifacts list?\n\nThe files stay in the output folder.",
                 parent=self.winfo_toplevel()):
             return
-        self.store.remove(entry)
+        store.remove(entry)
         self.message.set(f"Removed {entry.name} from the list. Its files are unchanged.")
         self.refresh()
 

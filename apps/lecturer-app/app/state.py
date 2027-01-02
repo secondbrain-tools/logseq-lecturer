@@ -1,4 +1,6 @@
 import json
+import os
+import tempfile
 from pathlib import Path
 from typing import List, Optional, Dict, Any
 from dataclasses import dataclass, asdict, field
@@ -20,6 +22,14 @@ class AppState:
     """
 
     state_version: int = 2
+    workspace_registry_version: int = 1
+    workspace_deliveries: dict = field(default_factory=dict)
+    workspaces: dict = field(default_factory=dict)
+    active_workspace: str = ''
+    workspace_views: dict = field(default_factory=dict)
+    workspace_links: dict = field(default_factory=dict)
+    workspace_source: str = ''
+    workspace_outputs: dict = field(default_factory=dict)
     selection_notice: Optional[str] = None
 
     # Main selection type (Document, Presentation, Lecture Group)
@@ -64,6 +74,16 @@ class AppState:
 
     def __post_init__(self):
         """Initialize mutable default values."""
+        if not isinstance(self.workspaces,dict) or not all(isinstance(k,str) and isinstance(v,str) for k,v in self.workspaces.items()):
+            self.workspaces={}
+        for attr in ('workspace_links','workspace_views','workspace_outputs','workspace_deliveries'):
+            if not isinstance(getattr(self,attr),dict):
+                setattr(self,attr,{})
+        if self.active_workspace and self.active_workspace not in self.workspaces:
+            self.active_workspace=''
+            self.workspace_source=''
+            self.auto_generate=False
+            self.selection_notice="Workspace unavailable. Review the output folder and reselect the Lecture."
         if self.preview_destination not in ("single-window", "browser"):
             self.preview_destination = "single-window"
         if self.selected_groups is None:
@@ -95,6 +115,9 @@ class AppState:
         Returns:
             bool: True if successful, False otherwise
         """
+        if type(self.workspace_registry_version) is not int or self.workspace_registry_version != 1:
+            logger.error("Unsupported Workspace registry. The original state file was preserved.")
+            return False
         try:
             state_file = self.get_state_file_path()
             state_file.parent.mkdir(parents=True, exist_ok=True)
@@ -112,8 +135,14 @@ class AppState:
             for key in session_only_keys:
                 state_dict.pop(key, None)
 
-            with open(state_file, "w", encoding="utf-8") as f:
+            with tempfile.NamedTemporaryFile("w", dir=state_file.parent, encoding="utf-8", delete=False) as f:
                 json.dump(state_dict, f, indent=2, ensure_ascii=False)
+                f.flush()
+                os.fsync(f.fileno())
+            try:
+                os.replace(f.name,state_file)
+            finally:
+                Path(f.name).unlink(missing_ok=True)
 
             logger.info(f"State saved to {state_file}")
             return True
@@ -139,6 +168,10 @@ class AppState:
             if state_file.exists():
                 with open(state_file, "r", encoding="utf-8") as f:
                     state_dict = json.load(f)
+                version = state_dict.get("workspace_registry_version", 1)
+                if type(version) is not int or version != 1:
+                    return cls(workspace_registry_version=version, export_directory=default_export_dir,
+                               selection_notice="Unsupported Workspace registry. Use a matching app version. Settings cannot be saved.")
                 state_dict.setdefault("state_version", 1)
 
                 # Create instance with loaded data

@@ -8,13 +8,21 @@ Use the matching app and plugin and run **Install schema** in the graph. The ser
 
 1. Open **Settings → Services → Configure and check…**. Select **Code Server** and choose **Local**. Use **Browse…** if the program is outside the app's search path. Keep the arguments and leave the host port at `0` for an automatic loopback port.
 2. **Only approve software and projects you trust.** The built-in editor runs without a password on this computer and can execute commands as you. Keep the port private. Select **Enable on this computer**, review the command and choose **Review and save**. Repeat for **Vite**.
-3. Choose **Check all**. To test the installed example, select **Vite** and choose **Test start…**. Confirm that Lecturer may start the saved services. Wait for the message that the temporary session stopped. Close the window and save Settings.
+3. Select **Vite** and choose **Test start…**. If the button is disabled, follow the hint below it. Confirm the editor and preview test. Lecturer checks both saved configurations before starting either program. Look for **Ready · test finished and stopped** under **Last check**. Close the window and save Settings.
 4. In Logseq, add both `code-server` and `vite` to the Lecture's [Composition](app-components.md#manage-artifact-selections-in-logseq). **Declared files may appear in the generated output.** Keep credentials, private material and future solutions out of the runtime resources.
 5. On a Slide, add an empty [Browser](browser-panes.md). Open **More settings → Live Coding**. Set **Relative project folder** to `demo`, select **Presentation service** as the preview source and keep **Service ID** at `vite`. Choose **Create live coding pair** once. Check that the Editor and Preview children were saved.
 6. Generate the Presentation. Select the Lecture in **Publish** and choose **Services…** to inspect the last completed output. Check that both services are enabled and selected with **Use for this Lecture**. Save any changes for each row. Select **Vite** and choose **Test start…** to rehearse with a temporary copy of the generated project. Once the test stops, open **Preview**.
 7. Open `index.html` in the Editor, change “Hello, class!” and save. Check the heading in the Preview pane. Both programs use one temporary project copy. **Save a separate copy of any edits you need before ending the session or replacing the slides.** The original example stays unchanged.
 
+To try just the editor, review and enable **Code Server** and choose **Test start…** on its row. The test stops automatically. To work in the editor, include `code-server` in Composition, add a Browser Pane with **Page source → Code server** and **Connection → Project directory** set to `demo`, generate and open **Preview**.
+
+Use **Check saved** or **Check all** when you only want to inspect prerequisites. Neither step is required before a test. **Enabled** grants permission on this computer. Use **Review and save** to confirm the exact launch settings, including any edits.
+
 Keep a single editor project for a paired preview. The editor alone can use `.` for the whole runtime directory. The Vite pair needs a dedicated subfolder with `index.html`. The folder name is relative to the editor runtime. It cannot import an arbitrary directory from your computer.
+
+## Test a Workspace project
+
+When a Lecture uses a Workspace project, **Test start…** in its Services window is disabled for the editor and its paired preview. Select the Project in [Workspaces](workspaces.md) and choose **Test project…** so you can review the exact folder. Select a prepared step if prompted. Review the folder and requested services. Only run trusted examples. The test starts the reviewed local services with a disposable copy. It leaves the active demonstration alone. For Vite, use a dedicated web folder with an `index.html`. Use Local execution for Workspace projects. Docker and external service profiles cannot open these folders.
 
 ## Choose a different application
 

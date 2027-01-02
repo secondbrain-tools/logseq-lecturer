@@ -1,6 +1,6 @@
 {
   "pluginId": "logseq-lecturer",
-  "version": 31,
+  "version": 33,
   "properties": [
     {
       "key": "outputs",
@@ -2677,14 +2677,34 @@
           "presentation"
         ],
         "activation": {
-          "any": [
+          "all": [
             {
-              "property": "browser_source",
-              "exists": false
+              "any": [
+                {
+                  "property": "browser_source",
+                  "exists": false
+                },
+                {
+                  "property": "browser_source",
+                  "equals": "code-server"
+                }
+              ]
             },
             {
-              "property": "browser_source",
-              "equals": "code-server"
+              "any": [
+                {
+                  "property": "project_source",
+                  "exists": false
+                },
+                {
+                  "property": "project_source",
+                  "equals": "directory"
+                },
+                {
+                  "property": "browser_source",
+                  "exists": false
+                }
+              ]
             }
           ]
         },
@@ -15953,6 +15973,275 @@
       "apiKey": "logseq_lecturer_browser_service"
     },
     {
+      "key": "project_source",
+      "label": "Project source",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "directory",
+          "label": "Runtime directory",
+          "help": "Runtime directory — Use a runtime directory or a named Project configured locally under Workspaces.",
+          "uuid": "a677ef73-0958-5669-96ce-b6adb24306c3"
+        },
+        {
+          "key": "project",
+          "label": "Workspace project",
+          "help": "Workspace project — Use a runtime directory or a named Project configured locally under Workspaces.",
+          "uuid": "ef621a55-3492-5d33-aafd-bcbee3c729f7"
+        }
+      ],
+      "export": {
+        "target": "presentation",
+        "path": "browser.projectSource",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Use a runtime directory or a named Project configured locally under Workspaces."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "property": "browser_source",
+          "equals": "code-server"
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.projectSource"
+        },
+        "units": "not-applicable"
+      },
+      "apiKey": "logseq_lecturer_project_source"
+    },
+    {
+      "key": "project_key",
+      "label": "Project ID",
+      "type": "default",
+      "cardinality": "one",
+      "export": {
+        "target": "presentation",
+        "path": "browser.projectKey",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Enter a portable Project ID such as sampling. Choose the folder in Workspaces."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "all": [
+            {
+              "property": "browser_source",
+              "equals": "code-server"
+            },
+            {
+              "property": "project_source",
+              "equals": "project"
+            }
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.projectKey"
+        },
+        "units": "not-applicable"
+      },
+      "apiKey": "logseq_lecturer_project_key"
+    },
+    {
+      "key": "project_action",
+      "label": "Project action",
+      "type": "default",
+      "cardinality": "one",
+      "choices": [
+        {
+          "key": "replace",
+          "label": "Replace",
+          "help": "Replace — Leave unset for ordinary Projects. Replace can discard live work. Add keeps existing files. Continue uses the current copy.",
+          "uuid": "39b6e238-57ff-54f0-b6bd-7fe9d60b223c"
+        },
+        {
+          "key": "add",
+          "label": "Add",
+          "help": "Add — Leave unset for ordinary Projects. Replace can discard live work. Add keeps existing files. Continue uses the current copy.",
+          "uuid": "1e68dfec-71f9-56ef-8252-6dce33b3c815"
+        },
+        {
+          "key": "continue",
+          "label": "Continue",
+          "help": "Continue — Leave unset for ordinary Projects. Replace can discard live work. Add keeps existing files. Continue uses the current copy.",
+          "uuid": "4dc50bda-1742-5e77-aed1-d46701a7195e"
+        }
+      ],
+      "export": {
+        "target": "presentation",
+        "path": "browser.projectAction",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Leave unset for ordinary Projects. Replace can discard live work. Add keeps existing files. Continue uses the current copy."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "all": [
+            {
+              "property": "browser_source",
+              "equals": "code-server"
+            },
+            {
+              "property": "project_source",
+              "equals": "project"
+            }
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.projectAction"
+        },
+        "units": "not-applicable"
+      },
+      "apiKey": "logseq_lecturer_project_action"
+    },
+    {
+      "key": "project_step",
+      "label": "Step",
+      "type": "default",
+      "cardinality": "one",
+      "export": {
+        "target": "presentation",
+        "path": "browser.projectStep",
+        "legacy": []
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Enter a prepared step ID such as 01-starter. Confirm the change in the desktop app."
+      },
+      "authoring": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "all": [
+            {
+              "all": [
+                {
+                  "property": "browser_source",
+                  "equals": "code-server"
+                },
+                {
+                  "property": "project_source",
+                  "equals": "project"
+                }
+              ]
+            },
+            {
+              "property": "project_action",
+              "oneOf": [
+                "add",
+                "replace"
+              ]
+            }
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.projectStep"
+        },
+        "units": "not-applicable"
+      },
+      "apiKey": "logseq_lecturer_project_step"
+    },
+    {
       "key": "document_contents",
       "label": "Document contents",
       "type": "checkbox",
@@ -19417,7 +19706,11 @@
         "browser_session",
         "browser_page_key",
         "browser_source",
-        "browser_service"
+        "browser_service",
+        "project_source",
+        "project_key",
+        "project_action",
+        "project_step"
       ],
       "description": "Browser-pane export metadata. The extension does not launch servers or embed sites.",
       "uuid": "91d989da-da19-5d52-a7db-55446dc4f137"

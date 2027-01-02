@@ -15,6 +15,7 @@ SHORTCUTS = (
     ("Shift+click", "Check or uncheck every Lecture from the last clicked one"),
     ("F5", "Refresh from Logseq"),
     ("Ctrl+1 … Ctrl+4", "Show the Publish, Artifacts, Problems or Log tab"),
+    ("Ctrl+5", "Manage Workspaces"),
     ("Ctrl+,", "Open Settings"),
     ("Ctrl+Q", "Quit"),
 )

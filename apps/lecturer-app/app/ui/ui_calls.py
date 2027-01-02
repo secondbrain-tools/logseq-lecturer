@@ -73,6 +73,21 @@ class UiCalls:
             self.selection=NativeSelection(self.repository).refresh()
         return self.selection
 
+    def workspace_pages(self, identity):
+        from app.logseq.snapshot import SnapshotAcquirer
+        from app.authoring.boundary import validate_model
+        from app.authoring.resolver import SettingsResolver
+        from app.authoring.structure import build_publication
+        from app.authoring.native_adapter import NativeAdapter
+        from app.authoring.projects import planned_pages
+        snapshot=SnapshotAcquirer(self.repository,target='presentation').capture_once(identity)
+        structure=build_publication(snapshot)
+        profile=NativeAdapter(snapshot).node(snapshot.profile)[0] if snapshot.profile is not None else None
+        settings=SettingsResolver(structure.publication,target='presentation',profile=profile)
+        plan=validate_model(snapshot,['presentation'],settings_for=settings,metadata_only=True,
+                            structure=structure).plans['presentation']
+        return [page for page in planned_pages(plan.roots) if page.get('projectKey')]
+
     def reload_schema(self):
         schema=self.repository.reload_schema()
         with self._selection_lock:
@@ -222,6 +237,17 @@ class UiCalls:
         results=[outcome.result for outcome in outcomes]
         exported=[NativeSelection.identity(outcome.key) for outcome in outcomes]
         self._refresh_outputs(exported, results)
+        if getattr(state,'active_workspace',''):
+            # Retain the source even if the group subsequently loses this Lecture.
+            index=dict(self.app_state.workspace_deliveries)
+            for identity in exported:
+                entry=self.artifact_store.get(identity)
+                if entry:
+                    record=dict(workspace=state.active_workspace,source=state.workspace_source,
+                                directory=str(Path(state.export_directory).absolute()),lecture=identity.key,
+                                delivery=entry.generation_id)
+                    index['|'.join((state.active_workspace,state.workspace_source,record['directory'],identity.key))]=record
+            self.app_state.workspace_deliveries=index
         return results
 
     def _refresh_outputs(self, exported, results):

@@ -41,7 +41,9 @@
     "lecture-names-authoring-extension.json": "3757b5e92a362f12ed461f3971197e06b6d2095d7ba2822d248c3d4e70956934",
     "figure-captions-authoring-extension.json": "a28ba47400fc7bc9a1daf288f4c3f13c5eaaa796158bab6eb27b4f2f52dac7f0",
     "browser-panes-authoring-extension.json": "569b73fdbe03f13736c864bea99808b177c49517c28212a45981b1e6275e26e1",
-    "presentation-services-authoring-extension.json": "7d865c67690b9d8a76af7f4888967f6465abafeb59725fd2bb62a521fb64df13"
+    "presentation-services-authoring-extension.json": "7d865c67690b9d8a76af7f4888967f6465abafeb59725fd2bb62a521fb64df13",
+    "workspace-projects-authoring-extension.json": "f0ab3fe4e2868d5060c847c713a099dc81aae0eaccc731e3f64125979abb5b91",
+    "project-steps-authoring-extension.json": "fc9ebec618dbff01e7c53c5e08a3fc67daaeddcee82b76f25d182745f593fd44"
   },
   "authoringExtensions": [
     "media-backgrounds-v1.json",
@@ -64,6 +66,8 @@
     "lecture-names-authoring-extension.json",
     "figure-captions-authoring-extension.json",
     "browser-panes-authoring-extension.json",
-    "presentation-services-authoring-extension.json"
+    "presentation-services-authoring-extension.json",
+    "workspace-projects-authoring-extension.json",
+    "project-steps-authoring-extension.json"
   ]
 }

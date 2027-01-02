@@ -4,6 +4,8 @@ Before sharing your screen, choose [Present](present.md#choose-an-action) to che
 
 For a live demonstration, [check the services](presentation-services.md#control-a-demonstration), then [switch tabs, group pages and resize splits](browser-panes.md#present-and-rearrange).
 
+For a live exercise, [apply Project steps from the desktop](project-steps.md#apply-a-step). Save edits you need to keep before replacing a copy or closing the session.
+
 ## Keyboard shortcuts
 
 | Key | What it does |

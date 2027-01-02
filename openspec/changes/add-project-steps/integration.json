@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "change": "add-project-steps",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "c64229e80aed7a975aa594473261909503c41f8e1f7ac1d9369d9fc1d95f15ef"
+    },
+    {
+      "path": "README.md",
+      "sha256": "33e616a3df5695a03e86f7bbfb63f8852b53d635c5d022d73a8b7a15b53c7af4"
+    },
+    {
+      "path": "architectural-decisions/ADR-project-steps-001.md",
+      "sha256": "c84fad72eb4e141fde30dbfe4dd46cfa3d8f3dd822367da053da1b3ab32e591e"
+    },
+    {
+      "path": "architectural-decisions/ADR-workspaces-001.md",
+      "sha256": "30a59b29d6322cb123a845d58f81fa06ec8ff8bf23b41da2044257155301ee56"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "c45033581070ab49b5f45da287a537a6f493449babe788c5c1db4ba9cef3a217"
+    },
+    {
+      "path": "design.md",
+      "sha256": "1cd8e83ba9157c4758c49390205ac13ea71fd392a3a935a1dab3aed413bc642e"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "eb370d7251e337c886c984a01162930d694dc1a0b3d86c2e33c427b6c6074bfa"
+    },
+    {
+      "path": "evidence/protected-snapshot-before.sha256",
+      "sha256": "50a4f3c00a9f8bd067ec5f59ec9661894092e5db2967121be99ca4a0eed45b39"
+    },
+    {
+      "path": "future-concept.md",
+      "sha256": "a87cfe8f98cc1fc131fadd046016759fa7beb5d54985e47e650cf2872decbe92"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "45ac8e604c40e1dbd4a289da408fce5b6461f58e8b343b42e9bc69adb098bb0d"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "bac8e97bad8b0eaa67a9bac7c63ab439313a4f2fa74f259195c3472ea4c54ecd"
+    },
+    {
+      "path": "specs/presentation-selection/spec.md",
+      "sha256": "fd80d9d6256db51e38a2816251e8d0c7fae87b3d2a6ca57fbeb0cc9b4954412a"
+    },
+    {
+      "path": "specs/project-steps/spec.md",
+      "sha256": "d519262de4795aef2c747eedc4682a3dad3250ee0607d5c7d09652313ba5a68a"
+    },
+    {
+      "path": "specs/workspaces/spec.md",
+      "sha256": "2fc569b14792214a02a9951c5e3063bb298ea7802c90836f0abd4d1aa0a474df"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "af6c2199bf932ece7d7f95010e18c86fcbf59e755f314f898683b95987651717"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "a2ea38be002c6999312d4223d7f301da8f0fd195d020d465e6159db738a682dc"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "Separate authorization is pending for the workspaces, project-steps and presentation-selection deltas. See design.md#publication-and-reconciliation.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "The model, decisions, contracts and implementation map await authorized publication. See domain-model-changes.md#consequences-and-publication-mapping, architectural-decisions.md#records-and-publication-mapping and design.md#prepared-integration-text.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Reconcile the catalog, glossary, decision indexes, API and configuration references and handbook navigation after publication as mapped in design.md#publication-and-reconciliation. See verification.md for qualification limits.",
+    "files": [],
+    "references": []
+  }
+}

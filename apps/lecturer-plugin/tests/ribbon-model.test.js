@@ -21,6 +21,31 @@ test('layout always precedes appearance and behavior, independent of schema fiel
  const model=make('group',{slide_layout:'columns'});model.all.reverse();
  assert.deepEqual(ribbonModel(schema,model).tabs.filter(t=>['tag','layout','appearance','behavior'].includes(t.key)).map(t=>t.key),['layout','appearance','behavior']);
 });
+test('Browser ribbons expose all applicable settings at their respective outline levels',()=>{
+ const direct={$insideBrowser:true,$context:['browser']},nested={$insideBrowser:true,$context:['group']};
+ const fields=(type,values,expected)=>{
+  const ribbon=ribbonModel(schema,make(type,values));
+  const keys=ribbon.tabs.flatMap(tab=>tab.fields.filter(p=>p.export?.path?.startsWith('browser.')).map(p=>p.key));
+  assert.deepEqual(keys.sort(),[...expected].sort());
+  return ribbon;
+ };
+ const tab=['browser_initial','browser_locked'],display=['browser_display','browser_size','browser_session'];
+ const page=['browser_source','browser_page_key','icon'];
+ fields('browser',{},display);
+ fields('browser-pane',{browser_size:'custom',browser_source:'website'},[...display,'browser_height',...page,'browser_url']);
+ fields('group',direct,tab);
+ fields('group',nested,[]);
+ fields('group',{},[]);
+ const grouped=fields('browser-pane',{...nested,browser_source:'service'},[...page,'browser_service']);
+ assert.match(grouped.search.find(i=>i.property.key==='browser_initial').hint,/on the Group/);
+ const spare=fields('browser-pane',{...direct,browser_source:'website',browser_initial:'tab'},[...page,'browser_url','browser_initial']);
+ assert.match(spare.search.find(i=>i.property.key==='browser_locked').hint,/Choose Shown/);
+ for(const [browser_source,connection] of [['preview',['domain_preset','port']],['code-server',['project_directory','project_source']]]){
+  const ribbon=fields('browser-pane',{...direct,browser_source},[...page,...tab,...connection]);
+  assert.deepEqual(ribbon.groups[0].fields.map(p=>p.key),tab);
+  assert.deepEqual(ribbon.tabs.find(t=>t.key==='connection').fields.map(p=>p.key),connection);
+ }
+});
 test('media tabs use local detected content and mixed media has one primary position',()=>{
  const model=make('block',{$content:['image','video','code','diagram']});const r=ribbonModel(schema,model);
  assert.deepEqual(r.tabs.filter(t=>['image','video','code','diagram'].includes(t.key)).map(t=>t.key),['image','video','code','diagram']);

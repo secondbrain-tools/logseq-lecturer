@@ -17,10 +17,12 @@
 - [Choose and customize a Theme](themes.md)
 - [Lay out a PDF handout](handout.md)
 - [Present live web pages](browser-panes.md)
+- [Introduce prepared files](project-steps.md)
 - [Add interactive components](app-components.md)
 
 # Generate and present
 
+- [Organize a course, talk or workshop](workspaces.md)
 - [Generate, preview and update slides](present.md)
 - [Prepare presentation services](presentation-services.md)
 

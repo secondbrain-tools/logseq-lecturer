@@ -412,3 +412,19 @@ def test_shell_reports_reduced_slide_content_below_problem_messages():
     assert "'Slide content reduced to '" in SHELL
     # Problem messages render first; the fitting notice is only the fallback.
     assert 'problem??fitNotice' in SHELL
+
+
+def test_opening_a_second_output_keeps_first_server_cookie(preview, tmp_path):
+    publisher, first, _ = preview
+    second = NativePreviewService(publisher, state_root=tmp_path / 'other-state').start()
+    try:
+        http = opener()
+        for server in (first, second):
+            with http.open(server.open_publication(IDENTITY)) as response:
+                shell = json.loads(re.search(rb'const context=(\{.*?\}),client=', response.read(), re.S)[1])
+                if server is first:
+                    resource = first.url + shell['initial']['url']
+        with http.open(resource) as response:
+            assert response.status == 200
+    finally:
+        second.close()

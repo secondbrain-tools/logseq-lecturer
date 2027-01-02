@@ -2,11 +2,38 @@
 
 ## Apply conclusion
 
-The local app, plugin and reference modules implement the editor and preview example, reusable service declarations, provider selection, rehearsal and desktop controls. The real local pair and independent HTTP attachment passed. Docker container qualification remains open under task 3.3. No image download was authorized. The native release wrapper lacked an AppImage. These results do not grant release approval or close this change.
+The local app, plugin and reference modules implement the editor and preview example, reusable service declarations, provider selection, rehearsal and desktop controls. The real local pair and independent HTTP attachment passed. The [Docker qualification](#docker-qualification-on-2027-01-02) passed for code-server with local Vite. The native release wrapper lacked an AppImage. These results do not grant release approval or close this change.
 
 The [dependency review follow-up](../separate-project-source-from-dependency-review/verification.md) resolved the pending inventory approval on 2027-01-01. Release qualification remains separate.
 
 The combined suite retained one intermittent tray geometry failure, reproduced on the unchanged base revision. See [combined checks](#combined-checks-after-review).
+
+## Docker qualification on 2027-01-02
+
+The follow-up to [task 3.3](tasks.md) used the local checkout at `c95f6da` with the pending Browser Pane, Presentation service, Workspace and desktop changes. Docker Engine 29.10.2 on Linux amd64 used the local Unix socket. The editor image was absent initially. Explicit preparation with `docker pull codercom/code-server:4.109.2` returned `sha256:1b84cd817fe8eb1159323ae9d2f29b3c70c6ccd44958d651a94900cf7f0ff9c4`. Vite 7.3.8 was installed under a temporary prefix. With that installation on PATH and Chromium available, the following command passed 49 tests without skips.
+
+```sh
+cd apps/lecturer-app
+export LECTURER_TEST_DOCKER_ENGINE=1
+export LECTURER_TEST_DOCKER_IMAGE=codercom/code-server:4.109.2
+export LECTURER_TEST_LIVE_EDIT=1
+.venv/bin/python -m pytest -q -rs --tb=short tests/native/test_{docker_services,service_providers,presentation_services,runtime_sessions}.py
+```
+
+- The [Docker tests](../../../apps/lecturer-app/tests/native/test_docker_services.py) exercised a successful disposable test start and cancellation immediately after an actual start. Inspection of the running presentation confirmed the approved local image, host user, unprivileged mode, a dedicated network, one writable session mount at `/workspace` and an automatically assigned host port on `127.0.0.1`. The start command uses `--pull=never`. The host network was left connected.
+- Chromium opened the real editor through the translated folder URL. Saving `index.html` through the workbench updated local Vite. A second write inside the container also reached Vite. The published file hashes were unchanged. Expiry stopped Vite and released the labeled container and network.
+- A child process exited after Docker created the container but before the journal recorded its ID. A separate run exited with the editor active. A fresh controller recovered both sessions. An independent test container using the same image remained running until explicit test teardown. The initial child fixture regenerated the test Lecture UUID on import. Passing the original identity to the child corrected both recovery cases.
+- A fresh wheel built with `uv build --offline --wheel` was installed with `uv pip install --offline --no-deps` in a temporary Python 3.13 environment using the app environment for dependencies. The isolated copy of `test_docker_services.py` passed all 13 tests with the same options. The imported provider came from the installed wheel. `npm run check` and Ruff on the changed test file passed.
+
+This qualification covers the bundled presentation exercise with Docker code-server and local Vite. Workspace Projects still require local execution. The final Docker inventory contained no Lecturer containers or networks and no containers from the test image. The prepared image remains in the local cache. The graphical image-download dialog, other Docker hosts and the release AppImage were outside this run.
+
+## Test start prerequisites
+
+The 2027-01-01 follow-up on `c95f6da` exercised the saved test action in Settings and the captured Lecture path. The Tk test reproduces an enabled editor with no reviewed profile. It verifies the hint, the absence of a confirmation, the effect of saving and editing and the result on the selected row. A simulated success tests the widget transition. A missing executable exercises the actual failure path. The first combined run timed out during Tk finalization. The fixture now collects earlier Tk objects on the main thread and waits using the Tk event loop.
+
+With the test installation of Vite on PATH, `.venv/bin/python -m pytest -q -rs --basetemp="$log/test2" tests/native/test_{config_editor,service_providers,docker_services,presentation_services,runtime_sessions}.py` in the app passed 63 cases. Two opt-in Docker checks were skipped. The real local pair started and stopped. Negative controls showed that a missing final program or failed version probe prevents even the editor from starting. The tests also cover disabled or unselected dependencies, missing review and conflicting fixed ports.
+
+`npm run check`, `npm run test:architecture`, `./scripts/book.sh build` and the rendered documentation check passed. The [operator instructions](../../../user-doc/presentation-services.md#try-the-included-exercise) cover both a single editor and the pair. All 70 protected files matched the initial inventory. This follow-up did not repeat the full release suite.
 
 ## Scope and protected material
 
@@ -21,7 +48,7 @@ The review on 2026-12-31 covered six failures in the combined local implementati
 - `test_presentation_services.py` opens live and pinned views of the same generation with the same cookie and different selections. A live poll and both renewals preserve the two session IDs and their separate permissions. The older deck request uses a same-origin referrer. A failing executable starts once across a read, a renewal and another read. A new desktop opening permits one further attempt.
 - The same module checks missing and cyclic dependencies alongside an available independent service. `test_service_providers.py` withdraws and restores the URL for a domain preset when its provider loses and regains readiness.
 - A Lecture rehearsal starts the captured code-server and Vite project from verified resources. The generated hashes stay unchanged. A missing folder and a runtime root used as the web project fail before starting a dependency. A mismatched digest also fails. The Logseq pair fixture now saves `demo`.
-- `test_docker_services.py` simulates failed release at shutdown and on recovery. The desktop reports the outstanding service after the session is gone. Recovery preserves its journal. The real engine inspection passed without a pull. Task 3.3 remains open.
+- `test_docker_services.py` simulates failed release at shutdown and on recovery. The desktop reports the outstanding service after the session is gone. Recovery preserves its journal. The real engine inspection passed without a pull. Task 3.3 was still open at this stage.
 
 With the installed browser cache, code-server and Vite available, the following run in an isolated Xephyr and KWin desktop passed 248 cases and skipped the one preloaded-image case. It includes a real Chromium edit and save in the local editor and verification of the served result in Vite.
 

@@ -12,8 +12,9 @@
     const endpoint='/api/session/'+context.graphKey+'/'+context.publicationUuid+'/'+context.generationId;
     const pin=new URLSearchParams(location.search).get('pin');
     const scope=pin && uuid.test(pin) ? '?pin='+pin : '';
-    let stopped=false,timer,expiry,request=0;
+    let stopped=false,timer,expiry,stepTimer,request=0;
     function revoke(){
+      clearTimeout(stepTimer);
       clearTimeout(expiry);
       window.LecturerSession.current=null;
       document.documentElement.dataset.lecturerSession='unavailable';
@@ -34,8 +35,11 @@
       const config=await response.json();
       if(stopped||sequence!==request)return;
       if(config.graphKey!==context.graphKey||config.publicationUuid!==context.publicationUuid||config.generationId!==context.generationId||config.state!=='active'||!Number.isFinite(config.expiresAt)||config.expiresAt*1000<=Date.now())throw Error('Runtime session context mismatch');
+      clearTimeout(stepTimer);
       clearTimeout(expiry);
       window.LecturerSession.current=config;
+      // Desktop approvals can switch the editor between regular lease renewals.
+      if(config.projectSteps)stepTimer=setTimeout(()=>refresh().catch(()=>{}),2000);
       expiry=setTimeout(revoke,Math.min(2147483647, config.expiresAt*1000-Date.now()));
       document.documentElement.dataset.lecturerSession='ready';
       window.dispatchEvent(new CustomEvent('lecturer-session-config',{detail:config}));

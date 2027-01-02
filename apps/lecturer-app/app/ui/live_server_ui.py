@@ -13,6 +13,7 @@ class LiveServerUI:
         self.app=app_instance;self.export_dir=export_dir_var;self.log_text=log_text;self.auto_generator=auto_generator;self.on_status=on_status;self.live_server=None;self._processor=None
         self._ui_thread = current_thread()
         self.preview_window = PreviewWindow()
+        self.parked = {}
 
     def _server_changed(self, message=None):
         # Preview can start the server on a worker. The connection timer
@@ -47,9 +48,25 @@ class LiveServerUI:
         self.live_server=None;self._processor=None;self.auto_generator.live_server=None
         self._server_changed(message)
 
+    def close_workspaces(self):
+        for server in self.parked.values():
+            server.close()
+            self.app.uiCalls.preview_wakeups.discard(server)
+        self.parked.clear()
+
     def is_live_server_running(self):
         server = self.live_server
         return server is not None and server.server is not None
+
+    def park_workspace(self, directory):
+        if self.is_live_server_running():
+            previous=self.live_server.publisher.build_writer.root.parent
+            if previous==Path(directory).absolute():
+                return
+            self.parked[previous]=self.live_server
+        self.live_server=self.parked.pop(Path(directory).absolute(),None)
+        self.auto_generator.live_server=self.live_server
+        self.update_live_server_status()
 
     def update_live_server_for_new_directory(self):
         if self.is_live_server_running():
@@ -76,6 +93,8 @@ class LiveServerUI:
         self.ensure_live_server_for_current_selection()
         server = self.live_server
         key = publication_identity(identity)
+        if hasattr(self.app,'workspaces'):
+            config=self.app.workspaces.opening(key,self.export_dir.get(),config)
         options = dict(enabled_runtimes=self.app.yaml_config.get_artifact_enabled_runtimes(),
                        **opening_options(config, key))
         if destination == "single-window":

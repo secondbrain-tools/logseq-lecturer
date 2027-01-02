@@ -68,6 +68,8 @@ Further paths are relative to `apps/lecturer-app/app`. Extend `authoring/browser
 
 ### Check and Prepare presentation services in Publishing
 
+The desktop uses the saved Opening and dependency order to explain blocked tests without I/O. It tracks edits separately and records each test result against the requested service. After confirmation, the catalog verifies the prepared project copies and applies the same provider checks as Check saved across the selected chain before launching any service. Final launch authorization and readiness checks remain in the session adapter. Cover the button states with Tk, failed dependencies with provider tests and the operator sequence in the service guide. No model or decision change is needed.
+
 The policy in `application/presentation_services.py` validates declarations and profiles, orders dependencies and computes the authorized selection. The check handler accepts an inspection function and returns an observation per ID. The desktop and server compose the concrete operations under the [check](specs/presentation-services/spec.md#requirement-check-presentation-services), [preparation](specs/presentation-services/spec.md#requirement-prepare-presentation-services) and [provider](specs/presentation-services/spec.md#requirement-respect-provider-ownership-and-readiness) contracts.
 
 | Application operation | Concrete binding |

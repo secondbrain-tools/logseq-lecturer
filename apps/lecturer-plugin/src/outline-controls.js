@@ -3,7 +3,7 @@ import {structureAction} from './structure-actions.js';
 import {saveTextOnLeave} from './ribbon-text-input.js';
 import {formattingEntry,codeDetail} from './formatting-presentation.js';
 import {ribbonModel,ribbonPosition,fieldValueState,ribbonPlacement,ribbonFieldLabel,ribbonFieldSize,ribbonChoiceLabel,ribbonHelpProperty,ribbonSelectState,ribbonFieldUsesNativeEditor,ribbonControl,ribbonFieldScope,ribbonRetiredValues,ribbonEmptyLabel} from './ribbon-model.js';
-import {ribbonNavigation,markFieldValue,updateTabIndicator,ribbonGroup,ribbonFieldContainer,updateDetailIndicators,disposeRibbonDetails,ribbonChoiceControl,placeValueWord,ribbonAlignGrid,linkTool,decorateRibbonGroup,markFieldScope,arrangeRibbonGroups,retiredValuesNotice} from './ribbon-view.js';
+import {ribbonNavigation,markFieldValue,updateTabIndicator,ribbonGroup,ribbonFieldContainer,updateDetailIndicators,disposeRibbonDetails,ribbonChoiceControl,placeValueWord,ribbonAlignGrid,linkTool,decorateRibbonGroup,markFieldScope,arrangeRibbonGroups,retiredValuesNotice,suggestSiteIcon} from './ribbon-view.js';
 import {linkedEdit,linearInDocument,linearControl,joinPlan,joinDescription,captionDraftOpen} from './ribbon-linking.js';
 import {completeLength} from './authoring-contract.js';
 import {retiredInputDiagnostics} from './authoring-scope.js';
@@ -1121,6 +1121,7 @@ export class OutlineControls {
         const input=el(this.doc,spec.ui?.multiline||spec.validation==='json-object'?'textarea':'input');if(input.tagName!=='TEXTAREA')input.type=spec.type==='date'?'date':spec.type==='number'?'number':spec.type==='url'?'url':'text';if(spec.type==='number')input.step=spec.integer?'1':'any';input.value=state.drafts.get(spec.key)?.input??value??'';input.setAttribute('aria-label',spec.label);if(spec.min!=null)input.min=spec.min;if(spec.max!=null)input.max=spec.max;if(spec.validation==='length'&&!input.placeholder)input.placeholder='e.g. 2em';wrap.append(input);
         // fill-slide-footer-from-publication: an empty footer text follows the profile or the Template.
         if(/^footer_(left|center|right)$/.test(spec.key))input.placeholder=ribbonEmptyLabel(spec);
+        if(spec.key==='icon')suggestSiteIcon(input);
         if(spec.key==='app_component_app_id')showAppIdSuggestions(input,model.suggestedAppIds??[]);
         if(spec.type==='date')input.addEventListener('change',()=>immediate(spec,input.value));
         else {

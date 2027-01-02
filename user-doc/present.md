@@ -24,6 +24,8 @@ Ready to present? [Present your slides](present-live.md) covers keyboard shortcu
 
 ## Find and select Lectures
 
+Use the header switcher to choose a [Workspace](workspaces.md) for a course or workshop. **No workspace** restores your independent selection.
+
 Choose **Presentation**, **Document** or **Lecture group** under **Lecture type**. Use **Search** to narrow the list. Click one row and Shift-click another to check a range. **Select all** and **Select none** affect the rows shown.
 
 In **Presentation**, turn on **Group by parent page** to browse the Logseq hierarchy. Expand a group or use the buttons beside the switch to open or close all groups. Search opens matching groups until you clear it. A Presentation on a block appears under its page. Look under **Ungrouped** for top-level items.

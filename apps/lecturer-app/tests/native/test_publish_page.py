@@ -271,7 +271,7 @@ def test_menu_bar_offers_every_window_action_with_accelerators(app):
     menus = {label: window.nametowidget(menubar.entrycget(i, 'menu')) for i, label in enumerate(_menu_labels(menubar))}
     assert _menu_labels(menus['File']) == ['Settings…', 'Quit']
     assert menus['File'].entrycget(0, 'accelerator') == 'Ctrl+,'
-    assert _menu_labels(menus['View']) == ['Publish', 'Artifacts', 'Problems', 'Log']
+    assert _menu_labels(menus['View']) == ['Publish', 'Artifacts', 'Problems', 'Log', 'Workspaces']
     assert [menus['View'].entrycget(i, 'accelerator') for i in range(4)] == ['Ctrl+1', 'Ctrl+2', 'Ctrl+3', 'Ctrl+4']
     assert _menu_labels(menus['Logseq']) == ['Refresh', 'Reload schema', 'Connection details…']
     assert _menu_labels(menus['Publish']) == ['Generate', 'Preview', 'Present', 'Open PDF',
@@ -288,7 +288,7 @@ def test_menu_bar_offers_every_window_action_with_accelerators(app):
 def test_tabs_at_the_top_include_artifacts(app):
     window, _ui = app
     tabs = [window.notebook.tab(tab, 'text') for tab in window.notebook.tabs()]
-    assert tabs == ['Publish', 'Artifacts', 'Problems', 'Log']
+    assert tabs == ['Publish', 'Workspaces', 'Artifacts', 'Problems', 'Log']
     assert str(window.notebook.cget('style')) in ('', 'TNotebook')
     for name in ('toggle_artifacts_btn', 'live_server_button', 'content_container'):
         assert not hasattr(window, name), name

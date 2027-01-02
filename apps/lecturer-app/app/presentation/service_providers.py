@@ -117,7 +117,7 @@ def inspect_service(runtime, profile, directory):
     if mode == 'docker':
         image = docker_image(profile['docker']['image'])
         if image != profile['docker'].get('identity'):
-            return 'Image changed · review the local image'
+            raise ValueError('Image changed · review the local image')
         return 'Image available'
     if not runtime.get('start') and runtime.get('tools'):
         return 'Tools only'

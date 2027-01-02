@@ -50,6 +50,17 @@ class SourceLocator:
     def _slide(self,uuid):
         return (self.references.get(uuid),self.title(uuid))
 
+    def _pane_number(self,uuid):
+        """Count panes in the author's Browser outline, including Groups and hidden tabs."""
+        current=uuid
+        while (parent:=self.parent.get(current)) in self.position and self.position[parent]<self.position[current]:
+            if self.kind(parent)=='browser':
+                entries=self.order[self.position[parent]+1:self.position[uuid]+1]
+                return sum(self.kind(child)=='browser-pane' for child in entries)
+            if self.kind(parent)!='group':break
+            current=parent
+        return None
+
     def locate(self,node_uuid,field_key=None):
         if not node_uuid:return None
         chain=[];current=node_uuid;guard=set()
@@ -82,4 +93,8 @@ class SourceLocator:
         if diagnostic.location is not None or not diagnostic.node_uuid:return diagnostic
         try:location=self.locate(diagnostic.node_uuid,diagnostic.field)
         except Exception:return diagnostic  # reporting never fails because of a location
+        if diagnostic.code=='BROWSER_DESTINATION_REQUIRED' and diagnostic.node_uuid in self.position:
+            number=self._pane_number(diagnostic.node_uuid)
+            if number:
+                diagnostic=replace(diagnostic,params={**diagnostic.params,'pane_number':number})
         return replace(diagnostic,location=location)

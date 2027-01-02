@@ -26,26 +26,51 @@ window.LecturerBrowserView = (() => {
     return null;
   }
 
+  // Keep the glyph until the image loads. Ignore late responses from a previous origin.
+  function siteIcon(node, fallback) {
+    let origin, pending;
+    node.textContent = fallback;
+    return {node, update(address) {
+      if (origin === address?.origin) return;
+      origin = address?.origin;
+      pending = null;
+      node.textContent = fallback;
+      if (!origin) return;
+      const image = element('img', 'favicon');
+      image.alt = '';
+      image.referrerPolicy = 'no-referrer';
+      image.onload = () => {
+        if (image === pending && image.naturalWidth) node.replaceChildren(image);
+      };
+      pending = image;
+      image.src = new URL('/favicon.ico', origin).href;
+    }};
+  }
+
   function mount(deck, stage) {
     const hosts = [...stage.querySelectorAll('[data-browser-plan]')];
     if (!hosts.length) return;
     const live = new Map(), views = new Map();
     const key = entry => JSON.stringify(entry.page);
     const resolve = entry => entry.url ? 'direct' : window.LecturerSession?.current?.sessionId;
-    function navigate(entry, type) {
-      const url = destination(entry);
-      if (!url) throw Error(entry.label + ' is unavailable.');
-      if (type === 'open') window.open(url.href, '_blank', 'noopener,noreferrer');
-      else {
-        const item = live.get(key(entry));
-        if (item) item.frame.src = url.href;
-      }
+    const liveAddress = entry => live.get(key(entry))?.address;
+    function navigate(entry, type, address) {
+      const original = destination(entry);
+      if (!original) throw Error(entry.label + ' is unavailable.');
+      const url = address || (type === 'reset-address' ? original : liveAddress(entry) || original);
+      if (type === 'open') return window.open(url.href, '_blank', 'noopener,noreferrer');
+      const item = live.get(key(entry));
+      if (!item) throw Error(entry.label + ' is unavailable.');
+      if (type !== 'reload' && item.address.href === url.href) return;
+      item.address = url;
+      item.frame.src = url.href;
+      for (const view of views.values()) view.refresh();
     }
     function dispose(id) {
       live.get(id).frame.remove();
       live.delete(id);
     }
-    function show(entry, slot, full, activate) {
+    function show(entry, slot, view, activate) {
       const id = key(entry), url = destination(entry);
       if (!url) return;
       let item = live.get(id);
@@ -54,9 +79,10 @@ window.LecturerBrowserView = (() => {
         frame.className = 'pub-browser-frame';
         frame.referrerPolicy = 'no-referrer';
         frame.src = url.href;
-        item = {frame, entry, binding:resolve(entry)};
+        item = {frame, entry, binding:resolve(entry), original:url.href, address:url};
         live.set(id, item);
         document.body.append(frame);
+        if (entry.icon === 'favicon') view.refresh();
       }
       const {frame} = item;
       frame.title = entry.label;
@@ -82,7 +108,7 @@ window.LecturerBrowserView = (() => {
       const inset=[bounds.top-rect.top,rect.right-bounds.right,rect.bottom-bounds.bottom,bounds.left-rect.left]
         .map(n=>Math.max(0,n/scale)+'px').join(' ');
       const css = 'clip-path:inset('+inset+');left:'+rect.left+'px;top:'+rect.top+'px;width:'+slot.offsetWidth+'px;height:'+slot.offsetHeight+
-        'px;transform:scale('+scale+');z-index:'+(full ? 1002 : 5);
+        'px;transform:scale('+scale+');z-index:'+(view.state.full ? 1002 : 5);
       if (item.css !== css) { frame.style.cssText = css; item.css = css; }
       frame.hidden = false;
       return id;
@@ -99,7 +125,7 @@ window.LecturerBrowserView = (() => {
         if (suppressed) continue;
         for (const {entry,slot,activate} of view.slots) {
           if (!slot.offsetWidth || !slot.offsetHeight) continue;
-          visible.add(show(entry, slot, view.state.full, activate));
+          visible.add(show(entry, slot, view, activate));
         }
       }
       for (const [id, {frame}] of live) if (!visible.has(id)) frame.hidden = true;
@@ -115,11 +141,13 @@ window.LecturerBrowserView = (() => {
       const slide = deck.getCurrentSlide();
       for (const view of active) {
         view.close();
+        if (!slide?.contains(view.host) || deck.isOverview() || deck.isPaused()) view.cancelEdit();
         if (view.state.full) view.surface.hidden = true;
       }
       active = [];
       for (const host of hosts.filter(h => slide?.contains(h))) {
-        if (!views.has(host)) views.set(host, createView(host, slide, navigate, observer, schedule));
+        if (!views.has(host)) views.set(host, createView(host, slide, navigate, liveAddress, observer, schedule));
+        else views.get(host).refresh();
         active.push(views.get(host));
       }
       measure();
@@ -127,7 +155,7 @@ window.LecturerBrowserView = (() => {
     }
     function bindings() {
       for (const [id,item] of live) {
-        if (item.binding !== resolve(item.entry) || item.frame.src !== destination(item.entry)?.href) dispose(id);
+        if (item.binding !== resolve(item.entry) || item.original !== destination(item.entry)?.href) dispose(id);
       }
       for (const view of views.values()) view.refresh();
       schedule();
@@ -155,8 +183,20 @@ window.LecturerBrowserView = (() => {
     update();
   }
 
-  function createView(host, slide, navigate, observer, schedule) {
+  function createView(host, slide, navigate, liveAddress, observer, schedule) {
     const plan = JSON.parse(host.dataset.browserPlan);
+    const requested = entry => liveAddress(entry) || destination(entry);
+    const siteIcons = new Map();
+    function tabIcon(id, entry) {
+      const fallback = entry.tree ? '▤' : entry.source==='code-server' ? '⌨' : '◎';
+      if (entry.icon !== 'favicon') return element('span','icon',entry.icon || fallback);
+      if (!siteIcons.has(id)) siteIcons.set(id, siteIcon(element('span','icon'), fallback));
+      return siteIcons.get(id).node;
+    }
+    if (plan.display === 'legacy' && plan.entries[plan.tree].icon === 'favicon') {
+      const label = host.querySelector('.pub-browser-icon');
+      if (label) siteIcons.set(plan.tree, siteIcon(label, '◎'));
+    }
     const surface = host.querySelector('.pub-browser-surface');
     const marker = document.createComment('Browser');
     surface.before(marker);
@@ -180,6 +220,53 @@ window.LecturerBrowserView = (() => {
     function outside(e) {
       if (!menu?.contains(e.target)) close();
     }
+    let editor;
+    function cancelEdit(focus = false) {
+      if (!editor) return;
+      const {form, hostButton} = editor;
+      editor = null;
+      form.replaceWith(hostButton);
+      clearTimeout(timer);
+      feedback.textContent = '';
+      if (focus) hostButton.focus({preventScroll:true});
+    }
+    function editAddress(entry, page, hostButton) {
+      const url = requested(entry);
+      if (!url || entry.source === 'code-server') return;
+      cancelEdit();
+      const form = element('form','edit'), input = element('input','url');
+      form.noValidate = true;
+      input.type = 'url';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.setAttribute('aria-label','Address for '+entry.label);
+      input.value = url.href;
+      const go = button('Go to address for '+entry.label,'→');
+      go.type = 'submit';
+      form.append(input,go);
+      form.oncontextmenu = e => e.stopPropagation();
+      form.addEventListener('focusout', e => {
+        if (editor?.form === form && !form.contains(e.relatedTarget)) cancelEdit();
+      });
+      form.onsubmit = e => {
+        e.preventDefault();
+        if (dispatch({type:'navigate',page,url:input.value})) {
+          cancelEdit();
+          hostButton.focus({preventScroll:true});
+        } else {
+          input.setAttribute('aria-invalid','true');
+          input.focus();
+        }
+      };
+      input.oninput = () => {
+        input.removeAttribute('aria-invalid');
+        feedback.textContent = '';
+      };
+      editor = {form,hostButton,entry,url};
+      hostButton.replaceWith(form);
+      input.focus({preventScroll:true});
+      input.select();
+    }
     function keys(e) {
       e.stopPropagation();
       if (menu && e.key === 'Tab') {
@@ -192,7 +279,8 @@ window.LecturerBrowserView = (() => {
       if (e.key !== 'Escape') return;
       e.preventDefault();
       const s = controller.state;
-      if (menu) close(true);
+      if (editor) cancelEdit(true);
+      else if (menu) close(true);
       else if (s.solo) dispatch({type:'solo',page:s.solo});
       else if (s.full) dispatch({type:'full'});
       else returnToSlide();
@@ -338,6 +426,7 @@ window.LecturerBrowserView = (() => {
         schedule();
         return;
       }
+      cancelEdit();
       syncDividers = [];
       const focus = surface.contains(document.activeElement);
       const previous = document.activeElement?.dataset.action;
@@ -359,12 +448,11 @@ window.LecturerBrowserView = (() => {
         for (const id of s.tabs) {
           const entry = s.entries[id], shown = layout.leaves(s.tree).includes(id);
           const names = layout.pages(s,id).map(k => s.entries[k].label);
-          const icon = entry.icon || (entry.tree ? '▤' : entry.source==='code-server' ? '⌨' : '◎');
           const tab = button(entry.label, '', () => dispatch({type:'select',source:id}));
           tab.title = entry.label + (entry.tree ? ' · '+names.join(', ') : '');
           tab.setAttribute('aria-pressed', shown);
           tab.setAttribute('aria-current', id===s.active);
-          tab.append(element('span','icon',icon),element('span','name',entry.label));
+          tab.append(tabIcon(id,entry),element('span','name',entry.label));
           if (entry.tree) {
             tab.append(element('small','count',String(entry.count)));
             tab.setAttribute('aria-description',entry.count+' pages: '+names.join(', '));
@@ -413,18 +501,35 @@ window.LecturerBrowserView = (() => {
         const activate = () => {
           if (controller.state.active!==target) dispatch({type:'select',source:target});
         };
+        let updateAddress;
         if (controls) {
           pane.oncontextmenu=e=>popup(e,target,region);
           if (s.addresses) {
             const row=element('div','address');
-            row.append(button('Reload '+entry.label,'↻',()=>dispatch({type:'reload',page:region})),
-              element('span','host'),button('Open '+entry.label+' in new tab','↗',()=>dispatch({type:'open',page:region})),
-              button('Actions for '+entry.label,'⋯',e=>popup(e,target,region)));
+            const reload=button('Reload '+entry.label,'↻',()=>dispatch({type:'reload',page:region}));
+            const open=button('Open '+entry.label+' in new tab','↗',()=>dispatch({type:'open',page:region}));
+            const reset=button('Restore original address for '+entry.label,'⌂',()=>{
+              dispatch({type:'reset-address',page:region});
+              hostButton.focus({preventScroll:true});
+            });
+            const editable=entry.source!=='code-server';
+            const hostButton=editable
+              ? button('Edit address for '+entry.label,'',()=>editAddress(entry,region,hostButton))
+              : element('span');
+            hostButton.classList.add('lb-host');
+            row.append(reload,reset,hostButton,open,button('Actions for '+entry.label,'⋯',e=>popup(e,target,region)));
+            updateAddress=()=>{
+              const url=requested(entry);
+              hostButton.textContent=url?.host || entry.label;
+              if (editable) hostButton.disabled=!url;
+              open.disabled=reload.disabled=!url;
+              reset.hidden=!url || url.href===destination(entry)?.href;
+            };
             pane.append(row);
           }
         }
         pane.append(slot);
-        slots.push({entry,slot,activate});
+        slots.push({entry,slot,activate,updateAddress});
         observer.observe(slot);
         return pane;
       };
@@ -446,17 +551,16 @@ window.LecturerBrowserView = (() => {
     }
 
     function refresh() {
-      for (const {entry,slot} of slots) {
-        const url = destination(entry), row = slot.previousElementSibling;
-        if (row) {
-          row.querySelector('.lb-host').textContent = url?.host || entry.label;
-          for (const b of [...row.querySelectorAll('button')].slice(0,2)) b.disabled = !url;
-        }
-        slot.textContent = url ? '' : entry.label+' is unavailable. Check the Preview session.';
+      for (const [id,icon] of siteIcons) icon.update(liveAddress(plan.entries[id]));
+      if (editor && requested(editor.entry) !== editor.url) cancelEdit();
+      for (const {entry,slot,updateAddress} of slots) {
+        const url = destination(entry);
+        updateAddress?.();
+        slot.textContent = url ? '' : entry.label+' is unavailable. '+(window.LecturerSession?.current?.browsers?.[entry.sourceUuid]?.hint || 'Check the Preview session.');
       }
     }
     project(controller.state);
-    return {get state(){return controller.state;}, get slots(){return slots;}, surface, host, close, refresh};
+    return {get state(){return controller.state;}, get slots(){return slots;}, surface, host, close, refresh, cancelEdit};
   }
   return {mount};
 })();

@@ -98,7 +98,7 @@ class AutoGenerator:
         if getattr(error, 'code', None) == 'NATIVE_GRAPH_CHANGED':
             self._report('failed', error)
         self._notify()
-    def enable(self):
+    def enable(self, *, watch_only=False):
         if self.is_enabled:return
         valid,message=self.ui_calls.app_state.is_valid_for_generation()
         if not valid:raise ValueError(message)
@@ -112,7 +112,12 @@ class AutoGenerator:
             self.check_timing=None
             self._selection = self._selection_params()
             self._published = None
-            self.invalidate('Auto-generate was turned on')
+            if watch_only:
+                # A Workspace switch should observe the next edit without exporting now.
+                self.revision=self._finished=0
+                self._burst=None
+            else:
+                self.invalidate('Auto-generate was turned on')
         session = ExitStack()
         try:
             open_session = getattr(self.ui_calls, 'automatic_session', None)

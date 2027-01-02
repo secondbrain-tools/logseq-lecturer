@@ -1,5 +1,6 @@
 /** View-only disclosure. Selecting a field never changes a value or prerequisite. */
 import {fieldIsRelevant} from './field-ui.js';
+import {browserFieldHint} from './browser-fields.js';
 export function editorFields(model,revealed=new Set()){
   const visible=new Set(model.visible.map(p=>p.key));
   return model.all.filter(p=>!p.deprecated&&(visible.has(p.key)||revealed.has(p.key)));
@@ -18,6 +19,8 @@ export function describeCondition(condition,schema) {
 }
 export function inactiveHint(spec,schema,values){
   if(fieldIsRelevant(spec,values))return '';
+  const browserHint=browserFieldHint(spec.key,values);
+  if(browserHint)return browserHint;
   const requirements=[];
   if(spec.ui?.content)requirements.push(`the block contains ${spec.ui.content.join(' or ')}`);
   if(spec.ui?.types)requirements.push(`the type is ${spec.ui.types.join(' or ')}`);

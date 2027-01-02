@@ -1,17 +1,37 @@
-/** Browser placement depends on native containment, independent of tag inheritance. */
-export function browserFieldAllowed(key, values) {
-  const parent = values.$context?.includes('browser');
-  if (key === 'browser_initial') return !!parent;
-  if (key === 'browser_locked') return !!parent && (values.browser_initial !== 'tab' || values.browser_locked===true);
-  if (['browser_display','browser_size','browser_height','browser_session'].includes(key))
-    return !values.$insideBrowser;
+/** The ribbon and field search explain the same containment and source rules used on save. */
+export function browserFieldHint(key, values) {
+  if (key === 'browser_initial' || key === 'browser_locked') {
+    if (!values.$context?.includes('browser')) {
+      if (values.$insideBrowser)
+        return 'Set Initial placement and Lock pane on the Group directly inside the Browser.';
+      return 'Place this ' + (values.block_type === 'group' ? 'Group' : 'Browser Pane') +
+        ' directly inside a Browser to set Initial placement and Lock pane.';
+    }
+    if (key === 'browser_locked' && values.browser_initial === 'tab' && values.browser_locked !== true)
+      return 'Choose Shown under Initial placement before locking this tab.';
+  }
+  if (values.$insideBrowser && ['browser_display','browser_size','browser_height','browser_session'].includes(key))
+    return 'Set this on the enclosing Browser.';
   const source = values.browser_source;
-  if (key === 'browser_service') return source === 'service';
-  if (!source) return true;
-  if (key === 'browser_url') return source === 'website';
-  if (key === 'port' || key === 'domain_preset') return source === 'preview';
-  if (key === 'project_directory') return source === 'code-server';
-  return true;
+  if (key === 'browser_service' && source !== 'service') return 'Choose Service under Page source.';
+  if (['project_source','project_key','project_action','project_step'].includes(key)) {
+    if (source !== 'code-server') return 'Choose Code server under Page source.';
+    if (key !== 'project_source' && values.project_source !== 'project') return 'Choose Workspace project under Project source.';
+    if (key === 'project_step' && !['add','replace'].includes(values.project_action)) return 'Choose Add or Replace under Project action.';
+  }
+  if (source === 'code-server' && values.project_source === 'project' && key === 'project_directory')
+    return 'Choose Runtime directory under Project source.';
+  if (!source) return '';
+  if (key === 'browser_url' && source !== 'website') return 'Choose Website under Page source.';
+  if ((key === 'port' || key === 'domain_preset') && source !== 'preview')
+    return 'Choose Local preview under Page source, then open Connection.';
+  if (key === 'project_directory' && source !== 'code-server')
+    return 'Choose Code server under Page source, then open Connection.';
+  return '';
+}
+
+export function browserFieldAllowed(key, values) {
+  return !browserFieldHint(key, values);
 }
 
 export function liveCodingPair(project, port, mode='port') {
