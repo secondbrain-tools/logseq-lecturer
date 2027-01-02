@@ -13,6 +13,7 @@ from app.artifacts.publisher import graph_key,presentation_delivery_id,relative,
 from app.authoring.browser_layout import validate_url, validate_project
 from app.logseq.native import NativeDataError,PublicationIdentity,native_uuid,plain
 from .session_specs import RuntimeSpecStore
+from . import session_projects
 from app.artifacts.leases import LeaseStore
 
 from app.application.presentation_services import Opening, ordered, declaration, dependents, editor_directory, validate_profile
@@ -51,6 +52,11 @@ class RuntimeSession:
     profiles:dict=field(default_factory=dict,repr=False)
     enabled:tuple=()
     cancelled:Event=field(default_factory=Event,repr=False)
+    projects:dict=field(default_factory=dict,repr=False)
+    project_bindings:dict=field(default_factory=dict,repr=False)
+    project_errors:dict=field(default_factory=dict,repr=False)
+    project_files:object=None
+    steps:object=field(default=None,repr=False)
     tools_running:dict=field(default_factory=dict,repr=False)
 
 class RuntimeSessionService:
@@ -82,7 +88,7 @@ class RuntimeSessionService:
             key = item.get('service') or self.domains.get(item.get('domainPreset'),{}).get('runtime')
             if key and not item.get('url') and (key not in s.launches or not s.launches[key].ready):
                 browsers[item['sourceUuid']]={'url':None}
-        return {'sessionId':s.id,'graphKey':graph_key(s.identity.graph_uuid),'publicationUuid':s.identity.publication_uuid,'generationId':s.generation_id,'expiresAt':s.expires_at,'state':s.state,'runtimes':{id:{'url':v.base_url if v.ready else None,'healthy':v.ready} for id,v in s.launches.items()},'browsers':browsers}
+        return {'sessionId':s.id,**({'projectSteps':True} if s.steps and s.steps.instructions else {}),'graphKey':graph_key(s.identity.graph_uuid),'publicationUuid':s.identity.publication_uuid,'generationId':s.generation_id,'expiresAt':s.expires_at,'state':s.state,'runtimes':{id:{'url':v.base_url if v.ready else None,'healthy':v.ready} for id,v in s.launches.items()},'browsers':browsers}
     def _verify(self, session):
         if isinstance(session.committed, DirectOutput):
             current = self.publisher.published(session.identity, verify_files=False)
@@ -150,6 +156,8 @@ class RuntimeSessionService:
                     if os.getpgid(pid)!=pid:continue
                     try:os.killpg(pid,signal.SIGTERM)
                     except ProcessLookupError:pass
+                if (directory/'projects').exists():
+                    shutil.rmtree(directory/'projects')
                 atomic_json(path,{**value,'state':'stopped','recovered':True})
                 config=directory/'client-config.json'
                 if config.exists():
@@ -198,6 +206,7 @@ class RuntimeSessionService:
         browsers=spec.get('browsers',[])
         allowed={v['id']:v for v in spec['runtimes']}
         profiles = {}
+        context = enabled.workspace if isinstance(enabled, Opening) else None
         if isinstance(enabled,Opening):
             profiles = enabled.profiles
             enabled = enabled.effective(spec['runtimes'])
@@ -214,11 +223,15 @@ class RuntimeSessionService:
             self._save(s)
             presentation,entry,prefix=self._copy_presentation(s)
             s.presentation=presentation;s.entrypoint=entry
+            if 'code-server' in enabled:
+                session_projects.prepare(self,s,context)
             for runtime in ordered(spec['runtimes']):
                 if runtime['id'] not in enabled:continue
                 if not runtime['start'] and not runtime.get('tools') and not profiles.get(runtime['id']):raise NativeDataError('RUNTIME_LAUNCH_DECLARATION_REQUIRED',runtime['id'])
                 self._copy_runtime(runtime,presentation,directory/'work/runtimes'/runtime['id'])
                 if s.state!='starting':raise NativeDataError('RUNTIME_SESSION_STOPPED')
+                if not session_projects.ready(s,runtime):
+                    continue
                 if runtime['start'] or profiles.get(runtime['id'],{}).get('provider') in ('external','docker'):
                     self._activate(s,runtime)
             s.browsers=self._browser_config(s,browsers)
@@ -271,6 +284,9 @@ class RuntimeSessionService:
         except (OSError,IndexError):return None
     @staticmethod
     def _project(s, runtime):
+        project=session_projects.assigned(s,runtime)
+        if project is not None:
+            return project
         key = runtime['id']
         source = runtime.get('service', {}).get('project-from')
         root = s.directory/'work/runtimes'/(source or key)
@@ -480,6 +496,17 @@ class RuntimeSessionService:
                 continue
             if item.get('source') == 'code-server':
                 url = None
+                if item.get('projectKey'):
+                    key=item['projectKey']
+                    folder=s.projects.get(key)
+                    editor=s.launches.get('code-server')
+                    if folder and editor and editor.ready:
+                        url=editor.base_url.rstrip('/')+'/?'+urlencode({'folder':str(folder)})
+                    hint=('Review this Project in Workspaces and reopen Preview.' if key in s.project_errors else
+                          'Open Services and apply Replace.' if key in s.project_bindings and not folder else
+                          'Check the Workspace and enable Code Server in Services.')
+                    result[id]={'url':url,'hint':hint}
+                    continue
                 project = validate_project(item.get('project'), id)
                 launch = s.launches.get('code-server')
                 if launch and launch.ready:
@@ -555,6 +582,11 @@ class RuntimeSessionService:
         for launch in reversed(list(s.launches.values())):
             try:self._stop_launch(launch)
             except (ValueError,OSError):self._cleanup_failed(s.identity,s.id,launch.id)
+        try:
+            session_projects.cleanup(s)
+        except OSError:
+            self.cleanup_pending.setdefault(s.identity.key,{})[s.id,'projects'] = (
+                f'Project cleanup pending for session {s.id[:8]}. Check the private session folder.')
         s.browsers.clear()
         for launch in list(s.tools_running.values()):self._stop_launch(launch)
         self._save(s)

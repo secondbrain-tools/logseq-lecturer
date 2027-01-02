@@ -49,6 +49,22 @@ class DiagnosticLocationTests(unittest.TestCase):
         result=validate_model(self.snapshot([('slide','Intro'),('slide','Goals')]),['presentation'])
         self.assertFalse(result.report.errors)
 
+    def test_pane_number_is_local_to_the_browser_and_counts_panes_inside_groups(self):
+        from types import SimpleNamespace
+        from app.authoring.diagnostics import Diagnostic
+        from app.authoring.diagnostic_text import describe
+        from app.authoring.source_location import SourceLocator
+        kinds=['slide','browser','browser-pane','browser','group','browser-pane','browser-pane']
+        children={U(0):[U(1),U(3)],U(1):[U(2)],U(3):[U(4)],U(4):[U(5),U(6)]}
+        rows={i:dict(uuid=U(i),kind=kind) for i,kind in enumerate(kinds)}
+        rows[6]['title']='Docs'
+        snapshot=SimpleNamespace(root_uuid=U(0),entities=rows,children=children)
+        locator=SourceLocator(snapshot,lambda row:row['kind'])
+        issue=Diagnostic('BROWSER_DESTINATION_REQUIRED','g','p',U(6),'browser_source','presentation')
+        view=describe(locator.attach(issue))
+        self.assertEqual(view.summary,'Browser Pane 2 has no destination.')
+        self.assertIn('"Docs"',view.location_text)
+
     def test_field_error_names_native_field_title(self):
         from app.logseq.snapshot import SnapshotAcquirer
         snapshot=SnapshotAcquirer(self.repo).acquire(self.identity);entities=plain(snapshot.entities)

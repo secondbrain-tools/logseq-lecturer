@@ -9,8 +9,8 @@ try {
   await page.locator('.monaco-workbench').waitFor({timeout:30000});
   const article=page.locator('.explorer-folders-view .monaco-list-row').filter({hasText:'index.html'}).first();
   const trust=page.getByText('Yes, I trust the authors',{exact:false}).first();
-  await Promise.race([trust.waitFor({timeout:15000}),article.waitFor({timeout:15000})]);
-  if(await trust.isVisible())await trust.click();
+  // The trust dialog can appear after the explorer has rendered its first row.
+  await page.addLocatorHandler(trust, async () => trust.click());
   await article.dblclick({timeout:10000});
   const editor=page.locator('.editor-instance .monaco-editor').first();
   await editor.waitFor();

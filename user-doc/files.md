@@ -20,6 +20,10 @@ Open **Artifacts** in the desktop app. Select the row for your Lecture to enable
 
 Keep your edits in Logseq or in your source templates. Generating again can replace the files in the build folder.
 
+## Find output from another Workspace
+
+Use the filter in **Artifacts** to inspect another Workspace or one of its sources. Choose **all outputs** for the Workspace to see its default output and each configured source folder together. If the same Lecture appears twice, check the folder beside its name. Select a row and choose **Open PDF**. Publish keeps its active selection. **Current output** returns to the current folder. In [Workspaces](workspaces.md), choose a relative output folder for the Workspace or enter a source-specific override. Select that source in Publish to use its override. Keep output separate from project material.
+
 ## Choose a folder before generating
 
 1. On **Publish**, use **Change…** beside **Output folder**. If you type a path, press **Return** or leave the field to apply it. Until then the previous folder stays in use.

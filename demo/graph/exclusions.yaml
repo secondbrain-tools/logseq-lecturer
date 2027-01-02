@@ -22,6 +22,10 @@ fields:
   browser_source: The offline graph omits external page sources.
   browser_url: A setting of the Browser Pane type, which the Demo graph leaves out.
   domain_preset: A setting of the Browser Pane type, which the Demo graph leaves out.
+  project_source: A named Project requires a local Workspace outside the offline graph.
+  project_key: The offline graph has no Project assignment.
+  project_action: Applying prepared files requires an active editor session.
+  project_step: The offline graph includes no prepared demonstration folders.
   project_directory: A setting of the Browser Pane type, which the Demo graph leaves out.
   port: A setting of the Browser Pane type, which the Demo graph leaves out.
   icon: A setting of the Browser Pane type, which the Demo graph leaves out.

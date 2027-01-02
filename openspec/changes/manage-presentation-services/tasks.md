@@ -21,7 +21,7 @@ Schedule this change before Project steps. Use the [verification matrix](design.
 
 - [x] 3.1 Implement External checks, attachment, failure and disconnect. Prove that the independently owned service survives in C.
 - [x] 3.2 Implement Docker availability checks, explicit image preparation, local image verification and provider configuration. Exercise blocked states and offline behavior with D.
-- [ ] 3.3 Verify real container startup, project mapping, shared edits, loopback binding, cancellation, expiry, provider-specific cleanup and recovery with D and E. Record any remaining qualification limits.
+- [x] 3.3 Verify real container startup, project mapping, shared edits, loopback binding, cancellation, expiry, provider-specific cleanup and recovery with D and E. Record any remaining qualification limits.
 
 ## 4. Documentation and evidence
 
@@ -29,6 +29,7 @@ Schedule this change before Project steps. Use the [verification matrix](design.
 - [x] 4.2 Run the affected suite in E. Compare the protected inventory and record actual commands, revisions, limitations and failures in verification.md under the configured evidence rule.
 - [x] 4.3 Prepare the change-local contract, model, map and decision companions against the implementation. Prepare integration.json with pending states and mapping references.
 - [x] 4.4 Verify separate live and pinned openings, explicit retries, captured rehearsal projects, Docker cleanup reporting, independent prerequisite checks and domain-based URL withdrawal. See [review corrections](verification.md#review-corrections).
+- [x] 4.5 Explain blocked test actions, check the selected chain before a test launch and verify outcomes in the service table.
 
 ## Integration handoff - not executed by Apply
 

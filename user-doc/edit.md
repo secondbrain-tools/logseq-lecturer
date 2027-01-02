@@ -4,6 +4,8 @@ Open the pencil beside the item you want to change. If the controls look unfamil
 
 For a website, a coding demonstration or a set of tabs, [prepare Browser Panes](browser-panes.md).
 
+For a coding exercise, [set up a Project across four Slides](project-steps.md#set-up-four-slides).
+
 ## Arrange two items side by side
 
 **After moving a block with Tab or Shift+Tab, let it settle before you continue typing.** Check that the first characters stay visible. In Logseq DB 2.0.2 and 2.0.4, characters typed immediately after a move sometimes disappeared even with no plugins installed. If text is missing, [check the block in Logseq](troubleshooting.md#my-changes-are-missing) first.

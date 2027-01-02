@@ -261,31 +261,50 @@ def test_only_custom_directories_follows_the_list(editor, tmp_path):
     assert not dialog.only_custom_var.get() and str(dialog.only_custom_check.cget('state')) == 'disabled'
 
 
-def test_service_settings_keep_reviewed_profiles(editor,monkeypatch):
+@pytest.fixture
+def service_dialog(editor):
     from app.ui.presentation_services import ServiceWindow
-    import time
     import gc
     # Finalize any Tk images from earlier tests on the Tk thread.
     gc.collect()
     dialog,config,*_=editor
+    config.set_artifact_enabled_runtimes(['code-server'])
     window=ServiceWindow(dialog.edit_window,config,save=lambda value:setattr(dialog,'service_settings',value))
-    def wait():
-        deadline=time.monotonic()+10
-        while window.busy and time.monotonic()<deadline:
-            window.update()
-            time.sleep(.02)
-        window.update()
-        assert not window.busy
-    wait()
+    wait_for_service(window)
+    yield window
+    if window.winfo_exists():
+        window.destroy()
+    gc.collect()
+
+
+def wait_for_service(window):
+    import time
+    deadline=time.monotonic()+10
+    def poll():
+        if window.busy and time.monotonic()<deadline:
+            window.after(20,poll)
+        else:
+            window.quit()
+    window.after(20,poll)
+    window.mainloop()
+    window.update()
+    assert not window.busy
+
+
+def descendants(parent):
+    for child in parent.winfo_children():
+        yield child
+        yield from descendants(child)
+
+
+def test_service_settings_keep_reviewed_profiles(editor,service_dialog,monkeypatch):
+    dialog,config,*_=editor
+    window=service_dialog
     assert window.table.get_children()==('code-server','vite')
     monkeypatch.setattr('tkinter.messagebox.askokcancel',lambda *args,**kwargs:True)
-    def descendants(parent):
-        for child in parent.winfo_children():
-            yield child
-            yield from descendants(child)
     def click(text):
         next(w for w in descendants(window) if isinstance(w,ttk.Button) and w.cget('text')==text).invoke()
-        wait()
+        wait_for_service(window)
     click('Review and save')
     assert window.profiles['code-server']['approval']
     click('Check all')
@@ -293,3 +312,84 @@ def test_service_settings_keep_reviewed_profiles(editor,monkeypatch):
     window.destroy()
     dialog.save_and_close()
     assert config.config['presentation-frontend']['service-profiles']['code-server']['provider']=='local'
+
+
+def test_service_trial_explains_blockers_and_reports_results_on_the_requested_row(service_dialog,monkeypatch):
+    from app.presentation import service_catalog
+    window=service_dialog
+    prompts=[]
+    monkeypatch.setattr('tkinter.messagebox.askokcancel',lambda title,*a,**kw:prompts.append(title) or True)
+    def button(text):
+        return next(w for w in descendants(window.details) if isinstance(w,ttk.Button) and w.cget('text')==text)
+    def start():
+        return button('Test start…')
+    assert start().instate(['disabled'])
+    assert any('Review and save for code-server' in w.cget('text') for w in descendants(window.details)
+               if isinstance(w,ttk.Label))
+    start().invoke()
+    assert not prompts
+    button('Review and save').invoke()
+    wait_for_service(window)
+    assert start().instate(['!disabled'])
+    entries=[w for w in descendants(window.details) if isinstance(w,ttk.Entry) and not isinstance(w,ttk.Combobox)]
+    entries[-1].insert('end','0')
+    assert start().instate(['disabled'])
+    entries[-1].delete(2,'end')
+    assert start().instate(['!disabled'])
+    result='Ready · test finished and stopped'
+    with monkeypatch.context() as simulated:
+        simulated.setattr(service_catalog,'trial',lambda *a,**kw:result)
+        start().invoke()
+        assert start().instate(['disabled'])
+        wait_for_service(window)
+    assert window.table.set('code-server','result')==result
+    assert prompts==['Review service','Test saved service']
+    program=entries[0]
+    program.delete(0,'end')
+    program.insert(0,'lecturer-test-no-such-program')
+    button('Review and save').invoke()
+    wait_for_service(window)
+    start().invoke()
+    wait_for_service(window)
+    assert 'Executable missing' in window.table.set('code-server','result')
+    assert start().instate(['!disabled'])
+    window.destroy()
+
+
+def test_workspace_trial_and_step_status_in_service_window(service_dialog, monkeypatch):
+    from app.presentation import service_catalog
+    from test_generation_publisher import IDENTITY
+
+    window = service_dialog
+    window.identity = IDENTITY
+    window.profiles['code-server'] = {'approval': 'reviewed'}
+    captured = [{'id': 'code-server', 'browsers': [{'projectKey': 'demo'}]}]
+    monkeypatch.setattr(service_catalog, 'captured_services', lambda *_: captured)
+    monkeypatch.setattr('tkinter.messagebox.askokcancel', lambda *args, **kwargs: True)
+    state = dict(provider='local', state='Stopped', url=None, log='')
+    status = dict(delivery='version', services={'code-server': state},
+                  steps=[dict(label='Starter', occurrence='slide')])
+
+    def request(body):
+        if not body:
+            return dict(sessions={'abc': status})
+        if body['action'] == 'review-step':
+            return dict(action='replace', count=1, total=0, review='ticket')
+        assert body['action'] == 'apply-step' and body['confirmed']
+        state.update(state='Running', url='http://127.0.0.1:1234/')
+        return dict(done=True, message='Starter ready')
+
+    monkeypatch.setattr(service_catalog, 'controllers', lambda *_: [('Preview', request)])
+    window.reload()
+    wait_for_service(window)
+
+    def buttons():
+        return {b.cget('text'): b for b in descendants(window.details) if isinstance(b, ttk.Button)}
+
+    assert buttons()['Test start…'].instate(['disabled'])
+    assert any('Test project' in w.cget('text') for w in descendants(window.details) if isinstance(w, ttk.Label))
+    assert 'Start' in buttons()
+    buttons()['Apply project step…'].invoke()
+    wait_for_service(window)
+    assert 'Starter ready' in window.note.get()
+    assert 'Stop' in buttons() and 'Open' in buttons() and 'Start' not in buttons()

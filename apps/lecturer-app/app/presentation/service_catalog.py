@@ -6,14 +6,14 @@ import tempfile
 import time
 from uuid import uuid4
 
-from app.application.presentation_services import Opening, check_services, ordered, validate_profile
+from app.application.presentation_services import Opening, check_services, validate_profile
 from app.artifacts.published import reader
 from app.artifacts.publisher import relative
-from app.logseq.native import PublicationIdentity, plain
+from app.logseq.native import NativeDataError, PublicationIdentity, plain
 from .opening import _presentation_generation
 from .runtime_manager import PresentationRuntimeManager
 from .server_registry import get_registered_server, _request
-from .service_providers import signature, inspect_service, docker_image
+from .service_providers import signature, inspect_service, docker_image, require_approval
 from .sessions import RuntimeSessionService, RuntimeSession, RuntimeSpecStore
 
 
@@ -37,6 +37,22 @@ def reviewed(runtime, profile, *, download=False):
     return result
 
 
+class WorkspaceGrant(dict):
+    """Only supplied by desktop composition after local review."""
+
+
+def project_request(root, output, identity):
+    from app.artifacts.publisher import presentation_delivery_id
+    current = _presentation_generation(root, identity, output_directory=output)
+    target = current.manifest['targets']['presentation']
+    digest = next((v['sha256'] for v in target['inputs'] if v['identity']=='native-runtime-spec'), None)
+    if not digest:
+        return None, []
+    spec = RuntimeSpecStore(Path(root).parent/'.lecturer-sessions').get(digest)
+    delivery = presentation_delivery_id(target)
+    return delivery, sorted({p['projectKey'] for p in spec.get('browsers',[]) if p.get('projectKey')})
+
+
 def opening_options(config, identity):
     frontend = config.get('presentation-frontend',{})
     selection = frontend.get('service-selection',{}).get(identity.key)
@@ -51,7 +67,15 @@ def opening_options(config, identity):
             if key in missing and r['directory'].resolve() == builtins/key:
                 profiles[key] = reviewed(r, {})
 
-    return dict(profiles=profiles,selection=selection) if profiles or selection is not None else {}
+    options=dict(profiles=profiles,selection=selection) if profiles or selection is not None else {}
+    workspace=config.get('_workspace-opening')
+    if isinstance(workspace, WorkspaceGrant) and workspace['lecture']==identity.key:
+        options['workspace']=workspace
+        if workspace.get('services') is not None:
+            desired=set(workspace['services'])
+            allowed=set(selection if selection is not None else enabled)
+            options['selection']=sorted((allowed-{'code-server','vite'}) | (allowed & desired))
+    return options
 
 
 def captured_services(root, output, identity):
@@ -79,17 +103,21 @@ def check(runtimes, permission, profiles, selection=None, key=None, cancel=None)
     return check_services(runtimes,Opening(tuple(permission),profiles,selection),inspect)
 
 
-def trial(runtimes, key, profiles, cancel):
+def trial(runtimes, key, profiles, cancel, *, permission=None, selection=None, project_source=None):
     """Use a disposable session for a test launch. Nothing is published."""
-    selected = ordered(runtimes, roots=(key,))
-    for r in selected:
-        if not profiles.get(r['id'],{}).get('approval') or r.get('changed'):
-            raise ValueError('Review the settings for '+r['id']+' before testing')
+    opening = Opening(tuple(profiles if permission is None else permission), profiles, selection)
+    selected = opening.trial_services(runtimes, key)
     with tempfile.TemporaryDirectory(prefix='lecturer-trial-') as name:
         base = Path(name)
         service = RuntimeSessionService(base/'sessions', reader(base/'output'))
         identity = PublicationIdentity(str(uuid4()),str(uuid4()))
-        if 'captured' in selected[-1]:
+        if project_source is not None:
+            from .project_files import copy_project
+            if any(profiles[r['id']].get('provider','local')!='local' for r in selected):
+                raise ValueError('Project testing requires Local execution.')
+            copy_project(project_source,base/'work/project')
+            panes=[{'source':'code-server','project':'exercise'}]
+        elif 'captured' in selected[-1]:
             panes = selected[-1]['captured']['browsers']
         else:
             editor = next((r['directory'] for r in selected if r['id']=='code-server'),None)
@@ -111,9 +139,27 @@ def trial(runtimes, key, profiles, cancel):
                     if any(path.is_symlink() for path in r['directory'].rglob('*')):
                         raise ValueError('Test launch requires a folder without symbolic links')
                     shutil.copytree(r['directory'],destination,ignore=shutil.ignore_patterns('.git','.env*'))
-            # Check every project before starting even the first dependency.
+            if project_source is not None:
+                (base/'work/project').rename(base/'work/runtimes/code-server/exercise')
+            # Inspect the exact copies to be launched, including the last dependent,
+            # before starting even the first prerequisite.
             for r in selected:
                 service._project(s,r)
+            for r in selected:
+                if cancel.is_set():
+                    raise NativeDataError('RUNTIME_SESSION_STOPPED')
+                name = r['id']
+                runtime = r.get('captured', r)
+                directory = base/'work/runtimes'/name
+                profile = profiles[name]
+                try:
+                    require_approval(runtime, profile, directory)
+                except NativeDataError as error:
+                    raise NativeDataError(error.code, name, detail='Check the program and choose Review and save.') from error
+                try:
+                    inspect_service(runtime, profile, directory)
+                except (ValueError, OSError) as error:
+                    raise ValueError(f'{name} · {error}') from error
             for r in selected:
                 s.launches[r['id']] = service._start(s,r.get('captured',r),base/'work/runtimes'/r['id'])
             return 'Ready · test finished and stopped'

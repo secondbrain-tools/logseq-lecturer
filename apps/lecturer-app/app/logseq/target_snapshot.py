@@ -189,15 +189,10 @@ class TargetSnapshotBuilder:
         plan=plan_contents(register_figures(boundary.plans[target]));logos=used_blocks(target,logo_blocks(metadata),corner=any(token.name=='logo-corner' for token in composition.theme_tokens))
         if target == 'presentation':
             from app.application.presentation_services import validate_references
-            from app.authoring.browser_layout import browser_data
-            def panes(nodes):
-                for node in nodes:
-                    if node.source.kind=='browser-pane':
-                        yield browser_data(node)
-                    yield from panes(node.children)
+            from app.authoring.projects import planned_pages
             validate_references([dict(id=m.id, service=m.service,
                 web=m.is_presentation_runtime and bool(m.start or m.health_url))
-                for m in composition.runtimes], list(panes(plan.roots)), identity.publication_uuid)
+                for m in composition.runtimes], list(planned_pages(plan.roots)), identity.publication_uuid)
         selection=required_assets(plan,metadata,logos)
         if plan.generated.get('citation_order') and not (plan.roots and plan.roots[0].settings.get('sources.enabled')):raise NativeDataError('SOURCES_DISABLED',identity.publication_uuid,target=target)
         with timed_step(target+': capture template resources'):

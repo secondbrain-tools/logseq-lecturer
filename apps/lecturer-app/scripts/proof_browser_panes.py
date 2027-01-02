@@ -25,20 +25,20 @@ def slides(origin):
         node('demo','slide','Browser lab',children=[
             node('intro',text='Introduction'),
             node('browser','browser','Experiment',{'browser_session':'signals'},[
-                pane('Editor',browser_locked=True),pane('Sampling',browser_page_key='sample'),
-                pane('Console',browser_initial='tab'),pane('Docs',browser_initial='tab'),
+                pane('Editor',browser_locked=True,icon='∿'),pane('Sampling',browser_page_key='sample'),
+                pane('Console',browser_initial='tab',icon='favicon'),pane('Docs',browser_initial='tab'),
                 *[pane('Extra'+str(i),browser_initial='tab') for i in range(12)]
             ]),
         ]),
         node('embed','slide','Embed',children=[
-            pane('Sampling','shared',browser_display='embed',browser_page_key='sample',browser_session='signals')]),
-        node('focus','slide','Focus',children=[pane('Sampling','new',browser_display='focus')]),
-        node('legacy','slide','Standalone',children=[node('before'),pane('Docs','legacy')]),
+            pane('Sampling','shared',browser_display='embed',browser_page_key='sample',browser_session='signals',icon='favicon')]),
+        node('focus','slide','Focus',children=[pane('Sampling','new',browser_display='focus',icon='favicon')]),
+        node('legacy','slide','Standalone',children=[node('before'),pane('Docs','legacy',icon='favicon')]),
         node('several','slide','More',children=[pane('A'),pane('B')]),
         node('private','slide','Private',children=[
             node('private-browser','browser',children=[
                 node('code-server','browser-pane','Code',{'browser_source':'code-server','project_directory':'private-project'}),
-                node('service','browser-pane','Preview',{'browser_source':'service','browser_service':'private-preview'}),
+                node('service','browser-pane','Preview',{'browser_source':'service','browser_service':'private-preview','icon':'favicon'}),
                 pane('Reference')])]),
         node('authored','slide','Grouped',children=[
             node('pair','browser','Pair',{},[pane('Editor','2',browser_locked=True),

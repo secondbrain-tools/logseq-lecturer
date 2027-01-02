@@ -7,7 +7,7 @@ groups of related codes; any other code receives the generic description.
 """
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass,field
+from dataclasses import dataclass,field,replace
 from .slide_reference import format_slide_reference
 
 @dataclass(frozen=True)
@@ -56,12 +56,14 @@ MESSAGES:Mapping[str,MessageSpec]={
     'BROWSER_LAYOUT_INVALID':M('This Browser has an unsupported layout.','A Browser and its Groups split their space horizontally or vertically.','Choose Columns or Rows.'),
     'BROWSER_TRACKS_INVALID':M('The Browser tracks do not match the visible entries.','Each visible entry needs one positive weight.','Use a ratio such as 2:1 for two entries or clear the tracks.'),
     'BROWSER_LOCK_INVALID':M('A hidden tab cannot start locked.','A lock protects a visible position.','Choose Shown or remove the lock.'),
+    'PROJECT_KEY_INVALID':M('The Project ID or Step is missing or invalid.','Workspace references use portable names with consistent capitalization.','Use up to 64 letters, digits, hyphens or underscores, starting with a letter or digit. Choose the folder in Workspaces.'),
+    'PROJECT_ACTION_INVALID':M('The Project action is invalid.','Only prepared Projects use actions.','Clear the action or select Replace, Add or Continue.'),
     'BROWSER_PROJECT_INVALID':M('The editor project is unavailable.','The editor can open only a folder from its private runtime copy.','Check the project resources and specify a relative folder, or use . for the runtime root.'),
     'BROWSER_SESSION_REQUIRED':M('A page key needs a Browser session.','The session name identifies the set of shared pages.','Set Browser session on the Browser or clear Page key.'),
     'BROWSER_PAGE_CONFLICT':M('This shared page has conflicting placements.','A shared page can appear once per Slide and needs the same destination throughout the deck.','Check the destination or choose a separate page key.'),
     'BROWSER_URL_INVALID':M('The website address is invalid.','A Browser Pane needs a complete HTTP or HTTPS address without credentials.','Check the host and port and remove credentials.'),
     'BROWSER_PORT_INVALID':M('The preview port is invalid.','A local preview needs an available TCP port.','Enter an integer from 1 to 65535.'),
-    'BROWSER_DESTINATION_REQUIRED':M('The page has no destination.','Each Browser tab needs a prepared page.','Check Page source and enter the matching URL, project, domain preset or port.'),
+    'BROWSER_DESTINATION_REQUIRED':M('This Browser Pane has no destination.','Each Browser Pane needs a destination, even when it starts as a tab.','Choose a Page source and enter its destination, or remove the unused pane.'),
     'BROWSER_HEIGHT_INVALID':M('The Browser height is invalid.','Custom height needs a positive length.','Enter a length such as 320px or choose Fill free space.'),
     'DOCUMENT_BROWSER_STATIC':M('The PDF shows a browser pane as its text and link.','A PDF cannot show a live web page. It prints the content of the block and the address of the page.','No action is needed. Use Visibility to leave the browser pane out of the PDF.'),
     'DOCUMENT_CENTERED_STACK_NATURAL_FLOW':M('The PDF prints a centered stack one element below the other.','A page of the PDF has no slide height to center in, so the elements follow in their order.','No action is needed.'),
@@ -132,6 +134,14 @@ MESSAGES:Mapping[str,MessageSpec]={
 _CONTENTS_IMAGE=M('This Contents block stores an image setting that is no longer supported.','Lecturer shows the list without the image and reads no file for it.','Put an image block next to the Contents block, or give the Contents block a Block background. Then remove the stored value in Logseq.')
 # Retired fields whose replacement an author has to know, by code and contract field key.
 FIELD_MESSAGES:dict[tuple[str,str],MessageSpec]={
+    ('BROWSER_DESTINATION_REQUIRED','browser_source'):replace(
+        MESSAGES['BROWSER_DESTINATION_REQUIRED'],summary='{pane} has no destination.'),
+    ('BROWSER_DESTINATION_REQUIRED','browser_url'):M(
+        '{pane} has no URL.', 'The selected Page source is Website.',
+        'Enter an HTTP or HTTPS address in URL, or choose another Page source.'),
+    ('BROWSER_DESTINATION_REQUIRED','port'):M(
+        '{pane} needs a port or domain preset.', 'The selected Page source is Local preview.',
+        'Open Connection and enter a Port or choose a Domain preset.'),
     ('RETIRED_INPUT','contents_image'):_CONTENTS_IMAGE,
     ('RETIRED_INPUT','contents_image_position'):_CONTENTS_IMAGE,
     ('RETIRED_VALUE','slide_background'):M('The Slide background of this Slide is not a colour.','Lecturer ignores the stored value and reads no file for it. The field takes a colour such as #e9c46a.','For an image or video, add a block with it to the Slide and give it the type Slide background. Then remove the stored value in Logseq.'),
@@ -213,6 +223,11 @@ def technical(diagnostic)->dict:
 
 def describe(diagnostic,*,include_publication=False)->DiagnosticView:
     spec=FIELD_MESSAGES.get((diagnostic.code,diagnostic.field)) or message_spec(diagnostic.code)[0];params=dict(diagnostic.params or {})
+    if diagnostic.code=='BROWSER_DESTINATION_REQUIRED':
+        number=params.get('pane_number')
+        params['pane']=f'Browser Pane {number}' if number else 'This Browser Pane'
+        if number and diagnostic.location and not diagnostic.location.excerpt:
+            params['pane']+=' (untitled)'
     target_label=TARGETS.get(diagnostic.target or '',diagnostic.target or '')
     return DiagnosticView(diagnostic.severity,target_label,_fill(spec.summary,params),_outcome(diagnostic.severity,target_label),
         format_location(diagnostic.location,include_publication=include_publication),_fill(spec.explanation,params),_fill(spec.action,params),technical(diagnostic))

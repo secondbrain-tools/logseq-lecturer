@@ -17,7 +17,7 @@ from test_generation_publisher import begin, fill, IDENTITY
 from test_runtime_sessions import setup, params, hashes, generation
 
 
-def pair_generation(publisher, service, tmp, project='demo'):
+def pair_generation(publisher, service, tmp, project='demo', instructions=None):
     import app.template_architecture as installed
     root = Path(installed.__file__).resolve().parents[1]/'builtin_artifacts'
     composition = TemplateCompositionResolver(TemplateCatalog.discover_native([root])).resolve(
@@ -25,6 +25,8 @@ def pair_generation(publisher, service, tmp, project='demo'):
     capture = TemplateMaterializer(cache_dir=tmp/'cache').capture(composition)
     panes = [dict(sourceUuid=IDENTITY.publication_uuid,source='code-server',project=project),
              dict(sourceUuid=IDENTITY.graph_uuid,source='service',service='vite')]
+    if instructions:
+        panes[:1]=instructions
     spec = capture_runtime_spec(composition,capture,browsers=panes)
     digest = service.specs.put(spec)
     with publisher.stage(begin(publisher,enabled=('presentation',),requested=('presentation',))) as stage:
@@ -125,6 +127,38 @@ def test_check_never_launches_script_and_changes_need_review(tmp_path):
 def test_bad_profiles(bad):
     with pytest.raises(ValueError):
         validate_profile(bad)
+
+
+def test_trial_checks_permissions_for_every_dependency_before_inspection():
+    rows=[dict(id='editor'),dict(id='preview',service={'requires':['editor']})]
+    saved={key:dict(approval='reviewed') for key in ('preview','editor')}
+    with pytest.raises(ValueError,match='Enable editor'):
+        Opening(('preview',),saved).trial_services(rows,'preview')
+    with pytest.raises(ValueError,match='editor · Select Use for this Lecture'):
+        Opening(tuple(saved),saved,('preview',)).trial_services(rows,'preview')
+    with pytest.raises(ValueError,match='Review and save for editor'):
+        Opening(tuple(saved),{'preview':saved['preview']}).trial_services(rows,'preview')
+    with pytest.raises(ValueError,match='both use port 8080'):
+        Opening(tuple(saved),{k:dict(p,port=8080) for k,p in saved.items()}).trial_services(rows,'preview')
+    assert Opening(tuple(saved),saved).trial_services(rows,'preview')==rows
+
+
+@pytest.mark.parametrize('missing',[True,False])
+def test_trial_checks_last_program_before_launching_first_service(tmp_path,missing,monkeypatch):
+    import sys
+    from app.presentation.sessions import RuntimeSessionService
+    editor=tmp_path/'editor'
+    preview=tmp_path/'preview'
+    editor.mkdir()
+    preview.mkdir()
+    runtime=dict(id='preview',directory=preview,service={'requires':['editor']},
+                 start=['./absent' if missing else sys.executable])
+    rows=[dict(id='editor',directory=editor,service={},start=[sys.executable]),runtime]
+    profiles={'editor':reviewed(rows[0],{}),
+              'preview':reviewed(runtime,{'local':{'version-args':['-c','raise SystemExit(1)']}})}
+    monkeypatch.setattr(RuntimeSessionService,'_start',lambda *_:pytest.fail('started a service before checking the chain'))
+    with pytest.raises(ValueError,match='preview · '+('Executable missing' if missing else 'Version check failed')):
+        trial(rows,'preview',profiles,threading.Event())
 
 
 def test_cancel_test_start(tmp_path):

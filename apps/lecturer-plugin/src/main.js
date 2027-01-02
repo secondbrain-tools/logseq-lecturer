@@ -6,7 +6,7 @@ import {assignStructureTag,structureAction} from './structure-actions.js';
 import {saveTextOnLeave} from './ribbon-text-input.js';
 import {formattingEntry,codeDetail} from './formatting-presentation.js';
 import {ribbonModel,ribbonPosition,fieldValueState,ribbonPlacement,ribbonFieldLabel,ribbonFieldSize,ribbonChoiceLabel,ribbonHelpProperty,ribbonSelectState,ribbonEmptyLabel,ribbonControl,ribbonFieldScope,ribbonRetiredValues} from './ribbon-model.js';
-import {ribbonNavigation,markFieldValue,updateTabIndicator,ribbonGroup,ribbonFieldContainer,updateDetailIndicators,ribbonChoiceControl,placeValueWord,ribbonAlignGrid,linkTool,decorateRibbonGroup,markFieldScope,arrangeRibbonGroups,retiredValuesNotice} from './ribbon-view.js';
+import {ribbonNavigation,markFieldValue,updateTabIndicator,ribbonGroup,ribbonFieldContainer,updateDetailIndicators,ribbonChoiceControl,placeValueWord,ribbonAlignGrid,linkTool,decorateRibbonGroup,markFieldScope,arrangeRibbonGroups,retiredValuesNotice,suggestSiteIcon} from './ribbon-view.js';
 import {linkedEdit,linearInDocument,linearControl,joinPlan,joinDescription,captionDraftOpen} from './ribbon-linking.js';
 import {PropertyPicker} from './property-picker.js';
 import {parseStructuralTagList} from './native-structural-tags.js';
@@ -1002,6 +1002,7 @@ async function main({ sdk, note }) {
       }
       if(!listControl){input.id=inputId;input.setAttribute('aria-label',authoredTitle(p,installed)||p.label);}
       fieldState.input=input;fieldState.listControl=listControl;row.append(input);
+      if(p.key==='icon')suggestSiteIcon(input);
       if(p.key==='app_component_app_id'){
         let request=0;
         const refreshSuggestions=async()=>{

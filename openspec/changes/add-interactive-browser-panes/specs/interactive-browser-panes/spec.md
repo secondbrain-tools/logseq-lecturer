@@ -27,6 +27,11 @@ Publishing SHALL resolve target visibility before composing the Browser. Each re
 
 Publishing SHALL reject unsupported members, unsupported split layouts, inconsistent track counts, invalid initial locks, impossible initial selections and invalid destinations with a located problem before replacing a completed Presentation. It SHALL preserve ordinary Group behavior outside the Browser.
 
+#### Scenario: Locate an unfinished Browser Pane
+
+- **WHEN** a Browser on Slide S3 "Demo" contains three configured Browser Panes and an untitled fourth Browser Pane without a destination
+- **THEN** the problem identifies Browser Pane 4 as untitled on S3, tells the author to set Page source and its destination or remove the unused pane, and links to the fourth block in Problems after an automatic generation fails.
+
 #### Scenario: Count pages inside a tab
 
 - **WHEN** Editor, Demo containing two visible pages, and Docs all start shown
@@ -51,7 +56,15 @@ Publishing SHALL start Present browser panes when the deck first displays a plan
 
 Publishing SHALL support Browser with named tabs and address bars, Focus with a compact icon toolbar and no initial address bars, and Embed with only the embedded content and no presenter chrome. Embed SHALL use a single prepared page. Standalone placements without a display choice SHALL retain their label, optional icon, accessible frame title and content. Focus SHALL expose controls on activation and keyboard focus. Icon-only controls SHALL have accessible names.
 
-For Browser and Focus, one control on the right of the tab strip SHALL toggle all address bars including subsequently selected pages. The address identifies the configured source host and optional port, never a project path, credentials, query, fragment or claim about the current location inside a frame. A second control SHALL maximize the complete Browser within the presentation surface. A separate pane action SHALL temporarily enlarge one page. Restoring each level SHALL recover the underlying layout, tabs, locks and divider positions.
+For Browser and Focus, one control on the right of the tab strip SHALL toggle all address bars including subsequently selected pages. Outside explicit editing the address identifies only the host and optional port last requested by the presenter or configuration. It makes no claim about navigation inside a frame. A second control SHALL maximize the complete Browser within the presentation surface. A separate pane action SHALL temporarily enlarge one page. Restoring each level SHALL recover the underlying layout, tabs, locks and divider positions.
+
+For an Icon value of `favicon`, a Browser or Focus tab or standalone label SHALL try the conventional `/favicon.ico` at the live page's requested HTTP(S) origin. It SHALL retain the default glyph until a usable image loads and on failure. The request SHALL omit the referrer and follow a change of origin. Editing, generating, an unopened page and Embed alone SHALL NOT initiate an icon request. Other Icon values SHALL remain literal text.
+
+#### Scenario: Display a preview's own icon
+
+- **WHEN** Preview starts as a spare tab with Icon set to `favicon` and the presenter first opens it at `http://localhost:5173/demo?rate=2`
+- **THEN** the tab switches from its default glyph to the image at `http://localhost:5173/favicon.ico` after that image loads
+- **AND** changing the port to 5174, where the image is missing, restores the glyph and leaves the new preview usable.
 
 #### Scenario: Enlarge and restore both levels
 
@@ -137,6 +150,23 @@ Publishing SHALL allow the presenter to group adjacent unlocked entries forming 
 
 - **WHEN** the presenter ungroups Demo and moves Console to tabs
 - **THEN** Sampling fills the released area, Console remains available as a tab and reopening it below Sampling retains the previously entered sample rate.
+
+### Requirement: Edit a live page address
+
+In Browser and Focus, the visible address row SHALL let a presenter inspect and edit the requested HTTP(S) URL of a Website, available preview or service page. Only the editor SHALL show its full path, query and fragment. The private code-server project binding SHALL remain read-only and unavailable bindings SHALL stay unavailable. Enter or the Go action SHALL navigate only that live page. Escape or leaving the editor without confirming SHALL discard the draft. Invalid or credential-bearing addresses SHALL leave the page intact and explain the error.
+
+Reload and Open in new tab SHALL use the confirmed address. The presenter SHALL be able to restore the configured address independently of the layout. The change SHALL follow the live page through tab and Slide transitions. A new deck, changed binding or session revocation SHALL discard it. Editing SHALL NOT write the graph, a generated file or desktop settings.
+
+#### Scenario: Change a port and query during a demonstration
+
+- **WHEN** a presenter changes Preview from HTTP port 5173 to 5174 with query `rate=2` and confirms
+- **THEN** Preview loads the requested query on port 5174 while an adjacent Editor retains its unsaved text
+- **AND** the closed address row shows the new port without the query and restoring the address returns to port 5173.
+
+#### Scenario: Reject invalid navigation
+
+- **WHEN** a presenter enters a script URL, attempts to navigate and presses Escape
+- **THEN** the current page stays loaded, the address error clears and the Slide remains selected.
 
 ### Requirement: Preserve page identity and control focus
 

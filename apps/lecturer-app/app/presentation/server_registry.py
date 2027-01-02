@@ -60,9 +60,9 @@ def ensure_detached_server(root,config,*,stderr_log_path=None,output_directory=N
             except (ProcessLookupError,subprocess.TimeoutExpired):pass
         raise NativeDataError('PREVIEW_START_FAILED',str(log_path))
 
-def open_publication(server,identity,*,enabled_runtimes=(),generation_id=None,profiles=None,selection=None):
+def open_publication(server,identity,*,enabled_runtimes=(),generation_id=None,profiles=None,selection=None,workspace=None):
     if not _healthy(server):raise NativeDataError('PREVIEW_SERVER_UNAVAILABLE')
-    return _request(server,'/control/open',{'graphUuid':identity.graph_uuid,'publicationUuid':identity.publication_uuid,'enabledRuntimes':list(enabled_runtimes),'generationId':generation_id,'profiles':profiles,'selection':selection})['url']
+    return _request(server,'/control/open',{'graphUuid':identity.graph_uuid,'publicationUuid':identity.publication_uuid,'enabledRuntimes':list(enabled_runtimes),'generationId':generation_id,'profiles':profiles,'selection':selection,'workspace':workspace})['url']
 
 def get_registered_server(root=None, *, output_directory=None):
     path=registry_path(root, output_directory) if root is not None else _last

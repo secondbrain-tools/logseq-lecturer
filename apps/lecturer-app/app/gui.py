@@ -177,7 +177,8 @@ class PresentationApp(tk.Tk):
             open_settings=lambda page: self.edit_config(page),
             show_publish=lambda: self.show_tab("publish"),
             present=lambda identity, output_directory: self.present_identity(
-                identity, output_directory, artifact_root=self.uiCalls.artifact_store.publisher.root),
+                identity, output_directory, artifact_root=self.artifacts_page.selected_store().publisher.root,
+                workspace_context=self.workspaces.artifact_choice),
         )
         self.artifacts_page.pack(fill="both", expand=True)
 
@@ -257,12 +258,16 @@ class PresentationApp(tk.Tk):
         )
 
 
+        from app.ui.workspaces import WorkspacesPage
+        self.workspaces = WorkspacesPage(self.notebook, self)
+        self.notebook.insert(1, self.workspaces, text="Workspaces")
+
         # Restore UI from saved state
         self.restore_ui_from_state()
         self.update_override_lists()
         self.publish_page.show_empty("Connecting to Logseq…")
         # A remembered Auto-generate switch turns on once Generate is ready (update_readiness).
-        self._resume_auto_generate = bool(self.app_state.auto_generate)
+        self._resume_auto_generate = bool(self.app_state.auto_generate and self.app_state.active_workspace not in self.workspaces.failures)
         self._restore_grouping()
         self._attach_tooltips()
         self.update_readiness()
@@ -358,6 +363,16 @@ class PresentationApp(tk.Tk):
         self.publication_list.collapse_all()
 
     def update_choice(self):
+        # The group picker spans the entire graph, independently of a Lecture source.
+        if (not self._restoring_state and self.choice.get() == "Publication Group"
+                and self.app_state.active_workspace and self.app_state.workspace_source):
+            try:
+                self.workspaces.activate(self.app_state.active_workspace, "")
+            except (OSError, ValueError) as error:
+                self.choice.set(self.app_state.selected_type)
+                self.show_status(str(error))
+                return
+            self.choice.set("Publication Group")
         self.app_state.update_selected_type(self.choice.get())
         self.publish_type.set(self.app_state.get_publish_type())
         self.publish_page.show_mode(self.choice.get())
@@ -398,6 +413,8 @@ class PresentationApp(tk.Tk):
         # In a Lecture group the search filters the groups; the members are shown in full.
         search = "" if group_mode else self.publish_page.search_var.get().casefold()
         label = lambda key: selection.option(key).label  # noqa: E731
+        if hasattr(self, "workspaces") and not group_mode:
+            self.presentations, label = self.workspaces.filtered(self.presentations, label)
         checked = self.app_state.selected_presentations
         if self.group_by_parent_page.get():
             options = (selection.option(key) for key in self.presentations)
@@ -565,6 +582,13 @@ class PresentationApp(tk.Tk):
         if current and folder == os.path.abspath(os.path.expanduser(current)):
             self.output_text.set(self.display_path(current))
             return False
+        if hasattr(self, 'workspaces'):
+            try:
+                self.workspaces.validate_output(folder)
+            except (OSError,ValueError) as error:
+                self.output_text.set(self.display_path(current))
+                self.show_status(str(error))
+                return False
         self._committing_folder = True
         try:
             if not os.path.isdir(folder):
@@ -694,7 +718,16 @@ class PresentationApp(tk.Tk):
         if getattr(self, "_resume_auto_generate", False) and result.actions["generate"].enabled \
                 and not busy and not self.auto_generator.is_enabled:
             self._resume_auto_generate = False
-            self.after_idle(self.toggle_auto_generate)
+            workspaces = getattr(self, "workspaces", None)
+            epoch = getattr(workspaces, "epoch", None)
+            def resume():
+                if epoch != getattr(workspaces, "epoch", None) or self.auto_generator.is_enabled:
+                    return
+                if epoch:
+                    self.auto_generate_ui.toggle_auto_generate(watch_only=True)
+                else:
+                    self.toggle_auto_generate()
+            self.after_idle(resume)
         for menu, index, name in self.publish_entries:
             action = result.actions[name]
             enabled = not busy and action.enabled
@@ -1089,6 +1122,9 @@ class PresentationApp(tk.Tk):
 
     def refresh_artifacts(self):
         self.uiCalls.processor()
+        if hasattr(self, "workspaces") and self.workspaces.artifact_choice:
+            self.workspaces.filter_artifacts()
+            return
         self.artifacts_page.store=self.uiCalls.artifact_store
         # Completion already refreshed the affected entries once; the Tk event
         # loop only rebuilds the view.
@@ -1106,7 +1142,7 @@ class PresentationApp(tk.Tk):
             return
         self.present_identity(selected[0], export_dir)
 
-    def present_identity(self, identity, export_dir, artifact_root=None):
+    def present_identity(self, identity, export_dir, artifact_root=None, workspace_context=None):
         """The one Present command of the main window, for the Publish footer and the Artifacts tab
         (suite-distribution, "Present the generated slides")."""
         if self._opening or self._running:
@@ -1115,7 +1151,7 @@ class PresentationApp(tk.Tk):
         self.log_text.heading("Present")
         self._presenting_candidate = self._publication_title(identity)
         threading.Thread(
-            target=self.open_selected_presentation_window, args=(identity, export_dir, artifact_root), daemon=True
+            target=self.open_selected_presentation_window, args=(identity, export_dir, artifact_root) + ((workspace_context,) if workspace_context else ()), daemon=True
         ).start()
 
     def _publication_title(self, identity):
@@ -1225,13 +1261,16 @@ class PresentationApp(tk.Tk):
         finally:
             on_main(self._end_opening)
 
-    def open_selected_presentation_window(self, identity, export_dir, artifact_root=None):
+    def open_selected_presentation_window(self, identity, export_dir, artifact_root=None, workspace_context=None):
         """Worker body of Present: only ``after`` touches Tk (F21, F39)."""
         try:
             from app.presentation.opening import open_detached_presentation
             artifact_root = artifact_root or self.yaml_config.get_artifact_root(export_dir)
             stale = self._slides_out_of_date(artifact_root, identity, export_dir)
-            open_detached_presentation(artifact_root, identity, self.yaml_config.config,
+            config = self.yaml_config.config
+            if hasattr(self, "workspaces"):
+                config = self.workspaces.opening(identity, export_dir, config, artifact_root, workspace_context)
+            open_detached_presentation(artifact_root, identity, config,
                                        output_directory=export_dir,
                                        enabled_runtimes=self.yaml_config.get_artifact_enabled_runtimes())
         except Exception as error:
@@ -1276,10 +1315,10 @@ class PresentationApp(tk.Tk):
     # Navigation
     # ------------------------------------------------------------------ #
 
-    TABS = ("publish", "artifacts", "problems", "log")
+    TABS = ("publish", "artifacts", "problems", "log", "workspaces")
 
     def show_tab(self, name):
-        pages = {"publish": self.main_frame, "artifacts": self.artifacts_tab,
+        pages = {"publish": self.main_frame, "workspaces": self.workspaces, "artifacts": self.artifacts_tab,
                  "problems": self.problem_list, "log": self.log_frame}
         self.notebook.select(pages[name])
 
@@ -1558,7 +1597,7 @@ class PresentationApp(tk.Tk):
         file_menu.add_separator()
         file_menu.add_command(label="Quit", accelerator="Ctrl+Q", command=self.on_closing)
         view_menu = tk.Menu(menubar, tearoff=0)
-        for number, (name, label) in enumerate(zip(self.TABS, ("Publish", "Artifacts", "Problems", "Log")), 1):
+        for number, (name, label) in enumerate(zip(self.TABS, ("Publish", "Artifacts", "Problems", "Log", "Workspaces")), 1):
             view_menu.add_command(label=label, accelerator=f"Ctrl+{number}", command=lambda n=name: self.show_tab(n))
             self.bind(f"<Control-Key-{number}>", lambda _e, n=name: self.show_tab(n))
         logseq_menu = tk.Menu(menubar, tearoff=0)
@@ -1605,8 +1644,10 @@ class PresentationApp(tk.Tk):
             format="svg -scaletoheight %d" % round(22 * float(self.tk.call("tk", "scaling")) * 72 / 96),
         )
         ttk.Label(header, image=self._logo).pack(side="left", padx=(0, 8))
-        self.graph_label = ttk.Label(header, text="Graph: not connected", style="Section.TLabel")
-        self.graph_label.pack(side="left")
+        self.context_header = ttk.Frame(header)
+        self.context_header.pack(side="left")
+        self.graph_label = ttk.Label(self.context_header, text="Graph: not connected", style="Section.TLabel")
+        self.graph_label.pack(anchor="w")
         # Named for what runs, not for the Lecture type (critique 2, N13, N48).
         self.presentation_status = StatusItem(header, "Presenting")
         self.preview_status = StatusItem(header, "Preview server")
@@ -1973,6 +2014,7 @@ class PresentationApp(tk.Tk):
         selection, (self.themes, self.app_presets, templates) = result
         self.uiCalls.install_selection(selection)
         self._view_selection = selection
+        self.workspaces.scan()
         self._show_logseq_status("ok", "connected")
         self.app_state.migrate_theme_selection(self.themes)
         self.presentation_templates = templates["presentation"]
@@ -2008,6 +2050,8 @@ class PresentationApp(tk.Tk):
     def on_closing(self):
         self.stop_thread=True
         self._stop_progress()
+        self.workspaces.loader.close()
+        self.workspaces.operations.shutdown(wait=False,cancel_futures=True)
         self._selection_loader.close();self._group_loader.close()
         # Reopen at this size and place (F40); fit_window keeps it on the screen.
         self.app_state.window_geometry = self.wm_geometry()
@@ -2029,6 +2073,7 @@ class PresentationApp(tk.Tk):
         # Stop the live server even if startup is still in progress
         try:
             self.live_server_ui.stop_live_server()
+            self.live_server_ui.close_workspaces()
         except Exception:
             pass
         # Stop presentation runtimes

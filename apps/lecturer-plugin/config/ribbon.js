@@ -3,7 +3,7 @@ export const RIBBON_TABS=[['tag',''],['slide','Slide'],['layout','Layout'],['app
 export const RIBBON_GROUPS={Animation:'behavior',Sequence:'behavior',Code:'code',Diagram:'diagram',Sources:'sources',Theme:'theme','Design defaults':'appearance',Composition:'composition','Legacy visibility':'more',Document:'document',Contents:'contents'};
 /** Group order inside a task tab; unlisted groups keep their field order after these. */
 export const RIBBON_GROUP_ORDER={slide:['Layout','Show','Align'],layout:['Layout','Align'],appearance:['View and tone','Background and frame','Block surface','Text','Spacing'],image:['Size','Align','Effects','Caption'],video:['Size','Align','Effects','Playback','Caption'],diagram:['Size','Align','Effects','Layers','Caption'],more:['Contents','Sources','Text','Page flow','Caption','Additional settings'],
-  tag:['Outputs','Structure','Date','Title page'],sources:['Bibliography','Citations','Scope']};
+  tag:['Outputs','Structure','Date','Title page','Tab','Page','Display','Session'],sources:['Bibliography','Citations','Scope']};
 /** Row arrangement per tab: each row lists its groups in order; `column` names groups that stand
  * as one column beside the rows. A key `publication:<tab>` applies to Publications and
  * DesignProfiles. Groups that a row does not list follow in rows of their own. */

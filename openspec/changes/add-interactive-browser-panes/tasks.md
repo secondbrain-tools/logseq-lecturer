@@ -29,6 +29,10 @@ The [design verification matrix](design.md#verification-strategy) identifies the
 - [x] 4.2 Run the full affected verification matrix. Compare the protected inventory, preserve unrelated work and document actual commands, revisions, limitations and open failures in verification.md under the configured evidence rule.
 - [x] 4.3 Prepare the change-local model, contract, implementation map and decision handoff against the implementation. Prepare integration.json with pending integration states and references to the authoritative mappings.
 - [x] 4.4 Verify lock placement, both three-way dividers, the initial placement guard and destination validation. See [review corrections](verification.md#review-corrections).
+- [x] 4.5 Edit, cancel and restore a live page address. Verify port and parameter edits, isolation, binding refresh, revocation and the presenter instructions.
+- [x] 4.6 Check Browser field coverage in the ribbon. Explain placement ownership and verify moving a pane, choosing Tab only and reloading the page.
+- [x] 4.7 Offer a site favicon in the Icon field and verify lazy loading, fallback, address changes and unchanged text icons.
+- [x] 4.8 Locate missing destinations by Browser Pane, explain the relevant field and verify navigation from Problems after automatic generation fails.
 
 ## Integration handoff - not executed by Apply
 

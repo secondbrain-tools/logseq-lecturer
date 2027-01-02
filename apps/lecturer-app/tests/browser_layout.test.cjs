@@ -51,3 +51,21 @@ test('a move cannot displace a lock or reset the ratio of the same split',()=>{
   const middle=transition(transition(unlocked,{type:'preset',name:'Three columns'}),{type:'lock',target:'Sampling'});
   assert.equal(allowed(middle,{...move,source:'Console',direction:'Right'}),false);
 });
+
+require('../app/renderer/resources/runtime/browser-controller.js');
+test('the presenter can only navigate to an explicit HTTP(S) destination without credentials',()=>{
+  const requests=[], messages=[];
+  const controller=global.LecturerBrowserController(global.LecturerBrowserLayout,start(),{
+    navigate:(...args)=>requests.push(args),message:text=>messages.push(text)
+  });
+  const edit=url=>controller.dispatch({type:'navigate',page:'Sampling',url});
+  for (const invalid of ['javascript:alert(1)','file:///tmp/x','data:text/html,test','http://name:password@host',
+    'https://example.net:99999','http://127.0.0.999','http://a|b','https://bad host','https://bad..host','https:///path','http://host:0','/relative','']) {
+    assert.equal(edit(invalid),false);
+  }
+  assert.equal(requests.length,0);
+  assert.ok(messages.every(text=>text.includes('HTTP')));
+  assert.equal(edit(' http://localhost:5174/plot?rate=2#samples '),true);
+  assert.equal(requests[0][2].href,'http://localhost:5174/plot?rate=2#samples');
+  assert.equal(edit('https://[::1]:8080/'),true);
+});

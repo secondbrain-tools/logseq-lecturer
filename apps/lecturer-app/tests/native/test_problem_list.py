@@ -30,6 +30,40 @@ def test_block_link_quotes_graph_name():
     assert logseq_block_link(None,PARAGRAPH) is None
 
 
+def test_automatic_failure_preserves_the_pane_and_shows_the_fix():
+    from types import SimpleNamespace
+    from app.application.generation import _annotate
+    from app.ui.auto_generate_ui import AutoGenerateUI
+    from app.ui.log_view import LogText
+    root=tk_root()
+    try:
+        opened=[]
+        problems=ProblemList(root,open_url=lambda url:opened.append(url) or True,
+            set_clipboard=lambda text:None,version='1',graph_name=lambda:'course')
+        log=LogText(root)
+        app=SimpleNamespace(log_text=log,after_automatic_run=lambda **kw:None,
+            _show_problems=lambda groups,when,failed:problems.show(groups,finished_at=when,failed=failed))
+        ui=SimpleNamespace(app=app,update_auto_generate_button_state=lambda:None)
+        location=SourceLocation(PARAGRAPH,'Course',(1,'Intro'),(3,'Demo'),
+                                field_key='browser_source',field_title='Page source')
+        issue=Diagnostic('BROWSER_DESTINATION_REQUIRED','g','p',PARAGRAPH,'browser_source',
+                         'presentation',location=location,params={'pane_number':4})
+        error=PreflightError(DiagnosticReport((issue,)))
+        _annotate(error,lambda pct,msg:AutoGenerateUI._show_run_event(ui,'progress',msg),0)
+        AutoGenerateUI._show_run_event(ui,'failed',error)
+        visible=log.get('1.0','end').split('Show technical details')[0]
+        assert 'Browser Pane 4 (untitled) has no destination.' in visible
+        assert 'Slide S3 "Demo"' in visible and 'Choose a Page source' in visible
+        assert PARAGRAPH not in visible and issue.code not in visible
+        assert issue.code in log.get('1.0','end')
+        assert problems.selected()[0]==issue
+        problems.open_selected()
+        assert opened==[logseq_block_link('course',PARAGRAPH)]
+        AutoGenerateUI._show_run_event(ui,'failed',RuntimeError('Connection lost'))
+        assert not problems.entries
+    finally:root.destroy()
+
+
 def test_problem_list_actions():
     root=tk_root();clipboard=[];opened=[]
     try:

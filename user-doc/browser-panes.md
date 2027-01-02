@@ -5,15 +5,36 @@ Use a **Browser Pane** for a single page. Add a **Browser** when you want to swi
 ## Place a page
 
 1. Inside a Slide, tag a block `#ll.Block.BrowserPane`. Give it a short title, such as **Sampling**.
-2. Choose **Website** under **Page source** and enter an absolute HTTP or HTTPS **URL** for a page you trust. Use an address without credentials. A short **Icon** such as ∿ helps identify a tab.
+2. Choose **Website** under **Page source** and enter an absolute HTTP or HTTPS **URL** for a page you trust. Use an address without credentials. For **Icon**, enter a symbol such as ∿ or choose `favicon` for the site's own icon.
 3. Choose a **Browser display**. **Browser** shows named tabs and addresses. **Focus** starts with compact tabs and hides the addresses. **Embed** shows a single page without controls. Leaving this setting empty on a standalone pane keeps the original title and icon.
 4. Generate the slides and try the page in Preview. Test the actual site before the lecture. Some sites refuse embedding. Use **Open … in new tab** in Browser or Focus if needed.
 
-**Hiding an address is a presentation choice.** The configured URL can still appear in the HTML and PDF. Keep secrets out of the graph. The address row shows the configured host and port even after a visitor follows a link inside the page.
+**Hiding an address is a presentation choice.** The configured URL can still appear in the HTML and PDF. Keep secrets out of the graph. The address row shows the host and port last requested through Lecturer. It cannot track links followed inside the page.
+
+**Site icons make a request during the presentation.** With `favicon`, the tab or standalone label requests `/favicon.ico` from the site when the page first opens. Changing the host or port in the address row updates the icon. Sites that only advertise an icon at another path keep the default symbol. Use a text symbol for a predictable icon offline. Embed has no icon.
 
 **Fill free space** uses the height left after titles, other content and the footer. Multiple flexible Browsers in a flow share that space. **Fit to slide** limits the preferred surface to 380 pixels. For **Custom**, enter a positive length such as `320px` or `18rem` in **Browser height**.
 
 For the PDF, put an explanation under each pane. The document includes the text and any authored website link in outline order, including tabs that start hidden. Use **Visibility** to exclude an entry from an output.
+
+## Find a setting in the ribbon
+
+| What you want to change | Where to edit it |
+| --- | --- |
+| **Initial placement** and **Lock pane** | Look under **Tab** on a Browser Pane or Group directly inside a Browser. A standalone pane always starts visible. For a pane inside a Group, edit the Group directly under the Browser. |
+| **Browser display**, **Browser size**, **Browser height** | Look under **Display** on the Browser or standalone pane. Choose **Custom** to see the height. |
+| **Browser session** and **Page key** | Set the session on the Browser and the key on each page under **Session**. A standalone pane has both fields. |
+| **Icon**, **Page source**, **URL**, **Service ID** | Use **Page** on the pane. Choose **Website** for a URL or **Service** for a Service ID. |
+| **Port**, **Domain preset**, **Project directory** | Choose **Local preview** for a port or domain preset, or **Code server** for a project directory. Then open the **Connection** tab. |
+
+## Change an address during a presentation
+
+1. In **Browser** or **Focus**, choose **URL** if the address rows are hidden. Click the host with the pencil in the pane you want to change. **The audience can see the full address while you edit.** Keep secrets out of the address.
+2. Press **End** to append parameters, or edit the port directly. For example, change `http://localhost:5173/plot` to `http://localhost:5174/plot?rate=2`. The server must already be listening on that port. The address must start with `http://` or `https://` and contain no credentials.
+3. Press **Enter** or choose the arrow to load the page. Press **Escape** or leave the field to cancel. Navigation can discard unsaved work in that pane.
+4. **Reload** and **Open … in new tab** use the confirmed address. Choose the house button, **Restore original address**, to return to the configured destination.
+
+The change lasts for this live page in the open deck. Tabs and Slides that share the page keep it. The graph, generated files and service settings stay unchanged. When a service stops or its binding changes, the edited address is cleared. The code-server editor keeps its private project binding. You can edit the preview beside it.
 
 ## Prepare a group and a spare tab
 
@@ -47,11 +68,13 @@ To continue an experiment on another Slide, set **Browser session** to `signals`
 
 ## Set up Live Coding
 
+For an example on your computer, [configure a Workspace project](workspaces.md#configure-a-project). You can also [introduce prepared files](project-steps.md). The **Runtime directory** option below uses the files packaged with the runtime.
+
 Use trusted code and a private machine. The bundled code-server launch listens on loopback with authentication disabled. The editor runs with your account's permissions. A session copy protects the original project from ordinary edits and does not sandbox commands.
 
 For the built-in editor with an automatic preview port, [try the code-server and Vite exercise](presentation-services.md#try-the-included-exercise). For an independently started preview with a fixed port, follow these steps.
 
-1. Install the external `code-server` executable. In [Composition](app-components.md#manage-artifact-selections-in-logseq), include the `code-server` runtime. Review and enable it in **Settings → Services → Configure and check…**. Use a runtime with declared project files or enter `.` for the runtime working directory. A project folder is relative to that directory. Lecturer does not import folders from your computer by path.
+1. Install the external `code-server` executable. In [Composition](app-components.md#manage-artifact-selections-in-logseq), include the `code-server` runtime. Review and enable it in **Settings → Services → Configure and check…**. Use a runtime with declared project files or enter `.` for the runtime working directory. A project folder is relative to that directory. Use relative paths here. Enter local folder locations in Workspaces.
 2. Prepare a separate local preview service and note its port. Open the inspector for an empty Browser, expand **Live Coding**, choose **Local preview port**, enter the relative project and port, review the pair and choose **Create live coding pair**. If interrupted, inspect the existing children before retrying with the same values.
 3. Generate and open the presentation through Preview. The **Code server** pane uses the session project. **Local preview** connects to the configured port or domain preset. Start the preview application yourself. To see edits reflected in that application, run it against the same session copy, for example from the editor terminal.
 

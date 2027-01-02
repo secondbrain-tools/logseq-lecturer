@@ -8,6 +8,8 @@ Publishing resolves a template before capturing the resource closure used by bot
 
 Publishing has two driving adapters. The Tk desktop composition (`app.gui`, `app.ui`) and the command line (`app.cli`) both call the Tk-free Publishing application boundary `app.application`: Lecture references and listings, catalog queries, generation requests, Check lecture, settings resolution and output listings. Neither adapter reimplements these use cases, and the command line never imports Tk, `app.gui` or `app.ui`; `scripts/architecture.py` enforces this with negative controls. `NativeProcessor` remains the composition boundary for export in both adapters. [ADR-suite-014](adr-suite-014.md) records the command contract and this boundary.
 
+The desktop Workspaces adapter uses `app.application.workspaces` for source membership and Project precedence. The descriptor store owns revision checks. The runtime adapter connects desktop review to `app.application.project_steps` and the checked filesystem adapter. Presentation JavaScript receives current pane bindings and has no step approval command.
+
 ## Demo graph and website
 
 The tools in `demo/tools` build the [Demo graph](domain-model.md#demo-graph) from `demo/graph` in an isolated Logseq profile. They generate its Lectures through the app’s CLI and capture screenshots. These sources and tools stay outside both product packages. Publishing distributes the built-in App `lecturer-demo` from `template-modules/apps/lecturer-demo`. The [website tooling](implementation-map.md#product-website-tooling) consumes a verified pair of outputs and the rendered guide.

@@ -61,8 +61,9 @@ def open_detached_presentation(artifact_root,identity,config,*,enabled_runtimes=
     identity=publication_identity(identity)
     directory = output_directory or config.get('output-dir')
     output = _presentation_generation(artifact_root, identity, output_directory=directory)
-    server = ensure_detached_server(artifact_root, config, output_directory=directory)
+    public_config = {k:v for k,v in config.items() if k != "_workspace-opening"}
+    server = ensure_detached_server(artifact_root, public_config, output_directory=directory)
     from .service_catalog import opening_options
     url = open_publication(server, identity, enabled_runtimes=enabled_runtimes, **opening_options(config,identity))
-    launch = (frontend or open_presentation_frontend_detailed)(url, output.manifest['displayTitle'], config)
+    launch = (frontend or open_presentation_frontend_detailed)(url, output.manifest['displayTitle'], public_config)
     return {'url': url, 'generationId': None if isinstance(output, DirectOutput) else output.manifest['generationId'], 'launch': launch}

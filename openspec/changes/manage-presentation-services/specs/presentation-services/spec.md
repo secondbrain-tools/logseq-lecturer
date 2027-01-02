@@ -70,6 +70,19 @@ The check SHALL complete with results or a bounded cancellation or timeout. It S
 
 Prepare presentation services begins when the operator explicitly requests an image download or a test start. Publishing SHALL show the selected target and any network or execution effects before proceeding. Downloading SHALL record the resolved image identity and verify local availability. A test start SHALL exercise the configured provider and readiness contract in a disposable session. It SHALL finish by reporting the result and verified cleanup or identifying outstanding cleanup. External checks SHALL leave the external application running.
 
+The desktop SHALL disable the test action and explain the next step for unsaved settings or a missing permission, selection or review on the requested service or a dependency. After confirmation, Prepare presentation services SHALL check the saved prerequisites of the entire requested chain before starting its first service. It SHALL report the outcome on the requested row and identify a blocking prerequisite. A prior manual check SHALL NOT be necessary.
+
+#### Scenario: Test an enabled editor before reviewing it
+
+- **WHEN** Code Server is enabled but has no reviewed profile
+- **THEN** Test start is disabled and the dialog points to Review and save without asking for confirmation or starting a process.
+
+#### Scenario: Check the entire pair on demand
+
+- **WHEN** the presenter confirms Test start for a reviewed Vite pair and the configured Vite executable is missing
+- **THEN** the Vite row identifies the missing program and the editor never starts
+- **AND** after correcting and reviewing the program the presenter can retry immediately without choosing Check saved.
+
 #### Scenario: Prepare before travel
 
 - **WHEN** a presenter downloads an approved code-server image, disconnects from the network and requests a test start

@@ -2,6 +2,7 @@ import {hasStoredValue} from './compact-values.js';
 import {RIBBON_TABS,RIBBON_GROUPS,RIBBON_GROUP_ORDER,RIBBON_ROWS,SOURCE_PUBLICATION,SOURCE_IDENTIFIERS,VISIBILITY_LABELS,SLIDE_ELEMENT_LABELS} from '../config/ribbon.js';
 import {fieldIsRelevant,availableChoices} from './field-ui.js';
 import {inactiveHint} from './additional-fields.js';
+import {browserFieldHint} from './browser-fields.js';
 import {formatDateExample} from './date-format.js';
 import {linkStates,visibleLinkedKeys,linkedRole,PRESENTATION_ONLY_LAYOUTS} from './ribbon-linking.js';
 
@@ -59,7 +60,13 @@ export function ribbonPlacement(property,values={},types=[]) {
   if(key.startsWith('source_issued_'))return at('tag','Issued date');
   if(key.startsWith('source_'))return at('tag','Record');
   if(key.startsWith('contributor_'))return at('tag','Identity');
-  if(['domain_preset','project_directory','port'].includes(key))return at('connection','Server');
+  if(['domain_preset','project_directory','project_source','project_key','project_action','project_step','port'].includes(key))return at('connection','Server');
+  if(group==='Browser'){
+    if(['browser_initial','browser_locked'].includes(key))return at('tag','Tab');
+    if(['browser_display','browser_size','browser_height'].includes(key))return at('tag','Display');
+    if(['browser_session','browser_page_key'].includes(key))return at('tag','Session');
+    return at('tag','Page',null,{note:browserFieldHint('browser_initial',values)});
+  }
   if(key==='preset_id')return at('composition','Template and assets');
   if(group==='Composition'){
     if(['template_id','theme_id','asset_mode'].includes(key))return at('composition','Template and assets');
@@ -87,7 +94,7 @@ export function ribbonPlacement(property,values={},types=[]) {
   if(group==='Footer')return at('appearance','Footer');
   if(['date_mode','publication_date','date_label'].includes(key))return at('tag','Date');
   if(group==='Metadata')return at('tag',key==='description'?'Description':'Title page');
-  if(['Lecture','Profile','Content','Browser'].includes(group))return at('tag',group==='Profile'?'Description':group==='Lecture'?'Outputs':'Content');
+  if(['Lecture','Profile','Content'].includes(group))return at('tag',group==='Profile'?'Description':group==='Lecture'?'Outputs':'Content');
   return at(RIBBON_GROUPS[group]??'more','Additional settings');
 }
 function fixedFrame(values,output){return values[output+'_media_size']==='fixed'&&hasStoredValue(values[output+'_media_width'])&&hasStoredValue(values[output+'_media_height']);}
@@ -128,6 +135,7 @@ export function ribbonFieldLabel(property,fallback=property.label) {
   return FIELD_LABELS[property.key]??fallback;
 }
 const FIELD_HELP={
+  icon:'Enter a symbol or choose favicon to request /favicon.ico from the site when the page first opens. If unavailable, the default symbol remains.',
   include_in_toc:'Choose whether the Slide title appears in Chapter contents. Changing this leaves the Slide visible and preserves its Chapter in the Presentation roadmap.',
   chapter_start_mode:'Choose Presentation roadmap for Chapter titles only, Chapter contents for Slide titles in the current Chapter, or Both for the two lists. Off skips the automatic presentation slide. Use defaults to follow the applicable defaults.',
   document_contents:'Generate the main table of contents after the document title. Use a lecture-scoped Contents block if you want to place it elsewhere.',
@@ -147,6 +155,7 @@ export function ribbonFieldSize(property) {
 }
 /** Display-only defaults: native keys and the application's save values are unchanged. */
 export function ribbonEmptyLabel(property,values={}) {
+  if(property.key==='browser_initial')return 'Shown (default)';
   if(property.key==='presentation_contents_mode')return 'Use saved scope';
   if(property.key==='chapter_start_highlight'||property.key==='presentation_contents_highlight')return 'Yes (default)';
   if(property.key==='date_mode')return 'Auto';
@@ -282,6 +291,7 @@ const SEGMENT_WORDS={date_mode:{generation:'Auto',fixed:'Date',custom:'Text',non
 const asKey=v=>v==null||v===''?null:typeof v==='boolean'?String(v):String(v);
 /** Normal fallback shown in neutral form, only where no configured scope can replace it. */
 export function ribbonFallback(property,values={}){
+  if(property.key==='browser_initial')return 'shown';
   if(property.key==='slide_type')return 'standard';
   if(property.key==='visibility')return values.$types?.includes('slide')&&values.slide_type==='title'?'presentation':'show';
   if(property.authoring?.defaultScopes?.length)return null;

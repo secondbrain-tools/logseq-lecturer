@@ -258,3 +258,9 @@ fields. Reproduce the native planning/export checks with
 `python -m pytest tests/native/test_backgrounds.py`; the two-template browser
 check is `node tests/backgrounds-browser.mjs`. The extension has its own compiled
 editor check at `tests/backgrounds-browser.mjs` in the extension checkout.
+
+## Local teaching materials
+
+The desktop registry lives in the user's state file. Registry version 1 retains Workspace roots, independent view selections, external folder identities and output associations. Each root has a version 1 descriptor at `.lecturer/workspace.json` with relative paths and a revision counter. After moving a root, locate it again in Workspaces. Back up the entire root and any linked materials separately. Opening a descriptor never imports service permissions or grants persistent editor access.
+
+Workspace Projects require local execution. Checked copying requires directory handles and no-follow support. Use dedicated trees of regular files. The copy adapter skips Git metadata, installed Node dependencies and Workspace metadata, and rejects links, private environment files and special entries. Terminals and local programs retain the operator's permissions. See [Workspaces](../../user-doc/workspaces.md) and [Project steps](../../user-doc/project-steps.md).

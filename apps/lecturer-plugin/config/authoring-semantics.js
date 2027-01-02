@@ -1,6 +1,6 @@
 /** M1-01 draft semantics. Independent of inspector disclosure and native labels. */
 export function extendAuthoringSemantics(schema) {
-  schema.version=31;
+  schema.version=33;
   for(const key of ['outputs','note_outputs']) {
     const p=schema.properties.find(p=>p.key===key);
     p.choices.push({key:'none',label:'No outputs',help:'Explicitly disables all outputs. Choose this value alone. An unset field uses export defaults.'});
@@ -37,7 +37,11 @@ export function extendAuthoringSemantics(schema) {
   const sourceOrLegacy=value=>({any:[{property:'browser_source',exists:false},eq('browser_source',value)]});
   active.browser_service=eq('browser_source','service');
   active.browser_url=sourceOrLegacy('website');
-  active.project_directory=sourceOrLegacy('code-server');
+  active.project_source=eq('browser_source','code-server');
+  const namedProject={all:[active.project_source,eq('project_source','project')]};
+  active.project_directory={all:[sourceOrLegacy('code-server'),{any:[{property:'project_source',exists:false},eq('project_source','directory'),{property:'browser_source',exists:false}]}]};
+  assign(['project_key','project_action'],namedProject);
+  active.project_step={all:[namedProject,one('project_action',['add','replace'])]};
   assign(['port','domain_preset'],sourceOrLegacy('preview'));
   active.publication_date=eq('date_mode','fixed');active.date_label=eq('date_mode','custom');
   for(const [prefix,mode]of [['','slide_layout'],['shared_','layout_common'],['document_','document_layout']]) {

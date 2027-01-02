@@ -15,7 +15,8 @@ def browser_pane(node, renderer):
         styles.append('--browser-height:' + plan['height'])
     if mode == 'legacy':
         data = browser_data(node)
-        icon = '<span class="pub-browser-icon" aria-hidden="true">' + escape(data['icon']) + '</span> ' if data['icon'] else ''
+        symbol = '◎' if data['icon'] == 'favicon' else data['icon']
+        icon = '<span class="pub-browser-icon" aria-hidden="true">' + escape(symbol) + '</span> ' if symbol else ''
         label = '<div class="pub-browser-label">' + icon + renderer.body(node) + '</div>'
         if not data['source']:
             extra = ' data-project="' + escape(data['project']) + '"'

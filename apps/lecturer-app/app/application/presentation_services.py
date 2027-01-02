@@ -1,5 +1,5 @@
 """Plan services from declarations. Adapters own discovery, I/O and launch handles."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import re
 from urllib.parse import urlsplit
 from app.logseq.native import NativeDataError
@@ -61,7 +61,7 @@ def validate_references(runtimes, panes, owner):
 
 
 def editor_directory(panes):
-    projects = {p.get('project') for p in panes if p.get('source') == 'code-server'}
+    projects = {('project',p['projectKey']) if p.get('projectKey') else p.get('project') for p in panes if p.get('source') == 'code-server'}
     if len(projects) != 1 or not all(projects):
         raise ValueError('Choose one Code server project for the preview')
     return projects.pop()
@@ -72,6 +72,7 @@ class Opening:
     permissions: tuple
     profiles: dict
     selection: tuple | None = None
+    workspace: dict | None = field(default=None,repr=False)
 
     def effective(self, runtimes):
         candidates = set(self.permissions) & {r['id'] for r in runtimes}
@@ -83,6 +84,35 @@ class Opening:
             if r['id'] in candidates and set(declaration(r.get('service', {}))) <= set(enabled):
                 enabled.append(r['id'])
         return enabled
+
+    def trial_services(self, runtimes, key):
+        """Check saved intent without probing the machine or granting dependencies."""
+        selected = ordered(runtimes, roots=(key,))
+        ports = {}
+        for runtime in selected:
+            name = runtime['id']
+            profile = self.profiles.get(name, {})
+            if runtime.get('changed'):
+                raise ValueError(f'{name} changed. Review the definition and generate again.')
+            if name not in self.permissions:
+                raise ValueError(f'Enable {name} on this computer and choose Review and save.')
+            if self.selection is not None and name not in self.selection:
+                raise ValueError(f'{name} · Select Use for this Lecture and choose Review and save.')
+            if not profile.get('approval'):
+                raise ValueError(f'Choose Review and save for {name} before testing.')
+            provider = validate_profile(profile)
+            if provider == 'local' and not runtime.get('start') and runtime.get('tools'):
+                raise ValueError(f'{name} provides tools only and has no service to start.')
+            port = profile.get('port')
+            if provider != 'external' and port:
+                if port in ports:
+                    raise ValueError(f'{name} and {ports[port]} both use port {port}. Choose a different port or 0.')
+                ports[port] = name
+            if name == 'code-server' and any(
+                p.get('projectKey') for p in runtime.get('captured', {}).get('browsers', ())
+            ):
+                raise ValueError('Choose this Project in Workspaces and use Test project… to review the test folder.')
+        return selected
 
 
 def dependents(runtimes, key):

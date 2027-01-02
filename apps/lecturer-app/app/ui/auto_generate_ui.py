@@ -27,7 +27,7 @@ class AutoGenerateUI:
         self.auto_generator.run_callback = self._on_run_event
         self._last_failure = None
 
-    def toggle_auto_generate(self):
+    def toggle_auto_generate(self, *, watch_only=False):
         """Toggle auto-generate functionality on/off"""
         if getattr(self,'_toggling',False):return
         if not self.auto_generator.is_enabled:
@@ -57,7 +57,8 @@ class AutoGenerateUI:
         def run():
             error=None
             try:
-                if enable:self.auto_generator.enable()
+                if enable and watch_only:self.auto_generator.enable(watch_only=True)
+                elif enable:self.auto_generator.enable()
                 else:self.auto_generator.disable()
             except Exception as caught:error=caught
             if getattr(self.app,'stop_thread',False):
@@ -112,6 +113,8 @@ class AutoGenerateUI:
         """Log, Problems and the switch status for an automatic run
         (suite-distribution, "Report automatic generations")."""
         from datetime import datetime
+        from app.application.diagnostics import problem_groups
+        from app.authoring.diagnostics import PreflightError
         from app.ui.failure_text import describe
         log = self.app.log_text
         if event == "unchanged":
@@ -130,9 +133,8 @@ class AutoGenerateUI:
             # verifies both outputs on Tk and blocks the next worker callback.
             return
         elif event == "completed":
-            from app.gui import _problem_groups
             when = datetime.now().strftime("%H:%M:%S")
-            groups = _problem_groups(d for result in (payload or ())
+            groups = problem_groups(d for result in (payload or ())
                                      for d in getattr(getattr(result, "report", None), "diagnostics", ()))
             count = self.app._show_problems(groups, when)
             log.outcome(f"Completed at {when} · " + (f"{count} problem{'' if count == 1 else 's'}" if count else "no problems"))
@@ -141,8 +143,9 @@ class AutoGenerateUI:
             self.app.after_automatic_run(failed=False)
         elif event == "failed":
             now = datetime.now()
+            diagnostics = payload.report.diagnostics if isinstance(payload, PreflightError) else ()
             log.details(f"Auto-generate failed: {describe(payload)}", str(payload))
-            self.app._show_problems({}, now.strftime("%H:%M:%S"), failed=True)
+            self.app._show_problems(problem_groups(diagnostics), now.strftime("%H:%M:%S"), failed=True)
             log.outcome(f"Failed at {now:%H:%M:%S}")
             self._last_failure = f"{now:%H:%M}"
             self.app.after_automatic_run(failed=True)

@@ -7,7 +7,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import webbrowser
 
-from app.application.presentation_services import validate_profile
+from app.application.presentation_services import Opening, validate_profile
 from app.presentation import service_catalog as services
 from app.presentation.opening import publication_identity
 
@@ -36,6 +36,7 @@ class ServiceWindow(tk.Toplevel):
         self.permission = list(settings.get_artifact_enabled_runtimes())
         self.cancel = threading.Event()
         self.busy = False
+        self.update_trial = None
         self.protocol('WM_DELETE_WINDOW',self.close)
         self.body = ttk.Frame(self,padding=16)
         self.body.pack(fill='both',expand=True)
@@ -74,12 +75,16 @@ class ServiceWindow(tk.Toplevel):
         else:
             self.destroy()
 
-    def work(self,description,operation,done,cancellable=False):
+    def work(self,description,operation,done,cancellable=False,*,test_key=None):
         if self.busy:
             return
         self.note.set(description)
         self.cancel.clear()
         self.busy=True
+        if self.update_trial:
+            self.update_trial()
+        if test_key:
+            self.table.set(test_key,'result','Checking prerequisites…')
         if cancellable:
             self.cancel_button.configure(state='normal')
         results=Queue()
@@ -96,17 +101,22 @@ class ServiceWindow(tk.Toplevel):
                 return
             self.busy=False
             self.cancel_button.configure(state='disabled')
-            if not success:
-                self.note.set(value)
-                return
+            if test_key:
+                self.table.set(test_key,'result',value)
             try:
-                done(value)
+                if success:
+                    done(value)
+                else:
+                    self.note.set(value)
             except (OSError,ValueError) as error:
                 self.note.set(str(error))
+            finally:
+                if self.update_trial:
+                    self.update_trial()
         threading.Thread(target=run,daemon=True).start()
         self.after(80,poll)
 
-    def reload(self):
+    def reload(self, *, completed=None):
         config=deepcopy(self.settings.config)
         def read():
             catalog = services.catalog(config)
@@ -135,7 +145,8 @@ class ServiceWindow(tk.Toplevel):
             return rows,instances,label
         def display(data):
             self.rows,self.instances,label=data
-            self.note.set(label)
+            self.update_trial=None
+            self.note.set(f'{completed} · {label}' if completed else label)
             previous=self.table.selection()
             self.table.delete(*self.table.get_children())
             for key,r in self.rows.items():
@@ -170,6 +181,7 @@ class ServiceWindow(tk.Toplevel):
     def show(self,event=None):
         if not self.table.selection():
             return
+        self.update_trial=None
         key=self.table.selection()[0]
         r=self.rows[key]
         for child in self.details.winfo_children():
@@ -205,6 +217,8 @@ class ServiceWindow(tk.Toplevel):
                 ttk.Button(form,text='Browse…',command=choose).grid(row=index,column=2,padx=4)
         buttons=ttk.Frame(self.details)
         buttons.pack(fill='x',pady=4)
+        reason=ttk.Label(self.details,wraplength=680,justify='left')
+        reason.pack(anchor='w')
         def render(_=None):
             for widget in (*form.winfo_children(),*buttons.winfo_children()):
                 widget.destroy()
@@ -235,7 +249,31 @@ class ServiceWindow(tk.Toplevel):
             if provider=='docker':
                 self.add_button(buttons,'Download image…',lambda:apply(True))
             self.add_button(buttons,'Check saved',lambda:self.check(key))
-            self.add_button(buttons,'Test connection' if provider=='external' else 'Test start…',test)
+            test_button=self.add_button(buttons,'Test connection' if provider=='external' else 'Test start…',test)
+            initial={name:value.get() for name,value in fields.items()}
+            def update(*_):
+                message=''
+                if (provider!=profile.get('provider','local') or
+                        allowed.get()!=(key in self.permission) or
+                        selected.get()!=(self.selection() is None or key in self.selection()) or
+                        any(value.get()!=initial[name] for name,value in fields.items())):
+                    message='Choose Review and save to test your changes.'
+                else:
+                    try:
+                        Opening(tuple(self.permission),self.profiles,self.selection()).trial_services(
+                            list(self.rows.values()),key)
+                    except ValueError as error:
+                        message=str(error)
+                reason.configure(text=message)
+                test_button.configure(state='disabled' if self.busy or message else 'normal')
+            self.update_trial=update
+            traces=[(value,value.trace_add('write',update)) for value in fields.values()]
+            def detach(_):
+                for value,token in traces:
+                    value.trace_remove('write',token)
+                self.update_trial=None
+            test_button.bind('<Destroy>',detach)
+            update()
             ttk.Label(form,text='Runtime ID: '+key+'   ·   '+str(r['directory']),wraplength=680,
                       style='Hint.TLabel').grid(row=len(fields),column=0,columnspan=3,sticky='w',pady=(4,0))
         def apply(download):
@@ -288,16 +326,20 @@ class ServiceWindow(tk.Toplevel):
             self.work('Preparing image…' if download else 'Checking launch definition…',
                       lambda:services.reviewed(r,new,download=download),commit)
         def test():
-            if key not in self.permission:
-                self.note.set('Review and enable the saved service first.')
-                return
-            if messagebox.askokcancel('Test saved service','Run the saved settings for '+key+
-                    ' and its permitted dependencies in a temporary session? This may run local software or contact an external service.',parent=self):
-                selected_ids = self.selection()
-                profiles={k:v for k,v in self.profiles.items() if k in self.permission
-                          and (selected_ids is None or k in selected_ids)}
-                self.work('Testing saved configuration…',lambda:services.trial(list(self.rows.values()),key,profiles,self.cancel),
-                          self.note.set,True)
+            if self.busy:return
+            rows=list(self.rows.values())
+            opening=Opening(tuple(self.permission),deepcopy(self.profiles),self.selection())
+            chain=opening.trial_services(rows,key)
+            names=', '.join(r['id'] for r in chain)
+            if messagebox.askokcancel('Test saved service','Check prerequisites and test '+names+
+                    ' in a temporary session? This may run local software or contact an external service. '
+                    'Lecturer stops the services it starts after the test.',parent=self):
+                self.work('Checking prerequisites and testing '+key+'…',
+                          lambda:services.trial(rows,key,opening.profiles,self.cancel,
+                                                permission=opening.permissions,selection=opening.selection),
+                          self.note.set,True,test_key=key)
+        allowed.trace_add('write',lambda *_:self.update_trial())
+        selected.trace_add('write',lambda *_:self.update_trial())
         selector.bind('<<ComboboxSelected>>',render)
         render()
         for title,(request,sid,data) in self.instances.items():
@@ -316,6 +358,10 @@ class ServiceWindow(tk.Toplevel):
                             ', '.join(result['confirm']),parent=self):action(name,True)
                 else:self.reload()
             self.work('Updating the service…',lambda:services.control(request,body),done)
+        if key=='code-server' and data.get('projectErrors'):
+            ttk.Label(box,text=' · '.join(data['projectErrors']),wraplength=430).pack(anchor='w')
+        if key=='code-server' and data.get('steps'):
+            self.step_controls(box,request,sid,data)
         external=state['provider']=='external'
         if state['state']=='Stopped':
             self.add_button(box,'Connect' if external else 'Start',lambda:action('start'))
@@ -328,3 +374,32 @@ class ServiceWindow(tk.Toplevel):
             else:
                 self.add_button(box,'Restart',lambda:action('restart'))
                 self.add_button(box,'Logs',lambda:messagebox.showinfo('Service log',state['log'] or 'No output',parent=self))
+
+    def step_controls(self,box,request,sid,data):
+        row=ttk.Frame(box)
+        row.pack(fill='x')
+        steps=data['steps']
+        chosen=ttk.Combobox(row,state='readonly',values=[s['label'] for s in steps],width=42)
+        chosen.pack(side='left',fill='x',expand=True)
+        chosen.current(0)
+        def run():
+            page=steps[chosen.current()]
+            target=dict(session=sid,delivery=data['delivery'])
+            def done(result):
+                if result.get('done'):
+                    self.note.set(result['message'])
+                    return
+                prompt=f"{page['label']}\nSession {sid[:8]} · {result['count']} entries"
+                if result['action']=='replace':
+                    prompt+='\nSwitch to a fresh copy? Save any live work elsewhere first. Unsaved changes can be lost.'
+                elif result['total']:
+                    prompt+=f"\nSkip all {result['total']} conflicts and add the remaining files?\n"+'\n'.join(result['conflicts'])
+                else:
+                    prompt+='\nAdd the new files to the current project?'
+                if messagebox.askokcancel('Apply project step',prompt,parent=self):
+                    body=dict(**target,action='apply-step',review=result['review'],confirmed=True,omit=bool(result['total']))
+                    self.work('Applying step…',lambda:services.control(request,body),
+                              lambda data:self.reload(completed=data['message']))
+            body=dict(**target,action='review-step',occurrence=page['occurrence'])
+            self.work('Reviewing step…',lambda:services.control(request,body),done)
+        self.add_button(row,'Apply project step…',run)

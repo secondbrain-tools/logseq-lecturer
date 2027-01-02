@@ -6,7 +6,8 @@ technical message and traceback stay in the Log; the status line gets a cause in
 
 import re
 
-from app.authoring.diagnostic_text import message_spec
+from app.authoring.diagnostic_text import describe as describe_problem, message_spec
+from app.authoring.diagnostics import PreflightError
 
 LOG_ONLY = "See the Log for technical details."
 TYPST = "Typst could not compile the PDF. The Log shows its message."
@@ -48,6 +49,9 @@ def _code(error):
 
 def describe(error):
     """The cause of ``error`` as one or two sentences, without codes or tracebacks."""
+    if isinstance(error, PreflightError) and error.report.errors:
+        problem = describe_problem(error.report.errors[0])
+        return f"{problem.summary} {problem.action}"
     chain = list(_chain(error))
     if any(type(e).__name__ == "TypstError" for e in chain) or "typst exited" in str(error).lower():
         return TYPST

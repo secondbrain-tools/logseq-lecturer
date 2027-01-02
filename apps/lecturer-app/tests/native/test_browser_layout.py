@@ -52,6 +52,23 @@ def test_bad_plan_is_located(bad,code):
     assert exc.value.errors[0].source_uuid
 
 
+@pytest.mark.parametrize('source,field,action',[
+    ('website','browser_url','HTTP or HTTPS address'),
+    ('preview','port','Port or choose a Domain preset'),
+])
+def test_missing_destination_identifies_the_selected_source(source,field,action):
+    from app.authoring.diagnostics import Diagnostic, SourceLocation
+    from app.authoring.diagnostic_text import describe
+    with pytest.raises(PlanErrors) as exc:
+        deck(node('web','browser-pane','Docs',{'browser_source':source}))
+    error,=exc.value.errors
+    assert (error.code,error.field)==('BROWSER_DESTINATION_REQUIRED',field)
+    view=describe(Diagnostic(error.code,'g','p',error.source_uuid,error.field,'presentation',
+                             location=SourceLocation(error.source_uuid,excerpt='Docs')))
+    assert action in view.action and view.location_text=='"Docs"'
+    assert view.summary.startswith('This Browser Pane') and '?' not in view.summary
+
+
 def test_page_keys_require_compatible_non_overlapping_occurrences():
     key=dict(browser_session='live',browser_page_key='sample')
     a,b=page('one',**key),page('two',**key)
@@ -86,6 +103,8 @@ def test_browser_commands():
 @pytest.mark.parametrize('direct',[True,False])
 def test_native_browser_revision_preserves_last_good_output(tmp_path,direct):
     from pathlib import Path
+    from app.application.diagnostics import readable_problems
+    from app.authoring.diagnostic_text import support_text
     from app.authoring.diagnostics import PreflightError
     from app.contracts import load_contracts
     from app.native_processor import NativeProcessor
@@ -116,6 +135,15 @@ def test_native_browser_revision_preserves_last_good_output(tmp_path,direct):
              'parent':{'id':lab['id']},'page':slide['page'],'order':'a0',address:'https://example.org/one'}
         add(leaf)
         case.add_choice_field('browser_source')
+        case.add_choice_field('project_source')
+        case.add_choice_field('project_action')
+        keys={}
+        for name in ('project_key','project_step'):
+            keys[name]=':plugin.property.logseq-lecturer/'+case.fields[name]['apiKey']
+            setting=dict(id=max(host.rows)+1,uuid=uuid(name),ident=keys[name],title=name,
+                         **{':logseq.property/type':'default','cardinality':':db.cardinality/one'})
+            add(setting)
+            host.responses['logseq.Editor.getAllProperties'].append(setting)
         service=':plugin.property.logseq-lecturer/'+case.fields['browser_service']['apiKey']
         field={'id':max(host.rows)+1,'uuid':uuid('browser_service'),'ident':service,'title':'Service ID',
                ':logseq.property/type':'default','cardinality':':db.cardinality/one'}
@@ -128,6 +156,23 @@ def test_native_browser_revision_preserves_last_good_output(tmp_path,direct):
             return Path(output.build.entrypoints['presentation']) if direct else output.generation.directory/output.generation.manifest['targets']['presentation']['entrypoint']
         first=publish().read_text()
         assert 'browser-view.js' in first and 'https://example.org/one' in first
+        siblings=[]
+        for index,title in enumerate(('Docs','Example',''),start=2):
+            sibling=dict(leaf,id=900100+index,uuid=uuid(f'pane-{index}'),title=title,order=f'a{index}')
+            siblings.append(sibling)
+            add(sibling)
+        del siblings[-1][address]
+        with pytest.raises(PreflightError,match='BROWSER_DESTINATION_REQUIRED') as missing:
+            publish()
+        report=missing.value.report
+        issue=next(p for p in readable_problems(report) if p['technical']['node']==siblings[-1]['uuid'])
+        assert issue['summary']=='Browser Pane 4 (untitled) has no destination.'
+        assert issue['technical']['field']=='browser_source'
+        assert 'Slide' in issue['location'] and 'Page source' in issue['action']
+        assert 'remove the unused pane' in issue['action']
+        assert 'Sampling' not in support_text(report.errors,'1.0')
+        for sibling in siblings:
+            del host.rows[sibling['id']],host.by_uuid[sibling['uuid']]
         case.choice(lab,'browser_display','embed')
         path=publish()
         before=path.read_bytes()
@@ -142,6 +187,23 @@ def test_native_browser_revision_preserves_last_good_output(tmp_path,direct):
             publish()
         assert any(issue.node_uuid==leaf['uuid'] for issue in error.value.report.diagnostics)
         assert path.read_bytes()==before
+        from app.ui.ui_calls import UiCalls
+        from types import SimpleNamespace
+        case.choice(leaf,'browser_source','code-server')
+        case.choice(leaf,'project_source','project')
+        case.choice(leaf,'project_action','replace')
+        leaf[keys['project_key']]='private-sentinel'
+        leaf[keys['project_step']]='secret-starter'
+        requested,=UiCalls.workspace_pages(SimpleNamespace(repository=case.repo),case.identity)
+        assert requested['projectKey']=='private-sentinel' and requested['step']=='secret-starter'
+        first=publish().read_bytes()
+        assert b'private-sentinel' not in first and b'secret-starter' not in first
+        leaf[keys['project_step']]='secret-solution'
+        second=publish().read_bytes()
+        assert second!=first and b'secret-solution' not in second
+        leaf[keys['project_key']]='../escape'
+        with pytest.raises(PreflightError,match='PROJECT_KEY_INVALID'):
+            publish()
     finally:
         case.doCleanups()
 

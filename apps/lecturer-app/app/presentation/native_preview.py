@@ -276,7 +276,7 @@ class NativePreviewService:
                 server.shutdown();server.server_close();self.thread.join(timeout=2);self.server=None
             if self.sessions is not None:self.sessions.close()
             if hasattr(self,'expirer') and self.expirer is not __import__('threading').current_thread():self.expirer.join(timeout=2)
-    def _opening(self,target,enabled,profiles,selection):
+    def _opening(self,target,enabled,profiles,selection,workspace=None):
         # A later live build can only narrow the services this opening granted.
         permitted = tuple(enabled)
         if self.sessions and permitted:
@@ -284,15 +284,15 @@ class NativePreviewService:
                            if v['identity']=='native-runtime-spec'),None)
             runtimes = self.sessions.specs.get(digest)['runtimes'] if digest else ()
             permitted = tuple(Opening(permitted,profiles or {},selection).effective(runtimes))
-        return Opening(permitted,{k:v for k,v in (profiles or {}).items() if k in permitted},selection)
+        return Opening(permitted,{k:v for k,v in (profiles or {}).items() if k in permitted},selection,workspace)
 
-    def open_publication(self,identity,*,enabled_runtimes=(),profiles=None,selection=None):
+    def open_publication(self,identity,*,enabled_runtimes=(),profiles=None,selection=None,workspace=None):
         self.start()
         grant, _ = self.prepare_opening(identity, enabled_runtimes=enabled_runtimes,
-                                        profiles=profiles, selection=selection)
+                                        profiles=profiles, selection=selection, workspace=workspace)
         return self.issue_opening(identity, grant)
 
-    def prepare_opening(self, identity, *, enabled_runtimes=(), profiles=None, selection=None):
+    def prepare_opening(self, identity, *, enabled_runtimes=(), profiles=None, selection=None, workspace=None):
         """Check the current entrypoint without issuing a new launch ticket."""
         with self.publisher.lock(identity):
             current = self.publisher.published(identity, verify_files=False)
@@ -305,20 +305,24 @@ class NativePreviewService:
                     self._verify_resource(source, current, dependency)
             except (OSError, ValueError, StopIteration) as error:
                 raise NativeDataError('PRESENTATION_UNAVAILABLE') from error
-        return self._opening(target,enabled_runtimes,profiles,selection), presentation_delivery_id(target)
+        return self._opening(target,enabled_runtimes,profiles,selection,workspace), presentation_delivery_id(target)
+
+    def _live_openings(self, identity, grant):
+        # Caller holds self.lock. Compare by ticket identity even for identical settings.
+        for client, record in self.clients.items():
+            for (key, generation, scope), value in record['authorizations'].items():
+                if key == identity.key and generation is None and value is grant:
+                    yield client, scope
 
     def opening_received(self, identity, grant):
         with self.lock:
-            return any(c['authorizations'].get((identity.key, None, None)) is grant
-                       for c in self.clients.values())
+            return any(self._live_openings(identity, grant))
 
     def opening_active(self, identity, grant, delivery):
         """Observe only this live delivery. Older revisions and pins have separate leases."""
         with self.lock:
-            for client, record in self.clients.items():
-                if record['authorizations'].get((identity.key, None, None)) is not grant:
-                    continue
-                key = client, identity.key, delivery, None
+            for client, scope in self._live_openings(identity, grant):
+                key = client, identity.key, delivery, scope
                 failure = self.service_failures.get(key)
                 if failure and failure[0] is grant:
                     return False
@@ -436,14 +440,14 @@ class NativePreviewService:
             fd = self._open_resource(output, current)
         return self._send_resource(handler, output, name, current, cacheable=name != target['entrypoint'], fd=fd)
 
-    def open_pinned(self,identity,generation_id,*,enabled_runtimes=(),profiles=None,selection=None):
+    def open_pinned(self,identity,generation_id,*,enabled_runtimes=(),profiles=None,selection=None,workspace=None):
         self.start()
         with self.publisher.lock(identity):
             generation=self.publisher.generation(identity,native_uuid(generation_id))
             if generation is None or generation.manifest['targets']['presentation']['status'] not in ('fresh','stale'):raise NativeDataError('PRESENTATION_UNAVAILABLE')
             self.leases.acquire(identity,generation_id,kind='pinned',ttl=300,owner='opening')
         ticket=secrets.token_hex(32)
-        grant=self._opening(generation.manifest['targets']['presentation'],enabled_runtimes,profiles,selection)
+        grant=self._opening(generation.manifest['targets']['presentation'],enabled_runtimes,profiles,selection,workspace)
         with self.lock:
             self.openings[ticket]={'identity':identity.key,'generation':generation_id,
                                    'enabled':grant,
@@ -453,11 +457,14 @@ class NativePreviewService:
         return self.publisher.resolve_identity(key, uuid)
 
     def _client(self,handler,*,create=False):
-        cookie=SimpleCookie(handler.headers.get('Cookie',''));token=cookie['lecturer-preview'].value if 'lecturer-preview' in cookie else ''
+        # Browsers share host cookies across ports. Parked servers must keep their own clients.
+        name = f'lecturer-preview-{self.port}'
+        cookie = SimpleCookie(handler.headers.get('Cookie', ''))
+        token = cookie[name].value if name in cookie else ''
         with self.lock:
             if token in self.clients:return token,None
             if not create:raise PermissionError()
-            token=secrets.token_hex(32);self.clients[token]={'authorizations':{}};return token,'lecturer-preview='+token+'; HttpOnly; SameSite=Strict; Path=/'
+            token=secrets.token_hex(32);self.clients[token]={'authorizations':{}};return token,name+'='+token+'; HttpOnly; SameSite=Strict; Path=/'
     def _view(self,identity,client,client_id,generation_id=None):
         with self.publisher.lock(identity):return self._view_locked(identity,client,client_id,generation_id)
     def _view_locked(self,identity,client,client_id,generation_id=None):
@@ -484,11 +491,13 @@ class NativePreviewService:
         # A pin and the live shell may have the same cookie and delivery.
         # Only the desktop ticket creates a grant. Polls bind that grant to
         # the matching shell, never to another opening of the same version.
-        pin = client_id if generation_id else None
-        if pin and self.sessions:
-            suffix += '&pin=' + pin
         with self.lock:
             grants = self.clients[client]['authorizations']
+            # The existing pin query parameter scopes requests to a shell. Only
+            # generation_id fixes a revision. Workspace previews still follow edits.
+            pin = client_id if generation_id or (identity.key, None, client_id) in grants else None
+            if pin and self.sessions:
+                suffix += '&pin=' + pin
             grant = grants.get((identity.key, generation_id, pin))
             if grant is not None:
                 grants[identity.key,delivery_id,pin] = grant
@@ -512,6 +521,7 @@ class NativePreviewService:
             if lease is None:lease=self.leases.acquire(identity,current.manifest['generationId'],kind='pinned' if generation_id else 'preview',ttl=ttl,owner=hashlib.sha256((client+client_id).encode()).hexdigest())
             self.view_leases[key]=lease
     def control_services(self,identity,body):
+        from . import session_projects
         if not self.sessions:raise ValueError('No service controller')
         if body.get('operation'):
             operation=self.operations.get(body['operation'])
@@ -524,7 +534,7 @@ class NativePreviewService:
             with self.lock:
                 errors = [message for key,(_,message) in self.service_failures.items() if key[1]==identity.key]
             errors.extend(self.sessions.pending_cleanup(identity))
-            return {'failure': ' · '.join(dict.fromkeys(errors)) or None, 'sessions':{key:{'delivery':s.generation_id,'services':self.sessions.status(s)}
+            return {'failure': ' · '.join(dict.fromkeys(errors)) or None, 'sessions':{key:{'delivery':s.generation_id,'services':self.sessions.status(s), **session_projects.step_status(s)}
                                 for key,s in sessions.items()}}
         s=sessions.get(body.get('session'))
         if not s or s.generation_id!=body.get('delivery'):
@@ -535,6 +545,9 @@ class NativePreviewService:
         self.operations[token]=operation
         def run():
             try:
+                if body['action'] in ('review-step','apply-step'):
+                    operation['result']=session_projects.control(self.sessions,s,body)
+                    return
                 result=self.sessions.operate(s.id,body['key'],body['action'],confirmed=body.get('confirmed') is True)
                 operation['result']=result if 'confirm' in result else {'done':True}
             except (ValueError,OSError,KeyError) as error:
@@ -550,7 +563,9 @@ class NativePreviewService:
         key=(client,identity.key,generation_id,pin)
         with self.lock:
             session=self.runtime_sessions.get(key)
-            grant=self.clients[client]['authorizations'].get((identity.key,generation_id,pin))
+            grants = self.clients[client]['authorizations']
+            grant = grants.get((identity.key, generation_id, pin))
+            live = pin is None or (identity.key, None, pin) in grants
             failure=self.service_failures.get(key)
             # Each redeemed ticket creates a distinct Opening, even if its
             # settings compare equal. Only a fresh opening retries a failure.
@@ -579,10 +594,11 @@ class NativePreviewService:
                         self.sessions.stop(session.id)
                         raise
                 except (OSError,ValueError) as error:
-                    description='Pin '+pin[:8] if pin else 'Live preview'
+                    description='Live preview' if live else 'Pin '+pin[:8]
                     self.service_failures[key]=(grant,description+' · '+str(error)[:350])
                     raise
                 self.service_failures.pop(key,None)
+                session.live_delivery=live
                 session.opening=enabled
                 self.runtime_sessions[key]=session
             parameters={'identity':identity,'generation_id':generation_id,'token':session.token}
@@ -686,7 +702,7 @@ class NativePreviewService:
                 identity=PublicationIdentity(body['graphUuid'],body['publicationUuid'])
                 if path=='/control/services':
                     return self._send(handler,200,self.control_services(identity,body))
-                options=dict(enabled_runtimes=body.get('enabledRuntimes',()),profiles=body.get('profiles'),selection=body.get('selection'))
+                options=dict(enabled_runtimes=body.get('enabledRuntimes',()),profiles=body.get('profiles'),selection=body.get('selection'),workspace=body.get('workspace'))
                 url=self.open_pinned(identity,native_uuid(body['generationId']),**options) if body.get('generationId') else self.open_publication(identity,**options)
                 return self._send(handler,200,{'url':url})
             if path == '/preview-window' and method == 'GET':
@@ -703,7 +719,7 @@ class NativePreviewService:
                     opening=self.openings.pop(ticket,None)
                     if (opening and opening['identity']==identity.key and opening['expiresAt']>time.time()
                             and opening.get('generation')==generation_id):
-                        pin = client_id if generation_id else None
+                        pin = client_id if generation_id or opening['enabled'].workspace is not None else None
                         self.clients[client]['authorizations'][identity.key,generation_id,pin]=opening['enabled']
                 try:initial=self._view(identity,client,client_id,generation_id)
                 except (FileNotFoundError,NativeDataError):initial=None
@@ -719,7 +735,7 @@ class NativePreviewService:
                     opening=self.openings.pop(ticket,None)
                     if (opening and opening['identity']==identity.key and opening['expiresAt']>time.time()
                             and opening.get('generation')==generation_id):
-                        pin = client_id if generation_id else None
+                        pin = client_id if generation_id or opening['enabled'].workspace is not None else None
                         self.clients[client]['authorizations'][identity.key,generation_id,pin]=opening['enabled']
                 try:initial=self._view(identity,client,client_id,generation_id)
                 except (FileNotFoundError,NativeDataError):initial=None

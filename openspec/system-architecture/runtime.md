@@ -68,6 +68,12 @@ Publishing captures the runtime manifests, resource hashes and pane references d
 
 The desktop controls the in-process Preview directly and uses authenticated requests for the detached server. A restart can replace one binding while preserving independent frames. Session shutdown releases managed processes and containers and removes the connection to external services. Recovery checks recorded ownership before removing abandoned instances.
 
+## Switch teaching materials
+
+**Activate a Workspace** reads a revision-checked local descriptor and restores the corresponding desktop view. The watcher stops before the selection and destination change. The desktop invalidates old results and parks the previous Preview server. Inspecting an inactive assignment leaves the active view and open sessions untouched. A new opening carries the selected source and reviewed Project bindings on the private control channel.
+
+**Apply a project step** resolves a captured Slide occurrence against one runtime session. The desktop requests review. Replace stages a new directory and checks the paired preview before switching the editor binding. Add installs new entries exclusively and reports conflicts. Continue reuses the current binding. The session owns temporary directories. The original source and the generated presentation remain outside that cleanup.
+
 ## Interactive slide components
 
 Publishing resolves visible App Component blocks against the selected apps

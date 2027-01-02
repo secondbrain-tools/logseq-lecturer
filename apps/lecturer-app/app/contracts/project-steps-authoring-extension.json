@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "baseAuthoringSha256": "98fefe5b793c2b9c24908f29988f9cfa48683ef09f40cc667559c048115d0e7f",
+  "schemaVersion": 33,
+  "types": [],
+  "fields": [
+    {
+      "key": "project_action",
+      "apiKey": "logseq_lecturer_project_action",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.projectAction",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "all": [
+            {
+              "property": "browser_source",
+              "equals": "code-server"
+            },
+            {
+              "property": "project_source",
+              "equals": "project"
+            }
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.projectAction"
+        },
+        "units": "not-applicable"
+      },
+      "choices": [
+        {
+          "key": "replace",
+          "uuid": "39b6e238-57ff-54f0-b6bd-7fe9d60b223c",
+          "label": "Replace",
+          "help": "Replace — Leave unset for ordinary Projects. Replace can discard live work. Add keeps existing files. Continue uses the current copy.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "add",
+          "uuid": "1e68dfec-71f9-56ef-8252-6dce33b3c815",
+          "label": "Add",
+          "help": "Add — Leave unset for ordinary Projects. Replace can discard live work. Add keeps existing files. Continue uses the current copy.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        },
+        {
+          "key": "continue",
+          "uuid": "4dc50bda-1742-5e77-aed1-d46701a7195e",
+          "label": "Continue",
+          "help": "Continue — Leave unset for ordinary Projects. Replace can discard live work. Add keeps existing files. Continue uses the current copy.",
+          "legacy": false,
+          "activation": {
+            "always": true
+          }
+        }
+      ],
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Leave unset for ordinary Projects. Replace can discard live work. Add keeps existing files. Continue uses the current copy."
+      }
+    },
+    {
+      "key": "project_step",
+      "apiKey": "logseq_lecturer_project_step",
+      "type": "default",
+      "cardinality": "one",
+      "target": "presentation",
+      "path": "browser.projectStep",
+      "legacy": [],
+      "allowedTypes": [
+        "browser-pane"
+      ],
+      "constraints": {
+        "min": null,
+        "max": null,
+        "integer": false,
+        "nodeTags": [],
+        "validation": null,
+        "exclusiveChoices": []
+      },
+      "nativeDefaultChoice": null,
+      "initialValues": {},
+      "semantics": {
+        "status": "implemented",
+        "targets": [
+          "presentation"
+        ],
+        "activation": {
+          "all": [
+            {
+              "all": [
+                {
+                  "property": "browser_source",
+                  "equals": "code-server"
+                },
+                {
+                  "property": "project_source",
+                  "equals": "project"
+                }
+              ]
+            },
+            {
+              "property": "project_action",
+              "oneOf": [
+                "add",
+                "replace"
+              ]
+            }
+          ]
+        },
+        "contentKinds": [],
+        "defaultScopes": [],
+        "defaults": {
+          "initial": "tag.defaults plus explicit graph-scoped start preferences; write missing values only",
+          "native": null,
+          "effective": {
+            "kind": "unset"
+          }
+        },
+        "presence": {
+          "empty": "missing-on-native-host",
+          "inherit": false,
+          "exclusiveChoices": []
+        },
+        "assignment": {
+          "kind": "typed-field",
+          "path": "browser.projectStep"
+        },
+        "units": "not-applicable"
+      },
+      "ui": {
+        "hideWhenEmpty": true,
+        "group": "Browser",
+        "order": 70,
+        "inline": true,
+        "emptyLabel": "Standard / no local override",
+        "glyph": "property",
+        "help": "Enter a prepared step ID such as 01-starter. Confirm the change in the desktop app."
+      }
+    }
+  ],
+  "insertProperties": [
+    {
+      "after": "project_key",
+      "keys": [
+        "project_action",
+        "project_step"
+      ]
+    }
+  ],
+  "extendFields": [],
+  "reviseFields": [],
+  "producerProjections": {
+    "schema-manifest.json": "1c93234b3b7b1e76d585ed6e4ed4ae8bf2954f2f0a8ae8a069d33bf17478e200",
+    "authoring-contract.json": "53bfbdb513412bc20e89a920abe0fe28cc707ad70e730d684cde2e36fda8415e",
+    "source-record-contract.json": "61eafc256fda6fe481ec007efbcaaaa5c9b07ca072dfcb5ae6e931fd12143b0d"
+  }
+}
