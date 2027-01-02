@@ -1,5 +1,5 @@
 import {browserFieldAllowed} from './browser-fields.js';
-import { matches } from './conditions.js';
+import { choiceAllowed, matches } from './conditions.js';
 export function fieldIsInline(property,values={}) {
   if(values.browser_source && ['project_directory','port','domain_preset'].includes(property.key))return true;
   if(property.key==='slide_type'&&values.$firstSlide!==true)return false;
@@ -40,7 +40,7 @@ export function availableChoices(property,values={},current=values[property.key]
       (values.block_type==='browser' || values.block_type==='group' && values.$insideBrowser))
     return property.choices.filter(c=>['columns','rows'].includes(c.key)||selected.has(c.key));
   return (property.choices??[]).filter(c=>selected.has(c.key)||
-    (!c.legacy&&(!c.contexts||c.contexts.some(key=>values.$context?.includes(key)))&&(!c.kinds||c.kinds.includes(kind))&&(!c.when||matches(c.when,values))));
+    choiceAllowed(c,values,kind));
 }
 export function orderedFields(schema,keys) {
   const groups=schema.ui?.groups ?? [];

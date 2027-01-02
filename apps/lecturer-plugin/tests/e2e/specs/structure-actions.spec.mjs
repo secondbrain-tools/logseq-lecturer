@@ -3,9 +3,9 @@ import {withHost} from '../runtime.mjs';
 import {initializeGraph,readyHost,call} from '../host.mjs';
 import {ensureRibbonSchema} from '../schema-fixture.mjs';
 import definition from '../../../config/schema.js';
-import {resolveSchema,entityUuid,entityId,attr,referenceIds} from '../../../src/model.js';
+import {resolveSchema,entityUuid,entityId,entityIdent,attr,referenceIds} from '../../../src/model.js';
 
-test('Lecture Ribbon opens after toolbar assignment and inline actions tag Chapters and Slides',async()=>{
+test('Lecture Ribbon opens after toolbar assignment and inline actions tag Chapters, Slides and Blocks',async()=>{
   await withHost(async context=>{
     const {page}=context;
     let {frame}=await initializeGraph(context);
@@ -15,11 +15,19 @@ test('Lecture Ribbon opens after toolbar assignment and inline actions tag Chapt
     await frame.evaluate(()=>window.logseq.updateSettings({outlineMode:'auto',nativeAuthoring:true}));
     await ensureRibbonSchema(frame,schema,['structure','date_mode']);
     if(!await editor('getTag',tag('chapter')))await editor('createTag','ll.Chapter',{uuid:tag('chapter')});
+    for(const key of ['group','browser','browser-pane','bibliography']){
+      if(await editor('getTag',tag(key)))continue;
+      const name=schema.tags.find(t=>t.key===key).name;
+      await editor('createTag','demo.'+name,{uuid:tag(key)});
+      await editor('addTagExtends',tag(key),tag('block'));
+    }
     await page.reload({waitUntil:'domcontentloaded'});
     ({frame}=await readyHost(context));
     const pub=entityUuid(await editor('createPage','Two dice '+Date.now(),{},{createFirstBlock:false,redirect:false}));
     const insert=async(parent,text)=>entityUuid(await editor('insertBlock',parent,text,{sibling:false,end:true}));
     const chapter=await insert(pub,'Predictions'),slide=await insert(chapter,'Which sum?'),body=await insert(slide,'Roll two dice.');
+    const nested=await insert(body,'A nested detail.');
+    const code=await insert(slide,'```python\nprint(7)\n```');
     const sibling=await insert(pub,'Results');
     await call(frame,'App','pushState','page',{name:pub});
     await frame.evaluate(()=>window.logseq.hideMainUI());
@@ -62,16 +70,38 @@ test('Lecture Ribbon opens after toolbar assignment and inline actions tag Chapt
       row.style.setProperty('--lx-accent-11','rgb(22, 111, 91)');
     });
     await expect(button(slide)).toHaveCSS('color','rgb(96, 95, 98)');
-    await button(slide).hover();
-    await expect(button(slide)).toHaveCSS('color','rgb(22, 111, 91)');
+    // The Chapter ribbon can shift the target after the first pointer move.
+    await expect.poll(async()=>{
+      await button(slide).hover();
+      return button(slide).evaluate(button=>getComputedStyle(button).color);
+    }).toBe('rgb(22, 111, 91)');
     await expect(button(slide)).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
     await expect(button(body)).toHaveCount(0);
     await button(slide).press('Enter');
     await tagged(slide,'slide');
     await expect(button(slide)).toHaveCount(0);
+    await expect(button(body)).toHaveAccessibleName('Set as Block');
+    await expect(button(nested)).toHaveCount(0);
+    const ribbon=uuid=>page.locator('.ll-outline-controls[data-ll-node="'+uuid+'"]').first();
+    await row(code).locator('.block-content-wrapper').first().click();
+    await expect(ribbon(code).getByRole('button',{name:'Code formatting',exact:true})).toBeVisible();
+    await expect(button(code)).toHaveAccessibleName('Set as Block');
+    await row(body).hover();
+    await button(body).click();
+    await tagged(body,'block');
+    await expect(button(body)).toHaveCount(0);
+    await expect(ribbon(body)).toBeVisible();
+    const type=schema.properties.find(p=>p.key==='block_type');
+    const ident=entityIdent(await editor('getProperty',type.apiKey));
+    const textId=entityId(await editor('getBlock',type.choices.find(c=>c.key==='block').uuid));
+    await expect.poll(async()=>{
+      const rows=await call(frame,'DB','datascriptQuery',`[:find (pull ?e [*]) :where [?e :block/uuid #uuid "${body}"]]`);
+      return referenceIds(attr(rows[0][0],ident));
+    }).toContain(textId);
+    await expect(button(nested)).toHaveCount(0);
     await editor('moveBlock',sibling,slide,{children:true});
     await expect(row(sibling)).toBeVisible();
-    await expect(button(sibling)).toHaveCount(0);
+    await expect(button(sibling)).toHaveAccessibleName('Set as Block');
     await editor('moveBlock',sibling,pub,{children:true});
     await expect(button(sibling)).toHaveAccessibleName('Set as Chapter');
     const structure=schema.properties.find(p=>p.key==='structure');
@@ -92,6 +122,53 @@ test('Lecture Ribbon opens after toolbar assignment and inline actions tag Chapt
     await expect(button(sibling)).toHaveCount(0);
     await expect(button(body)).toHaveCount(0);
     expect(attr(await editor('getBlock',body),'block/title')).toBe('Roll two dice.');
+    await expect(button(code)).toHaveCount(0);
+    const answer=await insert(sibling,'Seven.');
+    await expect(button(answer)).toHaveAccessibleName('Set as Block');
+    await button(answer).press('Enter');
+    await tagged(answer,'block');
+    await expect(button(answer)).toHaveCount(0);
+    await expect(ribbon(answer)).toBeVisible();
+    const toggle=uuid=>row(uuid).locator(':scope > .ll-type-toggle');
+    const item=name=>menu.getByRole('menuitem',{name,exact:true});
+    const standalone=await insert(sibling,'Sampling');
+    const note=await insert(standalone,'Explain the graph.');
+    await toggle(standalone).press('Enter');
+    await expect(item('Text')).toBeFocused();
+    await item('More types…').click();
+    await expect(item('Bibliography')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(item('More types…')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(toggle(standalone)).toBeFocused();
+    await expect(button(standalone)).toBeEnabled();
+    await toggle(standalone).click();
+    await item('Browser Pane').click();
+    await tagged(standalone,'browser-pane');
+    await expect(button(standalone)).toHaveCount(0);
+    await expect(row(note)).toBeVisible();
+    await expect(button(note)).toHaveCount(0);
+    const browser=await insert(sibling,'Live coding');
+    await toggle(browser).click();
+    await item('Browser').click();
+    await tagged(browser,'browser');
+    const generic=entityId(await editor('getBlock',tag('block')));
+    expect(referenceIds(attr(await editor('getBlock',browser),'block/tags'))).not.toContain(generic);
+    const group=await insert(browser,'Demo');
+    await expect(button(group)).toHaveAccessibleName('Set as Browser Pane');
+    await toggle(group).click();
+    await expect(menu.getByRole('menuitem')).toHaveCount(2);
+    await item('Group').click();
+    await tagged(group,'group');
+    const preview=await insert(group,'Preview');
+    await expect(button(preview)).toHaveAccessibleName('Set as Browser Pane');
+    await button(preview).press('Enter');
+    await tagged(preview,'browser-pane');
+    expect(attr(await editor('getBlock',preview),'block/title')).toBe('Preview');
+    const moved=await insert(group,'Docs');
+    await expect(button(moved)).toHaveAccessibleName('Set as Browser Pane');
+    await editor('moveBlock',group,sibling,{children:true});
+    await expect(button(moved)).toHaveAccessibleName('Set as Block');
     await toolbar.press('Enter');
     await expect(menu.getByText('Settings…')).toBeVisible();
     await expect(menu.getByText('Checking page…')).toHaveCount(0);

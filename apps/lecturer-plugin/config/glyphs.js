@@ -27,6 +27,8 @@ export const GLYPHS = {
   children: ['M10 3h4v5h-4zM3 17h6v4H3zM15 17h6v4h-6z','M12 8v4M6 17v-5h12v5'],
   sequence: ['M3 4h12v12H3zM8 20h12V8'],
   arrow: ['M4 12h16m-6-6 6 6-6 6'],
+  back: ['M20 12H4m6-6-6 6 6 6'],
+  'chevron-down': ['M5 9l7 7 7-7'],
   clock: ['M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18','M12 7v5l4 2'],
   block: ['M4 4h16v16H4z','M4 9h16'],
   info: ['M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18','M12 7v1M11 11h1v6M10 17h4'],

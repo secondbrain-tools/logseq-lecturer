@@ -22,7 +22,7 @@ import {outlineModel,saveOutlineField,saveRibbonText,isOutputCaption} from './ou
 import {compactValues,displayStoredValue} from './compact-values.js';
 import {artifactListControl,showAppIdSuggestions} from './artifact-list-control.js';
 import {appComponentTitle,documentFallbackHint} from './app-component-display.js';
-import {OutlineMenu,icon} from './outline-menu.js';
+import {blockMenuItems,OutlineMenu,icon} from './outline-menu.js';
 import {initialOutlineMode,mayAutoCollapse} from './auto-editor.js';
 import {NATIVE_TOGGLE,nativeToggle,nativeAddControl,nativeDisclosure,nativeFieldsVisible,lecturerOnlyNode,assessLecturerOnlyNode,hideNativeControls} from './native-properties.js';
 import {diagnosticLabels,inspectNativeSurface,enrichIdentityReasons} from './native-diagnostics.js';
@@ -48,7 +48,7 @@ export const OUTLINE_STYLE=`
 .ll-outline-controls .ll-formatting-scope{margin:4px 0 10px;color:var(--ll-c-muted);font-size:12px}
 .ll-outline-controls details[data-ll-code-detail]{flex-basis:100%;margin-top:8px}
 .ll-outline-controls details[data-ll-code-detail]>summary{cursor:pointer;padding:4px 0;color:var(--ll-c-text);font-weight:500}
-.ll-outline-controls,.ll-tag-action,.ll-toolbar-trigger{
+.ll-outline-controls,.ll-tag-action,.ll-type-toggle,.ll-toolbar-trigger{
  --ll-c-bg:var(--lx-gray-01,var(--ls-primary-background-color,hsl(var(--background,0 0% 100%))));
  --ll-c-text:var(--lx-gray-12,var(--ls-primary-text-color,hsl(var(--foreground,220 15% 15%))));
  --ll-c-muted:var(--lx-gray-11,var(--ls-secondary-text-color,hsl(var(--muted-foreground,220 8% 45%))));
@@ -59,15 +59,15 @@ export const OUTLINE_STYLE=`
  --ll-c-popover-text:var(--lx-gray-12,var(--ls-primary-text-color,hsl(var(--popover-foreground,220 15% 15%))));
  --ll-c-radius:var(--ls-border-radius-low,var(--radius,5px));
 }
-.block-main-container > button.ll-tag-action{
+.block-main-container > button:is(.ll-tag-action,.ll-type-toggle){
  display:inline-flex;align-self:flex-start;align-items:center;gap:4px;flex:none;margin:0 0 0 auto;
  font:inherit;font-size:.81em;line-height:1.5;min-height:1.85em;white-space:nowrap;cursor:pointer;
  padding:0 2px 0 8px;border:0;background:transparent;box-shadow:none;color:var(--ll-c-muted);opacity:0;
 }
 .ll-tag-action svg{width:14px;height:14px}
-.block-main-container:hover > button.ll-tag-action,.block-main-container:focus-within > button.ll-tag-action,
-body:not(:has(.block-main-container:hover,.block-main-container:focus-within)) button.ll-tag-action[data-hint]{opacity:1}
-.block-main-container > button.ll-tag-action:enabled:is(:hover,:focus-visible){
+.block-main-container:hover > button:is(.ll-tag-action,.ll-type-toggle),.block-main-container:focus-within > button:is(.ll-tag-action,.ll-type-toggle),
+body:not(:has(.block-main-container:hover,.block-main-container:focus-within)) button:is(.ll-tag-action,.ll-type-toggle)[data-hint]{opacity:1}
+.block-main-container > button:is(.ll-tag-action,.ll-type-toggle):enabled:is(:hover,:focus-visible){
  color:var(--lx-accent-11,var(--ls-link-text-color,hsl(var(--primary,210 70% 45%))));
 }
 .block-main-container > button.ll-tag-action:disabled{opacity:1;cursor:progress}
@@ -78,8 +78,13 @@ body:not(:has(.block-main-container:hover,.block-main-container:focus-within)) b
 }
 @keyframes ll-tag-spin{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:no-preference){.ll-tag-action:disabled:not([data-slow])::before{animation:ll-tag-spin .8s linear infinite}}
-.ll-tag-action:focus-visible{outline:2px solid var(--ll-c-focus);outline-offset:2px}
-@media(hover:none){.block-main-container > button.ll-tag-action{opacity:1}}
+.block-main-container > button.ll-type-toggle{margin:0;padding:0 4px;justify-content:center;min-width:1.55em}
+.block-main-container > button.ll-type-toggle svg{width:12px;height:12px}
+.block-main-container > button.ll-type-toggle:disabled{visibility:hidden}
+.block-main-container:has(> [aria-expanded=true].ll-type-toggle) > button:is(.ll-tag-action,.ll-type-toggle),
+.block-main-container > button.ll-tag-action[aria-expanded=true]{opacity:1}
+.ll-tag-action:focus-visible,.ll-type-toggle:focus-visible{outline:2px solid var(--ll-c-focus);outline-offset:2px}
+@media(hover:none){.block-main-container > button:is(.ll-tag-action,.ll-type-toggle){opacity:1}}
 .ll-outline-controls{
  font:inherit;font-size:max(.78em,12px);line-height:1.45;margin:0 0 .35rem;padding:0;max-width:100%;color:var(--ll-c-text);color-scheme:inherit
 }
@@ -127,6 +132,9 @@ body:not(:has(.block-main-container:hover,.block-main-container:focus-within)) b
 .ll-outline-controls :focus-visible,.ll-outline-menu :focus-visible{outline:2px solid var(--ll-c-focus,Highlight);outline-offset:2px}
 .ll-outline-menu{position:fixed;z-index:2147483000;min-width:180px;max-width:calc(100vw - 12px);max-height:calc(100vh - 12px);overflow:auto;box-sizing:border-box;line-height:1.45;padding:4px;border:1px solid var(--ll-c-border,GrayText);border-radius:var(--ll-c-radius,5px);background:var(--ll-c-popover,Canvas);color:var(--ll-c-popover-text,CanvasText);box-shadow:0 6px 24px color-mix(in srgb,var(--ll-c-text,CanvasText) 18%,transparent)}
 .ll-outline-menu button{font:inherit;color:inherit;display:block;width:100%;text-align:start;white-space:normal;background:transparent;border:0;box-shadow:none;cursor:pointer;padding:6px 10px;border-radius:var(--ll-c-radius,4px);min-height:29px;margin:0}
+.ll-outline-menu.ll-type-menu{width:18em;min-width:0}
+.ll-type-menu button{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;column-gap:9px;overflow-wrap:anywhere}
+.ll-type-menu button small{grid-column:2;font-size:.85em;color:var(--ll-c-muted);line-height:1.35}
 .ll-outline-menu button:hover,.ll-outline-menu button:focus{background:var(--ll-c-hover,ButtonFace)}
 .ll-outline-menu button:disabled{opacity:.5;cursor:default}.ll-outline-menu [role=separator]{height:1px;background:var(--ll-c-border,GrayText);margin:4px}
 html[data-theme=dark] .ll-outline-controls{color-scheme:dark}html[data-theme=light] .ll-outline-controls{color-scheme:light}
@@ -171,11 +179,13 @@ function el(doc,tag,text){const n=doc.createElement(tag);if(text!=null)n.textCon
 function hostUuid(host){const u=host.getAttribute('originalblockid')||host.getAttribute('blockid');return UUID_RE.test(u??'')?u:null;}
 function tagTarget({graph,uuid}){return JSON.stringify([graph,uuid]);}
 function showTagStatus(button,pending){
-  const label=button.textContent;
+  const label=pending?.action.label??button.defaultLabel;
+  if(button.lastChild && button.textContent!==label)button.lastChild.nodeValue=label;
+  if(button.disclosure)button.disclosure.disabled=Boolean(pending);
   button.disabled=Boolean(pending);
   button.toggleAttribute('data-slow',Boolean(pending?.slow));
   button.setAttribute('aria-busy',String(button.disabled));
-  button.title=pending?'Setting as '+label+'…':'Set as '+label;
+  button.title=pending?'Setting as '+label+'…':button.action.key?'Set as '+label:'Choose type';
   if(pending?.slow)button.title='Still waiting for Logseq to set this block as '+label+'…';
   button.setAttribute('aria-label',button.title);
 }
@@ -237,7 +247,7 @@ export class OutlineControls {
           if(target.closest?.('.property-k')){const host=target.closest(HOST);if(host)hosts.add(host);}
           for(const node of [...record.addedNodes,...record.removedNodes]){
             if(node.nodeType!==1||node.matches?.('.ll-layout-guide,.ll-outline-menu,.ll-document-fallback'))continue;
-            if(node.matches?.('.ll-outline-controls,.ll-tag-action')&&!record.removedNodes.length)continue;
+            if(node.matches?.('.ll-outline-controls,.ll-tag-action,.ll-type-toggle')&&!record.removedNodes.length)continue;
             const host=target.closest?.(HOST);if(host)hosts.add(host);
             if(node.isConnected)add(node);
             else for(const removed of [node,...(node.querySelectorAll?.(HOST)??[])]){
@@ -299,11 +309,15 @@ export class OutlineControls {
     if(action.key==='publication'){
       this.hintLecture=action.uuid;
       this.activity=null;
-    }else if(action.key==='slide')this.hintLecture=null;
+    }else if(action.key==='slide'||action.choices)this.hintLecture=null;
     this.requestAutoEdit(action);
   }
   removeTagButton(host){
-    this.tagButtons.get(host)?.remove();
+    const button=this.tagButtons.get(host);
+    if(!button)return;
+    if(this.menu?.trigger===button || (button.disclosure && this.menu?.trigger===button.disclosure))this.menu.close(false);
+    button.disclosure?.remove();
+    button.remove();
     this.tagButtons.delete(host);
   }
   clearTagButtons(){
@@ -322,7 +336,14 @@ export class OutlineControls {
     this.pendingTags.set(target,pending);
     update();
     pending.timer=setTimeout(()=>{pending.slow=true;update();},30_000);
-    try{await this.assignTag(action);}
+    try{
+      const result=await this.assignTag(action);
+      if(result===false){
+        // The SDK may have saved the tag before a verification error.
+        // Wait for rediscovery instead of enabling a stale retry.
+        for(const [host,button] of this.tagButtons)if(button.targetKey===target)this.removeTagButton(host);
+      }
+    }
     finally{
       clearTimeout(pending.timer);
       this.pendingTags.delete(target);
@@ -334,7 +355,9 @@ export class OutlineControls {
     // Keep keyboard focus while a text edit refreshes the same suggestion.
     const prior=previous?.action;
     if(previous?.isConnected && entry.action && prior.graph===graph && prior.uuid===entry.uuid &&
-       prior.key===entry.action.key && prior.parent===entry.action.parent && prior.lecture===entry.action.lecture)return;
+       (!previous.disclosure || previous.disclosure.isConnected) &&
+       prior.key===entry.action.key && prior.parent===entry.action.parent && prior.lecture===entry.action.lecture &&
+       prior.scope===entry.action.scope && JSON.stringify(prior.choices)===JSON.stringify(entry.action.choices))return;
     this.removeTagButton(host);
     if(!entry.action)return;
     const row=host.querySelector(':scope > .block-main-container');
@@ -343,20 +366,53 @@ export class OutlineControls {
     const target=tagTarget(action);
     const pending=this.pendingTags.get(target);
     if(pending?.verified)return;
-    const button=el(this.doc,'button');
-    button.className='ll-tag-action';
-    button.type='button';
+    const create=className=>{
+      const control=el(this.doc,'button');
+      control.className=className;
+      control.type='button';
+      for(const event of ['pointerdown','mousedown','keydown','keyup','keypress'])
+        control.addEventListener(event,e=>e.stopPropagation());
+      return control;
+    };
+    const button=create('ll-tag-action');
     button.action=action;
     button.targetKey=target;
-    button.append(icon(this.doc,'tag'),action.key==='chapter'?'Chapter':'Slide');
-    showTagStatus(button,pending);
-    for(const event of ['pointerdown','mousedown','keydown','keyup','keypress'])button.addEventListener(event,e=>e.stopPropagation());
-    button.addEventListener('click',async e=>{
+    const label=key=>({chapter:'Chapter',slide:'Slide',block:'Block'})[key]??
+      action.choices?.find(choice=>choice.key===key)?.label??'Choose type';
+    button.defaultLabel=label(action.key);
+    button.append(icon(this.doc,'tag'),button.defaultLabel);
+    const live=()=>!button.disabled && button.isConnected && this.tagButtons.get(host)===button &&
+      this.validHost(host) && hostUuid(host)===action.uuid && this.settings().inlineControls;
+    const choose=key=>{
+      if(!live())return;
+      return this.startTagAssignment({...action,key,label:label(key)});
+    };
+    if(action.key)button.addEventListener('click',e=>{
       e.stopPropagation();
-      if(button.disabled || this.tagButtons.get(host)!==button || !this.validHost(host) || hostUuid(host)!==action.uuid)return;
-      await this.startTagAssignment(action);
+      return choose(action.key);
     });
+    if(action.choices && (!action.key || action.choices.length>1)){
+      const trigger=action.key?create('ll-type-toggle'):button;
+      if(trigger!==button){
+        button.disclosure=trigger;
+        trigger.title='Choose Block type';
+        trigger.setAttribute('aria-label',trigger.title);
+        trigger.append(icon(this.doc,'chevron-down'));
+      }
+      trigger.setAttribute('aria-haspopup','menu');
+      trigger.setAttribute('aria-expanded','false');
+      const open=e=>{
+        e.stopPropagation();
+        if(!live())return;
+        if(this.menu.trigger===trigger)return this.menu.close();
+        this.menu.open(trigger,blockMenuItems(action.choices,choose),button,this.doc.body);
+      };
+      trigger.addEventListener('click',open);
+      trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();open(e);}});
+    }
+    showTagStatus(button,pending);
     row.append(button);
+    if(button.disclosure)row.append(button.disclosure);
     this.tagButtons.set(host,button);
   }
   requestAutoEdit({uuid,graph}){
@@ -448,7 +504,7 @@ export class OutlineControls {
         if(old?.model||old?.action||old?.facts&&old.facts.id!==row.id)return false;
         if(this.assignTag && row.parent && this.inventory.inv.properties.has('structure')){
           const owner=this.modelCache.get(row.parent.uuid);
-          if(owner?.model?.types.some(t=>t==='publication'||t==='chapter') || (!owner && old?.facts?.parent!==row.parent.id))return false;
+          if(owner?.model?.types.some(t=>['publication','chapter','slide','group','browser'].includes(t)) || (!owner && old?.facts?.parent!==row.parent.id))return false;
         }
         if(!row.parent)return !dependencies.has(row.id);
         return plainParagraph(row) && (old?.facts||this.modelCache.get(row.parent.uuid)?.facts?.id===row.parent.id);
@@ -522,6 +578,7 @@ export class OutlineControls {
       let state=this.states.get(host);const snapshot=this.snapshot?.value;
       if(state&&state.uuid!==hostUuid(host)){this.remove(state);this.states.delete(host);state=null;}
       if(state&&state.uuid===hostUuid(host)&&state.revision===this.revision&&snapshot&&state.graph===snapshot.graph&&!this.installer.busy){
+        if(cached?.action && (!button?.isConnected || button.disclosure?.isConnected===false))this.syncTagButton(host,cached,snapshot.graph);
         if(!this.headerPlaced(host,state.root))this.attachRoot(host,state.root);
         this.hideDuplicates(state,snapshot.labels);
       }else if(!snapshot||state||!cached||cached.model||cached.action||button)this.pendingHosts.add(host);
@@ -699,6 +756,7 @@ export class OutlineControls {
         if(state?.entry===entry && state.signature && state.uuid===uuid && state.graph===snapshot.graph &&
             !state.viewStale&&!state.saving&&!state.dirty&&!this.pendingAuto.has(uuid)&&
             this.headerPlaced(host,state.root)){
+          if(entry.action)this.syncTagButton(host,entry,snapshot.graph);
           state.revision=snapshot.revision;
           return false;
         }
@@ -727,7 +785,7 @@ export class OutlineControls {
             const structural=new StructuralTagResolver(reads,snapshot.nativeInv.tags,this.settings().nativeStructuralTags);
             const context=model?await structural.resolveForNode(model.node):null;
             const structure=model?.types.some(type=>type==='slide'||type==='chapter')?snapshot.structure:null;
-            const action=this.assignTag && !model && node?await structureAction(node,this.schema,snapshot.nativeInv,snapshot.edges,reads):null;
+            const action=this.assignTag && node && (!model || model.context?.kind==='contextual')?await structureAction(node,this.schema,snapshot.nativeInv,snapshot.edges,reads):null;
             const entry={uuid,model,action,facts:parentFacts(node),parents,references,structure,lecturerOnly:model?lecturerOnlyNode(model.node,{...snapshot.nativeInv,structuralContext:context}):false};
             if(this.current(snapshot)){
               if(this.modelCache.size>=1000)this.modelCache.delete(this.modelCache.keys().next().value);

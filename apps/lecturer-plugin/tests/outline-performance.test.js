@@ -58,6 +58,24 @@ test('DOM remount keeps the existing editor and dirty draft without database rea
   c.scheduleDOM(new Set([host]));assert.deepEqual(attached,[host,root]);assert.equal(state.drafts.get('title'),'unsaved');assert.equal(calls.graph,0);
   attached=null;host.getAttribute=()=>uuid(2);c.scheduleDOM(new Set([host]));assert.equal(attached,null);clearTimeout(c.domTimer);
 });
+test('a contextual ribbon keeps its Block action on a replacement row without another read',async()=>{
+  const {c,calls}=fixture(1);
+  const [host]=c.doc.querySelectorAll();
+  await c.refresh();
+  const entry=c.modelCache.get(uuid(0)),state=c.states.get(host);
+  entry.action={uuid:entry.uuid,key:'block'};
+  entry.model.context={kind:'contextual'};
+  const received=[];
+  c.syncTagButton=(host,entry)=>received.push([host,entry.action]);
+  c.scheduleDOM(new Set([host]));
+  assert.deepEqual(received,[[host,entry.action]]);
+  await c.refresh();
+  assert.deepEqual(received,[[host,entry.action],[host,entry.action]]);
+  assert.equal(c.states.get(host),state);
+  assert.equal(calls.blocks,1);
+  assert.equal(calls.mount,1);
+});
+
 test('a replaced row with a cached tag action is rediscovered even without a ribbon',async()=>{
   const {c,calls}=fixture(2);
   const [eligible,plain]=c.doc.querySelectorAll();
@@ -140,6 +158,23 @@ test('a pending tag follows the block across remounts, including after 30 second
   await retry;
   t.mock.timers.tick(30_000);
   assert.equal(chapter.attrs['aria-busy'],'false');
+  const block=mount(3,'a','block');
+  const tagging=block.click();
+  assert.equal(block.title,'Setting as Block…');
+  t.mock.timers.tick(30_000);
+  assert.ok('data-slow' in block.attrs);
+  await block.click();
+  assert.equal(requests.length,4);
+  c.tagAssigned(requests[3].action);
+  requests[3].resolve();
+  await tagging;
+  assert.equal(block.isConnected,false);
+  const uncertain=mount(4,'a','block');
+  c.assignTag=async()=>false;
+  await uncertain.click();
+  assert.equal(uncertain.isConnected,false,'an unverified save requires fresh native discovery');
+  assert.equal(c.pendingTags.size,0);
+  assert.equal(mount(4,'a','block').disabled,false);
 });
 test('a DOM change has its own urgent queue without postponing a pending data refresh',()=>{
   const {c}=fixture(1);

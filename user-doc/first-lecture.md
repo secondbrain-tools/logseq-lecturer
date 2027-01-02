@@ -60,13 +60,13 @@ Each bullet in Logseq is a block. Indentation tells Lecturer what belongs togeth
 2. **Add a slide.** At the end of the chapter heading, press **Enter**, then **Tab**. Write your slide title. On that row, choose the tag symbol labelled **Slide**.
 3. **Include the slide in both files.** Open the Slide’s pencil. If **Slide type** says **Title**, choose **Standard**. A Title Slide normally appears only on screen. Check that **Visibility** says **Always**, then use the check mark to finish.
 4. **Ask your question.** At the end of the slide title, press **Enter**, then **Tab**. Write the prompt your audience should see. Leave it as ordinary text.
-5. **Add your explanation.** Press **Enter** once so the new bullet lines up with the prompt. Write your answer or a short explanation and add `#ll.Block`. This tag gives the answer its own ribbon.
+5. **Add your explanation.** Press **Enter** once so the new bullet lines up with the prompt. Write your answer or a short explanation. Hover over the answer and choose **Block** to give it its own ribbon. Leave the arrow beside **Block** for when you want [another type](ribbons.md#which-ribbon-do-i-need).
 
-A small ring replaces the tag symbol while Logseq saves your **Chapter** or **Slide**. If it changes to three dots after 30 seconds, the request is still pending. You can keep working on other blocks.
+A small ring replaces the tag symbol while Logseq saves your **Chapter**, **Slide** or chosen Block type. If it changes to three dots after 30 seconds, the request is still pending. You can keep working on other blocks.
 
 If a bullet is too far to the right, press **Shift+Tab** at the start of the line to move it back one level.
 
-With **Flat slides**, choose **Slide** directly on a top-level bullet. Changing **Structure** leaves existing tags and indentation in place. If you have turned off inline controls, you can still type `#ll.Chapter` or `#ll.Slide` and select the existing tag.
+With **Flat slides**, choose **Slide** directly on a top-level bullet. Changing **Structure** leaves existing tags and indentation in place. If you have turned off inline controls, you can still type `#ll.Chapter`, `#ll.Slide` or `#ll.Block` and select the existing tag.
 
 ## Keep the answer in the handout
 

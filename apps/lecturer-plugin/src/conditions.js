@@ -28,3 +28,11 @@ export function matches(c, values) {
   if (Object.hasOwn(c, 'lte')) return value <= c.lte;
   return false;
 }
+
+/** Shared by the field editor and the read-only outline type menu. */
+export function choiceAllowed(choice,values,kind) {
+  return !choice.legacy &&
+    (!choice.contexts || choice.contexts.some(key=>values.$context?.includes(key))) &&
+    (!choice.kinds || choice.kinds.includes(kind)) &&
+    (!choice.when || matches(choice.when,values));
+}

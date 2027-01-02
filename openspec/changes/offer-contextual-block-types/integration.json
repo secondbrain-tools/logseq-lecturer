@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "change": "offer-contextual-block-types",
+  "evidence": "verification.md",
+  "inputs": [
+    {
+      "path": ".openspec.yaml",
+      "sha256": "9c23d3961e7e06804e9ddc2aed297cd98dedac0df220e1a4fc550761c0634fd6"
+    },
+    {
+      "path": "architectural-decisions.md",
+      "sha256": "92e462cf31885af92c287c2ffa208ff20ea90cedf388a6c59792e235714845de"
+    },
+    {
+      "path": "companions/implementation-map.md",
+      "sha256": "31ecbc5e6cd9bb047205eabb19e45bbc9ffa76265edfd349c26ec6b4d47d852f"
+    },
+    {
+      "path": "design.md",
+      "sha256": "8603ad6c283e64e5a7c63d8cfc30ae2e3737ceb29f2476efad052f58e95eda4e"
+    },
+    {
+      "path": "domain-model-changes.md",
+      "sha256": "c6cf979b0656ea981d7dc1133bf34662916d8360176dbc72fed4ac7674b72d83"
+    },
+    {
+      "path": "evidence/protected-after.sha256",
+      "sha256": "88dd878d86ad02d93624d7433fd1d7d136c2119fdfdc23cc676bb345f587f16f"
+    },
+    {
+      "path": "evidence/protected-before.sha256",
+      "sha256": "e91329642e9d442965aaa1cde804d6b4cba28510446d43292bf12ec615ac12b7"
+    },
+    {
+      "path": "impact.md",
+      "sha256": "c144693c7e624b0aff6d30c6d7de0201fbadaa2f2ec39cab8158961e0ed1a385"
+    },
+    {
+      "path": "proposal.md",
+      "sha256": "343a1d1f48a41f512ff4d806d1dbfd3d2c9466e981bc979f3008e8d2695f87cc"
+    },
+    {
+      "path": "specs/authoring-ribbons/spec.md",
+      "sha256": "4c55d34db092eb90c24e58908bdbd336f91a627195bf22fbcf235cc1cef7b676"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "6c10419af26b28b4030226f80f3b71f39bd037fc793a1a8640b50c514fc851aa"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "d880f4a619266e69c4267d70d094a9164a00cf02aeba3caed5e2ffa5b4879b68"
+    }
+  ],
+  "requirements": {
+    "status": "pending",
+    "reason": "Reconcile the structural tag addition in add-lecture-tag-actions before this change modifies it. The ordered merge in design.md#documentation-and-publication-mapping awaits authorization.",
+    "files": []
+  },
+  "companions": {
+    "status": "pending",
+    "reason": "Publication of companions/implementation-map.md in the maintained Edit lecture mapping requires separate authorization.",
+    "files": []
+  },
+  "reconciliation": {
+    "status": "pending",
+    "reason": "Check the catalog, handbook links, vocabulary, procedures and configuration references against the reconciled baseline as mapped in design.md#documentation-and-publication-mapping.",
+    "files": [],
+    "references": []
+  }
+}
