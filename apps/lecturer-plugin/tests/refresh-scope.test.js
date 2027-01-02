@@ -93,6 +93,17 @@ function fixture() {
   return { controls, calls, inv, data, gateway };
 }
 
+for(const parent of ['slide','group','browser'])test('a new plain paragraph under a '+parent+' is checked for a Block action', async () => {
+  const { controls } = fixture();
+  await controls.refresh();
+  controls.assignTag = () => {};
+  controls.inventory.inv.properties.set('structure', identity(202));
+  controls.modelCache.get(uuid(2)).model = { types: [parent] };
+  const row = paragraph(12, 2);
+  assert.equal(controls.dataChanged(scope(row)), true);
+  assert.equal(controls.modelCache.has(row.uuid), false);
+});
+
 test('Edit lecture rechecks only changed rows and their dependants and forgets definitions on invalidation', async () => {
   const { controls, calls, data } = fixture();
   await controls.refresh();

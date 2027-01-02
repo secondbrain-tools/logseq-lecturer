@@ -53,6 +53,14 @@ try{
     const lecture=memory.insert({'block/name':'lecture','block/tags':[tag('Lecture')]});
     const chapter=memory.insert({'block/parent':lecture['db/id'],'block/tags':[tag('Chapter')]});
     const slide=memory.insert({'block/parent':chapter['db/id'],'block/title':'New Slide'});
+    window.mountContent=()=>{
+      const content=window.__content??=memory.insert({'block/parent':slide['db/id'],'block/title':'Demo'});
+      const host=document.createElement('section');
+      host.className='ls-block';
+      host.setAttribute('blockid',content['block/uuid']);
+      host.innerHTML='<div style="display:flex" class="block-main-container"><textarea>Draft</textarea></div>';
+      document.getElementById('scroll-fixture').replaceChildren(host);
+    };
     window.mountSlide=()=>{
       const row=document.createElement('section');
       row.className='ls-block';
@@ -78,5 +86,69 @@ try{
   await page.evaluate(()=>finishTag());
   await action.waitFor({state:'detached',timeout:10000});
   console.log('PASS: a replacement row restores the pending Slide without waiting for the locked graph');
+  await page.setViewportSize({width:284,height:320});
+  await page.evaluate(()=>{
+    document.body.style.margin='0';
+    document.querySelector('#scroll-fixture').style.paddingTop='235px';
+    window.finishTag=null;
+    mountContent();
+  });
+  const toggle=page.locator('#scroll-fixture .ll-type-toggle'),menu=page.locator('.ll-type-menu');
+  const item=name=>menu.getByRole('menuitem',{name,exact:true});
+  await toggle.waitFor({timeout:10000});
+  const field=page.locator('#scroll-fixture textarea');
+  await field.fill('Draft in progress');
+  const before=await field.boundingBox();
+  await toggle.hover();
+  assert.equal(await menu.count(),0);
+  assert.deepEqual(await field.boundingBox(),before);
+  await toggle.press('Enter');
+  assert.equal(await item('Text').evaluate(b=>b===document.activeElement),true);
+  assert.deepEqual(await menu.locator('button').evaluateAll(bs=>bs.map(b=>b.getAttribute('aria-label')||b.textContent)),
+    ['Text','Group','Quote','Table','Browser','Browser Pane','App Component','More types…']);
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await item('Group').evaluate(b=>b===document.activeElement),true);
+  await page.keyboard.press('End');
+  await page.keyboard.press('Space');
+  await item('Bibliography').waitFor({timeout:2000});
+  assert.equal(await item('Logo').count(),0);
+  await page.keyboard.press('Escape');
+  assert.equal(await item('More types…').evaluate(b=>b===document.activeElement),true);
+  await page.keyboard.press('Escape');
+  assert.equal(await toggle.evaluate(b=>b===document.activeElement),true);
+  for(const [theme,color] of [['light','rgb(245, 245, 245)'],['dark','rgb(32, 32, 32)']]){
+    await page.evaluate(([theme,color])=>{
+      document.documentElement.dataset.theme=theme;
+      document.querySelector('.block-main-container').style.setProperty('--ls-secondary-background-color',color);
+    },[theme,color]);
+    await toggle.click();
+    assert.equal(await menu.evaluate(el=>getComputedStyle(el).backgroundColor),color);
+    const box=await menu.boundingBox();
+    assert.ok(box.x>=0 && box.y>=0 && box.x+box.width<=284 && box.y+box.height<=320);
+    await item('Browser').hover();
+    assert.equal(await action.evaluate(b=>getComputedStyle(b).opacity),'1');
+    await page.keyboard.press('Escape');
+  }
+  await page.setViewportSize({width:900,height:850});
+  await toggle.click();
+  await field.click();
+  assert.equal(await menu.count(),0);
+  assert.equal(await field.inputValue(),'Draft in progress');
+  assert.equal(await page.evaluate(()=>window.finishTag),null);
+  await toggle.click();
+  await page.evaluate(()=>mountContent());
+  await menu.waitFor({state:'detached',timeout:3000});
+  await toggle.click();
+  await item('Browser').click();
+  await page.waitForFunction(()=>window.finishTag,null,{timeout:10000});
+  assert.equal(await action.getAttribute('aria-label'),'Setting as Browser…');
+  assert.equal(await toggle.isDisabled(),true);
+  await page.evaluate(()=>mountContent());
+  assert.equal(await action.getAttribute('aria-label'),'Setting as Browser…');
+  assert.equal(await toggle.isDisabled(),true);
+  await page.evaluate(()=>finishTag());
+  await action.waitFor({state:'detached',timeout:10000});
+  assert.equal(await toggle.count(),0);
+  console.log('PASS: type menu order, themes, viewport, focus, unchanged draft, remount and pending Browser');
   assert.deepEqual(errors,[]);
 }finally{await browser.close();}

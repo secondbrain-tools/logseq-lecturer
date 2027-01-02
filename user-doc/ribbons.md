@@ -62,11 +62,20 @@ Rest the pointer on an icon for its name and help. On a touch screen, press and 
 | Captions, sizing or line numbers | The block containing the item | [Image, Video, Diagram, Table or Code](media.md) |
 | A break in the handout | Slide or eligible Block | [More › Page flow](handout.md#set-text-columns-and-wide-elements-in-a-pdf) |
 
-A plain text block has no formatting ribbon of its own. Give it the `ll.Block` tag to use the Block controls. A picture or code block inside a Slide can use [content formatting](media.md) without that tag. Use your graph's prefix if it differs from `ll.`.
+Plain text needs no tag. To give a paragraph its own ribbon, hover over its row or move keyboard focus to it. Directly under a Slide or inside a Group on that Slide, you have two ways to tag a row.
+
+- Choose **Block** for ordinary text. The ribbon calls this type **Text**.
+- Open the arrow beside **Block** to choose a type such as **Quote** or **Table** directly. **More types…** holds the remaining choices, including **Bibliography**. Use the arrow keys to move, **Enter** to choose and **Escape** to go back or close the menu.
+
+For [live web pages](browser-panes.md), choose **Browser Pane** for one page or **Browser** for several tabs. Inside a Browser, even within a Group, the main action becomes **Browser Pane**. The arrow also offers **Group**.
+
+The menu shows types installed in your graph. If the usual action is missing, **Choose type** opens the available choices. A single available default needs no arrow. After tagging, use **Block type** in the ribbon to change your choice.
+
+A picture or code block inside a Slide can use [content formatting](media.md) without a tag. Under ordinary paragraphs or with inline controls turned off, you can still type `#ll.Block` and select the tag. Use your graph's prefix if it differs from `ll.`.
 
 ## Try a change and undo it
 
-1. Inside a practice Slide, create a block called **What do you predict?** and give it the `ll.Block` tag.
+1. Create a bullet called **What do you predict?** directly under a practice Slide. Choose **Block** on its row.
 2. Open the block's pencil and choose **Design**.
 3. Under **View**, choose **Card** to give the question a frame.
 4. Under **Tone**, choose **Question**. Look for the circled question mark or move between symbols with the arrow keys and press **Space**. Check the name beside the symbol.

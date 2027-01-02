@@ -40,7 +40,7 @@ An unchanged Presentation can be reused. A fresh Document needs no further work.
 
 ## Editing in Logseq
 
-The toolbar offers a Lecture tag for the current page. For an untyped outline row, Authoring checks its direct parent and the Lecture's Structure before offering a Chapter or Slide tag. Activation enters the shared save queue and checks the graph, target and current context again. After native tag read-back, the existing Start values and inline editor flows handle the tagged node.
+The toolbar offers a Lecture tag for the current page. For an untyped outline row, Authoring checks its direct parent and the Lecture's Structure before offering a Chapter or Slide tag. For Slide content, the inline adapter reuses tracked ancestor reads to distinguish ordinary Groups from Browser entries. The disclosure presents eligible installed types without writing. Activation enters the shared save queue and checks the graph, target, ancestor path and selected tag identity again. After native tag read-back, the existing Start values and inline editor flows handle the tagged node.
 
 During Edit lecture, Authoring derives formatting eligibility from current outline containment and selects a field subset from own content, including native code display metadata. Ordinary text inside a Slide has no contextual formatting surface. Explicit Lecturer-tagged content uses its existing editor, including Table captions. General Block settings are excluded from the untagged menu. Outline controls and the inspector share typed saves that recheck graph, Slide context, applicable fields and concurrent values before a native write and read-back. Discovery does not add tags or values. Contextual eligibility does not suppress unrelated native editors.
 

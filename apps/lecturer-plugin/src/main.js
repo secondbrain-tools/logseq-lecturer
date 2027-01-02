@@ -233,6 +233,7 @@ async function main({ sdk, note }) {
     } catch(error) {
       journal.error(errorDetails(error));
       sdk.UI.showMsg(errorText(error),'error');
+      return false;
     } finally {
       decorator.schedule();
       outline.schedule(0);

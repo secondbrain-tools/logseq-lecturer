@@ -1,6 +1,29 @@
 /** Accessible action menu in the host document. No SDK or database mutations. */
+import {glyph as icon} from './property-glyph.js';
+export {icon};
 let nextMenu = 0;
-export {glyph as icon} from './property-glyph.js';
+
+const typeIcons={
+  block:'text',group:'layout',quote:'quote',table:'columns',browser:'split',
+  'browser-pane':'globe','app-component':'plug','output-note':'info',
+  contents:'sequence',bibliography:'book','slide-background':'image','block-background':'image'
+};
+const descriptions={browser:'Multiple pages, tabs and splits','browser-pane':'A single web page'};
+
+export function blockMenuItems(choices,select) {
+  const items=[],more=[];
+  for(const choice of choices){
+    const {key,label}=choice;
+    if(key==='browser' && items.length)items.push({separator:true});
+    const item={label,icon:typeIcons[key]??'tag',description:descriptions[key],run:()=>select(key)};
+    (choice.more?more:items).push(item);
+  }
+  if(more.length){
+    if(items.length)items.push({separator:true});
+    items.push({label:'More types…',icon:'more',children:more});
+  }
+  return items;
+}
 export class OutlineMenu {
   constructor(doc){this.doc=doc;this.win=doc.defaultView;}
   openToolbar(trigger,openSettings) {
@@ -37,13 +60,55 @@ export class OutlineMenu {
     for(const n of [this.doc.documentElement,this.doc.body])if(n)this.themeObserver.observe(n,{attributes:true,attributeFilter:['style','class','data-theme','data-color','data-font']});
     if(this.doc.head)this.themeObserver.observe(this.doc.head,{childList:true,subtree:true,characterData:true});
     this.doc.addEventListener('load',this.copyTheme,true);
-    for(const item of items) {
-      if(item.separator){const line=this.doc.createElement('div');line.setAttribute('role','separator');menu.append(line);continue;}
-      const button=this.doc.createElement('button');button.type='button';button.textContent=item.label;button.tabIndex=-1;button.disabled=Boolean(item.disabled);
-      button.setAttribute('role',item.checked===undefined?'menuitem':'menuitemcheckbox');
-      if(item.checked!==undefined)button.setAttribute('aria-checked',String(item.checked));
-      button.addEventListener('click',e=>{e.stopPropagation();this.close(false);item.run();});menu.append(button);
+    const types=items.some(item=>item.icon);
+    if(types){
+      menu.classList.add('ll-type-menu');
+      menu.setAttribute('aria-label','Block type');
     }
+    let secondary=false;
+    const render=(list,focusIndex=0)=>{
+      secondary=list!==items;
+      menu.replaceChildren();
+      menu.scrollTop=0;
+      const back={label:'Back',icon:'back',back:true};
+      for(const item of secondary?[back,{separator:true},...list]:list){
+        if(item.separator){
+          const line=this.doc.createElement('div');
+          line.setAttribute('role','separator');
+          menu.append(line);
+          continue;
+        }
+        const button=this.doc.createElement('button');
+        button.type='button';
+        button.tabIndex=-1;
+        button.disabled=Boolean(item.disabled);
+        button.setAttribute('role',item.checked===undefined?'menuitem':'menuitemcheckbox');
+        if(item.checked!==undefined)button.setAttribute('aria-checked',String(item.checked));
+        if(item.icon)button.append(icon(this.doc,item.icon));
+        button.append(item.label);
+        if(item.description){
+          const hint=this.doc.createElement('small');
+          hint.textContent=item.description;
+          hint.id=menu.id+'-'+menu.childElementCount;
+          button.setAttribute('aria-label',item.label);
+          button.setAttribute('aria-describedby',hint.id);
+          button.append(hint);
+        }
+        button.addEventListener('click',e=>{
+          e.stopPropagation();
+          if(this.menu!==menu || !trigger.isConnected || !button.isConnected)return;
+          if(item.children)return render(item.children,1);
+          if(item.back)return render(items,-1);
+          this.close(false);
+          item.run();
+        });
+        menu.append(button);
+      }
+      this.position();
+      const focused=buttons().at(focusIndex);
+      focused?.focus({preventScroll:true});
+      if(focused && focusIndex<0)menu.scrollTop=menu.scrollHeight;
+    };
     this.doc.body.append(menu);trigger.setAttribute('aria-controls',menu.id);trigger.setAttribute('aria-expanded','true');
     const buttons=()=>[...menu.querySelectorAll('button:not(:disabled)')];
     this.position=()=>{
@@ -52,10 +117,9 @@ export class OutlineMenu {
       menu.style.left=Math.max(6,Math.min(w-m.width-6,r.right-m.width))+'px';
       menu.style.top=Math.max(6,(r.bottom+m.height+6<=h?r.bottom+4:r.top-m.height-4))+'px';
     };
-    this.position();
     this.key=e=>{
       const active=buttons(),i=active.indexOf(this.doc.activeElement);let target;
-      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();this.close(true);return;}
+      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(secondary)render(items,-1);else this.close(true);return;}
       if(e.key==='Tab'){this.close(true);return;}
       if(e.key==='ArrowDown')target=active[(i+1+active.length)%active.length];
       if(e.key==='ArrowUp')target=active[(i-1+active.length)%active.length];
@@ -68,7 +132,7 @@ export class OutlineMenu {
     this.focusout=e=>{if(!menu.contains(e.target)&&!trigger.contains(e.target))this.close(false);};
     this.doc.addEventListener('pointerdown',this.outside,true);this.doc.addEventListener('focusin',this.focusout,true);
     this.win.addEventListener('resize',this.position);this.doc.addEventListener('scroll',this.position,true);
-    buttons()[0]?.focus({preventScroll:true});
+    render(items);
   }
   close(restore=true){if(!this.menu)return;const trigger=this.trigger;this.menu.remove();this.menu=null;
     trigger?.setAttribute('aria-expanded','false');trigger?.removeAttribute('aria-controls');

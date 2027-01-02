@@ -6,7 +6,7 @@ For a live editor, start with [code-server in Presentation services](presentatio
 
 ## Place a page
 
-1. Inside a Slide, tag a block `#ll.Block.BrowserPane`. Give it a short title, such as **Sampling**.
+1. Create a bullet directly under a Slide and give it a short title, such as **Sampling**. Hover over the row, open the arrow beside **Block** and choose **Browser Pane**. You can also add `#ll.Block.BrowserPane` manually.
 2. Choose **Website** under **Page source** and enter an absolute HTTP or HTTPS **URL** for a page you trust. Use an address without credentials. For **Icon**, enter a symbol such as ∿ or choose `favicon` for the site's own icon.
 3. Choose a **Browser display**. **Browser** shows named tabs and addresses. **Focus** starts with compact tabs and hides the addresses. **Embed** shows a single page without controls. Leaving this setting empty on a standalone pane keeps the original title and icon.
 
@@ -54,7 +54,9 @@ The change lasts for this live page in the open deck. Tabs and Slides that share
 
 ## Prepare a group and a spare tab
 
-Create this outline under a Slide. Choose the display and size on **Live coding**. Give each Browser Pane its own destination.
+Directly under a Slide, write **Live coding**. Open the arrow beside **Block** and choose **Browser**. Add the child rows yourself. On **Editor** and **Docs**, choose **Browser Pane**. On **Demo**, open the arrow beside **Browser Pane** and choose **Group**. Its two children also offer **Browser Pane**.
+
+Choose the display and size on **Live coding**. Give each Browser Pane its own destination. The resulting outline has these tags.
 
 ```text
 Live coding       #ll.Block.Browser
