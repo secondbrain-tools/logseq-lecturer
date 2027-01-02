@@ -16,6 +16,136 @@ from test_publish_page import app as _desktop_fixture
 app = _desktop_fixture
 
 
+def test_add_workspace_initializes_only_after_confirmation(tmp_path):
+    store = WorkspaceStore()
+    manager = model.ManageWorkspaces(store)
+    root = tmp_path / "SS 2027"
+    assert manager.add(str(root), {}, lambda: None) is None
+    assert not root.exists()
+    root.mkdir()
+    notes = root / "notes.txt"
+    notes.write_text("Keep these notes")
+    workspace = manager.add(str(root), {}, lambda: root.name)
+    assert workspace["name"] == "SS 2027"
+    assert sorted(p.name for p in root.iterdir()) == [".lecturer", "notes.txt"]
+    assert notes.read_text() == "Keep these notes"
+    assert store.load(root) == workspace
+    assert manager.add(str(root), {}, lambda: pytest.fail("Unexpected prompt")) == workspace
+
+
+@pytest.mark.parametrize("contents", [None, "{", "[]", '{"version": 99}', '{"version": 1}'])
+def test_add_workspace_preserves_incomplete_or_incompatible_metadata(tmp_path, contents):
+    meta = tmp_path / ".lecturer"
+    meta.mkdir()
+    config = meta / "workspace.json"
+    if contents is not None:
+        config.write_text(contents)
+    with pytest.raises(ValueError, match="workspace.json|Unsupported Workspace version"):
+        model.ManageWorkspaces(WorkspaceStore()).add(
+            str(tmp_path), {}, lambda: pytest.fail("Unexpected prompt")
+        )
+    assert (config.read_text() if config.exists() else None) == contents
+    assert not (meta / "writing").exists()
+
+
+def test_add_workspace_rejects_lost_settings_and_concurrent_creation(tmp_path):
+    store = WorkspaceStore()
+    manager = model.ManageWorkspaces(store)
+    root = str(tmp_path / "course")
+    with pytest.raises(ValueError, match="registered folder"):
+        manager.add(root, {"missing": root}, lambda: pytest.fail("Unexpected prompt"))
+
+    def create_elsewhere():
+        store.create(root, "Concurrent")
+        return "Second"
+
+    with pytest.raises(ValueError, match="already exists"):
+        manager.add(root, {}, create_elsewhere)
+    with pytest.raises(ValueError, match="registered folder"):
+        manager.add(root, {"old": root}, lambda: pytest.fail("Unexpected prompt"))
+    assert store.load(root)["name"] == "Concurrent"
+
+
+def test_add_workspace_rejects_linked_metadata(tmp_path):
+    target = tmp_path / "target"
+    target.mkdir()
+    (tmp_path / ".lecturer").symlink_to(target, target_is_directory=True)
+    with pytest.raises(ValueError, match="without links"):
+        model.ManageWorkspaces(WorkspaceStore()).add(
+            str(tmp_path), {}, lambda: pytest.fail("Unexpected prompt")
+        )
+    assert not list(target.iterdir())
+
+
+def test_from_selection_only_initializes_new_workspaces(tmp_path):
+    store = WorkspaceStore()
+    manager = model.ManageWorkspaces(store)
+    sid = model.source_id("lecture", IDENTITY.key)
+    sources = {sid: dict(kind="lecture", key=IDENTITY.key, label="Signals")}
+    workspace = manager.add(tmp_path, {}, lambda: "Workshop", sources=sources)
+    assert workspace["revision"] == 1
+    assert workspace["sources"] == sources
+    with pytest.raises(ValueError, match="Add source"):
+        manager.add(tmp_path, {}, lambda: pytest.fail("Unexpected prompt"), sources=sources)
+    assert store.load(tmp_path) == workspace
+
+
+def test_add_existing_workspace_and_cancel_picker(app, tmp_path, monkeypatch):
+    window, ui = app
+    page = window.workspaces
+    store, ws, sid = workshop(tmp_path / "course")
+    model.assign(ws, sid, "sampling", next(iter(ws["projects"])))
+    ws = store.save(ws)
+    monkeypatch.setattr(ui, "save_state", lambda: True)
+    monkeypatch.setattr(page, "prompt", lambda *_: pytest.fail("Unexpected prompt"))
+    choices = iter(["", ws["root"]])
+    monkeypatch.setattr("tkinter.filedialog.askdirectory", lambda **kwargs: next(choices))
+    page.add_workspace()
+    assert not page.state.workspaces
+    page.add_workspace()
+    assert page.data[ws["id"]] == ws
+    assert page.state.workspaces == {ws["id"]: ws["root"]}
+    assert not page.state.active_workspace
+    assert not page.state.workspace_links
+
+
+def test_add_workspace_toolbar_and_switcher_share_inspection(app, tmp_path, monkeypatch):
+    from tkinter import ttk
+
+    window, ui = app
+    page = window.workspaces
+    monkeypatch.setattr(ui, "save_state", lambda: True)
+    active = page.store.create(tmp_path / "workshop", "Workshop")
+    page.register(active)
+    page.activate(active["id"])
+    root = tmp_path / "SS 2027"
+    names = []
+    monkeypatch.setattr(page, "prompt", lambda title, text, value: names.append(value) or value)
+    monkeypatch.setattr("tkinter.filedialog.askdirectory", lambda **kwargs: str(root))
+    buttons = {
+        b.cget("text"): b
+        for row in page.winfo_children()
+        for b in row.winfo_children()
+        if isinstance(b, ttk.Button)
+    }
+    assert not {"New…", "Open…"} & buttons.keys()
+    buttons["Add workspace…"].invoke()
+    ws = page.store.load(root)
+    assert names == ["SS 2027"]
+    assert page.current == (ws["id"], "", "")
+    page.show(active["id"])
+    window.show_tab("publish")
+    saved = deepcopy(page.state.workspaces)
+    monkeypatch.setattr(ui, "save_state", lambda: pytest.fail("Unexpected registry write"))
+    page.menu.invoke("Add workspace…")
+    assert names == ["SS 2027"]
+    assert page.current == (ws["id"], "", "")
+    assert page.state.workspaces == saved
+    assert page.state.active_workspace == active["id"]
+    assert window.export_dir.get() == str(output(active))
+    assert page.store.load(root) == ws
+
+
 def workshop(root):
     store = WorkspaceStore()
     ws = store.create(root, "Workshop")

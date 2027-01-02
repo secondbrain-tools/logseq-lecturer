@@ -15,6 +15,7 @@ See the [verification results](verification.md) for the scope of the installed t
 - [x] 2.3 Bind parent pages, Lecture groups and individual Lectures through the same Workspaces and Publish actions. Verify membership refresh, selection preservation, explicit ambiguity handling and folder delegation with W.
 - [x] 2.4 Preserve the selected context through desktop selection, output overrides, Auto-generate, Preview and Present. Filter Artifacts independently. Verify switching, rollback, stale callbacks and ongoing sessions with W and C.
 - [x] 2.5 Implement reviewed duplication into a fresh root. Exercise omitted links, assignments, settings, failed registration and exclusion of live data and grants with W and P.
+- [x] 2.6 Unify adding new and existing Workspace folders from the tab and switcher. Verify cancellation, repeated selection, incomplete metadata, concurrent initialization and separate activation. Refresh the illustrated procedure.
 
 ## 3. Configure Projects
 

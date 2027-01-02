@@ -8,9 +8,27 @@ Let a presenter organize local materials around reusable Lectures, choose the co
 
 ### Requirement: Manage Workspaces
 
-Manage Workspaces begins when the operator opens Workspaces or requests a management command. Publishing SHALL show all registered Workspaces, identify the active one in text and let the operator inspect and edit any of them independently of activation. The tree SHALL place Projects beneath their assigned source and show Shared projects under each Workspace. The detail pane SHALL follow the selected item. With no registered Workspace the tab SHALL offer Create, Open and creation from the current Lecture selection.
+Manage Workspaces begins when the operator opens Workspaces or requests a management command. Publishing SHALL show all registered Workspaces, identify the active one in text and let the operator inspect and edit any of them independently of activation. The tree SHALL place Projects beneath their assigned source and show Shared projects under each Workspace. The detail pane SHALL follow the selected item. The Workspaces tab and global switcher SHALL offer one **Add workspace…** command for new and existing folders. The tab SHALL also offer creation from the current Lecture selection.
+
+Publishing SHALL inspect the chosen folder before offering initialization. A valid Workspace SHALL open for inspection without reinitialization, duplicate registration or automatic activation. For a new or ordinary unregistered folder, Publishing SHALL suggest its name and require confirmation before writing. Missing settings at a registered root, incomplete metadata, invalid settings and unsupported versions SHALL produce an error without replacement.
 
 Publishing SHALL support creating, opening, renaming, editing the description and root and output directories, duplicating and removing a registration. A successful edit SHALL persist the reviewed configuration and refresh all views. Cancellation, stale edits and failed saves SHALL preserve the previous configuration. Removing a registration SHALL leave directories, generated files and Logseq content intact. Opening a directory SHALL grant no service or original file access.
+
+#### Scenario: Add a course folder
+
+- **GIVEN** the unregistered folder SS 2027 contains lesson notes and no Workspace metadata
+- **WHEN** the presenter chooses Add workspace and accepts the suggested name SS 2027
+- **THEN** the new Workspace appears selected with no Projects, the notes are intact and the active workshop stays active.
+
+#### Scenario: Return to a registered course
+
+- **WHEN** the presenter adds the same SS 2027 folder again from the global switcher
+- **THEN** the existing SS 2027 row is selected once, with its saved assignments and no name prompt.
+
+#### Scenario: Protect an incomplete Workspace
+
+- **WHEN** the chosen folder contains a .lecturer directory with a missing workspace.json
+- **THEN** the presenter sees which file is missing and no settings are created.
 
 #### Scenario: Inspect a future semester
 

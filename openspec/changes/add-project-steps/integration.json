@@ -25,7 +25,7 @@
     },
     {
       "path": "design.md",
-      "sha256": "9493fac3c5508cdf2e65e6cf0b552c292988ba3f815f27d1ddb9508449ee49b3"
+      "sha256": "89dc68b5620a99d6308abce4ab120114aa871f2a0c824ece1e13a19d5190d700"
     },
     {
       "path": "domain-model-changes.md",
@@ -57,15 +57,15 @@
     },
     {
       "path": "specs/workspaces/spec.md",
-      "sha256": "2fc569b14792214a02a9951c5e3063bb298ea7802c90836f0abd4d1aa0a474df"
+      "sha256": "f00b94ca2bd780ab0a6e9c38e2c93e405621c932b8b3d8f4ba7d8e9597a772d8"
     },
     {
       "path": "tasks.md",
-      "sha256": "af6c2199bf932ece7d7f95010e18c86fcbf59e755f314f898683b95987651717"
+      "sha256": "360cc672e1078acd974b2ee27e07dafd072f2cb21928d8ea4db7d07590d24262"
     },
     {
       "path": "verification.md",
-      "sha256": "3f6c688fcdc72860eb416e766f0f035b9bdcd053ce29d5eea6ead3720ab8baee"
+      "sha256": "8d5934b8e058652f2da30afa21e7e85a3dab1f5c9625f032da384f9c3337d969"
     }
   ],
   "requirements": {

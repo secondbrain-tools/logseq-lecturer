@@ -2,7 +2,15 @@
 
 ## Conclusion on 2027-01-02
 
-The local implementation passed the focused checks for Workspaces, Project references and approved steps. The tests used the checkout based on `c95f6da` with the existing Browser Pane, Presentation service and desktop Preview changes. The plugin and consumer were tested together through authoring revision 33. A matching Linux AppImage was unavailable. The installed Python package and the browser fixtures provide separate evidence. Release qualification, acceptance and [protected publication](design.md#publication-and-reconciliation) remain pending.
+The local implementation passed the focused checks for Workspaces, Project references and approved steps. The initial tests used the checkout based on `c95f6da` with the existing Browser Pane, Presentation service and desktop Preview changes. The plugin and consumer were tested together through authoring revision 33. The unified Add workspace workflow passed the additional desktop and store checks below. A matching Linux AppImage was unavailable. The installed Python package and the browser fixtures provide separate evidence. Release qualification, acceptance and [protected publication](design.md#publication-and-reconciliation) remain pending.
+
+## Add workspace review on 2027-01-02
+
+The follow-up on `ab0ce6f` uses one command in the Workspaces toolbar and global switcher. From `apps/lecturer-app`, `.venv/bin/python -m pytest -q -rs --tb=short tests/native/test_{workspaces,workspace_projects,publish_page,selection,artifacts_page}.py` passed 152 cases on Linux with Tk. Tests used temporary folders and supplied picker results. They covered both controls, independent activation, name and picker cancellation, assignment preservation, competing initialization and invalid or missing settings. From selection stored the requested source with the first revision and rejected an existing Workspace.
+
+The desktop rehearsal used the actual name dialog with a supplied folder path. It selected SS 2027 after confirmation and found the same entry from the switcher. The guide adds that dialog and replaces three toolbar captures. The source and rendered documentation checks and both configured builds passed. Chromium loaded all seven Workspace figures at 390 and 1280 pixels without horizontal overflow. The existing book warnings described below remain. The native operating system folder dialog was outside this rehearsal.
+
+`npm run check` and `npm run test:architecture` passed, including 120 script tests. The protected inventory matched the snapshot taken before this follow-up. The Workspace format and local registration version remain unchanged.
 
 ## Illustrated guide review on 2027-01-02
 
