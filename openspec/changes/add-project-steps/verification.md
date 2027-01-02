@@ -4,6 +4,14 @@
 
 The local implementation passed the focused checks for Workspaces, Project references and approved steps. The tests used the checkout based on `c95f6da` with the existing Browser Pane, Presentation service and desktop Preview changes. The plugin and consumer were tested together through authoring revision 33. A matching Linux AppImage was unavailable. The installed Python package and the browser fixtures provide separate evidence. Release qualification, acceptance and [protected publication](design.md#publication-and-reconciliation) remain pending.
 
+## Illustrated guide review on 2027-01-02
+
+The guide uses twelve captures of the app and plugin at `29261a2`. The plugin ran in a disposable Logseq 2.0.2 graph. The desktop used temporary settings and sample Lecture and source records. The Services dialog launched the installed local code-server, reported readiness and stopped it. The sample Workspace screens show the actual Tk controls with prepared data. They do not demonstrate a connection to a live course graph.
+
+The Browser field test and 42 native cases in `test_workspaces.py`, `test_workspace_projects.py`, `test_service_providers.py` and `test_presentation_services.py` passed with a desktop, loopback access, code-server and Vite. A temporary capture script timed out waiting for a step field to disappear. The unmodified `browser-panes.spec.mjs` passed in a fresh isolated graph, including that transition. The editor and preview capture also verified that the two children were saved.
+
+The source checker, configured book builds and rendered link checks passed. Chromium followed the links from the guide through Browser Panes, code-server, a Workspace project and prepared steps. All twelve images decoded at 390 and 1280 pixels of viewport width with descriptions, captions and no horizontal page overflow. The built PNGs matched the reviewed sources. Metadata checks found no embedded text or EXIF chunks. The existing Mermaid version warning and Chromium's blocked unload handler in the generated book script did not prevent navigation or image display.
+
 ## Review on 2027-01-02
 
 An independent static review identified session isolation, output routing, persistence and service usability problems. The following checks reproduce those cases with disposable data.

@@ -17,6 +17,18 @@ Use the matching plugin and app and run **Install schema** for the Project field
 | Measurements | Add | `data` | Adds the CSV to your current files. |
 | Discuss | Replace | `solution` | Opens a fresh copy of the solution. |
 
+<!-- Capture: project-starter. Follow the adjacent steps in the Signals example. 29261a2, Lecturer 0.11.0, plugin 5dce051f9cb35991, schema 33 fields in an isolated Logseq 2.0.2 graph, Linux, English, light, 100%. Ribbon only. -->
+<figure style="break-inside: avoid; margin-inline: 0">
+
+![The Connection tab shows Project ID sampling, Project action Replace and Step starter.](images/project-starter.png)
+
+<figcaption>
+
+*For the first Slide, enter the folder name starter. Apply the step from Services when you want to open the copy.*
+
+</figcaption>
+</figure>
+
 Include `code-server` in Composition. For a second pane showing a web page, also include `vite`, select **Service** on that pane and set **Service ID** to `vite`. Use automatic ports and [review the services](presentation-services.md). Select the matching source in Publish and open Preview. Each Project using **Prepared steps** needs a **Replace** in this Lecture. The pending editor waits for the first Replace.
 
 ## Apply a step

@@ -16,16 +16,15 @@
 - [Add a roadmap or table of contents](presentation-contents.md)
 - [Choose and customize a Theme](themes.md)
 - [Lay out a PDF handout](handout.md)
-- [Present live web pages](browser-panes.md)
+- [Present web pages in Browser Panes](browser-panes.md)
 - [Introduce prepared files](project-steps.md)
 - [Add interactive components](app-components.md)
 
 # Generate and present
 
-- [Organize a course, talk or workshop](workspaces.md)
+- [Organize Lectures and Projects in Workspaces](workspaces.md)
 - [Generate, preview and update slides](present.md)
-- [Prepare presentation services](presentation-services.md)
-
+- [Prepare presentation services and code-server](presentation-services.md)
 - [Present your slides](present-live.md)
 - [Find your generated files](files.md)
 

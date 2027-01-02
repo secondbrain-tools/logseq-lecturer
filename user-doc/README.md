@@ -24,7 +24,14 @@ Start with [Find your way around the ribbons](ribbons.md) to see which item to s
 | Help readers find a Chapter | [Roadmap and table of contents](presentation-contents.md) |
 | Change colours and fonts | [Themes](themes.md) |
 | Set columns, headings and page breaks | [PDF layout](handout.md) |
+| Show a website, switch tabs or split a slide between pages | [Browser Panes](browser-panes.md) |
 | Let the audience try an experiment | [Interactive components](app-components.md) |
+
+## Prepare a live coding demonstration
+
+1. [Try code-server in a Browser Pane](presentation-services.md#try-code-server-on-its-own) or [add a live Vite preview](presentation-services.md#try-the-included-exercise). Both examples use the included files.
+2. To use your own files, [assign a Project in a Workspace](workspaces.md#configure-a-project). You can reuse the same Lecture with different files for each course or workshop.
+3. If you want to reveal starter files, data and a solution at different points, [prepare Project steps](project-steps.md).
 
 ## Generate and present
 

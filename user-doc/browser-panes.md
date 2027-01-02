@@ -2,11 +2,26 @@
 
 Use a **Browser Pane** for a single page. Add a **Browser** when you want to switch tabs or present several pages together. Install the matching Lecturer app and plugin, then run **Install schema**. Replace `ll.` below with the prefix you installed.
 
+For a live editor, start with [code-server in Presentation services](presentation-services.md#try-code-server-on-its-own). To put a preview beside the editor, [set up Live Coding](#set-up-live-coding).
+
 ## Place a page
 
 1. Inside a Slide, tag a block `#ll.Block.BrowserPane`. Give it a short title, such as **Sampling**.
 2. Choose **Website** under **Page source** and enter an absolute HTTP or HTTPS **URL** for a page you trust. Use an address without credentials. For **Icon**, enter a symbol such as ∿ or choose `favicon` for the site's own icon.
 3. Choose a **Browser display**. **Browser** shows named tabs and addresses. **Focus** starts with compact tabs and hides the addresses. **Embed** shows a single page without controls. Leaving this setting empty on a standalone pane keeps the original title and icon.
+
+<!-- Capture: browser-focus. Follow the adjacent steps in the Signals example. 29261a2, Lecturer 0.11.0, plugin 5dce051f9cb35991, schema 33 fields in an isolated Logseq 2.0.2 graph, Linux, English, light, 100%. Ribbon only. -->
+<figure style="break-inside: avoid; margin-inline: 0">
+
+![A standalone Browser Pane with Website, https://example.org/ and Focus selected.](images/browser-focus.png)
+
+<figcaption>
+
+*Focus starts with the address hidden. A standalone pane has its own display and size settings.*
+
+</figcaption>
+</figure>
+
 4. Generate the slides and try the page in Preview. Test the actual site before the lecture. Some sites refuse embedding. Use **Open … in new tab** in Browser or Focus if needed.
 
 **Hiding an address is a presentation choice.** The configured URL can still appear in the HTML and PDF. Keep secrets out of the graph. The address row shows the host and port last requested through Lecturer. It cannot track links followed inside the page.
@@ -25,7 +40,8 @@ For the PDF, put an explanation under each pane. The document includes the text 
 | **Browser display**, **Browser size**, **Browser height** | Look under **Display** on the Browser or standalone pane. Choose **Custom** to see the height. |
 | **Browser session** and **Page key** | Set the session on the Browser and the key on each page under **Session**. A standalone pane has both fields. |
 | **Icon**, **Page source**, **URL**, **Service ID** | Use **Page** on the pane. Choose **Website** for a URL or **Service** for a Service ID. |
-| **Port**, **Domain preset**, **Project directory** | Choose **Local preview** for a port or domain preset, or **Code server** for a project directory. Then open the **Connection** tab. |
+| **Port**, **Domain preset** | Choose **Local preview**, then open **Connection**. |
+| **Project source**, **Project directory**, **Project ID** | Choose **Code server**, then open **Connection**. Use **Runtime directory** for a relative folder such as `demo`. For your own files, choose **Workspace project** and enter a [Project ID](workspaces.md#configure-a-project) such as `sampling`. |
 
 ## Change an address during a presentation
 
@@ -68,7 +84,7 @@ To continue an experiment on another Slide, set **Browser session** to `signals`
 
 ## Set up Live Coding
 
-For an example on your computer, [configure a Workspace project](workspaces.md#configure-a-project). You can also [introduce prepared files](project-steps.md). The **Runtime directory** option below uses the files packaged with the runtime.
+For your own files, [configure a Workspace project](workspaces.md#configure-a-project). You can also [introduce prepared files](project-steps.md). **Create live coding pair** uses a folder packaged with the runtime.
 
 Use trusted code and a private machine. The bundled code-server launch listens on loopback with authentication disabled. The editor runs with your account's permissions. A session copy protects the original project from ordinary edits and does not sandbox commands.
 
