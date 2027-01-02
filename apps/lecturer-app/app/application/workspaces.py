@@ -106,6 +106,22 @@ class ManageWorkspaces:
     def __init__(self, store):
         self.store = store
 
+    def add(self, root, registrations, request_name, *, sources=None):
+        workspace = self.store.load_if_present(root)
+        registered = next((wid for wid, path in registrations.items() if path == str(root)), None)
+        if registered is not None and (workspace is None or workspace["id"] != registered):
+            raise ValueError(
+                "This registered folder has missing or changed Workspace settings. Check its location."
+            )
+        if workspace is not None:
+            if sources:
+                raise ValueError(
+                    "This folder already has a Workspace. Choose a new folder or use Add source."
+                )
+            return workspace
+        name = request_name()
+        return self.store.create(root, name, sources=sources) if name else None
+
     def change(self, current, update):
         draft = deepcopy(current)
         update(draft)

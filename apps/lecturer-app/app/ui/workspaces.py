@@ -114,8 +114,7 @@ class WorkspacesPage(ttk.Frame):
         bar = ttk.Frame(self)
         bar.pack(fill="x", pady=(0, 10))
         for title, fn in [
-            ("New…", self.create),
-            ("Open…", self.open),
+            ("Add workspace…", self.add_workspace),
             ("From selection…", self.from_selection),
             ("Duplicate…", self.duplicate),
             ("Refresh", self.refresh),
@@ -187,7 +186,7 @@ class WorkspacesPage(ttk.Frame):
         try:
             if self.app.uiCalls.save_state() is False:
                 raise ValueError(
-                    "Could not save local settings. A completed Workspace can be reopened with Open."
+                    "Could not save local settings. Use Add workspace… to reopen a completed Workspace."
                 )
         except Exception:
             vars(self.state).update(previous)
@@ -196,7 +195,9 @@ class WorkspacesPage(ttk.Frame):
     def read(self, wid):
         data = self.store.load(self.state.workspaces[wid])
         if data["id"] != wid:
-            raise ValueError("Workspace identity changed. Review the folder and choose Open.")
+            raise ValueError(
+                "Workspace identity changed. Review the folder and locate the original Workspace."
+            )
         return data
 
     def refresh(self):
@@ -311,8 +312,7 @@ class WorkspacesPage(ttk.Frame):
             )
         self.menu.add_separator()
         for title, fn in [
-            ("New…", self.create),
-            ("Open…", self.open),
+            ("Add workspace…", self.add_workspace),
             ("Duplicate…", partial(self.duplicate, active)),
             ("Manage workspaces", lambda: self.show(active)),
         ]:
@@ -570,6 +570,11 @@ class WorkspacesPage(ttk.Frame):
     def register(self, ws, links=None):
         wid = ws["id"]
         old = self.state.workspaces.get(wid)
+        if old == ws["root"] and not links:
+            if self.data.get(wid) != ws:
+                self.refresh()
+            self.show(wid)
+            return
         local = dict(self.state.workspace_links)
         if old and old != ws["root"]:
             if not self.confirm(f"Use {ws['root']} instead of {old}? Review all linked folders again."):
@@ -584,15 +589,21 @@ class WorkspacesPage(ttk.Frame):
         self.refresh()
         self.show(wid)
 
-    def create(self, sources=()):
-        root = filedialog.askdirectory(parent=self.app, title="Choose the Workspace root", mustexist=False)
+    def add_workspace(self, sources=None):
+        title = "Choose a new Workspace folder" if sources else "Add workspace"
+        root = filedialog.askdirectory(parent=self.app, title=title, mustexist=False)
         if not root:
             return
-        name = self.prompt("New Workspace", "Name", Path(root).name)
-        if name:
-            ws = self.store.create(root, name)
-            if sources:
-                ws = self.manager.change(ws, lambda w: w["sources"].update(sources))
+        root = str(Path(root).absolute())
+        ws = self.manager.add(
+            root,
+            self.state.workspaces,
+            lambda: self.prompt(
+                "Create Workspace", f"Create a Workspace in {root}?\n\nName", Path(root).name
+            ),
+            sources=sources,
+        )
+        if ws is not None:
             self.register(ws)
 
     def open(self):
@@ -721,7 +732,7 @@ class WorkspacesPage(ttk.Frame):
         }
         if not rows:
             raise ValueError("Check Lectures or Lecture groups in Publish first.")
-        self.create(rows)
+        self.add_workspace(rows)
 
     def add_source(self, ws, replace="", sid=""):
         available = self.sources_available()
@@ -777,7 +788,7 @@ class WorkspacesPage(ttk.Frame):
 
         action(
             "New workspace from this source…",
-            lambda: self.create({sid: available[sid]}),
+            lambda: self.add_workspace({sid: available[sid]}),
         )
         action("Create workspace from selection…", self.from_selection)
         for wid, ws in self.data.items():
@@ -831,7 +842,9 @@ class WorkspacesPage(ttk.Frame):
             child.destroy()
         if not self.rows:
             self.line("Organize a class, workshop or talk", True)
-            self.line("Choose New, Open or From selection. Publish also works without a Workspace.")
+            self.line(
+                "Choose Add workspace… for a new or existing folder, or From selection… for checked Lectures."
+            )
             return
         self.line(self.name(wid), True)
         if wid not in self.data:

@@ -4,11 +4,32 @@ A Workspace keeps the Lectures, local demonstration projects and output choices 
 
 For example, your **Signals** Lecture can use the Project ID `sampling` every semester. In **SS 2027**, assign that ID to this year's starter files. In a workshop, assign it to a smaller example. The Lecture stays in Logseq. You choose the folders in the desktop app and can [browse each event's outputs in Artifacts](files.md#find-output-from-another-workspace).
 
+## Add a Workspace
+
+Open **Workspaces** with **Ctrl+5** or use the switcher beside the graph name. Choose **Add workspace…** and select the course folder, for example **SS 2027**.
+
+- **New or ordinary folder** — Review the suggested name and choose **OK**. Lecturer creates the folder if needed and saves `.lecturer/workspace.json` inside it. Existing files stay in place. You can add Projects later.
+- **Existing Workspace** — Choose the folder containing `.lecturer`. Lecturer loads its settings and selects it in the list. Adding the same folder again selects its existing entry.
+
+<!-- Capture: workspace-name. Choose SS 2027 in Add workspace. Lecturer 0.11.0, Workspaces UI blob 991e1da, temporary settings, Linux, English, light, 100%. Name dialog without the window frame. -->
+<figure style="break-inside: avoid; margin-inline: 0">
+
+![The Create Workspace dialog shows the selected folder and suggests SS 2027 as the name.](images/workspace-name.png)
+
+<figcaption>
+
+*Only a new Workspace needs a name. Cancel leaves the folder unchanged.*
+
+</figcaption>
+</figure>
+
+If Lecturer reports missing or unreadable settings, check that you selected the right folder. Use **Locate…** for a missing Workspace or restore its settings from a backup. Lecturer leaves incomplete or unsupported settings untouched.
+
 ## Start with an existing group
 
-1. Open **Workspaces** with **Ctrl+5**. Choose **New…**, pick a folder for the course and give it a name such as **SS 2027**. To reopen a Workspace, choose **Open…** and select the folder containing `.lecturer`.
+1. Select the Workspace and choose **Add source…**.
 
-<!-- Capture: workspace-start. Follow the adjacent steps in the Signals example. 29261a2, Lecturer 0.11.0, desktop app with temporary settings and sample data, Linux, English, light, 100%. Top of the Workspaces tab. -->
+<!-- Capture: workspace-start. Follow the adjacent steps in the Signals example. Lecturer 0.11.0, Workspaces UI blob 991e1da, temporary settings and sample data, Linux, English, light, 100%. Top of the Workspaces tab. -->
 <figure style="break-inside: avoid; margin-inline: 0">
 
 ![The new SS 2027 Workspace shows an output folder, zero sources and the Add source button.](images/workspace-start.png)
@@ -20,7 +41,7 @@ For example, your **Signals** Lecture can use the Project ID `sampling` every se
 </figcaption>
 </figure>
 
-2. Select the Workspace and choose **Add source…**. Pick a parent page, a Lecture group or an individual Lecture. Alternatively, in **Publish** right-click the corresponding row or press **Shift+F10** and choose **Add to** followed by the Workspace name. **From selection…** starts a new Workspace with the currently checked Lectures or groups.
+2. Pick a parent page, a Lecture group or an individual Lecture. Alternatively, in **Publish** right-click the corresponding row or press **Shift+F10** and choose **Add to** followed by the Workspace name. **From selection…** starts a new Workspace with the currently checked Lectures or groups.
 
 <!-- Capture: workspace-source. Follow the adjacent steps in the Signals example. 29261a2, Lecturer 0.11.0, desktop app with temporary settings and sample data, Linux, English, light, 100%. Source picker without the window frame. -->
 <figure style="break-inside: avoid; margin-inline: 0">
@@ -61,7 +82,7 @@ In Logseq, [add a Browser Pane](browser-panes.md#place-a-page) and choose **Code
 
 After refreshing Publish, open the source in Workspaces. Select the unconfigured ID or choose **Add project…**. Choose a working mode before choosing a folder.
 
-<!-- Capture: workspace-assignment. Follow the adjacent steps in the Signals example. 29261a2, Lecturer 0.11.0, desktop app with temporary settings and sample data, Linux, English, light, 100%. Top of the Workspaces tab. -->
+<!-- Capture: workspace-assignment. Follow the adjacent steps in the Signals example. Lecturer 0.11.0, Workspaces UI blob 991e1da, temporary settings and sample data, Linux, English, light, 100%. Top of the Workspaces tab. -->
 <figure style="break-inside: avoid; margin-inline: 0">
 
 ![The unconfigured sampling entry is nested under SS 2027 and Signals lab. The details show Source default and Working copy.](images/workspace-assignment.png)
@@ -85,7 +106,7 @@ Choose **Shared projects** for a default. A source assignment takes precedence. 
 
 For a web example, include `vite` in Composition and add a second Browser Pane with **Page source → Service** and **Service ID** set to `vite`. [Enable Vite locally](presentation-services.md#try-the-included-exercise). In the Project details, select **Request Vite alongside Code Server** and save. Use [Test project](presentation-services.md#test-a-workspace-project) before class. **Ready** in the tree describes the folder and requested steps. The service test checks the programs.
 
-<!-- Capture: workspace-ready. Follow the adjacent steps in the Signals example. 29261a2, Lecturer 0.11.0, desktop app with temporary settings and sample data, Linux, English, light, 100%. Top of the Workspaces tab. -->
+<!-- Capture: workspace-ready. Follow the adjacent steps in the Signals example. Lecturer 0.11.0, Workspaces UI blob 991e1da, temporary settings and sample data, Linux, English, light, 100%. Top of the Workspaces tab. -->
 <figure style="break-inside: avoid; margin-inline: 0">
 
 ![The sampling Project under Signals lab is Ready. Request Vite alongside Code Server is checked and Test project is available.](images/workspace-ready.png)

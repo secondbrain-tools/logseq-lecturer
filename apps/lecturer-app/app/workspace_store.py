@@ -144,17 +144,31 @@ def validate(ws):
 
 
 class WorkspaceStore:
+    def load_if_present(self, root):
+        """Only absent metadata is a candidate for initialization."""
+        root = Path(root).expanduser().absolute()
+        if root.resolve() != root or root.parent == root or root.name == ".lecturer":
+            raise ValueError("Choose the Workspace folder itself, without links or parent traversal.")
+        try:
+            (root / ".lecturer").lstat()
+        except FileNotFoundError:
+            return None
+        return self.load(root)
+
     def load(self, root):
         root = directory(root)
         file = directory(root / ".lecturer") / "workspace.json"
         if file.is_symlink() or not file.is_file():
             raise ValueError("Choose a Workspace containing .lecturer/workspace.json.")
         try:
-            return validate(dict(json.loads(file.read_text("utf8")), root=str(root)))
-        except (KeyError, AttributeError, TypeError) as exc:
-            raise ValueError("Invalid Workspace settings.") from exc
+            data = json.loads(file.read_text("utf8"))
+            if not isinstance(data, dict):
+                raise ValueError("Expected a Workspace object in .lecturer/workspace.json.")
+            return validate(dict(data, root=str(root)))
+        except (KeyError, AttributeError, TypeError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+            raise ValueError("Invalid Workspace settings. Check .lecturer/workspace.json.") from exc
 
-    def create(self, root, name):
+    def create(self, root, name, *, sources=None):
         root = Path(root).expanduser().absolute()
         root.mkdir(parents=True, exist_ok=True)
         return self.save(
@@ -166,7 +180,7 @@ class WorkspaceStore:
                 name=name,
                 description="",
                 output="output",
-                sources={},
+                sources=sources or {},
                 projects={},
                 assignments={},
             )
@@ -177,7 +191,11 @@ class WorkspaceStore:
         for sid in (None, *data["sources"]):
             validate_output_folder(output(data, sid))
         meta = Path(data["root"]) / ".lecturer"
-        meta.mkdir(mode=0o700, exist_ok=True)
+        if not data["revision"]:
+            try:
+                meta.mkdir(mode=0o700)
+            except FileExistsError as exc:
+                raise ValueError("Workspace metadata already exists. Use Add workspace… to open it.") from exc
         file = directory(meta) / "workspace.json"
         lock = meta / "writing"
         try:
@@ -190,7 +208,7 @@ class WorkspaceStore:
                 if previous["id"] != data["id"] or previous["revision"] != data["revision"]:
                     raise ValueError("Workspace changed. Refresh and retry.")
             elif file.exists() or file.is_symlink():
-                raise ValueError("Workspace already exists. Choose Open.")
+                raise ValueError("Workspace already exists. Use Add workspace… to open it.")
             value = dict(data, revision=data["revision"] + 1)
             root = value.pop("root")
             with tempfile.NamedTemporaryFile("w", dir=meta, encoding="utf8", delete=False) as tmp:

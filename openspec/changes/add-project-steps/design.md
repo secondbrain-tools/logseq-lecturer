@@ -39,7 +39,7 @@ Graph: Practice        Workspace: [SS 2027 ▾]       Logseq   Preview   Present
 
 Publish   Workspaces   Artifacts   Problems   Log
 
-Workspaces                         New…   Open…   Duplicate…   More…
+Workspaces          Add workspace…   From selection…   Duplicate…   Refresh
 ─────────────────────────────────────────────────────────────────────────
 ▾ SS 2027 (active)              │ Software Engineering
   ▾ Software Engineering       │ Parent page · 12 Lectures
@@ -54,7 +54,7 @@ Workspaces                         New…   Open…   Duplicate…   More…
 ▸ Conference talk              │ Add project…   Resolve missing…
 ```
 
-The header menu lists registered Workspaces, No workspace, New, Open, Duplicate and Manage workspaces. Manage opens the tab. Selecting a tree row changes the inspector. Use Activate for a deliberate switch. Keep all commands keyboard accessible and show the selected target by name before actions that write. With no registrations, offer a new folder, an existing Workspace or creation from checked Lectures.
+The header menu lists registered Workspaces, No workspace, Add workspace, Duplicate and Manage workspaces. Manage opens the tab. Selecting a tree row changes the inspector. Use Activate for a deliberate switch. Keep all commands keyboard accessible and show the selected target by name before actions that write.
 
 | Selection | Inspector and commands |
 | --- | --- |
@@ -75,6 +75,8 @@ Paths below are relative to `apps/lecturer-app/app` unless a repository path is 
 Compose the header, `ui/workspaces.py:WorkspacesPage`, `ui/publish_page.py` and `artifacts/ui.py:ArtifactsPage` in `gui.py:PresentationApp`. Route both assignment menus through the same `application/workspaces.py:ManageWorkspaces` commands. Its revision-checked store port loads a registration or commits a validated change. Bind the `workspace_store.py:WorkspaceStore` adapter in desktop composition. Use `state.py:AppState` for the registry, last active identity and separate No workspace state. Preserve old settings when the registry is absent.
 
 Store a versioned description in `.lecturer/workspace.json` beneath the selected root. Keep a stable Workspace ID, name, description, source identities, relative directories, Project definitions, scoped assignments and preferences there. Keep external folder mappings, explicit write grants and service approvals local to the machine. A moved or conflicting ID requires review. Reject unsupported versions without rewriting them. Stage and compare revisions before atomic replacement. Treat an imported file as untrusted input. Validate roots and ownership again before every copy or folder grant. Keep managed material and output trees disjoint, including nested and linked paths.
+
+Route Add workspace from both controls through `ManageWorkspaces.add`. The store distinguishes absent metadata from a failed load. Only the former permits a name prompt for an unregistered folder. Reserve the metadata directory exclusively at initialization. Reuse registration and moved-root review for existing descriptors. Keep Locate limited to existing roots and From selection limited to creation. Update the procedure and toolbar captures in `user-doc/workspaces.md` and check both entry points with temporary folders.
 
 For duplication, preview the selected assignments, template and service preferences and each copy, shared reference or omission. Default to an independent target under a new ID with fresh output. Preserve internal relationships between assignments that share a Project. A linked original remains unresolved until separately confirmed. Prepare the new directory before registering it, report partial failures and never remove pre-existing content. Record destination identity and completion so retry after a failed registration can reopen a completed copy. Unregistering the active Workspace returns to No workspace.
 
